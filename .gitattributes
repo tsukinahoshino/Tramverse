@@ -1,0 +1,2 @@
+# Signed packages must match their Git blobs on Windows too.
+/game/packages/** -text

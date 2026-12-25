@@ -90,6 +90,12 @@ func _unpack(package_id: StringName) -> String:
 	if manifest.is_empty():
 		return "Paket ist nicht vorhanden"
 	if FileAccess.file_exists(to.path_join("manifest.sig")) and FileAccess.get_file_as_bytes(to.path_join("manifest.sig")) == FileAccess.get_file_as_bytes(from.path_join("manifest.sig")):
+		# Ein früherer Windows-Checkout konnte das signierte Manifest mit CRLF kopieren.
+		# Nur die identisch signierte Fassung auffrischen. mount prüft sie danach.
+		var local := to.path_join("manifest.json")
+		var bundled := from.path_join("manifest.json")
+		if not FileAccess.file_exists(local) or FileAccess.get_file_as_bytes(local) != FileAccess.get_file_as_bytes(bundled):
+			return _copy(bundled, local)
 		return ""
 	_clear(to)
 	var files: Array = manifest.files.filter(func(f: Dictionary) -> bool: return f.platform in ["all", platform()])

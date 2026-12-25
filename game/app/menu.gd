@@ -126,7 +126,7 @@ func show_start() -> void:
 	left.append_array([TvLook.button("Losfahren", func() -> void: start_pressed.emit(courses[_course][0]), true),
 		TvLook.button("Einstellungen", _show_settings), TvLook.button("Hinweise und Lizenzen", _show_info)])
 	left.append(TvLook.label(NOTICE, 16, TvLook.SOFT))
-	_page("Tramverse", package.get("title", ""), [_column(left), _column(_conditions())])
+	_page("Tramverse", package.get("title", ""), [_column(left), _column([TvLook.button("Fahrpläne", _show_board)] + _conditions())])
 
 
 func show_pause() -> void:
@@ -135,7 +135,17 @@ func show_pause() -> void:
 	var left: Array = [TvLook.button("Weiter", func() -> void: resume_pressed.emit(), true), TvLook.button("Kamera wechseln", func() -> void: view_pressed.emit()),
 		TvLook.button("Fahrt neu beginnen", func() -> void: restart_pressed.emit()), TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()),
 		TvLook.button("Hinweise und Lizenzen", _show_info)]
+	left.insert(2, TvLook.button("Fahrpläne", _show_board))
 	_page("Pause", package.get("title", ""), [_column(left), _column(_conditions()), _column(_display())])
+
+
+func _show_board() -> void:
+	var board := preload("res://app/board.gd").new()
+	board.name = "DepartureBoard"
+	_page("Fahrpläne", "Offline · Sollzeiten nach Ortszeit des Geräts · Freie Fahrt bleibt unabhängig",
+		[board, board.results])
+	_inner = true
+	board.setup(_back)
 
 
 func _back() -> void:

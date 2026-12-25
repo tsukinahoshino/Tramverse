@@ -135,3 +135,20 @@ Alle Felder sind neu und freiwillig, Pakete nach 1.0.0 bleiben lesbar.
 - GDScript: `TvVehicleState.frames` und die Bremsanteile, `TvTrackApi.objects_ahead`, `TvSignalApi.switch_view` und `switch_trailed`, `TvSimulationApi.message`, `set_conditions` und `set_auto_switches`, `TvRenderApi.set_view` und `steer_view`, `TvSnapshot.rail` und `guidance`, neue Klassen `TvTrackObject`, `TvSwitchView`, `TvGuidance`.
 - Fahrzeuge liegen einmal unter `vehicles-src/` und kommen beim Import ins Paket.
 - Netze: Format TVM2 mit Farben, Texturen und mehreren Flächen statt TVM1.
+
+## Native Fahrpläne in der Android-App
+
+Im Startmenü oder während der Pause **Fahrpläne** antippen, Stadt wählen und Haltestelle suchen. Die Tafel beginnt bei der lokalen Gerätezeit (für die vier Städte die deutsche Ortszeit verwenden). Die Tasten verschieben den Beginn um Stunden und Tage innerhalb der Gültigkeit. „(+1)“ steht für den Folgetag. Zurück führt wieder ins Start- oder Pausenmenü. Die Sollzeiten sind offline und von der Simulationsuhr unabhängig. Die drei zusätzlichen Städte enthalten nur Fahrpläne. Der Brandenburg-Ring bleibt freie Fahrt.
+
+Zur Aktualisierung aus dem Projektstamm für jede Stadt den GTFS-Konverter ausführen, zum Beispiel:
+
+```sh
+python tools/gtfs_to_tramverse.py vbb.zip --source vbb --city potsdam --godot-dir game/app/boards --force
+godot --headless --path game --import
+godot --headless --path game --script res://tests/app_tests.gd
+godot --headless --path game --export-debug Android ../Tramverse-Android-arm64.apk
+```
+
+Der Schalter --force ersetzt auch die jeweilige Importdatei. Bei aktualisierten Fahrplänen das Testdatum in game/tests/app_tests.gd gegen die Gültigkeit prüfen. Die signierten Stadtpakete bleiben getrennt. Git muss die Originalbytes unter game/packages erhalten. Für Android braucht Godot 4.8 passende Exportvorlagen, JDK und Android-SDK mit Build-Tools 36.1.0. Der Testexport verwendet einen lokalen Debug-Schlüssel. Ein installiertes Paket mit gleicher App-ID und anderer Signatur lässt sich damit nicht aktualisieren.
+
+Daten aus den offiziellen [VBB](https://unternehmen.vbb.de/digitale-services/datensaetze/)- und [VMT](https://www.vmt-thueringen.de/service/open-data/)-Feeds unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), nach Stadt und Straßenbahn gefiltert und für die Anzeige umgerechnet. Betreiber, Datum und Datenquelle stehen pro Stadt in den JSON-Metadaten.

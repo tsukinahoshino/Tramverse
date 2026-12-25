@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tramverse · Abfahrten</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:38rem;padding:24px 16px 48px;background:#0b1923;color:#f1f6fc;font:16px/1.45 system-ui,sans-serif;color-scheme:dark;overflow-wrap:anywhere}
+header,.row,article{display:flex;align-items:center;gap:10px}
+header{color:#71e6ce;font-weight:800;letter-spacing:2px;font-size:13px}
+header span{margin-left:auto;color:#bed1dc;letter-spacing:0;font-weight:500}
+h1{font-size:clamp(24px,6vw,32px);margin:14px 0 18px;line-height:1.15}
+label,small,footer,#info{display:block;color:#b6cbd6;font-size:14px}
+label{min-width:0;flex:1;margin-bottom:10px}
+input,select,button{display:block;background:#182f40;color:inherit;border:1px solid #395365;border-radius:12px;width:100%;min-width:0;min-height:48px;padding:8px;font:inherit;font-size:16px;margin-top:4px;color:#fff}
+input[type=date],input[type=time]{appearance:none;display:flex;justify-content:center;padding:5px}
+button{background:#75e5c7;color:#092c2b;font-weight:700;cursor:pointer}
+#now{flex:1;margin:0 0 10px;align-self:end}
+#info{margin:10px 0}
+article{border-top:1px solid #294052;padding:15px 0;align-items:baseline}
+b{background:#ffcc74;color:#2f2413;padding:3px 6px;border-radius:7px;min-width:40px;text-align:center;max-width:27%}
+strong{flex:1;min-width:0}
+time{font-variant-numeric:tabular-nums;font-weight:bold;font-size:19px;color:#81f3d9}
+footer{padding-top:24px}
+summary{padding:14px 0;cursor:pointer}
+</style>
+<header><svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 2h12M13 2v4M8 21l-5 6m15-6 5 6M5 25h16"/><rect x="3" y="6" width="20" height="16" rx="4"/><path d="M3 15h20M7 18h3m6 0h3"/></svg>TRAMVERSE<span>Offline · Sollzeiten</span></header>
+<h1 id="city"></h1>
+<label>Haltestelle suchen<input id="search" type="search" placeholder="Name eingeben" autocomplete="off"></label>
+<label>Abfahrt ab<select id="station"></select></label>
+<div class="row"><label style="flex:1.4">Datum<input type="date" id="day"></label><label>Ortszeit<input type="time" id="clock"></label></div>
+<div class="row"><label>Linie<select id="line"></select></label><button id="now">Jetzt</button></div>
+<div id="info" role="status"></div>
+<main></main><button hidden id="more" style="display:none">Weitere Abfahrten</button>
+<footer>Planzeiten für die nächsten 24 Stunden ab Auswahl. Keine Live-Daten.
+<details><summary>Quelle und Gültigkeit</summary><div id="source"></div></details></footer>
+<!--BLOCKS-->
+<script>
+'use strict';
+const data=/*INDEX*/;
+const $=id=>document.getElementById(id), main=document.querySelector('main'), m=data.meta;
+$('city').textContent=data.city;
+document.title=data.city+' · Tramverse';
+$('source').textContent=[m.publisher,...Object.values(m.operators),m.license||'Lizenz unbekannt',
+ m.license==='CC-BY-4.0'?'https://creativecommons.org/licenses/by/4.0/':'',m.source,
+ 'GTFS von Tramverse gefiltert und umgerechnet',m.valid_from+' bis '+m.valid_to,
+ 'Export '+m.exported_at.slice(0,10),data.omitted+' unvollständige Fahrten ausgelassen'].filter(Boolean).join(' · ');
+const days=data.dates.map(list=>new Set(list));
+let calls=[], results=[], shown=0;
+function search(){
+ const term=$('search').value.toLowerCase().trim(), old=$('station').value;
+ const options=[];
+ data.names.forEach((name,i)=>{if(name.toLowerCase().includes(term)) options.push(new Option(name,i))});
+ $('station').replaceChildren(...options);
+ if(options.some(o=>o.value===old)) $('station').value=old;
+ select();
+}
+function select(){
+ const id=$('station').value, previous=$('line').value;
+ calls=id===''?[]:JSON.parse($('s'+id).textContent);
+ const lines=[...new Set(calls.map(c=>data.destinations[c[2]][0]))].sort((a,b)=>a.localeCompare(b,'de',{numeric:true}));
+ $('line').replaceChildren(new Option('Alle',''),...lines.map(l=>new Option(l,l)));
+ if(lines.includes(previous)) $('line').value=previous;
+ update();
+}
+function now(){
+ const parts=new Intl.DateTimeFormat('sv-SE',{timeZone:m.timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+ const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+ $('day').value=[p.year,p.month,p.day].join('-');
+ $('clock').value=p.hour+':'+p.minute;
+ update();
+}
+function update(){
+ main.replaceChildren(); results=[]; shown=0; $('more').style.display='none';
+ const day=$('day').value, start=$('clock').valueAsNumber/1000, line=$('line').value;
+ if(!calls.length){$('info').textContent='Keine passende Haltestelle.';return}
+ if(!day||!Number.isFinite(start)){$('info').textContent='Datum und Uhrzeit auswählen.';return}
+ const base=Date.parse(day), cache=new Map();
+ for(const [seconds,service,dest,approx] of calls){
+   if(line && data.destinations[dest][0]!==line) continue;
+   const shift=Math.ceil((start-seconds)/86400);
+   if(!cache.has(shift)) cache.set(shift,new Date(base+shift*86400000).toISOString().slice(0,10));
+   if(days[service].has(cache.get(shift))) results.push([seconds+shift*86400,dest,approx]);
+ }
+ results.sort((a,b)=>a[0]-b[0]);
+ $('info').textContent=results.length?results.length+' Abfahrten · 24 h':
+ 'Keine Abfahrten im Zeitfenster. Fahrplan: '+m.valid_from+' – '+m.valid_to;
+ more();
+}
+function more(){
+ const limit=Math.min(results.length,shown+12);
+ for(;shown<limit;shown++){
+  const [seconds,dest,approx]=results[shown], [line,head,platform,pickup]=data.destinations[dest];
+  const row=document.createElement('article');
+  function add(tag,text,parent=row){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+  add('b',line);
+  const title=add('strong',head);
+  const note=[platform?'Steig '+platform:'',pickup==='2'?'Telefonisch anmelden':pickup==='3'?'Nach Absprache':pickup!=='0'?'Einstieg prüfen':'',approx?'ca.':'',seconds>=86400?'Folgetag':''].filter(Boolean);
+  if(note.length)add('small',note.join(' · '),title);
+  const iso=new Date(seconds*1000).toISOString();
+  add('time',iso.slice(11,seconds%60?19:16)); main.append(row);
+ }
+ $('more').style.display=shown<results.length?'block':'none';
+}
+$('more').hidden=false;
+$('more').onclick=more; $('now').onclick=now; $('search').oninput=search; $('station').onchange=select;
+for(const id of ['line','day','clock']) $(id).onchange=update;
+now(); search();
+</script>
+</html>
+

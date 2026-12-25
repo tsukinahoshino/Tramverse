@@ -110,6 +110,22 @@ func _run() -> void:
 
 	_app.pause()
 	var tick: int = _app._current.tick
+	_app.menu._show_board()
+	await process_frame
+	var board: Variant = _app.menu._center.find_child("DepartureBoard", true, false)
+	for index in 4:
+		board._load_city(index)
+		board._start = Time.get_unix_time_from_datetime_string("2026-12-28T08:00:00")
+		board._filter("Hauptbahnhof" if index == 0 or index == 3 else "Hbf")
+		_check(board._rows.size() > 8, "Offline-Abfahrten für Stadt %d" % index)
+		board._turn(1)
+		_check(board._page == 1, "Nächste Abfahrten")
+		board._shift(-1000 * 86400)
+		_check(Time.get_date_string_from_unix_time(board._start) == board._city.meta.valid_from, "Gültigkeitsgrenze")
+		board._filter("nicht vorhanden xyz")
+		_check(board._rows.is_empty(), "Keine falschen Suchergebnisse")
+	_app.menu.go_back()
+	_check(paused and not _app.menu._inner, "Zurück aus Fahrplan bleibt in Pause")
 	await create_timer(0.3).timeout
 	_check(paused and _app.menu.visible and _app._current.tick == tick, "Pause hält die Simulation an")
 	_app.settings.rail = &"snow"

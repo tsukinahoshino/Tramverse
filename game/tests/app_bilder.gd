@@ -1,12 +1,21 @@
 extends SceneTree
 ## Nimmt Bilder der laufenden App auf, zum Vergleichen und für die Dokumentation. Braucht ein Fenster und Vulkan.
 ##
-## godot --path game --resolution 1600x720 --script res://tests/app_bilder.gd -- <Zielordner> <Kurs> <Weg:Ansicht[:drehen:heben[:schiene]]> …
-## Beispiel: … -- /tmp/bilder frei/pt-ring-uhrzeigersinn 0:cab 345:chase:30:5 520:cab:0:0:rain
+## godot --path game --resolution 1600x720 --script res://tests/app_bilder.gd -- <Zielordner> <Auftrag> …
+##
+## Aufträge in Reihenfolge:
+##   menu:<Seite>                      Menüseite, z. B. menu:show_start oder menu:show_timetable
+##   frei:<Kurs oder Nummer>           freie Fahrt beginnen
+##   fahrplan:<Sekunde>                erste Fahrt der Linie 6 ab dieser Sekunde
+##   karriere:<Stufe>  depot  erkunden:<Sekunde>
+##   bild:<Name>:<Weg>:<Ansicht>[:drehen:heben]   bis zur Wegmarke fahren und aufnehmen
+##   befehl:<Funktion>:<Wert>          z. B. befehl:wiper:1, gilt ab dem nächsten bild
+##   wetter:<clear|cloudy|rain|snow|fog>  grafik:<0..3>  verkehr:<0|1>  warten:<Sekunden>  kamera:<Ost>:<Nord>:<Höhe>:<Azimut>:<Höhenwinkel>
 ## Ein einfacher Regler fährt die Bahn bis zur Wegmarke, das geht schneller als in Echtzeit.
 
 var _app: Node3D
 var _command := TvDriveCommand.new()
+var _out := ""
 
 
 func _initialize() -> void:
@@ -15,41 +24,125 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
+	_out = args[0]
+	DirAccess.make_dir_recursive_absolute(_out)
 	_app = load("res://app/main.tscn").instantiate()
 	root.add_child(_app)
-	while _app.menu.courses.is_empty():
+	while not (_app.menu.visible and _app.menu.day != ""):
 		await process_frame
-	await _app.start(args[1])
-	_app.set_physics_process(false)
-	var simulation: TvSimulationApi = _app.systems.simulation
-	simulation.set_auto_switches(true)
-	simulation.player_command(_command)
-	for token in args.slice(2):
+	_app.settings.weather = &"clear"
+	_app.settings.traffic = false
+	_app.settings.passengers = 1
+	_app.settings.daytime = 0
+	_app.settings.quality = TvSettings.default_quality()
+	for token in args.slice(1):
 		var part := token.split(":")
-		simulation.set_conditions(StringName(part[4]) if part.size() > 4 else &"dry", 0.3)
-		_drive(simulation, part[0].to_float())
-		_app._previous = simulation.snapshot()
-		simulation.tick()
-		_app._current = simulation.snapshot()
-		_app.systems.map.set_focus(_app._current.vehicles[0].front, 0.0)
-		while _app.systems.map.update(50000) > 0:
-			await process_frame
-		_app.set_view(StringName(part[1]))
-		if part.size() > 3:
-			_app.systems.rendering.steer_view(Vector2(part[2].to_float(), part[3].to_float()), 1.0, Vector3.ZERO)
-		for i in 8:
-			await process_frame
-		_app.hud._toast.visible = false
-		await RenderingServer.frame_post_draw
-		var path := args[0].path_join("%s-%s.png" % [part[0], part[1]])
-		root.get_texture().get_image().save_png(path)
-		print(path, " ", _app.systems.rendering.stats())
+		match part[0]:
+			"menu":
+				if not _app.menu.visible:
+					_app._to_start()
+				_app.menu.call(part[1])
+				await _settle(6)
+				await _shot("menu-%s" % part[1])
+			"frei":
+				var course: String = part[1]
+				if course.is_valid_int():
+					_app.systems.timetable.open_day(_app.menu.day)
+					course = _app.systems.timetable.free_courses()[course.to_int()]
+				await _begin(_app.menu.free_session(course))
+			"fahrplan":
+				_app.systems.timetable.open_day(_app.menu.day)
+				for trip in _app.systems.timetable.trips():
+					if trip.start_s >= part[1].to_int():
+						await _begin(_app.menu.trip_session(trip, _app.menu.day))
+						break
+			"karriere":
+				await _begin(_app.menu.career_session(TvMenu.CAREER[part[1].to_int()]))
+			"depot":
+				var session: Dictionary = _app.menu.free_session(_app.systems.timetable.free_courses()[0], &"depot")
+				session.merge({"traffic": false, "passengers": 0}, true)
+				await _begin(session)
+			"erkunden":
+				await _begin({"mode": &"explore", "course": "", "date": _app.menu.day, "second": part[1].to_int()})
+			"bild":
+				await _picture(part)
+			"wetter":
+				_app.settings.weather = StringName(part[1])
+				if _app.driving:
+					_app._apply_settings()
+			"grafik":
+				_app.settings.quality = part[1].to_int()
+				if _app.driving:
+					_app._apply_settings()
+			"verkehr":
+				_app.settings.traffic = part[1] == "1"
+			"zeit":
+				_app.settings.daytime = part[1].to_int()
+			"befehl":
+				_command.apply(StringName(part[1]), part[2].to_float())
+			"warten":
+				var until := Time.get_ticks_msec() + int(part[1].to_float() * 1000.0)
+				_app.set_physics_process(true)
+				while Time.get_ticks_msec() < until:
+					await process_frame
+				_app.set_physics_process(false)
+			"kamera":
+				_app.systems.rendering.look_from(part[1].to_float(), part[2].to_float(), part[3].to_float(), part[4].to_float(), part[5].to_float())
+				_app.systems.map.set_focus_point(part[1].to_float(), part[2].to_float())
+				while _app.systems.map.update(50000) > 0:
+					await process_frame
 	quit()
+
+
+func _settle(frames: int) -> void:
+	for i in frames:
+		await process_frame
+
+
+func _shot(name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var path := _out.path_join(name + ".png")
+	root.get_texture().get_image().save_png(path)
+	print(path, " ", _app.systems.rendering.stats() if _app.driving else {})
+
+
+func _begin(session: Dictionary) -> void:
+	if not _app.menu.visible:
+		_app._to_start()
+	await _app.start(session)
+	while not _app.driving:
+		await process_frame
+	_app.set_physics_process(false)
+	_command = TvDriveCommand.new()
+	if session.mode != &"explore":
+		_app.systems.simulation.set_auto_switches(true)
+		_app.systems.simulation.player_command(_command)
+
+
+func _picture(part: PackedStringArray) -> void:
+	var simulation: TvSimulationApi = _app.systems.simulation
+	_drive(simulation, part[2].to_float())
+	_app._previous = simulation.snapshot()
+	simulation.tick()
+	_app._current = simulation.snapshot()
+	if _app._current.player >= 0:
+		_app.systems.map.set_focus(_app._current.vehicles[_app._current.player].front, 0.0)
+	while _app.systems.map.update(50000) > 0:
+		await process_frame
+	if _app._current.player >= 0:
+		_app.set_view(StringName(part[3]))
+	if part.size() > 5:
+		_app.systems.rendering.steer_view(Vector2(part[4].to_float(), part[5].to_float()), 1.0, Vector3.ZERO)
+	await _settle(10)
+	_app.hud._toast.visible = false
+	await _shot(part[1])
 
 
 func _drive(simulation: TvSimulationApi, goal: float) -> void:
 	for i in 60 * 1500:
 		var picture := simulation.snapshot()
+		if picture.player < 0:
+			return
 		var now := picture.vehicles[picture.player]
 		var view := picture.guidance
 		if now.travelled_m >= goal:
@@ -57,6 +150,8 @@ func _drive(simulation: TvSimulationApi, goal: float) -> void:
 		var allowed := view.limit_kmh / 3.6
 		if view.next_limit_kmh > 0.0:
 			allowed = minf(allowed, sqrt((view.next_limit_kmh / 3.6) ** 2 + 1.6 * maxf(view.next_limit_m - 3.0, 0.0)))
+		if view.hold_m >= 0.0:
+			allowed = minf(allowed, sqrt(1.4 * maxf(view.hold_m - 2.0, 0.0)))
 		var gap := allowed - 0.3 - now.speed_mps
 		_command.drive = clampf(gap * 0.8, 0.0, 1.0)
 		_command.brake = clampf(-gap * 0.9, 0.0, 1.0)

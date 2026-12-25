@@ -2,11 +2,11 @@
 
 Originalgetreuer Straßenbahn-Simulator in Godot 4.8, zuerst für Android, später für Windows. Eine Stadt in einer Epoche ist ein herunterladbares Paket. Der Simulatorkern ändert sich dafür nicht.
 
-Dieser Stand ist Teil 3: ein fahrbarer Prototyp auf dem echten Gleisplan rund um den Hauptbahnhof von Brandenburg an der Havel. Fahrzeugmodell, Fassaden, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Auf einem echten Android-Gerät lief er noch nicht, nur als x86-Bau in einem virtuellen.
+Dieser Stand ist Teil 4 und 5: fahren nach Fahrplan oder frei auf dem echten Gleisplan rund um den Hauptbahnhof von Brandenburg an der Havel, mit KI-Bahnen, Fahrgästen, Wetter, Tageszeiten und Paket-Manager. Fahrzeugmodell, Gebäudehöhen, Fassaden, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Auf einem echten Gerät lief dieser Stand noch nicht.
 
 `game/project.godot` in Godot 4.8 öffnen und F5 drücken. Bibliotheken und Stadtpaket liegen bei.
 
-- `docs/prototyp.md`: Starten, Bedienen, was belegt ist, Prüfergebnisse, Grenzen
+- `docs/prototyp.md`: Starten, Spielmodi, Bedienen, Grafik, Pakete, was belegt ist, Prüfergebnisse, Grenzen
 - `docs/geoimport.md`: Geodaten einlesen
 - `docs/architektur.md`: Entscheidungen, Formate, Phasenplan
 - `AGENTS.md`: Rollen A bis H und Arbeitsregeln
@@ -22,11 +22,12 @@ Gebraucht werden Python ab 3.11 und Godot 4.8.
 
 ```sh
 pip install -r tools/requirements.txt
+python tools/fetch_gut.py
 python tools/tv.py validate packages-src/testfeld-synthetic
 python -m pytest tests
 ```
 
-Mit gesetztem `GODOT` baut der Testlauf zusätzlich Pakete, fährt beide Ringe in der Engine und bedient die ganze App ohne Fenster:
+Mit gesetztem `GODOT` baut der Testlauf zusätzlich Pakete, fährt beide Ringe in der Engine, lässt die GUT-Tests laufen, spielt den Paket-Manager gegen einen Testserver durch und bedient die ganze App ohne Fenster:
 
 ```sh
 GODOT=/pfad/zu/godot python -m pytest tests

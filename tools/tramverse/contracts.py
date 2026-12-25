@@ -13,9 +13,11 @@ VERSION = (CONTRACTS / "VERSION").read_text().strip()
 SCHEMA_BY_FORMAT = {
     "tramverse.package-source": "package-source", "tramverse.package-manifest": "package-manifest", "tramverse.provenance": "provenance",
     "tramverse.track-graph": "track-graph", "tramverse.signals": "signals", "tramverse.timetable": "timetable", "tramverse.city": "city",
-    "tramverse.vehicle": "vehicle", "tramverse.cab": "cab", "tramverse.signal-catalog": "signal-catalog",
+    "tramverse.vehicle": "vehicle", "tramverse.cab": "cab", "tramverse.signal-catalog": "signal-catalog", "tramverse.roads": "roads",
 }
 PACKAGE_FILES = {"package": "package.json", "track": "track.json", "signals": "signals.json", "timetable": "timetable.json", "city": "city.json"}
+# Dürfen fehlen, dann hat das Paket diesen Teil nicht.
+OPTIONAL_FILES = {"roads": "roads.json"}
 
 
 class Finding(NamedTuple):
@@ -119,6 +121,10 @@ def load_source(folder):
             continue
         data[key] = read_json(path)
         found += schema_findings(data[key], path.name)
+    for key, name in OPTIONAL_FILES.items():
+        if (folder / name).is_file():
+            data[key] = read_json(folder / name)
+            found += schema_findings(data[key], name)
     for key in ("vehicles", "cabs"):
         for path in sorted((folder / key).glob("*.json")):
             item = read_json(path)

@@ -3,38 +3,64 @@ extends RefCounted
 ## Einstellungen des Spielers, bleiben zwischen den Starts erhalten.
 
 const PATH := "user://einstellungen.cfg"
+const WEATHERS: Array[StringName] = [&"clear", &"cloudy", &"rain", &"snow", &"fog"]
+const QUALITIES := 4
 
-var rail := &"dry"
-var load_share := 0.3
+var weather := &"clear"
+## Uhrzeit für Fahrten ohne Fahrplan: 0 Tag, 1 Dämmerung, 2 Nacht.
+var daytime := 0
+## KI-Straßenbahnen und Straßenverkehr.
+var traffic := true
+## Fahrgäste: 0 keine, 1 normal, 2 viele.
+var passengers := 1
 var auto_switches := false
 var control_scale := 1.0
 var lever_left := false
-var quality := 1
+## 0 niedrig, 1 mittel, 2 hoch, 3 ultra.
+var quality := default_quality()
 var sound := true
+## Gewähltes Stadtpaket, leer für das erste vorhandene.
+var package := ""
+## Adresse des Paketverzeichnisses für Downloads, leer ohne Downloads.
+var catalog_url := ""
+
+
+static func default_quality() -> int:
+	return 1 if OS.has_feature("mobile") else 2
 
 
 func load_file() -> void:
 	var file := ConfigFile.new()
 	if file.load(PATH) != OK:
 		return
-	rail = StringName(file.get_value("fahrt", "schienen", rail))
-	load_share = clampf(file.get_value("fahrt", "beladung", load_share), 0.0, 1.0)
+	weather = StringName(file.get_value("fahrt", "wetter", weather))
+	if not WEATHERS.has(weather):
+		weather = &"clear"
+	daytime = clampi(file.get_value("fahrt", "uhrzeit", daytime), 0, 2)
+	traffic = file.get_value("fahrt", "verkehr", traffic)
+	passengers = clampi(file.get_value("fahrt", "fahrgaeste", passengers), 0, 2)
 	auto_switches = file.get_value("fahrt", "weichen_automatisch", auto_switches)
 	control_scale = clampf(file.get_value("anzeige", "groesse", control_scale), 0.7, 1.4)
 	lever_left = file.get_value("anzeige", "hebel_links", lever_left)
-	quality = clampi(file.get_value("anzeige", "grafik", quality), 0, 2)
+	quality = clampi(file.get_value("anzeige", "grafik", quality), 0, QUALITIES - 1)
 	sound = file.get_value("anzeige", "ton", sound)
+	package = file.get_value("pakete", "aktiv", package)
+	catalog_url = file.get_value("pakete", "verzeichnis", catalog_url)
 
 
 func save_file() -> void:
 	var file := ConfigFile.new()
-	file.set_value("fahrt", "schienen", String(rail))
-	file.set_value("fahrt", "beladung", load_share)
+	file.set_value("fahrt", "wetter", String(weather))
+	file.set_value("fahrt", "uhrzeit", daytime)
+	file.set_value("fahrt", "verkehr", traffic)
+	file.set_value("fahrt", "fahrgaeste", passengers)
 	file.set_value("fahrt", "weichen_automatisch", auto_switches)
 	file.set_value("anzeige", "groesse", control_scale)
 	file.set_value("anzeige", "hebel_links", lever_left)
 	file.set_value("anzeige", "grafik", quality)
 	file.set_value("anzeige", "ton", sound)
+	file.set_value("pakete", "aktiv", package)
+	file.set_value("pakete", "verzeichnis", catalog_url)
 	file.save(PATH)
 
 

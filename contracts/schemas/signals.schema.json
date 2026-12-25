@@ -71,6 +71,9 @@
           "oneOf": [
             { "type": "object", "required": [ "mode", "release_delay_s" ], "additionalProperties": false,
               "properties": { "mode": { "const": "on_request" }, "release_delay_s": { "type": "number", "minimum": 0 } } },
+            { "type": "object", "required": [ "mode", "min_green_s", "amber_s", "clearance_s" ], "additionalProperties": false,
+              "description": "Vorrangschaltung ab 1.2.0: Der Querverkehr hat Grün, bis sich eine Bahn anmeldet. Nach min_green_s Grün, amber_s Gelb und clearance_s Räumzeit bekommt die Bahn Fahrt, bis sie sich abgemeldet hat.",
+              "properties": { "mode": { "const": "priority" }, "min_green_s": { "type": "number", "minimum": 0 }, "amber_s": { "type": "number", "exclusiveMinimum": 0 }, "clearance_s": { "type": "number", "minimum": 0 } } },
             { "type": "object", "required": [ "mode", "phases" ], "additionalProperties": false,
               "properties": { "mode": { "const": "fixed_cycle" },
                 "phases": { "type": "array", "minItems": 2, "items": { "type": "object", "required": [ "duration_s", "aspects" ], "additionalProperties": false,

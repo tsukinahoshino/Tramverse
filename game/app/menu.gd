@@ -1,26 +1,55 @@
 class_name TvMenu
 extends CanvasLayer
-## Startmenü, Pausemenü, Einstellungen, Hinweise und Lizenzen.
+## Startmenü mit allen Spielmodi, Pausemenü, Fahrtabschluss, Einstellungen, Stadtpakete, Hinweise und Lizenzen.
+## Jede Fahrt wird als Sitzung beschrieben: mode, course, date, second und je nach Modus trip, level, traffic oder passengers.
 
-signal start_pressed(course: String)
+signal start_pressed(session: Dictionary)
 signal resume_pressed
 signal restart_pressed
 signal quit_pressed
 signal settings_changed
 signal view_pressed
 
-const RAILS := [&"dry", &"rain", &"snow"]
-const NOTICE := "Prototyp. Gleislage, Weichen und Haltestellen folgen OpenStreetMap, Boden und Grundrisse amtlichen Karten. Fahrzeug, Fahrerstand, Fassaden, Gebäudehöhen, Fahrdraht, Töne, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Höhen fehlen, das Gelände ist eben. Signale fehlen, weil ihre Standorte nicht belegt sind."
+const PackagePage := preload("res://app/package_page.gd")
+
+const NOTICE := "Prototyp. Gleislage, Weichen und Haltestellen folgen OpenStreetMap, Boden und Grundrisse amtlichen Karten. Fahrzeug, Fahrerstand, Fassaden, Gebäudehöhen, Fahrdraht, Straßenverlauf, Verkehr, Töne, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Höhen fehlen, das Gelände ist eben. Signalstandorte sind nicht belegt, deshalb gibt es keine sichtbaren Signale; die Sicherung läuft unsichtbar mit. Fahrzeiten der Linie 6 (Mo–Fr) aus den Tabellen der VBBr, die Umläufe sind daraus abgeleitet."
+const WEATHER_NAMES := ["Klar", "Wolken", "Regen", "Schnee", "Nebel"]
+const PASSENGER_NAMES := ["Keine", "Normal", "Viele"]
+const QUALITY_NAMES := ["Niedrig", "Mittel", "Hoch", "Ultra"]
+const WEEKDAYS := ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]
+## Dienste der Karriere. Uhrzeit, Richtung und Bedingungen sind Spielinhalt, keine Dienstpläne des Betriebs.
+## at: die erste Fahrt ab dieser Sekunde, way: Fahrtrichtung in alphabetischer Folge der Ziele.
+const CAREER: Array[Dictionary] = [
+	{"id": "einweisung", "title": "Einweisung", "text": "Eine Fahrt am Vormittag bei klarer Sicht, ohne andere Bahnen.", "at": 36000, "way": 0, "weather": &"clear", "traffic": false, "passengers": 1},
+	{"id": "berufsverkehr", "title": "Berufsverkehr", "text": "Frühspitze mit vielen Fahrgästen und Gegenverkehr.", "at": 25200, "way": 1, "weather": &"cloudy", "traffic": true, "passengers": 2},
+	{"id": "regentag", "title": "Regentag", "text": "Nasse Schienen, längere Bremswege, Sander bereit halten.", "at": 50400, "way": 0, "weather": &"rain", "traffic": true, "passengers": 1},
+	{"id": "nebelabend", "title": "Nebelabend", "text": "Sichtweite unter 100 m: auf Sicht fahren.", "at": 61200, "way": 1, "weather": &"fog", "traffic": true, "passengers": 1},
+	{"id": "winterfrueh", "title": "Wintermorgen", "text": "Schnee auf den Schienen, die erste Fahrt vor Tagesanbruch.", "at": 0, "way": 0, "weather": &"snow", "traffic": true, "passengers": 1}]
+const OWN_SCROLL := &"own_scroll"
+## Ab so vielen Punkten ist der nächste Dienst frei.
+const CAREER_PASS := 60
 
 var settings: TvSettings
-var courses: Array[Array] = []
+var timetable: TvTimetableApi
+## Betriebstage mit Fahrplan und der für Fahrten ohne Wahl.
+var days := PackedStringArray()
+var day := ""
+var dusk_s := 16 * 3600
 var package := {}
+var packages: TvPackageApi
 var licenses := ""
+## Dienst der Karriere -> bester Punktestand.
+var scores := {}
 var _shade := ColorRect.new()
 var _center := MarginContainer.new()
-var _course := 0
 var _paused := false
 var _inner := false
+var _free_course := 0
+var _tt_day := ""
+var _tt_way := ""
+var _tt_course := ""
+var _tt_trip := &""
+var _level := 0
 
 
 func _init() -> void:
@@ -35,7 +64,7 @@ func _ready() -> void:
 	_center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_center.theme = TvLook.theme()
 	for side: String in ["left", "right", "top", "bottom"]:
-		_center.add_theme_constant_override("margin_" + side, 26)
+		_center.add_theme_constant_override("margin_" + side, 22)
 	add_child(_center)
 
 
@@ -46,14 +75,20 @@ func _page(title: String, subtitle: String, columns: Array[Control]) -> void:
 	var panel := PanelContainer.new()
 	var body := VBoxContainer.new()
 	panel.add_child(body)
-	body.add_child(TvLook.label(title, 34))
+	body.add_child(TvLook.label(title, 30))
 	if subtitle != "":
-		body.add_child(TvLook.label(subtitle, 19, TvLook.SOFT))
+		body.add_child(TvLook.label(subtitle, 17, TvLook.SOFT))
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	row.add_theme_constant_override("separation", 26)
+	row.add_theme_constant_override("separation", 22)
 	body.add_child(row)
 	for column in columns:
+		# Spalten mit eigenem Rollbereich füllen die Höhe selbst.
+		if column.has_meta(OWN_SCROLL):
+			column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			column.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			row.add_child(column)
+			continue
 		var scroll := ScrollContainer.new()
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -73,16 +108,355 @@ func _column(parts: Array) -> VBoxContainer:
 	return made
 
 
-func _conditions() -> Array:
-	return [
-		TvLook.label("Schienen", 18, TvLook.SOFT),
-		TvLook.choice(["Trocken", "Regen", "Schnee"], RAILS.find(settings.rail), func(i: int) -> void: _change(func() -> void: settings.rail = RAILS[i])),
-		TvLook.label("Beladung", 18, TvLook.SOFT),
-		TvLook.choice(["Leer", "Mittel", "Voll"], 0 if settings.load_share < 0.2 else 1 if settings.load_share < 0.7 else 2, func(i: int) -> void: _change(func() -> void: settings.load_share = [0.0, 0.3, 1.0][i])),
-		TvLook.label("Weichen", 18, TvLook.SOFT),
-		TvLook.choice(["Von Hand", "Nach Fahrweg"], int(settings.auto_switches), func(i: int) -> void: _change(func() -> void: settings.auto_switches = i == 1)),
-	]
+func _heading(content: String) -> Label:
+	return TvLook.label(content, 17, TvLook.SOFT)
 
+
+func _note(content: String) -> Label:
+	return TvLook.label(content, 16, TvLook.SOFT)
+
+
+## Seite eines Spielmodus mit „Zurück“ als letztem Knopf der ersten Spalte. Eine Spalte ist eine Liste oder ein
+## fertiges Control.
+func _mode_page(title: String, subtitle: String, columns: Array) -> void:
+	if columns[0] is Array:
+		columns[0].append(TvLook.button("Zurück", show_start))
+	else:
+		columns[0].add_child(TvLook.button("Zurück", show_start))
+	var made: Array[Control] = []
+	for column: Variant in columns:
+		made.append(_column(column) if column is Array else column)
+	_shade.color.a = 1.0
+	_page(title, subtitle, made)
+	_inner = true
+
+
+func show_start() -> void:
+	_paused = false
+	_shade.color.a = 1.0
+	var modes := func(entries: Array) -> VBoxContainer:
+		var made := VBoxContainer.new()
+		for entry: Array in entries:
+			var button := TvLook.button("%s\n%s" % [entry[0], entry[1]], entry[2], entry.size() > 3)
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.add_theme_font_size_override("font_size", 18)
+			button.custom_minimum_size = Vector2(0, 66)
+			made.add_child(button)
+		return made
+	var first: VBoxContainer = modes.call([["Freie Fahrt", "Ohne Zeiten, wann und wie du willst", show_free, true], ["Abfahrtstafeln", "Vier Städte offline", _show_board], ["Fahrplan", "Linie und Kurs nach Zeit", show_timetable],
+		["Karriere", "Dienste mit Punkten", show_career], ["Historisch", "Frühere Netze", show_historic]])
+	var second: VBoxContainer = modes.call([["Betriebshof", "Abfahrtkontrolle am Fahrzeug", show_depot], ["Arbeitswagen", "Noch nicht spielbar", show_works],
+		["Erkundung", "Freie Kamera über der Stadt", show_explore], ["Stadtpakete", "Laden, prüfen, entfernen", show_packages]])
+	var third := _column([TvLook.button("Einstellungen", _show_settings), TvLook.button("Hinweise und Lizenzen", _show_info), _note(NOTICE)])
+	_page("Tramverse", package.get("title", ""), [first, second, third])
+
+
+func _clock(second: int) -> String:
+	@warning_ignore("integer_division")
+	var minutes := second / 60 % 1440
+	@warning_ignore("integer_division")
+	return "%02d:%02d" % [minutes / 60, minutes % 60]
+
+
+func _date(date: String) -> String:
+	if date.length() < 10:
+		return date
+	var weekday: int = Time.get_datetime_dict_from_datetime_string(date, true).weekday
+	return "%s, %s.%s.%s" % [WEEKDAYS[weekday], date.substr(8, 2), date.substr(5, 2), date.substr(0, 4)]
+
+
+## Sekunde des Betriebstags zur gewählten Tageszeit.
+func start_second() -> int:
+	return [39600, dusk_s, 79200][settings.daytime]
+
+
+func _change(action: Callable) -> void:
+	action.call()
+	settings.save_file()
+	settings_changed.emit()
+
+
+## Bedingungen einer Fahrt. daytime und traffic schalten die passenden Felder ein.
+func _conditions(daytime: bool, traffic: bool, switches: bool, weather := true) -> Array:
+	var out := []
+	if weather:
+		out += [_heading("Wetter"), TvLook.choice(WEATHER_NAMES, TvSettings.WEATHERS.find(settings.weather), func(i: int) -> void: _change(func() -> void: settings.weather = TvSettings.WEATHERS[i]), 3)]
+	if daytime:
+		out += [_heading("Tageszeit"), TvLook.choice(["Tag", "Dämmerung", "Nacht"], settings.daytime, func(i: int) -> void: _change(func() -> void: settings.daytime = i))]
+	if traffic:
+		out += [_heading("KI-Bahnen und Straßenverkehr"), TvLook.choice(["Aus", "An"], int(settings.traffic), func(i: int) -> void: _change(func() -> void: settings.traffic = i == 1)),
+			_heading("Fahrgäste"), TvLook.choice(PASSENGER_NAMES, settings.passengers, func(i: int) -> void: _change(func() -> void: settings.passengers = i))]
+	if switches:
+		out += [_heading("Weichen"), TvLook.choice(["Von Hand", "Nach Fahrweg"], int(settings.auto_switches), func(i: int) -> void: _change(func() -> void: settings.auto_switches = i == 1))]
+	return out
+
+
+# --- Sitzungen ---------------------------------------------------------------------------------------------------------
+
+func free_session(course: String, mode := &"free") -> Dictionary:
+	return {"mode": mode, "course": course, "date": day, "second": start_second()}
+
+
+func trip_session(trip: TvTrip, date: String, mode := &"timetable") -> Dictionary:
+	return {"mode": mode, "course": String(trip.course_id), "trip": trip.trip_id, "date": date, "second": maxi(0, trip.start_s - 60)}
+
+
+## Leer, wenn am Bezugstag keine passende Fahrt fährt.
+func career_session(level: Dictionary) -> Dictionary:
+	timetable.open_day(day)
+	var trips := timetable.trips()
+	var ways := _destinations(trips)
+	if ways.is_empty():
+		return {}
+	var way: String = ways[int(level.way) % ways.size()]
+	for trip in trips:
+		if trip.destination == way and trip.start_s >= level.at:
+			var session := trip_session(trip, day, &"career")
+			session.merge({"level": level.id, "weather": level.weather, "traffic": level.traffic, "passengers": level.passengers}, true)
+			return session
+	return {}
+
+
+static func _destinations(trips: Array[TvTrip]) -> PackedStringArray:
+	var out := PackedStringArray()
+	for trip in trips:
+		if not out.has(trip.destination):
+			out.append(trip.destination)
+	out.sort()
+	return out
+
+
+# --- Modi ----------------------------------------------------------------------------------------------------------------
+
+func show_free() -> void:
+	var courses := timetable.free_courses()
+	var routes := VBoxContainer.new()
+	var group := ButtonGroup.new()
+	_free_course = clampi(_free_course, 0, maxi(courses.size() - 1, 0))
+	timetable.open_day(day)
+	for i in courses.size():
+		var trip := timetable.trip(StringName(courses[i]))
+		var made := TvLook.button("%s → %s" % [trip.names[0], trip.destination] if trip and trip.names.size() > 1 else timetable.course_title(courses[i]), func() -> void: _free_course = i)
+		made.toggle_mode = true
+		made.button_group = group
+		made.button_pressed = i == _free_course
+		made.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		made.add_theme_font_size_override("font_size", 18)
+		made.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		routes.add_child(made)
+	_mode_page("Freie Fahrt", "Kein Fahrplan. Betriebstag für den Verkehr: %s" % _date(day),
+		[[_heading("Fahrweg"), routes, TvLook.button("Losfahren", func() -> void: start_pressed.emit(free_session(courses[_free_course])), true)],
+		_conditions(true, true, true)])
+
+
+func show_timetable() -> void:
+	if _tt_day == "" or not days.has(_tt_day):
+		_tt_day = day
+	timetable.open_day(_tt_day)
+	var trips := timetable.trips()
+	if trips.is_empty():
+		_mode_page("Fahrplan", _date(_tt_day), [[_note("Für diesen Tag enthält das Paket keinen Fahrplan.")]])
+		return
+	var ways := _destinations(trips)
+	if not ways.has(_tt_way):
+		_tt_way = ways[0]
+	var courses := PackedStringArray([""])
+	for trip in trips:
+		if trip.destination == _tt_way and not courses.has(String(trip.course_id)):
+			courses.append(String(trip.course_id))
+	courses.sort()
+	if not courses.has(_tt_course):
+		_tt_course = ""
+	var shown: Array[TvTrip] = []
+	for trip in trips:
+		if trip.destination == _tt_way and (_tt_course == "" or String(trip.course_id) == _tt_course):
+			shown.append(trip)
+	var chosen: TvTrip = null
+	for trip in shown:
+		if trip.trip_id == _tt_trip:
+			chosen = trip
+	if chosen == null:
+		# Vorgabe: die nächste Fahrt ab der jetzigen Uhrzeit, sonst die erste.
+		var now := Time.get_time_dict_from_system()
+		var second: int = now.hour * 3600 + now.minute * 60
+		chosen = shown[0]
+		for trip in shown:
+			if trip.start_s >= second:
+				chosen = trip
+				break
+	_tt_trip = chosen.trip_id
+
+	var steps := HBoxContainer.new()
+	var at := days.find(_tt_day)
+	for step: Array in [["‹", -1], ["", 0], ["›", 1]]:
+		if step[1] == 0:
+			var label := TvLook.label(_date(_tt_day), 19)
+			label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			steps.add_child(label)
+		else:
+			var button := TvLook.button(step[0], func() -> void:
+				_tt_day = days[clampi(at + step[1], 0, days.size() - 1)]
+				_tt_trip = &""
+				show_timetable())
+			button.custom_minimum_size = Vector2(56, 48)
+			button.disabled = at + step[1] < 0 or at + step[1] >= days.size()
+			steps.add_child(button)
+	var line := trips[0].line
+	var choice := TvLook.choice(Array(ways).map(func(w: String) -> String: return "→ " + w), ways.find(_tt_way), func(i: int) -> void:
+		_tt_way = ways[i]
+		_tt_trip = &""
+		show_timetable())
+	for button: Button in choice.get_children():
+		button.add_theme_font_size_override("font_size", 16)
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		button.custom_minimum_size = Vector2(0, 48)
+	var course_choice := OptionButton.new()
+	for course in courses:
+		course_choice.add_item("Alle Kurse" if course == "" else timetable.course_title(course))
+	course_choice.selected = courses.find(_tt_course)
+	course_choice.custom_minimum_size = Vector2(0, 48)
+	course_choice.item_selected.connect(func(i: int) -> void:
+		_tt_course = courses[i]
+		_tt_trip = &""
+		show_timetable())
+
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var group := ButtonGroup.new()
+	var pressed: Button = null
+	for trip in shown:
+		var made := TvLook.button("%s · %s" % [_clock(trip.start_s), timetable.course_title(trip.course_id)], func() -> void:
+			_tt_trip = trip.trip_id
+			show_timetable())
+		made.toggle_mode = true
+		made.button_group = group
+		made.button_pressed = trip.trip_id == _tt_trip
+		made.custom_minimum_size = Vector2(0, 46)
+		made.add_theme_font_size_override("font_size", 18)
+		if made.button_pressed:
+			pressed = made
+		list.add_child(made)
+
+	var stops: Array = [_heading("Fahrplan: %s → %s" % [chosen.names[0], chosen.destination])]
+	for i in chosen.names.size():
+		var time := chosen.departures[i] if i < chosen.names.size() - 1 else chosen.arrivals[i]
+		stops.append(TvLook.label("%s  %s" % [_clock(time), chosen.names[i]], 17))
+	for trip in trips:
+		if trip.course_id == chosen.course_id and trip.start_s >= chosen.end_s:
+			stops.append(_note("Danach %s nach %s" % [_clock(trip.start_s), trip.destination]))
+			break
+	stops.append(TvLook.button("Dienst beginnen", func() -> void: start_pressed.emit(trip_session(chosen, _tt_day)), true))
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	var picker := _column([steps, choice, course_choice, scroll])
+	picker.set_meta(OWN_SCROLL, true)
+	_mode_page("Fahrplan – Linie %s" % line, "Zeiten aus den Tabellen der VBBr. Kurse sind daraus abgeleitet, Fahrzeug und Umläufe nicht belegt.",
+		[picker, stops, _conditions(false, true, true)])
+	if pressed:
+		_reveal(scroll, pressed)
+
+
+## Rollt die gewählte Fahrt in die Mitte, sobald die Liste ihre Größe hat.
+func _reveal(scroll: ScrollContainer, button: Button) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if is_instance_valid(button) and is_instance_valid(scroll):
+		scroll.scroll_vertical = int(button.position.y - (scroll.size.y - button.size.y) / 2.0)
+
+
+## Stufe ist offen, wenn die vorige genug Punkte hat.
+func _open_level(i: int) -> bool:
+	return i == 0 or int(scores.get(CAREER[i - 1].id, -1)) >= CAREER_PASS
+
+
+func show_career() -> void:
+	var list := VBoxContainer.new()
+	var group := ButtonGroup.new()
+	while _level > 0 and not _open_level(_level):
+		_level -= 1
+	for i in CAREER.size():
+		var level: Dictionary = CAREER[i]
+		var state := "Bestwert %d" % scores[level.id] if scores.has(level.id) else ("offen" if _open_level(i) else "gesperrt")
+		var made := TvLook.button("%d. %s · %s" % [i + 1, level.title, state], func() -> void:
+			_level = i
+			show_career())
+		made.toggle_mode = true
+		made.button_group = group
+		made.button_pressed = i == _level
+		made.disabled = not _open_level(i)
+		made.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		made.add_theme_font_size_override("font_size", 18)
+		list.add_child(made)
+	var level: Dictionary = CAREER[_level]
+	var session := career_session(level)
+	var details: Array = [TvLook.label(level.title, 24), TvLook.label(level.text, 18)]
+	if session.is_empty():
+		details.append(_note("Am Bezugstag fährt dafür keine passende Fahrt."))
+	else:
+		var trip := timetable.trip(session.trip)
+		details.append(_note("%s, Linie %s um %s: %s → %s\nWetter: %s · Fahrgäste: %s · Verkehr: %s" % [_date(day), trip.line, _clock(trip.start_s), trip.names[0], trip.destination,
+			WEATHER_NAMES[TvSettings.WEATHERS.find(level.weather)], PASSENGER_NAMES[level.passengers], "an" if level.traffic else "aus"]))
+		details.append(TvLook.button("Dienst beginnen", func() -> void: start_pressed.emit(session), true))
+	details.append(_note("Ab %d Punkten ist der nächste Dienst offen. Punkte und Bedingungen sind Spielregeln, keine Dienstvorschrift." % CAREER_PASS))
+	_mode_page("Karriere", "Dienste nach echten Fahrzeiten der Linie 6", [[list], details])
+
+
+func show_historic() -> void:
+	var found: Array = []
+	for entry in packages.installed():
+		# Ein erfundenes Testfeld ist keine historische Epoche.
+		if entry.epoch != "heute" and not entry.fictional:
+			found.append(entry)
+	var parts: Array = [TvLook.label("Ein Stadtpaket ist genau eine Stadt in genau einer Epoche. Alte und heutige Strecken und Fahrzeuge werden nie gemischt.", 19)]
+	if found.is_empty():
+		parts.append(TvLook.label("Ein historisches Paket ist noch nicht vorhanden.", 21))
+		parts.append(_note("Es braucht belegte Gleise, Haltestellen, Signale und Fahrzeuge zu einem Stichtag. Nichts davon wird erfunden oder aus dem heutigen Netz abgeleitet. Liegt ein geprüftes Paket vor, lässt es sich unter „Stadtpakete“ laden und wählen."))
+	else:
+		for entry: Dictionary in found:
+			parts.append(TvLook.label("%s (%s)" % [entry.title, entry.epoch], 21))
+		parts.append(_note("Ausgewählt wird unter „Stadtpakete“; danach die App neu starten."))
+	_mode_page("Historisch", "", [parts])
+
+
+func show_depot() -> void:
+	var courses := timetable.free_courses()
+	timetable.open_day(day)
+	_mode_page("Betriebshof", "Abfahrtkontrolle am Fahrzeug",
+		[[TvLook.label("Vor dem Dienst werden Licht, Klingel, Blinker, Sander, Türen, Bremse und Stromabnehmer geprüft, zuletzt eine kurze Probefahrt.", 19),
+			_note("Ein Betriebshof ist im Stadtpaket nicht abgebildet. Die Kontrolle läuft am Startpunkt eines Fahrwegs. Die Liste ist eine Spielregel."),
+			TvLook.button("Kontrolle beginnen", func() -> void:
+				var session := free_session(courses[0], &"depot")
+				session.merge({"traffic": false, "passengers": 0}, true)
+				start_pressed.emit(session), true)],
+		_conditions(true, false, false)])
+
+
+func show_works() -> void:
+	_mode_page("Arbeitswagen", "Noch nicht spielbar",
+		[[TvLook.label("Für Schienenschleif-, Turm- und Schneefahrzeuge in Brandenburg an der Havel liegen keine belegten Daten vor.", 19),
+			_note("Ein erfundener Arbeitswagen würde als Original erscheinen. Er kommt erst, wenn Fahrzeug und Einsatz belegt sind oder ein eigenes, als erfunden gekennzeichnetes Testpaket ihn enthält.")]])
+
+
+func show_explore() -> void:
+	_mode_page("Erkundung", "Freie Kamera über der Stadt",
+		[[TvLook.label("Die Bahnen nach Fahrplan, Straßenverkehr und Fahrgäste laufen weiter, ohne dass du ein Fahrzeug führst.", 19),
+			_note("Ziehen dreht den Blick. Mausrad oder zwei Finger bewegen die Kamera vor, zurück und seitwärts."),
+			TvLook.button("Erkunden", func() -> void: start_pressed.emit({"mode": &"explore", "course": "", "date": day, "second": start_second()}), true)],
+		_conditions(true, true, false)])
+
+
+func show_packages() -> void:
+	var page := PackagePage.new()
+	page.build(packages, settings, package.get("package_id", ""))
+	_shade.color.a = 1.0
+	_page("Stadtpakete", "Heruntergeladene Pakete laufen ohne Netz und ohne Konto.", [page, _column([page.sidebar, TvLook.button("Zurück", show_start)])])
+	_inner = true
+
+
+# --- Pause, Abschluss, Einstellungen --------------------------------------------------------------------------------------
 
 func _display() -> Array:
 	var size := HSlider.new()
@@ -93,59 +467,61 @@ func _display() -> Array:
 	size.custom_minimum_size = Vector2(0, 44)
 	size.value_changed.connect(func(value: float) -> void: _change(func() -> void: settings.control_scale = value))
 	return [
-		TvLook.label("Größe der Bedienflächen", 18, TvLook.SOFT), size,
-		TvLook.label("Fahrhebel", 18, TvLook.SOFT),
+		_heading("Größe der Bedienflächen"), size,
+		_heading("Fahrhebel"),
 		TvLook.choice(["Links", "Rechts"], 0 if settings.lever_left else 1, func(i: int) -> void: _change(func() -> void: settings.lever_left = i == 0)),
-		TvLook.label("Grafik", 18, TvLook.SOFT),
-		TvLook.choice(["Sparsam", "Mittel", "Hoch"], settings.quality, func(i: int) -> void: _change(func() -> void: settings.quality = i)),
-		TvLook.label("Ton", 18, TvLook.SOFT),
+		_heading("Grafik"),
+		TvLook.choice(QUALITY_NAMES, settings.quality, func(i: int) -> void: _change(func() -> void: settings.quality = i), 2),
+		_heading("Ton"),
 		TvLook.choice(["Aus", "An"], int(settings.sound), func(i: int) -> void: _change(func() -> void: settings.sound = i == 1)),
 	]
 
 
-func _change(action: Callable) -> void:
-	action.call()
-	settings.save_file()
-	settings_changed.emit()
-
-
-func show_start() -> void:
-	_paused = false
-	_shade.color.a = 1.0
-	var names := courses.map(func(c: Array) -> String: return c[1])
-	var routes := VBoxContainer.new()
-	var group := ButtonGroup.new()
-	for i in names.size():
-		var made := TvLook.button(names[i], func() -> void: _course = i)
-		made.toggle_mode = true
-		made.button_group = group
-		made.button_pressed = i == _course
-		made.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		routes.add_child(made)
-	var left: Array = [TvLook.label("Fahrweg (freie Fahrt, kein Fahrplan)", 18, TvLook.SOFT), routes]
-	left.append_array([TvLook.button("Losfahren", func() -> void: start_pressed.emit(courses[_course][0]), true),
-		TvLook.button("Einstellungen", _show_settings), TvLook.button("Hinweise und Lizenzen", _show_info)])
-	left.append(TvLook.label(NOTICE, 16, TvLook.SOFT))
-	_page("Tramverse", package.get("title", ""), [_column(left), _column([TvLook.button("Fahrpläne", _show_board)] + _conditions())])
-
-
-func show_pause() -> void:
+func show_pause(mode := &"free") -> void:
 	_paused = true
 	_shade.color.a = 0.62
-	var left: Array = [TvLook.button("Weiter", func() -> void: resume_pressed.emit(), true), TvLook.button("Kamera wechseln", func() -> void: view_pressed.emit()),
-		TvLook.button("Fahrt neu beginnen", func() -> void: restart_pressed.emit()), TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()),
-		TvLook.button("Hinweise und Lizenzen", _show_info)]
-	left.insert(2, TvLook.button("Fahrpläne", _show_board))
-	_page("Pause", package.get("title", ""), [_column(left), _column(_conditions()), _column(_display())])
+	var left: Array = [TvLook.button("Weiter", func() -> void: resume_pressed.emit(), true)]
+	if mode != &"explore":
+		left.append(TvLook.button("Kamera wechseln", func() -> void: view_pressed.emit()))
+	left.append_array([TvLook.button("Neu beginnen", func() -> void: restart_pressed.emit()), TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()),
+		TvLook.button("Hinweise und Lizenzen", _show_info)])
+	# Im Karrieredienst gehört das Wetter zum Dienst und lässt sich nicht ändern.
+	var middle := _conditions(false, false, mode != &"explore", mode != &"career")
+	_page("Pause", package.get("title", ""), [_column(left), _column(middle), _column(_display())])
 
 
-func _show_board() -> void:
-	var board := preload("res://app/board.gd").new()
-	board.name = "DepartureBoard"
-	_page("Fahrpläne", "Offline · Sollzeiten nach Ortszeit des Geräts · Freie Fahrt bleibt unabhängig",
-		[board, board.results])
-	_inner = true
-	board.setup(_back)
+## Fahrtabschluss aus TvSimulationApi.trip_report().
+func show_report(report: Dictionary, can_continue: bool, mode: StringName) -> void:
+	_paused = true
+	_shade.color.a = 0.75
+	var names := {&"speed": "Geschwindigkeit", &"signal": "Halt zeigendes Signal", &"route": "Fahrweg ohne Freigabe", &"collision": "Zusammenstoß",
+		&"distance": "Abstand", &"early": "Zu früh abgefahren", &"doors": "Türen zu früh geschlossen", &"missed": "Haltestelle ausgelassen"}
+	var tally := func(codes: Array) -> String:
+		var count := {}
+		for code: StringName in codes:
+			count[code] = count.get(code, 0) + 1
+		var out := PackedStringArray()
+		for code: StringName in count:
+			out.append("%s (%d)" % [names.get(code, String(code)), count[code]])
+		return ", ".join(out) if not out.is_empty() else "keine"
+	@warning_ignore("integer_division")
+	var delay := func(s: int) -> String: return "%s%d:%02d" % ["+" if s > 0 else "−" if s < 0 else "±", absi(s) / 60, absi(s) % 60]
+	var result: Array = [TvLook.label("%d von 100 Punkten" % report.score, 34),
+		TvLook.label("Halte: %d bedient, %d ausgelassen" % [report.served, report.missed], 19),
+		TvLook.label("Mittlere Abweichung vom Haltepunkt: %s m" % String.num(report.offset_m, 1).replace(".", ","), 19),
+		TvLook.label("Verspätung am Ziel: %s, höchstens %s" % [delay.call(report.delay_s), delay.call(report.max_delay_s)], 19),
+		TvLook.label("Verstöße: %s" % tally.call(report.violations), 19), TvLook.label("Hinweise: %s" % tally.call(report.warnings), 19),
+		_note("Grenzwerte und Punkte sind eine Spielregel, keine Dienstvorschrift.")]
+	var buttons: Array = []
+	if can_continue:
+		buttons.append(TvLook.button("Weiterfahren", func() -> void: resume_pressed.emit(), true))
+	buttons.append(TvLook.button("Fahrt wiederholen", func() -> void: restart_pressed.emit(), not can_continue))
+	if mode == &"career":
+		buttons.append(TvLook.button("Zur Karriere", func() -> void:
+			quit_pressed.emit()
+			show_career()))
+	buttons.append(TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()))
+	_page("Fahrtabschluss – Linie %s → %s" % [report.line, report.destination], "", [_column(result), _column(buttons)])
 
 
 func _back() -> void:
@@ -173,7 +549,10 @@ func show_loading(text: String) -> void:
 
 func show_error(text: String) -> void:
 	_shade.color.a = 1.0
-	_page("Das hat nicht geklappt", "", [_column([TvLook.label(text, 22)])])
+	var parts: Array = [TvLook.label(text, 22)]
+	if timetable != null:
+		parts.append(TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()))
+	_page("Das hat nicht geklappt", "", [_column(parts)])
 
 
 ## Zurück-Taste: Unterseite verlassen, Pause beenden oder im Startmenü die App schließen.
@@ -184,3 +563,10 @@ func go_back() -> void:
 		resume_pressed.emit()
 	else:
 		get_tree().quit()
+
+
+func _show_board() -> void:
+	var board := preload("res://app/board.gd").new()
+	_page("Abfahrtstafeln", "Offline · Sollzeiten", [board, board.results])
+	_inner = true
+	board.setup(_back)

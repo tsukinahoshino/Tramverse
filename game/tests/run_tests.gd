@@ -133,7 +133,7 @@ func _database() -> void:
 	_check(city.rows("SELECT 1").is_empty(), "Ohne Datenbank gibt es keine Zeilen")
 	_check(city.open("res://tests/data", "") == OK, "Datenbank öffnet")
 	var signals := city.rows("SELECT id, at_m, value_kmh, controller_id FROM signal WHERE segment_id = ? AND applies_to = ? ORDER BY at_m", [&"sg-s-1", "forward"])
-	_check(signals.size() == 5 and signals[0].id == "sl-g4-west" and signals[0].value_kmh == 40.0, "Abfrage mit Fragezeichen liefert die Signale eines Segments")
+	_check(signals.size() == 6 and signals[0].id == "sl-g4-west" and signals[0].value_kmh == 40.0, "Abfrage mit Fragezeichen liefert die Signale eines Segments")
 	_check(signals[0].at_m is float and signals[0].controller_id == null and signals[0].id is String, "Zahlen, Texte und NULL behalten ihren Typ")
 	_check(city.rows("SELECT idx FROM segment WHERE id = ?", ["sg-s-1"])[0].idx is int, "Ganze Zahlen bleiben ganz")
 	var parallel := []

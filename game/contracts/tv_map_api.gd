@@ -15,6 +15,8 @@ signal origin_shifted(offset_m: Vector3)
 @abstract func setup(city: TvCityPackage, track: TvTrackApi, world: Node3D) -> Error
 ## Ort und Tempo des Spielers. Daraus folgt, was als Nächstes geladen wird.
 @abstract func set_focus(at: TvTrackPosition, speed_mps: float) -> void
+## Wie set_focus, aber für einen Ort ohne Gleisbezug, etwa die freie Kamera: geladen wird die nächste Sichtzone.
+@abstract func set_focus_point(east_m: float, north_m: float) -> void
 ## Einbindung in den Szenenbaum, höchstens budget_usec lang. Gibt die Zahl offener Aufträge zurück.
 @abstract func update(budget_usec: int) -> int
 @abstract func is_ready() -> bool

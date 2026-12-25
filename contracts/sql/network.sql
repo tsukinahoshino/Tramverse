@@ -4,7 +4,7 @@
 -- Längen in Metern, Geschwindigkeiten in km/h, Neigungen in Promille, Zeiten in Sekunden seit Beginn des Betriebstags.
 
 PRAGMA application_id = 1414943315;  -- "TVRS"
-PRAGMA user_version = 10100;         -- Haupt*10000 + Neben*100 + Fehlerkorrektur
+PRAGMA user_version = 10200;         -- Haupt*10000 + Neben*100 + Fehlerkorrektur
 
 CREATE TABLE package (key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT, WITHOUT ROWID;
 
@@ -98,12 +98,18 @@ CREATE TABLE signal (
   position_claim TEXT NOT NULL CHECK (position_claim IN ('original', 'unconfirmed', 'fictional')), meta_id TEXT NOT NULL REFERENCES meta (id)
 ) STRICT, WITHOUT ROWID;
 -- Benutzte Begriffe aus dem Signalkatalog der Epoche. Die App braucht keinen eigenen Katalog.
-CREATE TABLE signal_type (code TEXT PRIMARY KEY, form TEXT NOT NULL, effect TEXT NOT NULL, image TEXT NOT NULL, meaning TEXT NOT NULL, asset_path TEXT NOT NULL) STRICT, WITHOUT ROWID;
+-- glyph ab 1.2.0: Aussehen des Leuchtbilds laut Katalog, NULL wenn es keins gibt
+CREATE TABLE signal_type (code TEXT PRIMARY KEY, form TEXT NOT NULL, effect TEXT NOT NULL, image TEXT NOT NULL, meaning TEXT NOT NULL, asset_path TEXT NOT NULL, glyph TEXT) STRICT, WITHOUT ROWID;
 CREATE TABLE signal_aspect (signal_id TEXT NOT NULL REFERENCES signal (id), head_id TEXT NOT NULL, seq INTEGER NOT NULL, code TEXT NOT NULL REFERENCES signal_type (code), is_initial INTEGER NOT NULL CHECK (is_initial IN (0, 1)), PRIMARY KEY (signal_id, head_id, seq)) STRICT, WITHOUT ROWID;
 CREATE TABLE single_track_entry (section_id TEXT NOT NULL REFERENCES single_track_section (id), node_id TEXT NOT NULL REFERENCES node (id), seq INTEGER NOT NULL, signal_id TEXT REFERENCES signal (id), PRIMARY KEY (section_id, node_id)) STRICT, WITHOUT ROWID;
 CREATE TABLE detector (id TEXT PRIMARY KEY, segment_id TEXT NOT NULL REFERENCES segment (id), at_m REAL NOT NULL, applies_to TEXT NOT NULL, kind TEXT NOT NULL CHECK (kind IN ('request', 'release', 'switch_request')), meta_id TEXT NOT NULL REFERENCES meta (id)) STRICT, WITHOUT ROWID;
 CREATE TABLE controller_signal (controller_id TEXT NOT NULL REFERENCES controller (id), seq INTEGER NOT NULL, signal_id TEXT NOT NULL REFERENCES signal (id), PRIMARY KEY (controller_id, seq)) STRICT, WITHOUT ROWID;
 CREATE TABLE controller_detector (controller_id TEXT NOT NULL REFERENCES controller (id), seq INTEGER NOT NULL, detector_id TEXT NOT NULL REFERENCES detector (id), PRIMARY KEY (controller_id, seq)) STRICT, WITHOUT ROWID;
+
+-- Straßen, ab 1.2.0 ------------------------------------------------------------
+-- points: JSON [[Ost, Nord, Höhe], ...] relativ zum Paketursprung. Ohne roads.json bleiben die Tabellen leer.
+CREATE TABLE road (id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK (kind IN ('car', 'foot')), speed_kmh REAL, both_ways INTEGER NOT NULL CHECK (both_ways IN (0, 1)), claim TEXT NOT NULL CHECK (claim IN ('documented', 'derived', 'assumed', 'fictional')), points TEXT NOT NULL CHECK (json_valid(points)), meta_id TEXT NOT NULL REFERENCES meta (id)) STRICT, WITHOUT ROWID;
+CREATE TABLE road_crossing (road_id TEXT NOT NULL REFERENCES road (id), seq INTEGER NOT NULL, crossing_id TEXT NOT NULL REFERENCES crossing (id), from_m REAL NOT NULL, to_m REAL NOT NULL, PRIMARY KEY (road_id, seq)) STRICT, WITHOUT ROWID;
 
 -- Fahrplan -------------------------------------------------------------------
 CREATE TABLE service (id TEXT PRIMARY KEY, label TEXT NOT NULL, weekdays TEXT NOT NULL CHECK (length(weekdays) = 7), valid_from TEXT NOT NULL, valid_to TEXT NOT NULL, meta_id TEXT NOT NULL REFERENCES meta (id)) STRICT, WITHOUT ROWID;

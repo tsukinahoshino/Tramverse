@@ -66,7 +66,7 @@ class Checker:
     def run(self):
         if not self.references():
             return self.found
-        for rule in (self.package, self.provenance, self.track_geometry, self.track_operation, self.signals, self.timetable, self.vehicles, self.cabs, self.city):
+        for rule in (self.package, self.provenance, self.track_geometry, self.track_operation, self.signals, self.timetable, self.roads, self.vehicles, self.cabs, self.city):
             rule()
         return self.found
 
@@ -78,6 +78,7 @@ class Checker:
             "sl": d["signals"]["placements"], "dt": d["signals"]["detectors"], "ct": d["signals"]["controllers"],
             "sv": d["timetable"]["services"], "ln": d["timetable"]["lines"], "pt": d["timetable"]["patterns"], "tr": d["timetable"]["trips"], "co": d["timetable"]["courses"],
             "ch": d["city"]["chunks"], "cl": d["city"]["clusters"], "pr": d["city"]["prototypes"], "bd": d["city"]["buildings"],
+            "rd": d.get("roads", {}).get("roads", []),
             "src": d["provenance"]["sources"], "lic": d["provenance"]["licenses"], "mt": d["provenance"]["metas"],
             "vh": list(d["vehicles"].values()), "cb": list(d["cabs"].values()),
         }
@@ -90,8 +91,8 @@ class Checker:
                 seen.add(item["id"])
             known[prefix] = seen
         package_id = d["package"]["package_id"]
-        for key in ("provenance", "track", "signals", "timetable", "city"):
-            if d[key]["package_id"] != package_id:
+        for key in ("provenance", "track", "signals", "timetable", "city", "roads"):
+            if key in d and d[key]["package_id"] != package_id:
                 self.error("X2", key, f"gehört zu {d[key]['package_id']}, nicht zu {package_id}")
 
         self.used_meta = defaultdict(set)
@@ -114,8 +115,9 @@ class Checker:
                     elif prefix == "mt":
                         self.used_meta[value].add(where)
 
-        for key in ("provenance", "track", "signals", "timetable", "city", "vehicles", "cabs"):
-            walk(d[key], key, key)
+        for key in ("provenance", "track", "signals", "timetable", "city", "roads", "vehicles", "cabs"):
+            if key in d:
+                walk(d[key], key, key)
         return not self.found
 
     # --- E: Epoche und Paket
@@ -462,6 +464,26 @@ class Checker:
             if limit_at(seg, "forward" if end == "end" else "backward", end == "start") == limit:
                 return True
         return False
+
+    # --- R: Straßen
+    def roads(self):
+        crossing = {c["id"]: c for c in self.d["track"]["crossings"]}
+        extent = self.d["package"]["spatial"]["extent"]
+        for road in self.d.get("roads", {}).get("roads", []):
+            length = sum(math.dist(a, b) for a, b in zip(road["points"], road["points"][1:]))
+            outside = [p for p in road["points"] if not (extent["min_e"] <= p[0] <= extent["max_e"] and extent["min_n"] <= p[1] <= extent["max_n"])]
+            if length < 1.0 or outside:
+                self.error("R1", road["id"], "Weg ist kürzer als 1 m oder verlässt die Paketgrenzen")
+            for item in road["crossings"]:
+                kind = crossing[item["crossing_id"]]["kind"]
+                if kind not in (("road",) if road["kind"] == "car" else ("road", "pedestrian")):
+                    self.error("R2", road["id"], f"{item['crossing_id']} ist eine Kreuzung der Art {kind}, die dieser Weg nicht queren kann")
+                if not 0.0 <= item["from_m"] < item["to_m"] <= length + EPS:
+                    self.error("R2", road["id"], f"Gleisbereich bei {item['crossing_id']} liegt außerhalb des Wegs")
+            if road["claim"] == "fictional" and not self.fictional:
+                self.error("R3", road["id"], "erfundener Weg in einer echten Stadt")
+            if road["claim"] == "documented" and not {self.source[s]["kind"] for s in self.meta[road["meta"]]["source_ids"]} & POSITION_PROOF:
+                self.error("R3", road["id"], "Weg als belegt bezeichnet, aber ohne Lagenachweis")
 
     # --- F: Fahrplan
     def timetable(self):

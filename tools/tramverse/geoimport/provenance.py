@@ -11,6 +11,9 @@ LICENSES = {
     "odbl-osm": {"id": "lic-odbl-osm", "spdx": "ODbL-1.0", "name": "Open Database License 1.0",
                  "url": "https://opendatacommons.org/licenses/odbl/1-0/", "share_alike": True, "redistribution": "allowed", "commercial_use": "allowed",
                  "attribution": "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"},
+    "vbbr-fahrplan": {"id": "lic-vbbr-fahrplan", "spdx": None, "name": "Fahrplantabellen VBBr, Nutzungsrechte nicht geklärt",
+                      "url": None, "share_alike": False, "redistribution": "unclear", "commercial_use": "unclear",
+                      "attribution": "Fahrzeiten: Verkehrsbetriebe Brandenburg an der Havel GmbH (VBBr), https://www.vbbr.de"},
     "projekt": {"id": "lic-projekt", "spdx": None, "name": "Eigene Projektdaten", "url": None, "share_alike": False,
                 "redistribution": "allowed", "commercial_use": "allowed", "attribution": ""},
 }
@@ -33,6 +36,8 @@ PRESETS = {
     "lgb-alkis-karte": {"kind": "official_geodata", "title": "Gebäudekarte aus ALKIS (WMS-Bild), nachgezeichnet", "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
                         "reference": "https://isk.geobasis-bb.de/ows/alkis_wms", "license": "dl-de-by-lgb", "crs": "EPSG:25833", "vertical": None, "quality": 5,
                         "evidence": "assumed", "remark": "Platzhaltergebäude: Grundriss aus der amtlichen Gebäudekarte nachgezeichnet (0,38 m je Bildpunkt), Höhe pauschal angenommen, Fassade erfunden."},
+    "vbbr-fahrplan": {"kind": "timetable", "title": "Fahrplantabelle VBBr", "publisher": "Verkehrsbetriebe Brandenburg an der Havel GmbH",
+                      "reference": "https://www.vbbr.de/fahrplan/", "license": "vbbr-fahrplan", "crs": None, "vertical": None, "quality": 3},
     "synthetic": {"kind": "synthetic", "title": "Erfundene Testdaten", "publisher": "Tramverse", "reference": "tests/geofixtures.py",
                   "license": "projekt", "crs": "EPSG:25833", "vertical": "EPSG:7837", "quality": 5},
 }

@@ -1,5 +1,6 @@
 extends SceneTree
-## Startet die ganze App ohne Fenster und bedient sie: Paket einbinden, losfahren, fahren, klingeln, Weiche, Kamera, Pause, Neustart, Startmenü.
+## Startet die ganze App ohne Fenster und bedient sie: Paket einbinden, Menüseiten, freie Fahrt mit Hebel, Klingel, Weiche,
+## Kamera, Pause und Neustart, dann Fahrplan mit Fahrgästen, Karriere, Betriebshof, Erkundung und Fahrtabschluss.
 ##
 ## godot --headless --path game --script res://tests/app_tests.gd
 
@@ -54,15 +55,50 @@ func _middle(id: String) -> Vector2:
 	return (_app._cab._root.find_child(id, true, false) as Control).get_global_rect().get_center()
 
 
+## Sichtbarer Text aller Beschriftungen und Knöpfe unter node.
+func _texts(node: Node) -> String:
+	var out := ""
+	if node is Label or node is Button:
+		out += node.text + "\n"
+	for child in node.get_children():
+		if not child.is_queued_for_deletion():
+			out += _texts(child)
+	return out
+
+
+func _start(session: Dictionary) -> bool:
+	_app.start(session)
+	return await _wait(func() -> bool: return _app.driving, 30.0)
+
+
+func _tap(id: String, finger := 3) -> void:
+	var at := _middle(id)
+	_touch(finger, at, true)
+	_touch(finger, at, false)
+
+
 func _run() -> void:
 	root.size = Vector2i(1600, 720)
 	_app = load("res://app/main.tscn").instantiate()
 	root.add_child(_app)
-	_check(await _wait(func() -> bool: return _app._city != null and _app.menu.courses.size() == 2, 30.0), "Paket wird geprüft und eingebunden, zwei Fahrwege stehen bereit")
+	_check(await _wait(func() -> bool: return _app._city != null and _app.menu.visible and _app.menu.day != "", 30.0), "Paket wird geprüft und eingebunden")
 	_app.settings.auto_switches = false
-	_app.settings.rail = &"dry"
-	_app.start(COURSE)
-	_check(await _wait(func() -> bool: return _app.driving, 30.0), "Die Fahrt beginnt, wenn die Kacheln geladen sind")
+	_app.settings.weather = &"clear"
+	_app.settings.traffic = false
+	_app.settings.passengers = 0
+	_app.settings.daytime = 0
+	_check(_app.systems.timetable.free_courses().size() == 4, "Ring in beiden Richtungen und Linie 6 hin und zurück")
+	_check(_app.menu.days.size() > 0 and _app.menu.day >= "2026-12-13", "Betriebstage der Linie 6 (%s)" % _app.menu.day)
+
+	# Jede Seite öffnet sich, mit Zurück oder Start.
+	for page: Array in [["show_free", "Losfahren"], ["show_timetable", "Dienst beginnen"], ["show_career", "Einweisung"], ["show_historic", "historisches Paket"],
+			["show_depot", "Kontrolle beginnen"], ["show_works", "keine belegten Daten"], ["show_explore", "Erkunden"], ["show_packages", "Paketverzeichnis"],
+			["_show_settings", "Ultra"], ["_show_info", "OpenStreetMap"], ["show_start", "Erkundung"]]:
+		_app.menu.call(page[0])
+		await process_frame
+		_check(_app.menu.visible and _texts(_app.menu).contains(page[1]), "Seite %s zeigt „%s“" % [page[0], page[1]])
+
+	_check(await _start(_app.menu.free_session(COURSE)), "Die Fahrt beginnt, wenn die Kacheln geladen sind")
 	_check(_app.systems.map.is_ready() and _app._world.get_child_count() > 20, "Stadt und Fahrzeug stehen in der Szene")
 	_check(_app.view == &"cab" and _app._cab.is_inside_tree(), "Die Kamera sitzt im Fahrerstand")
 	_check(_state().speed_mps == 0.0 and _app._current.guidance.at_stop, "Das Fahrzeug steht am Halteplatz")
@@ -75,6 +111,7 @@ func _run() -> void:
 	_check(await _wait(func() -> bool: return _state().bell, 2.0), "Die Klingel kommt in der Simulation an")
 	_touch(1, _middle("glocke"), false)
 	_check(await _wait(func() -> bool: return _state().speed_mps > 2.0, 8.0), "Das Fahrzeug fährt los")
+	_check(not _state().headlight, "Bei Tag und klarem Wetter bleibt das Fahrlicht aus")
 	_check(await _wait(func() -> bool: return not _state().bell, 2.0), "Loslassen beendet das Klingeln")
 
 	# Weiche von Hand: Die nächste Weiche liegt nach dem Fahrweg richtig, also einmal umstellen und zurück.
@@ -128,16 +165,100 @@ func _run() -> void:
 	_check(paused and not _app.menu._inner, "Zurück aus Fahrplan bleibt in Pause")
 	await create_timer(0.3).timeout
 	_check(paused and _app.menu.visible and _app._current.tick == tick, "Pause hält die Simulation an")
-	_app.settings.rail = &"snow"
+	_app.settings.weather = &"snow"
 	_app._apply_settings()
 	_app.resume()
 	_check(await _wait(func() -> bool: return _app._current.rail == &"snow" and _app._current.tick > tick, 2.0), "Weiter mit Schnee auf den Schienen")
-	_app.start(COURSE)
-	_check(await _wait(func() -> bool: return _app.driving and _state().travelled_m == 0.0, 30.0), "Neu beginnen setzt das Fahrzeug zurück")
+	_check(await _start(_app.session), "Neu beginnen")
+	_check(_state().travelled_m == 0.0, "setzt das Fahrzeug zurück")
 	_app._to_start()
 	await process_frame
-	_check(not _app.driving and _app.menu.visible, "Zurück im Startmenü")
+	_check(not _app.driving and _app.menu.visible and _app.session.is_empty(), "Zurück im Startmenü")
+
+	await _timetable()
+	await _career_depot_explore()
+	await _lights()
 	_app.queue_free()
 	await process_frame
 	print("%d Prüfungen, %d Fehler" % [_checks, _failures])
 	quit(1 if _failures else 0)
+
+
+## Fahrlicht beim Übernehmen: nachts schon an, in der Abfahrtkontrolle nicht.
+func _lights() -> void:
+	_app.settings.traffic = false
+	_app.settings.passengers = 0
+	var night: Dictionary = _app.menu.free_session(_app.systems.timetable.free_courses()[0])
+	night.second = 23 * 3600
+	_check(await _start(night), "Nachtfahrt beginnt")
+	_check(await _wait(func() -> bool: return _state().headlight, 2.0), "Nachts ist das Fahrlicht schon an")
+	var item: Object = _app._cab._items.filter(func(i: Object) -> bool: return i.function == &"headlight")[0]
+	_check(await _wait(func() -> bool: return item.value > 0.5, 2.0), "Der Schalter zeigt es")
+	_tap("fahrlicht")
+	_check(await _wait(func() -> bool: return not _state().headlight, 2.0), "und löscht es wieder")
+	var depot: Dictionary = _app.menu.free_session(_app.systems.timetable.free_courses()[0], &"depot")
+	depot.second = 23 * 3600
+	_check(await _start(depot), "Abfahrtkontrolle bei Nacht beginnt")
+	await create_timer(0.3).timeout
+	_check(not _state().headlight, "Dort schaltet man selbst ein")
+	_app._to_start()
+	await process_frame
+
+
+## Ein Kurs der Linie 6 mit Fahrgästen und übrigen Bahnen.
+func _timetable() -> void:
+	_app.settings.weather = &"clear"
+	_app.settings.traffic = true
+	_app.settings.passengers = 2
+	_app.systems.timetable.open_day(_app.menu.day)
+	var trip: TvTrip = null
+	for candidate in _app.systems.timetable.trips():
+		if candidate.start_s >= 39600:
+			trip = candidate
+			break
+	_check(trip != null, "Am Bezugstag fährt die Linie 6")
+	if trip == null:
+		return
+	_check(await _start(_app.menu.trip_session(trip, _app.menu.day)), "Der Fahrplandienst beginnt")
+	var guidance: TvGuidance = _app._current.guidance
+	_check(guidance.line == "6" and guidance.departure_s == trip.departures[0] and guidance.destination == trip.destination, "Anzeige mit Linie, Ziel und Abfahrtszeit")
+	_check(_app._current.service_second < trip.start_s and guidance.at_stop, "Dienstbeginn vor der Abfahrt am ersten Halt")
+	_tap("tueren-frei")
+	_check(await _wait(func() -> bool: return _app._current.guidance.on_board > 0, 10.0), "Fahrgäste steigen ein")
+	_check(_app.hud.status.visible and _app.hud.status.rows() >= 1, "Fahrgäste stehen in der Anzeige")
+	_app._finish_trip(_app.systems.simulation.trip_report())
+	await process_frame
+	_check(paused and _app.menu.visible and _texts(_app.menu).contains("von 100 Punkten"), "Fahrtabschluss hält an und zeigt die Punkte")
+	_app.resume()
+	_app._to_start()
+	await process_frame
+
+
+func _career_depot_explore() -> void:
+	var career: Dictionary = _app.menu.career_session(TvMenu.CAREER[0])
+	_check(not career.is_empty() and await _start(career), "Erster Karrieredienst beginnt")
+	_check(_app._current.guidance.line == "6" and _app._current.weather == &"clear" and _app._current.vehicles.size() == 1, "Einweisung ohne andere Bahnen")
+	_app._to_start()
+	await process_frame
+
+	var depot: Dictionary = _app.menu.free_session(_app.systems.timetable.free_courses()[0], &"depot")
+	depot.merge({"traffic": false, "passengers": 0}, true)
+	_check(await _start(depot), "Abfahrtkontrolle beginnt")
+	_check(_app.hud.checklist != null, "Kontrollliste steht")
+	_touch(1, _middle("glocke"), true)
+	_check(await _wait(func() -> bool: return _app.hud.checklist.done.has(&"bell"), 2.0), "Klingeln hakt den Punkt ab")
+	_touch(1, _middle("glocke"), false)
+	_app._to_start()
+	await process_frame
+
+	_app.settings.traffic = true
+	_app.settings.passengers = 1
+	# 10:45: laut Fahrplan sind gerade Fahrten der Linie 6 unterwegs.
+	_check(await _start({"mode": &"explore", "course": "", "date": _app.menu.day, "second": 38700}), "Erkundung beginnt")
+	_check(_app._current.player == -1 and _app._cab == null and _app.view == &"free", "Freie Kamera ohne Fahrzeug")
+	_check(await _wait(func() -> bool: return _app._current.vehicles.size() > 0 and not _app._current.agents.is_empty(), 20.0), "Bahnen nach Fahrplan und Straßenverkehr sind unterwegs")
+	var before: Vector3 = _app.systems.rendering.camera_point()
+	_app.systems.rendering.steer_view(Vector2.ZERO, 1.0, Vector3(0, 0, -10))
+	_check(_app.systems.rendering.camera_point().distance_to(before) > 5.0, "Die Kamera lässt sich bewegen")
+	_app._to_start()
+	await process_frame

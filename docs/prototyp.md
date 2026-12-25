@@ -1,6 +1,6 @@
-# Prototyp Teil 3: Brandenburg an der Havel, Hauptbahnhof und Ring
+# Prototyp Teil 4 und 5: Brandenburg an der Havel, Linie 6 und Ring
 
-Stand 25. Dezember 2026, App 0.1.0, Vertrag 1.1.0. Fahrbar ist der Ring vom Hauptbahnhof über Große Gartenstraße, Jacobstraße, Steinstraße, Neustädtischer Markt und Geschwister-Scholl-Straße, in beide Richtungen, dazu die Abzweige bis zum Kartenrand.
+Stand 25. Dezember 2026, App 0.1.0, Vertrag 1.2.0, Stadtpaket 0.2.0. Fahrbar sind der Ring um den Hauptbahnhof in beide Richtungen, die Linie 6 in beide Richtungen, soweit sie im Kartenausschnitt liegt, und die Abzweige bis zum Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
@@ -8,11 +8,25 @@ Stand 25. Dezember 2026, App 0.1.0, Vertrag 1.1.0. Fahrbar ist der Ring vom Haup
 
 | Weg | Was zu tun ist |
 | --- | --- |
-| Android | `Tramverse-Prototyp.apk` auf das Gerät kopieren und öffnen, Installation aus dieser Quelle erlauben. Ab Android 7, 64 Bit (arm64). Die App ist mit einem Testschlüssel signiert. |
-| Windows | ZIP entpacken, `Tramverse.exe` starten. DLL und `.pck` müssen daneben liegen. |
 | Godot 4.8 | `game/project.godot` öffnen und F5 drücken. Die C++-Bibliotheken und das Stadtpaket liegen bei. |
+| Android, Windows | APK und EXE selbst exportieren, siehe „Selbst bauen“. Für diesen Stand wurde noch kein Export gebaut. |
 
-Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Signatur und Prüfsummen. Danach läuft alles offline.
+Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Signatur und Prüfsummen. Danach läuft alles ohne Netz und ohne Konto.
+
+## Spielmodi
+
+| Modus | Inhalt |
+| --- | --- |
+| Freie Fahrt | Ohne Zeiten. Fahrweg, Tageszeit, Wetter, Verkehr, Fahrgäste und Weichenautomatik sind wählbar. |
+| Fahrplan | Linie 6 Montag bis Freitag nach den Zeiten der VBBr: Fahrt wählen, Halte abfertigen, Fahrgastwechsel, Verspätung, Punkte, Abschlussbericht. |
+| Karriere | Fünf Dienste, ab 60 Punkten ist der nächste offen. |
+| Historisch | Es gibt noch kein historisches Paket. Die Seite erklärt, was dafür belegt sein muss. |
+| Betriebshof | Abfahrtkontrolle am Fahrzeug. Die Liste ist eine Spielregel. |
+| Arbeitswagen | Noch nicht spielbar, weil Fahrzeug und Einsatz nicht belegt sind. |
+| Erkundung | Freie Kamera über der Stadt, Bahnen und Straßenverkehr laufen. |
+| Stadtpakete | Pakete laden, prüfen und entfernen. |
+
+Der Fahrplan gilt vom 13. bis 31. Dezember 2026. Außerhalb davon nimmt die App den letzten Betriebstag im Paket. **Die Nutzungsrechte an den Fahrplantabellen der VBBr sind nicht geklärt.** Vor einer Veröffentlichung des Pakets ist die Erlaubnis einzuholen.
 
 ## Bedienen
 
@@ -28,11 +42,33 @@ Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Sign
 | Blick | ziehen; zwei Finger zoomen | Maus ziehen, Mausrad |
 | Kamera, Pause | oben rechts | C, Esc |
 
-Unter Pause lassen sich Schienenzustand, Beladung, Weichenautomatik, Größe der Bedienflächen, Hebelseite, Grafik und Ton ändern.
+Bei Dämmerung, Nacht, Regen, Schnee oder Nebel ist das Fahrlicht beim Übernehmen schon an, außer in der Abfahrtkontrolle. Unter Pause lassen sich Wetter (außer in der Karriere), Weichenautomatik, Größe der Bedienflächen, Hebelseite, Grafik und Ton ändern.
 
-![Fahrerstand vor der Haltestelle Große Gartenstraße](img/prototyp-fahrerstand.jpg)
+![Fahrerstand bei Regen mit Wischer und Tropfen auf der Scheibe](img/prototyp-fahrerstand.jpg)
 
-![Außenkamera kurz vor dem Hauptbahnhof; das Fahrzeugmodell ist ein Platzhalter](img/prototyp-aussen.jpg)
+![Außenkamera am Neustädtischen Markt; das Fahrzeugmodell ist ein Platzhalter](img/prototyp-aussen.jpg)
+
+## Grafik
+
+| Stufe | Unterschied |
+| --- | --- |
+| Niedrig | ohne Schatten, Glühen und 3D-Schienen, 67 % Bildauflösung |
+| Mittel (Vorgabe Android) | Schatten, Glühen, 3D-Schienen, Kantenglättung 2×, auf Handys 85 % Bildauflösung |
+| Hoch (Vorgabe Windows) | dazu Kontaktschatten (SSAO), Kantenglättung 4×, volle Auflösung, Spiegelung des Pults in der Frontscheibe |
+| Ultra | dazu indirektes Licht (SSIL, nur Forward+), FXAA, größere Sichtweiten |
+
+Der Mobile-Renderer, den Android nimmt, kann weder SSAO noch SSIL. Texturen für Asphalt, Kopfsteinpflaster, Gehweg, Beton, Schotter, Rasen, Klinker, Putz und Platte rechnet `tools/godot/make_textures.py` (Farbe, Normale, Rauheit, Verschattung). Es sind keine Fotos.
+
+## Stadtpakete
+
+Unter „Stadtpakete“ nimmt die App die Adresse eines Paketverzeichnisses. Sie zeigt Version, Epoche und Größe, lädt mit Fortschritt, setzt abgebrochene Downloads fort, prüft SHA-256 und Signatur, lehnt ältere Versionen ab und entfernt Pakete wieder. Ein eigenes Verzeichnis entsteht so:
+
+```sh
+python tools/tv.py catalog dist
+python tools/tv.py serve dist --port 8000
+```
+
+Einen öffentlichen Paketserver gibt es nicht. Je Programmstart wird ein Paket eingebunden; ein Wechsel braucht einen Neustart.
 
 ## Was belegt ist und was nicht
 
@@ -42,12 +78,13 @@ Unter Pause lassen sich Schienenzustand, Beladung, Weichenautomatik, Größe der
 | Halte | Name und Lage | Bahnsteigkante und nutzbare Länge an 16 von 22 Bahnsteigen | Haltepunkt 1,5 m vor dem Ende, Höhe 20 cm, übrige Bahnsteige |
 | Geschwindigkeit | – | – | alles: 30 km/h Grundwert, Bögen nach 0,65 m/s² Seitenbeschleunigung, 15 km/h gegen die Spitze |
 | Höhen | – | – | fehlen, das Gelände ist eben |
-| Signale | – | – | keine im Spiel, die Standorte sind nicht belegt |
-| Fahrplan | – | – | freie Fahrt auf zwei Prüffahrwegen, keine Linie |
+| Signale | – | – | in Brandenburg keine sichtbar, die Standorte sind nicht belegt; die Sicherung läuft unsichtbar |
+| Fahrplan | Fahrzeiten der Linie 6 (VBBr) | Kurse | Fahrzeug je Kurs, Umläufe, Fahrgastzahlen |
+| Straßenverkehr | Stellen, an denen Straßen und Wege das Gleis queren (OpenStreetMap) | – | kurze Straßenstücke quer zum Gleis, höchstens 35 m je Seite; Menge, Tempo, Busanteil, Spurlage |
 | 48T | Länge, Breite, Leermasse, Leistung, Sitzplätze, Höchstgeschwindigkeit (Hersteller), Gelenk- und Achsabstände (Wikipedia, ungeprüft) | Überhang, größte Masse, Achslasten | Kennlinien, Laufwiderstand, rotierende Masse, Türlage, Pult, Modell, Töne |
-| Stadt | Luftbild (DOP20) als Boden | Grundrisse aus der ALKIS-Gebäudekarte | Gebäudehöhen, Fassaden, Fahrdrahthöhe |
+| Stadt | Luftbild (DOP20) als Boden | Grundrisse aus der ALKIS-Gebäudekarte | Gebäudehöhen, Fassadenart (Putz, Klinker, Platte), Fahrdrahthöhe, Masten, Borde, Wartehäuschen, Bäume |
 
-Die App nennt die Platzhalter dauerhaft oben rechts, am Fahrzeug und unter „Hinweise und Lizenzen“. Im Paket trägt jeder Wert seinen Nachweis (`meta_id`).
+Die App nennt die Platzhalter dauerhaft oben rechts, am Fahrzeug und unter „Hinweise und Lizenzen“. Im Paket trägt jeder Wert seinen Nachweis (`meta_id`). Die Gebäude sind **kein LoD2**: Sie sind aus dem Kartenbild nachgezeichnet und haben feste angenommene Höhen.
 
 **Gleislage gegen das Luftbild.** Von 696 Messfenstern zeigen 158 ein eindeutiges Schienenpaar. Bei der Hälfte davon liegt die Achse höchstens 0,25 m daneben, bei 75 % höchstens 0,5 m, bei 95 % höchstens 1,3 m. Ein Bildpunkt misst 0,26 m. Werte und Skript: `data/brandenburg-havel/pruefung/`. OpenStreetMap kann selbst aus Luftbildern stammen, deshalb gilt die Lage weiter als einfach belegt.
 
@@ -56,14 +93,14 @@ Die App nennt die Platzhalter dauerhaft oben rechts, am Fahrzeug und unter „Hi
 | Thema | Datei |
 | --- | --- |
 | Gleisgraph, Weichenwege, Objekte voraus | `game/systems/track/track_network.gd`, Geometrie in `native/tram_core` |
-| Weichen: Stellen, Sperren, Auffahren, Rückfall | `game/systems/signals/switch_control.gd` |
-| Gelenkkinematik | `game/systems/vehicles/articulation.gd`, `vehicle_path.gd` |
-| Fahrdynamik und Haftung | `game/systems/vehicles/drive_dynamics.gd` |
+| Weichen, eingleisige Abschnitte, Vorrang an Kreuzungen | `game/systems/signals/` |
+| Gelenkkinematik, Fahrdynamik und Haftung | `game/systems/vehicles/articulation.gd`, `drive_dynamics.gd` |
 | Fahrerstand und Touch | `game/systems/vehicles/cab_view.gd`, `touch/`, `game/core/touch/` |
-| Takt, Halte, Führung | `game/systems/simulation/simulation.gd` |
-| Kameras, Wetter, Töne | `game/systems/rendering/` |
-| Kacheln, Pakete | `game/systems/map/chunk_streaming.gd`, `game/systems/packages/city_packages.gd` |
-| Fahrzeugdaten | `vehicles-src/skoda-48t/` |
+| Takt, KI-Bahnen, Fahrgäste, Straßenverkehr, Bewertung | `game/systems/simulation/` |
+| Fahrplan | `game/systems/timetable/` |
+| Licht, Wetter, Materialien, Streckendetails | `game/systems/rendering/`, Shader in `shaders/` |
+| Menüs, HUD | `game/app/` |
+| Kacheln, Pakete, Download | `game/systems/map/chunk_streaming.gd`, `game/systems/packages/` |
 | Stadtdaten und Import | `data/brandenburg-havel/`, `configs/import/`, `docs/geoimport.md` |
 
 **Kinematik.** Jeder Radsatz steht auf der Gleisachse, der Achsstand ist die Sehne zwischen beiden. Die Wagenkästen sind starr und in den Gelenken geschlossen. Das Mittelteil folgt seinem starren Drehgestell, die Endwagen liegen auf Gelenk und Drehzapfen. Der Rechenweg gilt auch für Jakobsdrehgestelle und schwebende Kästen.
@@ -72,11 +109,13 @@ Die App nennt die Platzhalter dauerhaft oben rechts, am Fahrzeug und unter „Hi
 
 **Bremsen.** Alle Drehgestelle bremsen im Verhältnis ihrer Last. Die elektrodynamische Bremse geht vor und klingt unter 7 km/h aus, die Scheibenbremse füllt auf. Bei Gefahr kommen Magnetschienenbremse und Sand dazu. Die Haltestellenbremse legt sich im Stand ein, sperrt mit den Türen das Anfahren und löst erst, wenn die Zugkraft das Fahrzeug am Hang hält. Der Federspeicher wirkt als Feststellbremse.
 
-**Haftung.** Trocken nach Curtius und Kniffler, bei Regen 62 %, bei Schnee 40 % davon. Die Abschläge sind Annahmen. Übersteigt die geforderte Kraft die Haftung, gleiten oder schleudern die Räder dieses Drehgestells, bis der Schutz die Kraft zurücknimmt.
+**Haftung und Sicht.** Trocken nach Curtius und Kniffler, bei Regen 62 %, bei Schnee 40 % davon. Die Abschläge sind Annahmen. Übersteigt die geforderte Kraft die Haftung, gleiten oder schleudern die Räder dieses Drehgestells, bis der Schutz die Kraft zurücknimmt. Die Sicht sinkt bei Regen auf 500 m, bei Schnee auf 300 m, bei Nebel auf 80 m. Bei Schnee und Nebel fahren die KI-Bahnen deshalb langsamer.
+
+**Verkehr.** Autos, Busse und Fußgänger halten an gesteuerten Kreuzungen bei Gelb und Rot, an den anderen, wenn eine Bahn kommt oder dort steht. Bahnen bremsen nicht für sie. Unter sich kennen die Autos keine Vorfahrt. Verkehr läuft nur im Umkreis von 300 m. In Brandenburg fährt er nur auf kurzen Stücken an den Querungen, ein Straßennetz gibt es noch nicht. Gesteuerte Kreuzungen hat nur das Testfeld, in Brandenburg sind weder Ampeln noch Signale belegt.
 
 ## Geprüft
 
-Ausgeführt am 25. Dezember 2026 unter Linux mit Godot 4.8 stable: 59 Python-Tests, dazu in der Engine 22.382 Einzelprüfungen für Gleis, Fahrzeug und Bedienflächen und 22 an der ganzen App.
+Ausgeführt am 25. Dezember 2026 unter Linux mit Godot 4.8 stable: 61 Python-Tests. Sie starten in der Engine 22.382 Einzelprüfungen für Gleis, Fahrzeug und Bedienflächen, 36 GUT-Tests (Routing, Weichenreservierung, Fahrplan, Verkehr, Paketprüfung), 59 Prüfungen an der ganzen App und einen Durchlauf des Paket-Managers mit Testserver (Laden, Abbrechen, Fortsetzen, manipulierte Dateien, offline, Entfernen).
 
 | Prüfung | Ergebnis |
 | --- | --- |
@@ -90,30 +129,26 @@ Ausgeführt am 25. Dezember 2026 unter Linux mit Godot 4.8 stable: 59 Python-Tes
 | Gefahrbremsweg aus 50 km/h bei Regen, Schnee | 33,5 m, 38,7 m |
 | 60 Promille, voll beladen | hält, fährt ohne Zurückrollen an |
 | Hebel und Klingel mit zwei Fingern, 24 Anordnungen der Bedienflächen | gleichzeitig bedienbar, keine Überdeckung |
-| Linux-Export | mit OpenGL gestartet, mit Maus und Tastatur gefahren |
-| Windows-Export | unter Wine 12.0-rc3 mit OpenGL gestartet und gefahren; mit Software-Vulkan stürzte Wine bei einem früheren Stand beim Losfahren ab |
-| Android, virtuelles Gerät (Android 11, x86_64-Bau, OpenGL) | Installation, Paketprüfung, Start, Türen, Anfahren, Gefahrbremse, Pause und Kamerawechsel per Touch (Stand vor den letzten beiden Anzeigekorrekturen: Schatten und Weichentafel) |
-| Android-APK für Handys (arm64) | gebaut, Signatur geprüft, nirgends gestartet |
+| Bilder bei Tag, Dämmerung, Nacht, Regen, Schnee, Nebel | mit Software-Vulkan gerendert und angesehen |
 
 Die Bremskennlinien sind so gewählt, dass sie die BOStrab einhalten. Die Tabelle belegt also die Rechnung, nicht das echte Fahrzeug.
 
-**Nicht geprüft:** ein echtes Android-Gerät, die arm64-APK überhaupt, ein echter Windows-PC, eine echte Grafikkarte, Bildrate, Wärme, Ton. Alle Bilder stammen von einem Software-Renderer.
+**Nicht geprüft:** ein echtes Android-Gerät, ein echter Windows-PC, eine echte Grafikkarte, Exporte dieses Standes, Bildrate, Speicherbedarf und Wärme auf einem Gerät, Ton. Alle Bilder stammen von einem Software-Renderer.
 
-**Vulkan auf Android ist offen.** Mit dem Vulkan-Treiber des virtuellen Geräts stürzte die App ab, ohne Vulkan lief sie. Handys mit Vulkan nehmen den Mobile-Renderer, und der lief auf Android noch nie. Ob der Absturz am Treiber des virtuellen Geräts liegt, ist nicht geklärt.
+Beim Stand von Teil 3 liefen noch ein Linux- und ein Windows-Export (unter Wine) und ein x86-Bau in einem virtuellen Android-Gerät mit OpenGL. **Vulkan auf Android ist offen:** Mit dem Vulkan-Treiber des virtuellen Geräts stürzte die App damals ab, ohne Vulkan lief sie.
 
 ## Grenzen
 
-- Kein weiterer Verkehr, keine Fahrgäste, kein Straßenverkehr.
 - Ohne Vulkan (OpenGL) gibt es keine Schatten, weil Godot die Szene mit Schatten dort deutlich zu hell zeichnet.
 - Steigungen rechnet und prüft das Testfeld (20 Promille). In Brandenburg fehlen die Höhen.
 - Das Umsetzen in den hinteren Fahrerstand entfällt, der 48T hat nur einen. Rückwärts fahren geht.
-- Fahrleitungsmasten und Bäume fehlen, weil Standorte fehlen.
-- Je Programmstart lässt sich ein Paket einbinden. Eine Paketauswahl folgt mit dem Paket-Manager.
+- Sichtbare Signale gibt es nur im erfundenen Testfeld, dort mit der Aufschrift „frei erfunden“. Das Testfeld liegt der App nicht bei.
 
 ## Selbst bauen
 
 ```sh
 pip install -r tools/requirements.txt
+python tools/fetch_gut.py
 python tools/tv.py keygen ~/.tramverse-keys
 python tools/tv_import.py run configs/import/brandenburg-havel-current.json --data data/brandenburg-havel --out packages-src/brandenburg-havel-current
 python tools/tv.py build packages-src/brandenburg-havel-current --key ~/.tramverse-keys/private.pem --godot <godot> --bundle
@@ -126,29 +161,8 @@ GODOT=<godot> python -m pytest tests
 
 Bilder aufnehmen: `game/tests/app_bilder.gd`.
 
-## Änderungen am Vertrag 1.1.0
+## Änderungen am Vertrag
 
-Alle Felder sind neu und freiwillig, Pakete nach 1.0.0 bleiben lesbar.
+**1.2.0** (Teil 4 und 5): Signale mit Wirkung, Sicherungstechnik (eingleisige Abschnitte, Vorrang an Kreuzungen), Straßen (`roads.json`), Fahrplan mit Kursen, neue Klassen `TvRouteElement` und `TvTrip`, Paket-Manager mit Download in `TvPackageApi`.
 
-- Fahrzeugprofil: `brake_control` (Sollverzögerungen, Ruck, Türfreigabe) und `visual.part_nodes` (Türen, Radsätze, Lampen, Stromabnehmer).
-- Fahrerstand: Funktion `parking-brake`, Anzeigen `stop-brake`, `parking-brake`, `emergency-brake`.
-- GDScript: `TvVehicleState.frames` und die Bremsanteile, `TvTrackApi.objects_ahead`, `TvSignalApi.switch_view` und `switch_trailed`, `TvSimulationApi.message`, `set_conditions` und `set_auto_switches`, `TvRenderApi.set_view` und `steer_view`, `TvSnapshot.rail` und `guidance`, neue Klassen `TvTrackObject`, `TvSwitchView`, `TvGuidance`.
-- Fahrzeuge liegen einmal unter `vehicles-src/` und kommen beim Import ins Paket.
-- Netze: Format TVM2 mit Farben, Texturen und mehreren Flächen statt TVM1.
-
-## Native Fahrpläne in der Android-App
-
-Im Startmenü oder während der Pause **Fahrpläne** antippen, Stadt wählen und Haltestelle suchen. Die Tafel beginnt bei der lokalen Gerätezeit (für die vier Städte die deutsche Ortszeit verwenden). Die Tasten verschieben den Beginn um Stunden und Tage innerhalb der Gültigkeit. „(+1)“ steht für den Folgetag. Zurück führt wieder ins Start- oder Pausenmenü. Die Sollzeiten sind offline und von der Simulationsuhr unabhängig. Die drei zusätzlichen Städte enthalten nur Fahrpläne. Der Brandenburg-Ring bleibt freie Fahrt.
-
-Zur Aktualisierung aus dem Projektstamm für jede Stadt den GTFS-Konverter ausführen, zum Beispiel:
-
-```sh
-python tools/gtfs_to_tramverse.py vbb.zip --source vbb --city potsdam --godot-dir game/app/boards --force
-godot --headless --path game --import
-godot --headless --path game --script res://tests/app_tests.gd
-godot --headless --path game --export-debug Android ../Tramverse-Android-arm64.apk
-```
-
-Der Schalter --force ersetzt auch die jeweilige Importdatei. Bei aktualisierten Fahrplänen das Testdatum in game/tests/app_tests.gd gegen die Gültigkeit prüfen. Die signierten Stadtpakete bleiben getrennt. Git muss die Originalbytes unter game/packages erhalten. Für Android braucht Godot 4.8 passende Exportvorlagen, JDK und Android-SDK mit Build-Tools 36.1.0. Der Testexport verwendet einen lokalen Debug-Schlüssel. Ein installiertes Paket mit gleicher App-ID und anderer Signatur lässt sich damit nicht aktualisieren.
-
-Daten aus den offiziellen [VBB](https://unternehmen.vbb.de/digitale-services/datensaetze/)- und [VMT](https://www.vmt-thueringen.de/service/open-data/)-Feeds unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), nach Stadt und Straßenbahn gefiltert und für die Anzeige umgerechnet. Betreiber, Datum und Datenquelle stehen pro Stadt in den JSON-Metadaten.
+**1.1.0** (Teil 3): Alle Felder neu und freiwillig, Pakete nach 1.0.0 bleiben lesbar. Fahrzeugprofil: `brake_control` und `visual.part_nodes`. Fahrerstand: Funktion `parking-brake`, Anzeigen `stop-brake`, `parking-brake`, `emergency-brake`. Netze: Format TVM2 statt TVM1.

@@ -94,12 +94,12 @@ L_S2 = segment("sg-s-2", "nd-s-1", "nd-sw-w", 90, [arc(50.0, beta, "left"), arc(
 turn = math.degrees(15 / 80 + 20 / 80)
 bend = lambda side: [clothoid(15, None, 80, side), {"kind": "arc", "length_m": 20, "radius_m": 80, "turn": side}, clothoid(15, 80, None, side)]
 L_E1 = segment("sg-e-1", "nd-sw-w", "nd-e-1", 90, [line(60), *bend("left"), line(100)], direction="both",
-               speed=[(0, None, "both", 40, "operator")], feeding="fd-2", end_kind="joint",
+               speed=[(0, None, "both", 40, "operator")], feeding="fd-2", end_kind="joint", surface="ballast",
                gradient=[{"from_m": 0, "to_m": 20, "start_permille": 0, "end_permille": 0}, {"from_m": 20, "to_m": 50, "start_permille": 0, "end_permille": 20},
                          {"from_m": 50, "to_m": 120, "start_permille": 20, "end_permille": 20}, {"from_m": 120, "to_m": 150, "start_permille": 20, "end_permille": 0},
                          {"from_m": 150, "to_m": 210, "start_permille": 0, "end_permille": 0}])
 L_E2 = segment("sg-e-2", "nd-e-1", "nd-sw-o", 90 - turn, [line(50), *bend("right"), line(100)], direction="both",
-               speed=[(0, None, "both", 40, "operator")], feeding="fd-2", end_kind="switch")
+               speed=[(0, None, "both", 40, "operator")], feeding="fd-2", end_kind="switch", surface="ballast")
 
 # Wendeschleife Ost mit geradem Bahnsteig
 S_LOOP = 30.0
@@ -112,8 +112,10 @@ L_LO2 = segment("sg-loop-ost-2", "nd-loop-o", "nd-sw-o", 0, [arc(R_LOOP, 90 + a_
 # Richtung West auf dem Nordgleis, mit Abstellgleis
 L_N0 = segment("sg-n-0", "nd-sw-w", "nd-n-0", 270, [arc(50.0, beta, "right"), arc(50.0, beta, "left")], direction="forward",
                speed=[(0, None, "forward", 25, "operator")], feeding="fd-2", end_kind="joint")
-segment("sg-n-1", "nd-n-0", "nd-sw-d", 270, [line(300)], direction="forward", speed=[(0, None, "forward", 40, "operator")], feeding="fd-1", end_kind="switch")
-segment("sg-n-2", "nd-sw-d", "nd-w-n", 270, [line(100)], direction="forward", speed=[(0, None, "forward", 40, "operator")], feeding="fd-1")
+segment("sg-n-1", "nd-n-0", "nd-sw-d", 270, [line(300)], direction="forward", speed=[(0, None, "forward", 40, "operator")], feeding="fd-1", end_kind="switch",
+        surface="paving", body="street")
+segment("sg-n-2", "nd-sw-d", "nd-w-n", 270, [line(100)], direction="forward", speed=[(0, None, "forward", 40, "operator")], feeding="fd-1",
+        surface="asphalt", body="street")
 L_D = segment("sg-depot", "nd-sw-d", "nd-d-end", 270, [arc(30.0, 30, "right"), line(40)], direction="both", status="depot", body="independent", surface="ballast",
               speed=[(0, None, "both", 15, "operator")], feeding="fd-1", end_kind="end")
 
@@ -148,7 +150,9 @@ track = {
          "branches": [{"segment_id": "sg-n-2", "end": "start", "side": "straight", "max_speed_kmh": 40}, {"segment_id": "sg-depot", "end": "start", "side": "right", "max_speed_kmh": 15}]}],
     "crossings": [
         {"id": "cx-quer", "kind": "tram", "protection": "none", "meta": META, "tracks": [span("sg-quer", 35, 42), span("sg-s-1", 198, 202), span("sg-n-1", 198, 202)]},
-        {"id": "cx-strasse", "kind": "road", "protection": "signals", "meta": META, "tracks": [span("sg-s-1", 145, 155), span("sg-n-1", 245, 255)]}],
+        {"id": "cx-strasse", "kind": "road", "protection": "signals", "meta": META, "tracks": [span("sg-s-1", 145, 155), span("sg-n-1", 245, 255)]},
+        {"id": "cx-nord", "kind": "road", "protection": "signals", "meta": META, "tracks": [span("sg-s-1", 320, 330), span("sg-n-1", 70, 80)]},
+        {"id": "cx-steg", "kind": "pedestrian", "protection": "none", "meta": META, "tracks": [span("sg-s-1", 293, 297), span("sg-n-1", 103, 107)]}],
     "single_track_sections": [
         {"id": "ss-mitte", "segment_ids": ["sg-e-1", "sg-e-2"], "protection": "signals", "meta": META,
          "entries": [{"node_id": "nd-sw-w", "signal_id": "sl-w-ein"}, {"node_id": "nd-sw-o", "signal_id": "sl-o-ein"}]}],
@@ -193,11 +197,16 @@ signals = {
         signal("sl-g3-ost", "sg-loop-ost-2", LEN["sg-loop-ost-2"], "forward", ["G 3"]),
         signal("sl-st7-s", "sg-s-1", 400, "forward", ["St 7"], mount="overhead", side="above"),
         signal("sl-st7-n", "sg-n-1", 0, "forward", ["St 7"], mount="overhead", side="above"),
-        signal("sl-sh7-ost", "sg-loop-ost-1", loop_o_start + S_LOOP - 1, "forward", ["Sh 7"])],
+        signal("sl-sh7-ost", "sg-loop-ost-1", loop_o_start + S_LOOP - 1, "forward", ["Sh 7"]),
+        signal("sl-vor-o", "sg-s-1", 312, "forward", road, controller="ct-vorrang"),
+        signal("sl-vor-w", "sg-n-1", 62, "forward", road, controller="ct-vorrang")],
     "detectors": [
         detector("dt-w-req", "sg-s-1", 340, "forward", "request"), detector("dt-w-rel", "sg-n-0", 10, "forward", "release"),
         detector("dt-o-req", "sg-loop-ost-2", 10, "forward", "request"), detector("dt-o-rel", "sg-loop-ost-1", 20, "forward", "release"),
-        detector("dt-sw-d", "sg-n-1", 260, "forward", "switch_request")],
+        detector("dt-sw-d", "sg-n-1", 260, "forward", "switch_request"),
+        # Vorrang: Anmeldung beim Abfahren vom Halt Testplatz, Abmeldung hinter der Querung
+        detector("dt-vor-o-req", "sg-s-1", 289, "forward", "request"), detector("dt-vor-o-rel", "sg-s-1", 330, "forward", "release"),
+        detector("dt-vor-w-req", "sg-n-0", 5, "forward", "request"), detector("dt-vor-w-rel", "sg-n-1", 80, "forward", "release")],
     "controllers": [
         {"id": "ct-ss", "kind": "single_track", "target_id": "ss-mitte", "signal_ids": ["sl-w-ein", "sl-o-ein"], "detector_ids": ["dt-w-req", "dt-w-rel", "dt-o-req", "dt-o-rel"],
          "program_claim": "generic", "program": {"mode": "on_request", "release_delay_s": 3}, "meta": META},
@@ -208,7 +217,10 @@ signals = {
         {"id": "ct-str", "kind": "road_intersection", "target_id": "cx-strasse", "signal_ids": ["sl-str-o", "sl-str-w"], "detector_ids": [], "program_claim": "generic",
          "program": {"mode": "fixed_cycle", "phases": [
              {"duration_s": 25, "aspects": {"sl-str-o": "F 0", "sl-str-w": "F 0"}}, {"duration_s": 30, "aspects": {"sl-str-o": "F 1", "sl-str-w": "F 1"}},
-             {"duration_s": 5, "aspects": {"sl-str-o": "F 4", "sl-str-w": "F 4"}}]}, "meta": META}],
+             {"duration_s": 5, "aspects": {"sl-str-o": "F 4", "sl-str-w": "F 4"}}]}, "meta": META},
+        {"id": "ct-vorrang", "kind": "road_intersection", "target_id": "cx-nord", "signal_ids": ["sl-vor-o", "sl-vor-w"],
+         "detector_ids": ["dt-vor-o-req", "dt-vor-o-rel", "dt-vor-w-req", "dt-vor-w-rel"], "program_claim": "generic",
+         "program": {"mode": "priority", "min_green_s": 12, "amber_s": 3, "clearance_s": 2}, "meta": META}],
 }
 
 # --- Fahrplan ---------------------------------------------------------------
@@ -347,6 +359,17 @@ city = {
     "buildings": buildings, "visibility": visibility,
 }
 
+# --- Straßen ------------------------------------------------------------------
+def road(rid, kind, x, y0, y1, crossing, speed):
+    """Gerade Nord-Süd-Achse bei x. Der Gleisbereich reicht 1,5 m über die beiden Gleisachsen hinaus."""
+    return {"id": rid, "kind": kind, "points": [[x, y0, 0.0], [x, y1, 0.0]], "speed_kmh": speed, "both_ways": True,
+            "crossings": [{"crossing_id": crossing, "from_m": Y_S - 1.5 - y0, "to_m": Y_N + 1.5 - y0}], "claim": "fictional", "meta": META}
+
+
+roads = {**header("roads"), "roads": [
+    road("rd-strasse", "car", 350, 70, 205, "cx-strasse", 50), road("rd-nord", "car", 525, 70, 205, "cx-nord", 50),
+    road("rd-steg", "foot", 495, 116, 141, "cx-steg", None)]}
+
 # --- Herkunft und Paket --------------------------------------------------------
 LICENSE = {"id": "lic-projekt", "spdx": None, "name": "Eigene Projektdaten", "url": None, "attribution": "", "share_alike": False, "redistribution": "allowed", "commercial_use": "allowed"}
 SOURCE = {"id": "src-generator", "kind": "synthetic", "title": "Generator des Testgeländes", "publisher": "Tramverse", "reference": "packages-src/testfeld-synthetic/generate.py",
@@ -367,7 +390,7 @@ package = {
     "compatibility": {"contract": VERSION, "app_min": "0.1.0", "app_max_exclusive": None, "godot": "4.8"},
 }
 
-out = {"package.json": package, "provenance/gelaende.json": provenance(META, "Frei erfunden."), "provenance/fahrzeug.json": provenance(VMETA, "Frei erfundenes Fahrzeug, kein Vorbild."), "track.json": track, "signals.json": signals, "timetable.json": timetable, "city.json": city,
+out = {"package.json": package, "provenance/gelaende.json": provenance(META, "Frei erfunden."), "provenance/fahrzeug.json": provenance(VMETA, "Frei erfundenes Fahrzeug, kein Vorbild."), "track.json": track, "signals.json": signals, "timetable.json": timetable, "city.json": city, "roads.json": roads,
        "vehicles/vh-testbahn.json": vehicle, "cabs/cb-testbahn-a.json": cab}
 for name, data in out.items():
     path = HERE / name

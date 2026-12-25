@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tramverse:contracts:1:roads",
+  "title": "Tramverse – Straßen und Fußwege",
+  "description": "Optional ab Vertrag 1.2.0. Wege für den Straßenverkehr. Ohne diese Datei leitet die App kurze Querungen aus den Kreuzungen im Gleisgraphen ab und kennzeichnet sie als angenommen. Lieferant: Agent G.",
+  "type": "object",
+  "required": [ "format", "format_version", "package_id", "roads" ],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "tramverse.roads" },
+    "format_version": { "$ref": "urn:tramverse:contracts:1:common#/$defs/formatVersion" },
+    "package_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" },
+    "roads": { "type": "array", "items": { "$ref": "#/$defs/road" } }
+  },
+  "$defs": {
+    "road": {
+      "type": "object",
+      "required": [ "id", "kind", "points", "speed_kmh", "both_ways", "crossings", "claim", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/roadId" },
+        "kind": { "enum": [ "car", "foot" ] },
+        "points": {
+          "description": "Achse als Linienzug: Ost, Nord, Höhe relativ zum Paketursprung.",
+          "type": "array", "minItems": 2,
+          "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
+        },
+        "speed_kmh": { "type": [ "number", "null" ], "exclusiveMinimum": 0, "description": "Zulässige Geschwindigkeit der Fahrzeuge, null bei Fußwegen." },
+        "both_ways": { "type": "boolean", "description": "true: Verkehr in beiden Richtungen, Fahrzeuge halten sich rechts der Achse." },
+        "crossings": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": [ "crossing_id", "from_m", "to_m" ], "additionalProperties": false,
+            "properties": {
+              "crossing_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/crossingId" },
+              "from_m": { "type": "number", "minimum": 0, "description": "Beginn des Gleisbereichs entlang der Achse. Davor liegt die Haltlinie." },
+              "to_m": { "type": "number", "minimum": 0, "description": "Ende des Gleisbereichs." }
+            }
+          }
+        },
+        "claim": { "enum": [ "documented", "derived", "assumed", "fictional" ] },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    }
+  }
+}

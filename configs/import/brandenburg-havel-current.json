@@ -1,7 +1,7 @@
 {
  "package": {
-  "title": "Brandenburg an der Havel – Hauptbahnhof und Ring (Prototyp)",
-  "version": "0.1.0"
+  "title": "Brandenburg an der Havel – Linie 6 und Ring (Prototyp)",
+  "version": "0.2.0"
  },
  "city": {
   "slug": "brandenburg-havel",
@@ -99,5 +99,66 @@
  },
  "vehicles": [
   "skoda-48t"
- ]
+ ],
+ "timetable": {
+  "source": {
+   "preset": "vbbr-fahrplan",
+   "retrieved_on": "2026-12-25",
+   "reference": "https://www.vbbr.de/fahrplan/Haltestellen-Fahrplan-Dateien/Fahrplantabellen/6_mo-fr.pdf",
+   "source_date": "2026-12-13"
+  },
+  "service": {
+   "id": "mofr",
+   "label": "Montag bis Freitag",
+   "weekdays": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "valid_from": "2026-12-13",
+   "valid_to": "2026-12-31",
+   "removed": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-31"
+   ],
+   "note": "Gültig ab 13.12.2026 laut Tabelle. Feiertag 25.12. ausgenommen. Heiligabend und Silvester ausgelassen, weil Abweichungen nicht geprüft sind. Fußnoten der Tabelle wurden nicht ausgewertet."
+  },
+  "lines": [
+   {
+    "number": "6",
+    "directions": [
+     {
+      "id": "hohenstuecken",
+      "file": "fahrplan/linie6-mofr-richtung-hohenstuecken.csv",
+      "destination": "Hohenstücken Nord",
+      "note": "Ausschnitt Hauptbahnhof bis Hauptstraße der Fahrten nach Hohenstücken Nord. Maschinell gelesen, Stichprobe bestätigt, nicht von Hand geprüft."
+     },
+     {
+      "id": "hauptbahnhof",
+      "file": "fahrplan/linie6-mofr-richtung-hauptbahnhof.csv",
+      "destination": "Hauptbahnhof",
+      "note": "Ausschnitt Hauptstraße bis Hauptbahnhof. Maschinell gelesen, Stichprobe bestätigt, nicht von Hand geprüft."
+     }
+    ]
+   }
+  ],
+  "courses": {
+   "turn_at": [
+    "Hauptbahnhof"
+   ],
+   "turnaround_min_s": 120,
+   "turnaround_max_s": 1800,
+   "vehicle": "vh-skoda-48t",
+   "note": "Umläufe aus Ankunft und nächster Abfahrt am Hauptbahnhof abgeleitet, tatsächliche Umläufe und eingesetzte Fahrzeuge sind unbekannt."
+  }
+ },
+ "roads": {
+  "reach_m": 35,
+  "note": "Straßen sind nicht erfasst. An belegten Querungen ist ein kurzes Stück quer zum Gleis angenommen, an Gebäuden gekürzt."
+ }
 }

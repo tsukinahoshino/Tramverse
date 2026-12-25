@@ -201,6 +201,11 @@ MUTATIONS = [
     ("C2", E, "muss steigen", lambda d: control(d, "glocke").update(mapping=[[0, -1], [1, 1]])),
     ("C2", E, "Raststufe", lambda d: control(d, "fahrhebel").update(mapping=[[-0.5, -1], [0.5, 1]])),
     ("C3", E, "Taste W", lambda d: control(d, "notbremse")["keys"].update(press="W")),
+    ("R1", E, "verlässt die Paketgrenzen", lambda d: d["roads"]["roads"][0]["points"][0].__setitem__(1, -50.0)),
+    ("R2", E, "nicht queren kann", lambda d: d["roads"]["roads"][0]["crossings"][0].update(crossing_id="cx-quer")),
+    ("R2", E, "außerhalb des Wegs", lambda d: d["roads"]["roads"][0]["crossings"][0].update(to_m=999)),
+    ("R3", E, "echten Stadt", real_city),
+    ("R3", E, "ohne Lagenachweis", lambda d: d["roads"]["roads"][0].update(claim="documented")),
     ("G1", E, "Bezugssysteme", lambda d: d["city"]["grid"].update(crs="EPSG:25832")),
     ("G1", E, "Paketgrenzen", lambda d: find(d["track"]["nodes"], "nd-q-s")["position"].__setitem__(2, 30.0)),
     ("G2", E, "gehört in Kachel", lambda d: d["city"]["buildings"][0].update(chunk_id="ch-2003-23200")),
@@ -217,8 +222,9 @@ ADVICE = {"sichert unsichtbar", "eng", "steil", "Platzhalter", "Kraftschluss", "
 
 def check(data, channel="dev"):
     found = []
-    for key in (*contracts.PACKAGE_FILES, "provenance"):
-        found += contracts.schema_findings(data[key], key)
+    for key in (*contracts.PACKAGE_FILES, *contracts.OPTIONAL_FILES, "provenance"):
+        if key in data:
+            found += contracts.schema_findings(data[key], key)
     for key in ("vehicles", "cabs"):
         for item in data[key].values():
             found += contracts.schema_findings(item, item["id"])
@@ -235,7 +241,7 @@ def references(node):
 class Contracts(unittest.TestCase):
     def test_schemas_are_valid_and_references_resolve(self):
         paths = sorted((ROOT / "contracts" / "schemas").glob("*.schema.json"))
-        self.assertEqual(len(paths), 11)
+        self.assertEqual(len(paths), 12)
         for path in paths:
             with self.subTest(path.name):
                 schema = contracts.read_json(path)
@@ -262,7 +268,7 @@ class Contracts(unittest.TestCase):
 
     def test_every_rule_has_a_counterexample(self):
         text = "".join((ROOT / "tools" / "tramverse" / f"{n}.py").read_text(encoding="utf-8") for n in ("rules", "contracts"))
-        used = set(re.findall(r'"([XEPTSFVCG][0-9])"', text))
+        used = set(re.findall(r'"([XEPTSFVCGR][0-9])"', text))
         self.assertEqual(used, {row[0] for row in MUTATIONS})
 
     def test_sqlite_loses_nothing_and_is_reproducible(self):

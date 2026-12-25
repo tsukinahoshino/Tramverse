@@ -6,6 +6,10 @@ var _distance := 0.0
 var _at_stop := false
 var _destination := ""
 var _clock := ""
+var _line := ""
+var _time := ""
+var _delay := 0
+var _scheduled := false
 
 
 func _init() -> void:
@@ -19,7 +23,26 @@ func show_stop(guidance: TvGuidance, clock: String) -> void:
 	_at_stop = guidance.at_stop if guidance else false
 	_destination = guidance.destination if guidance else ""
 	_clock = clock
+	_line = guidance.line if guidance else ""
+	_scheduled = guidance != null and guidance.departure_s >= 0
+	_delay = guidance.delay_s if guidance else 0
+	_time = ""
+	if _scheduled:
+		_time = ("ab " if _at_stop else "an ") + _hm(guidance.departure_s if _at_stop else guidance.arrival_s)
 	queue_redraw()
+
+
+static func _hm(second: int) -> String:
+	@warning_ignore("integer_division")
+	var minutes := second / 60 % 1440
+	@warning_ignore("integer_division")
+	return "%02d:%02d" % [minutes / 60, minutes % 60]
+
+
+## Verspätung als +m:ss. Grün, solange sie klein ist. Die Grenzen sind eine Spielregel, keine Dienstvorschrift.
+static func delay_text(delay: int) -> String:
+	@warning_ignore("integer_division")
+	return "%s%d:%02d" % ["+" if delay > 0 else "−" if delay < 0 else "±", absi(delay) / 60, absi(delay) % 60]
 
 
 func _draw() -> void:
@@ -36,4 +59,9 @@ func _draw() -> void:
 		else:
 			way = "%d m" % (roundi(_distance / 5.0) * 5)
 	text(Vector2(pad, size.y * 0.72), way, size.y * 0.16, GREEN if _at_stop else TEXT, HORIZONTAL_ALIGNMENT_LEFT)
-	fitted(Vector2(pad, size.y * 0.89), _destination, size.y * 0.12, size.x - pad * 2.0, MUTED)
+	if _scheduled and _name != "":
+		text(Vector2(size.x - pad, size.y * 0.72), _time, size.y * 0.16, TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
+		var tint := GREEN if _delay >= -30 and _delay <= 60 else AMBER if _delay > -60 and _delay <= 180 else RED
+		text(Vector2(size.x - pad, size.y * 0.89), delay_text(_delay), size.y * 0.13, tint, HORIZONTAL_ALIGNMENT_RIGHT)
+	var line := "Linie %s → %s" % [_line, _destination] if _line != "" else _destination
+	fitted(Vector2(pad, size.y * 0.89), line, size.y * 0.12, size.x - pad * 2.0 - (size.y * 0.5 if _scheduled else 0.0), MUTED)

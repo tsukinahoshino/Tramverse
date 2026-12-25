@@ -3,11 +3,14 @@ extends TvRenderApi
 
 const Sounds := preload("res://systems/rendering/sounds.gd")
 const Cameras := preload("res://systems/rendering/cameras.gd")
+const Surfaces := preload("res://systems/rendering/surfaces.gd")
+const Atmosphere := preload("res://systems/rendering/atmosphere.gd")
+const Details := preload("res://systems/rendering/track_details.gd")
+const Vegetation := preload("res://systems/rendering/vegetation.gd")
+const Traffic := preload("res://systems/rendering/traffic_view.gd")
+const Signals := preload("res://systems/rendering/signal_view.gd")
+const Windshield := preload("res://systems/rendering/windshield.gd")
 
-const RAIL_LOOK := {
-	&"dry": {"sky": Color("7fa9d6"), "horizon": Color("cfdbe6"), "sun": 0.80, "ambient": 0.80, "fog": 0.0006},
-	&"rain": {"sky": Color("7d8790"), "horizon": Color("aab2b8"), "sun": 0.15, "ambient": 0.86, "fog": 0.0020},
-	&"snow": {"sky": Color("a9b2bc"), "horizon": Color("dfe4e8"), "sun": 0.25, "ambient": 1.0, "fog": 0.0030}}
 const ARROW_COLOR := Color("e58fae")
 const LABEL_FAR_M := 180.0
 
@@ -32,11 +35,18 @@ var _world: Node3D
 var _trams: Dictionary[StringName, Tram] = {}
 var _cameras: Cameras
 var _sounds: Sounds
-var _sun: DirectionalLight3D
-var _environment: Environment
-var _sky: ProceduralSkyMaterial
-var _drops: CPUParticles3D
-var _rail := &""
+var _surfaces := Surfaces.new()
+var _atmosphere := Atmosphere.new()
+var _details := Details.new()
+var _vegetation := Vegetation.new()
+var _traffic := Traffic.new()
+var _signals := Signals.new()
+var _windshield := Windshield.new()
+var _headlight: SpotLight3D
+var _cab_lamp: OmniLight3D
+## Obere vordere Pultkante im Fahrerstand, für die Spiegelung in der Scheibe. INF ohne Pult.
+var _desk_edge := Vector3.INF
+var _night := -1.0
 var _arrows := {}
 var _sides: Dictionary[StringName, StringName] = {}
 var _labels: Array[Label3D] = []
@@ -48,83 +58,31 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D)
 	_track = track
 	_map = map
 	_world = world
-	_light()
+	var origin := Vector2.ZERO
+	for row in city.rows("SELECT value FROM package WHERE key = 'spatial'"):
+		var spatial: Dictionary = JSON.parse_string(row.value).origin
+		origin = Vector2(spatial.easting_m, spatial.northing_m)
+	_atmosphere.setup(world, origin.x, origin.y)
 	_cameras = Cameras.new()
 	world.add_child(_cameras)
 	_sounds = Sounds.new()
 	world.add_child(_sounds)
+	_windshield.setup(_cameras.camera)
 	_stops()
 	_switches()
+	_details.build(city, track, map, world, _surfaces)
+	_vegetation.setup(_details, _surfaces)
+	_traffic.setup(city, track, map, world, _surfaces)
+	_signals.setup(city, track, map, world, _surfaces)
+	map.chunk_ready.connect(_on_chunk)
 	set_quality(_quality)
 	return OK
 
 
-func _light() -> void:
-	_sun = DirectionalLight3D.new()
-	_environment = Environment.new()
-	_sky = ProceduralSkyMaterial.new()
-	_sun.rotation_degrees = Vector3(-46, 38, 0)
-	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-	_sun.directional_shadow_max_distance = 90.0
-	_sun.shadow_bias = 0.06
-	_sun.light_color = Color("fff6e6")
-	_world.add_child(_sun)
-	var sky := Sky.new()
-	sky.sky_material = _sky
-	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
-	sky.radiance_size = Sky.RADIANCE_SIZE_64
-	_sky.sun_angle_max = 4.0
-	_environment.background_mode = Environment.BG_SKY
-	_environment.sky = sky
-	_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	_environment.ambient_light_color = Color("dfe3e6")
-	_environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR      # Luftbild und Farben bleiben, wie sie sind
-	_environment.fog_enabled = true
-	_environment.fog_aerial_perspective = 0.0
-	_environment.fog_sky_affect = 0.0
-	var holder := WorldEnvironment.new()
-	holder.environment = _environment
-	_world.add_child(holder)
-	_weather(&"dry")
-
-
-func _weather(rail: StringName) -> void:
-	_rail = rail
-	var look: Dictionary = RAIL_LOOK.get(rail, RAIL_LOOK[&"dry"])
-	_sky.sky_top_color = look.sky
-	_sky.sky_horizon_color = look.horizon
-	_sky.ground_horizon_color = look.horizon
-	_sky.ground_bottom_color = Color("6f7568")
-	_sun.light_energy = look.sun
-	_environment.ambient_light_energy = look.ambient
-	_environment.fog_density = look.fog
-	_environment.fog_light_color = look.horizon
-	if _drops:
-		_drops.queue_free()
-		_drops = null
-	if rail == &"dry":
-		return
-	var snow := rail == &"snow"
-	_drops = CPUParticles3D.new()
-	_drops.amount = [250, 500, 900][_quality]
-	_drops.lifetime = 4.0 if snow else 0.9
-	_drops.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
-	_drops.emission_box_extents = Vector3(16, 1, 16)
-	_drops.direction = Vector3.DOWN
-	_drops.spread = 12.0 if snow else 3.0
-	_drops.gravity = Vector3.ZERO
-	_drops.initial_velocity_min = 2.0 if snow else 13.0
-	_drops.initial_velocity_max = 3.0 if snow else 16.0
-	_drops.local_coords = false
-	var flake := BoxMesh.new()
-	flake.size = Vector3(0.035, 0.035, 0.035) if snow else Vector3(0.008, 0.42, 0.008)
-	var look_of := StandardMaterial3D.new()
-	look_of.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	look_of.albedo_color = Color(1, 1, 1, 0.9) if snow else Color(0.82, 0.88, 0.95, 0.38)
-	look_of.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	flake.material = look_of
-	_drops.mesh = flake
-	_world.add_child(_drops)
+func _on_chunk(_chunk_id: StringName, lod: int, root: Node3D) -> void:
+	_surfaces.adopt(root, true)
+	if lod == 0:
+		_vegetation.add_chunk(root)
 
 
 ## Name und Haltepunkt jedes Bahnsteigs. Der Haltepunkt ist im Paket als Annahme gekennzeichnet.
@@ -224,8 +182,13 @@ static func _arrow(bend: float) -> ArrayMesh:
 
 
 func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
-	if current.rail != _rail:
-		_weather(current.rail)
+	_atmosphere.update(current.service_date, current.service_second, current.weather)
+	if absf(_atmosphere.night - _night) > 0.02:
+		_night = _atmosphere.night
+		_surfaces.set_night(_night)
+	_vegetation.step()
+	_traffic.update(current)
+	_signals.update(current.aspects)
 	if not is_same(_sides, current.switch_sides):
 		_sides = current.switch_sides
 		for id: StringName in _arrows:
@@ -237,10 +200,16 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 		seen[now.course_id] = true
 		if not _trams.has(now.course_id):
 			_trams[now.course_id] = _tram(now.vehicle_id)
+		var tram := _trams[now.course_id]
+		# Weit entfernte Bahnen rechnet die Simulation vereinfacht; sie werden nicht gezeichnet.
+		tram.scene.visible = now.tier == 0 or i == current.player
+		if not tram.scene.visible:
+			continue
 		var before := now
-		if i < previous.vehicles.size() and previous.vehicles[i].course_id == now.course_id and previous.vehicles[i].frames.size() == now.frames.size():
+		if i < previous.vehicles.size() and previous.vehicles[i].course_id == now.course_id and previous.vehicles[i].frames.size() == now.frames.size() \
+				and previous.vehicles[i].tier == now.tier:
 			before = previous.vehicles[i]
-		_pose(_trams[now.course_id], before, now, alpha)
+		_pose(tram, before, now, alpha)
 	for course: StringName in _trams.keys():
 		if not seen.has(course):
 			_trams[course].scene.queue_free()
@@ -248,12 +217,57 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	var player := current.vehicles[current.player] if current.player >= 0 and current.player < current.vehicles.size() else null
 	_cameras.follow(_trams.get(player.course_id) if player else null, player)
 	_sounds.follow(player, _cameras.view)
-	if _drops:
-		# Aus dem Fahrerstand fällt der Niederschlag erst vor der Scheibe, im Fahrgastraum gar nicht.
-		var ahead := -_cameras.camera.global_basis.z
-		ahead.y = 0.0
-		_drops.global_position = _cameras.camera.global_position + ahead.normalized() * (18.0 if _cameras.view == &"cab" else 5.0) + Vector3(0, 7, 0)
-		_drops.visible = _cameras.view != &"passenger"
+	_lights(player)
+	_atmosphere.follow(_cameras.camera, _cameras.view)
+	_windshield.update(current.weather, player != null and player.wiper, _cameras.view, _desk_line())
+
+
+## Pultkante im Bild, 0 oben und 1 unten, sonst -1.
+func _desk_line() -> float:
+	var cab := _cameras.cab
+	if _cameras.view != &"cab" or cab == null or not cab.is_inside_tree() or _desk_edge == Vector3.INF or absf(_cameras.cab_yaw()) > 40.0:
+		return -1.0
+	var camera := _cameras.camera
+	var edge := cab.global_transform * _desk_edge
+	if camera.is_position_behind(edge):
+		return -1.0
+	return camera.unproject_position(edge).y / camera.get_viewport().get_visible_rect().size.y
+
+
+## Hülle aller Netze unter node, in dessen Koordinaten.
+static func _bounds(node: Node, to := Transform3D.IDENTITY) -> AABB:
+	var box := AABB()
+	for child in node.get_children():
+		var here: Transform3D = to * (child as Node3D).transform if child is Node3D else to
+		var found := _bounds(child, here)
+		if child is MeshInstance3D and (child as MeshInstance3D).mesh:
+			var own: AABB = here * (child as MeshInstance3D).mesh.get_aabb()
+			found = own if found.size == Vector3.ZERO else found.merge(own)
+		if found.size != Vector3.ZERO:
+			box = found if box.size == Vector3.ZERO else box.merge(found)
+	return box
+
+
+## Scheinwerfer des eigenen Wagens als echtes Licht und nachts ein schwaches Licht im Fahrerstand.
+func _lights(player: TvVehicleState) -> void:
+	var tram: Tram = _trams.get(player.course_id) if player else null
+	if tram == null:
+		return
+	if _headlight == null or not is_instance_valid(_headlight) or _headlight.get_parent() != tram.bodies[0]:
+		_headlight = SpotLight3D.new()
+		_headlight.position = Vector3(0, 1.0, -0.25)
+		_headlight.rotation_degrees.x = -5.0
+		_headlight.spot_range = 55.0
+		_headlight.spot_angle = 30.0
+		_headlight.spot_attenuation = 0.8
+		_headlight.light_color = Color(1.0, 0.94, 0.82)
+		_headlight.shadow_enabled = false
+		tram.bodies[0].add_child(_headlight)
+	_headlight.visible = player.headlight
+	_headlight.light_energy = 0.8 + 5.0 * _atmosphere.night
+	if _cab_lamp and is_instance_valid(_cab_lamp):
+		_cab_lamp.visible = _atmosphere.night > 0.05 and _cameras.view == &"cab"
+		_cab_lamp.light_energy = 0.22 * _atmosphere.night
 
 
 func _tram(vehicle_id: StringName) -> Tram:
@@ -262,6 +276,7 @@ func _tram(vehicle_id: StringName) -> Tram:
 	var visual: Dictionary = tram.profile.visual
 	tram.scene = (load(_city.asset_root + visual.scene) as PackedScene).instantiate()
 	_world.add_child(tram.scene)
+	_surfaces.adopt(tram.scene, false)
 	for body: Dictionary in tram.profile.bodies:
 		tram.bodies.append(tram.scene.get_node(visual.body_nodes[body.id]))
 	var parts: Dictionary = visual.get("part_nodes", {})
@@ -317,6 +332,7 @@ func set_cab(course_id: StringName, cab: TvCab) -> void:
 	if _cameras.cab and _cameras.cab != cab:
 		_cameras.cab.queue_free()
 	_cameras.cab = cab
+	_desk_edge = Vector3.INF
 	if cab == null or not _trams.has(course_id):
 		return
 	var tram := _trams[course_id]
@@ -325,7 +341,18 @@ func set_cab(course_id: StringName, cab: TvCab) -> void:
 	if cab.get_parent():
 		cab.get_parent().remove_child(cab)
 	body.add_child(cab)
-	_cameras.sit(_city.cab(entry.cab_id).eye, body)
+	_surfaces.adopt(cab, false)
+	var desk := _bounds(cab)
+	if desk.size != Vector3.ZERO:
+		_desk_edge = Vector3(0, desk.end.y, desk.position.z)
+	var eye: Dictionary = _city.cab(entry.cab_id).eye
+	_cab_lamp = OmniLight3D.new()
+	_cab_lamp.light_color = Color(1.0, 0.86, 0.66)
+	_cab_lamp.omni_range = 2.2
+	_cab_lamp.position = Vector3(-eye.position_m[1], eye.position_m[2] + 0.2, eye.position_m[0] - 0.4)
+	_cab_lamp.visible = false
+	cab.add_child(_cab_lamp)
+	_cameras.sit(eye, body)
 	_cameras.set_view(&"cab")
 
 
@@ -337,19 +364,26 @@ func steer_view(turn_deg: Vector2, zoom: float, move_m: Vector3) -> void:
 	_cameras.steer(turn_deg, zoom, move_m)
 
 
+func look_from(east_m: float, north_m: float, height_m: float, azimuth_deg: float, pitch_deg: float) -> void:
+	_cameras.look_from(_map.to_world(east_m, north_m, height_m), azimuth_deg, pitch_deg)
+
+
+func camera_point() -> Vector3:
+	var at := _cameras.camera.global_position - _map.to_world(0.0, 0.0, 0.0)
+	return Vector3(at.x, -at.z, at.y)
+
+
 func set_quality(level: int) -> void:
-	_quality = clampi(level, 0, 2)
-	# Im OpenGL-Renderer (Handys ohne Vulkan) zeichnet Godot ein schattenwerfendes Licht in einem zweiten
-	# Durchgang dazu; die Szene wird dadurch deutlich heller als unter Vulkan. Deshalb dort ohne Schatten.
-	_sun.shadow_enabled = _quality > 0 and RenderingServer.get_current_rendering_method() != "gl_compatibility"
-	_sun.directional_shadow_max_distance = 60.0 if _quality == 1 else 120.0
-	RenderingServer.directional_shadow_atlas_set_size([1024, 2048, 4096][_quality], true)
+	_quality = clampi(level, 0, 3)
+	_atmosphere.set_quality(_quality)
+	_windshield.reflections = _quality >= 2
+	_details.set_quality(_quality)
+	_vegetation.set_quality(_quality)
 	if _world and _world.is_inside_tree():
 		var view := _world.get_viewport()
-		view.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][_quality]
-		view.scaling_3d_scale = [0.67, 0.85 if OS.has_feature("mobile") else 1.0, 1.0][_quality]
-	if _drops:
-		_weather(_rail)
+		view.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X, Viewport.MSAA_4X][_quality]
+		view.scaling_3d_scale = [0.67, 0.85 if OS.has_feature("mobile") else 1.0, 1.0, 1.0][_quality]
+		view.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if _quality >= 3 else Viewport.SCREEN_SPACE_AA_DISABLED
 
 
 func stats() -> Dictionary:

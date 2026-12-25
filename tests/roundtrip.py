@@ -96,8 +96,13 @@ def read_back(path):
                            "lod2": {"asset_path": r["lod2_path"], "roof_type": r["roof_type"]} if r["lod2_path"] else None, "meta": r["meta_id"]} for r in q("SELECT * FROM building")],
             "visibility": [{"segment_id": r["segment_id"], "from_m": r["from_m"], "to_m": r["to_m"], "chunks": [[c["chunk_id"], c["lod"]] for c in q("SELECT * FROM visibility_chunk WHERE visibility_id=? ORDER BY chunk_id", r["id"])],
                             "clusters": [c["cluster_id"] for c in q("SELECT * FROM visibility_cluster WHERE visibility_id=? ORDER BY cluster_id", r["id"])]} for r in q("SELECT * FROM visibility ORDER BY id")]}
+    roads = [{**{k: r[k] for k in ("id", "kind", "speed_kmh", "claim")}, "both_ways": bool(r["both_ways"]), "points": json.loads(r["points"]), "meta": r["meta_id"],
+              "crossings": [{k: c[k] for k in ("crossing_id", "from_m", "to_m")} for c in q("SELECT * FROM road_crossing WHERE road_id=? ORDER BY seq", r["id"])]} for r in q("SELECT * FROM road")]
+    out = {"provenance": prov, "track": track, "signals": signals, "timetable": timetable, "city": city}
+    if roads:
+        out["roads"] = {**head("roads"), "roads": roads}
     db.close()
-    return {"provenance": prov, "track": track, "signals": signals, "timetable": timetable, "city": city}
+    return out
 
 
 def by_id(value):

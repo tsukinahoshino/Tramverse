@@ -49,17 +49,17 @@ static func compatible(needs: Dictionary) -> String:
 	if String(needs.contract).get_slice(".", 0) != CONTRACT_MAJOR:
 		return "Paket braucht Vertragsversion %s" % needs.contract
 	var app: String = ProjectSettings.get_setting("application/config/version")
-	if _older(app, needs.app_min):
+	if older(app, needs.app_min):
 		return "Paket braucht mindestens App-Version %s" % needs.app_min
-	if needs.app_max_exclusive != null and not _older(app, needs.app_max_exclusive):
+	if needs.app_max_exclusive != null and not older(app, needs.app_max_exclusive):
 		return "Paket läuft nur mit App-Versionen vor %s" % needs.app_max_exclusive
 	if String(needs.godot).get_slice(".", 1).to_int() > Engine.get_version_info().minor:
 		return "Paket ist mit einem neueren Godot gebaut als diese App"
 	return ""
 
 
-## Vergleicht Haupt-, Neben- und Korrekturstelle.
-static func _older(version: String, than: String) -> bool:
+## Ist version älter als than? Verglichen werden Haupt-, Neben- und Korrekturstelle.
+static func older(version: String, than: String) -> bool:
 	for i in 3:
 		var a := version.get_slice("-", 0).get_slice(".", i).to_int()
 		var b := than.get_slice("-", 0).get_slice(".", i).to_int()

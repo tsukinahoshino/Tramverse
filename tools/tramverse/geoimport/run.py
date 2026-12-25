@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from .. import contracts
-from . import buildings as buildings_mod, operation, osm, scene
+from . import buildings as buildings_mod, operation, osm, roads as roads_mod, scene, timetable as timetable_mod
 from .common import GeoImportError, Report, expand
 from .crs import Projector
 from .dgm import Terrain, read_tiles
@@ -124,6 +124,11 @@ def run(config_path, data_dir, out_dir):
                      "trips": [], "courses": []}
     else:
         report.warn("Kein befahrbarer Weg zwischen zwei Haltestellen: timetable.json fehlt, die Quelle ist unvollständig")
+    if timetable and config.get("timetable"):
+        found_table = timetable_mod.build(config, data_dir, track, paths, prov, report)
+        if found_table:
+            for key in ("services", "lines", "patterns", "trips", "courses"):
+                timetable[key] = timetable[key] + found_table[key]
 
     lows = [c["height_min_m"] for c in city["chunks"]] + [n["position"][2] for n in track["nodes"]]
     highs = [c["height_max_m"] for c in city["chunks"]] + [n["position"][2] for n in track["nodes"]]
@@ -145,6 +150,14 @@ def run(config_path, data_dir, out_dir):
     else:
         (out / "timetable.json").unlink(missing_ok=True)
     _dump(out / "city.json", city)
+    if config.get("roads"):
+        sources = {s for c in track["crossings"] for s in prov.metas.get(c["meta"], {}).get("source_ids", [])}
+        meta = prov.meta("querungen", sources, "assumed", 5, config["roads"]["note"])
+        stubs = roads_mod.build(track, [b["footprint"] for b in city["buildings"]], meta, config["roads"].get("reach_m", roads_mod.REACH_M))
+        _dump(out / "roads.json", {**head("roads"), "roads": stubs})
+        report.stats["Straßen- und Wegstücke an Querungen (angenommen)"] = len(stubs)
+    else:
+        (out / "roads.json").unlink(missing_ok=True)
     document = prov.document()
     _dump(out / "provenance" / "import.json", document)
     _vehicles(out, config.get("vehicles", []), package_id)

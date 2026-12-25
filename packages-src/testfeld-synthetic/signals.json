@@ -1,6 +1,6 @@
 {
  "format": "tramverse.signals",
- "format_version": "1.1.0",
+ "format_version": "1.2.0",
  "package_id": "testfeld-synthetic",
  "rulebook_id": "de-bostrab-1987",
  "placements": [
@@ -388,6 +388,68 @@
    "controller_id": null,
    "position_claim": "fictional",
    "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-vor-o",
+   "segment_id": "sg-s-1",
+   "at_m": 312,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "F 0",
+      "F 4",
+      "F 1"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-vorrang",
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-vor-w",
+   "segment_id": "sg-n-1",
+   "at_m": 62,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "F 0",
+      "F 4",
+      "F 1"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-vorrang",
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
   }
  ],
  "detectors": [
@@ -429,6 +491,38 @@
    "at_m": 260,
    "applies_to": "forward",
    "kind": "switch_request",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "dt-vor-o-req",
+   "segment_id": "sg-s-1",
+   "at_m": 289,
+   "applies_to": "forward",
+   "kind": "request",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "dt-vor-o-rel",
+   "segment_id": "sg-s-1",
+   "at_m": 330,
+   "applies_to": "forward",
+   "kind": "release",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "dt-vor-w-req",
+   "segment_id": "sg-n-0",
+   "at_m": 5,
+   "applies_to": "forward",
+   "kind": "request",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "dt-vor-w-rel",
+   "segment_id": "sg-n-1",
+   "at_m": 80,
+   "applies_to": "forward",
+   "kind": "release",
    "meta": "mt-testfeld"
   }
  ],
@@ -521,6 +615,29 @@
       }
      }
     ]
+   },
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "ct-vorrang",
+   "kind": "road_intersection",
+   "target_id": "cx-nord",
+   "signal_ids": [
+    "sl-vor-o",
+    "sl-vor-w"
+   ],
+   "detector_ids": [
+    "dt-vor-o-req",
+    "dt-vor-o-rel",
+    "dt-vor-w-req",
+    "dt-vor-w-rel"
+   ],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 12,
+    "amber_s": 3,
+    "clearance_s": 2
    },
    "meta": "mt-testfeld"
   }

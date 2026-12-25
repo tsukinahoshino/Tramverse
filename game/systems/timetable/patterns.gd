@@ -1,101 +1,224 @@
 extends TvTimetableApi
-## Kurse und Aufträge eines Betriebstags. Hat das Paket keinen Fahrplan, wird jeder Fahrweg zu einer freien Fahrt ohne Zeiten.
+## Kurse und Aufträge eines Betriebstags. Jeder Fahrweg ist außerdem als freie Fahrt ohne Zeiten fahrbar.
 
 const FREE := "frei/"
 
 var _city: TvCityPackage
 var _track: TvTrackApi
-## Fahrweg -> TvDuty ohne Fahrt und Zeiten.
-var _routes := {}
+## Fahrweg -> {route, forward, destination, line, platforms, names}
+var _patterns := {}
 var _titles := {}
-## Kurs -> Fahrten [Beginn, Ende, Fahrt, Fahrweg, Halte].
+## Kurs -> Fahrten [TvTrip, Fahrweg].
 var _courses := {}
-var _done := {}
+var _trips := {}
+var _scheduled := PackedStringArray()
+## Kurs -> [Fahrt, nächster Halt]. Fehlt, solange der Kurs noch nicht begonnen hat.
+var _progress := {}
 var _delay := {}
 
 
 func setup(city: TvCityPackage, track: TvTrackApi) -> Error:
 	_city = city
 	_track = track
-	for row in city.rows("SELECT id, destination FROM pattern ORDER BY id"):
-		var job := TvDuty.new()
-		job.destination = row.destination
+	for row in city.rows("SELECT p.id, p.destination, l.number FROM pattern p JOIN line l ON l.id = p.line_id ORDER BY p.id"):
+		var pattern := {"route": PackedInt32Array(), "forward": PackedByteArray(), "destination": row.destination, "line": row.number,
+			"platforms": [] as Array[StringName], "names": PackedStringArray()}
 		for leg in city.rows("SELECT segment_id, travel FROM pattern_leg WHERE pattern_id = ? ORDER BY seq", [row.id]):
-			job.route.append(track.segment_index(leg.segment_id))
-			job.route_forward.append(int(leg.travel == "forward"))
-		_routes[row.id] = job
+			pattern.route.append(track.segment_index(leg.segment_id))
+			pattern.forward.append(int(leg.travel == "forward"))
+		for stop in city.rows("SELECT pp.platform_id, s.name FROM pattern_platform pp JOIN platform p ON p.id = pp.platform_id JOIN stop s ON s.id = p.stop_id WHERE pp.pattern_id = ? ORDER BY pp.seq", [row.id]):
+			pattern.platforms.append(StringName(stop.platform_id))
+			pattern.names.append(stop.name)
+		_patterns[row.id] = pattern
+	_free_runs()
 	return OK
+
+
+func _free_runs() -> void:
+	for id: String in _patterns:
+		var pattern: Dictionary = _patterns[id]
+		var trip := _trip(FREE + id, FREE + id, pattern)
+		for i in pattern.platforms.size():
+			trip.arrivals.append(-1)
+			trip.departures.append(-1)
+		_courses[FREE + id] = [[trip, id]]
+		_titles[FREE + id] = pattern.destination
+		_trips[FREE + id] = trip
+
+
+func _trip(trip_id: String, course_id: String, pattern: Dictionary) -> TvTrip:
+	var trip := TvTrip.new()
+	trip.trip_id = trip_id
+	trip.course_id = course_id
+	trip.line = "" if trip_id.begins_with(FREE) else pattern.line
+	trip.destination = pattern.destination
+	trip.platform_ids = pattern.platforms
+	trip.names = pattern.names
+	return trip
+
+
+## Läuft der Dienst an diesem Datum?
+func _runs(service: Dictionary, date: String, exceptions: Dictionary) -> bool:
+	if date < service.valid_from or date > service.valid_to:
+		return false
+	if exceptions.has(date):
+		return exceptions[date]
+	var weekday: int = Time.get_datetime_dict_from_datetime_string(date, true).weekday
+	return String(service.weekdays)[(weekday + 6) % 7] == "1"
+
+
+## Dienst -> [Zeile, Ausnahmen].
+func _services() -> Dictionary:
+	var out := {}
+	for row in _city.rows("SELECT id, weekdays, valid_from, valid_to FROM service"):
+		var exceptions := {}
+		for item in _city.rows("SELECT date, runs FROM service_exception WHERE service_id = ?", [row.id]):
+			exceptions[item.date] = item.runs == 1
+		out[row.id] = [row, exceptions]
+	return out
+
+
+func service_days(from: String, to: String) -> PackedStringArray:
+	var used := {}
+	for row in _city.rows("SELECT DISTINCT service_id FROM course"):
+		used[row.service_id] = true
+	var services := _services()
+	var out := PackedStringArray()
+	var day := Time.get_unix_time_from_datetime_string(from)
+	var end := Time.get_unix_time_from_datetime_string(to)
+	while day <= end:
+		var date := Time.get_date_string_from_unix_time(day)
+		for id: String in used:
+			if _runs(services[id][0], date, services[id][1]):
+				out.append(date)
+				break
+		day += 86400
+	return out
 
 
 func open_day(service_date: String) -> PackedStringArray:
 	_courses.clear()
 	_titles.clear()
-	_done.clear()
+	_trips.clear()
+	_progress.clear()
 	_delay.clear()
-	var weekday: int = Time.get_datetime_dict_from_datetime_string(service_date, true).weekday
-	for row in _city.rows("SELECT c.id, c.number, s.id AS service, s.weekdays FROM course c JOIN service s ON s.id = c.service_id WHERE ? BETWEEN s.valid_from AND s.valid_to ORDER BY c.id", [service_date]):
-		var runs: bool = String(row.weekdays)[(weekday + 6) % 7] == "1"
-		for exception in _city.rows("SELECT runs FROM service_exception WHERE service_id = ? AND date = ?", [row.service, service_date]):
-			runs = exception.runs == 1
-		if not runs:
+	_scheduled.clear()
+	_free_runs()
+	var services := _services()
+	for row in _city.rows("SELECT id, number, service_id FROM course ORDER BY id"):
+		if not services.has(row.service_id) or not _runs(services[row.service_id][0], service_date, services[row.service_id][1]):
 			continue
-		var trips := []
-		for trip in _city.rows("SELECT t.id, t.start_s, t.end_s, t.pattern_id FROM course_trip x JOIN trip t ON t.id = x.trip_id WHERE x.course_id = ? ORDER BY x.seq", [row.id]):
-			trips.append({"id": trip.id, "start": trip.start_s, "end": trip.end_s, "pattern": trip.pattern_id,
-				"calls": _city.rows("SELECT p.platform_id, k.arrival_s, k.departure_s FROM call k JOIN pattern_platform p ON p.pattern_id = ? AND p.seq = k.seq WHERE k.trip_id = ? ORDER BY k.seq", [trip.pattern_id, trip.id])})
-		if not trips.is_empty():
-			_courses[row.id] = trips
+		var list := []
+		for item in _city.rows("SELECT t.id, t.start_s, t.end_s, t.pattern_id FROM course_trip x JOIN trip t ON t.id = x.trip_id WHERE x.course_id = ? ORDER BY x.seq", [row.id]):
+			var trip := _trip(item.id, row.id, _patterns[item.pattern_id])
+			trip.start_s = item.start_s
+			trip.end_s = item.end_s
+			for call in _city.rows("SELECT arrival_s, departure_s FROM call WHERE trip_id = ? ORDER BY seq", [item.id]):
+				trip.arrivals.append(call.arrival_s)
+				trip.departures.append(call.departure_s)
+			list.append([trip, item.pattern_id])
+			_trips[item.id] = trip
+		if not list.is_empty():
+			_courses[row.id] = list
 			_titles[row.id] = "Kurs %s" % row.number
-	if _courses.is_empty():
-		for pattern: String in _routes:
-			var calls := []
-			for stop in _city.rows("SELECT platform_id FROM pattern_platform WHERE pattern_id = ? ORDER BY seq", [pattern]):
-				calls.append({"platform_id": stop.platform_id, "arrival_s": -1, "departure_s": -1})
-			_courses[FREE + pattern] = [{"id": FREE + pattern, "start": 0, "end": 1 << 30, "pattern": pattern, "calls": calls}]
-			_titles[FREE + pattern] = _routes[pattern].destination
-	return PackedStringArray(_courses.keys())
+			_scheduled.append(row.id)
+	return _scheduled.duplicate() if not _scheduled.is_empty() else free_courses()
+
+
+func free_courses() -> PackedStringArray:
+	var out := PackedStringArray()
+	for id: String in _patterns:
+		out.append(FREE + id)
+	return out
+
+
+func trips() -> Array[TvTrip]:
+	var out: Array[TvTrip] = []
+	for course in _scheduled:
+		for item: Array in _courses[course]:
+			out.append(item[0])
+	out.sort_custom(func(a: TvTrip, b: TvTrip) -> bool: return a.start_s < b.start_s or a.start_s == b.start_s and a.trip_id < b.trip_id)
+	return out
+
+
+func trip(trip_id: StringName) -> TvTrip:
+	return _trips.get(String(trip_id))
+
+
+func select(course_id: StringName, trip_id: StringName) -> bool:
+	var list: Array = _courses.get(String(course_id), [])
+	for i in list.size():
+		if list[i][0].trip_id == trip_id:
+			_progress[String(course_id)] = [i, 0]
+			_delay.erase(String(course_id))
+			return true
+	return false
 
 
 func course_title(course_id: StringName) -> String:
 	return _titles.get(String(course_id), "")
 
 
+## [Fahrt, nächster Halt] des Kurses oder leer.
+func _position(course: String, service_second: int) -> Array:
+	var list: Array = _courses.get(course, [])
+	var at: Array = _progress.get(course, [])
+	if at.is_empty():
+		for i in list.size():
+			if list[i][0].end_s < 0 or service_second <= list[i][0].end_s:
+				return [i, 0]
+		return []
+	if at[1] >= list[at[0]][0].platform_ids.size() and not course.begins_with(FREE):
+		return [at[0] + 1, 0] if at[0] + 1 < list.size() else []
+	return at
+
+
 func duty(course_id: StringName, service_second: int) -> TvDuty:
-	for trip: Dictionary in _courses.get(String(course_id), []):
-		if service_second > trip.end:
-			continue
-		var plan: TvDuty = _routes[trip.pattern]
-		var job := TvDuty.new()
-		job.trip_id = trip.id
-		job.destination = plan.destination
-		job.route = plan.route
-		job.route_forward = plan.route_forward
-		var next: int = _done.get(String(course_id), 0)
-		if next < trip.calls.size():
-			job.next_platform_id = trip.calls[next].platform_id
-			job.arrival_s = trip.calls[next].arrival_s
-			job.departure_s = trip.calls[next].departure_s
-		return job
-	return null
+	var course := String(course_id)
+	var at := _position(course, service_second)
+	if at.is_empty():
+		return null
+	var current: TvTrip = _courses[course][at[0]][0]
+	var pattern: Dictionary = _patterns[_courses[course][at[0]][1]]
+	var job := TvDuty.new()
+	job.trip_id = current.trip_id
+	job.destination = current.destination
+	job.route = pattern.route
+	job.route_forward = pattern.forward
+	var next: int = at[1]
+	job.call_index = next
+	job.arrival_s = -1
+	job.departure_s = -1
+	if next < current.platform_ids.size():
+		job.next_platform_id = current.platform_ids[next]
+		job.arrival_s = current.arrivals[next]
+		job.departure_s = current.departures[next]
+		job.final = next == current.platform_ids.size() - 1
+	return job
 
 
 func report_call(course_id: StringName, platform_id: StringName, service_second: int, departing: bool) -> void:
-	var job := duty(course_id, service_second)
-	if job == null:
+	var course := String(course_id)
+	var at := _position(course, service_second)
+	if at.is_empty():
 		return
-	var calls: Array = []
-	for trip: Dictionary in _courses[String(course_id)]:
-		if trip.id == job.trip_id:
-			calls = trip.calls
-	var from: int = _done.get(String(course_id), 0)
-	for i in range(from, calls.size()):
-		if calls[i].platform_id == platform_id:
-			var planned: int = calls[i].departure_s if departing else calls[i].arrival_s
-			if planned >= 0:
-				_delay[String(course_id)] = service_second - planned
-			if departing:
-				_done[String(course_id)] = i + 1 if i + 1 < calls.size() or calls[0].platform_id != calls[-1].platform_id else 1   # Ring: nach dem letzten Halt von vorn
-			return
+	var current: TvTrip = _courses[course][at[0]][0]
+	for i in range(at[1], current.platform_ids.size()):
+		if current.platform_ids[i] != platform_id:
+			continue
+		var planned: int = current.departures[i] if departing else current.arrivals[i]
+		if planned >= 0:
+			_delay[course] = service_second - planned
+		var last := i == current.platform_ids.size() - 1
+		if departing:
+			# Ringe fangen nach dem letzten Halt von vorn an.
+			var ring := current.platform_ids[0] == current.platform_ids[-1]
+			_progress[course] = [at[0], 1 if last and ring and course.begins_with(FREE) else i + 1]
+		elif last and not course.begins_with(FREE):
+			_progress[course] = [at[0], i + 1]
+		else:
+			_progress[course] = [at[0], i]
+		return
 
 
 func delay_s(course_id: StringName) -> int:
@@ -103,13 +226,15 @@ func delay_s(course_id: StringName) -> int:
 
 
 func save_state() -> Dictionary:
-	return {"done": _done.duplicate(), "delay": _delay.duplicate()}
+	return {"progress": _progress.duplicate(true), "delay": _delay.duplicate()}
 
 
 func load_state(state: Dictionary) -> Error:
-	_done = {}
-	for course: String in state.done:
-		_done[course] = int(state.done[course])
+	_progress = {}
+	for course: String in state.progress:
+		if not _courses.has(course):
+			return ERR_INVALID_DATA
+		_progress[course] = [int(state.progress[course][0]), int(state.progress[course][1])]
 	_delay = {}
 	for course: String in state.delay:
 		_delay[course] = int(state.delay[course])

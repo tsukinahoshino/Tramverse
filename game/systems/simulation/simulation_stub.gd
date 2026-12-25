@@ -87,6 +87,22 @@ func set_auto_switches(_enabled: bool) -> void:
 	pass
 
 
+func set_weather(_weather: StringName) -> void:
+	pass
+
+
+func set_traffic(_trams: bool, _road: bool, _passengers: float) -> void:
+	pass
+
+
+func set_focus(_east: float, _north: float) -> void:
+	pass
+
+
+func trip_report() -> Dictionary:
+	return {}
+
+
 func save_state() -> Dictionary:
 	return {
 		"date": _date, "second": _second, "tick": _tick,

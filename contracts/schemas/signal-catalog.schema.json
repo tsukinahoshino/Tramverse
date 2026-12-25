@@ -28,6 +28,9 @@
               "close_doors", "depart", "ring_bell", "stop_point", "power_off", "power_on", "pantograph_down", "pantograph_up", "pantograph_stop", "section_insulator",
               "no_meeting_begin", "no_meeting_end" ] },
           "image": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" }, "meaning": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" },
+          "glyph": {
+            "description": "Aussehen des Leuchtbilds, für Lichtsignale und Tafeln mit Leuchtbild-Form. Die App zeichnet danach; sie kennt nie den Signalnamen. Fehlt es, zeigt die App nur eine dunkle Optik.",
+            "enum": ["bar_horizontal", "bar_left", "bar_right", "bar_vertical", "chevron_down_bar", "chevron_left", "chevron_left_bar", "chevron_right", "chevron_right_bar", "chevron_up", "chevron_up_bar", "dot", "lamp_green", "lamp_red", "lamp_red_blinking", "lamp_white", "lamp_white_blinking", "lamps_green_over_yellow", "lamps_green_rising", "lamps_green_yellow_rising", "lamps_yellow_rising", "letter_t", "number_white", "number_yellow", "ring", "triangle_down"] },
           "value": { "enum": [ null, "speed_kmh" ], "description": "speed_kmh: Das Signal braucht value_kmh." } } }
     }
   }

@@ -1,10 +1,10 @@
 {
  "format": "tramverse.package-manifest",
- "format_version": "1.1.0",
+ "format_version": "1.2.0",
  "package_id": "brandenburg-havel-current",
- "version": "0.1.0",
+ "version": "0.2.0",
  "channel": "dev",
- "title": "Brandenburg an der Havel – Hauptbahnhof und Ring (Prototyp)",
+ "title": "Brandenburg an der Havel – Linie 6 und Ring (Prototyp)",
  "city": {
   "slug": "brandenburg-havel",
   "name": "Brandenburg an der Havel",
@@ -38,7 +38,7 @@
   }
  },
  "compatibility": {
-  "contract": "1.1.0",
+  "contract": "1.2.0",
   "app_min": "0.1.0",
   "app_max_exclusive": null,
   "godot": "4.8"
@@ -48,29 +48,29 @@
    "path": "assets.android.cl-333-5808.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 3740056,
-   "sha256": "19c338a8835e20758c334870ee66058bf4f5701a05ccc4019b32b3afd00cb953"
+   "bytes": 3741592,
+   "sha256": "af9787291ca611a52d609656b22a23a3b1f118e67aaa5a4bfc1544762c484f6f"
   },
   {
    "path": "assets.android.cl-333-5809.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 1915060,
-   "sha256": "ed7a7f1c3d5e61b203244a85f8955bdc4737ffefb2e209893d9106bdf790fef7"
+   "bytes": 1916340,
+   "sha256": "13530cad0f0b7d3430c1d72b87acea05e15b8055c9da329407699d44afb23c0c"
   },
   {
    "path": "assets.android.cl-334-5808.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 7280180,
-   "sha256": "56b3444c5e2cbe5843d00c1e5d25bb5ca1152a4fd165613b7255f08d7792a096"
+   "bytes": 7281716,
+   "sha256": "73bb61772b40adce53683d6f8914cc02ebc6e414a1d5442579e2dc79fdc1f50e"
   },
   {
    "path": "assets.android.cl-334-5809.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 4533844,
-   "sha256": "08f4eda136076a759a13026f90473ed046f8a5c5339b40fe9e282034a41a1bd9"
+   "bytes": 4535284,
+   "sha256": "7865656357a114f5158a29243c245707ef4a15a5c9f396eadeaea82150e945b9"
   },
   {
    "path": "assets.android.pck",
@@ -83,29 +83,29 @@
    "path": "assets.windows.cl-333-5808.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 3688856,
-   "sha256": "980a203cec04c6db01b5d585b477a17b0a6706758db2c6033cdd3c421b6bc1e5"
+   "bytes": 3690392,
+   "sha256": "02d067cb71a7baac9245b1f9d4c10b3cf35d1af92b90e1a15297f77724ba5e6f"
   },
   {
    "path": "assets.windows.cl-333-5809.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 1893588,
-   "sha256": "ad3f79a1ea3b68f554b7ad85a3ea65873128aab1d48e497addb4914489f3f753"
+   "bytes": 1894868,
+   "sha256": "e2ac05dfb83622eaaf5e4cb5eb6f90caee513cf56c938e1c402f92c52befd264"
   },
   {
    "path": "assets.windows.cl-334-5808.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 7145524,
-   "sha256": "9f9e520922709acc2319023f928a50cad664eb829aa96de74181645a76c2e33f"
+   "bytes": 7147060,
+   "sha256": "1dc8ae5c35bf116ba9ebb044f5fa13afa2fc07fadc2f4e3d23a2e43853c61ba5"
   },
   {
    "path": "assets.windows.cl-334-5809.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 4461652,
-   "sha256": "be85f72a0948d02b8b47445e8ec801120fbe229936f0122344e864a53bdd134e"
+   "bytes": 4463092,
+   "sha256": "df9e85bebb3af451afae4265b6fb028b56bfd8cefe9b6d782af4f69de9c59425"
   },
   {
    "path": "assets.windows.pck",
@@ -125,8 +125,8 @@
    "path": "network.sqlite",
    "role": "network",
    "platform": "all",
-   "bytes": 1241088,
-   "sha256": "2718e48dd5f4ecfd388d52c34e29228d3de32cb141372a5e784938933f2c079d"
+   "bytes": 1318912,
+   "sha256": "acd912ab0f28e43b2b1bedda6857d329fd4daaa788a49bba4a9509fb4ed1eaf2"
   },
   {
    "path": "vehicles/vh-skoda-48t.json",
@@ -137,16 +137,17 @@
   }
  ],
  "sizes": {
-  "android_bytes": 18851612,
-  "windows_bytes": 18570428
+  "android_bytes": 18935228,
+  "windows_bytes": 18654044
  },
  "attribution": [
   "© GeoBasis-DE/LGB 2026, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)",
-  "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+  "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+  "Fahrzeiten: Verkehrsbetriebe Brandenburg an der Havel GmbH (VBBr), https://www.vbbr.de"
  ],
  "build": {
   "tool_version": "1.0.0",
-  "source_commit": null,
-  "built_at": "2026-12-25T16:18:52Z"
+  "source_commit": "18d4d06aed8f5786f2d6ad136e529f9d7a2e2dc5",
+  "built_at": "2026-12-25T20:31:37Z"
  }
 }

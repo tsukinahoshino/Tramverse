@@ -23,6 +23,7 @@ def compile_network(data, path):
             _provenance(db, data["provenance"])
             _track(db, data["track"], data["signals"])
             _timetable(db, data["timetable"])
+            _roads(db, data.get("roads"))
             _city(db, data["city"])
         broken = db.execute("PRAGMA foreign_key_check").fetchall()
         state = db.execute("PRAGMA integrity_check").fetchone()[0]
@@ -83,7 +84,7 @@ def _track(db, t, sig):
     _put(db, "signal", ((s["id"], s["segment_id"], s["at_m"], s["applies_to"], s["mount"], s["side"], s["offset_m"]["value"], s["offset_m"]["meta"], s["height_m"]["value"], s["height_m"]["meta"], s["value_kmh"], s["controller_id"], s["position_claim"], s["meta"])
                         for s in sig["placements"]))
     known, used = signal_types(sig["rulebook_id"]), sorted({a for s in sig["placements"] for h in s["heads"] for a in h["aspects"]})
-    _put(db, "signal_type", ((a, *(known[a][k] for k in ("form", "effect", "image", "meaning")), signal_asset(a)) for a in used))
+    _put(db, "signal_type", ((a, *(known[a][k] for k in ("form", "effect", "image", "meaning")), signal_asset(a), known[a].get("glyph")) for a in used))
     _put(db, "signal_aspect", ((s["id"], h["id"], i, a, int(a == h["initial"])) for s in sig["placements"] for h in s["heads"] for i, a in enumerate(h["aspects"])))
     _put(db, "single_track_entry", ((s["id"], e["node_id"], i, e["signal_id"]) for s in t["single_track_sections"] for i, e in enumerate(s["entries"])))
     _put(db, "detector", ((d["id"], d["segment_id"], d["at_m"], d["applies_to"], d["kind"], d["meta"]) for d in sig["detectors"]))
@@ -103,6 +104,13 @@ def _timetable(db, tt):
     _put(db, "course", ((c["id"], c["number"], c["service_id"], c["claim"], c["meta"]) for c in tt["courses"]))
     _put(db, "course_trip", ((c["id"], i, t) for c in tt["courses"] for i, t in enumerate(c["trip_ids"])))
     _put(db, "course_vehicle", ((c["id"], i, v) for c in tt["courses"] for i, v in enumerate(c["vehicle_ids"])))
+
+
+def _roads(db, roads):
+    if not roads:
+        return
+    _put(db, "road", ((r["id"], r["kind"], r["speed_kmh"], int(r["both_ways"]), r["claim"], _json(r["points"]), r["meta"]) for r in roads["roads"]))
+    _put(db, "road_crossing", ((r["id"], i, c["crossing_id"], c["from_m"], c["to_m"]) for r in roads["roads"] for i, c in enumerate(r["crossings"])))
 
 
 def _city(db, city):

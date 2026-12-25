@@ -28,7 +28,10 @@ STEEL, GROOVE, WIRE = (176, 176, 180), (38, 36, 35), (30, 30, 32)
 SLAB, EDGE, KERB = (158, 154, 148), (236, 234, 226), (128, 125, 121)
 OPEN_GROUND = (122, 126, 112)
 # Neutrale Platzhaltertöne. Sie bilden keine echte Fassade ab.
-FACADES = ((222, 214, 200), (208, 200, 188), (226, 220, 210), (200, 190, 180), (214, 204, 184), (196, 194, 190), (230, 224, 216), (206, 196, 192))
+# Töne für den Fassadenshader der App; er liest die Bauart an ihnen ab.
+PUTZ = ((222, 214, 200), (208, 200, 188), (226, 220, 210), (214, 204, 184), (230, 224, 216), (206, 196, 192), (214, 196, 164), (196, 205, 190))
+KLINKER = ((150, 82, 64), (132, 70, 56))
+PLATTE = ((184, 180, 172), (170, 170, 166), (192, 186, 176))
 
 
 def signed_area(ring):
@@ -88,8 +91,22 @@ def footprint(building):
 
 
 def _facade(building):
-    """Fester Platzhalterton je Gebäude, damit Nachbarhäuser unterscheidbar sind."""
-    return FACADES[zlib.crc32(building["id"].encode()) % len(FACADES)]
+    """Farbton je Gebäude. Welche Bauart ein Haus wirklich hat, ist nicht erfasst – die Zuteilung ist eine Annahme
+    nach Grundriss und Nutzung: lange, schmale Wohnzeilen als Plattenbau, ein Teil der übrigen Häuser als Klinker
+    (bei öffentlichen öfter), der Rest als Putz."""
+    seed = zlib.crc32(building["id"].encode())
+    box = oriented_box(building["ring"])
+    short, long = sorted((np.linalg.norm(box[1] - box[0]), np.linalg.norm(box[3] - box[0])))
+    function = (building["source"].function or "").lower()
+    public = function.startswith("öffentlich")
+    homes = function.startswith("wohn")
+    if homes and long >= 35.0 and 9.0 <= short <= 16.0 and building["area"] >= 0.85 * long * short:
+        colours = PLATTE
+    elif seed % (2 if public else 6) == 0:
+        colours = KLINKER
+    else:
+        colours = PUTZ
+    return colours[seed // 7 % len(colours)]
 
 
 def _roof_uv(points):
@@ -387,6 +404,8 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
         report.warn(f"{blocking} Gebäude ragen näher als {CLEAR_HALF_M} m an eine Gleisachse und fehlen im Paket – Durchfahrten und Brücken prüfen")
     if skipped:
         report.warn(f"{skipped} Gebäude ohne brauchbaren Grundriss oder ohne Höhe übersprungen")
+    if prepared:
+        report.note("Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst")
 
     rails, rails_far = (build_track(track, origin, (track["gauge_mm"]["value"] or 1435) / 1000, near) for near in (True, False))
     decks = build_platforms(track, origin, platform_width or {})

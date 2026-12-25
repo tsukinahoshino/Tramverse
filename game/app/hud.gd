@@ -1,22 +1,33 @@
 class_name TvHud
 extends CanvasLayer
-## Pause, Kamerawahl und kurze Meldungen über der Fahrt.
+## Pause, Kamerawahl, Sicherung, Fahrgäste, Kontrollliste und kurze Meldungen über der Fahrt.
 
 signal pause_pressed
 signal view_pressed
+signal checked
 
 const Push := preload("res://core/touch/push.gd")
+const Status := preload("res://app/hud_status.gd")
+const Checklist := preload("res://app/checklist.gd")
 const VIEW_NAMES := {&"cab": "Fahrerstand", &"passenger": "Fahrgastraum", &"chase": "Außen", &"free": "Frei"}
 const SIDES := {&"left": "links", &"straight": "geradeaus", &"right": "rechts"}
 const REFUSED := {&"none": "Keine Weiche in Reichweite", &"side": "Diese Lage gibt es hier nicht", &"occupied": "Weiche ist belegt", &"locked": "Weiche ist verschlossen", &"damaged": "Weiche ist beschädigt"}
+const WARNINGS := {&"speed": "Zu schnell", &"early": "Zu früh abgefahren", &"doors": "Türen während des Fahrgastwechsels geschlossen", &"distance": "Abstand halten"}
+const VIOLATIONS := {&"speed": "Verstoß: Höchstgeschwindigkeit deutlich überschritten", &"signal": "Verstoß: Halt zeigendes Signal überfahren",
+	&"route": "Verstoß: Fahrweg ohne Freigabe befahren", &"collision": "Zusammenstoß", &"missed": "Verstoß: Haltestelle ausgelassen"}
+const HINTS := {&"explore": "Ziehen dreht den Blick · Mausrad oder zwei Finger bewegen die Kamera"}
 
+var status := Status.new()
+var checklist: Checklist
 var _root := Control.new()
 var _pause := Push.new()
 var _view := Push.new()
 var _notice := Label.new()
 var _toast := Label.new()
+var _clock := Label.new()
 var _toast_until := 0.0
 var _scale := 1.0
+var _mode := &"free"
 
 
 func _init() -> void:
@@ -32,17 +43,34 @@ func _init() -> void:
 			if value > 0.5:
 				pair[2].emit())
 		_root.add_child(push)
-	_notice.text = "PLATZHALTER: Fahrzeug, Gebäude, Fahrdraht · Tempo angenommen · Gelände eben"
-	_notice.add_theme_color_override("font_color", Color(1, 1, 1, 0.72))
-	_notice.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
-	_notice.add_theme_constant_override("outline_size", 4)
+	_root.add_child(status)
+	_notice.text = "PLATZHALTER: Fahrzeug, Gebäude, Fahrdraht · Tempo angenommen · Gelände eben\nMasten, Borde, Dächer, Grün, Fassadenart: frei gesetzt"
+	for label: Label in [_notice, _clock]:
+		label.add_theme_color_override("font_color", Color(1, 1, 1, 0.72))
+		label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
+		label.add_theme_constant_override("outline_size", 4)
+		_root.add_child(label)
 	_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_root.add_child(_notice)
+	_clock.visible = false
 	_toast.add_theme_stylebox_override("normal", TvLook.box(Color(0.10, 0.09, 0.13, 0.86), Color(TvLook.ACCENT, 0.7), 14, 18))
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast.visible = false
 	_root.add_child(_toast)
 	_root.resized.connect(_arrange)
+
+
+## mode: free, timetable, career, depot oder explore.
+func set_mode(mode: StringName) -> void:
+	_mode = mode
+	_clock.visible = mode == &"explore"
+	_view.visible = mode != &"explore"
+	if mode == &"depot" and checklist == null:
+		checklist = Checklist.new()
+		checklist.completed.connect(func() -> void: checked.emit())
+		_root.add_child(checklist)
+	if HINTS.has(mode):
+		toast(HINTS[mode], 6.0)
+	_arrange()
 
 
 func set_layout(scale_factor: float) -> void:
@@ -63,13 +91,34 @@ func _arrange() -> void:
 	_notice.add_theme_font_size_override("font_size", roundi(13.0 * clampf(u, 0.8, 1.2)))
 	_notice.reset_size()
 	_notice.position = Vector2(area.end.x - _notice.size.x, area.position.y + 84.0 * u)
+	# Gleich unter „Nächster Halt“ des Fahrerstands, das 330 x 112 Einheiten belegt.
+	status.position = area.position + Vector2(0, 118.0 * u)
+	status.size = Vector2(330.0, 90.0) * u
+	status.queue_redraw()
+	_clock.add_theme_font_size_override("font_size", roundi(22.0 * clampf(u, 0.75, 1.2)))
+	_clock.position = area.position
+	if checklist:
+		checklist.size = Vector2(560.0, 150.0) * u
+		checklist.position = Vector2(area.get_center().x - checklist.size.x / 2.0, area.position.y)
+		checklist.queue_redraw()
 	_toast.add_theme_font_size_override("font_size", roundi(20.0 * clampf(u, 0.75, 1.2)))
 	_place_toast()
 
 
 func _place_toast() -> void:
 	_toast.reset_size()
-	_toast.position = Vector2((_root.size.x - _toast.size.x) / 2.0, _root.size.y * 0.27)
+	_toast.position = Vector2((_root.size.x - _toast.size.x) / 2.0, _root.size.y * 0.30)
+
+
+## Jedes Bild: Sicherung, Fahrgäste, Uhr und Kontrollliste.
+func show_frame(picture: TvSnapshot, passengers: bool) -> void:
+	status.show_guidance(picture.guidance, passengers)
+	if checklist and picture.player >= 0:
+		checklist.show_state(picture.vehicles[picture.player])
+	if _clock.visible:
+		var minutes := floori(picture.service_second / 60.0) % 1440
+		@warning_ignore("integer_division")
+		_clock.text = "%02d:%02d" % [minutes / 60, minutes % 60]
 
 
 func show_view(view: StringName) -> void:
@@ -106,3 +155,7 @@ func tell(kind: StringName, data: Dictionary) -> void:
 			toast("Verschlossene Weiche aufgefahren und beschädigt", 5.0)
 		&"track_end":
 			toast("Ende des abgebildeten Gleisnetzes. Fahrtrichtung wechseln und zurückfahren.", 5.0)
+		&"warning":
+			toast(WARNINGS.get(data.code, "Hinweis"), 3.0)
+		&"violation":
+			toast(VIOLATIONS.get(data.code, "Verstoß"), 4.0)

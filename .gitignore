@@ -8,3 +8,4 @@ __pycache__/
 *.os
 .sconsign.dblite
 *.pem
+/game/addons/gut/

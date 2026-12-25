@@ -4,11 +4,21 @@ extends RefCounted
 ## Betriebstage, Kurse und Aufträge. Lieferant: Agent E.
 
 @abstract func setup(city: TvCityPackage, track: TvTrackApi) -> Error
-## Öffnet einen Betriebstag (YYYY-MM-DD) und nennt seine Kurse.
+## Öffnet einen Betriebstag (YYYY-MM-DD) und nennt seine Kurse. Fährt an dem Tag nichts, sind es die freien Fahrten.
 @abstract func open_day(service_date: String) -> PackedStringArray
-## Pakete ohne Fahrplan bieten ihre Fahrwege als freie Fahrten an, Kennung "frei/<Fahrweg>".
+## Jeder Fahrweg als freie Fahrt ohne Zeiten, Kennung "frei/<Fahrweg>", an jedem Tag.
+@abstract func free_courses() -> PackedStringArray
+## Tage von from bis to (YYYY-MM-DD, einschließlich), an denen Kurse fahren.
+@abstract func service_days(from: String, to: String) -> PackedStringArray
+## Fahrten des geöffneten Tages nach Abfahrt, ohne freie Fahrten.
+@abstract func trips() -> Array[TvTrip]
+## null, wenn es die Fahrt am geöffneten Tag nicht gibt.
+@abstract func trip(trip_id: StringName) -> TvTrip
+## Setzt einen Kurs auf den Anfang einer seiner Fahrten.
+@abstract func select(course_id: StringName, trip_id: StringName) -> bool
 @abstract func course_title(course_id: StringName) -> String
-## null, wenn der Kurs zu dieser Zeit nichts zu tun hat.
+## Auftrag nach dem Stand des Kurses. Ohne Wahl beginnt er mit der ersten Fahrt, die nach service_second noch läuft.
+## null, wenn der Kurs nichts mehr zu tun hat.
 @abstract func duty(course_id: StringName, service_second: int) -> TvDuty
 @abstract func report_call(course_id: StringName, platform_id: StringName, service_second: int, departing: bool) -> void
 ## Verspätung in Sekunden, negativ bei Verfrühung.

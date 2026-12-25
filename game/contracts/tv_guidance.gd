@@ -15,3 +15,21 @@ var stop_m := 0.0
 var at_stop := false
 ## Nächste Weiche gegen die Spitze, null wenn keine in Reichweite ist.
 var switch_ahead: TvSwitchView
+## Abstand zum Haltepunkt der Sicherung, -1 ohne. hold_reason: signal, section, switch, crossing oder vehicle.
+var hold_m := -1.0
+var hold_reason: StringName
+## Nächstes Signal mit Fahrt- oder Haltbegriff, null wenn keins in Reichweite ist.
+var signal_ahead: TvSignalView
+## Fahrt laut Fahrplan, line leer bei freier Fahrt. call_index ist der nächste Halt darin.
+var trip_id: StringName
+var line := ""
+var call_index := 0
+var delay_s := 0
+## Planzeiten des nächsten Halts in Sekunden des Betriebstags, -1 ohne.
+var arrival_s := -1
+var departure_s := -1
+## Fahrgäste an Bord, Platz im Fahrzeug und Wartende am nächsten Halt. boarding, solange Fahrgäste wechseln.
+var on_board := 0
+var capacity := 0
+var waiting := 0
+var boarding := false

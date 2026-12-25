@@ -1,0 +1,88 @@
+{
+ "format": "tramverse.roads",
+ "format_version": "1.2.0",
+ "package_id": "testfeld-synthetic",
+ "roads": [
+  {
+   "id": "rd-strasse",
+   "kind": "car",
+   "points": [
+    [
+     350,
+     70,
+     0.0
+    ],
+    [
+     350,
+     205,
+     0.0
+    ]
+   ],
+   "speed_kmh": 50,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-strasse",
+     "from_m": 55.5,
+     "to_m": 61.5
+    }
+   ],
+   "claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "rd-nord",
+   "kind": "car",
+   "points": [
+    [
+     525,
+     70,
+     0.0
+    ],
+    [
+     525,
+     205,
+     0.0
+    ]
+   ],
+   "speed_kmh": 50,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-nord",
+     "from_m": 55.5,
+     "to_m": 61.5
+    }
+   ],
+   "claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "rd-steg",
+   "kind": "foot",
+   "points": [
+    [
+     495,
+     116,
+     0.0
+    ],
+    [
+     495,
+     141,
+     0.0
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-steg",
+     "from_m": 9.5,
+     "to_m": 15.5
+    }
+   ],
+   "claim": "fictional",
+   "meta": "mt-testfeld"
+  }
+ ]
+}

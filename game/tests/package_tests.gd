@@ -1,0 +1,145 @@
+extends SceneTree
+## Lädt, prüft, nutzt und entfernt ein Paket über den echten Paketverwalter. Den Server dazu startet
+## tests/test_paketmanager.py, das auch die beschädigten Fassungen bereitstellt.
+##
+## godot --headless --path game --script res://tests/package_tests.gd -- <Abschnitt> <Basisadresse> <Arbeitsordner> <Prüfschlüssel>
+## Abschnitte: laden (braucht den Server), offline und entfernen (ohne Server).
+
+const PACKAGES := preload("res://systems/packages/city_packages.gd")
+const ID := &"testfeld-synthetic"
+
+var _packages: TvPackageApi
+var _checks := 0
+var _failures := 0
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _check(ok: bool, what: String) -> void:
+	_checks += 1
+	if not ok:
+		_failures += 1
+		print("FEHLER  ", what)
+
+
+func _run() -> void:
+	var args := OS.get_cmdline_user_args()
+	var base := args[1]
+	var work := args[2]
+	var made := PACKAGES.new()
+	made.bundled_root = work.path_join("mitgeliefert")
+	made.installed_root = work.path_join("installiert")
+	made.downloads_root = work.path_join("downloads")
+	made.public_key_path = args[3]
+	_packages = made
+	match args[0]:
+		"laden":
+			await _load(base)
+		"offline":
+			await _offline()
+		"entfernen":
+			_remove()
+	print("%d Prüfungen, %d Fehler" % [_checks, _failures])
+	quit(1 if _failures else 0)
+
+
+## Ein Ladevorgang bis zum Ende: [Fehlertext, gemeldete Stände]
+func _install(url: String, id := ID, cancel_midway := false) -> Array:
+	var seen: Array[Vector2i] = []
+	var watch := func(_id: StringName, done: int, total: int) -> void:
+		seen.append(Vector2i(done, total))
+		if cancel_midway and done > 0 and done < total:
+			_packages.cancel(id)
+	_packages.progress.connect(watch)
+	_packages.install.call_deferred(id, url)
+	var result: Array = await _packages.finished
+	_packages.progress.disconnect(watch)
+	return [result[1], seen]
+
+
+func _catalog(url: String) -> Array:
+	_packages.fetch_catalog.call_deferred(url)
+	return await _packages.catalog_received
+
+
+func _load(base: String) -> void:
+	_check(_packages.installed().is_empty(), "am Anfang ist nichts installiert")
+
+	var answer: Array = await _catalog(base + "ok/verzeichnis.json")
+	var entries: Array = answer[0]
+	_check(answer[1] == "" and entries.size() == 1, "Verzeichnis mit einem Paket: %s" % [answer])
+	if entries.size() != 1:
+		return
+	var entry: Dictionary = entries[0]
+	_check(entry.package_id == String(ID) and entry.version == "0.2.0" and entry.problem == "" and entry.installed == "" and entry.bytes > 0,
+		"Angaben im Verzeichnis: %s" % entry)
+	var good: String = entry.base_url
+
+	var broken: Array = await _install(base + "broken/testfeld-synthetic/0.2.0/")
+	_check("Prüfsumme" in broken[0], "veränderte Datei wird abgelehnt: %s" % broken[0])
+	_check(_packages.installed().is_empty(), "nach der Ablehnung ist nichts installiert")
+	_packages.remove(ID)
+
+	var forged: Array = await _install(base + "forged/testfeld-synthetic/0.2.0/")
+	_check("Signatur" in forged[0], "verändertes Manifest wird abgelehnt: %s" % forged[0])
+	_check(_packages.partial_bytes(String(ID)) == 0, "bei falscher Signatur wird keine Datei geladen")
+
+	var stopped: Array = await _install(base + "slow/testfeld-synthetic/0.2.0/", ID, true)
+	var part := _packages.partial_bytes(String(ID))
+	_check(stopped[0] == "Angehalten", "Anhalten meldet sich: %s" % stopped[0])
+	_check(part > 0 and part < entry.bytes, "ein Teil liegt bereit: %d von %d Bytes" % [part, entry.bytes])
+	_check(_packages.installed().is_empty(), "ein angefangener Download gilt nicht als installiert")
+
+	var resumed: Array = await _install(good)
+	var seen: Array = resumed[1]
+	_check(resumed[0] == "", "Fortsetzen klappt: %s" % resumed[0])
+	_check(not seen.is_empty() and seen[-1].x == seen[-1].y and seen[-1].y == entry.bytes, "Fortschritt endet bei der Gesamtgröße: %s" % [seen])
+	_check(_packages.partial_bytes(String(ID)) == 0, "keine Reste nach dem Übernehmen")
+	var now: Array = _packages.installed()
+	_check(now.size() == 1 and now[0].source == "geladen" and now[0].version == "0.2.0", "installiert als geladen: %s" % [now])
+	_check(_packages.verify(ID) == "", "Prüfung nach dem Laden: %s" % _packages.verify(ID))
+
+	var older: Array = await _install(base + "old/testfeld-synthetic/0.1.0/")
+	_check("älter" in older[0], "ältere Version wird abgelehnt: %s" % older[0])
+	var other: Array = await _install(good, &"brandenburg-havel-current")
+	_check("anderes Paket" in other[0], "falsche Kennung wird abgelehnt: %s" % other[0])
+
+	var again: Array = await _catalog(base + "ok/verzeichnis.json")
+	_check(again[0].size() == 1 and again[0][0].installed == "0.2.0", "Verzeichnis kennt die installierte Version: %s" % [again])
+	made_wait()
+
+
+func made_wait() -> void:
+	(_packages as Object).call("wait")
+
+
+## Ohne Server: auflisten, einbinden, alle Systeme öffnen und ein paar Ticks rechnen.
+func _offline() -> void:
+	var found := _packages.installed()
+	_check(found.size() == 1 and found[0].package_id == String(ID), "offline gelistet: %s" % [found])
+	var city := _packages.mount(ID)
+	_check(city != null, "offline eingebunden")
+	if city == null:
+		return
+	var systems := TvComposition.new()
+	systems.packages = _packages
+	var world := Node3D.new()
+	root.add_child(world)
+	var error := systems.open(city, world)
+	_check(error == OK, "alle Systeme öffnen das geladene Paket: %s" % error_string(error))
+	if error == OK:
+		for i in 30:
+			systems.simulation.tick()
+		_check(systems.simulation.snapshot().tick > 0, "die Simulation läuft")
+	_check(_packages.remove(ID) == ERR_BUSY, "ein eingebundenes Paket lässt sich nicht entfernen")
+	await process_frame
+	world.queue_free()
+	await process_frame
+
+
+func _remove() -> void:
+	_check(_packages.remove(ID) == OK, "Entfernen")
+	_check(_packages.installed().is_empty(), "danach ist nichts mehr installiert")
+	_check(_packages.verify(ID) != "", "Prüfung schlägt nach dem Entfernen fehl")

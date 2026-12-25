@@ -5,6 +5,8 @@
   python tools/tv.py keygen ~/.tramverse-keys
   python tools/tv.py build packages-src/testfeld-synthetic --key ~/.tramverse-keys/private.pem --godot godot
   python tools/tv.py build packages-src/brandenburg-havel-current --key ~/.tramverse-keys/private.pem --godot godot --bundle
+  python tools/tv.py catalog dist                  # dist/verzeichnis.json für den Paket-Manager der App
+  python tools/tv.py serve dist --port 8000        # im eigenen Netz anbieten, mit Fortsetzen
 """
 import argparse
 import pathlib
@@ -12,7 +14,7 @@ import shutil
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from tramverse import contracts, package, rules  # noqa: E402
+from tramverse import catalog, contracts, package, rules  # noqa: E402
 
 
 def validate(args):
@@ -63,6 +65,14 @@ def main():
     p.add_argument("--bundle", action="store_true", help="fertiges Paket nach game/packages legen und den Prüfschlüssel der App setzen")
     p.add_argument("--platform", action="append", choices=("android", "windows"), help="nur für diese Plattform, sonst beide")
     p.set_defaults(run=build)
+    p = commands.add_parser("catalog", help="Paketverzeichnis über alle gebauten Pakete schreiben")
+    p.add_argument("dist")
+    p.add_argument("--out")
+    p.set_defaults(run=lambda a: print(catalog.write(a.dist, a.out)))
+    p = commands.add_parser("serve", help="Ordner mit Paketen über HTTP anbieten")
+    p.add_argument("dist")
+    p.add_argument("--port", type=int, default=8000)
+    p.set_defaults(run=lambda a: catalog.server(a.dist, a.port).serve_forever())
     args = parser.parse_args()
     return args.run(args)
 

@@ -73,7 +73,7 @@ func set_command(handle: int, command: TvDriveCommand) -> void:
 	_cars[handle].command = command
 
 
-## Bisher rechnet jedes Fahrzeug voll. Vereinfachte Stufen kommen mit dem übrigen Verkehr in Phase 3.
+## Stufe 1: weit entfernte KI-Bahnen fahren mit voller Dynamik, rechnen aber keine Wagenlagen.
 func set_tier(handle: int, tier: int) -> void:
 	_cars[handle].tier = tier
 
@@ -119,7 +119,9 @@ func _move(car: Car, delta: float) -> void:
 func _settle(car: Car) -> void:
 	var state := car.state
 	var d := car.dynamics
-	state.frames = car.joints.solve(car.path, car.front_m)
+	# Weit entfernte Bahnen werden nicht gezeichnet; ihre Wagenlagen bleiben stehen, bis sie wieder nah sind.
+	if car.tier == 0 or state.frames.is_empty():
+		state.frames = car.joints.solve(car.path, car.front_m)
 	car.path.trim(car.front_m - car.length_m, car.front_m)
 	state.front = car.path.position(car.front_m)
 	var pivots := car.joints.pivots(car.front_m)

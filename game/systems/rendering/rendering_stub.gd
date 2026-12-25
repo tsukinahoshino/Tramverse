@@ -24,6 +24,14 @@ func steer_view(_turn_deg: Vector2, _zoom: float, _move_m: Vector3) -> void:
 	pass
 
 
+func look_from(_east_m: float, _north_m: float, _height_m: float, _azimuth_deg: float, _pitch_deg: float) -> void:
+	pass
+
+
+func camera_point() -> Vector3:
+	return Vector3.ZERO
+
+
 func set_quality(_level: int) -> void:
 	pass
 

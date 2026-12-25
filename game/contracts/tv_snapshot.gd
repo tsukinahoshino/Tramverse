@@ -18,3 +18,13 @@ var switch_sides: Dictionary[StringName, StringName] = {}
 var rail := &"dry"
 ## Was vor dem Spieler liegt, null ohne Übernahme.
 var guidance: TvGuidance
+## clear, cloudy, rain, snow oder fog.
+var weather := &"clear"
+## Querverkehr je gesteuerter Kreuzung wie in TvSignalApi.road_states().
+var road_states: Dictionary[StringName, StringName] = {}
+## Straßenverkehr: je Teilnehmer AGENT_STRIDE Werte: Art (0 Auto, 1 Bus, 2 Fußgänger), Ost, Nord, Höhe, Azimut, Farbwahl.
+var agents := PackedFloat64Array()
+## Wartende je Bahnsteig, nur wo jemand wartet.
+var waiting: Dictionary[StringName, int] = {}
+
+const AGENT_STRIDE := 6

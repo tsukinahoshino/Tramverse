@@ -88,6 +88,8 @@ var _origin := Vector2.ZERO
 var _assets := {}
 var _tiles: Dictionary[StringName, Tile] = {}
 var _spans := {}
+## [Mitte der Sichtzone, Kennung], erst für set_focus_point berechnet.
+var _zones: Array[Array] = []
 var _row := -1
 var _seen := {}
 var _first_done := false
@@ -121,10 +123,32 @@ func to_world(east_m: float, north_m: float, height_m: float) -> Vector3:
 func set_focus(at: TvTrackPosition, _speed_mps: float) -> void:
 	for span: Array in _spans.get(at.segment, []):
 		if at.offset_m >= span[0] and at.offset_m <= span[1]:
-			if span[2] != _row:
-				_row = span[2]
-				_look(_city.rows("SELECT chunk_id, lod FROM visibility_chunk WHERE visibility_id = ?", [_row]))
+			_choose(span[2])
 			return
+
+
+func set_focus_point(east_m: float, north_m: float) -> void:
+	if _zones.is_empty():
+		for segment: int in _spans:
+			for span: Array in _spans[segment]:
+				var row := _track.sample(PackedFloat64Array([segment, (span[0] + span[1]) / 2.0]))
+				_zones.append([Vector2(row[0], row[1]), span[2]])
+	var here := Vector2(east_m, north_m)
+	var best := INF
+	var chosen := -1
+	for zone in _zones:
+		var away := here.distance_squared_to(zone[0])
+		if away < best:
+			best = away
+			chosen = zone[1]
+	if chosen >= 0:
+		_choose(chosen)
+
+
+func _choose(zone: int) -> void:
+	if zone != _row:
+		_row = zone
+		_look(_city.rows("SELECT chunk_id, lod FROM visibility_chunk WHERE visibility_id = ?", [_row]))
 
 
 func _look(rows: Array[Dictionary]) -> void:

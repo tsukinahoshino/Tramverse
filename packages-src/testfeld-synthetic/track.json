@@ -1,6 +1,6 @@
 {
  "format": "tramverse.track-graph",
- "format_version": "1.1.0",
+ "format_version": "1.2.0",
  "package_id": "testfeld-synthetic",
  "gauge_mm": {
   "value": 1000,
@@ -361,7 +361,7 @@
    ],
    "direction": "both",
    "track_body": "separate",
-   "surface": "grass",
+   "surface": "ballast",
    "status": "in_service",
    "speed": [
     {
@@ -432,7 +432,7 @@
    ],
    "direction": "both",
    "track_body": "separate",
-   "surface": "grass",
+   "surface": "ballast",
    "status": "in_service",
    "speed": [
     {
@@ -647,8 +647,8 @@
     }
    ],
    "direction": "forward",
-   "track_body": "separate",
-   "surface": "grass",
+   "track_body": "street",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {
@@ -694,8 +694,8 @@
     }
    ],
    "direction": "forward",
-   "track_body": "separate",
-   "surface": "grass",
+   "track_body": "street",
+   "surface": "asphalt",
    "status": "in_service",
    "speed": [
     {
@@ -938,6 +938,42 @@
      "segment_id": "sg-n-1",
      "from_m": 245,
      "to_m": 255
+    }
+   ]
+  },
+  {
+   "id": "cx-nord",
+   "kind": "road",
+   "protection": "signals",
+   "meta": "mt-testfeld",
+   "tracks": [
+    {
+     "segment_id": "sg-s-1",
+     "from_m": 320,
+     "to_m": 330
+    },
+    {
+     "segment_id": "sg-n-1",
+     "from_m": 70,
+     "to_m": 80
+    }
+   ]
+  },
+  {
+   "id": "cx-steg",
+   "kind": "pedestrian",
+   "protection": "none",
+   "meta": "mt-testfeld",
+   "tracks": [
+    {
+     "segment_id": "sg-s-1",
+     "from_m": 293,
+     "to_m": 297
+    },
+    {
+     "segment_id": "sg-n-1",
+     "from_m": 103,
+     "to_m": 107
     }
    ]
   }

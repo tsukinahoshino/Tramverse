@@ -6,7 +6,8 @@ extends RefCounted
 const TICK_S := 1.0 / 60.0
 
 ## Ereignis für den Spieler. kind ist stop_arrival, stop_departure, stop_missed, switch_set, switch_refused, switch_trailed,
-## switch_damaged oder track_end. data enthält je nach Art name, side, reason und offset_m.
+## switch_damaged, track_end, warning, violation oder trip_end. data enthält je nach Art name, side, reason, offset_m,
+## code (bei warning und violation) oder report (bei trip_end, wie trip_report()).
 @warning_ignore("unused_signal")
 signal message(kind: StringName, data: Dictionary)
 
@@ -23,6 +24,14 @@ signal message(kind: StringName, data: Dictionary)
 @abstract func set_conditions(rail: StringName, load_share: float) -> void
 ## Stellt die nächste Weiche von selbst nach dem Fahrweg des Kurses.
 @abstract func set_auto_switches(enabled: bool) -> void
+## Wetter: clear, cloudy, rain, snow oder fog. Setzt den Schienenzustand.
+@abstract func set_weather(weather: StringName) -> void
+## KI-Straßenbahnen nach Fahrplan, Straßenverkehr und Fahrgäste (0 keine, 1 normal, 2 viele).
+@abstract func set_traffic(trams: bool, road: bool, passengers: float) -> void
+## Mittelpunkt für Verkehr und Detailstufen in Paketkoordinaten, sonst das Fahrzeug des Spielers.
+@abstract func set_focus(east: float, north: float) -> void
+## Bewertung der laufenden oder zuletzt beendeten Fahrt des Spielers, leer ohne Fahrt.
+@abstract func trip_report() -> Dictionary
 ## Ganzer Spielstand. Fasst die Teile der anderen Systeme zusammen, nur Werte, die JSON kennt.
 @abstract func save_state() -> Dictionary
 @abstract func load_state(state: Dictionary) -> Error

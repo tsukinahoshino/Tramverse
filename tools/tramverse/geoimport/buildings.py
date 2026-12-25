@@ -22,6 +22,7 @@ class Building:
     surfaces: list = field(default_factory=list)   # (Art | None, [Ring als (n,3)-Feld, …]) – erster Ring außen
     measured_height: float | None = None
     roof_code: str | None = None
+    function: str | None = None                   # Nutzungsart, wie die Quelle sie nennt
     created: str | None = None
     lod: int = 2
     source_id: str = ""
@@ -68,7 +69,8 @@ def _text(element, name):
 
 
 def _building(element, object_id, parent_name=None):
-    b = Building(object_id=object_id, name=_text(element, "name") or parent_name, created=_text(element, "creationDate"))
+    b = Building(object_id=object_id, name=_text(element, "name") or parent_name, created=_text(element, "creationDate"),
+                 function=_text(element, "function"))
     height = _text(element, "measuredHeight")
     b.measured_height = float(height) if height else None
     b.roof_code = _text(element, "roofType")
@@ -155,6 +157,7 @@ def read_cityjson(stream, name):
         height, roof = attributes.get("measuredHeight"), attributes.get("roofType")
         b = Building(object_id=key, name=attributes.get("name"), measured_height=float(height) if height else None,
                      roof_code=str(roof) if roof is not None else None, created=attributes.get("creationDate"),
+                     function=str(attributes["function"]) if attributes.get("function") else None,
                      lod=int(float(geometry.get("lod", 2))))
         b.surfaces = list(_cityjson_surfaces(geometry, vertices))
         if b.surfaces:

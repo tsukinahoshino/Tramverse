@@ -1,10 +1,10 @@
 {
  "format": "tramverse.package-source",
- "format_version": "1.1.0",
+ "format_version": "1.2.0",
  "package_id": "brandenburg-havel-current",
- "version": "0.1.0",
+ "version": "0.2.0",
  "channel": "dev",
- "title": "Brandenburg an der Havel – Hauptbahnhof und Ring (Prototyp)",
+ "title": "Brandenburg an der Havel – Linie 6 und Ring (Prototyp)",
  "city": {
   "slug": "brandenburg-havel",
   "name": "Brandenburg an der Havel",
@@ -38,7 +38,7 @@
   }
  },
  "compatibility": {
-  "contract": "1.1.0",
+  "contract": "1.2.0",
   "app_min": "0.1.0",
   "app_max_exclusive": null,
   "godot": "4.8"

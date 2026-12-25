@@ -10,6 +10,26 @@ func open_day(_service_date: String) -> PackedStringArray:
 	return ["co-stub"]
 
 
+func free_courses() -> PackedStringArray:
+	return ["co-stub"]
+
+
+func service_days(from: String, _to: String) -> PackedStringArray:
+	return [from]
+
+
+func trips() -> Array[TvTrip]:
+	return []
+
+
+func trip(_trip_id: StringName) -> TvTrip:
+	return null
+
+
+func select(_course_id: StringName, _trip_id: StringName) -> bool:
+	return false
+
+
 func course_title(_course_id: StringName) -> String:
 	return "Testgleis"
 

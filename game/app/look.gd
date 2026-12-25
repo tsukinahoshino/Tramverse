@@ -68,9 +68,13 @@ static func button(content: String, action: Callable, main := false) -> Button:
 	return made
 
 
-## Auswahl aus wenigen Möglichkeiten nebeneinander.
-static func choice(names: Array, current: int, action: Callable) -> HBoxContainer:
-	var row := HBoxContainer.new()
+## Auswahl aus wenigen Möglichkeiten nebeneinander, mit columns > 0 in einem Raster.
+static func choice(names: Array, current: int, action: Callable, columns := 0) -> Container:
+	var row: Container = GridContainer.new() if columns > 0 else HBoxContainer.new()
+	if columns > 0:
+		(row as GridContainer).columns = columns
+		row.add_theme_constant_override("h_separation", 10)
+		row.add_theme_constant_override("v_separation", 10)
 	var group := ButtonGroup.new()
 	for i in names.size():
 		var made := Button.new()

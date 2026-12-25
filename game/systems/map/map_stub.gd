@@ -10,6 +10,10 @@ func set_focus(_at: TvTrackPosition, _speed_mps: float) -> void:
 	pass
 
 
+func set_focus_point(_east_m: float, _north_m: float) -> void:
+	pass
+
+
 func update(_budget_usec: int) -> int:
 	return 0
 

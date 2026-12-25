@@ -48,6 +48,19 @@ func set_view(next: StringName) -> void:
 	_fresh = true
 
 
+## Freie Kamera an diesem Weltpunkt.
+func look_from(at: Vector3, azimuth_deg: float, pitch_deg: float) -> void:
+	view = &"free"
+	_look[&"free"] = Vector2(azimuth_deg, pitch_deg)
+	camera.global_position = at
+	camera.global_basis = Basis.from_euler(Vector3(deg_to_rad(pitch_deg), -deg_to_rad(azimuth_deg), 0))
+
+
+## Kopfdrehung im Fahrerstand in Grad.
+func cab_yaw() -> float:
+	return _look[&"cab"].x
+
+
 func is_inside() -> bool:
 	return view == &"cab" or view == &"passenger"
 

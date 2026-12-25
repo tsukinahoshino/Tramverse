@@ -38,3 +38,18 @@ textures/vram_compression/import_etc2_astc=true
 textures/vram_compression/import_s3tc_bptc=true
 occlusion_culling/use_occlusion_culling=false
 limits/time/time_rollover_secs.mobile=60.0
+
+[shader_globals]
+
+tv_night={
+"type": "float",
+"value": 0.0
+}
+tv_snow={
+"type": "float",
+"value": 0.0
+}
+tv_wetness={
+"type": "float",
+"value": 0.0
+}

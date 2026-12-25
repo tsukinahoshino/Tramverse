@@ -1,11 +1,13 @@
 extends Node3D
-## Startpunkt: Menüs, fester Takt der Simulation, Darstellung je Bild und Blicksteuerung.
+## Startpunkt: Menüs, Spielmodi, fester Takt der Simulation, Darstellung je Bild und Blicksteuerung.
 
 ## Obergrenze für das Einbinden von Kacheln je Bild, siehe contracts/budgets.android.json.
 const STREAMING_BUDGET_USEC := 2000
-const START_S := 36000
 const VIEWS: Array[StringName] = [&"cab", &"passenger", &"chase", &"free"]
 const LOOK_DEG_PER_PX := 0.16
+## Freie Kamera mit der Tastatur, Meter je Sekunde.
+const FLY_MPS := 30.0
+const CAREER_FILE := "user://karriere.cfg"
 
 var systems: TvComposition
 var settings := TvSettings.new()
@@ -13,11 +15,13 @@ var menu := TvMenu.new()
 var hud: TvHud
 var view := &"cab"
 var driving := false
+## Laufende Fahrt wie in TvMenu beschrieben, leer im Menü.
+var session := {}
 var _city: TvCityPackage
-var _package := &""
-var _course := ""
 var _world: Node3D
 var _cab: TvCab
+## Breite und Länge des Pakets, für den Sonnenstand.
+var _place := Vector2.ZERO
 var _previous: TvSnapshot
 var _current: TvSnapshot
 var _fingers := {}
@@ -28,10 +32,11 @@ func _ready() -> void:
 	set_process(false)
 	settings.load_file()
 	menu.settings = settings
+	menu.scores = _load_scores()
 	add_child(menu)
 	menu.start_pressed.connect(start)
 	menu.resume_pressed.connect(resume)
-	menu.restart_pressed.connect(func() -> void: start(_course))
+	menu.restart_pressed.connect(func() -> void: start(session))
 	menu.quit_pressed.connect(_to_start)
 	menu.settings_changed.connect(_apply_settings)
 	menu.view_pressed.connect(next_view)
@@ -40,18 +45,20 @@ func _ready() -> void:
 	if found.is_empty():
 		menu.show_error("Kein Stadtpaket gefunden. Es gehört nach game/packages, siehe docs/prototyp.md.")
 		return
-	menu.package = found[0]
-	_package = found[0].package_id
+	var chosen: Dictionary = found[0]
+	for entry in found:
+		if entry.package_id == settings.package:
+			chosen = entry
+	menu.package = chosen
+	menu.packages = systems.packages
 	menu.show_loading("Stadtpaket wird geprüft …")
 	await get_tree().process_frame
 	await get_tree().process_frame
-	_city = systems.packages.mount(_package)
+	_city = systems.packages.mount(chosen.package_id)
 	if _city == null:
-		menu.show_error("Das Stadtpaket ist unvollständig oder verändert: %s" % systems.packages.verify(_package))
+		menu.show_error("Das Stadtpaket ist unvollständig oder verändert: %s" % systems.packages.verify(chosen.package_id))
 		return
-	menu.licenses = _licenses(found[0].attribution)
-	if not _build_world():
-		return
+	menu.licenses = _licenses(chosen.attribution)
 	_to_start()
 
 
@@ -77,73 +84,170 @@ func _build_world() -> bool:
 	systems = TvComposition.new()
 	systems.packages = packages
 	var error := systems.open(_city, _world)
-	if error == OK:
-		error = systems.simulation.start(Time.get_date_string_from_system(), START_S)
 	if error != OK:
-		error = systems.simulation.start(String(_city.rows("SELECT valid_from FROM service LIMIT 1")[0].valid_from), START_S) if error == ERR_DOES_NOT_EXIST else error
-	if error != OK:
+		menu.timetable = null
 		menu.show_error("Start fehlgeschlagen: %s" % error_string(error))
 		return false
-	menu.courses.clear()
-	for id in systems.timetable.open_day(Time.get_date_string_from_system()):
-		menu.courses.append([id, systems.timetable.course_title(id)])
+	menu.timetable = systems.timetable
 	return true
+
+
+## Betriebstage des Pakets. Ohne Wahl zählt der letzte bis heute, sonst der nächste danach.
+func _read_calendar() -> void:
+	var today := Time.get_date_string_from_system()
+	var span: Dictionary = _city.rows("SELECT min(valid_from) AS first, max(valid_to) AS last FROM service")[0]
+	menu.days = systems.timetable.service_days(span.first, span.last) if span.first != null else PackedStringArray()
+	var day := ""
+	for candidate in menu.days:
+		if candidate <= today or day == "":
+			day = candidate
+	menu.day = day if day != "" else today
+	var spatial: Dictionary = JSON.parse_string(_city.rows("SELECT value FROM package WHERE key = 'spatial'")[0].value)
+	_place = TvSun.place(spatial.origin.easting_m, spatial.origin.northing_m)
+	menu.dusk_s = TvSun.evening_s(menu.day, _place.x, _place.y, -2.0)
+
+
+## Dämmerung, Dunkelheit oder schlechte Sicht am Beginn der Fahrt.
+func _poor_light() -> bool:
+	if StringName(session.get("weather", settings.weather)) in [&"rain", &"snow", &"fog"]:
+		return true
+	return TvSun.position(session.date, session.second, _place.x, _place.y).x < 3.0
 
 
 func _to_start() -> void:
 	driving = false
+	session = {}
 	get_tree().paused = false
-	if hud:
-		hud.queue_free()
-		hud = null
-	_build_world()
+	_drop_hud()
+	if not _build_world():
+		return
+	_read_calendar()
 	menu.show_start()
 
 
-func start(course: String) -> void:
-	_course = course
-	get_tree().paused = false
-	menu.show_loading("Strecke wird geladen …")
-	await get_tree().process_frame
-	if not _build_world():
-		return
-	_apply_settings()
-	var handle := systems.simulation.take_control(course)
-	if handle < 0:
-		menu.show_error("Dieser Fahrweg lässt sich nicht beginnen.")
-		return
-	_current = systems.simulation.snapshot()
-	_previous = _current
-	systems.rendering.apply(_previous, _current, 1.0)
-	_cab = systems.vehicles.create_cab(handle, 0)
-	if _cab:
-		_cab.command_changed.connect(systems.simulation.player_command)
-		systems.rendering.set_cab(course, _cab)
-	view = &"cab"
-	systems.rendering.set_view(view)
-	systems.map.set_focus(_current.vehicles[_current.player].front, 0.0)
-	while systems.map.update(20000) > 0:
-		await get_tree().process_frame
+func _drop_hud() -> void:
 	if hud:
 		hud.queue_free()
+		hud = null
+
+
+## Beginnt eine Fahrt. next: mode, course, date, second und je nach Modus trip, weather, traffic, passengers, level.
+func start(next: Dictionary) -> void:
+	var chosen := next.duplicate()
+	get_tree().paused = false
+	driving = false
+	set_physics_process(false)
+	set_process(false)
+	menu.show_loading("Strecke wird geladen …")
+	await get_tree().process_frame
+	_drop_hud()
+	if not _build_world():
+		return
+	session = chosen
+	var simulation := systems.simulation
+	if simulation.start(session.date, session.second) != OK:
+		menu.show_error("Für diese Fahrt fehlen Fahrwege im Paket.")
+		return
+	var exploring: bool = session.mode == &"explore"
+	var handle := -1
+	if not exploring:
+		if session.has("trip") and not systems.timetable.select(StringName(session.course), session.trip):
+			menu.show_error("Diese Fahrt fährt an dem Tag nicht.")
+			return
+		handle = simulation.take_control(StringName(session.course))
+		if handle < 0:
+			menu.show_error("Dieser Fahrweg lässt sich nicht beginnen.")
+			return
+	_apply_settings()
+	# Wer übernimmt, findet bei wenig Licht das Fahrlicht schon an. Nicht in der Abfahrtkontrolle: Dort ist es eine Aufgabe.
+	if not exploring and session.mode != &"depot" and _poor_light():
+		var lights := TvDriveCommand.new()
+		lights.headlight = true
+		simulation.player_command(lights)
+	var traffic: bool = session.get("traffic", settings.traffic)
+	simulation.set_traffic(traffic, traffic, session.get("passengers", settings.passengers))
+	if exploring:
+		_place_camera()
+	_current = simulation.snapshot()
+	_previous = _current
+	systems.rendering.apply(_previous, _current, 1.0)
+	_cab = systems.vehicles.create_cab(handle, 0) if handle >= 0 else null
+	if _cab:
+		_cab.command_changed.connect(simulation.player_command)
+		systems.rendering.set_cab(StringName(session.course), _cab)
+	view = &"free" if exploring else &"cab"
+	if exploring:
+		var at := systems.rendering.camera_point()
+		systems.map.set_focus_point(at.x, at.y)
+	else:
+		systems.rendering.set_view(view)
+		systems.map.set_focus(_current.vehicles[_current.player].front, 0.0)
+	while systems.map.update(20000) > 0:
+		await get_tree().process_frame
 	hud = TvHud.new()
 	add_child(hud)
 	hud.pause_pressed.connect(pause)
 	hud.view_pressed.connect(next_view)
-	systems.simulation.message.connect(hud.tell)
+	hud.checked.connect(func() -> void: hud.toast("Abfahrtkontrolle abgeschlossen. Der Wagen ist einsatzbereit.", 6.0))
+	simulation.message.connect(_on_message)
 	_apply_settings()
+	hud.set_mode(session.mode)
 	menu.visible = false
 	driving = true
 	set_physics_process(true)
 	set_process(true)
-	hud.toast("Hebel nach oben: fahren. Nach unten: bremsen. Ziehen dreht den Blick.", 6.0)
+	if not exploring:
+		hud.toast("Hebel nach oben: fahren. Nach unten: bremsen. Ziehen dreht den Blick.", 6.0)
+
+
+## Freie Kamera schräg über der ersten Haltestelle.
+func _place_camera() -> void:
+	var duty := systems.timetable.duty(StringName(systems.timetable.free_courses()[0]), session.second)
+	var row: Dictionary = _city.rows("SELECT stop_segment, stop_at_m FROM platform WHERE id = ?", [String(duty.next_platform_id)])[0]
+	var spot := systems.track.sample(PackedFloat64Array([systems.track.segment_index(row.stop_segment), row.stop_at_m]))
+	systems.rendering.look_from(spot[0] - 45.0, spot[1] - 45.0, spot[2] + 40.0, 45.0, -30.0)
+	systems.simulation.set_focus(spot[0], spot[1])
+
+
+func _on_message(kind: StringName, data: Dictionary) -> void:
+	if kind == &"trip_end":
+		_finish_trip(data.report)
+	elif hud:
+		hud.tell(kind, data)
+
+
+## Fahrtabschluss: Punkte merken und Bericht zeigen.
+func _finish_trip(report: Dictionary) -> void:
+	if session.mode == &"career":
+		var id: String = session.level
+		menu.scores[id] = maxi(int(menu.scores.get(id, 0)), int(report.score))
+		_save_scores()
+	var more: bool = session.mode != &"career" and systems.timetable.duty(StringName(session.course), floori(_current.service_second)) != null
+	get_tree().paused = true
+	menu.show_report(report, more, session.mode)
+
+
+func _load_scores() -> Dictionary:
+	var file := ConfigFile.new()
+	var out := {}
+	if file.load(CAREER_FILE) == OK:
+		for id in file.get_section_keys("punkte") if file.has_section("punkte") else PackedStringArray():
+			out[id] = int(file.get_value("punkte", id))
+	return out
+
+
+func _save_scores() -> void:
+	var file := ConfigFile.new()
+	for id: String in menu.scores:
+		file.set_value("punkte", id, menu.scores[id])
+	file.save(CAREER_FILE)
 
 
 func pause() -> void:
 	if not driving or menu.visible:
 		return
 	get_tree().paused = true
-	menu.show_pause()
+	menu.show_pause(session.mode)
 
 
 func resume() -> void:
@@ -152,7 +256,8 @@ func resume() -> void:
 
 
 func next_view() -> void:
-	set_view(VIEWS[(VIEWS.find(view) + 1) % VIEWS.size()])
+	if session.get("mode") != &"explore":
+		set_view(VIEWS[(VIEWS.find(view) + 1) % VIEWS.size()])
 
 
 func set_view(next: StringName) -> void:
@@ -163,7 +268,7 @@ func set_view(next: StringName) -> void:
 
 
 func _apply_settings() -> void:
-	systems.simulation.set_conditions(settings.rail, settings.load_share)
+	systems.simulation.set_weather(session.get("weather", settings.weather))
 	systems.simulation.set_auto_switches(settings.auto_switches)
 	systems.rendering.set_quality(settings.quality)
 	AudioServer.set_bus_mute(0, not settings.sound)
@@ -178,17 +283,28 @@ func _physics_process(_delta: float) -> void:
 	_previous = _current
 	systems.simulation.tick()
 	_current = systems.simulation.snapshot()
-	var focus := maxi(_current.player, 0)
-	if focus < _current.vehicles.size():
-		systems.map.set_focus(_current.vehicles[focus].front, _current.vehicles[focus].speed_mps)
+	if _current.player >= 0:
+		var player := _current.vehicles[_current.player]
+		systems.map.set_focus(player.front, player.speed_mps)
+	elif _current.tick % 15 == 0:
+		var at := systems.rendering.camera_point()
+		systems.simulation.set_focus(at.x, at.y)
+		systems.map.set_focus_point(at.x, at.y)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	systems.map.update(STREAMING_BUDGET_USEC)
 	systems.rendering.apply(_previous, _current, Engine.get_physics_interpolation_fraction())
 	if _cab and _current.player >= 0:
 		_cab.show_state(_current.vehicles[_current.player])
 		_cab.show_guidance(_current.guidance, _current.service_second)
+	if hud:
+		hud.show_frame(_current, session.get("passengers", settings.passengers) > 0)
+	if session.get("mode") == &"explore" and not get_tree().paused:
+		var move := Vector3(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)), 0.0,
+			float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W)))
+		if move != Vector3.ZERO:
+			systems.rendering.steer_view(Vector2.ZERO, 1.0, move * FLY_MPS * delta)
 
 
 func _notification(what: int) -> void:

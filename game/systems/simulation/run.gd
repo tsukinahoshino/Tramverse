@@ -1,0 +1,283 @@
+extends RefCounted
+## Ein Kurs auf der Strecke, gefahren vom Spieler oder von der KI: Vorschau, Halte, Reservierungen und Haltepunkte.
+
+const SIGHT_M := 900.0
+## Fenster um den Halteplatz, in dem ein Halt zählt: so weit davor und so weit darüber hinaus.
+const STOP_EARLY_M := 12.0
+const STOP_LATE_M := 3.0
+## Angenommene Verzögerung beim Vorausschauen auf niedrigere Geschwindigkeiten.
+const PLAN_MPS2 := 0.8
+## So weit voraus wird reserviert: Anhalteweg mit dieser Verzögerung plus Zuschlag, höchstens LOOK_MAX_M.
+const RESERVE_MPS2 := 0.7
+const RESERVE_MARGIN_M := 25.0
+const LOOK_MAX_M := 150.0
+## Passt zwischen zwei Elemente kein Fahrzeug, werden sie zusammen reserviert.
+const GAP_M := 8.0
+## So nah vor einem Bahnsignal an einer Straßenkreuzung meldet sich der Kurs an.
+const REQUEST_M := 80.0
+
+var course: StringName
+var handle := -1
+var ai := true
+var length_m := 0.0
+var capacity := 0
+## Fahrgäste, die pro Sekunde durch alle Türen passen.
+var doors_per_s := 1.0
+var on_board := 0
+## Der laufende Halt ist der letzte der Fahrt.
+var last_stop := false
+## Bruchteile beim Fahrgastwechsel und noch Aussteigende am jetzigen Halt.
+var exchange := 0.0
+var alighting := -1
+var boarding := false
+
+var trip_id: StringName
+var job: TvDuty
+## Bahnsteige, an denen die Fahrt noch hält. Leer: an allen.
+var serves := {}
+## Weiche -> gewünschte Seite nach dem Fahrweg.
+var wanted: Dictionary[StringName, StringName] = {}
+
+var limit := 0.0
+var limit_rise_at := INF
+var target := &""
+var target_at := 0.0
+var served := &""
+var arrived := false
+var view := TvGuidance.new()
+var held: Array[StringName] = []
+## Haltepunkte der Sicherung und eines Signals als Weg des Fahrzeugs, INF ohne.
+var hold_at := INF
+var hold_reason := &""
+var hold_id := &""
+## Fahrzeug voraus als Weg des Fahrzeugs, INF ohne.
+var gap_at := INF
+var signal_hold_at := INF
+
+## Nur KI: dwell, leave oder run, mit Zeit im Zustand und Standzeit.
+var phase := &"dwell"
+var dwell := 0.0
+var still := 0.0
+
+
+## Übernimmt einen Auftrag: Ziel, gewünschte Weichenlagen aus der Segmentfolge und die Halte.
+func set_job(p_job: TvDuty, trip: TvTrip, switches: Array, track: TvTrackApi) -> void:
+	job = p_job
+	trip_id = p_job.trip_id
+	serves.clear()
+	if trip != null and trip.line != "":
+		for i in range(p_job.call_index, trip.platform_ids.size()):
+			serves[trip.platform_ids[i]] = true
+	var follows := {}
+	for i in p_job.route.size():
+		follows.get_or_add(p_job.route[i], []).append(p_job.route[(i + 1) % p_job.route.size()])
+	wanted.clear()
+	for row: Dictionary in switches:
+		if follows.get(track.segment_index(row.tip_segment), []).has(track.segment_index(row.segment_id)):
+			wanted[StringName(row.id)] = StringName(row.side)
+
+
+## Die Weichenlagen, mit denen die Vorschau rechnet: beim Spieler die echten, bei der KI die, die sie stellen wird.
+func sides(signals: TvSignalApi) -> Dictionary[StringName, StringName]:
+	var out := signals.switch_sides()
+	if ai and not wanted.is_empty():
+		out = out.duplicate()
+		out.merge(wanted, true)
+	return out
+
+
+## Tempo, Halte und Weiche nach vorn.
+func look(track: TvTrackApi, signals: TvSignalApi, now: TvVehicleState) -> void:
+	var path_sides := sides(signals)
+	var ahead := track.objects_ahead(now.front, SIGHT_M, path_sides)
+	var out := TvGuidance.new()
+	out.destination = job.destination if job else ""
+	_speed(track, now, ahead, out)
+	view = out
+	_stops_ahead(now, ahead)
+	for item in ahead:
+		if item.kind == &"facing":
+			out.switch_ahead = signals.switch_view(item.id)
+			out.switch_ahead.distance_m = item.distance_m
+			out.switch_ahead.wanted = wanted.get(item.id, &"")
+			break
+
+
+## Eine höhere Geschwindigkeit gilt erst, wenn das ganze Fahrzeug den langsameren Abschnitt verlassen hat.
+func _speed(track: TvTrackApi, now: TvVehicleState, ahead: Array[TvTrackObject], out: TvGuidance) -> void:
+	var here := track.speed_limit_kmh(now.front)
+	if limit == 0.0 or here <= limit:
+		limit = here
+		limit_rise_at = INF
+	elif limit_rise_at == INF:
+		limit_rise_at = now.travelled_m + length_m
+	elif now.travelled_m >= limit_rise_at:
+		limit = here
+		limit_rise_at = INF
+	out.limit_kmh = limit
+	# Von mehreren niedrigeren Geschwindigkeiten zählt die, für die am frühesten gebremst werden muss.
+	var lowest := INF
+	for item in ahead:
+		if item.kind == &"speed" and item.value < limit:
+			var now_at_most := sqrt((item.value / 3.6) ** 2 + 2.0 * PLAN_MPS2 * item.distance_m)
+			if now_at_most < lowest:
+				lowest = now_at_most
+				out.next_limit_kmh = item.value
+				out.next_limit_m = item.distance_m
+
+
+func _stops_ahead(now: TvVehicleState, ahead: Array[TvTrackObject]) -> void:
+	var next: TvTrackObject = null
+	for item in ahead:
+		if item.kind == &"stop" and (serves.is_empty() or serves.has(item.id)) and not (item.id == served and item.distance_m < STOP_EARLY_M + 3.0):
+			next = item
+			break
+	var gap := target_at - now.travelled_m
+	if target == &"" or gap > 0.5 or next != null and next.id == target:
+		if next == null:
+			target = &""
+		else:
+			target = next.id
+			target_at = now.travelled_m + next.distance_m
+
+
+## Halt-Ereignis in diesem Tick: arrival, departure, missed oder leer. Ergänzt die Vorschau.
+func stops(now: TvVehicleState) -> Array:
+	if target == &"":
+		return []
+	var gap := target_at - now.travelled_m
+	var id := target
+	if gap < -STOP_LATE_M - 5.0 and not arrived:
+		served = target
+		target = &""
+		return [&"missed", id]
+	view.stop_id = target
+	view.stop_m = gap
+	view.at_stop = gap <= STOP_EARLY_M and gap >= -STOP_LATE_M and now.speed_mps == 0.0
+	if view.at_stop and now.door_opening > 0.5 and not arrived:
+		arrived = true
+		return [&"arrival", id, gap]
+	if arrived and absf(now.speed_mps) > 0.5:
+		served = target
+		target = &""
+		arrived = false
+		return [&"departure", id]
+	return []
+
+
+## Reserviert Weichen, Kreuzungen und Abschnitte vor dem Fahrzeug und merkt sich den ersten Haltepunkt.
+## Wer am Halt steht (active false), reserviert nichts Neues.
+func reserve(signals: TvSignalApi, now: TvVehicleState, active: bool) -> void:
+	var path_sides := sides(signals)
+	var distance := minf(now.speed_mps * now.speed_mps / (2.0 * RESERVE_MPS2) + RESERVE_MARGIN_M, LOOK_MAX_M) if active else 0.0
+	var elements: Array[TvRouteElement] = []
+	if distance > 0.0:
+		elements = signals.elements_ahead(now.front, distance + length_m + GAP_M + 40.0, path_sides)
+	var ids := {}
+	for item in elements:
+		ids[item.id] = true
+	var gone: Array[StringName] = []
+	for id in held:
+		if not ids.has(id):
+			gone.append(id)
+	if not gone.is_empty():
+		signals.release(course, gone)
+		for id in gone:
+			held.erase(id)
+	hold_at = INF
+	hold_reason = &""
+	hold_id = &""
+	var i := 0
+	while i < elements.size() and elements[i].from_m <= distance:
+		var block: Array[TvRouteElement] = [elements[i]]
+		var end := elements[i].to_m
+		i += 1
+		while i < elements.size() and elements[i].from_m <= end + length_m + GAP_M:
+			end = maxf(end, elements[i].to_m)
+			block.append(elements[i])
+			i += 1
+		var block_ids: Array[StringName] = []
+		var entries := {}
+		for item in block:
+			block_ids.append(item.id)
+			if item.kind == &"section":
+				entries[item.id] = item.entry
+		if not signals.reserve(course, block_ids, entries):
+			var blocking := block[0]
+			for item in block:
+				if signals.holder(course, item.id) != &"":
+					blocking = item
+					break
+			hold_at = now.travelled_m + maxf(block[0].from_m, 0.0)
+			hold_reason = blocking.kind
+			hold_id = blocking.id
+			return
+		for item in block:
+			if not held.has(item.id):
+				held.append(item.id)
+			# Die KI stellt Weichen gegen die Spitze nach ihrem Fahrweg und elektrische Weichen stumpf in ihre Lage.
+			if ai and item.kind == &"switch" and item.side != &"":
+				signals.request_switch(item.id, item.side, course)
+
+
+## Signale voraus: Anmeldung an Kreuzungen und Haltepunkt vor einem Halt zeigenden Signal.
+func read_signals(signals: TvSignalApi, now: TvVehicleState, waiting_at_stop: bool) -> void:
+	signal_hold_at = INF
+	view.signal_ahead = null
+	for item in signals.ahead(now.front, LOOK_MAX_M):
+		var relevant := false
+		for effect in item.effects:
+			relevant = relevant or effect == "stop" or effect == "expect_stop" or effect.begins_with("proceed")
+		if not relevant:
+			continue
+		if view.signal_ahead == null:
+			view.signal_ahead = item
+		var stop := item.effects.has("stop")
+		if stop and not waiting_at_stop and item.distance_m < REQUEST_M and (item.controller_kind == &"road_intersection" or item.controller_kind == &"level_crossing"):
+			signals.request_signal(item.signal_id, course)
+		# "Halt erwarten": anhalten nur, wenn es noch ohne Gefahrbremsung geht.
+		if stop or item.effects.has("expect_stop") and item.distance_m > now.speed_mps * now.speed_mps / 2.0:
+			signal_hold_at = now.travelled_m + maxf(item.distance_m - 1.0, 0.0)
+			return
+
+
+## Abstand zum nächsten Haltepunkt, INF ohne.
+func hold_distance(now: TvVehicleState) -> float:
+	return minf(hold_at, signal_hold_at) - now.travelled_m if minf(hold_at, signal_hold_at) < INF else INF
+
+
+func save() -> Dictionary:
+	return {"ai": ai, "handle": handle, "on_board": on_board, "last": last_stop, "trip": trip_id, "exchange": exchange, "alighting": alighting, "limit": limit,
+		"rise": limit_rise_at if limit_rise_at < INF else -1.0, "target": target, "at": target_at, "served": served, "arrived": arrived,
+		"held": held.duplicate(), "phase": phase, "dwell": dwell, "still": still, "length": length_m, "capacity": capacity, "doors": doors_per_s,
+		"hold": hold_at if hold_at < INF else -1.0, "reason": hold_reason, "element": hold_id, "signal": signal_hold_at if signal_hold_at < INF else -1.0, "gap": gap_at if gap_at < INF else -1.0}
+
+
+func restore(state: Dictionary) -> void:
+	ai = state.ai
+	handle = int(state.handle)
+	on_board = int(state.on_board)
+	last_stop = state.last
+	trip_id = StringName(state.trip)
+	exchange = state.exchange
+	alighting = int(state.alighting)
+	limit = state.limit
+	limit_rise_at = state.rise if state.rise >= 0.0 else INF
+	target = StringName(state.target)
+	target_at = state.at
+	served = StringName(state.served)
+	arrived = state.arrived
+	held.clear()
+	for id: String in state.held:
+		held.append(StringName(id))
+	phase = StringName(state.phase)
+	dwell = state.dwell
+	still = state.still
+	length_m = state.length
+	capacity = int(state.capacity)
+	doors_per_s = state.doors
+	hold_at = state.hold if state.hold >= 0.0 else INF
+	hold_reason = StringName(state.reason)
+	hold_id = StringName(state.element)
+	signal_hold_at = state.signal if state.signal >= 0.0 else INF
+	gap_at = state.gap if state.gap >= 0.0 else INF

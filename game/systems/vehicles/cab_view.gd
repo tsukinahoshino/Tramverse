@@ -23,6 +23,7 @@ class Item:
 	var node: Node3D
 	var rest: Transform3D
 	var value := 0.0
+	var touched := false       # vom Spieler bedient, seit er den Wagen hat
 
 
 var _profile: Dictionary
@@ -115,7 +116,9 @@ func _widget(item: Item) -> Control:
 			made.caption = look[1]
 			made.color = Color(look[2])
 	made.name = item.control.id
-	made.value_changed.connect(func(value: float) -> void: _apply(item, value))
+	made.value_changed.connect(func(value: float) -> void:
+		item.touched = true
+		_apply(item, value))
 	return made
 
 
@@ -242,7 +245,13 @@ func show_state(state: TvVehicleState) -> void:
 				item.widget.show_feedback(state.line_voltage_v > 0.0)
 			&"sanding":
 				item.widget.show_feedback(state.sanding)
-			&"headlight", &"wiper":
+			&"headlight":
+				# Beim Übernehmen kann das Licht schon an sein. Bis zum ersten Tastendruck zeigt der Schalter den Wagen.
+				if not item.touched and state.headlight != (item.value > 0.5):
+					item.widget.value = 1.0 if state.headlight else 0.0
+					_apply(item, item.widget.value, false)
+				item.widget.show_feedback(item.value > 0.5)
+			&"wiper":
 				item.widget.show_feedback(item.value > 0.5)
 			&"indicator-left":
 				item.widget.show_feedback(state.indicator_left, true)

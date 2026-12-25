@@ -22,6 +22,7 @@
     "segmentId": { "type": "string", "pattern": "^sg-[a-z0-9-]+$" },
     "switchId": { "type": "string", "pattern": "^sw-[a-z0-9-]+$" },
     "crossingId": { "type": "string", "pattern": "^cx-[a-z0-9-]+$" },
+    "roadId": { "type": "string", "pattern": "^rd-[a-z0-9]+(-[a-z0-9]+)*$" },
     "singleTrackId": { "type": "string", "pattern": "^ss-[a-z0-9-]+$" },
     "stopId": { "type": "string", "pattern": "^hs-[a-z0-9-]+$" },
     "platformId": { "type": "string", "pattern": "^pf-[a-z0-9-]+$" },

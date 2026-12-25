@@ -13,3 +13,5 @@ var effects: PackedStringArray
 var value_kmh := 0.0
 ## original, unconfirmed oder fictional. Die Oberfläche kennzeichnet alles außer original.
 var position_claim: StringName
+## Art der Steuerung dahinter (single_track, switch, road_intersection, departure …), leer für Tafeln.
+var controller_kind: StringName

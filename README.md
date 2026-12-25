@@ -2,7 +2,7 @@
 
 Originalgetreuer Straßenbahn-Simulator in Godot 4.8, zuerst für Android, später für Windows. Eine Stadt in einer Epoche ist ein herunterladbares Paket. Der Simulatorkern ändert sich dafür nicht.
 
-Dieser Stand ist Teil 3: ein fahrbarer Prototyp auf dem echten Gleisplan rund um den Hauptbahnhof von Brandenburg an der Havel. Fahrzeugmodell, Fassaden, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Auf einem Android-Gerät lief er noch nicht.
+Dieser Stand ist Teil 3: ein fahrbarer Prototyp auf dem echten Gleisplan rund um den Hauptbahnhof von Brandenburg an der Havel. Fahrzeugmodell, Fassaden, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Auf einem echten Android-Gerät lief er noch nicht, nur als x86-Bau in einem virtuellen.
 
 `game/project.godot` in Godot 4.8 öffnen und F5 drücken. Bibliotheken und Stadtpaket liegen bei.
 
@@ -51,7 +51,7 @@ scons platform=android arch=arm64 target=template_release ANDROID_HOME=$ANDROID_
 scons platform=windows arch=x86_64 target=template_release use_mingw=yes
 ```
 
-Alle drei Befehle sind unter Linux erprobt. Gestartet wurden die Linux-Bibliothek und unter Wine die für Windows, die für Android noch nicht.
+Alle drei Befehle sind unter Linux erprobt. Gestartet wurden die Linux-Bibliothek, unter Wine die für Windows und für Android nur ein x86-Bau in einem virtuellen Gerät, die arm64-Bibliothek noch nicht.
 
 ## Messen
 

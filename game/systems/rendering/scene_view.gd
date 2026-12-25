@@ -339,7 +339,9 @@ func steer_view(turn_deg: Vector2, zoom: float, move_m: Vector3) -> void:
 
 func set_quality(level: int) -> void:
 	_quality = clampi(level, 0, 2)
-	_sun.shadow_enabled = _quality > 0
+	# Im OpenGL-Renderer (Handys ohne Vulkan) zeichnet Godot ein schattenwerfendes Licht in einem zweiten
+	# Durchgang dazu; die Szene wird dadurch deutlich heller als unter Vulkan. Deshalb dort ohne Schatten.
+	_sun.shadow_enabled = _quality > 0 and RenderingServer.get_current_rendering_method() != "gl_compatibility"
 	_sun.directional_shadow_max_distance = 60.0 if _quality == 1 else 120.0
 	RenderingServer.directional_shadow_atlas_set_size([1024, 2048, 4096][_quality], true)
 	if _world and _world.is_inside_tree():

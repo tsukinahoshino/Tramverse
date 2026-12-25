@@ -2,7 +2,7 @@
 
 Stand 25. Dezember 2026, App 0.1.0, Vertrag 1.1.0. Fahrbar ist der Ring vom Hauptbahnhof über Große Gartenstraße, Jacobstraße, Steinstraße, Neustädtischer Markt und Geschwister-Scholl-Straße, in beide Richtungen, dazu die Abzweige bis zum Kartenrand.
 
-![Der 48T-Platzhalter in der Weiche am Neustädtischen Markt](img/prototyp-weiche.jpg)
+![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
 ## Starten
 
@@ -29,6 +29,10 @@ Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Sign
 | Kamera, Pause | oben rechts | C, Esc |
 
 Unter Pause lassen sich Schienenzustand, Beladung, Weichenautomatik, Größe der Bedienflächen, Hebelseite, Grafik und Ton ändern.
+
+![Fahrerstand vor der Haltestelle Große Gartenstraße](img/prototyp-fahrerstand.jpg)
+
+![Außenkamera kurz vor dem Hauptbahnhof; das Fahrzeugmodell ist ein Platzhalter](img/prototyp-aussen.jpg)
 
 ## Was belegt ist und was nicht
 
@@ -86,17 +90,21 @@ Ausgeführt am 25. Dezember 2026 unter Linux mit Godot 4.8 stable: 59 Python-Tes
 | Gefahrbremsweg aus 50 km/h bei Regen, Schnee | 33,5 m, 38,7 m |
 | 60 Promille, voll beladen | hält, fährt ohne Zurückrollen an |
 | Hebel und Klingel mit zwei Fingern, 24 Anordnungen der Bedienflächen | gleichzeitig bedienbar, keine Überdeckung |
-| Linux-Export | startet, mit Maus und Tastatur gefahren, Software-Vulkan |
-| Windows-Export | unter Wine 12.0-rc3 mit OpenGL gestartet und gefahren; mit Software-Vulkan stürzte Wine beim Losfahren ab |
-| Android-APK | gebaut, Signatur geprüft |
+| Linux-Export | mit OpenGL gestartet, mit Maus und Tastatur gefahren |
+| Windows-Export | unter Wine 12.0-rc3 mit OpenGL gestartet und gefahren; mit Software-Vulkan stürzte Wine bei einem früheren Stand beim Losfahren ab |
+| Android, virtuelles Gerät (Android 11, x86_64-Bau, OpenGL) | Installation, Paketprüfung, Start, Türen, Anfahren, Gefahrbremse, Pause und Kamerawechsel per Touch (Stand vor den letzten beiden Anzeigekorrekturen: Schatten und Weichentafel) |
+| Android-APK für Handys (arm64) | gebaut, Signatur geprüft, nirgends gestartet |
 
 Die Bremskennlinien sind so gewählt, dass sie die BOStrab einhalten. Die Tabelle belegt also die Rechnung, nicht das echte Fahrzeug.
 
-**Nicht geprüft:** ein echtes Android-Gerät, ein echter Windows-PC, eine echte Grafikkarte, Bildrate, Wärme, Ton. Alle Bilder stammen von einem Software-Renderer.
+**Nicht geprüft:** ein echtes Android-Gerät, die arm64-APK überhaupt, ein echter Windows-PC, eine echte Grafikkarte, Bildrate, Wärme, Ton. Alle Bilder stammen von einem Software-Renderer.
+
+**Vulkan auf Android ist offen.** Mit dem Vulkan-Treiber des virtuellen Geräts stürzte die App ab, ohne Vulkan lief sie. Handys mit Vulkan nehmen den Mobile-Renderer, und der lief auf Android noch nie. Ob der Absturz am Treiber des virtuellen Geräts liegt, ist nicht geklärt.
 
 ## Grenzen
 
 - Kein weiterer Verkehr, keine Fahrgäste, kein Straßenverkehr.
+- Ohne Vulkan (OpenGL) gibt es keine Schatten, weil Godot die Szene mit Schatten dort deutlich zu hell zeichnet.
 - Steigungen rechnet und prüft das Testfeld (20 Promille). In Brandenburg fehlen die Höhen.
 - Das Umsetzen in den hinteren Fahrerstand entfällt, der 48T hat nur einen. Rückwärts fahren geht.
 - Fahrleitungsmasten und Bäume fehlen, weil Standorte fehlen.

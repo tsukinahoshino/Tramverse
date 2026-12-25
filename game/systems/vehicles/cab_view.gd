@@ -294,7 +294,7 @@ func show_guidance(guidance: TvGuidance, service_second: float) -> void:
 	_gauge.limit_kmh = guidance.limit_kmh if guidance else 0.0
 	_gauge.next_kmh = guidance.next_limit_kmh if guidance and guidance.next_limit_m < 200.0 else 0.0
 	_gauge.next_m = guidance.next_limit_m if guidance else 0.0
-	_panel.show_view(guidance.switch_ahead if guidance and guidance.switch_ahead and guidance.switch_ahead.distance_m < 250.0 else null)
+	_panel.show_view(guidance.switch_ahead if guidance and guidance.switch_ahead and guidance.switch_ahead.distance_m <= 150.0 else null)
 	var minutes := floori(service_second / 60.0) % 1440
 	@warning_ignore("integer_division")
 	var clock := "%02d:%02d" % [minutes / 60, minutes % 60]

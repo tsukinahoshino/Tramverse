@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tramverse:contracts:1:timetable",
+  "title": "Tramverse – Fahrplan",
+  "description": "Betriebstage, Linien, Fahrwege, Fahrten mit Haltestellenzeiten und Kurse. Lieferant: Agent E.",
+  "type": "object",
+  "required": [ "format", "format_version", "package_id", "timezone", "services", "lines", "patterns", "trips", "courses" ],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "tramverse.timetable" },
+    "format_version": { "$ref": "urn:tramverse:contracts:1:common#/$defs/formatVersion" },
+    "package_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" },
+    "timezone": { "const": "Europe/Berlin" },
+    "services": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "required": [ "id", "label", "weekdays", "valid_from", "valid_to", "added", "removed", "meta" ], "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/serviceId" },
+          "label": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" },
+          "weekdays": { "type": "array", "minItems": 7, "maxItems": 7, "items": { "type": "boolean" }, "description": "Montag bis Sonntag." },
+          "valid_from": { "$ref": "urn:tramverse:contracts:1:common#/$defs/date" },
+          "valid_to": { "$ref": "urn:tramverse:contracts:1:common#/$defs/date" },
+          "added": { "type": "array", "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/date" } },
+          "removed": { "type": "array", "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/date" } },
+          "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } } }
+    },
+    "lines": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "required": [ "id", "number", "meta" ], "additionalProperties": false,
+        "properties": { "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/lineId" }, "number": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" }, "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } } }
+    },
+    "patterns": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "required": [ "id", "line_id", "destination", "platform_ids", "route", "meta" ], "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/patternId" },
+          "line_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/lineId" },
+          "destination": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text", "description": "Zielanzeige." },
+          "platform_ids": { "type": "array", "minItems": 2, "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/platformId" } },
+          "route": { "type": "array", "minItems": 1, "items": { "type": "object", "required": [ "segment_id", "travel" ], "additionalProperties": false,
+            "properties": { "segment_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/segmentId" }, "travel": { "$ref": "urn:tramverse:contracts:1:common#/$defs/travel" } } } },
+          "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } } }
+    },
+    "trips": {
+      "type": "array",
+      "items": { "type": "object", "required": [ "id", "pattern_id", "service_id", "calls", "meta" ], "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/tripId" },
+          "pattern_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/patternId" },
+          "service_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/serviceId" },
+          "calls": { "type": "array", "minItems": 2, "description": "Je Bahnsteig [Ankunft, Abfahrt] in Sekunden seit Beginn des Betriebstags (12 Uhr mittags minus 12 Stunden). Werte über 86400 sind Fahrten nach Mitternacht.",
+            "items": { "type": "array", "prefixItems": [ { "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 } ], "items": false, "minItems": 2 } },
+          "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } } }
+    },
+    "courses": {
+      "type": "array",
+      "description": "Kurs: alle Fahrten eines Fahrzeugs an einem Betriebstag in Reihenfolge.",
+      "items": { "type": "object", "required": [ "id", "number", "service_id", "trip_ids", "vehicle_ids", "claim", "meta" ], "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/courseId" },
+          "number": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" },
+          "service_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/serviceId" },
+          "trip_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/tripId" } },
+          "vehicle_ids": { "type": "array", "minItems": 1, "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/vehicleId" }, "description": "Zugelassene Fahrzeugtypen." },
+          "claim": { "enum": [ "documented", "derived", "assumed" ], "description": "Kurse stehen selten in offenen Daten. Aus Fahrzeiten abgeleitete Kurse sind derived." },
+          "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } } }
+    }
+  }
+}

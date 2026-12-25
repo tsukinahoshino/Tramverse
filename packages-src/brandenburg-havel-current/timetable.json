@@ -1,0 +1,207 @@
+{
+ "format": "tramverse.timetable",
+ "format_version": "1.1.0",
+ "package_id": "brandenburg-havel-current",
+ "timezone": "Europe/Berlin",
+ "services": [
+  {
+   "id": "sv-pruef",
+   "label": "Prüfbetrieb",
+   "weekdays": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "valid_from": "2026-01-01",
+   "valid_to": "2026-12-31",
+   "added": [],
+   "removed": [],
+   "meta": "mt-prueffahrweg"
+  }
+ ],
+ "lines": [
+  {
+   "id": "ln-import",
+   "number": "IMPORT",
+   "meta": "mt-prueffahrweg"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "pt-ring-uhrzeigersinn",
+   "line_id": "ln-import",
+   "destination": "Prüffahrweg Ring im Uhrzeigersinn",
+   "platform_ids": [
+    "pf-hauptbahnhof-2",
+    "pf-blumenstrasse",
+    "pf-grosse-gartenstrasse",
+    "pf-jacobstrasse-2",
+    "pf-steinstrasse-kino-2",
+    "pf-neustaedtischer-markt-3",
+    "pf-sankt-annen-strasse-2",
+    "pf-geschwister-scholl-strasse",
+    "pf-hauptbahnhof-2"
+   ],
+   "route": [
+    {
+     "segment_id": "sg-o1025421478-o12610053095",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1507770541-o12556134700",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4829017451-o12610053120",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o469414821-o12610053064",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828486230-o6049566993",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828485602-o4828485601",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828485601-o4828485548",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828485604-o4828485605",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828485605-o7303974799",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828486228-o7289726907",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4546728419-o8712276027",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4829017437-o3094839539",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4829017455-o4829017454",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4829017454-o6354668557",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o6354668557-o4829017467",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1507777859-o1025421478",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1025421478-o12610053095",
+     "travel": "forward"
+    }
+   ],
+   "meta": "mt-prueffahrweg"
+  },
+  {
+   "id": "pt-ring-gegen-uhrzeigersinn",
+   "line_id": "ln-import",
+   "destination": "Prüffahrweg Ring gegen den Uhrzeigersinn",
+   "platform_ids": [
+    "pf-hauptbahnhof-3",
+    "pf-geschwister-scholl-strasse-2",
+    "pf-sankt-annen-strasse",
+    "pf-neustaedtischer-markt",
+    "pf-steinstrasse-kino",
+    "pf-jacobstrasse",
+    "pf-grosse-gartenstrasse-2",
+    "pf-blumenstrasse-2",
+    "pf-hauptbahnhof-3"
+   ],
+   "route": [
+    {
+     "segment_id": "sg-o12610053118-o1507777843",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1507777865-o1507777870",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1617284559-o6354668558",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1617284560-o1617284581",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1617284581-o8712276021",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o3246825196-o10835706878",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o435223571-o8712276028",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4829017462-o4829017457",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4829017484-o6055196121",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828485614-o4828485612",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828485613-o4828485603",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828485603-o469477837",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o469477837-o8931269666",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1507777960-o4828485608",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1507777934-o4048759192",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o12610053118-o1507777843",
+     "travel": "forward"
+    }
+   ],
+   "meta": "mt-prueffahrweg"
+  }
+ ],
+ "trips": [],
+ "courses": []
+}

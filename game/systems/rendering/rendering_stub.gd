@@ -1,0 +1,32 @@
+extends TvRenderApi
+## Platzhalter: zeichnet nichts, zählt nur die Bilder.
+
+var frames := 0
+
+
+func setup(_city: TvCityPackage, _track: TvTrackApi, _map: TvMapApi, _world: Node3D) -> Error:
+	return OK
+
+
+func apply(_previous: TvSnapshot, _current: TvSnapshot, _alpha: float) -> void:
+	frames += 1
+
+
+func set_cab(_course_id: StringName, _cab: TvCab) -> void:
+	pass
+
+
+func set_view(_view: StringName) -> void:
+	pass
+
+
+func steer_view(_turn_deg: Vector2, _zoom: float, _move_m: Vector3) -> void:
+	pass
+
+
+func set_quality(_level: int) -> void:
+	pass
+
+
+func stats() -> Dictionary:
+	return {"frame_ms": 0.0, "triangles": 0, "draw_calls": 0, "texture_bytes": 0}

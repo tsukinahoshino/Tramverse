@@ -1,0 +1,7 @@
+; Hilfsprojekt für den Paketbau, gehört nicht zur App.
+config_version=5
+
+[application]
+
+config/name="Tramverse Paketbau"
+config/features=PackedStringArray("4.8")

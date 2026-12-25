@@ -1,0 +1,346 @@
+"""Geodaten-Import mit erfundenen Eingaben. Echte LGB- oder OSM-Dateien sind hier nicht geprüft."""
+import json
+import math
+import os
+import pathlib
+import subprocess
+import sys
+
+import numpy as np
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "tests"))
+
+import geofixtures as fx  # noqa: E402
+from tramverse import contracts, geometry as geo, package, rules  # noqa: E402
+from tramverse.geoimport import buildings, dgm, mesh, operation, ortho, osm, run as importer, scene, tracks  # noqa: E402
+from tramverse.geoimport.common import GeoImportError, Report  # noqa: E402
+from tramverse.geoimport.crs import Projector, parse_srs  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def imported(tmp_path_factory):
+    folder = tmp_path_factory.mktemp("import")
+    config = fx.write_all(folder)
+    report = importer.run(config, folder / "data", folder / "source")
+    data, found = contracts.load_source(folder / "source")
+    assert data is not None, [str(f) for f in found]
+    return folder, data, report
+
+
+def load(folder, name):
+    return json.loads((folder / "source" / name).read_text(encoding="utf-8"))
+
+
+def errors(data, channel=None):
+    return [str(f) for f in rules.check(data, channel) if f.level == "Fehler"]
+
+
+def test_source_satisfies_contract(imported):
+    assert errors(imported[1]) == []
+
+
+def test_raw_import_cannot_be_released(imported):
+    assert any(line.split()[1] == "P3" for line in errors(imported[1], "stable"))
+
+
+def test_network(imported):
+    track = load(imported[0], "track.json")
+    assert len(track["segments"]) == 4
+    assert len(track["switches"]) == 1
+    assert [b["side"] for b in track["switches"][0]["branches"]] == ["straight", "right"]
+    assert [c["kind"] for c in track["crossings"]] == ["tram"]
+    assert {s["name"] for s in track["stops"]} == {"Testplatz West", "Testplatz Nordost", "Testhof"}
+    assert next(s for s in track["stops"] if s["name"] == "Testplatz West")["external_ids"]["dhid"] == "de:00000:1"
+    assert track["gauge_mm"]["value"] == 1000
+
+
+def test_track_passes_through_source_points(imported):
+    assert imported[2].stats["größte Abweichung von der OSM-Linie m"] < 1.0
+
+
+def test_heights_follow_terrain(imported):
+    track = load(imported[0], "track.json")
+    for node in track["nodes"]:
+        east, north, h = node["position"]
+        assert h == pytest.approx(fx.height(fx.E0 + east, fx.N0 + north) - 30.0, abs=0.02)
+    positions = {n["id"]: n["position"] for n in track["nodes"]}
+    for s in track["segments"]:
+        assert positions[s["from_node"]][2] + geo.height_change(s["gradient"]) == pytest.approx(positions[s["to_node"]][2], abs=0.01)
+
+
+def test_nothing_unconfirmed_is_claimed(imported):
+    folder = imported[0]
+    assert load(folder, "signals.json")["placements"] == []
+    track = load(folder, "track.json")
+    assert all(p["usable_length_m"]["value"] is None and p["height_mm"]["value"] is None for p in track["platforms"])
+    assert all(sw["locked"] is None and sw["drive"] == "unknown" for sw in track["switches"])
+    metas = load(folder, "provenance/import.json")["metas"]
+    assert {m["workflow"] for m in metas} == {"raw"}
+    assert all(m["evidence"] != "confirmed" for m in metas), "erfundene Quellen dürfen nie als belegt gelten"
+
+
+def test_meshes_face_outwards_and_match_index(imported):
+    folder = imported[0]
+    city = load(folder, "city.json")
+    assets = [a for c in city["chunks"] for a in c["assets"]] + [c["asset"] for c in city["clusters"]]
+    for asset in assets:
+        surfaces = mesh.read(folder / "source" / "geometry" / (asset["path"] + ".tvm"))
+        assert sum(len(s[3]) for s in surfaces) == asset["triangles"], asset["path"]
+        assert asset["kind"] == "occluder" or len(surfaces) == asset["surfaces"], asset["path"]
+        for material, positions, normals, triangles in surfaces:
+            a, b, c = (positions[triangles[:, i]] for i in range(3))
+            turn = (np.cross(b - a, c - a) * normals[triangles].mean(axis=1)).sum(axis=1)
+            assert (turn <= 1e-3).all(), f"{asset['path']} {material}: Rückseite vorn"
+
+
+def test_lod2_keeps_roof(imported):
+    city = load(imported[0], "city.json")
+    assert [b["lod2"]["roof_type"] for b in city["buildings"]] == ["gable"] * 3
+    assert all(b["lod1"]["height_m"] == pytest.approx(12.0, abs=0.01) for b in city["buildings"])
+
+
+def test_odbl_copy_and_attribution(imported):
+    folder = imported[0]
+    assert "Open Database License" in (folder / "source" / "publish" / "odbl" / "LIZENZ.txt").read_text(encoding="utf-8")
+    assert any("OpenStreetMap" in l["attribution"] for l in load(folder, "provenance/import.json")["licenses"])
+
+
+def test_second_run_is_identical(imported, tmp_path):
+    folder = imported[0]
+    importer.run(folder / "config.json", folder / "data", tmp_path / "again")
+    for name in ("track.json", "city.json", "timetable.json", "provenance/import.json"):
+        assert (tmp_path / "again" / name).read_bytes() == (folder / "source" / name).read_bytes(), name
+
+
+def test_foreign_folder_is_not_overwritten(imported, tmp_path):
+    (tmp_path / "wichtig.txt").write_text("x")
+    with pytest.raises(GeoImportError, match="nichts wird gelöscht"):
+        importer.run(imported[0] / "config.json", imported[0] / "data", tmp_path)
+    assert (tmp_path / "wichtig.txt").is_file()
+
+
+def changed_config(folder, tmp_path, change):
+    config = json.loads((folder / "config.json").read_text(encoding="utf-8"))
+    change(config)
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(config), encoding="utf-8")
+    return path
+
+
+def test_google_content_is_refused(imported, tmp_path):
+    path = changed_config(imported[0], tmp_path, lambda c: c["inputs"][2].update(reference="https://tile.googleapis.com/v1/3dtiles"))
+    with pytest.raises(GeoImportError, match="Google"):
+        importer.run(path, imported[0] / "data", tmp_path / "out")
+
+
+def test_missing_retrieval_date_is_not_guessed(imported, tmp_path):
+    path = changed_config(imported[0], tmp_path, lambda c: c["inputs"][0].update(retrieved_on=None))
+    with pytest.raises(GeoImportError, match="retrieved_on"):
+        importer.run(path, imported[0] / "data", tmp_path / "out")
+
+
+def read(path):
+    report = Report()
+    return list(buildings.read_buildings(path, "EPSG:25833", "EPSG:7837", Projector("EPSG:25833"), report)), report
+
+
+def test_cityjson_matches_citygml(tmp_path):
+    fx.write_citygml(tmp_path / "a.zip")
+    fx.write_cityjson(tmp_path / "b.json")
+    for x, y in zip(read(tmp_path / "a.zip")[0], read(tmp_path / "b.json")[0]):
+        first, second = scene.footprint(x), scene.footprint(y)
+        assert sorted(map(tuple, first[0].round(2))) == sorted(map(tuple, second[0].round(2)))
+        assert first[1:] == pytest.approx(second[1:], abs=0.002)
+
+
+def test_external_entities_are_not_resolved(tmp_path):
+    secret = tmp_path / "geheim.txt"
+    secret.write_text("GEHEIM")
+    path = tmp_path / "evil.gml"
+    path.write_text(f'<?xml version="1.0"?><!DOCTYPE a [<!ENTITY x SYSTEM "file://{secret}">]>'
+                    '<a xmlns:gml="http://www.opengis.net/gml"><Building><gml:name>&x;</gml:name></Building></a>')
+    _, found = buildings.read_citygml(open(path, "rb"), "evil.gml")
+    assert all("GEHEIM" not in str(b.name) for b in found)
+
+
+def test_srs_names():
+    assert parse_srs("urn:adv:crs:ETRS89_UTM33*DE_DHHN2016_NH") == ("EPSG:25833", "EPSG:7837")
+    assert parse_srs("urn:ogc:def:crs,crs:EPSG::25832,crs:EPSG::7837") == ("EPSG:25832", "EPSG:7837")
+    assert parse_srs("https://www.opengis.net/def/crs/EPSG/0/25833") == ("EPSG:25833", None)
+
+
+def test_xyz_terrain_matches_geotiff(tmp_path):
+    path = tmp_path / "dgm.xyz"
+    east, north = np.meshgrid(fx.E0 + np.arange(50) + 0.5, fx.N0 + np.arange(50) + 0.5)
+    np.savetxt(path, np.column_stack((east.ravel(), north.ravel(), fx.height(east, north).ravel())), fmt="%.3f")
+    terrain = dgm.Terrain(list(dgm.read_tiles(path, "EPSG:25833", Report())), Projector("EPSG:25833"))
+    assert terrain.sample(fx.E0 + 20.25, fx.N0 + 30.75) == pytest.approx(fx.height(fx.E0 + 20.25, fx.N0 + 30.75), abs=0.005)
+    assert np.isnan(terrain.sample(fx.E0 + 500, fx.N0 + 10))
+
+
+def test_geojson_shares_nodes(tmp_path):
+    path = tmp_path / "g.geojson"
+    line = lambda points: {"type": "Feature", "properties": {"railway": "tram"}, "geometry": {"type": "LineString", "coordinates": points}}
+    path.write_text(json.dumps({"type": "FeatureCollection", "features": [line([[12.5, 52.4], [12.501, 52.4]]), line([[12.501, 52.4], [12.502, 52.4001]])]}))
+    extract = next(osm.read_osm(path))
+    assert len(extract.nodes) == 3 and extract.ways[1][0][-1] == extract.ways[2][0][0]
+
+
+@pytest.mark.parametrize("p1,t1", [((40, 10), (1, 0)), ((30, 30), (0, 1)), ((0, 24), (-1, 0)), ((50, 0), (1, 0)), ((20, -5), (0.6, -0.8))])
+def test_biarc_is_tangent_and_ends_on_target(p1, t1):
+    alignment = tracks.merge_elements(tracks.biarc((0.0, 0.0), (1.0, 0.0), p1, t1))
+    x, y, azimuth, _ = geo.sample((0.0, 0.0), 90.0, alignment, geo.alignment_length(alignment))
+    assert math.hypot(x - p1[0], y - p1[1]) < 1e-3
+    assert geo.angle_between(azimuth, math.degrees(math.atan2(*t1))) < 0.01
+
+
+def test_turning_loop_with_tight_radius(imported, tmp_path):
+    """Wendeschleife mit 22 m Radius: Weiche an beiden Schleifenenden, ein Segment kehrt um."""
+    nodes = {1: (100.0, 500.0), 2: (200.0, 500.0), 3: (300.0, 500.0)}
+    for k in range(1, 12):
+        a = math.radians(-90 + 30 * k)
+        nodes[10 + k] = (340 + 22 * math.cos(a), 522 + 22 * math.sin(a))
+    ways = [[1, 2, 3], [3, *range(11, 22), 3]]
+    elements = []
+    for key, (x, y) in nodes.items():
+        lon, lat = fx.TO_WGS.transform(fx.E0 + x, fx.N0 + y)
+        tags = {"railway": "tram_stop", "name": f"Halt {key}"} if key in (2, 16) else {}
+        elements.append({"type": "node", "id": key, "lon": lon, "lat": lat, "tags": tags})
+    elements += [{"type": "way", "id": i, "nodes": w, "tags": {"railway": "tram"}} for i, w in enumerate(ways, 1)]
+    (tmp_path / "osm.json").write_text(json.dumps({"elements": elements}))
+    path = changed_config(imported[0], tmp_path, lambda c: c.update(inputs=[{**c["inputs"][0], "files": [str(tmp_path / "osm.json")]}]))
+    importer.run(path, tmp_path, tmp_path / "out")
+    data, found = contracts.load_source(tmp_path / "out")
+    assert data is not None, [str(f) for f in found]
+    bad = [e for e in errors(data) if e.split()[1] in ("T1", "T2", "T3", "T4")]
+    assert bad == []
+
+
+HALT = lambda name: {"railway": "tram_stop", "name": name}
+
+
+def run_plan(imported, tmp_path, nodes, ways, **changes):
+    """Importiert einen Gleisplan in Metern. nodes: Nummer -> (x, y[, Tags]), ways: (Nummern, Tags). Zwei Halte braucht jeder Plan."""
+    elements = []
+    for key, (x, y, *tags) in nodes.items():
+        lon, lat = fx.TO_WGS.transform(fx.E0 + x, fx.N0 + y)
+        elements.append({"type": "node", "id": key, "lon": lon, "lat": lat, "tags": tags[0] if tags else {}})
+    elements += [{"type": "way", "id": i, "nodes": refs, "tags": {"railway": "tram", **tags}} for i, (refs, tags) in enumerate(ways, 1)]
+    (tmp_path / "plan.json").write_text(json.dumps({"elements": elements}))
+    path = changed_config(imported[0], tmp_path, lambda c: c.update(inputs=[{**c["inputs"][0], "files": [str(tmp_path / "plan.json")]}], **changes))
+    report = importer.run(path, tmp_path, tmp_path / "out")
+    data, found = contracts.load_source(tmp_path / "out")
+    assert data is not None, [str(f) for f in found]
+    return data, report
+
+
+def test_neighbouring_crossings(imported, tmp_path):
+    """Zwei zweigleisige Strecken kreuzen sich: vier Kreuzungen, die direkt aneinander grenzen."""
+    nodes = {1: (100, 500), 101: (110, 500, HALT("A")), 2: (150, 500), 3: (153, 500), 102: (190, 500, HALT("B")), 4: (200, 500), 5: (100, 503), 6: (150, 503), 7: (153, 503), 8: (200, 503),
+             9: (150, 450), 10: (153, 450), 11: (150, 550), 12: (153, 550)}
+    data, _ = run_plan(imported, tmp_path, nodes, [([1, 101, 2, 3, 102, 4], {}), ([5, 6, 7, 8], {}), ([9, 2, 6, 11], {}), ([10, 3, 7, 12], {})], infer_directions=False)
+    crossings = [c for c in data["track"]["crossings"] if c["kind"] == "tram"]
+    assert len(crossings) == 4 and all(len(c["tracks"]) == 2 for c in crossings)
+    assert [e for e in errors(data) if e.split()[1].startswith("T") and e.split()[1] != "T5"] == []
+
+
+def test_directions_follow_right_hand_traffic(imported, tmp_path):
+    """Gegengleis links heißt: in Wegrichtung befahren. Eine belegte Richtung geht vor, Gleisverbindungen bleiben offen."""
+    nodes = {1: (100, 500), 101: (150, 500, HALT("A")), 2: (300, 500), 102: (380, 500, HALT("B")), 3: (400, 500), 4: (320, 503.2), 5: (100, 503.2), 6: (400, 503.2)}
+    data, _ = run_plan(imported, tmp_path, nodes, [([1, 101, 2, 102, 3], {}), ([5, 4, 6], {}), ([2, 4], {"service": "crossover"})])
+    placed = {s["id"]: s for s in data["track"]["segments"]}
+    where = {n["id"]: n["position"] for n in data["track"]["nodes"]}
+    east = lambda s: where[s["to_node"]][0] > where[s["from_node"]][0]
+    south = [s for s in placed.values() if where[s["from_node"]][1] < 501.5 and where[s["to_node"]][1] < 501.5]
+    north = [s for s in placed.values() if where[s["from_node"]][1] > 501.5 and where[s["to_node"]][1] > 501.5]
+    assert south and all(s["direction"] == "forward" and east(s) for s in south)       # Südgleis: Gegengleis liegt links, also nach Osten
+    assert north and all(s["direction"] == "forward" and not east(s) for s in north)
+    assert [s["direction"] for s in placed.values() if s not in south + north] == ["both"]
+    metas = {m["id"]: m for m in data["provenance"]["metas"]}
+    assert {metas[s["meta"]]["evidence"] for s in south + north} == {"derived"}
+
+
+def test_smoothing_keeps_points_and_radius(imported, tmp_path):
+    """Verwackelter Bogen mit 30 m Radius: Nach der Glättung hält er den Mindestradius und bleibt an den Punkten."""
+    rng = np.random.default_rng(3)
+    nodes = {}
+    for k in range(41):
+        s = k * 5.0
+        x, y = (s, 0.0) if s < 60 else (60 + 30 * math.sin((s - 60) / 30), 30 - 30 * math.cos((s - 60) / 30)) if s < 60 + 30 * math.pi / 2 else (90, 30 + s - 60 - 30 * math.pi / 2)
+        dx, dy = rng.normal(0, 0.15, 2)
+        nodes[k + 1] = (100 + x + dx, 400 + y + dy, *([HALT("A")] if k == 4 else [HALT("B")] if k == 36 else []))
+    raw, _ = run_plan(imported, tmp_path, nodes, [(list(nodes), {})])
+    data, report = run_plan(imported, tmp_path, nodes, [(list(nodes), {})], smooth_track={"min_radius_m": 20, "tolerance_m": 0.5})
+    tightest = lambda d: min(e["radius_m"] for s in d["track"]["segments"] for e in s["alignment"] if e["kind"] == "arc")
+    assert tightest(raw) < 15 < 19 < tightest(data)
+    assert report.stats["Glättung: größte Verschiebung eines OSM-Punkts m"] <= 0.5
+    segment = data["track"]["segments"][0]
+    start = next(n["position"] for n in data["track"]["nodes"] if n["id"] == segment["from_node"])
+    line = np.array([geo.sample(tuple(start[:2]), segment["start_azimuth_deg"], segment["alignment"], float(a))[:2] for a in np.arange(0, geo.alignment_length(segment["alignment"]), 0.25)])
+    origin = data["package"]["spatial"]["origin"]
+    points = np.array([(x + fx.E0 - origin["easting_m"], y + fx.N0 - origin["northing_m"]) for x, y, *_ in nodes.values()])
+    assert np.min(np.hypot(*(points[:, None] - line[None]).transpose(2, 0, 1)), axis=1).max() < 0.65
+
+
+def test_platform_side_and_named_route(imported, tmp_path):
+    """Bahnsteig aus zwei Stücken rechts am Gleis, Fahrweg über benannte Halte, Tempo im engen Bogen."""
+    nodes = {1: (100, 500), 2: (200, 500, {"railway": "tram_stop", "name": "Alt"}), 3: (300, 500), 4: (322, 509), 5: (331, 531), 6: (331, 600, {"railway": "tram_stop", "name": "Neu"}), 7: (331, 700),
+             20: (165, 498.2), 21: (185, 498.2), 22: (185.5, 498.2), 23: (203, 498.2)}
+    steig = {"railway": "platform", "name": "Alt", "public_transport": "platform"}
+    data, report = run_plan(imported, tmp_path, nodes, [([1, 2, 3, 4, 5, 6, 7], {"oneway": "yes"}), ([20, 21], steig), ([22, 23], steig)],
+                            routes=[{"id": "test", "label": "Test", "via": ["Alt", "Neu"]}])
+    names = {s["id"]: s["name"] for s in data["track"]["stops"]}
+    alt = next(p for p in data["track"]["platforms"] if names[p["stop_id"]] == "Alt")
+    assert alt["side"] == "right" and alt["usable_length_m"]["value"] == pytest.approx(38, abs=1.5)
+    assert alt["stop_point"]["at_m"] == pytest.approx(alt["spans"][-1]["to_m"] - operation.FRONT_BEFORE_END_M, abs=0.6)
+    pattern = data["timetable"]["patterns"][0]
+    assert pattern["id"] == "pt-test" and [names[next(p["stop_id"] for p in data["track"]["platforms"] if p["id"] == i)] for i in pattern["platform_ids"]] == ["Alt", "Neu"]
+    speeds = [s["limit_kmh"] for seg in data["track"]["segments"] for s in seg["speed"]]
+    assert min(speeds) <= 15 and max(speeds) == 30 and all(s["basis"] == "assumed" for seg in data["track"]["segments"] for s in seg["speed"])
+
+
+def test_aerial_images_join_at_chunk_borders(tmp_path):
+    from PIL import Image
+    for key, color in (((500000, 5800000), (200, 0, 0)), ((500250, 5800000), (0, 200, 0)), ((500000, 5800250), (0, 0, 200))):
+        Image.new("RGB", (250, 250), color).save(tmp_path / f"{key[0]}_{key[1]}.png")
+    photos = ortho.Ortho([(p, "src") for p in sorted(tmp_path.glob("*.png"))])
+    picture = np.asarray(photos.picture((2000, 23200), pixels=290))
+    assert tuple(picture[145, 145]) == (200, 0, 0)
+    assert tuple(picture[145, 285]) == (0, 200, 0)      # rechts die Nachbarkachel im Osten
+    assert tuple(picture[4, 145]) == (0, 0, 200)        # oben die im Norden
+    assert photos.picture((2001, 23201)) is None
+    with pytest.raises(GeoImportError):
+        (tmp_path / "bild.png").write_bytes(b"")
+        ortho.Ortho([(tmp_path / "bild.png", "src")])
+
+
+def test_vehicles_come_from_the_library(imported, tmp_path):
+    path = changed_config(imported[0], tmp_path, lambda c: c.update(vehicles=["skoda-48t"]))
+    importer.run(path, imported[0] / "data", tmp_path / "out")
+    data, _ = contracts.load_source(tmp_path / "out")
+    assert data["vehicles"]["vh-skoda-48t"]["reconstruction"]["level"] == 5
+    assert [e for e in errors(data) if e.split()[1][0] in "VC"] == []
+    with pytest.raises(GeoImportError):
+        importer.run(changed_config(imported[0], tmp_path, lambda c: c.update(vehicles=["gibt-es-nicht"])), imported[0] / "data", tmp_path / "out2")
+
+
+@pytest.mark.skipif(not os.environ.get("GODOT"), reason="GODOT nicht gesetzt")
+def test_godot_builds_imported_package(imported, tmp_path):
+    keys = package.keygen(tmp_path / "keys")
+    folder = package.build(imported[0] / "source", tmp_path / "out", os.environ["GODOT"], keys / "private.pem")
+    assert (folder / "manifest.sig").is_file()
+    assert list(folder.glob("assets.android.cl-*.pck"))
+
+
+def test_command_line(tmp_path):
+    config = fx.write_all(tmp_path)
+    tool = [sys.executable, str(ROOT / "tools" / "tv_import.py")]
+    done = subprocess.run([*tool, "run", str(config), "--data", str(tmp_path / "data"), "--out", str(tmp_path / "s")], capture_output=True, text=True)
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "0 Fehler" in done.stdout
+    tiles = subprocess.run([*tool, "tiles", str(config)], capture_output=True, text=True, check=True).stdout.split()
+    assert "33499-5800" in tiles and "33500-5800" in tiles
+    assert 'way["railway"="tram"]' in subprocess.run([*tool, "overpass", str(config)], capture_output=True, text=True, check=True).stdout

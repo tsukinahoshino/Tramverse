@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tramverse:contracts:1:signal-catalog",
+  "title": "Tramverse – Signalkatalog eines Regelwerks",
+  "description": "Ein Katalog je Regelwerk. Der Paketbau legt die benutzten Begriffe in network.sqlite, die App liest nur dort. So bringt eine neue Epoche ihre Signale selbst mit. Lieferant: Agent D.",
+  "type": "object",
+  "required": [ "format", "format_version", "rulebook_id", "source", "groups", "signals" ],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "tramverse.signal-catalog" },
+    "format_version": { "$ref": "urn:tramverse:contracts:1:common#/$defs/formatVersion" },
+    "rulebook_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" },
+    "source": { "type": "object", "required": [ "title", "url", "retrieved_on", "cross_checked_with" ], "additionalProperties": false,
+      "properties": { "title": { "type": "string" }, "url": { "type": "string" }, "retrieved_on": { "$ref": "urn:tramverse:contracts:1:common#/$defs/date" }, "cross_checked_with": { "type": [ "string", "null" ] } } },
+    "note": { "type": "string" },
+    "groups": { "type": "object", "additionalProperties": { "type": "string" } },
+    "signals": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "required": [ "code", "group", "form", "effect", "image", "meaning", "value" ], "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "minLength": 2 }, "group": { "type": "string" },
+          "form": { "enum": [ "light", "board", "marking", "sound", "hand", "light_or_sound" ] },
+          "effect": {
+            "description": "Wirkung auf die Fahrt, unabhängig vom Regelwerk. Der Simulatorkern kennt nur diese Wirkungen, nie einen Signalnamen. none zeigt nur etwas an.",
+            "enum": [ "none", "stop", "stop_once", "proceed", "proceed_straight", "proceed_right", "proceed_left", "proceed_limited",
+              "expect_stop", "expect_proceed", "expect_limited", "expect_speed", "speed", "speed_end",
+              "switch_straight", "switch_right", "switch_left", "switch_straight_locked", "switch_right_locked", "switch_left_locked", "no_trailing",
+              "close_doors", "depart", "ring_bell", "stop_point", "power_off", "power_on", "pantograph_down", "pantograph_up", "pantograph_stop", "section_insulator",
+              "no_meeting_begin", "no_meeting_end" ] },
+          "image": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" }, "meaning": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" },
+          "value": { "enum": [ null, "speed_kmh" ], "description": "speed_kmh: Das Signal braucht value_kmh." } } }
+    }
+  }
+}

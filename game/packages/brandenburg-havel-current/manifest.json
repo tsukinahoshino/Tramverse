@@ -1,0 +1,152 @@
+{
+ "format": "tramverse.package-manifest",
+ "format_version": "1.1.0",
+ "package_id": "brandenburg-havel-current",
+ "version": "0.1.0",
+ "channel": "dev",
+ "title": "Brandenburg an der Havel – Hauptbahnhof und Ring (Prototyp)",
+ "city": {
+  "slug": "brandenburg-havel",
+  "name": "Brandenburg an der Havel",
+  "country": "DE",
+  "state": "DE-BB",
+  "fictional": false
+ },
+ "epoch": {
+  "slug": "current",
+  "label": "heute",
+  "valid_from": "2026-01-01",
+  "valid_to": "2026-12-31",
+  "reference_date": "2026-12-25",
+  "rulebook_id": "de-bostrab-1987"
+ },
+ "spatial": {
+  "crs_horizontal": "EPSG:25833",
+  "crs_vertical": "EPSG:7837",
+  "origin": {
+   "easting_m": 334000,
+   "northing_m": 5809000,
+   "height_m": 30.0
+  },
+  "extent": {
+   "min_e": -500,
+   "min_n": -1000,
+   "min_h": 0,
+   "max_e": 750,
+   "max_n": 750,
+   "max_h": 12
+  }
+ },
+ "compatibility": {
+  "contract": "1.1.0",
+  "app_min": "0.1.0",
+  "app_max_exclusive": null,
+  "godot": "4.8"
+ },
+ "files": [
+  {
+   "path": "assets.android.cl-333-5808.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 3740056,
+   "sha256": "19c338a8835e20758c334870ee66058bf4f5701a05ccc4019b32b3afd00cb953"
+  },
+  {
+   "path": "assets.android.cl-333-5809.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 1915060,
+   "sha256": "ed7a7f1c3d5e61b203244a85f8955bdc4737ffefb2e209893d9106bdf790fef7"
+  },
+  {
+   "path": "assets.android.cl-334-5808.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 7280180,
+   "sha256": "56b3444c5e2cbe5843d00c1e5d25bb5ca1152a4fd165613b7255f08d7792a096"
+  },
+  {
+   "path": "assets.android.cl-334-5809.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 4533844,
+   "sha256": "08f4eda136076a759a13026f90473ed046f8a5c5339b40fe9e282034a41a1bd9"
+  },
+  {
+   "path": "assets.android.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 127848,
+   "sha256": "70b23e80eed64689afb450f3ec4c72f0e8d91d9e4190067d7bd8350bca08c5e3"
+  },
+  {
+   "path": "assets.windows.cl-333-5808.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 3688856,
+   "sha256": "980a203cec04c6db01b5d585b477a17b0a6706758db2c6033cdd3c421b6bc1e5"
+  },
+  {
+   "path": "assets.windows.cl-333-5809.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 1893588,
+   "sha256": "ad3f79a1ea3b68f554b7ad85a3ea65873128aab1d48e497addb4914489f3f753"
+  },
+  {
+   "path": "assets.windows.cl-334-5808.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 7145524,
+   "sha256": "9f9e520922709acc2319023f928a50cad664eb829aa96de74181645a76c2e33f"
+  },
+  {
+   "path": "assets.windows.cl-334-5809.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 4461652,
+   "sha256": "be85f72a0948d02b8b47445e8ec801120fbe229936f0122344e864a53bdd134e"
+  },
+  {
+   "path": "assets.windows.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 126184,
+   "sha256": "b7ce2a7584d8d53f286fdb3f04792142c0a42758809104bc523347b5791fc534"
+  },
+  {
+   "path": "cabs/cb-skoda-48t-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 7713,
+   "sha256": "cf32871eb96513d4f104395f096a5a308c977c4d3d9d3526f6a0f00ad658a9e4"
+  },
+  {
+   "path": "network.sqlite",
+   "role": "network",
+   "platform": "all",
+   "bytes": 1241088,
+   "sha256": "2718e48dd5f4ecfd388d52c34e29228d3de32cb141372a5e784938933f2c079d"
+  },
+  {
+   "path": "vehicles/vh-skoda-48t.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 5823,
+   "sha256": "2fa6dae7349a1e6995c2fc79af3b08decdef590d51875cccbe651e195428cc3e"
+  }
+ ],
+ "sizes": {
+  "android_bytes": 18851612,
+  "windows_bytes": 18570428
+ },
+ "attribution": [
+  "© GeoBasis-DE/LGB 2026, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)",
+  "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+ ],
+ "build": {
+  "tool_version": "1.0.0",
+  "source_commit": null,
+  "built_at": "2026-12-25T16:18:52Z"
+ }
+}

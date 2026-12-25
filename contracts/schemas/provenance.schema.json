@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tramverse:contracts:1:provenance",
+  "title": "Tramverse – Herkunft, Lizenzen und Nachweise",
+  "type": "object",
+  "required": [ "format", "format_version", "package_id", "licenses", "sources", "metas" ],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "tramverse.provenance" },
+    "format_version": { "$ref": "urn:tramverse:contracts:1:common#/$defs/formatVersion" },
+    "package_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" },
+    "licenses": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [ "id", "spdx", "name", "url", "attribution", "share_alike", "redistribution", "commercial_use" ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/licenseId" },
+          "spdx": { "type": [ "string", "null" ], "description": "SPDX-Kennung, null wenn es keine gibt." },
+          "name": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" },
+          "url": { "type": [ "string", "null" ] },
+          "attribution": { "type": "string", "description": "Text, der in der App angezeigt wird. Leer nur, wenn keine Nennung nötig ist." },
+          "share_alike": { "type": "boolean" },
+          "redistribution": { "enum": [ "allowed", "forbidden", "unclear" ] },
+          "commercial_use": { "enum": [ "allowed", "forbidden", "unclear" ] }
+        }
+      }
+    },
+    "sources": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [ "id", "kind", "title", "publisher", "reference", "license_id", "source_date", "retrieved_on", "crs" ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourceId" },
+          "kind": { "enum": [ "official_geodata", "operator_document", "survey", "photo", "archive", "law", "timetable", "literature", "community_map", "web", "synthetic" ] },
+          "title": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" },
+          "publisher": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" },
+          "reference": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text", "description": "URL, Archivsignatur oder Dateiname." },
+          "license_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/licenseId" },
+          "source_date": { "oneOf": [ { "$ref": "urn:tramverse:contracts:1:common#/$defs/partialDate" }, { "type": "null" } ], "description": "Stand der Quelle selbst." },
+          "retrieved_on": { "$ref": "urn:tramverse:contracts:1:common#/$defs/date" },
+          "crs": {
+            "oneOf": [
+              { "type": "null", "description": "Quelle ohne Raumbezug." },
+              { "type": "object", "required": [ "horizontal", "vertical" ], "additionalProperties": false,
+                "properties": { "horizontal": { "$ref": "urn:tramverse:contracts:1:common#/$defs/epsg" }, "vertical": { "oneOf": [ { "$ref": "urn:tramverse:contracts:1:common#/$defs/epsg" }, { "type": "null" } ] } } }
+            ]
+          },
+          "file_sha256": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sha256" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "metas": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [ "id", "source_ids", "evidence", "captured_on", "valid_from", "valid_to", "quality", "workflow" ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" },
+          "source_ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourceId" } },
+          "evidence": { "enum": [ "confirmed", "single_source", "derived", "disputed", "assumed", "unknown" ] },
+          "captured_on": { "oneOf": [ { "$ref": "urn:tramverse:contracts:1:common#/$defs/partialDate" }, { "type": "null" } ] },
+          "valid_from": { "oneOf": [ { "$ref": "urn:tramverse:contracts:1:common#/$defs/partialDate" }, { "type": "null" } ], "description": "null heißt unbekannt." },
+          "valid_to": { "oneOf": [ { "$ref": "urn:tramverse:contracts:1:common#/$defs/partialDate" }, { "const": "open" }, { "type": "null" } ], "description": "open heißt besteht weiter, null heißt unbekannt." },
+          "quality": { "$ref": "urn:tramverse:contracts:1:common#/$defs/quality" },
+          "workflow": { "enum": [ "raw", "in_progress", "in_review", "accepted", "superseded" ] },
+          "reviewed_by": { "type": "string", "description": "Rolle, die abgenommen hat. Nie die Rolle, die geliefert hat." },
+          "claims": {
+            "type": "array", "minItems": 2,
+            "description": "Pflicht bei evidence = disputed: jede Aussage mit ihrer Quelle.",
+            "items": { "type": "object", "required": [ "statement", "source_id" ], "additionalProperties": false, "properties": { "statement": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" }, "source_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourceId" } } }
+          },
+          "note": { "type": "string" }
+        },
+        "allOf": [
+          { "if": { "properties": { "evidence": { "const": "disputed" } } }, "then": { "required": [ "claims" ] } },
+          { "if": { "properties": { "evidence": { "enum": [ "confirmed", "single_source", "derived", "disputed" ] } } }, "then": { "properties": { "source_ids": { "minItems": 1 } } } },
+          { "if": { "properties": { "evidence": { "const": "assumed" } } }, "then": { "properties": { "quality": { "minimum": 4 } } } }
+        ]
+      }
+    }
+  }
+}

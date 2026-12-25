@@ -1,0 +1,10 @@
+.godot/
+__pycache__/
+*.pyc
+/dist/
+/game/bin/
+/native/tram_core/third_party/
+*.o
+*.os
+.sconsign.dblite
+*.pem

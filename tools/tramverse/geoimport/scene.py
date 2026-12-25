@@ -1,0 +1,563 @@
+"""Kacheln, Gebäude, Gleise, Bahnsteige und Sichtbarkeit. Die Netze gehen als .tvm-Dateien an tools/godot/build_assets.gd."""
+import math
+import zlib
+from collections import defaultdict
+
+import mapbox_earcut
+import numpy as np
+
+from .. import contracts, geometry as geo
+from .buildings import ROOF_TYPES
+from .common import slug, unique
+from .mesh import Mesh, Model
+from .ortho import MARGIN_M, PIXELS, PIXELS_FAR, texture_bytes
+
+CHUNK = 250.0
+STEPS = {0: 5.0, 1: 12.5, 2: 25.0}     # Geländeraster je Detailstufe in Metern
+SKIRT_M = 4.0
+VIEW_M, NEAR_M, MID_M = 900.0, 150.0, 450.0
+STOREY_M = 3.0                          # Raster der Platzhalterfassade
+# Querschnitt des Gleises, Maße sind Darstellung, keine Vermessung
+BED_HALF_M, BED_LIFT_M = 1.05, 0.012
+RAIL_HEAD_M, GROOVE_M, RAIL_LIFT_M = 0.060, 0.036, 0.024
+CLEAR_HALF_M = 1.6                      # so weit links und rechts der Achse darf kein Gebäude stehen
+WIRE_HEIGHT_M, WIRE_BAND_M = 5.5, 0.15  # Höhe angenommen, solange die Daten keine nennen. Band mit weichem Rand, der Draht selbst steckt in der Textur
+PLATFORM_EDGE_M, PLATFORM_HEIGHT_M = 1.25, 0.20
+BED = {"asphalt": (92, 92, 94), "concrete": (150, 149, 145), "paving": (126, 120, 114), "grass": (96, 116, 72), "ballast": (112, 106, 100), "unknown": (108, 107, 106)}
+STEEL, GROOVE, WIRE = (176, 176, 180), (38, 36, 35), (30, 30, 32)
+SLAB, EDGE, KERB = (158, 154, 148), (236, 234, 226), (128, 125, 121)
+OPEN_GROUND = (122, 126, 112)
+# Neutrale Platzhaltertöne. Sie bilden keine echte Fassade ab.
+FACADES = ((222, 214, 200), (208, 200, 188), (226, 220, 210), (200, 190, 180), (214, 204, 184), (196, 194, 190), (230, 224, 216), (206, 196, 192))
+
+
+def signed_area(ring):
+    x, y = ring[:, 0], ring[:, 1]
+    return float(np.dot(x, np.roll(y, -1)) - np.dot(np.roll(x, -1), y)) / 2
+
+
+def centroid(ring):
+    x, y = ring[:, 0], ring[:, 1]
+    cross = x * np.roll(y, -1) - np.roll(x, -1) * y
+    area = cross.sum() / 2
+    return float(((x + np.roll(x, -1)) * cross).sum() / (6 * area)), float(((y + np.roll(y, -1)) * cross).sum() / (6 * area))
+
+
+def _newell(ring):
+    n = np.zeros(3)
+    for p, q in zip(ring, np.roll(ring, -1, axis=0)):
+        n += ((p[1] - q[1]) * (p[2] + q[2]), (p[2] - q[2]) * (p[0] + q[0]), (p[0] - q[0]) * (p[1] + q[1]))
+    length = np.linalg.norm(n)
+    return n / length if length > 1e-9 else None
+
+
+def _earcut(rings2d):
+    ends = np.cumsum([len(r) for r in rings2d]).astype(np.uint32)
+    return mapbox_earcut.triangulate_float64(np.vstack(rings2d), ends).reshape(-1, 3).tolist()
+
+
+def _clean(ring):
+    """Doppelte und auf einer Geraden liegende Punkte entfernen."""
+    keep = [p for i, p in enumerate(ring) if np.hypot(*(p - ring[i - 1])) > 0.05]
+    changed = True
+    while changed and len(keep) > 3:
+        changed = False
+        for i in range(len(keep)):
+            a, b, c = keep[i - 1], keep[i], keep[(i + 1) % len(keep)]
+            u, v = b - a, c - b
+            if abs(u[0] * v[1] - u[1] * v[0]) <= 0.02 * np.hypot(*(c - a)):
+                del keep[i]
+                changed = True
+                break
+    return np.array(keep)
+
+
+def footprint(building):
+    """(Grundriss CCW als (n,2), tiefster Punkt, höchster Punkt) oder None."""
+    points = np.vstack([r for _, rings in building.surfaces for r in rings])
+    low, high = float(points[:, 2].min()), float(points[:, 2].max())
+    ground = [rings[0] for kind, rings in building.surfaces if kind == "ground"]
+    if not ground:
+        ground = [rings[0] for _, rings in building.surfaces if np.ptp(rings[0][:, 2]) < 0.05 and abs(rings[0][:, 2].mean() - low) < 0.1]
+    if not ground:
+        return None
+    ring = _clean(max(ground, key=lambda r: abs(signed_area(r[:, :2])))[:, :2])
+    if len(ring) < 3 or abs(signed_area(ring)) < 1.0:
+        return None
+    return (ring if signed_area(ring) > 0 else ring[::-1]), low, high
+
+
+def _facade(building):
+    """Fester Platzhalterton je Gebäude, damit Nachbarhäuser unterscheidbar sind."""
+    return FACADES[zlib.crc32(building["id"].encode()) % len(FACADES)]
+
+
+def _roof_uv(points):
+    """Lage im Luftbild der Kachel, das rundum MARGIN_M übersteht."""
+    size = CHUNK + 2 * MARGIN_M
+    return [((float(p[0]) + MARGIN_M) / size, 1.0 - (MARGIN_M - float(p[2])) / size) for p in points]
+
+
+def add_block(model, ring, low, high, corner, roof="farbe", color=(200, 196, 190), holes=(), wall="wand"):
+    """Grundriss (CCW, Ost/Nord relativ zum Ursprung) mal Höhe."""
+    local = [r - corner for r in (ring, *holes)]
+    storeys = max(1, round((high - low) / STOREY_M))
+    for outline in local:
+        for p, q in zip(outline, np.roll(outline, -1, axis=0)):
+            edge = q - p
+            size = float(np.linalg.norm(edge))
+            if size < 1e-3:
+                continue
+            normal = np.array((edge[1], 0.0, edge[0])) / size   # außen rechts der Kante, in Godot z = -Nord
+            points = [(p[0], low, -p[1]), (p[0], high, -p[1]), (q[0], high, -q[1]), (q[0], low, -q[1])]
+            axes = max(1, round(size / STOREY_M)) if size > 1.6 else 0
+            model[wall].face(points, [(0, 1, 2), (0, 2, 3)], normal, color, [(0.0, storeys), (0.0, 0.0), (axes, 0.0), (axes, storeys)])
+    if roof:
+        points = [(p[0], high, -p[1]) for p in np.vstack(local)]
+        model[roof].face(points, _earcut(local), (0.0, 1.0, 0.0), (150, 146, 142) if roof == "farbe" else (255, 255, 255), _roof_uv(points))
+
+
+def oriented_box(ring):
+    """Kleinstes umschließendes Rechteck an einer der Grundrisskanten, CCW."""
+    best = None
+    for p, q in zip(ring, np.roll(ring, -1, axis=0)):
+        u = (q - p) / (np.linalg.norm(q - p) or 1.0)
+        axes = np.array([u, (-u[1], u[0])])
+        turned = ring @ axes.T
+        low, high = turned.min(axis=0), turned.max(axis=0)
+        area = float(np.prod(high - low))
+        if best is None or area < best[0]:
+            corners = np.array([low, (high[0], low[1]), high, (low[0], high[1])])
+            best = (area, corners @ axes)
+    return best[1]
+
+
+def add_solid(model, building, origin, corner, low, roof, color):
+    """Alle Flächen der Quelle außer der Bodenfläche."""
+    shift = np.array((origin["easting_m"] + corner[0], origin["northing_m"] + corner[1], origin["height_m"]))
+    for kind, rings in building.surfaces:
+        if kind in ("ground", "closure"):
+            continue
+        local = [r - shift for r in rings]
+        normal = _newell(local[0])
+        if normal is None:
+            continue
+        drop = int(np.argmax(np.abs(normal)))
+        flat = [np.delete(r, drop, axis=1) for r in local]
+        triangles = _earcut(flat)
+        if not triangles:
+            continue
+        stacked = np.vstack(local)
+        points = stacked[:, [0, 2, 1]] * (1.0, 1.0, -1.0)
+        facing = (normal[0], normal[2], -normal[1])
+        if abs(normal[2]) > 0.3 or kind == "roof":
+            model[roof].face(points, triangles, facing, (150, 146, 142) if roof == "farbe" else (255, 255, 255), _roof_uv(points))
+            continue
+        along = np.array((-normal[1], normal[0])) / (math.hypot(normal[0], normal[1]) or 1.0)
+        reach = stacked[:, :2] @ along
+        size = float(np.ptp(reach))
+        axes = max(1, round(size / STOREY_M)) if size > 1.6 else 0
+        up = float(stacked[:, 2].max()) - low
+        storeys = max(1, round(up / STOREY_M))
+        model["wand"].face(points, triangles, facing, color,
+                           [(float((r - reach.min()) / (size or 1.0) * axes), float((1.0 - (h - low) / (up or 1.0)) * storeys)) for r, h in zip(reach, stacked[:, 2])])
+
+
+class Ground:
+    """Geländehöhen relativ zum Ursprung; Lücken werden mit dem Median gefüllt und gezählt."""
+
+    def __init__(self, terrain, origin, fallback, report):
+        self.terrain, self.origin, self.fallback, self.report = terrain, origin, fallback, report
+
+    def grid(self, corner, step, size=CHUNK):
+        count = int(round(size / step)) + 1
+        local = np.linspace(0.0, size, count)
+        east, north = np.meshgrid(local + corner[0] + self.origin["easting_m"], local + corner[1] + self.origin["northing_m"])
+        if self.terrain is None:
+            return local, np.full(east.shape, self.fallback), 0
+        heights = self.terrain.sample(east, north) - self.origin["height_m"]
+        missing = int(np.isnan(heights).sum())
+        return local, np.where(np.isnan(heights), self.fallback, heights), missing
+
+
+def add_terrain(mesh, local, heights, offset=(0.0, 0.0), skirt=True, color=(255, 255, 255)):
+    n = len(local)
+    points = np.array([(local[i] + offset[0], heights[j, i], -(local[j] + offset[1])) for j in range(n) for i in range(n)])
+    first = len(mesh.positions)
+    mesh.positions += [tuple(map(float, p)) for p in points]
+    mesh.colors += [color] * len(points)
+    mesh.uvs += _roof_uv([(local[i], 0.0, -local[j]) for j in range(n) for i in range(n)])
+    dz, dx = np.gradient(heights, local[1] - local[0])
+    normals = np.dstack((-dx, np.ones_like(dx), dz))
+    normals /= np.linalg.norm(normals, axis=2, keepdims=True)
+    mesh.normals += [tuple(map(float, v)) for v in normals.reshape(-1, 3)]
+    for j in range(n - 1):
+        for i in range(n - 1):
+            a, b, c, d = first + j * n + i, first + j * n + i + 1, first + (j + 1) * n + i + 1, first + (j + 1) * n + i
+            mesh.indices += [a, c, b, a, d, c]   # von oben gesehen im Uhrzeigersinn
+    if not skirt:
+        return
+    edges = (([(i, 0) for i in range(n)], (0, 0, 1)), ([(n - 1, j) for j in range(n)], (1, 0, 0)),
+             ([(i, n - 1) for i in range(n - 1, -1, -1)], (0, 0, -1)), ([(0, j) for j in range(n - 1, -1, -1)], (-1, 0, 0)))
+    for cells, normal in edges:
+        for (i0, j0), (i1, j1) in zip(cells, cells[1:]):
+            p, q = points[j0 * n + i0], points[j1 * n + i1]
+            below = np.array((0.0, SKIRT_M, 0.0))
+            mesh.face([p, q, q - below, p - below], [(0, 1, 2), (0, 2, 3)], normal, color, [(0.001, 0.001)] * 4)
+
+
+def track_stations(segment, sagitta_m, longest_m=12.0):
+    """Stützstellen, zwischen denen die Sehne höchstens sagitta_m neben dem Bogen liegt."""
+    out, at = [0.0], 0.0
+    for e in segment["alignment"]:
+        radius = min((r for r in (e.get("radius_m"), e.get("radius_start_m"), e.get("radius_end_m")) if r), default=None)
+        step = longest_m if radius is None else min(longest_m, math.sqrt(8 * radius * sagitta_m))
+        count = max(1, math.ceil(e["length_m"] / step))
+        out += [at + e["length_m"] * (i + 1) / count for i in range(count)]
+        at += e["length_m"]
+    extra = [g["from_m"] for g in segment["gradient"][1:]]
+    return sorted({round(s, 6) for s in out + extra})
+
+
+def _axis(track, origin):
+    """Funktion (Segment, Meter) -> (Punkt Ost/Nord, Einheitsvektor nach links, Höhe)."""
+    positions = {n["id"]: n["position"] for n in track["nodes"]}
+    segments = {s["id"]: s for s in track["segments"]}
+
+    def at(sid, metre):
+        s = segments[sid]
+        start = positions[s["from_node"]]
+        x, y, azimuth, _ = geo.sample(tuple(start[:2]), s["start_azimuth_deg"], s["alignment"], metre)
+        a = math.radians(azimuth)
+        return np.array((x, y)), np.array((-math.cos(a), math.sin(a))), start[2] + geo.height_change(s["gradient"], metre)
+    return at
+
+
+def _axis_points(track, step_m=1.0):
+    """Punkte der Gleisachsen (Ost, Nord relativ zum Ursprung)."""
+    positions = {n["id"]: n["position"] for n in track["nodes"]}
+    for s in track["segments"]:
+        length = geo.alignment_length(s["alignment"])
+        for metre in np.linspace(0.0, length, max(2, int(length / step_m) + 1)):
+            yield geo.sample(tuple(positions[s["from_node"]][:2]), s["start_azimuth_deg"], s["alignment"], float(metre))
+
+
+def _touches(ring, points, distance):
+    """Liegt einer der Punkte im Vieleck oder näher als distance an seinem Rand?"""
+    low, high = ring.min(axis=0) - distance, ring.max(axis=0) + distance
+    near = points[((points >= low) & (points <= high)).all(axis=1)]
+    if not len(near):
+        return False
+    a, b = ring, np.roll(ring, -1, axis=0)
+    d = b - a
+    t = np.clip(((near[:, None] - a) * d).sum(axis=2) / np.maximum((d * d).sum(axis=1), 1e-9), 0.0, 1.0)
+    if (np.hypot(*np.moveaxis(near[:, None] - (a + d * t[..., None]), 2, 0)) < distance).any():
+        return True
+    x, y = near[:, :1], near[:, 1:]
+    crosses = ((a[:, 1] > y) != (b[:, 1] > y)) & (x < (b[:, 0] - a[:, 0]) * (y - a[:, 1]) / np.where(b[:, 1] == a[:, 1], 1.0, b[:, 1] - a[:, 1]) + a[:, 0])
+    return bool((crosses.sum(axis=1) % 2 == 1).any())
+
+
+def _tile(point, origin):
+    return int((point[0] + origin["easting_m"]) // CHUNK), int((point[1] + origin["northing_m"]) // CHUNK)
+
+
+def add_strip(mesh, a, b, inner, outer, lift, corner, color):
+    """Waagerechter Streifen zwischen den Querabständen inner und outer (links positiv) von Station a nach b."""
+    points = []
+    for (p, left, h), offset in ((a, inner), (b, inner), (b, outer), (a, outer)):
+        q = p + left * offset - corner
+        points.append((q[0], h + lift, -q[1]))
+    mesh.face(points, [(0, 1, 2), (0, 2, 3)], (0.0, 1.0, 0.0), color)
+
+
+def add_wire(mesh, a, b, height, corner):
+    """Fahrdraht als liegendes und stehendes Band. Quer über das Band läuft u von 0 bis 1, längs bleibt v gleich."""
+    across, half = [(0.0, 0.5), (0.0, 0.5), (1.0, 0.5), (1.0, 0.5)], WIRE_BAND_M / 2
+    flat, upright = [], []
+    for (p, left, h), side in ((a, -1.0), (b, -1.0), (b, 1.0), (a, 1.0)):
+        q = p + left * half * side - corner
+        flat.append((q[0], h + height, -q[1]))
+        upright.append((p[0] - corner[0], h + height + half * side, corner[1] - p[1]))
+    mesh.face(flat, [(0, 1, 2), (0, 2, 3)], (0.0, 1.0, 0.0), WIRE, across)
+    mesh.face(upright, [(0, 1, 2), (0, 2, 3)], (a[1][0], 0.0, -a[1][1]), WIRE, across)
+
+
+def build_track(track, origin, gauge_m, near=True):
+    """Gleis je Kachel: {Kachel: Model}. Aus der Nähe mit feinen Bögen, Rillen und Fahrdraht, sonst nur Bettung und Schienen."""
+    at, out = _axis(track, origin), defaultdict(Model)
+    offset = np.array((origin["easting_m"], origin["northing_m"]))
+    for s in track["segments"]:
+        stations = track_stations(s, 0.004 if near else 0.03)
+        wired = next((o for o in s["overhead"] if o["kind"] != "none"), None)
+        wire = ((wired["contact_wire_height_m"] or {}).get("value") or WIRE_HEIGHT_M) if wired else None
+        color = BED[s["surface"]]
+        previous = at(s["id"], stations[0])
+        for metre in stations[1:]:
+            here = at(s["id"], metre)
+            key = _tile((previous[0] + here[0]) / 2, origin)
+            corner = np.array((key[0] * CHUNK, key[1] * CHUNK)) - offset
+            model = out[key]
+            add_strip(model["belag"], previous, here, -BED_HALF_M, BED_HALF_M, BED_LIFT_M, corner, color)
+            for side in (-1.0, 1.0):
+                inner = side * gauge_m / 2           # Fahrkante
+                add_strip(model["schiene"], previous, here, inner, inner + side * RAIL_HEAD_M, RAIL_LIFT_M, corner, STEEL)
+                if near:
+                    add_strip(model["farbe"], previous, here, inner - side * GROOVE_M, inner, RAIL_LIFT_M - 0.006, corner, GROOVE)
+            if wire and near:
+                add_wire(model["fahrdraht"], previous, here, wire, corner)
+            previous = here
+    return out
+
+
+def build_platforms(track, origin, widths):
+    """Bahnsteige als Platten neben dem Gleis. Höhe und Kantenabstand sind angenommen."""
+    at, out = _axis(track, origin), defaultdict(Model)
+    offset = np.array((origin["easting_m"], origin["northing_m"]))
+    for platform in track["platforms"]:
+        side = 1.0 if platform["side"] == "left" else -1.0
+        if platform["travel"] == "backward":
+            side = -side
+        height = (platform["height_mm"]["value"] or PLATFORM_HEIGHT_M * 1000) / 1000
+        width = widths.get(platform["id"], 2.0)
+        for part in platform["spans"]:
+            count = max(1, math.ceil((part["to_m"] - part["from_m"]) / 2.5))
+            row = [at(part["segment_id"], part["from_m"] + (part["to_m"] - part["from_m"]) * i / count) for i in range(count + 1)]
+            for number, (a, b) in enumerate(zip(row, row[1:])):
+                key = _tile((a[0] + b[0]) / 2, origin)
+                corner = np.array((key[0] * CHUNK, key[1] * CHUNK)) - offset
+                mesh, slab = out[key]["farbe"], out[key]["belag"]
+                near, line, far = side * PLATFORM_EDGE_M, side * (PLATFORM_EDGE_M + 0.30), side * (PLATFORM_EDGE_M + width)
+                add_strip(mesh, a, b, near, line, height, corner, EDGE)
+                add_strip(slab, a, b, line, far, height, corner, SLAB)
+                for reach, sign in ((near, -side), (far, side)):
+                    p, q = a[0] + a[1] * reach - corner, b[0] + b[1] * reach - corner
+                    mesh.face([(p[0], a[2], -p[1]), (p[0], a[2] + height, -p[1]), (q[0], b[2] + height, -q[1]), (q[0], b[2], -q[1])],
+                              [(0, 1, 2), (0, 2, 3)], (a[1][0] * sign, 0.0, -a[1][1] * sign), KERB)
+                for end, here, sign in ((0, a, -1.0), (count - 1, b, 1.0)):
+                    if number == end:
+                        p, q = here[0] + here[1] * near - corner, here[0] + here[1] * far - corner
+                        along = np.array((here[1][1], -here[1][0])) * sign
+                        mesh.face([(p[0], here[2], -p[1]), (p[0], here[2] + height, -p[1]), (q[0], here[2] + height, -q[1]), (q[0], here[2], -q[1])],
+                                  [(0, 1, 2), (0, 2, 3)], (along[0], 0.0, -along[1]), KERB)
+    return out
+
+
+def chunk_name(key):
+    return f"ch-{key[0]}-{key[1]}"
+
+
+def build(package_id, track, found, terrain, origin, area, prov, out, report, format_version, ortho=None, platform_width=None):
+    """Schreibt die Netze nach <out>/geometry und gibt city.json sowie die benutzten Kacheln zurück."""
+    budgets = contracts.read_json(contracts.CONTRACTS / "budgets.android.json")["per_chunk"]
+    node_heights = [n["position"][2] for n in track["nodes"]]
+    ground = Ground(terrain, origin, float(np.median(node_heights)), report)
+    offset = np.array((origin["easting_m"], origin["northing_m"]))
+    meta_ids = {}
+
+    axis = np.array([p[:2] for p in _axis_points(track)])
+    prepared, used_ids, skipped, blocking = defaultdict(list), set(), 0, 0
+    for building, source_id in found:
+        shape = footprint(building)
+        if shape is None:
+            skipped += 1
+            continue
+        ring, low, high = shape
+        relative = ring - offset
+        cx, cy = centroid(relative)
+        if not (area[0] <= cx + origin["easting_m"] <= area[2] and area[1] <= cy + origin["northing_m"] <= area[3]):
+            continue
+        if _touches(relative, axis, CLEAR_HALF_M):
+            blocking += 1
+            continue
+        height = high - low if high - low > 0.5 else (building.measured_height or 0)
+        if height <= 0:
+            skipped += 1
+            continue
+        key = (int((cx + origin["easting_m"]) // CHUNK), int((cy + origin["northing_m"]) // CHUNK))
+        meta = prov.meta(f"gebaeude-{slug(source_id[4:])}", [source_id], *prov.grade([source_id]),
+                         prov.remark(source_id) or "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft.",
+                         building.created[:10] if building.created and len(building.created) >= 10 else None)
+        meta_ids[source_id] = meta
+        relative = np.round(relative, 3)
+        prepared[key].append({"source": building, "ring": relative, "low": round(low - origin["height_m"], 3), "height": round(height, 3),
+                              "area": abs(signed_area(relative)), "meta": meta,
+                              "id": unique(f"bd-{slug(building.object_id)}"[:80], used_ids)})
+    if blocking:
+        report.warn(f"{blocking} Gebäude ragen näher als {CLEAR_HALF_M} m an eine Gleisachse und fehlen im Paket – Durchfahrten und Brücken prüfen")
+    if skipped:
+        report.warn(f"{skipped} Gebäude ohne brauchbaren Grundriss oder ohne Höhe übersprungen")
+
+    rails, rails_far = (build_track(track, origin, (track["gauge_mm"]["value"] or 1435) / 1000, near) for near in (True, False))
+    decks = build_platforms(track, origin, platform_width or {})
+
+    first = (int(area[0] // CHUNK), int(area[1] // CHUNK))
+    last = (int((area[2] - 0.001) // CHUNK), int((area[3] - 0.001) // CHUNK))
+    wanted = {(x, y) for x in range(first[0], last[0] + 1) for y in range(first[1], last[1] + 1)} | set(rails) | set(prepared)
+    terrain_meta = prov.meta("gelaende", terrain.source_ids, *prov.grade(terrain.source_ids), "Geländemodell aus der genannten Quelle, auf ein gröberes Raster abgetastet.") if terrain else None
+    flat_meta = None
+    track_meta = track["segments"][0]["meta"]
+    deck_meta = prov.meta("bahnsteig-darstellung", sorted({s for p in track["platforms"] for s in prov.metas[p["meta"]]["source_ids"]}), "assumed", 5,
+                          "Platzhalter: Bahnsteigplatte mit angenommener Höhe und angenommenem Kantenabstand.") if track["platforms"] else None
+    ortho_sources = sorted(set(ortho.source_of.values())) if ortho else []
+    chunks, buildings, gaps, pictured = [], [], 0, 0
+
+    for key in sorted(wanted):
+        cid = chunk_name(key)
+        corner = np.array((key[0] * CHUNK, key[1] * CHUNK)) - offset
+        assets, heights_seen = [], []
+
+        def asset(kind, lod, name, model, metas, textures=0):
+            path = f"chunks/{cid}/{name}.res"
+            model.write(out / "geometry" / f"{path}.tvm")
+            assets.append({"kind": kind, "lod": lod, "path": path, "triangles": model.triangles, "surfaces": 0 if kind == "occluder" else model.surfaces,
+                           "texture_bytes": textures, "metas": metas})
+            if model.heights:
+                heights_seen.extend((min(model.heights), max(model.heights)))
+
+        picture = ortho.picture(key) if ortho else None
+        if picture:
+            (out / "geometry" / "chunks" / cid).mkdir(parents=True, exist_ok=True)
+            picture.save(out / "geometry" / "chunks" / cid / "luftbild.jpg", quality=88)
+            sources = sorted({ortho.source_of[key]})
+            pictured += 1
+            photo_meta = prov.meta("luftbild", ortho_sources, *prov.grade(sources), "Amtliches Luftbild als Bodentextur, umgerechnet auf 0,28 m je Bildpunkt.")
+        near = f"luftbild:{cid}" if picture else "farbe"
+        far_look = f"luftbild-fern:{cid}" if picture else "farbe"
+        ground_color = (255, 255, 255) if picture else OPEN_GROUND
+        covered, models = 0, {}
+        for lod, step in STEPS.items():
+            local, heights, missing = ground.grid(corner, step if terrain else CHUNK)
+            covered += heights.size - missing if terrain else 0
+            gaps += missing if lod == 0 else 0
+            models[lod] = Model()
+            add_terrain(models[lod][far_look if lod == 2 else near], local, heights, skirt=terrain is not None, color=ground_color)
+        here = prepared.get(key, [])
+        if terrain and not covered and not here and key not in rails:
+            continue
+        if not covered:
+            flat_meta = flat_meta or prov.meta("gelaende-fehlt", [], "assumed", 5, "Kein Geländemodell für diese Kachel, ebene Ersatzfläche.")
+        for lod in STEPS:
+            asset("terrain", lod, f"terrain{lod}", models[lod], [terrain_meta if covered else flat_meta] + ([photo_meta] if picture else []),
+                  texture_bytes(PIXELS_FAR if lod == 2 else PIXELS) if picture else 0)
+
+        fixed = [0, 0]        # Dreiecke, die in Detailstufe 0 und 1 immer dabei sind
+        if key in rails:
+            asset("track", 0, "gleis", rails[key], [track_meta])
+            asset("track", 1, "gleis-fern", rails_far[key], [track_meta])
+            fixed = [fixed[0] + rails[key].triangles, fixed[1] + rails_far[key].triangles]
+        if key in decks:
+            asset("street", 0, "bahnsteige", decks[key], [deck_meta])
+            assets.append({**assets[-1], "lod": 1})
+            fixed = [f + decks[key].triangles for f in fixed]
+
+        if here:
+            metas = sorted({b["meta"] for b in here})
+            limit = budgets["0"]["triangles"] - models[0].triangles - fixed[0]
+            solid = Model()
+            for b in here:
+                add_solid(solid, b["source"], origin, corner, b["low"], near, _facade(b))
+            detailed = 0 < solid.triangles <= limit
+            if not detailed:
+                report.warn(f"{cid}: LoD2 hätte {solid.triangles} Dreiecke, erlaubt sind {max(limit, 0)}; Nahbereich zeigt Blöcke")
+                solid = Model()
+                for b in here:
+                    add_block(solid, b["ring"], b["low"], b["low"] + b["height"], corner, near, _facade(b))
+            asset("buildings", 0, "gebaeude", solid, metas)
+            blocks = Model()
+            for b in here:
+                add_block(blocks, b["ring"], b["low"], b["low"] + b["height"], corner, near, _facade(b))
+            limit = budgets["1"]["triangles"] - models[1].triangles - fixed[1]
+            big = sorted(here, key=lambda b: -b["area"])
+            if blocks.triangles > limit:
+                blocks = Model()
+                for b in big:
+                    if blocks.triangles + 10 > limit:
+                        break
+                    add_block(blocks, oriented_box(b["ring"]), b["low"], b["low"] + b["height"], corner, near, _facade(b))
+                report.note(f"{cid}: Mittelbereich vereinfacht auf Rechtecke der größten Gebäude")
+            if blocks.triangles:
+                asset("buildings", 1, "bloecke", blocks, metas)
+            far, limit = Model(), budgets["2"]["triangles"] - models[2].triangles
+            for b in big:
+                if far.triangles + 10 > limit:
+                    break
+                add_block(far, oriented_box(b["ring"]), b["low"], b["low"] + b["height"], corner, color=_facade(b), wall="farbe")
+            if far.triangles:
+                asset("buildings", 2, "fern", far, metas)
+            occluder = Model()
+            for b in big[:60]:
+                if b["area"] >= 100:
+                    add_block(occluder, b["ring"], b["low"], b["low"] + b["height"], corner, wall="farbe")
+            if occluder.triangles:
+                asset("occluder", 0, "verdeckung", occluder, metas)
+            for b in here:
+                source = b["source"]
+                roofed = detailed and source.lod >= 2 and any(kind == "roof" for kind, _ in source.surfaces)
+                buildings.append({"id": b["id"], "chunk_id": cid, "source_object_id": source.object_id, "name": source.name,
+                                  "footprint": [[float(x), float(y)] for x, y in b["ring"]], "ground_height_m": b["low"],
+                                  "lod1": {"height_m": b["height"]},
+                                  "lod2": {"asset_path": f"chunks/{cid}/gebaeude.res", "roof_type": ROOF_TYPES.get(source.roof_code, "other")} if roofed else None,
+                                  "meta": b["meta"]})
+        chunks.append({"id": cid, "height_min_m": round(min(heights_seen), 3), "height_max_m": round(max(heights_seen), 3), "assets": assets, "instances": []})
+
+    if gaps:
+        report.warn(f"Geländemodell hat {gaps} Lücken im 5-m-Raster; dort steht die mittlere Gleishöhe")
+
+    keys = {c["id"]: tuple(map(int, c["id"].split("-")[1:])) for c in chunks}
+    groups = defaultdict(list)
+    for cid, key in keys.items():
+        groups[key[0] // 4, key[1] // 4].append(cid)
+    clusters = []
+    for group, ids in sorted(groups.items()):
+        cluster_id = f"cl-{group[0]}-{group[1]}"
+        base = np.array(keys[ids[0]]) * CHUNK - offset
+        mesh, metas, candidates = Model(), set(), []
+        for cid in ids:
+            corner = np.array(keys[cid]) * CHUNK - offset
+            local, heights, _ = ground.grid(corner, 50.0 if terrain else CHUNK)
+            add_terrain(mesh["farbe"], local, heights, offset=corner - base, skirt=False, color=OPEN_GROUND)
+            metas.update(next(a["metas"] for a in next(c for c in chunks if c["id"] == cid)["assets"] if a["kind"] == "terrain"))
+            candidates += prepared.get(keys[cid], [])
+        for b in sorted(candidates, key=lambda b: -b["area"]):
+            if mesh.triangles + 10 > 4000:
+                break
+            add_block(mesh, oriented_box(b["ring"]), b["low"], b["low"] + b["height"], base, color=_facade(b), wall="farbe")
+            metas.add(b["meta"])
+        path = f"clusters/{cluster_id}/fern.res"
+        mesh.write(out / "geometry" / f"{path}.tvm")
+        clusters.append({"id": cluster_id, "chunk_ids": ids, "asset": {"kind": "far", "lod": 3, "path": path, "triangles": mesh.triangles,
+                                                                        "surfaces": 1, "texture_bytes": 0, "metas": sorted(metas)}})
+
+    city = {"format": "tramverse.city", "format_version": format_version, "package_id": package_id,
+            "grid": {"chunk_size_m": 250, "cluster_size_m": 1000, "crs": prov.crs}, "chunks": chunks, "clusters": clusters,
+            "prototypes": [], "buildings": buildings, "visibility": visibility(track, origin, keys)}
+    if ortho:
+        report.stats["Kacheln mit Luftbild"] = pictured
+    report.stats.update({"Kacheln": len(chunks), "Gebäude": len(buildings), "Gebäude mit LoD2": sum(1 for b in buildings if b["lod2"])})
+    return city
+
+
+def visibility(track, origin, keys):
+    """Je 50 m Gleis die Kacheln im Umkreis. Ohne Verdeckungsrechnung, also eher zu viel als zu wenig."""
+    positions = {n["id"]: n["position"] for n in track["nodes"]}
+    out = []
+    for s in track["segments"]:
+        if s["status"] != "in_service":
+            continue
+        length = geo.alignment_length(s["alignment"])
+        count = max(1, math.ceil(length / 50.0))
+        for i in range(count):
+            a, b = length * i / count, length * (i + 1) / count
+            x, y, _, _ = geo.sample(tuple(positions[s["from_node"]][:2]), s["start_azimuth_deg"], s["alignment"], (a + b) / 2)
+            x, y = x + origin["easting_m"], y + origin["northing_m"]
+            seen = []
+            for cid, key in keys.items():
+                dx = max(key[0] * CHUNK - x, 0.0, x - (key[0] + 1) * CHUNK)
+                dy = max(key[1] * CHUNK - y, 0.0, y - (key[1] + 1) * CHUNK)
+                d = math.hypot(dx, dy)
+                if d <= VIEW_M:
+                    seen.append([cid, 0 if d <= NEAR_M else 1 if d <= MID_M else 2])
+            out.append({"segment_id": s["id"], "from_m": round(a, 6), "to_m": round(b, 6) if i + 1 < count else round(length, 6),
+                        "chunks": seen, "clusters": []})
+    return out

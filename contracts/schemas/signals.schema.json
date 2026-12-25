@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tramverse:contracts:1:signals",
+  "title": "Tramverse – Signale, Kontakte und Steuerungen",
+  "description": "Standorte, Signalbilder und Steuerlogik. Die Bedeutung der Begriffe steht im Signalkatalog des Regelwerks. Lieferant: Agent D.",
+  "type": "object",
+  "required": [ "format", "format_version", "package_id", "rulebook_id", "placements", "detectors", "controllers" ],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "tramverse.signals" },
+    "format_version": { "$ref": "urn:tramverse:contracts:1:common#/$defs/formatVersion" },
+    "package_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" },
+    "rulebook_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug", "description": "Regelwerk der Epoche, siehe contracts/catalogs/rulebooks.json." },
+    "placements": { "type": "array", "items": { "$ref": "#/$defs/placement" } },
+    "detectors": { "type": "array", "items": { "$ref": "#/$defs/detector" } },
+    "controllers": { "type": "array", "items": { "$ref": "#/$defs/controller" } }
+  },
+  "$defs": {
+    "placement": {
+      "type": "object",
+      "required": [ "id", "segment_id", "at_m", "applies_to", "mount", "side", "offset_m", "height_m", "heads", "value_kmh", "controller_id", "position_claim", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/signalId" },
+        "segment_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/segmentId" },
+        "at_m": { "type": "number", "minimum": 0 },
+        "applies_to": { "$ref": "urn:tramverse:contracts:1:common#/$defs/travel", "description": "Fahrtrichtung, für die das Signal gilt." },
+        "mount": { "enum": [ "mast", "overhead", "wall", "ground", "track" ] },
+        "side": { "enum": [ "left", "right", "above" ], "description": "In Fahrtrichtung des Signals gesehen." },
+        "offset_m": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourcedNumber", "description": "Abstand der Signalmitte von der Gleisachse zur genannten Seite, 0 über dem Gleis." },
+        "height_m": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourcedNumber", "description": "Höhe der Signalmitte über der Schienenoberkante." },
+        "heads": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "object", "required": [ "id", "aspects", "initial" ], "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" },
+              "aspects": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" }, "description": "Mögliche Signalbegriffe aus dem Katalog, zum Beispiel F 0. Dazu dunkel für Lichtsignale, die auch nichts zeigen können." },
+              "initial": { "type": "string" } } }
+        },
+        "value_kmh": { "type": [ "number", "null" ], "exclusiveMinimum": 0, "description": "Nur für Signale mit Kennziffer: die geltende Geschwindigkeit, nicht die aufgedruckte Ziffer." },
+        "controller_id": { "oneOf": [ { "$ref": "urn:tramverse:contracts:1:common#/$defs/controllerId" }, { "type": "null" } ] },
+        "position_claim": { "enum": [ "original", "unconfirmed", "fictional" ], "description": "original nur mit Standortnachweis. unconfirmed darf in keine stabile Version." },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    },
+    "detector": {
+      "type": "object",
+      "required": [ "id", "segment_id", "at_m", "applies_to", "kind", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/detectorId" },
+        "segment_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/segmentId" },
+        "at_m": { "type": "number", "minimum": 0 },
+        "applies_to": { "$ref": "urn:tramverse:contracts:1:common#/$defs/direction" },
+        "kind": { "enum": [ "request", "release", "switch_request" ] },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    },
+    "controller": {
+      "type": "object",
+      "required": [ "id", "kind", "target_id", "signal_ids", "detector_ids", "program_claim", "program", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/controllerId" },
+        "kind": { "enum": [ "single_track", "switch", "road_intersection", "level_crossing", "block", "departure" ] },
+        "target_id": { "type": [ "string", "null" ], "pattern": "^(ss|sw|cx|pf)-[a-z0-9-]+$", "description": "Gesicherter Abschnitt, Weiche, Kreuzung oder Bahnsteig." },
+        "signal_ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/signalId" } },
+        "detector_ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/detectorId" } },
+        "program_claim": { "enum": [ "documented", "generic" ], "description": "documented nur mit Unterlage. generic ist eine Annahme der Simulation und wird so angezeigt." },
+        "program": {
+          "oneOf": [
+            { "type": "object", "required": [ "mode", "release_delay_s" ], "additionalProperties": false,
+              "properties": { "mode": { "const": "on_request" }, "release_delay_s": { "type": "number", "minimum": 0 } } },
+            { "type": "object", "required": [ "mode", "phases" ], "additionalProperties": false,
+              "properties": { "mode": { "const": "fixed_cycle" },
+                "phases": { "type": "array", "minItems": 2, "items": { "type": "object", "required": [ "duration_s", "aspects" ], "additionalProperties": false,
+                  "properties": { "duration_s": { "type": "number", "exclusiveMinimum": 0 }, "aspects": { "type": "object", "additionalProperties": { "type": "string" }, "propertyNames": { "pattern": "^sl-[a-z0-9-]+(/[a-z0-9-]+)?$" } } } } } } }
+          ]
+        },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    }
+  }
+}

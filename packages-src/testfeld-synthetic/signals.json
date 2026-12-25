@@ -1,0 +1,528 @@
+{
+ "format": "tramverse.signals",
+ "format_version": "1.1.0",
+ "package_id": "testfeld-synthetic",
+ "rulebook_id": "de-bostrab-1987",
+ "placements": [
+  {
+   "id": "sl-w-ein",
+   "segment_id": "sg-s-1",
+   "at_m": 395,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "F 0",
+      "F 1"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-ss",
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-o-ein",
+   "segment_id": "sg-loop-ost-2",
+   "at_m": 102.741828,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "F 0",
+      "F 1"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-ss",
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-str-o",
+   "segment_id": "sg-s-1",
+   "at_m": 140,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "F 0",
+      "F 4",
+      "F 1"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-str",
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-str-w",
+   "segment_id": "sg-n-1",
+   "at_m": 240,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "F 0",
+      "F 4",
+      "F 1"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-str",
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-sw-d",
+   "segment_id": "sg-n-1",
+   "at_m": 295,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 5.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "W 11",
+      "W 12"
+     ],
+     "initial": "W 11"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-sw-d",
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-ab-west",
+   "segment_id": "sg-s-1",
+   "at_m": 49,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "dunkel",
+      "A 2 b"
+     ],
+     "initial": "dunkel"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-ab-west",
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-g2-west",
+   "segment_id": "sg-loop-west",
+   "at_m": 0,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "G 2 a"
+     ],
+     "initial": "G 2 a"
+    }
+   ],
+   "value_kmh": 15,
+   "controller_id": null,
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-g4-west",
+   "segment_id": "sg-s-1",
+   "at_m": 0,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "G 4"
+     ],
+     "initial": "G 4"
+    }
+   ],
+   "value_kmh": 40,
+   "controller_id": null,
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-g2-ost",
+   "segment_id": "sg-loop-ost-1",
+   "at_m": 0,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "G 2 a"
+     ],
+     "initial": "G 2 a"
+    }
+   ],
+   "value_kmh": 15,
+   "controller_id": null,
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-g3-ost",
+   "segment_id": "sg-loop-ost-2",
+   "at_m": 107.741828,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "G 3"
+     ],
+     "initial": "G 3"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-st7-s",
+   "segment_id": "sg-s-1",
+   "at_m": 400,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 5.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-st7-n",
+   "segment_id": "sg-n-1",
+   "at_m": 0,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 5.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "sl-sh7-ost",
+   "segment_id": "sg-loop-ost-1",
+   "at_m": 136.741828,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-testfeld"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-testfeld"
+   },
+   "heads": [
+    {
+     "id": "h1",
+     "aspects": [
+      "Sh 7"
+     ],
+     "initial": "Sh 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  }
+ ],
+ "detectors": [
+  {
+   "id": "dt-w-req",
+   "segment_id": "sg-s-1",
+   "at_m": 340,
+   "applies_to": "forward",
+   "kind": "request",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "dt-w-rel",
+   "segment_id": "sg-n-0",
+   "at_m": 10,
+   "applies_to": "forward",
+   "kind": "release",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "dt-o-req",
+   "segment_id": "sg-loop-ost-2",
+   "at_m": 10,
+   "applies_to": "forward",
+   "kind": "request",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "dt-o-rel",
+   "segment_id": "sg-loop-ost-1",
+   "at_m": 20,
+   "applies_to": "forward",
+   "kind": "release",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "dt-sw-d",
+   "segment_id": "sg-n-1",
+   "at_m": 260,
+   "applies_to": "forward",
+   "kind": "switch_request",
+   "meta": "mt-testfeld"
+  }
+ ],
+ "controllers": [
+  {
+   "id": "ct-ss",
+   "kind": "single_track",
+   "target_id": "ss-mitte",
+   "signal_ids": [
+    "sl-w-ein",
+    "sl-o-ein"
+   ],
+   "detector_ids": [
+    "dt-w-req",
+    "dt-w-rel",
+    "dt-o-req",
+    "dt-o-rel"
+   ],
+   "program_claim": "generic",
+   "program": {
+    "mode": "on_request",
+    "release_delay_s": 3
+   },
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "ct-sw-d",
+   "kind": "switch",
+   "target_id": "sw-d",
+   "signal_ids": [
+    "sl-sw-d"
+   ],
+   "detector_ids": [
+    "dt-sw-d"
+   ],
+   "program_claim": "generic",
+   "program": {
+    "mode": "on_request",
+    "release_delay_s": 2
+   },
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "ct-ab-west",
+   "kind": "departure",
+   "target_id": "pf-west",
+   "signal_ids": [
+    "sl-ab-west"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "on_request",
+    "release_delay_s": 0
+   },
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "ct-str",
+   "kind": "road_intersection",
+   "target_id": "cx-strasse",
+   "signal_ids": [
+    "sl-str-o",
+    "sl-str-w"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "fixed_cycle",
+    "phases": [
+     {
+      "duration_s": 25,
+      "aspects": {
+       "sl-str-o": "F 0",
+       "sl-str-w": "F 0"
+      }
+     },
+     {
+      "duration_s": 30,
+      "aspects": {
+       "sl-str-o": "F 1",
+       "sl-str-w": "F 1"
+      }
+     },
+     {
+      "duration_s": 5,
+      "aspects": {
+       "sl-str-o": "F 4",
+       "sl-str-w": "F 4"
+      }
+     }
+    ]
+   },
+   "meta": "mt-testfeld"
+  }
+ ]
+}

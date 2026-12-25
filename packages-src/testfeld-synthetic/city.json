@@ -1,0 +1,2356 @@
+{
+ "format": "tramverse.city",
+ "format_version": "1.1.0",
+ "package_id": "testfeld-synthetic",
+ "grid": {
+  "chunk_size_m": 250,
+  "cluster_size_m": 1000,
+  "crs": "EPSG:25833"
+ },
+ "chunks": [
+  {
+   "id": "ch-2000-23200",
+   "height_min_m": 0.0,
+   "height_max_m": 8,
+   "assets": [
+    {
+     "kind": "terrain",
+     "lod": 0,
+     "path": "chunks/ch-2000-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "terrain",
+     "lod": 1,
+     "path": "chunks/ch-2000-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "terrain",
+     "lod": 2,
+     "path": "chunks/ch-2000-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 0,
+     "path": "chunks/ch-2000-23200/blocks.res",
+     "triangles": 20,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 1,
+     "path": "chunks/ch-2000-23200/blocks.res",
+     "triangles": 20,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 2,
+     "path": "chunks/ch-2000-23200/blocks.res",
+     "triangles": 20,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "occluder",
+     "lod": 0,
+     "path": "chunks/ch-2000-23200/occluder.res",
+     "triangles": 20,
+     "surfaces": 0,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    }
+   ],
+   "instances": [
+    {
+     "prototype_id": "pr-mast",
+     "count": 1,
+     "path": "chunks/ch-2000-23200/masts.bin",
+     "position_claim": "fictional",
+     "meta": "mt-testfeld"
+    }
+   ]
+  },
+  {
+   "id": "ch-2001-23200",
+   "height_min_m": 0.0,
+   "height_max_m": 17,
+   "assets": [
+    {
+     "kind": "terrain",
+     "lod": 0,
+     "path": "chunks/ch-2001-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "terrain",
+     "lod": 1,
+     "path": "chunks/ch-2001-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "terrain",
+     "lod": 2,
+     "path": "chunks/ch-2001-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 0,
+     "path": "chunks/ch-2001-23200/blocks.res",
+     "triangles": 60,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 1,
+     "path": "chunks/ch-2001-23200/blocks.res",
+     "triangles": 60,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 2,
+     "path": "chunks/ch-2001-23200/blocks.res",
+     "triangles": 60,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "occluder",
+     "lod": 0,
+     "path": "chunks/ch-2001-23200/occluder.res",
+     "triangles": 60,
+     "surfaces": 0,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    }
+   ],
+   "instances": [
+    {
+     "prototype_id": "pr-mast",
+     "count": 8,
+     "path": "chunks/ch-2001-23200/masts.bin",
+     "position_claim": "fictional",
+     "meta": "mt-testfeld"
+    }
+   ]
+  },
+  {
+   "id": "ch-2002-23200",
+   "height_min_m": 0.0,
+   "height_max_m": 11,
+   "assets": [
+    {
+     "kind": "terrain",
+     "lod": 0,
+     "path": "chunks/ch-2002-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "terrain",
+     "lod": 1,
+     "path": "chunks/ch-2002-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "terrain",
+     "lod": 2,
+     "path": "chunks/ch-2002-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 0,
+     "path": "chunks/ch-2002-23200/blocks.res",
+     "triangles": 40,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 1,
+     "path": "chunks/ch-2002-23200/blocks.res",
+     "triangles": 40,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 2,
+     "path": "chunks/ch-2002-23200/blocks.res",
+     "triangles": 40,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "occluder",
+     "lod": 0,
+     "path": "chunks/ch-2002-23200/occluder.res",
+     "triangles": 40,
+     "surfaces": 0,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    }
+   ],
+   "instances": [
+    {
+     "prototype_id": "pr-mast",
+     "count": 4,
+     "path": "chunks/ch-2002-23200/masts.bin",
+     "position_claim": "fictional",
+     "meta": "mt-testfeld"
+    }
+   ]
+  },
+  {
+   "id": "ch-2003-23200",
+   "height_min_m": 0.0,
+   "height_max_m": 17,
+   "assets": [
+    {
+     "kind": "terrain",
+     "lod": 0,
+     "path": "chunks/ch-2003-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "terrain",
+     "lod": 1,
+     "path": "chunks/ch-2003-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "terrain",
+     "lod": 2,
+     "path": "chunks/ch-2003-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 0,
+     "path": "chunks/ch-2003-23200/blocks.res",
+     "triangles": 60,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 1,
+     "path": "chunks/ch-2003-23200/blocks.res",
+     "triangles": 60,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 2,
+     "path": "chunks/ch-2003-23200/blocks.res",
+     "triangles": 60,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "occluder",
+     "lod": 0,
+     "path": "chunks/ch-2003-23200/occluder.res",
+     "triangles": 60,
+     "surfaces": 0,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    }
+   ],
+   "instances": []
+  },
+  {
+   "id": "ch-2004-23200",
+   "height_min_m": 0.0,
+   "height_max_m": 17,
+   "assets": [
+    {
+     "kind": "terrain",
+     "lod": 0,
+     "path": "chunks/ch-2004-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "terrain",
+     "lod": 1,
+     "path": "chunks/ch-2004-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "terrain",
+     "lod": 2,
+     "path": "chunks/ch-2004-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 0,
+     "path": "chunks/ch-2004-23200/blocks.res",
+     "triangles": 60,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 1,
+     "path": "chunks/ch-2004-23200/blocks.res",
+     "triangles": 60,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "buildings",
+     "lod": 2,
+     "path": "chunks/ch-2004-23200/blocks.res",
+     "triangles": 60,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "occluder",
+     "lod": 0,
+     "path": "chunks/ch-2004-23200/occluder.res",
+     "triangles": 60,
+     "surfaces": 0,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    }
+   ],
+   "instances": []
+  },
+  {
+   "id": "ch-2005-23200",
+   "height_min_m": 0.0,
+   "height_max_m": 2.0,
+   "assets": [
+    {
+     "kind": "terrain",
+     "lod": 0,
+     "path": "chunks/ch-2005-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "terrain",
+     "lod": 1,
+     "path": "chunks/ch-2005-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    },
+    {
+     "kind": "terrain",
+     "lod": 2,
+     "path": "chunks/ch-2005-23200/terrain.res",
+     "triangles": 2,
+     "surfaces": 1,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-testfeld"
+     ]
+    }
+   ],
+   "instances": []
+  }
+ ],
+ "clusters": [
+  {
+   "id": "cl-500-5800",
+   "chunk_ids": [
+    "ch-2000-23200",
+    "ch-2001-23200",
+    "ch-2002-23200",
+    "ch-2003-23200"
+   ],
+   "asset": {
+    "kind": "far",
+    "lod": 3,
+    "path": "clusters/cl-500-5800/far.res",
+    "triangles": 180,
+    "surfaces": 1,
+    "texture_bytes": 0,
+    "metas": [
+     "mt-testfeld"
+    ]
+   }
+  },
+  {
+   "id": "cl-501-5800",
+   "chunk_ids": [
+    "ch-2004-23200",
+    "ch-2005-23200"
+   ],
+   "asset": {
+    "kind": "far",
+    "lod": 3,
+    "path": "clusters/cl-501-5800/far.res",
+    "triangles": 60,
+    "surfaces": 1,
+    "texture_bytes": 0,
+    "metas": [
+     "mt-testfeld"
+    ]
+   }
+  }
+ ],
+ "prototypes": [
+  {
+   "id": "pr-mast",
+   "kind": "overhead_mast",
+   "path": "prototypes/mast.res",
+   "triangles": 12,
+   "visible_to_m": 300,
+   "meta": "mt-testfeld"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "bd-001",
+   "chunk_id": "ch-2000-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     215,
+     235
+    ],
+    [
+     237,
+     235
+    ],
+    [
+     237,
+     247
+    ],
+    [
+     215,
+     247
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 8
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-002",
+   "chunk_id": "ch-2001-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     303,
+     235
+    ],
+    [
+     329,
+     235
+    ],
+    [
+     329,
+     247
+    ],
+    [
+     303,
+     247
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 11
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-003",
+   "chunk_id": "ch-2001-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     391,
+     235
+    ],
+    [
+     421,
+     235
+    ],
+    [
+     421,
+     247
+    ],
+    [
+     391,
+     247
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 14
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-004",
+   "chunk_id": "ch-2001-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     479,
+     235
+    ],
+    [
+     501,
+     235
+    ],
+    [
+     501,
+     247
+    ],
+    [
+     479,
+     247
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 17
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-005",
+   "chunk_id": "ch-2002-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     567,
+     235
+    ],
+    [
+     593,
+     235
+    ],
+    [
+     593,
+     247
+    ],
+    [
+     567,
+     247
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 8
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-006",
+   "chunk_id": "ch-2002-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     655,
+     235
+    ],
+    [
+     685,
+     235
+    ],
+    [
+     685,
+     247
+    ],
+    [
+     655,
+     247
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 11
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-007",
+   "chunk_id": "ch-2003-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     743,
+     235
+    ],
+    [
+     765,
+     235
+    ],
+    [
+     765,
+     247
+    ],
+    [
+     743,
+     247
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 14
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-008",
+   "chunk_id": "ch-2003-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     831,
+     235
+    ],
+    [
+     857,
+     235
+    ],
+    [
+     857,
+     247
+    ],
+    [
+     831,
+     247
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 17
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-009",
+   "chunk_id": "ch-2003-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     919,
+     235
+    ],
+    [
+     949,
+     235
+    ],
+    [
+     949,
+     247
+    ],
+    [
+     919,
+     247
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 8
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-010",
+   "chunk_id": "ch-2004-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     1007,
+     235
+    ],
+    [
+     1029,
+     235
+    ],
+    [
+     1029,
+     247
+    ],
+    [
+     1007,
+     247
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 11
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-011",
+   "chunk_id": "ch-2004-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     1095,
+     235
+    ],
+    [
+     1121,
+     235
+    ],
+    [
+     1121,
+     247
+    ],
+    [
+     1095,
+     247
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 14
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-012",
+   "chunk_id": "ch-2004-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     1183,
+     235
+    ],
+    [
+     1213,
+     235
+    ],
+    [
+     1213,
+     247
+    ],
+    [
+     1183,
+     247
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 17
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-013",
+   "chunk_id": "ch-2000-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     215,
+     60
+    ],
+    [
+     237,
+     60
+    ],
+    [
+     237,
+     72
+    ],
+    [
+     215,
+     72
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 8
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-014",
+   "chunk_id": "ch-2001-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     303,
+     60
+    ],
+    [
+     329,
+     60
+    ],
+    [
+     329,
+     72
+    ],
+    [
+     303,
+     72
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 11
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-015",
+   "chunk_id": "ch-2001-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     391,
+     60
+    ],
+    [
+     421,
+     60
+    ],
+    [
+     421,
+     72
+    ],
+    [
+     391,
+     72
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 14
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-016",
+   "chunk_id": "ch-2001-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     479,
+     60
+    ],
+    [
+     501,
+     60
+    ],
+    [
+     501,
+     72
+    ],
+    [
+     479,
+     72
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 17
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-017",
+   "chunk_id": "ch-2002-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     567,
+     60
+    ],
+    [
+     593,
+     60
+    ],
+    [
+     593,
+     72
+    ],
+    [
+     567,
+     72
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 8
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-018",
+   "chunk_id": "ch-2002-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     655,
+     60
+    ],
+    [
+     685,
+     60
+    ],
+    [
+     685,
+     72
+    ],
+    [
+     655,
+     72
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 11
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-019",
+   "chunk_id": "ch-2003-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     743,
+     60
+    ],
+    [
+     765,
+     60
+    ],
+    [
+     765,
+     72
+    ],
+    [
+     743,
+     72
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 14
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-020",
+   "chunk_id": "ch-2003-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     831,
+     60
+    ],
+    [
+     857,
+     60
+    ],
+    [
+     857,
+     72
+    ],
+    [
+     831,
+     72
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 17
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-021",
+   "chunk_id": "ch-2003-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     919,
+     60
+    ],
+    [
+     949,
+     60
+    ],
+    [
+     949,
+     72
+    ],
+    [
+     919,
+     72
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 8
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-022",
+   "chunk_id": "ch-2004-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     1007,
+     60
+    ],
+    [
+     1029,
+     60
+    ],
+    [
+     1029,
+     72
+    ],
+    [
+     1007,
+     72
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 11
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-023",
+   "chunk_id": "ch-2004-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     1095,
+     60
+    ],
+    [
+     1121,
+     60
+    ],
+    [
+     1121,
+     72
+    ],
+    [
+     1095,
+     72
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 14
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "bd-024",
+   "chunk_id": "ch-2004-23200",
+   "source_object_id": null,
+   "name": null,
+   "footprint": [
+    [
+     1183,
+     60
+    ],
+    [
+     1213,
+     60
+    ],
+    [
+     1213,
+     72
+    ],
+    [
+     1183,
+     72
+    ]
+   ],
+   "ground_height_m": 0.0,
+   "lod1": {
+    "height_m": 17
+   },
+   "lod2": null,
+   "meta": "mt-testfeld"
+  }
+ ],
+ "visibility": [
+  {
+   "segment_id": "sg-loop-west",
+   "from_m": 0.0,
+   "to_m": 44.939848,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     0
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     2
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-loop-west",
+   "from_m": 44.939848,
+   "to_m": 89.879696,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     0
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     2
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-loop-west",
+   "from_m": 89.879696,
+   "to_m": 134.819544,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     0
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     2
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-loop-west",
+   "from_m": 134.819544,
+   "to_m": 179.759392,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     0
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     2
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-s-1",
+   "from_m": 0.0,
+   "to_m": 50.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     0
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     2
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-s-1",
+   "from_m": 50.0,
+   "to_m": 100.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     0
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     2
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-s-1",
+   "from_m": 100.0,
+   "to_m": 150.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     0
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     1
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-s-1",
+   "from_m": 150.0,
+   "to_m": 200.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     0
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     1
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-s-1",
+   "from_m": 200.0,
+   "to_m": 250.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     1
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     1
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-s-1",
+   "from_m": 250.0,
+   "to_m": 300.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     1
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     1
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-s-1",
+   "from_m": 300.0,
+   "to_m": 350.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     1
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     1
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-s-1",
+   "from_m": 350.0,
+   "to_m": 400.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     1
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     1
+    ],
+    [
+     "ch-2004-23200",
+     1
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-s-2",
+   "from_m": 0.0,
+   "to_m": 17.342232,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     1
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     1
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-e-1",
+   "from_m": 0.0,
+   "to_m": 52.5,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     1
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     1
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-e-1",
+   "from_m": 52.5,
+   "to_m": 105.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     1
+    ],
+    [
+     "ch-2001-23200",
+     1
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     1
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-e-1",
+   "from_m": 105.0,
+   "to_m": 157.5,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     2
+    ],
+    [
+     "ch-2001-23200",
+     1
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     1
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-e-1",
+   "from_m": 157.5,
+   "to_m": 210.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     2
+    ],
+    [
+     "ch-2001-23200",
+     1
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     1
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-e-2",
+   "from_m": 0.0,
+   "to_m": 50.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     2
+    ],
+    [
+     "ch-2001-23200",
+     1
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     1
+    ],
+    [
+     "ch-2005-23200",
+     1
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-e-2",
+   "from_m": 50.0,
+   "to_m": 100.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     2
+    ],
+    [
+     "ch-2001-23200",
+     1
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     0
+    ],
+    [
+     "ch-2005-23200",
+     1
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-e-2",
+   "from_m": 100.0,
+   "to_m": 150.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     2
+    ],
+    [
+     "ch-2001-23200",
+     1
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     0
+    ],
+    [
+     "ch-2005-23200",
+     1
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-e-2",
+   "from_m": 150.0,
+   "to_m": 200.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     2
+    ],
+    [
+     "ch-2001-23200",
+     2
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     0
+    ],
+    [
+     "ch-2005-23200",
+     1
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-loop-ost-1",
+   "from_m": 0.0,
+   "to_m": 45.913943,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     2
+    ],
+    [
+     "ch-2001-23200",
+     2
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     0
+    ],
+    [
+     "ch-2005-23200",
+     1
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-loop-ost-1",
+   "from_m": 45.913943,
+   "to_m": 91.827886,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     2
+    ],
+    [
+     "ch-2001-23200",
+     2
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     0
+    ],
+    [
+     "ch-2005-23200",
+     1
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-loop-ost-1",
+   "from_m": 91.827886,
+   "to_m": 137.741828,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     2
+    ],
+    [
+     "ch-2001-23200",
+     2
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     0
+    ],
+    [
+     "ch-2005-23200",
+     1
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-loop-ost-2",
+   "from_m": 0.0,
+   "to_m": 53.870914,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     2
+    ],
+    [
+     "ch-2001-23200",
+     2
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     0
+    ],
+    [
+     "ch-2005-23200",
+     1
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-loop-ost-2",
+   "from_m": 53.870914,
+   "to_m": 107.741828,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     2
+    ],
+    [
+     "ch-2001-23200",
+     2
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     0
+    ],
+    [
+     "ch-2005-23200",
+     1
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-n-0",
+   "from_m": 0.0,
+   "to_m": 17.342232,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     1
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     0
+    ],
+    [
+     "ch-2004-23200",
+     1
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-n-1",
+   "from_m": 0.0,
+   "to_m": 50.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     1
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     1
+    ],
+    [
+     "ch-2004-23200",
+     1
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-n-1",
+   "from_m": 50.0,
+   "to_m": 100.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     1
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     1
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-n-1",
+   "from_m": 100.0,
+   "to_m": 150.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     1
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     1
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-n-1",
+   "from_m": 150.0,
+   "to_m": 200.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     1
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     1
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-n-1",
+   "from_m": 200.0,
+   "to_m": 250.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     0
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     0
+    ],
+    [
+     "ch-2003-23200",
+     1
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ],
+    [
+     "ch-2005-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-n-1",
+   "from_m": 250.0,
+   "to_m": 300.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     0
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     1
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-n-2",
+   "from_m": 0.0,
+   "to_m": 50.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     0
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     2
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  },
+  {
+   "segment_id": "sg-n-2",
+   "from_m": 50.0,
+   "to_m": 100.0,
+   "chunks": [
+    [
+     "ch-2000-23200",
+     0
+    ],
+    [
+     "ch-2001-23200",
+     0
+    ],
+    [
+     "ch-2002-23200",
+     1
+    ],
+    [
+     "ch-2003-23200",
+     2
+    ],
+    [
+     "ch-2004-23200",
+     2
+    ]
+   ],
+   "clusters": []
+  }
+ ]
+}

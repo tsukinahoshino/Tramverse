@@ -1,0 +1,49 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "testfeld-synthetic",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-generator",
+   "kind": "synthetic",
+   "title": "Generator des Testgeländes",
+   "publisher": "Tramverse",
+   "reference": "packages-src/testfeld-synthetic/generate.py",
+   "license_id": "lic-projekt",
+   "source_date": "2026-12-25",
+   "retrieved_on": "2026-12-25",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   }
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-testfeld",
+   "source_ids": [
+    "src-generator"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-25",
+   "valid_from": "2026-01-01",
+   "valid_to": "open",
+   "quality": 5,
+   "workflow": "accepted",
+   "reviewed_by": "agent-f",
+   "note": "Frei erfunden."
+  }
+ ]
+}

@@ -1,0 +1,441 @@
+{
+ "format": "tramverse.vehicle",
+ "format_version": "1.1.0",
+ "id": "vh-testbahn",
+ "type_name": "Testbahn (Platzhalter)",
+ "manufacturer": null,
+ "build_years": null,
+ "reconstruction": {
+  "level": 5,
+  "license_id": "lic-projekt",
+  "rights_holder": null,
+  "permission_reference": null,
+  "meta": "mt-testbahn"
+ },
+ "gauge_mm": {
+  "value": 1000,
+  "meta": "mt-testbahn"
+ },
+ "length_m": {
+  "value": 27,
+  "meta": "mt-testbahn"
+ },
+ "width_m": {
+  "value": 2.3,
+  "meta": "mt-testbahn"
+ },
+ "height_m": {
+  "value": 3.4,
+  "meta": "mt-testbahn"
+ },
+ "mass_empty_kg": {
+  "value": 32000,
+  "meta": "mt-testbahn"
+ },
+ "mass_max_kg": {
+  "value": 44000,
+  "meta": "mt-testbahn"
+ },
+ "rotating_mass_factor": {
+  "value": 1.1,
+  "meta": "mt-testbahn"
+ },
+ "capacity": {
+  "seated": {
+   "value": 60,
+   "meta": "mt-testbahn"
+  },
+  "standing": {
+   "value": 90,
+   "meta": "mt-testbahn"
+  }
+ },
+ "max_speed_kmh": {
+  "value": 70,
+  "meta": "mt-testbahn"
+ },
+ "bodies": [
+  {
+   "id": "a",
+   "length_m": {
+    "value": 9,
+    "meta": "mt-testbahn"
+   },
+   "mass_share": 0.35
+  },
+  {
+   "id": "b",
+   "length_m": {
+    "value": 9,
+    "meta": "mt-testbahn"
+   },
+   "mass_share": 0.3
+  },
+  {
+   "id": "c",
+   "length_m": {
+    "value": 9,
+    "meta": "mt-testbahn"
+   },
+   "mass_share": 0.35
+  }
+ ],
+ "bogies": [
+  {
+   "id": "d1",
+   "body_id": "a",
+   "offset_m": {
+    "value": 2.5,
+    "meta": "mt-testbahn"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-testbahn"
+   },
+   "wheel_diameter_mm": {
+    "value": 650,
+    "meta": "mt-testbahn"
+   },
+   "powered": true,
+   "load_share": 0.26
+  },
+  {
+   "id": "d2",
+   "body_id": "a",
+   "offset_m": {
+    "value": 9,
+    "meta": "mt-testbahn"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-testbahn"
+   },
+   "wheel_diameter_mm": {
+    "value": 650,
+    "meta": "mt-testbahn"
+   },
+   "powered": false,
+   "load_share": 0.24
+  },
+  {
+   "id": "d3",
+   "body_id": "b",
+   "offset_m": {
+    "value": 18,
+    "meta": "mt-testbahn"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-testbahn"
+   },
+   "wheel_diameter_mm": {
+    "value": 650,
+    "meta": "mt-testbahn"
+   },
+   "powered": false,
+   "load_share": 0.24
+  },
+  {
+   "id": "d4",
+   "body_id": "c",
+   "offset_m": {
+    "value": 24.5,
+    "meta": "mt-testbahn"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-testbahn"
+   },
+   "wheel_diameter_mm": {
+    "value": 650,
+    "meta": "mt-testbahn"
+   },
+   "powered": true,
+   "load_share": 0.26
+  }
+ ],
+ "joints": [
+  {
+   "id": "g1",
+   "front_body_id": "a",
+   "rear_body_id": "b",
+   "kind": "jacobs",
+   "max_yaw_deg": {
+    "value": 35,
+    "meta": "mt-testbahn"
+   },
+   "max_pitch_deg": {
+    "value": 4,
+    "meta": "mt-testbahn"
+   }
+  },
+  {
+   "id": "g2",
+   "front_body_id": "b",
+   "rear_body_id": "c",
+   "kind": "jacobs",
+   "max_yaw_deg": {
+    "value": 35,
+    "meta": "mt-testbahn"
+   },
+   "max_pitch_deg": {
+    "value": 4,
+    "meta": "mt-testbahn"
+   }
+  }
+ ],
+ "traction": {
+  "control": "inverter",
+  "power_continuous_kw": {
+   "value": 300,
+   "meta": "mt-testbahn"
+  },
+  "effort": {
+   "points": [
+    [
+     0,
+     45
+    ],
+    [
+     25,
+     45
+    ],
+    [
+     40,
+     27
+    ],
+    [
+     55,
+     19
+    ],
+    [
+     70,
+     15
+    ]
+   ],
+   "meta": "mt-testbahn"
+  },
+  "auxiliary_kw": {
+   "value": 30,
+   "meta": "mt-testbahn"
+  }
+ },
+ "brakes": [
+  {
+   "id": "eb",
+   "kind": "electrodynamic",
+   "effort": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      45
+     ],
+     [
+      40,
+      45
+     ],
+     [
+      70,
+      28
+     ]
+    ],
+    "meta": "mt-testbahn"
+   },
+   "response_s": {
+    "value": 0.4,
+    "meta": "mt-testbahn"
+   },
+   "used_in": [
+    "service",
+    "emergency"
+   ]
+  },
+  {
+   "id": "rb",
+   "kind": "friction",
+   "effort": {
+    "points": [
+     [
+      0,
+      60
+     ],
+     [
+      70,
+      60
+     ]
+    ],
+    "meta": "mt-testbahn"
+   },
+   "response_s": {
+    "value": 0.8,
+    "meta": "mt-testbahn"
+   },
+   "used_in": [
+    "service",
+    "emergency"
+   ]
+  },
+  {
+   "id": "mb",
+   "kind": "magnetic_track",
+   "effort": {
+    "points": [
+     [
+      0,
+      40
+     ],
+     [
+      70,
+      30
+     ]
+    ],
+    "meta": "mt-testbahn"
+   },
+   "response_s": {
+    "value": 0.2,
+    "meta": "mt-testbahn"
+   },
+   "used_in": [
+    "emergency"
+   ]
+  },
+  {
+   "id": "fb",
+   "kind": "spring_applied",
+   "effort": {
+    "points": [
+     [
+      0,
+      50
+     ],
+     [
+      70,
+      50
+     ]
+    ],
+    "meta": "mt-testbahn"
+   },
+   "response_s": {
+    "value": 1.0,
+    "meta": "mt-testbahn"
+   },
+   "used_in": [
+    "parking"
+   ]
+  }
+ ],
+ "resistance": {
+  "a_n": {
+   "value": 1500,
+   "meta": "mt-testbahn"
+  },
+  "b_n_per_kmh": {
+   "value": 12,
+   "meta": "mt-testbahn"
+  },
+  "c_n_per_kmh2": {
+   "value": 0.45,
+   "meta": "mt-testbahn"
+  },
+  "curve_n_m_per_kg": {
+   "value": 4,
+   "meta": "mt-testbahn"
+  }
+ },
+ "pantographs": [
+  {
+   "id": "sa",
+   "offset_m": {
+    "value": 12,
+    "meta": "mt-testbahn"
+   },
+   "working_height_min_m": {
+    "value": 4.0,
+    "meta": "mt-testbahn"
+   },
+   "working_height_max_m": {
+    "value": 6.0,
+    "meta": "mt-testbahn"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "id": "t1",
+   "body_id": "a",
+   "side": "right",
+   "offset_m": {
+    "value": 4.5,
+    "meta": "mt-testbahn"
+   },
+   "width_m": {
+    "value": 1.3,
+    "meta": "mt-testbahn"
+   }
+  },
+  {
+   "id": "t2",
+   "body_id": "a",
+   "side": "right",
+   "offset_m": {
+    "value": 7.5,
+    "meta": "mt-testbahn"
+   },
+   "width_m": {
+    "value": 1.3,
+    "meta": "mt-testbahn"
+   }
+  },
+  {
+   "id": "t3",
+   "body_id": "b",
+   "side": "right",
+   "offset_m": {
+    "value": 13.5,
+    "meta": "mt-testbahn"
+   },
+   "width_m": {
+    "value": 1.3,
+    "meta": "mt-testbahn"
+   }
+  },
+  {
+   "id": "t4",
+   "body_id": "c",
+   "side": "right",
+   "offset_m": {
+    "value": 20.0,
+    "meta": "mt-testbahn"
+   },
+   "width_m": {
+    "value": 1.3,
+    "meta": "mt-testbahn"
+   }
+  }
+ ],
+ "cabs": [
+  {
+   "cab_id": "cb-testbahn-a",
+   "position": "front"
+  }
+ ],
+ "visual": {
+  "scene": "vehicles/vh-testbahn/model.scn",
+  "body_nodes": {
+   "a": "BodyA",
+   "b": "BodyB",
+   "c": "BodyC"
+  },
+  "bogie_nodes": {
+   "d1": "BogieD1",
+   "d2": "BogieD2",
+   "d3": "BogieD3",
+   "d4": "BogieD4"
+  }
+ },
+ "meta": "mt-testbahn"
+}

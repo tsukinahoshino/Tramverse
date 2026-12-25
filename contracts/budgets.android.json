@@ -1,0 +1,15 @@
+{
+  "format": "tramverse.budgets",
+  "format_version": "1.0.0",
+  "platform": "android",
+  "status": "assumption",
+  "note": "Startwerte, nicht gemessen. Phase 1 misst auf dem Referenzgerät und ersetzt sie. Die Prüfung summiert alles, was laut Sichtbarkeitstabelle gleichzeitig geladen ist, ohne Abzug für das Sichtfeld der Kamera.",
+  "resident": { "triangles": 600000, "surfaces": 500, "texture_bytes": 301989888, "shared_texture_bytes": 100663296 },
+  "per_chunk": {
+    "0": { "triangles": 35000, "surfaces": 22, "texture_bytes": 12582912 },
+    "1": { "triangles": 10000, "surfaces": 8, "texture_bytes": 3145728 },
+    "2": { "triangles": 2500, "surfaces": 2, "texture_bytes": 524288 }
+  },
+  "per_cluster": { "triangles": 4000, "surfaces": 2, "texture_bytes": 1048576 },
+  "frame_ms": { "target": 33.3, "simulation": 4.0, "streaming_main_thread": 2.0 }
+}

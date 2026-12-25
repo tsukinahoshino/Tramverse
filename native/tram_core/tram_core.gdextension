@@ -1,0 +1,12 @@
+[configuration]
+
+entry_symbol = "tram_core_init"
+compatibility_minimum = "4.8"
+reloadable = false
+
+[libraries]
+
+linux.x86_64 = "res://bin/libtram_core.linux.template_release.x86_64.so"
+android.arm64 = "res://bin/libtram_core.android.template_release.arm64.so"
+android.x86_64 = "res://bin/libtram_core.android.template_release.x86_64.so"
+windows.x86_64 = "res://bin/libtram_core.windows.template_release.x86_64.dll"

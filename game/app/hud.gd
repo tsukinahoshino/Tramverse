@@ -1,0 +1,108 @@
+class_name TvHud
+extends CanvasLayer
+## Pause, Kamerawahl und kurze Meldungen über der Fahrt.
+
+signal pause_pressed
+signal view_pressed
+
+const Push := preload("res://core/touch/push.gd")
+const VIEW_NAMES := {&"cab": "Fahrerstand", &"passenger": "Fahrgastraum", &"chase": "Außen", &"free": "Frei"}
+const SIDES := {&"left": "links", &"straight": "geradeaus", &"right": "rechts"}
+const REFUSED := {&"none": "Keine Weiche in Reichweite", &"side": "Diese Lage gibt es hier nicht", &"occupied": "Weiche ist belegt", &"locked": "Weiche ist verschlossen", &"damaged": "Weiche ist beschädigt"}
+
+var _root := Control.new()
+var _pause := Push.new()
+var _view := Push.new()
+var _notice := Label.new()
+var _toast := Label.new()
+var _toast_until := 0.0
+var _scale := 1.0
+
+
+func _init() -> void:
+	layer = 6
+	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_root)
+	for pair: Array in [[_pause, "pause", pause_pressed], [_view, "camera", view_pressed]]:
+		var push: Push = pair[0]
+		push.symbol = pair[1]
+		push.color = TvLook.ACCENT
+		push.value_changed.connect(func(value: float) -> void:
+			if value > 0.5:
+				pair[2].emit())
+		_root.add_child(push)
+	_notice.text = "PLATZHALTER: Fahrzeug, Gebäude, Fahrdraht · Tempo angenommen · Gelände eben"
+	_notice.add_theme_color_override("font_color", Color(1, 1, 1, 0.72))
+	_notice.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
+	_notice.add_theme_constant_override("outline_size", 4)
+	_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_root.add_child(_notice)
+	_toast.add_theme_stylebox_override("normal", TvLook.box(Color(0.10, 0.09, 0.13, 0.86), Color(TvLook.ACCENT, 0.7), 14, 18))
+	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast.visible = false
+	_root.add_child(_toast)
+	_root.resized.connect(_arrange)
+
+
+func set_layout(scale_factor: float) -> void:
+	_scale = scale_factor
+	_arrange()
+
+
+func _arrange() -> void:
+	var area := Rect2(Vector2.ZERO, _root.size).grow(-16.0)
+	if OS.has_feature("mobile") and is_inside_tree():
+		var pixels := Rect2(DisplayServer.get_display_safe_area())
+		area = area.intersection((get_viewport().get_screen_transform().affine_inverse() * pixels).grow(-16.0))
+	var u := Push.unit(area.size, _scale)
+	_pause.size = Vector2.ONE * 80.0 * u
+	_pause.position = Vector2(area.end.x - 80.0 * u, area.position.y)
+	_view.size = Vector2(80.0, 80.0) * u
+	_view.position = _pause.position - Vector2(90.0 * u, 0)
+	_notice.add_theme_font_size_override("font_size", roundi(13.0 * clampf(u, 0.8, 1.2)))
+	_notice.reset_size()
+	_notice.position = Vector2(area.end.x - _notice.size.x, area.position.y + 84.0 * u)
+	_toast.add_theme_font_size_override("font_size", roundi(20.0 * clampf(u, 0.75, 1.2)))
+	_place_toast()
+
+
+func _place_toast() -> void:
+	_toast.reset_size()
+	_toast.position = Vector2((_root.size.x - _toast.size.x) / 2.0, _root.size.y * 0.27)
+
+
+func show_view(view: StringName) -> void:
+	toast("Kamera: " + VIEW_NAMES.get(view, ""), 1.4)
+
+
+func toast(content: String, seconds := 3.0) -> void:
+	_toast.text = content
+	_toast.visible = true
+	_toast_until = Time.get_ticks_msec() / 1000.0 + seconds
+	_place_toast()
+
+
+func _process(_delta: float) -> void:
+	if _toast.visible and Time.get_ticks_msec() / 1000.0 > _toast_until:
+		_toast.visible = false
+
+
+## Ereignisse der Simulation in Worte fassen.
+func tell(kind: StringName, data: Dictionary) -> void:
+	match kind:
+		&"stop_arrival":
+			var off: float = data.offset_m
+			toast("%s: Halt %s" % [data.name, "genau am Haltepunkt" if absf(off) < 0.5 else "%s m %s" % [String.num(absf(off), 1).replace(".", ","), "vor dem Haltepunkt" if off > 0.0 else "hinter dem Haltepunkt"]], 4.0)
+		&"stop_missed":
+			toast("%s ohne Halt durchfahren" % data.name, 4.0)
+		&"switch_set":
+			toast("Weiche liegt %s" % SIDES.get(data.side, ""))
+		&"switch_refused":
+			toast(REFUSED.get(data.reason, "Weiche lässt sich nicht stellen"))
+		&"switch_trailed":
+			toast("Weiche aufgefahren: Die Zungen liegen jetzt %s" % SIDES.get(data.side, ""), 4.0)
+		&"switch_damaged":
+			toast("Verschlossene Weiche aufgefahren und beschädigt", 5.0)
+		&"track_end":
+			toast("Ende des abgebildeten Gleisnetzes. Fahrtrichtung wechseln und zurückfahren.", 5.0)

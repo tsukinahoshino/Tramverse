@@ -1,0 +1,103 @@
+{
+ "package": {
+  "title": "Brandenburg an der Havel – Hauptbahnhof und Ring (Prototyp)",
+  "version": "0.1.0"
+ },
+ "city": {
+  "slug": "brandenburg-havel",
+  "name": "Brandenburg an der Havel",
+  "country": "DE",
+  "state": "DE-BB",
+  "fictional": false
+ },
+ "epoch": {
+  "slug": "current",
+  "label": "heute",
+  "valid_from": "2026-01-01",
+  "valid_to": "2026-12-31",
+  "reference_date": "2026-12-25",
+  "rulebook_id": "de-bostrab-1987"
+ },
+ "crs": {
+  "horizontal": "EPSG:25833",
+  "vertical": "EPSG:7837"
+ },
+ "origin": {
+  "easting_m": 334000,
+  "northing_m": 5809000,
+  "height_m": 30.0
+ },
+ "bbox": [
+  12.5527,
+  52.399,
+  12.57,
+  52.41055
+ ],
+ "default_speed_kmh": 30,
+ "gauge_mm": 1000,
+ "inputs": [
+  {
+   "type": "osm",
+   "files": [
+    "osm/gleise.osm.json"
+   ],
+   "preset": "osm",
+   "retrieved_on": "2026-12-25"
+  },
+  {
+   "type": "buildings",
+   "files": [
+    "gebaeude/gebaeude.city.json"
+   ],
+   "preset": "lgb-alkis-karte",
+   "retrieved_on": "2026-12-25"
+  },
+  {
+   "type": "ortho",
+   "files": [
+    "luftbild/*.jpg"
+   ],
+   "preset": "lgb-dop",
+   "retrieved_on": "2026-12-25"
+  }
+ ],
+ "routes": [
+  {
+   "id": "ring-uhrzeigersinn",
+   "label": "Ring im Uhrzeigersinn",
+   "via": [
+    "Hauptbahnhof",
+    "Blumenstraße",
+    "Große Gartenstraße",
+    "Jacobstraße",
+    "Steinstraße/Kino",
+    "Neustädtischer Markt",
+    "Sankt-Annen-Straße",
+    "Geschwister-Scholl-Straße",
+    "Hauptbahnhof"
+   ]
+  },
+  {
+   "id": "ring-gegen-uhrzeigersinn",
+   "label": "Ring gegen den Uhrzeigersinn",
+   "via": [
+    "Hauptbahnhof",
+    "Geschwister-Scholl-Straße",
+    "Sankt-Annen-Straße",
+    "Neustädtischer Markt",
+    "Steinstraße/Kino",
+    "Jacobstraße",
+    "Große Gartenstraße",
+    "Blumenstraße",
+    "Hauptbahnhof"
+   ]
+  }
+ ],
+ "smooth_track": {
+  "min_radius_m": 20,
+  "tolerance_m": 0.4
+ },
+ "vehicles": [
+  "skoda-48t"
+ ]
+}

@@ -1,0 +1,25 @@
+#!/usr/bin/env python
+"""Baut tram_core für Linux, Windows und Android.
+
+scons platform=android arch=arm64 target=template_release
+third_party/godot-cpp und third_party/sqlite legt native/fetch_deps.sh an. Bibliothek und
+tram_core.gdextension landen in game/bin. Ohne Build startet die App mit den Platzhaltern.
+"""
+import os
+import pathlib
+
+env = Environment(tools=["default"], PLATFORM="")
+env["build_profile"] = os.path.abspath("build_profile.json")
+env = SConscript("third_party/godot-cpp/SConstruct", {"env": env, "api_version": "4.8"})
+env.Append(CPPPATH=["src", "third_party/sqlite"])
+env.Append(CPPDEFINES=["SQLITE_OMIT_LOAD_EXTENSION", ("SQLITE_THREADSAFE", 1), ("SQLITE_DEFAULT_MEMSTATUS", 0), "SQLITE_OMIT_DEPRECATED"])
+library = env.SharedLibrary(f"#../../game/bin/libtram_core{env['suffix']}{env['SHLIBSUFFIX']}", Glob("src/*.cpp") + ["third_party/sqlite/sqlite3.c"])
+Default(library, env.Install("#../../game/bin", "tram_core.gdextension"))
+
+# Godot 4.8 stürzt beim Import ab, wenn es eine Erweiterung erst beim Einlesen des Projekts entdeckt.
+# Steht sie vorher in dieser Liste, passiert das nicht.
+listed = pathlib.Path(Dir("#").abspath, "../../game/.godot/extension_list.cfg").resolve()
+entries = listed.read_text().split() if listed.is_file() else []
+if "res://bin/tram_core.gdextension" not in entries:
+    listed.parent.mkdir(exist_ok=True)
+    listed.write_text("\n".join([*entries, "res://bin/tram_core.gdextension"]))

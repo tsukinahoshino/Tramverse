@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tramverse:contracts:1:common",
+  "title": "Tramverse – gemeinsame Bausteine",
+  "description": "Kennungen, Datumsangaben und belegte Werte. Alle anderen Schemas verweisen hierher.",
+  "$defs": {
+    "formatVersion": { "type": "string", "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$", "description": "Vertragsversion. Hauptversion 1 ist fest, andere Hauptversionen brauchen neue Schemas." },
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z]+(\\.[0-9A-Za-z]+)*)?$" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "minLength": 1, "maxLength": 64 },
+    "text": { "type": "string", "minLength": 1 },
+    "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "partialDate": { "type": "string", "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$", "description": "Jahr, Jahr-Monat oder voller Tag. Fehlende Genauigkeit wird nie aufgefüllt." },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "epsg": { "type": "string", "pattern": "^EPSG:[0-9]{4,5}$" },
+    "relativePath": { "type": "string", "pattern": "^(?!/)(?!.*(^|/)\\.{1,2}(/|$))[A-Za-z0-9_.\\-/]+$", "maxLength": 200, "description": "Pfad innerhalb des Pakets, nur /, nie absolut, nie mit . oder .. als Ordner." },
+    "position": { "type": "array", "prefixItems": [ { "type": "number" }, { "type": "number" }, { "type": "number" } ], "items": false, "minItems": 3, "description": "[Ost, Nord, Höhe] in Metern relativ zum Paketursprung." },
+    "direction": { "enum": [ "forward", "backward", "both" ], "description": "Bezogen auf die Richtung des Segments von from_node nach to_node." },
+    "travel": { "enum": [ "forward", "backward" ] },
+    "quality": { "type": "integer", "minimum": 1, "maximum": 5, "description": "1 amtlich oder Betreiberplan, 2 eigene Vermessung, 3 aus Luftbild oder Geländemodell abgeleitet, 4 geschätzt oder Gemeinschaftsdaten, 5 Platzhalter." },
+
+    "nodeId": { "type": "string", "pattern": "^nd-[a-z0-9-]+$" },
+    "segmentId": { "type": "string", "pattern": "^sg-[a-z0-9-]+$" },
+    "switchId": { "type": "string", "pattern": "^sw-[a-z0-9-]+$" },
+    "crossingId": { "type": "string", "pattern": "^cx-[a-z0-9-]+$" },
+    "singleTrackId": { "type": "string", "pattern": "^ss-[a-z0-9-]+$" },
+    "stopId": { "type": "string", "pattern": "^hs-[a-z0-9-]+$" },
+    "platformId": { "type": "string", "pattern": "^pf-[a-z0-9-]+$" },
+    "feedingId": { "type": "string", "pattern": "^fd-[a-z0-9-]+$" },
+    "signalId": { "type": "string", "pattern": "^sl-[a-z0-9-]+$" },
+    "detectorId": { "type": "string", "pattern": "^dt-[a-z0-9-]+$" },
+    "controllerId": { "type": "string", "pattern": "^ct-[a-z0-9-]+$" },
+    "serviceId": { "type": "string", "pattern": "^sv-[a-z0-9-]+$" },
+    "lineId": { "type": "string", "pattern": "^ln-[a-z0-9-]+$" },
+    "patternId": { "type": "string", "pattern": "^pt-[a-z0-9-]+$" },
+    "tripId": { "type": "string", "pattern": "^tr-[a-z0-9-]+$" },
+    "courseId": { "type": "string", "pattern": "^co-[a-z0-9-]+$" },
+    "vehicleId": { "type": "string", "pattern": "^vh-[a-z0-9-]+$" },
+    "cabId": { "type": "string", "pattern": "^cb-[a-z0-9-]+$" },
+    "chunkId": { "type": "string", "pattern": "^ch-[0-9]+-[0-9]+$" },
+    "prototypeId": { "type": "string", "pattern": "^pr-[a-z0-9-]+$" },
+    "buildingId": { "type": "string", "pattern": "^bd-[a-z0-9-]+$" },
+    "sourceId": { "type": "string", "pattern": "^src-[a-z0-9-]+$" },
+    "licenseId": { "type": "string", "pattern": "^lic-[a-z0-9-]+$" },
+    "metaId": { "type": "string", "pattern": "^mt-[a-z0-9-]+$" },
+
+    "sourcedNumber": {
+      "type": "object",
+      "description": "Zahl mit Nachweis. value ist null, wenn der Wert unbekannt ist. Raten ist nicht erlaubt.",
+      "required": [ "value", "meta" ],
+      "additionalProperties": false,
+      "properties": { "value": { "type": [ "number", "null" ] }, "meta": { "$ref": "#/$defs/metaId" } }
+    },
+    "sourcedCurve": {
+      "type": "object",
+      "description": "Kennlinie als Stützpunkte [Geschwindigkeit in km/h, Kraft in kN], dazwischen linear.",
+      "required": [ "points", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "points": { "type": "array", "minItems": 2, "items": { "type": "array", "prefixItems": [ { "type": "number", "minimum": 0 }, { "type": "number", "minimum": 0 } ], "items": false, "minItems": 2 } },
+        "meta": { "$ref": "#/$defs/metaId" }
+      }
+    },
+    "span": {
+      "type": "object",
+      "description": "Abschnitt auf einem Segment, gemessen in Metern ab from_node.",
+      "required": [ "segment_id", "from_m", "to_m" ],
+      "additionalProperties": false,
+      "properties": { "segment_id": { "$ref": "#/$defs/segmentId" }, "from_m": { "type": "number", "minimum": 0 }, "to_m": { "type": "number", "exclusiveMinimum": 0 } }
+    }
+  }
+}

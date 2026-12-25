@@ -1,0 +1,74 @@
+class_name TvVehicleState
+extends RefCounted
+## Zustand eines Fahrzeugs nach einem Tick. SI-Einheiten.
+
+var course_id: StringName
+var vehicle_id: StringName
+var front: TvTrackPosition
+## Stellen aller Drehgestelle in der Reihenfolge des Profils, abwechselnd Segmentindex und Meter, passend für
+## TvTrackApi.sample(). Nur das Fahrzeug weiß, über welchen Weichenzweig sein hinterer Teil läuft.
+var bogies: PackedFloat64Array
+## Belegtes Gleis von der Spitze bis zum Schluss, je Abschnitt Segmentindex, von Meter, bis Meter.
+var occupied: PackedFloat64Array
+## Lage aller Wagenkästen und danach aller Drehgestelle in Profilreihenfolge, je FRAME_STRIDE Werte: vorderer Punkt
+## (Ost, Nord, Höhe), hinterer Punkt (Ost, Nord, Höhe) auf Schienenhöhe, Querneigung in Grad (nach rechts geneigt positiv).
+## Beim Kasten sind das seine beiden Enden, beim Drehgestell der vordere und der hintere Radsatz.
+var frames: PackedFloat64Array
+## Geschwindigkeit in Blickrichtung, negativ bei Rückwärtsfahrt.
+var speed_mps := 0.0
+var acceleration_mps2 := 0.0
+var traction_n := 0.0
+## Summe aller Bremskräfte. Die vier Anteile darunter gehören dazu.
+var brake_n := 0.0
+var brake_electric_n := 0.0
+var brake_friction_n := 0.0
+var brake_magnetic_n := 0.0
+var brake_parking_n := 0.0
+var line_voltage_v := 0.0
+var line_current_a := 0.0
+## true, solange eine Tür nicht verriegelt ist.
+var doors_open := false
+var doors_released := false
+## 0 zu bis 1 ganz offen.
+var door_opening := 0.0
+var wheel_slip := false
+## Fahrtrichtung des Umrichters: 1 vorwärts, 0 aus, -1 rückwärts.
+var reverser := 1
+## Haltestellenbremse hält das Fahrzeug, Federspeicher ist eingelegt, Gefahrbremsung läuft.
+var stop_brake := false
+var parking_brake := false
+var emergency_brake := false
+var bell := false
+var sanding := false
+var indicator_left := false
+var indicator_right := false
+var headlight := false
+var wiper := false
+var pantograph := true
+## Gefahrener Weg seit dem Einsetzen, Rückwärtsfahrt zählt zurück. Daraus dreht die Darstellung die Räder.
+var travelled_m := 0.0
+var mass_kg := 0.0
+## Detailstufe der Simulation: 0 voll, 1 vereinfacht, 2 nur Fahrplan.
+var tier := 0
+
+const FRAME_STRIDE := 7
+
+
+## Unabhängige Kopie für einen Snapshot.
+func copy() -> TvVehicleState:
+	var other := TvVehicleState.new()
+	for property: StringName in _fields():
+		other.set(property, get(property))
+	other.front = TvTrackPosition.new(front.segment, front.offset_m, front.facing_forward)
+	return other
+
+
+static var _names: Array[StringName] = []
+
+
+func _fields() -> Array[StringName]:
+	if _names.is_empty():
+		for property in get_property_list():
+			if property.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and property.name != "_names":
+				_names.append(property.name)
+	return _names

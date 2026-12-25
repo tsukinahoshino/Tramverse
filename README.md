@@ -1,2 +1,58 @@
 # Tramverse
-Realistic tram simulator for Android and PC, starting with Brandenburg an der Havel.
+
+Originalgetreuer Straßenbahn-Simulator in Godot 4.8, zuerst für Android, später für Windows. Eine Stadt in einer Epoche ist ein herunterladbares Paket. Der Simulatorkern ändert sich dafür nicht.
+
+Dieser Stand ist Teil 3: ein fahrbarer Prototyp auf dem echten Gleisplan rund um den Hauptbahnhof von Brandenburg an der Havel. Fahrzeugmodell, Fassaden, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Auf einem Android-Gerät lief er noch nicht.
+
+`game/project.godot` in Godot 4.8 öffnen und F5 drücken. Bibliotheken und Stadtpaket liegen bei.
+
+- `docs/prototyp.md`: Starten, Bedienen, was belegt ist, Prüfergebnisse, Grenzen
+- `docs/geoimport.md`: Geodaten einlesen
+- `docs/architektur.md`: Entscheidungen, Formate, Phasenplan
+- `AGENTS.md`: Rollen A bis H und Arbeitsregeln
+- `contracts/`: Schemas, SQL, Kataloge, Budgets
+- `packages-src/brandenburg-havel-current/`: Stadtpaket aus dem Import, nicht von Hand ändern
+- `packages-src/testfeld-synthetic/`: frei erfundenes Testgelände, erzeugt von `generate.py`
+- `vehicles-src/`: Fahrzeuge mit Fahrerstand und Nachweisen, unabhängig von der Stadt
+- `data/brandenburg-havel/`: Rohdaten mit Herkunft und Messung der Gleislage
+
+## Werkzeuge
+
+Gebraucht werden Python ab 3.11 und Godot 4.8.
+
+```sh
+pip install -r tools/requirements.txt
+python tools/tv.py validate packages-src/testfeld-synthetic
+python -m pytest tests
+```
+
+Mit gesetztem `GODOT` baut der Testlauf zusätzlich Pakete, fährt beide Ringe in der Engine und bedient die ganze App ohne Fenster:
+
+```sh
+GODOT=/pfad/zu/godot python -m pytest tests
+```
+
+Paket von Hand bauen. Der private Schlüssel bleibt außerhalb des Repositorys:
+
+```sh
+python tools/tv.py keygen ~/.tramverse-keys
+python tools/tv.py build packages-src/testfeld-synthetic --key ~/.tramverse-keys/private.pem --godot /pfad/zu/godot
+```
+
+## C++-Kern
+
+`tram_core` liest `network.sqlite` und rechnet die Gleisgeometrie. Fertige Bibliotheken für Linux, Windows und Android arm64 liegen in `game/bin`. Neu bauen muss nur, wer den Kern ändert. Gebraucht werden SCons und ein C++-Compiler, für Android dazu das NDK 29.0.14206865, für Windows MinGW-w64.
+
+```sh
+native/fetch_deps.sh
+cd native/tram_core
+scons platform=linux arch=x86_64 target=template_release
+scons platform=android arch=arm64 target=template_release ANDROID_HOME=$ANDROID_HOME ndk_version=29.0.14206865
+scons platform=windows arch=x86_64 target=template_release use_mingw=yes
+```
+
+Alle drei Befehle sind unter Linux erprobt. Gestartet wurden die Linux-Bibliothek und unter Wine die für Windows, die für Android noch nicht.
+
+## Messen
+
+`game/tests/benchmark.tscn` vergleicht GDScript und C++ und misst die Prüfsummen. Für das Referenzgerät als Startszene exportieren, Exportfilter `*.json, *.sqlite`. Die Werte stehen im Bild und im Log.

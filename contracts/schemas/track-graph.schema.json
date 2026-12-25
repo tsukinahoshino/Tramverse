@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tramverse:contracts:1:track-graph",
+  "title": "Tramverse – Gleisgraph",
+  "description": "Knoten, Segmente mit Trassierung, Weichen, Kreuzungen, eingleisige Abschnitte, Haltestellen, Bahnsteige, Geschwindigkeiten und Oberleitung. Lieferant: Agent C.",
+  "type": "object",
+  "required": [ "format", "format_version", "package_id", "gauge_mm", "nodes", "segments", "switches", "crossings", "single_track_sections", "stops", "platforms", "feeding_sections" ],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "tramverse.track-graph" },
+    "format_version": { "$ref": "urn:tramverse:contracts:1:common#/$defs/formatVersion" },
+    "package_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" },
+    "gauge_mm": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourcedNumber" },
+    "nodes": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/node" } },
+    "segments": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/segment" } },
+    "switches": { "type": "array", "items": { "$ref": "#/$defs/switch" } },
+    "crossings": { "type": "array", "items": { "$ref": "#/$defs/crossing" } },
+    "single_track_sections": { "type": "array", "items": { "$ref": "#/$defs/singleTrackSection" } },
+    "stops": { "type": "array", "items": { "$ref": "#/$defs/stop" } },
+    "platforms": { "type": "array", "items": { "$ref": "#/$defs/platform" } },
+    "feeding_sections": { "type": "array", "items": { "$ref": "#/$defs/feedingSection" } }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": [ "id", "kind", "position", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/nodeId" },
+        "kind": { "enum": [ "joint", "switch", "end", "boundary" ], "description": "joint verbindet genau zwei Segmentenden, switch drei oder vier, end und boundary eines." },
+        "position": { "$ref": "urn:tramverse:contracts:1:common#/$defs/position" },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    },
+    "alignmentElement": {
+      "description": "Trassierungselement in Fahrtrichtung from_node nach to_node.",
+      "oneOf": [
+        { "type": "object", "required": [ "kind", "length_m" ], "additionalProperties": false,
+          "properties": { "kind": { "const": "line" }, "length_m": { "type": "number", "exclusiveMinimum": 0 } } },
+        { "type": "object", "required": [ "kind", "length_m", "radius_m", "turn" ], "additionalProperties": false,
+          "properties": { "kind": { "const": "arc" }, "length_m": { "type": "number", "exclusiveMinimum": 0 }, "radius_m": { "type": "number", "exclusiveMinimum": 0 }, "turn": { "enum": [ "left", "right" ] } } },
+        { "type": "object", "required": [ "kind", "length_m", "radius_start_m", "radius_end_m", "turn" ], "additionalProperties": false,
+          "description": "Klothoide. null als Radius bedeutet Gerade an diesem Ende.",
+          "properties": { "kind": { "const": "clothoid" }, "length_m": { "type": "number", "exclusiveMinimum": 0 },
+            "radius_start_m": { "type": [ "number", "null" ], "exclusiveMinimum": 0 }, "radius_end_m": { "type": [ "number", "null" ], "exclusiveMinimum": 0 }, "turn": { "enum": [ "left", "right" ] } } }
+      ]
+    },
+    "segment": {
+      "type": "object",
+      "required": [ "id", "from_node", "to_node", "start_azimuth_deg", "alignment", "gradient", "direction", "track_body", "surface", "status", "speed", "overhead", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/segmentId" },
+        "from_node": { "$ref": "urn:tramverse:contracts:1:common#/$defs/nodeId" },
+        "to_node": { "$ref": "urn:tramverse:contracts:1:common#/$defs/nodeId" },
+        "start_azimuth_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360, "description": "Richtung am from_node im Gitternetz: 0 Nord, 90 Ost, im Uhrzeigersinn." },
+        "alignment": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/alignmentElement" } },
+        "gradient": {
+          "type": "array", "minItems": 1, "description": "Längsneigung in Promille, linear zwischen Anfang und Ende. Muss das Segment lückenlos abdecken.",
+          "items": { "type": "object", "required": [ "from_m", "to_m", "start_permille", "end_permille" ], "additionalProperties": false,
+            "properties": { "from_m": { "type": "number", "minimum": 0 }, "to_m": { "type": "number", "exclusiveMinimum": 0 }, "start_permille": { "type": "number" }, "end_permille": { "type": "number" } } }
+        },
+        "cant": {
+          "type": "array", "description": "Überhöhung in Millimetern, positiv wenn die linke Schiene höher liegt. Ohne Eintrag 0.",
+          "items": { "type": "object", "required": [ "from_m", "to_m", "start_mm", "end_mm" ], "additionalProperties": false,
+            "properties": { "from_m": { "type": "number", "minimum": 0 }, "to_m": { "type": "number", "exclusiveMinimum": 0 }, "start_mm": { "type": "number" }, "end_mm": { "type": "number" } } }
+        },
+        "direction": { "$ref": "urn:tramverse:contracts:1:common#/$defs/direction", "description": "Zugelassene Fahrtrichtung im Regelbetrieb." },
+        "track_body": { "enum": [ "street", "separate", "independent" ], "description": "Straßenbündiger, besonderer oder unabhängiger Bahnkörper." },
+        "surface": { "enum": [ "asphalt", "concrete", "paving", "grass", "ballast", "unknown" ] },
+        "status": { "enum": [ "in_service", "out_of_service", "depot" ], "description": "Zustand am Stichtag der Epoche." },
+        "speed": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "object", "required": [ "from_m", "to_m", "direction", "limit_kmh", "basis", "meta" ], "additionalProperties": false,
+            "properties": {
+              "from_m": { "type": "number", "minimum": 0 }, "to_m": { "type": "number", "exclusiveMinimum": 0 },
+              "direction": { "$ref": "urn:tramverse:contracts:1:common#/$defs/direction" },
+              "limit_kmh": { "type": "number", "exclusiveMinimum": 0, "maximum": 120 },
+              "basis": { "enum": [ "posted", "rule", "road_traffic", "operator", "assumed" ], "description": "posted verlangt ein passendes Geschwindigkeitssignal an dieser Stelle." },
+              "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } } }
+        },
+        "overhead": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "object", "required": [ "from_m", "to_m", "kind", "feeding_section_id", "contact_wire_height_m" ], "additionalProperties": false,
+            "properties": {
+              "from_m": { "type": "number", "minimum": 0 }, "to_m": { "type": "number", "exclusiveMinimum": 0 },
+              "kind": { "enum": [ "trolley_wire", "catenary", "none" ], "description": "Einfachfahrleitung, Kettenfahrleitung oder keine." },
+              "feeding_section_id": { "oneOf": [ { "$ref": "urn:tramverse:contracts:1:common#/$defs/feedingId" }, { "type": "null" } ] },
+              "contact_wire_height_m": { "oneOf": [ { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourcedNumber" }, { "type": "null" } ] } } }
+        },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    },
+    "segmentEnd": {
+      "type": "object", "required": [ "segment_id", "end" ], "additionalProperties": false,
+      "properties": { "segment_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/segmentId" }, "end": { "enum": [ "start", "end" ] } }
+    },
+    "switch": {
+      "type": "object",
+      "required": [ "id", "node_id", "tip", "branches", "drive", "locked", "default_side", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/switchId" },
+        "node_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/nodeId" },
+        "tip": { "$ref": "#/$defs/segmentEnd", "description": "Seite der Weichenspitze." },
+        "branches": {
+          "type": "array", "minItems": 2, "maxItems": 3,
+          "items": { "type": "object", "required": [ "segment_id", "end", "side", "max_speed_kmh" ], "additionalProperties": false,
+            "properties": {
+              "segment_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/segmentId" }, "end": { "enum": [ "start", "end" ] },
+              "side": { "enum": [ "left", "straight", "right" ], "description": "Von der Spitze aus gesehen." },
+              "max_speed_kmh": { "type": "number", "exclusiveMinimum": 0, "maximum": 120 } } }
+        },
+        "drive": { "enum": [ "electric", "spring", "manual", "fixed", "unknown" ] },
+        "locked": { "type": [ "boolean", "null" ], "description": "Verschlossen oder nicht. null heißt unbekannt und zählt als nicht verschlossen." },
+        "default_side": { "enum": [ "left", "straight", "right", null ] },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    },
+    "crossing": {
+      "type": "object",
+      "required": [ "id", "kind", "tracks", "protection", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/crossingId" },
+        "kind": { "enum": [ "tram", "railway", "road", "pedestrian" ], "description": "tram ist eine Gleiskreuzung ohne Verbindung der Gleise." },
+        "tracks": { "type": "array", "minItems": 1, "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/span" }, "description": "Sperrbereich je beteiligtem Straßenbahngleis." },
+        "protection": { "enum": [ "signals", "priority_signs", "barrier", "sight", "none", "unknown" ] },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      },
+      "if": { "properties": { "kind": { "const": "tram" } } }, "then": { "properties": { "tracks": { "minItems": 2 } } }
+    },
+    "singleTrackSection": {
+      "type": "object",
+      "required": [ "id", "segment_ids", "protection", "entries", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/singleTrackId" },
+        "segment_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/segmentId" } },
+        "protection": { "enum": [ "signals", "token", "timetable", "unknown" ] },
+        "entries": {
+          "type": "array", "minItems": 1, "maxItems": 2,
+          "items": { "type": "object", "required": [ "node_id", "signal_id" ], "additionalProperties": false,
+            "properties": { "node_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/nodeId" },
+              "signal_id": { "oneOf": [ { "$ref": "urn:tramverse:contracts:1:common#/$defs/signalId" }, { "type": "null" } ], "description": "null, wenn der Standort nicht belegt ist. Die Simulation sichert den Abschnitt trotzdem." } } }
+        },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    },
+    "stop": {
+      "type": "object",
+      "required": [ "id", "name", "external_ids", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/stopId" },
+        "name": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text", "description": "Name in der Epoche des Pakets." },
+        "external_ids": { "type": "object", "required": [ "dhid", "gtfs" ], "additionalProperties": false,
+          "properties": { "dhid": { "type": [ "string", "null" ] }, "gtfs": { "type": "array", "items": { "type": "string" } } } },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    },
+    "platform": {
+      "type": "object",
+      "required": [ "id", "stop_id", "label", "spans", "side", "travel", "usable_length_m", "height_mm", "stop_point", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/platformId" },
+        "stop_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/stopId" },
+        "label": { "type": [ "string", "null" ] },
+        "spans": { "type": "array", "minItems": 1, "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/span" } },
+        "side": { "enum": [ "left", "right" ], "description": "Lage zum Gleis in Segmentrichtung." },
+        "travel": { "$ref": "urn:tramverse:contracts:1:common#/$defs/direction" },
+        "usable_length_m": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourcedNumber" },
+        "height_mm": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourcedNumber", "description": "Höhe der Bahnsteigkante über Schienenoberkante." },
+        "stop_point": { "type": "object", "required": [ "segment_id", "at_m" ], "additionalProperties": false,
+          "properties": { "segment_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/segmentId" }, "at_m": { "type": "number", "minimum": 0 } }, "description": "Halteplatz der Zugspitze." },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    },
+    "feedingSection": {
+      "type": "object",
+      "required": [ "id", "nominal_voltage_v", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/feedingId" },
+        "nominal_voltage_v": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourcedNumber" },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+ "format": "tramverse.package-source",
+ "format_version": "1.1.0",
+ "package_id": "brandenburg-havel-current",
+ "version": "0.1.0",
+ "channel": "dev",
+ "title": "Brandenburg an der Havel – Hauptbahnhof und Ring (Prototyp)",
+ "city": {
+  "slug": "brandenburg-havel",
+  "name": "Brandenburg an der Havel",
+  "country": "DE",
+  "state": "DE-BB",
+  "fictional": false
+ },
+ "epoch": {
+  "slug": "current",
+  "label": "heute",
+  "valid_from": "2026-01-01",
+  "valid_to": "2026-12-31",
+  "reference_date": "2026-12-25",
+  "rulebook_id": "de-bostrab-1987"
+ },
+ "spatial": {
+  "crs_horizontal": "EPSG:25833",
+  "crs_vertical": "EPSG:7837",
+  "origin": {
+   "easting_m": 334000,
+   "northing_m": 5809000,
+   "height_m": 30.0
+  },
+  "extent": {
+   "min_e": -500,
+   "min_n": -1000,
+   "min_h": 0,
+   "max_e": 750,
+   "max_n": 750,
+   "max_h": 12
+  }
+ },
+ "compatibility": {
+  "contract": "1.1.0",
+  "app_min": "0.1.0",
+  "app_max_exclusive": null,
+  "godot": "4.8"
+ }
+}

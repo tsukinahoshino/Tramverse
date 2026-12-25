@@ -1,0 +1,352 @@
+extends RefCounted
+## Längsdynamik eines Fahrzeugs: Zugkraft, Bremsen, Haftung je Drehgestell, Neigung, Bogen- und Laufwiderstand.
+##
+## Alle Kräfte wirken am Radumfang und zählen in Blickrichtung positiv. Gerechnet wird mit dem Fahrzeug als einem Massenpunkt,
+## Neigung, Bogen und Haftung aber je Drehgestell an seiner eigenen Stelle. Kennlinien und Massen kommen aus dem Profil.
+## Was dort fehlt, ersetzen die Annahmen in DEFAULTS.
+
+const GRAVITY := 9.81
+const STANDSTILL_MPS := 0.05
+const DEFAULTS := {"service_deceleration_mps2": 1.2, "emergency_wheel_deceleration_mps2": 1.9, "jerk_mps3": 1.2, "door_release_max_kmh": 3.0}
+## Haftbeiwert trocken nach Curtius und Kniffler. Die Abschläge für Regen und Schnee und die Wirkung des Sands sind Annahmen.
+const RAIL_FACTOR := {&"dry": 1.0, &"rain": 0.62, &"snow": 0.40}
+const SAND_GAIN := 0.45
+## Auch die Magnetschienenbremse greift auf nassem und verschneitem Kopf schlechter. Annahme.
+const MAGNET_FACTOR := {&"dry": 1.0, &"rain": 0.85, &"snow": 0.70}
+## Gleitende Räder übertragen weniger: Anteil bei großem Schlupf und Schlupf, bei dem die Hälfte des Abfalls erreicht ist.
+const SLIDING_SHARE := 0.62
+const SLIDING_MPS := 1.4
+## Gleit- und Schleuderschutz: nimmt Kraft weg, solange die Räder gleiten, und gibt sie danach langsam wieder frei. Annahmen.
+const GUARD_FALL_PER_S := 3.5
+const GUARD_RISE_PER_S := 0.6
+const GUARD_MIN := 0.25
+const INTERNAL_OHM := 0.055
+const DRIVE_EFFICIENCY := 0.88
+const DOOR_MOVE_S := 1.6
+const DOOR_WARNING_S := 1.2
+
+var mass_kg: float
+var speed := 0.0
+var acceleration := 0.0
+var travelled := 0.0
+var load_share := 0.0
+var rail := &"dry"
+
+var traction := 0.0
+var electric := 0.0
+var friction := 0.0
+var magnetic := 0.0
+var parking := 0.0
+var slipping := false
+var stop_brake := true
+var parking_engaged := false
+var emergency := false
+var reverser := 1
+var sanding := false
+var line_voltage := 0.0
+var line_current := 0.0
+var doors_released := false
+var door_opening := 0.0
+
+var _empty_kg: float
+var _max_kg: float
+var _rotating: float
+var _top_kmh := 80.0
+var _limits := {}
+var _effort: PackedVector2Array
+var _curves := {}
+var _response := {}
+var _share := PackedFloat64Array()
+var _powered := PackedByteArray()
+var _powered_share := 0.0
+var _resistance: PackedFloat64Array
+var _auxiliary_w: float
+var _nominal_v := 600.0
+## Geforderte Zugkraft und Bremskraft nach Ruckbegrenzung, vor der Haftung.
+var _asked_traction := 0.0
+var _asked_brake := 0.0
+## Je Drehgestell: Zugkraft, elektrische und mechanische Bremskraft, Radgeschwindigkeit, Schutzfaktor, gleitet.
+var _pull := PackedFloat64Array()
+var _brake_e := PackedFloat64Array()
+var _brake_f := PackedFloat64Array()
+var _wheel := PackedFloat64Array()
+var _guard := PackedFloat64Array()
+var _slides := PackedByteArray()
+var _door_timer := 0.0
+var _closing := false
+var _release_seen := false
+var _close_seen := false
+
+
+func _init(profile: Dictionary, nominal_voltage_v: float) -> void:
+	_empty_kg = profile.mass_empty_kg.value
+	_max_kg = profile.mass_max_kg.value
+	_rotating = profile.rotating_mass_factor.value
+	_top_kmh = profile.max_speed_kmh.value
+	if nominal_voltage_v > 0.0:
+		_nominal_v = nominal_voltage_v
+	line_voltage = _nominal_v
+	for key: String in DEFAULTS:
+		var given: Variant = profile.get("brake_control", {}).get(key, {}).get("value")
+		_limits[key] = given if given != null else DEFAULTS[key]
+	_effort = _curve(profile.traction.effort)
+	for brake: Dictionary in profile.brakes:
+		_curves[brake.kind] = _curve(brake.effort)
+		_response[brake.kind] = maxf(brake.response_s.value if brake.response_s.value != null else 0.5, 0.05)
+	for bogie: Dictionary in profile.bogies:
+		_share.append(bogie.load_share)
+		_powered.append(int(bogie.powered))
+		if bogie.powered:
+			_powered_share += bogie.load_share
+	for list: PackedFloat64Array in [_pull, _brake_e, _brake_f, _wheel, _guard]:
+		list.resize(_share.size())
+	_guard.fill(1.0)
+	_slides.resize(_share.size())
+	var r: Dictionary = profile.resistance
+	_resistance = [r.a_n.value, r.b_n_per_kmh.value, r.c_n_per_kmh2.value, r.curve_n_m_per_kg.value]
+	_auxiliary_w = (profile.traction.auxiliary_kw.value if profile.traction.auxiliary_kw.value != null else 20.0) * 1000.0
+	set_load(0.0)
+	# Abgestellt mit eingelegter Haltestellenbremse.
+	if _curves.has("friction"):
+		for i in _share.size():
+			_brake_f[i] = _curves["friction"][0].y * _share[i]
+
+
+## Kennlinie in km/h und N.
+static func _curve(source: Dictionary) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for point: Array in source.points:
+		out.append(Vector2(point[0], point[1] * 1000.0))
+	return out
+
+
+static func _at(curve: PackedVector2Array, kmh: float) -> float:
+	for i in range(1, curve.size()):
+		if kmh <= curve[i].x:
+			return lerpf(curve[i - 1].y, curve[i].y, (kmh - curve[i - 1].x) / (curve[i].x - curve[i - 1].x))
+	return curve[-1].y
+
+
+static func _peak(curve: PackedVector2Array) -> float:
+	var out := 0.0
+	for point in curve:
+		out = maxf(out, point.y)
+	return out
+
+
+## Setzt das Fahrzeug mit gelösten Bremsen in Bewegung, für Messfahrten.
+func start_rolling(speed_mps: float) -> void:
+	speed = speed_mps
+	stop_brake = false
+	_brake_f.fill(0.0)
+
+
+func set_load(share: float) -> void:
+	load_share = clampf(share, 0.0, 1.0)
+	mass_kg = lerpf(_empty_kg, _max_kg, load_share)
+
+
+## Träge Masse: Die Fahrgäste drehen sich nicht mit.
+func inertia_kg() -> float:
+	return mass_kg + _empty_kg * (_rotating - 1.0)
+
+
+static func adhesion(speed_mps: float, condition: StringName, with_sand: bool) -> float:
+	var dry := 0.161 + 7.5 / (absf(speed_mps) * 3.6 + 44.0)
+	var here: float = dry * RAIL_FACTOR.get(condition, 1.0)
+	return lerpf(here, dry, SAND_GAIN) if with_sand else here
+
+
+func doors_locked() -> bool:
+	return door_opening <= 0.0 and not doors_released
+
+
+## Ein Schritt. grade: Steigung in Blickrichtung je Drehgestell (1 = 45 Grad), curvature: Betrag der Krümmung je Drehgestell in 1/m.
+## Gibt den gefahrenen Weg in Blickrichtung zurück.
+func step(command: TvDriveCommand, grade: PackedFloat64Array, curvature: PackedFloat64Array, delta: float) -> float:
+	var kmh := absf(speed) * 3.6
+	var standing := absf(speed) < STANDSTILL_MPS
+	_doors(command, kmh, delta)
+	if standing:
+		reverser = command.reverser
+	var weight := mass_kg * GRAVITY
+	var inertia := inertia_kg()
+	var gravity := 0.0
+	var bend := 0.0
+	for i in _share.size():
+		gravity -= weight * _share[i] * grade[i] / sqrt(1.0 + grade[i] * grade[i])
+		bend += mass_kg * _share[i] * curvature[i] * _resistance[3]
+	var drag := _resistance[0] + _resistance[1] * kmh + _resistance[2] * kmh * kmh + bend
+
+	# Sollwerte. Eine Gefahrbremsung löst sich erst im Stand und mit zurückgenommenem Befehl.
+	emergency = command.emergency_brake or not command.deadman or emergency and not standing
+	parking_engaged = command.parking_brake or standing and (command.reverser == 0 or not command.pantograph)
+	sanding = command.sanding or emergency and not standing
+	var may_pull := doors_locked() and not emergency and not parking_engaged and command.pantograph and reverser != 0 and command.reverser == reverser
+	var jerk: float = _limits["jerk_mps3"] * inertia * delta
+	# Bei Höchstgeschwindigkeit regelt der Umrichter ab.
+	var wanted_pull := command.drive * _at(_effort, kmh) * clampf((_top_kmh - kmh) / 2.0, 0.0, 1.0) if may_pull and command.brake <= 0.0 else 0.0
+	_asked_traction = move_toward(_asked_traction, wanted_pull, jerk if wanted_pull > _asked_traction else jerk * 3.0)
+	if emergency:
+		_asked_brake = _limits["emergency_wheel_deceleration_mps2"] * inertia
+	else:
+		_asked_brake = move_toward(_asked_brake, command.brake * _limits["service_deceleration_mps2"] * inertia, jerk * (1.0 if command.brake > 0.0 else 3.0))
+
+	# Haltestellenbremse: legt sich im Stand ein und löst erst, wenn die Zugkraft das Fahrzeug am Hang hält.
+	if standing and _asked_traction <= 0.0:
+		stop_brake = true
+	elif _asked_traction > 0.0 and _asked_traction + gravity * reverser >= 0.0:
+		stop_brake = false
+
+	_wheels(command, kmh, weight, inertia, standing, delta)
+	magnetic = move_toward(magnetic, _at(_curves["magnetic_track"], kmh) * MAGNET_FACTOR.get(rail, 1.0) if emergency and _curves.has("magnetic_track") else 0.0,
+		_peak(_curves["magnetic_track"]) / _response["magnetic_track"] * delta) if _curves.has("magnetic_track") else 0.0
+
+	# Bewegungsgleichung. Bremsen und Widerstände wirken der Bewegung entgegen, im Stand nur bis zur Höhe der treibenden Kraft.
+	var driving := traction + gravity
+	var holding := electric + friction + parking + magnetic + drag
+	var before := speed
+	var force := 0.0
+	if before == 0.0:
+		force = 0.0 if absf(driving) <= holding else driving - signf(driving) * holding
+	else:
+		force = driving - signf(before) * holding
+	speed = before + force / inertia * delta
+	if before != 0.0 and signf(speed) != signf(before):
+		speed = 0.0
+	acceleration = (speed - before) / delta
+	var way := (before + speed) / 2.0 * delta
+	travelled += way
+	_power(command, delta)
+	return way
+
+
+## Verteilt die Sollkräfte auf die Drehgestelle und begrenzt sie durch die Haftung.
+func _wheels(command: TvDriveCommand, kmh: float, weight: float, inertia: float, standing: bool, delta: float) -> void:
+	var grip := adhesion(speed, rail, sanding)
+	var electric_peak := _peak(_curves["electrodynamic"]) if _curves.has("electrodynamic") else 0.0
+	var friction_peak := _peak(_curves["friction"]) if _curves.has("friction") else 0.0
+	var electric_max := _at(_curves["electrodynamic"], kmh) if electric_peak > 0.0 and command.pantograph else 0.0
+	var friction_max := _at(_curves["friction"], kmh) if friction_peak > 0.0 else 0.0
+	var spring_max := _at(_curves["spring_applied"], kmh) if _curves.has("spring_applied") else 0.0
+	var spring_rate: float = _peak(_curves["spring_applied"]) / _response["spring_applied"] * delta if _curves.has("spring_applied") else 0.0
+	parking = move_toward(parking, spring_max if parking_engaged else 0.0, spring_rate)
+	var sum_pull := 0.0
+	var sum_electric := 0.0
+	var sum_friction := 0.0
+	slipping = false
+	for i in _share.size():
+		var normal := weight * _share[i]
+		var limit := grip * normal
+		var guard := _guard[i]
+		var pull := _asked_traction * _share[i] / _powered_share * reverser if _powered[i] == 1 else 0.0
+		# Alle Drehgestelle bremsen im Verhältnis ihrer Last. Die elektrische Bremse geht vor, die Scheibenbremse füllt auf.
+		var share := _asked_brake * _share[i] * guard
+		var electric_i := minf(share, electric_max * _share[i] / _powered_share) if _powered[i] == 1 else 0.0
+		if electric_peak > 0.0 and _powered[i] == 1:
+			_brake_e[i] = move_toward(_brake_e[i], electric_i, electric_peak * _share[i] / _powered_share / _response["electrodynamic"] * delta)
+			_brake_e[i] = minf(_brake_e[i], electric_max * _share[i] / _powered_share)
+		var friction_i := clampf(share - _brake_e[i], 0.0, friction_max * _share[i])
+		if stop_brake:
+			friction_i = friction_max * _share[i]
+		if friction_peak > 0.0:
+			_brake_f[i] = move_toward(_brake_f[i], friction_i, friction_peak * _share[i] / _response["friction"] * delta)
+		_pull[i] = pull * guard
+		var braking := _brake_e[i] + _brake_f[i] + parking * _share[i]
+		var direction := signf(speed)
+		var asked := _pull[i] - direction * braking
+		var factor := 1.0
+		if standing:
+			# Im Stand gibt es kein Gleiten beim Bremsen, wohl aber durchdrehende Räder beim Anfahren.
+			_slides[i] = int(absf(_pull[i]) > limit)
+			_wheel[i] = speed
+			factor = minf(1.0, limit / maxf(absf(_pull[i]) if absf(_pull[i]) > braking else braking, 1.0))
+		else:
+			if _slides[i] == 0 and absf(asked) > limit:
+				_slides[i] = 1
+				_wheel[i] = speed
+			if _slides[i] == 1:
+				var slip := _wheel[i] - speed
+				var way := signf(slip) if absf(slip) > 0.02 else signf(asked)
+				var sliding := limit * (SLIDING_SHARE + (1.0 - SLIDING_SHARE) / (1.0 + absf(slip) / SLIDING_MPS))
+				var inertia_wheel := maxf(_empty_kg * (_rotating - 1.0) * _share[i], 200.0)
+				var next := _wheel[i] + (asked - way * sliding) / inertia_wheel * delta
+				if direction != 0.0 and next * direction < 0.0 and way * direction < 0.0:
+					next = 0.0       # blockiertes Rad dreht nicht rückwärts
+				if signf(next - speed) != way or absf(asked) < sliding * 0.98 and absf(next - speed) < 0.05:
+					_slides[i] = 0
+					_wheel[i] = speed
+				else:
+					_wheel[i] = next
+				# Solange die Räder gleiten, überträgt der Kontakt die Gleitreibung, egal wie viel gerade gefordert ist.
+				factor = minf(3.0, sliding / maxf(absf(asked), 1.0))
+			else:
+				_wheel[i] = speed
+		_guard[i] = clampf(guard - GUARD_FALL_PER_S * delta, GUARD_MIN, 1.0) if _slides[i] == 1 else minf(1.0, guard + GUARD_RISE_PER_S * delta)
+		slipping = slipping or _slides[i] == 1
+		sum_pull += _pull[i] * factor
+		sum_electric += _brake_e[i] * factor
+		sum_friction += _brake_f[i] * factor
+	traction = sum_pull
+	electric = sum_electric
+	friction = sum_friction
+
+
+func _doors(command: TvDriveCommand, kmh: float, delta: float) -> void:
+	var release := command.doors_release and not _release_seen
+	var close := command.doors_close and not _close_seen
+	_release_seen = command.doors_release
+	_close_seen = command.doors_close
+	if release and kmh <= _limits["door_release_max_kmh"]:
+		doors_released = true
+		_closing = false
+	if close and doors_released and not _closing:
+		_closing = true
+		_door_timer = DOOR_WARNING_S
+	if doors_released and not _closing and absf(speed) < STANDSTILL_MPS:
+		door_opening = minf(1.0, door_opening + delta / DOOR_MOVE_S)
+	elif _closing:
+		_door_timer -= delta
+		if _door_timer <= 0.0:
+			door_opening = maxf(0.0, door_opening - delta / DOOR_MOVE_S)
+			if door_opening <= 0.0:
+				doors_released = false
+				_closing = false
+
+
+## Fahrdrahtspannung mit Spannungsabfall. Beim Bremsen fließt Strom zurück.
+func _power(command: TvDriveCommand, _delta: float) -> void:
+	if not command.pantograph:
+		line_voltage = 0.0
+		line_current = 0.0
+		return
+	var mechanical := traction * speed
+	var power := _auxiliary_w + (mechanical / DRIVE_EFFICIENCY if mechanical > 0.0 else 0.0) - electric * absf(speed) * DRIVE_EFFICIENCY
+	# U = U0 - R I und P = U I
+	var root := maxf(_nominal_v * _nominal_v - 4.0 * INTERNAL_OHM * power, 0.0)
+	line_voltage = minf((_nominal_v + sqrt(root)) / 2.0, _nominal_v * 1.2)
+	line_current = power / maxf(line_voltage, 1.0)
+
+
+func save() -> Dictionary:
+	return {"speed": speed, "travelled": travelled, "load": load_share, "reverser": reverser, "stop_brake": stop_brake, "emergency": emergency,
+		"doors_released": doors_released, "door_opening": door_opening, "traction": _asked_traction, "brake": _asked_brake,
+		"brake_e": Array(_brake_e), "brake_f": Array(_brake_f), "parking": parking, "magnetic": magnetic, "guard": Array(_guard)}
+
+
+func restore(state: Dictionary) -> void:
+	speed = state.speed
+	travelled = state.travelled
+	set_load(state.load)
+	reverser = int(state.reverser)
+	stop_brake = state.stop_brake
+	emergency = state.emergency
+	doors_released = state.doors_released
+	door_opening = state.door_opening
+	_asked_traction = state.traction
+	_asked_brake = state.brake
+	_brake_e = PackedFloat64Array(state.brake_e)
+	_brake_f = PackedFloat64Array(state.brake_f)
+	parking = state.parking
+	magnetic = state.magnetic
+	_guard = PackedFloat64Array(state.guard)

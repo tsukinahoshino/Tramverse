@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tramverse:contracts:1:package-source",
+  "title": "Tramverse – Paketquelle",
+  "description": "package.json im Quellordner. Der Paketbau ergänzt Dateien, Größen, Quellenvermerke und Baudaten zum Manifest.",
+  "type": "object",
+  "required": [ "format", "format_version", "package_id", "version", "channel", "title", "city", "epoch", "spatial", "compatibility" ],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "tramverse.package-source" },
+    "format_version": { "$ref": "urn:tramverse:contracts:1:common#/$defs/formatVersion" },
+    "package_id": { "$ref": "urn:tramverse:contracts:1:package-manifest#/properties/package_id" },
+    "version": { "$ref": "urn:tramverse:contracts:1:package-manifest#/properties/version" },
+    "channel": { "$ref": "urn:tramverse:contracts:1:package-manifest#/properties/channel" },
+    "title": { "$ref": "urn:tramverse:contracts:1:package-manifest#/properties/title" },
+    "city": { "$ref": "urn:tramverse:contracts:1:package-manifest#/properties/city" },
+    "epoch": { "$ref": "urn:tramverse:contracts:1:package-manifest#/properties/epoch" },
+    "spatial": { "$ref": "urn:tramverse:contracts:1:package-manifest#/properties/spatial" },
+    "compatibility": { "$ref": "urn:tramverse:contracts:1:package-manifest#/properties/compatibility" }
+  }
+}

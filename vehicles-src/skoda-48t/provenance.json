@@ -1,0 +1,139 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "fahrzeugvorlage",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-skoda-presse",
+   "kind": "web",
+   "title": "Verkehrsbetriebe Brandenburg an der Havel bestellen vier weitere Straßenbahnen",
+   "publisher": "Škoda Group",
+   "reference": "https://www.skodagroup.com/de/press-release/verkehrsbetriebe-brandenburg-an-der-havel-bestellen-vier-weitere-strassenbahnen-bei-skoda-group",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-25",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-fcb",
+   "kind": "web",
+   "title": "Škoda ForCity Plus FCB",
+   "publisher": "Wikipedia (Gemeinschaftsprojekt)",
+   "reference": "https://de.wikipedia.org/wiki/%C5%A0koda_ForCity_Plus_FCB",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-25",
+   "crs": null
+  },
+  {
+   "id": "src-svf-46t",
+   "kind": "operator_document",
+   "title": "Zahlen und Fakten, Fahrzeugdaten der Schwesterbauart 46T",
+   "publisher": "Stadtverkehrsgesellschaft mbH Frankfurt (Oder)",
+   "reference": "https://svf-ffo.de/unternehmen/zahlen-und-fakten/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-25",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-48t-hersteller",
+   "source_ids": [
+    "src-skoda-presse"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Angaben des Herstellers. Die Leermasse nennt eine andere Quelle mit 37,9 t, die Schwesterbauart 46T mit 37,6 t."
+  },
+  {
+   "id": "mt-48t-fcb",
+   "source_ids": [
+    "src-wiki-fcb"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Gelenkabstände, Drehgestelle und Türbreiten aus einem Lexikonartikel, dessen Belege nicht einzeln geprüft sind."
+  },
+  {
+   "id": "mt-48t-schwestertyp",
+   "source_ids": [
+    "src-svf-46t"
+   ],
+   "evidence": "derived",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Wert der Schwesterbauart 46T in Frankfurt (Oder), für den 48T nicht belegt."
+  },
+  {
+   "id": "mt-48t-abgeleitet",
+   "source_ids": [
+    "src-skoda-presse",
+    "src-wiki-fcb"
+   ],
+   "evidence": "derived",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Aus belegten Maßen gerechnet: Überhang aus Gesamtlänge und Drehzapfenabständen, größte Masse mit 75 kg je Fahrgast, Achslasten bei gleichmäßig verteilter Masse."
+  },
+  {
+   "id": "mt-48t-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe. Kennlinien so gewählt, dass die Bremswege der BOStrab Anlage 2 eingehalten werden."
+  },
+  {
+   "id": "mt-48t-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

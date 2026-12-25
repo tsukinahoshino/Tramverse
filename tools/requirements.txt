@@ -1,0 +1,15 @@
+jsonschema>=4.26
+referencing>=0.37
+cryptography>=50
+numpy>=2.0
+scipy>=1.13
+pyproj>=3.6
+lxml>=5
+tifffile>=2024.1
+imagecodecs>=2024.1
+mapbox_earcut>=1.0
+pillow>=10
+pytest>=8
+# Nur für die Hilfsskripte (Gebäude nachzeichnen, Gleislage messen, App-Symbol zeichnen):
+# opencv-python-headless>=4.10
+# cairocffi>=1.7

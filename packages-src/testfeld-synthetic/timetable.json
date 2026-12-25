@@ -1,0 +1,272 @@
+{
+ "format": "tramverse.timetable",
+ "format_version": "1.1.0",
+ "package_id": "testfeld-synthetic",
+ "timezone": "Europe/Berlin",
+ "services": [
+  {
+   "id": "sv-taeglich",
+   "label": "täglich",
+   "weekdays": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "valid_from": "2026-01-01",
+   "valid_to": "2026-12-31",
+   "added": [],
+   "removed": [],
+   "meta": "mt-testfeld"
+  }
+ ],
+ "lines": [
+  {
+   "id": "ln-t",
+   "number": "T",
+   "meta": "mt-testfeld"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "pt-ost",
+   "line_id": "ln-t",
+   "destination": "Testschleife Ost",
+   "platform_ids": [
+    "pf-west",
+    "pf-mitte-o",
+    "pf-quer-o",
+    "pf-ost"
+   ],
+   "route": [
+    {
+     "segment_id": "sg-s-1",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-s-2",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-e-1",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-e-2",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-loop-ost-1",
+     "travel": "forward"
+    }
+   ],
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "pt-west",
+   "line_id": "ln-t",
+   "destination": "Testschleife West",
+   "platform_ids": [
+    "pf-ost",
+    "pf-quer-w",
+    "pf-mitte-w",
+    "pf-west"
+   ],
+   "route": [
+    {
+     "segment_id": "sg-loop-ost-1",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-loop-ost-2",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-e-2",
+     "travel": "backward"
+    },
+    {
+     "segment_id": "sg-e-1",
+     "travel": "backward"
+    },
+    {
+     "segment_id": "sg-n-0",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-n-1",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-n-2",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-loop-west",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-s-1",
+     "travel": "forward"
+    }
+   ],
+   "meta": "mt-testfeld"
+  }
+ ],
+ "trips": [
+  {
+   "id": "tr-1",
+   "pattern_id": "pt-ost",
+   "service_id": "sv-taeglich",
+   "calls": [
+    [
+     18000,
+     18000
+    ],
+    [
+     18045,
+     18065
+    ],
+    [
+     18125,
+     18145
+    ],
+    [
+     18220,
+     18220
+    ]
+   ],
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "tr-2",
+   "pattern_id": "pt-west",
+   "service_id": "sv-taeglich",
+   "calls": [
+    [
+     18300,
+     18300
+    ],
+    [
+     18375,
+     18395
+    ],
+    [
+     18465,
+     18485
+    ],
+    [
+     18600,
+     18600
+    ]
+   ],
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "tr-3",
+   "pattern_id": "pt-ost",
+   "service_id": "sv-taeglich",
+   "calls": [
+    [
+     18660,
+     18660
+    ],
+    [
+     18705,
+     18725
+    ],
+    [
+     18785,
+     18805
+    ],
+    [
+     18880,
+     18880
+    ]
+   ],
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "tr-4",
+   "pattern_id": "pt-ost",
+   "service_id": "sv-taeglich",
+   "calls": [
+    [
+     18360,
+     18360
+    ],
+    [
+     18405,
+     18425
+    ],
+    [
+     18485,
+     18505
+    ],
+    [
+     18580,
+     18580
+    ]
+   ],
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "tr-5",
+   "pattern_id": "pt-west",
+   "service_id": "sv-taeglich",
+   "calls": [
+    [
+     18660,
+     18660
+    ],
+    [
+     18735,
+     18755
+    ],
+    [
+     18825,
+     18845
+    ],
+    [
+     18960,
+     18960
+    ]
+   ],
+   "meta": "mt-testfeld"
+  }
+ ],
+ "courses": [
+  {
+   "id": "co-1",
+   "number": "1",
+   "service_id": "sv-taeglich",
+   "trip_ids": [
+    "tr-1",
+    "tr-2",
+    "tr-3"
+   ],
+   "vehicle_ids": [
+    "vh-testbahn"
+   ],
+   "claim": "assumed",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "co-2",
+   "number": "2",
+   "service_id": "sv-taeglich",
+   "trip_ids": [
+    "tr-4",
+    "tr-5"
+   ],
+   "vehicle_ids": [
+    "vh-testbahn"
+   ],
+   "claim": "assumed",
+   "meta": "mt-testfeld"
+  }
+ ]
+}

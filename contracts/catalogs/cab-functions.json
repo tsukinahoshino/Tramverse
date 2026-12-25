@@ -1,0 +1,27 @@
+{
+  "format": "tramverse.cab-functions",
+  "format_version": "1.0.0",
+  "note": "Einheitliche Funktionen der Fahrerstände. Die Wirkung legt TvDriveCommand.apply() in game/contracts fest. Ein Fahrerstand braucht drive-brake oder drive und brake, dazu bell. Alles andere hängt vom Fahrzeug ab.",
+  "functions": [
+    { "id": "drive-brake", "kind": "axis", "range": [-1, 1], "label": "Fahr- und Bremshebel" },
+    { "id": "drive", "kind": "axis", "range": [0, 1], "label": "Fahren" },
+    { "id": "brake", "kind": "axis", "range": [0, 1], "label": "Bremsen" },
+    { "id": "emergency-brake", "kind": "trigger", "range": [0, 1], "label": "Notbremse" },
+    { "id": "parking-brake", "kind": "toggle", "range": [0, 1], "label": "Feststellbremse" },
+    { "id": "deadman", "kind": "hold", "range": [0, 1], "label": "Sicherheitsfahrschaltung" },
+    { "id": "reverser", "kind": "select", "range": [-1, 1], "label": "Fahrtrichtungsschalter" },
+    { "id": "bell", "kind": "hold", "range": [0, 1], "label": "Glocke" },
+    { "id": "sanding", "kind": "hold", "range": [0, 1], "label": "Sanden" },
+    { "id": "doors-release", "kind": "trigger", "range": [0, 1], "label": "Türen freigeben" },
+    { "id": "doors-close", "kind": "trigger", "range": [0, 1], "label": "Türen schließen" },
+    { "id": "indicator-left", "kind": "toggle", "range": [0, 1], "label": "Blinker links" },
+    { "id": "indicator-right", "kind": "toggle", "range": [0, 1], "label": "Blinker rechts" },
+    { "id": "hazard", "kind": "toggle", "range": [0, 1], "label": "Warnblinker" },
+    { "id": "switch-left", "kind": "trigger", "range": [0, 1], "label": "Weiche nach links" },
+    { "id": "switch-straight", "kind": "trigger", "range": [0, 1], "label": "Weiche geradeaus" },
+    { "id": "switch-right", "kind": "trigger", "range": [0, 1], "label": "Weiche nach rechts" },
+    { "id": "pantograph", "kind": "toggle", "range": [0, 1], "label": "Stromabnehmer" },
+    { "id": "headlight", "kind": "toggle", "range": [0, 1], "label": "Fahrlicht" },
+    { "id": "wiper", "kind": "toggle", "range": [0, 1], "label": "Scheibenwischer" }
+  ]
+}

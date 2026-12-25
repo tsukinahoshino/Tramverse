@@ -1,0 +1,377 @@
+{
+ "format": "tramverse.cab",
+ "format_version": "1.1.0",
+ "id": "cb-testbahn-a",
+ "vehicle_id": "vh-testbahn",
+ "scene": "vehicles/vh-testbahn/cab.scn",
+ "eye": {
+  "position_m": [
+   1.3,
+   0.0,
+   2.1
+  ],
+  "yaw_limit_deg": 110,
+  "pitch_limit_deg": 45
+ },
+ "controls": [
+  {
+   "id": "fahrhebel",
+   "function": "drive-brake",
+   "element": "lever",
+   "node": "Desk/fahrhebel",
+   "motion": {
+    "kind": "rotate",
+    "axis": "x",
+    "min": -40,
+    "max": 40
+   },
+   "positions": [
+    {
+     "value": -1,
+     "label": "B4"
+    },
+    {
+     "value": -0.5,
+     "label": "B2"
+    },
+    {
+     "value": 0,
+     "label": "0"
+    },
+    {
+     "value": 0.5,
+     "label": "F2"
+    },
+    {
+     "value": 1,
+     "label": "F4"
+    }
+   ],
+   "returns_to": null,
+   "mapping": [
+    [
+     -1,
+     -1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "slider_vertical",
+    "zone": "left",
+    "order": 0
+   },
+   "keys": {
+    "increase": "W",
+    "decrease": "S"
+   },
+   "meta": "mt-testbahn"
+  },
+  {
+   "id": "notbremse",
+   "function": "emergency-brake",
+   "element": "button",
+   "node": "Desk/notbremse",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "button",
+    "zone": "left",
+    "order": 1
+   },
+   "keys": {
+    "press": "Backspace"
+   },
+   "meta": "mt-testbahn"
+  },
+  {
+   "id": "glocke",
+   "function": "bell",
+   "element": "button",
+   "node": "Desk/glocke",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "hold_button",
+    "zone": "right",
+    "order": 0
+   },
+   "keys": {
+    "press": "Space"
+   },
+   "meta": "mt-testbahn"
+  },
+  {
+   "id": "tuer-frei",
+   "function": "doors-release",
+   "element": "button",
+   "node": "Desk/tuer-frei",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "button",
+    "zone": "right",
+    "order": 1
+   },
+   "keys": {
+    "press": "F"
+   },
+   "meta": "mt-testbahn"
+  },
+  {
+   "id": "tuer-zu",
+   "function": "doors-close",
+   "element": "button",
+   "node": "Desk/tuer-zu",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "button",
+    "zone": "right",
+    "order": 2
+   },
+   "keys": {
+    "press": "G"
+   },
+   "meta": "mt-testbahn"
+  },
+  {
+   "id": "blinker-l",
+   "function": "indicator-left",
+   "element": "button",
+   "node": "Desk/blinker-l",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "bottom",
+    "order": 0
+   },
+   "keys": {
+    "press": "Q"
+   },
+   "meta": "mt-testbahn"
+  },
+  {
+   "id": "blinker-r",
+   "function": "indicator-right",
+   "element": "button",
+   "node": "Desk/blinker-r",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "bottom",
+    "order": 1
+   },
+   "keys": {
+    "press": "E"
+   },
+   "meta": "mt-testbahn"
+  },
+  {
+   "id": "weiche-g",
+   "function": "switch-straight",
+   "element": "button",
+   "node": "Desk/weiche-g",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "button",
+    "zone": "bottom",
+    "order": 2
+   },
+   "keys": {
+    "press": "Up"
+   },
+   "meta": "mt-testbahn"
+  },
+  {
+   "id": "weiche-r",
+   "function": "switch-right",
+   "element": "button",
+   "node": "Desk/weiche-r",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "button",
+    "zone": "bottom",
+    "order": 3
+   },
+   "keys": {
+    "press": "Right"
+   },
+   "meta": "mt-testbahn"
+  }
+ ],
+ "instruments": [
+  {
+   "id": "tacho",
+   "function": "speed",
+   "element": "needle",
+   "node": "Desk/tacho",
+   "range": [
+    0,
+    80
+   ],
+   "unit": "km/h",
+   "meta": "mt-testbahn"
+  },
+  {
+   "id": "spannung",
+   "function": "line-voltage",
+   "element": "digital",
+   "node": "Desk/spannung",
+   "range": [
+    0,
+    900
+   ],
+   "unit": "V",
+   "meta": "mt-testbahn"
+  },
+  {
+   "id": "tueren",
+   "function": "doors-closed",
+   "element": "lamp",
+   "node": "Desk/tueren",
+   "range": null,
+   "unit": null,
+   "meta": "mt-testbahn"
+  }
+ ],
+ "meta": "mt-testbahn"
+}

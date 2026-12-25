@@ -1,0 +1,20 @@
+{
+ "osm_achse": {
+  "fenster_geprueft": 704,
+  "fenster_mit_eindeutigem_schienenpaar": 149,
+  "median_m": -0.05,
+  "median_betrag_m": 0.25,
+  "anteil_unter_0_3_m": 0.53,
+  "anteil_unter_0_5_m": 0.73,
+  "95_prozent_unter_m": 1.28
+ },
+ "geglaettete_achse": {
+  "fenster_geprueft": 696,
+  "fenster_mit_eindeutigem_schienenpaar": 158,
+  "median_m": -0.1,
+  "median_betrag_m": 0.25,
+  "anteil_unter_0_3_m": 0.54,
+  "anteil_unter_0_5_m": 0.75,
+  "95_prozent_unter_m": 1.3
+ }
+}

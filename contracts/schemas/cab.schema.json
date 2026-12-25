@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tramverse:contracts:1:cab",
+  "title": "Tramverse – Fahrerstand",
+  "description": "Übersetzt die Bedienelemente eines Fahrzeugs in einheitliche Befehle der Simulation. Funktionen stehen in contracts/catalogs/cab-functions.json. Lieferant: Agent B.",
+  "type": "object",
+  "required": [ "format", "format_version", "id", "vehicle_id", "scene", "eye", "controls", "instruments", "meta" ],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "tramverse.cab" },
+    "format_version": { "$ref": "urn:tramverse:contracts:1:common#/$defs/formatVersion" },
+    "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/cabId" },
+    "vehicle_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/vehicleId" },
+    "scene": { "$ref": "urn:tramverse:contracts:1:common#/$defs/relativePath" },
+    "eye": {
+      "type": "object", "required": [ "position_m", "yaw_limit_deg", "pitch_limit_deg" ], "additionalProperties": false,
+      "properties": {
+        "position_m": { "type": "array", "prefixItems": [ { "type": "number" }, { "type": "number" }, { "type": "number" } ], "items": false, "minItems": 3, "description": "[längs ab Vorderkante, quer nach links, hoch über Schienenoberkante]." },
+        "yaw_limit_deg": { "type": "number", "minimum": 0, "maximum": 180 }, "pitch_limit_deg": { "type": "number", "minimum": 0, "maximum": 90 } }
+    },
+    "controls": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/control" } },
+    "instruments": { "type": "array", "items": { "$ref": "#/$defs/instrument" } },
+    "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+  },
+  "$defs": {
+    "control": {
+      "type": "object",
+      "required": [ "id", "function", "element", "node", "motion", "positions", "returns_to", "mapping", "touch", "keys", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" },
+        "function": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug", "description": "Funktion aus dem Katalog, zum Beispiel drive-brake." },
+        "element": { "enum": [ "lever", "pedal", "button", "switch", "rotary" ] },
+        "node": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text", "description": "Knotenpfad in der Fahrerstandsszene." },
+        "motion": { "type": "object", "required": [ "kind", "axis", "min", "max" ], "additionalProperties": false,
+          "properties": { "kind": { "enum": [ "rotate", "slide" ], "description": "Grad oder Meter." }, "axis": { "enum": [ "x", "y", "z" ] }, "min": { "type": "number" }, "max": { "type": "number" } } },
+        "positions": { "type": "array", "description": "Raststufen. Leer bei stufenlosen Elementen.",
+          "items": { "type": "object", "required": [ "value", "label" ], "additionalProperties": false, "properties": { "value": { "type": "number", "minimum": -1, "maximum": 1 }, "label": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" } } } },
+        "returns_to": { "type": [ "number", "null" ], "minimum": -1, "maximum": 1, "description": "Selbsttätige Rückstellung, null wenn das Element stehen bleibt." },
+        "mapping": { "type": "array", "minItems": 2, "description": "Stützpunkte [Stellung des Elements, Befehlswert], dazwischen linear.",
+          "items": { "type": "array", "prefixItems": [ { "type": "number", "minimum": -1, "maximum": 1 }, { "type": "number", "minimum": -1, "maximum": 1 } ], "items": false, "minItems": 2 } },
+        "touch": { "type": "object", "required": [ "widget", "zone", "order" ], "additionalProperties": false,
+          "properties": { "widget": { "enum": [ "slider_vertical", "slider_horizontal", "button", "hold_button", "toggle", "stepper" ] }, "zone": { "enum": [ "left", "right", "bottom", "top" ] }, "order": { "type": "integer", "minimum": 0, "description": "Reihenfolge in der Zone, 0 liegt am Daumen." } } },
+        "keys": { "type": "object", "description": "Tastatur für Windows. Physische Tasten nach US-Belegung.", "additionalProperties": false,
+          "properties": { "increase": { "type": "string" }, "decrease": { "type": "string" }, "press": { "type": "string" } }, "minProperties": 1 },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    },
+    "instrument": {
+      "type": "object",
+      "required": [ "id", "function", "element", "node", "range", "unit", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" },
+        "function": { "enum": [ "speed", "line-voltage", "traction-current", "brake-effort", "doors-closed", "stop-brake", "parking-brake", "emergency-brake", "departure-signal", "sanding", "wheel-slip", "indicator", "hazard", "headlight", "next-stop", "time", "delay" ] },
+        "element": { "enum": [ "needle", "lamp", "digital", "display" ] },
+        "node": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" },
+        "range": { "oneOf": [ { "type": "null" }, { "type": "array", "prefixItems": [ { "type": "number" }, { "type": "number" } ], "items": false, "minItems": 2 } ] },
+        "unit": { "type": [ "string", "null" ] },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    }
+  }
+}

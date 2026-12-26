@@ -550,6 +550,8 @@ func _touch_road(entry: Array, agent: Road.Agent, place: Array) -> void:
 	var half_broad: float = Road.WIDTH[agent.kind] / 2.0
 	var best: Array = []
 	for piece: Collisions.Piece in _pieces(entry):
+		if absf(piece.height - place[1]) > Road.LEVEL_M:
+			continue
 		var found := Collisions.touch(piece, Collisions.HALF_TRAM_M, place[0], place[2], half_long, half_broad)
 		if not found.is_empty() and (best.is_empty() or found[1] > best[1]):
 			best = [found[0], found[1], piece]

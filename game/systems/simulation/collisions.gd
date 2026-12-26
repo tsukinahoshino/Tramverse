@@ -27,6 +27,7 @@ class Piece:
 	var middle: Vector2
 	var along: Vector2
 	var half: float
+	var height := 0.0
 	var first := false
 	var last := false
 
@@ -47,6 +48,7 @@ static func pieces(track: TvTrackApi, occupied: PackedFloat64Array, front: TvTra
 				var piece := Piece.new()
 				piece.middle = (here + before) / 2.0
 				piece.half = here.distance_to(before) / 2.0
+				piece.height = spot[2]
 				piece.along = (here - before).normalized()
 				out.append(piece)
 			if k == 0 or k == count:

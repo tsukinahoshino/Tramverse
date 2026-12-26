@@ -1,8 +1,9 @@
 extends RefCounted
-## Autos, Busse, Fußgänger aus dem Snapshot und die Wartenden an den Bahnsteigen. Die Figuren sind schlicht und
+## Straßenfahrzeuge und Fußgänger aus dem Snapshot und die Wartenden an den Bahnsteigen. Die Figuren sind schlicht und
 ## stellen keine echten Fahrzeuge oder Personen dar.
 
 const MeshTools := preload("res://systems/rendering/mesh_tools.gd")
+const Models := preload("res://systems/rendering/road_models.gd")
 const Surfaces := preload("res://systems/rendering/surfaces.gd")
 
 const PLATFORM_EDGE_M := 1.25
@@ -13,7 +14,12 @@ const CLOTH := [Color(0.20, 0.22, 0.30), Color(0.55, 0.18, 0.20), Color(0.18, 0.
 	Color(0.24, 0.42, 0.28), Color(0.62, 0.40, 0.60), Color(0.90, 0.60, 0.20)]
 
 var _map: TvMapApi
-var _moving: Array[MultiMeshInstance3D] = []      # Auto, Bus, Fußgänger
+## Netz je Teilnehmer: drei Bauformen Pkw, dann Bus, Fußgänger, Transporter, Lkw, Rettungswagen, Löschfahrzeug, Polizei.
+const FIRST_MESH := [0, 3, 4, 5, 6, 7, 8, 9]
+const WALKER := 4
+
+var _moving: Array[MultiMeshInstance3D] = []
+var _flashes: Array[OmniLight3D] = []             # Blaulicht der nächsten zwei Einsatzfahrzeuge
 var _standing: MultiMeshInstance3D
 var _spots := {}                                  # Bahnsteig -> Array[Transform3D]
 var _waiting: Dictionary = {}
@@ -22,8 +28,17 @@ var _waiting: Dictionary = {}
 func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D, surfaces: Surfaces) -> void:
 	_map = map
 	var material := surfaces.shader("furniture")
-	for mesh: ArrayMesh in [_car(material), _bus(material), _person(material)]:
+	var paint := surfaces.shader("traffic")
+	for mesh: ArrayMesh in [Models.car(paint, 0), Models.car(paint, 1), Models.car(paint, 2), Models.bus(paint), _person(material), Models.van(paint, false),
+			Models.truck(paint, false), Models.van(paint, true), Models.truck(paint, true), Models.car(paint, 1, Models.SILVER, true)]:
 		_moving.append(_multi(mesh, world))
+	for i in 2:
+		var flash := OmniLight3D.new()
+		flash.light_color = Color(0.25, 0.42, 1.0)
+		flash.omni_range = 16.0
+		flash.visible = false
+		world.add_child(flash)
+		_flashes.append(flash)
 	_standing = _multi(_person(material), world)
 	_places(city, track)
 
@@ -67,21 +82,38 @@ func _places(city: TvCityPackage, track: TvTrackApi) -> void:
 		_spots[StringName(row.id)] = list
 
 
-func update(snapshot: TvSnapshot) -> void:
-	var lists: Array[Array] = [[], [], []]
+## camera: Standpunkt der Kamera. night: 0 Tag bis 1 Nacht.
+func update(snapshot: TvSnapshot, camera := Vector3.ZERO, night := 0.0) -> void:
+	var lists: Array[Array] = []
+	for i in _moving.size():
+		lists.append([])
+	var blue: Array[Vector3] = []
 	for i in range(0, snapshot.agents.size(), TvSnapshot.AGENT_STRIDE):
 		var kind := int(snapshot.agents[i])
+		var look := int(snapshot.agents[i + 5])
+		var lights := int(snapshot.agents[i + 6])
 		var at := _map.to_world(snapshot.agents[i + 1], snapshot.agents[i + 2], snapshot.agents[i + 3])
-		lists[kind].append([Transform3D(Basis(Vector3.UP, -deg_to_rad(snapshot.agents[i + 4])), at), int(snapshot.agents[i + 5])])
-	for kind in 3:
-		var multi := _moving[kind].multimesh
-		if multi.instance_count < lists[kind].size():
-			multi.instance_count = lists[kind].size() + 16
-		multi.visible_instance_count = lists[kind].size()
-		var colours := CLOTH if kind == 2 else PAINT
-		for i in lists[kind].size():
-			multi.set_instance_transform(i, lists[kind][i][0])
-			multi.set_instance_custom_data(i, Color(colours[lists[kind][i][1] % colours.size()], 1.0))
+		var turn := Basis(Vector3.UP, -deg_to_rad(snapshot.agents[i + 4])) * Basis(Vector3.BACK, deg_to_rad(snapshot.agents[i + 7]))
+		var mesh: int = FIRST_MESH[kind] + (look % 3 if kind == 0 else 0)
+		lists[mesh].append([Transform3D(turn, at), look, 1.0 + lights])
+		if lights & TvSnapshot.LIGHT_BLUE:
+			blue.append(at)
+	for mesh in _moving.size():
+		var multi := _moving[mesh].multimesh
+		if multi.instance_count < lists[mesh].size():
+			multi.instance_count = lists[mesh].size() + 16
+		multi.visible_instance_count = lists[mesh].size()
+		var colours := CLOTH if mesh == WALKER else PAINT
+		for i in lists[mesh].size():
+			multi.set_instance_transform(i, lists[mesh][i][0])
+			multi.set_instance_custom_data(i, Color(colours[lists[mesh][i][1] % colours.size()], lists[mesh][i][2]))
+	blue.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(camera) < b.distance_squared_to(camera))
+	var beat := fmod(Time.get_ticks_msec() / 500.0, 1.0)
+	for i in _flashes.size():
+		_flashes[i].visible = i < blue.size() and blue[i].distance_to(camera) < 150.0
+		if _flashes[i].visible:
+			_flashes[i].global_position = blue[i] + Vector3(0, 3.4, 0)
+			_flashes[i].light_energy = (0.6 + 3.4 * night) * (1.0 if beat < 0.28 or beat > 0.5 and beat < 0.78 else 0.05)
 	if snapshot.waiting != _waiting:
 		_waiting = snapshot.waiting.duplicate()
 		_stand()
@@ -105,49 +137,13 @@ func _stand() -> void:
 
 
 func counts() -> Dictionary:
-	return {"cars": _moving[0].multimesh.visible_instance_count, "buses": _moving[1].multimesh.visible_instance_count,
-		"walkers": _moving[2].multimesh.visible_instance_count, "waiting": _standing.multimesh.visible_instance_count}
-
-
-## -z ist vorn, Ursprung am Boden in der Mitte. Alpha 1: Lackfarbe der Instanz, 0.5: nachts leuchtend.
-static func _car(material: Material) -> ArrayMesh:
-	var kit := MeshTools.new()
-	var body := Color(1, 1, 1, 1)
-	var glass := Color(0.09, 0.11, 0.13, 0.0)
-	var dark := Color(0.08, 0.08, 0.09, 0.0)
-	kit.box(Vector3(0, 0.62, 0), Vector3(1.78, 0.52, 4.3), body)
-	kit.box(Vector3(0, 1.12, 0.25), Vector3(1.66, 0.48, 2.25), glass)
-	kit.box(Vector3(0, 1.40, 0.30), Vector3(1.62, 0.09, 1.75), body)
-	_wheels(kit, 0.80, [-1.40, 1.40], 0.33, dark)
-	_lights(kit, 2.16, 0.68, 0.62, 0.13)
-	return kit.build(material)
-
-
-static func _bus(material: Material) -> ArrayMesh:
-	var kit := MeshTools.new()
-	var body := Color(1, 1, 1, 1)
-	var glass := Color(0.09, 0.11, 0.13, 0.0)
-	var dark := Color(0.08, 0.08, 0.09, 0.0)
-	kit.box(Vector3(0, 0.95, 0), Vector3(2.5, 1.10, 11.0), body)
-	kit.box(Vector3(0, 1.98, 0), Vector3(2.46, 0.95, 10.8), glass)
-	kit.box(Vector3(0, 2.62, 0), Vector3(2.5, 0.34, 11.0), body)
-	for z: float in [-5.45, -2.6, 0.2, 3.0, 5.45]:
-		kit.box(Vector3(0, 1.98, z), Vector3(2.52, 0.96, 0.10), body)
-	_wheels(kit, 1.12, [-3.6, 3.4], 0.50, dark)
-	_lights(kit, 5.52, 0.95, 0.90, 0.18)
-	return kit.build(material)
-
-
-static func _wheels(kit: MeshTools, x: float, rows: Array, radius: float, colour: Color) -> void:
-	for z: float in rows:
-		for side: float in [-1.0, 1.0]:
-			kit.rod(Vector3(side * (x - 0.12), radius, z), Vector3(side * (x + 0.12), radius, z), radius, colour, 10)
-
-
-static func _lights(kit: MeshTools, end: float, x: float, y: float, size: float) -> void:
-	for side: float in [-1.0, 1.0]:
-		kit.box(Vector3(side * x, y, -end), Vector3(size * 1.6, size, 0.04), Color(1.0, 0.95, 0.82, 0.5))
-		kit.box(Vector3(side * x, y, end), Vector3(size * 1.6, size, 0.04), Color(0.75, 0.05, 0.04, 0.5))
+	var number := func(from: int, to: int) -> int:
+		var out := 0
+		for i in range(from, to):
+			out += _moving[i].multimesh.visible_instance_count
+		return out
+	return {"cars": number.call(0, 3), "buses": number.call(3, 4), "walkers": number.call(4, 5), "vans": number.call(5, 7), "urgent": number.call(7, 10),
+		"waiting": _standing.multimesh.visible_instance_count}
 
 
 static func _person(material: Material) -> ArrayMesh:

@@ -4,7 +4,7 @@ extends Node
 ## Dauertöne laufen als Schleife, ihre Lautstärke und Tonhöhe folgen dem Zustand des Wagens. Kurze Töne werden angestoßen.
 
 const FOLDER := "res://systems/rendering/sounds/"
-const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen"]
+const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn"]
 const SILENT_DB := -60.0
 ## Abstand der Achsen im Drehgestell für den Doppelschlag an Weichen.
 const AXLES_M := 1.85
@@ -25,6 +25,12 @@ var _held := true
 var _knocks := -1
 var _echoes: Array[Vector2] = []      # Zeitpunkt und Lautstärke in dB der zweiten Achse
 var _course := &""
+var _speed := 0.0
+var _speed_at := 0.0
+var _contactor := false
+var _siren_id := Vector2.INF
+var _siren_m := 0.0
+var _siren_pitch := 1.0
 ## Laufendes Gerät eines Arbeitswagens, siehe work_view.gd.
 var work := &""
 
@@ -36,7 +42,7 @@ func _init() -> void:
 		stream.loop_end = int(stream.get_length() * stream.mix_rate)
 		_loops[name] = _player(stream)
 		_level[name] = 0.0
-	for name: String in ["schlag_1", "schlag_2", "schlag_3", "glocke", "tuer", "tuer_zu", "warnton", "totmann", "bremse", "blinker"]:
+	for name: String in ["schlag_1", "schlag_2", "schlag_3", "glocke", "tuer", "tuer_zu", "warnton", "totmann", "bremse", "blinker", "aufprall", "schuetz"]:
 		_shots[name] = _player(load(FOLDER + name + ".wav"))
 	for name: String in ["schlag_1", "schlag_2", "schlag_3"]:
 		_shots[name].max_polyphony = 4
@@ -78,7 +84,7 @@ func follow(state: TvVehicleState, view: StringName, weather := &"clear") -> voi
 	_loop("regen", (0.16 if inside else 0.10) if weather == &"rain" else 0.0)
 	if state == null:
 		for name: String in LOOPS:
-			if name != "regen":
+			if name != "regen" and name != "martinshorn":
 				_loop(name, 0.0)
 		return
 	var now := Time.get_ticks_msec() / 1000.0
@@ -89,8 +95,37 @@ func follow(state: TvVehicleState, view: StringName, weather := &"clear") -> voi
 		_doors = state.doors
 		_ways.clear()
 		_held = state.stop_brake
+		_speed = state.speed_mps
+		_contactor = state.battery_v > 0.0
 	_run(state, inside, wet)
 	_events(state, inside, now)
+
+
+## Martinshorn des nächsten Einsatzfahrzeugs, mit Tonhöhe nach dem Dopplereffekt. Es bleibt stumm, sobald das Fahrzeug am Einsatzort steht.
+func siren(agents: PackedFloat64Array, ear: Vector2, inside: bool, delta_s: float) -> void:
+	var best := INF
+	var at := Vector2.INF
+	for i in range(0, agents.size(), TvSnapshot.AGENT_STRIDE):
+		if int(agents[i + 6]) & TvSnapshot.LIGHT_BLUE:
+			var spot := Vector2(agents[i + 1], agents[i + 2])
+			if spot.distance_to(ear) < best:
+				best = spot.distance_to(ear)
+				at = spot
+	if best > 320.0:
+		_siren_id = Vector2.INF
+		_loop("martinshorn", 0.0, _siren_pitch)
+		return
+	# Springt der Abstand, ist es ein anderes Fahrzeug oder eine andere Kamera.
+	var moved := at.distance_to(_siren_id) if _siren_id != Vector2.INF else INF
+	if moved < 3.0 and delta_s > 0.0:
+		var away := clampf((best - _siren_m) / delta_s, -45.0, 45.0)
+		_siren_pitch = lerpf(_siren_pitch, 343.0 / (343.0 + away), 1.0 - exp(-5.0 * delta_s))
+	else:
+		_siren_pitch = 1.0
+	var still := moved < 0.02 * delta_s * 60.0
+	_siren_id = at
+	_siren_m = best
+	_loop("martinshorn", 0.0 if still else (0.30 if inside else 0.55) * minf(1.0, 14.0 / maxf(best, 1.0)) + 0.02, _siren_pitch)
 
 
 func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
@@ -114,6 +149,9 @@ func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
 	_loop("quietschen", tight * (0.02 if wet else 0.13) * muffled, 0.94 + speed * 0.012)
 	var spraying := 0.16 if work in [&"rail_lubrication", &"wire_deicing"] else 0.0
 	_loop("sand", maxf(0.10 if state.sanding else 0.0, spraying * going))
+	# Flachstelle: ein Schlag je Umdrehung, die Schleife enthält einen Schlag.
+	var flat := state.faults.any(func(f: TvFault) -> bool: return f.id == &"flat-wheel")
+	_loop("flachstelle", going * 0.32 * muffled if flat else 0.0, clampf(speed / (TAU * 0.33) * _loops["flachstelle"].stream.get_length(), 0.1, 4.0))
 	_loop("schleifen", minf(state.brake_magnetic_n / 40000.0, 1.0) * 0.5 * going + (0.25 if state.derailed and speed > 0.2 else 0.0)
 		+ (0.10 if state.wheel_slip else 0.0) + going * (0.42 if work == &"rail_grinding" else 0.30 if work == &"snow_clearing" else 0.0) * muffled,
 		(1.25 if work == &"rail_grinding" else 0.45 if work == &"snow_clearing" else 0.75) + speed * 0.03)
@@ -134,6 +172,15 @@ func _events(state: TvVehicleState, inside: bool, now: float) -> void:
 	while not _echoes.is_empty() and _echoes[0].x <= now:
 		var echo: Vector2 = _echoes.pop_front()
 		_shot("schlag_%d" % (randi() % 3 + 1), echo.y, randf_range(0.94, 1.06))
+	# Aufprall: Das Tempo springt schneller, als jede Bremse es ändern kann.
+	var jump := absf(state.speed_mps - _speed)
+	if jump > 0.15 and jump / maxf(now - _speed_at, 0.016) > 7.0:
+		_shot("aufprall", linear_to_db(clampf(jump / 3.0, 0.15, 1.0)) - (3.0 if inside else 1.0), randf_range(0.92, 1.05))
+	_speed = state.speed_mps
+	_speed_at = now
+	if (state.battery_v > 0.0) != _contactor:
+		_contactor = state.battery_v > 0.0
+		_shot("schuetz", -12.0 if inside else -22.0)
 	if state.stop_brake != _held:
 		_shot("bremse", -17.0 if inside else -13.0, 1.0 if state.stop_brake else 1.15)
 		_held = state.stop_brake

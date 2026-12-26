@@ -148,6 +148,7 @@ func doors_closed_early() -> Array:
 ## Verstoß oder Hinweis, den die Simulation selbst feststellt.
 func note(code: StringName, violation: bool) -> Array:
 	var out := []
+	_crashed = _crashed or code == &"traffic"      # der Stoß selbst zählt nicht noch einmal
 	if violation:
 		_violate(code, out)
 	else:

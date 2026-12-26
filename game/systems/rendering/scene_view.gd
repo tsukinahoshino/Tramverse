@@ -47,6 +47,8 @@ var _traffic := Traffic.new()
 var _signals := Signals.new()
 var _windshield := Windshield.new()
 var _work := Work.new()
+## Paketkoordinaten des Weltursprungs, negativ.
+var _zero := Vector2.ZERO
 var _stop_view := StopView.new()
 var _mirror: Mirror
 var _hall: Hall
@@ -87,6 +89,8 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D)
 		var from: Vector3 = point - _map.to_world(0.0, 0.0, 0.0)
 		return _details.in_house(Vector2(from.x, -from.z), 0.5)
 	_traffic.setup(city, track, map, world, _surfaces)
+	var zero := map.to_world(0.0, 0.0, 0.0)
+	_zero = Vector2(zero.x, -zero.z)
 	_signals.setup(city, track, map, world, _surfaces)
 	map.chunk_ready.connect(_on_chunk)
 	set_quality(_quality)
@@ -186,7 +190,7 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 		_night = _atmosphere.night
 		_surfaces.set_night(_night)
 	_vegetation.step()
-	_traffic.update(current)
+	_traffic.update(current, _cameras.camera.global_position, _atmosphere.night)
 	_signals.update(current.aspects)
 	if not is_same(_sides, current.switch_sides):
 		_sides = current.switch_sides
@@ -218,6 +222,8 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	_cameras.follow(_trams.get(player.course_id) if player else null, player)
 	_sounds.work = _work.task
 	_sounds.follow(player, _cameras.view, current.weather)
+	var ear := _cameras.camera.global_position
+	_sounds.siren(current.agents, Vector2(ear.x, -ear.z) - _zero, _cameras.view == &"cab" or _cameras.view == &"passenger", _cameras.camera.get_process_delta_time())
 	var own: Tram = _trams.get(player.course_id) if player else null
 	_work.follow(own.bodies if own else [], own.profile if own else {}, player)
 	_mirror.follow(own.bodies[0] if own else null, own.profile if own else {}, player, _quality >= 1 and _cameras.view == &"cab")

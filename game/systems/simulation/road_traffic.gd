@@ -1,11 +1,23 @@
 extends RefCounted
-## Autos, Busse und Fußgänger auf den Straßen des Pakets (Tabelle road). An gesteuerten Kreuzungen halten sie bei Gelb
-## und Rot, an den anderen, wenn eine Bahn kommt oder dort steht. Menge, Tempo, Busanteil und Spurlage sind Annahmen.
-## Bahnen bremsen nicht für sie: Der Querverkehr gibt nach.
+## Autos, Busse, Lkw, Einsatzfahrzeuge und Fußgänger auf den Straßen des Pakets (Tabellen road, road_crossing, road_link). An gesteuerten
+## Kreuzungen halten sie bei Gelb und Rot, an den anderen, wenn eine Bahn kommt oder dort steht. An Knoten biegen sie ab und beachten die
+## Vorfahrt. Menge, Tempo, Mischung, Spurlage, Ampelplan und Einsätze sind Annahmen. Fahrfehler gibt es nur, wenn errors über 0 liegt.
+## Stöße mit Bahnen rechnet collisions.gd.
+
+const Collisions := preload("res://systems/simulation/collisions.gd")
 
 const CAR := 0
 const BUS := 1
 const PEDESTRIAN := 2
+const VAN := 3
+const TRUCK := 4
+const AMBULANCE := 5
+const FIRE := 6
+const POLICE := 7
+## Je Art Länge, Breite und Masse, gerundete Annahmen.
+const LENGTH := [4.5, 11.0, 0.5, 5.6, 8.5, 6.2, 8.0, 4.7]
+const WIDTH := [1.8, 2.5, 0.5, 2.0, 2.5, 2.1, 2.5, 1.85]
+const MASS := [1400.0, 14000.0, 75.0, 2600.0, 11000.0, 4500.0, 14000.0, 1900.0]
 
 ## Nur so nah am Mittelpunkt wird Verkehr geführt, so viele höchstens.
 const RANGE_M := 300.0
@@ -33,11 +45,31 @@ const TRACK_M := 4.2
 const GRID_M := 4.5
 const ACCELERATION := 1.6
 const BRAKING := 2.5
+## Jeder entscheidet nur bei jedem dritten Tick neu, gefahren wird in jedem.
+const THINK := 3
+## Abbiegen: So weit vor und hinter dem Knoten liegt der Bogen.
+const TURN_M := 7.0
+## Verklemmt sich etwas, verschwindet, wer so lange steht, sobald niemand hinsieht.
+const GIVE_UP_S := 100.0
+const GIVE_UP_M := 70.0
+const LINE_M := 10.5
+## So nah vor dem Knoten weicht niemand mehr aus, sondern räumt nach vorn.
+const CLEAR_AHEAD_M := 24.0
+const BLINK_M := 35.0
+## Ampelplan an Straßenknoten: zwei Richtungen im Wechsel.
+const CYCLE_S := 60.0
+const GREEN_S := 26.0
+const FED_START_M := 32.0
+const URGENT_SPEED := 1.35
+const URGENT_EVERY_S := 420.0
+## Vor Einsatzfahrzeugen räumen die anderen in diesem Abstand die Fahrbahnmitte.
+const URGENT_AHEAD_M := 50.0
 ## Verkehrsdichte je Stunde.
 const DAY := [0.15, 0.1, 0.1, 0.1, 0.15, 0.35, 0.75, 1.0, 0.9, 0.7, 0.65, 0.7, 0.8, 0.75, 0.75, 0.9, 1.0, 1.0, 0.8, 0.6, 0.45, 0.35, 0.25, 0.2]
 
 
 class Road:
+	var index := 0
 	var foot := false
 	var speed := 8.3
 	var both_ways := true
@@ -45,8 +77,10 @@ class Road:
 	var lengths: PackedFloat64Array
 	var total := 0.0
 	var crossings: Array = []  # [Übergänge, von, bis]: dicht liegende sind zusammengefasst
-	var middle := Vector2.ZERO
+	var shared: Array = []     # [von, bis]: hier liegt das Gleis in der Fahrbahn
 	var wait := [0.0, 0.0]
+	var ends := [[], []]       # je Fahrtrichtung die Anschlüsse am Ende: [Straße, vorwärts, Knoten, Regel]
+	var fed := [false, false]  # je Fahrtrichtung: Kommt am Anfang Verkehr aus einem Anschluss?
 
 
 class Agent:
@@ -55,12 +89,36 @@ class Agent:
 	var forward := true
 	var s := 0.0
 	var speed := 0.0
+	var pace := 1.0
 	var cruise := 0.0
-	var offset := 0.0
+	var offset := 0.0          # Fußgänger: seitlich der Achse
+	var middle := 0.0          # Einsatzfahrzeug: 0 eigene Spur, 1 Fahrbahnmitte
+	var pull := 0.0            # 0 Fahrspur, 1 ganz rechts
 	var look := 0
+	var next: Array = []       # gewählter Anschluss
+	var before: Array = []     # [Straße, vorwärts], woher er kam
+	var waited := 0.0
+	var held_up := false       # der Knoten voraus ist nicht frei
+	var granted := false       # nach langem Warten hat ihn jemand hineingewinkt
+	var still_s := 0.0         # steht so lange
+	var allowed := -1.0        # zuletzt entschiedenes Tempo
+	var turn := 0              # wann er wieder entscheidet
+	var braking := false
+	var blinker := 0
+	var urgent := false
+	var goal_s := -1.0         # Einsatzort auf der letzten Straße des Wegs
+	var route: Array = []
+	var on_scene := false
+	var held_s := 0.0          # Einsatzfahrzeug wartet auf eine Bahn
+	var told := 0
+	var fault := 0             # 1 fährt zu knapp, 2 bleibt auf dem Gleis stehen
+	var stall_s := 0.0
+	var wreck: Collisions.Wreck = null
 
 
 var enabled := false
+## Anteil der Fahrfehler, 0 keine, 1 üblich im Schichtdienst.
+var errors := 0.0
 var roads: Array[Road] = []
 var agents: Array[Agent] = []
 ## Übergang -> Gleisstücke [Segment, von, bis, …]
@@ -70,7 +128,16 @@ var _on_segment := {}
 var _track: TvTrackApi
 ## Übergang -> Sekunden, bis eine Bahn dort ist. 0, wenn sie darauf steht oder jederzeit kommen kann.
 var _near := {}
+## Dasselbe, wenn die Bahnen ihr Tempo halten: Danach richten sich Einsatzfahrzeuge und Leichtsinnige.
+var _near_now := {}
+var _grid := {}
+var _holders := {}       # Knoten -> [[Teilnehmer, Straße, vorwärts, Abbiegewinkel]], wer gerade hindurchfährt
+var _junctions := {}     # Knoten -> [[Straße, vorwärts, Regel, Phase]]
+var _urgent_wait := URGENT_EVERY_S / 3.0
+var _second := 0.0
+var _tram_boxes: Array = []
 var _count := 0
+var _made := 0
 var _rng := RandomNumberGenerator.new()
 
 
@@ -79,9 +146,12 @@ func setup(city: TvCityPackage, track: TvTrackApi) -> void:
 	agents.clear()
 	_crossings.clear()
 	_on_segment.clear()
+	_grid.clear()
+	_junctions.clear()
 	_track = track
 	if city.rows("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'road'").is_empty():
 		return
+	var by_id := {}
 	for row in city.rows("SELECT id, kind, speed_kmh, both_ways, points FROM road ORDER BY id"):
 		var road := Road.new()
 		road.foot = row.kind == "foot"
@@ -95,10 +165,11 @@ func setup(city: TvCityPackage, track: TvTrackApi) -> void:
 			road.lengths.append(road.total)
 		for item in city.rows("SELECT crossing_id, from_m, to_m FROM road_crossing WHERE road_id = ? ORDER BY seq", [row.id]):
 			road.crossings.append([[StringName(item.crossing_id)], item.from_m, item.to_m])
-		var half := road.total / 2.0
-		road.middle = _point(road, half)[0]
 		if road.total > 1.0:
+			road.index = roads.size()
 			roads.append(road)
+			by_id[row.id] = road
+	_join(city, by_id)
 	for row in city.rows("SELECT crossing_id, segment_id, from_m, to_m FROM crossing_track ORDER BY crossing_id, seq"):
 		var id := StringName(row.crossing_id)
 		var index := track.segment_index(row.segment_id)
@@ -108,6 +179,34 @@ func setup(city: TvCityPackage, track: TvTrackApi) -> void:
 		_merge(road)
 
 
+## Anschlüsse und Knoten. Pakete vor 1.5.0 haben keine.
+func _join(city: TvCityPackage, by_id: Dictionary) -> void:
+	if city.rows("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'road_link'").is_empty():
+		return
+	for row in city.rows("SELECT road_id, leaves_at, to_road_id, enters_at, junction, control FROM road_link ORDER BY road_id, seq"):
+		if not by_id.has(row.road_id) or not by_id.has(row.to_road_id):
+			continue
+		var from: Road = by_id[row.road_id]
+		var to: Road = by_id[row.to_road_id]
+		var forward: bool = row.leaves_at == "end"
+		var onward: bool = row.enters_at == "start"
+		if not forward and not from.both_ways or not onward and not to.both_ways:
+			continue
+		from.ends[0 if forward else 1].append([to, onward, row.junction, row.control])
+		to.fed[0 if onward else 1] = true
+		var list: Array = _junctions.get_or_add(row.junction, [])
+		if not list.any(func(e: Array) -> bool: return e[0] == from and e[1] == forward):
+			var way := _heading(from, forward, from.total)
+			var phase := 0 if list.is_empty() or absf(way.dot(_heading(list[0][0], list[0][1], list[0][0].total))) > 0.7 else 1
+			list.append([from, forward, row.control, phase])
+
+
+## Fahrtrichtung an der Stelle s des Wegs.
+func _heading(road: Road, forward: bool, s: float) -> Vector2:
+	var way: Vector2 = _point(road, s if forward else road.total - s)[2]
+	return way if forward else -way
+
+
 func _add_span(id: StringName, segment: int, from: float, to: float) -> void:
 	(_crossings.get_or_add(id, []) as Array).append_array([segment, from, to])
 	_on_segment.get_or_add(segment, []).append([from, to, id])
@@ -115,30 +214,51 @@ func _add_span(id: StringName, segment: int, from: float, to: float) -> void:
 
 ## Gleise, die eine Straße kreuzt, ohne dass die Daten dort einen Übergang nennen: Auch da lässt man die Bahn vor.
 func _find_tracks(city: TvCityPackage) -> void:
-	var grid := {}
+	var grid := _grid
 	for row in city.rows("SELECT idx FROM segment ORDER BY idx"):
 		var at := 0.0
 		var length := _track.segment_length_m(row.idx)
 		while at <= length:
 			var spot := _track.sample(PackedFloat64Array([row.idx, at]))
-			grid.get_or_add(Vector2i(floori(spot[0] / GRID_M), floori(spot[1] / GRID_M)), []).append([row.idx, at, Vector2(spot[0], spot[1])])
+			var a := deg_to_rad(spot[3])
+			grid.get_or_add(Vector2i(floori(spot[0] / GRID_M), floori(spot[1] / GRID_M)), []).append([row.idx, at, Vector2(spot[0], spot[1]), Vector2(sin(a), cos(a))])
 			at += 2.0
 	for number in roads.size():
 		var road := roads[number]
 		# Segment -> [Straße von, Straße bis, Gleis von, Gleis bis]
 		var found := {}
+		var along := {}      # Gleise längs der Straße: [von, bis, Gleis von, Gleis bis, seitlich von, seitlich bis]
 		for step in ceili(road.total) + 1:
-			var here: Vector2 = _point(road, minf(step, road.total))[0]
+			var point := _point(road, minf(step, road.total))
+			var here: Vector2 = point[0]
 			var cell := Vector2i(floori(here.x / GRID_M), floori(here.y / GRID_M))
 			for dx in [-1, 0, 1]:
 				for dy in [-1, 0, 1]:
 					for item: Array in grid.get(cell + Vector2i(dx, dy), []):
 						if here.distance_to(item[2]) > TRACK_M:
 							continue
+						# Läuft das Gleis längs, liegt es in der Fahrbahn. Dann fährt man dort mit der Bahn, statt sie zu kreuzen.
+						if not road.foot and absf(item[3].dot(point[2])) > 0.94:
+							var gap: Vector2 = item[2] - here
+							var side: float = gap.dot(Vector2(point[2].y, -point[2].x))
+							var run: Array = along.get_or_add(item[0], [float(step), float(step), item[1], item[1], side, side])
+							run[1] = float(step)
+							run[2] = minf(run[2], item[1])
+							run[3] = maxf(run[3], item[1])
+							run[4] = minf(run[4], side)
+							run[5] = maxf(run[5], side)
+							continue
 						var range_of: Array = found.get_or_add(item[0], [float(step), float(step), item[1], item[1]])
 						range_of[1] = float(step)
 						range_of[2] = minf(range_of[2], item[1])
 						range_of[3] = maxf(range_of[3], item[1])
+		for segment: int in along:
+			var run: Array = along[segment]
+			if run[5] - run[4] < 3.5 and run[1] - run[0] > 12.0:
+				road.shared.append([run[0], run[1]])
+			elif not found.has(segment):          # wechselt flach die Seite, also doch eine Kreuzung
+				found[segment] = run
+		_drop_parallel(road)
 		for segment: int in found:
 			var part: Array = found[segment]
 			var known := road.crossings.any(func(c: Array) -> bool:
@@ -148,6 +268,66 @@ func _find_tracks(city: TvCityPackage) -> void:
 			var id := StringName("gleis/%d/%d" % [number, segment])
 			_add_span(id, segment, part[2] - 3.0, part[3] + 3.0)
 			road.crossings.append([[id], maxf(part[0] - 1.0, 0.0), minf(part[1] + 1.0, road.total)])
+
+
+## Übergänge aus den Daten, deren Gleise alle längs der Straße laufen, sind für diese Straße keine.
+func _drop_parallel(road: Road) -> void:
+	if road.shared.is_empty():
+		return
+	road.crossings = road.crossings.filter(func(item: Array) -> bool:
+		var way: Vector2 = _point(road, (item[1] + item[2]) / 2.0)[2]
+		var spans: Array = _crossings.get(item[0][0], [])
+		for i in range(0, spans.size(), 3):
+			var a := deg_to_rad(_track.sample(PackedFloat64Array([spans[i], (spans[i + 1] + spans[i + 2]) / 2.0]))[3])
+			if absf(Vector2(sin(a), cos(a)).dot(way)) < 0.9:
+				return true
+		return spans.is_empty())
+
+
+## Gleisstücke unter einem Punkt: [Segment, von, bis, …]
+func spans_near(at: Vector2, reach: float) -> PackedFloat64Array:
+	var found := {}
+	var cell := Vector2i(floori(at.x / GRID_M), floori(at.y / GRID_M))
+	for dx in [-1, 0, 1]:
+		for dy in [-1, 0, 1]:
+			for item: Array in _grid.get(cell + Vector2i(dx, dy), []):
+				if at.distance_to(item[2]) < reach:
+					var part: Array = found.get_or_add(item[0], [item[1], item[1]])
+					part[0] = minf(part[0], item[1])
+					part[1] = maxf(part[1], item[1])
+	var out := PackedFloat64Array()
+	for segment: int in found:
+		out.append_array(PackedFloat64Array([segment, found[segment][0] - 1.5, found[segment][1] + 1.5]))
+	return out
+
+
+## Wo KI-Bahnen halten sollen: vor Unfällen, Liegengebliebenen, Autos auf dem Gleis und vor Übergängen, über die Blaulicht kommt.
+func blocked() -> Array[PackedFloat64Array]:
+	var out: Array[PackedFloat64Array] = []
+	for agent in agents:
+		if agent.kind == PEDESTRIAN:
+			continue
+		if agent.wreck != null or agent.stall_s > 0.0 or _is_shared(agent):
+			var place := place_of(agent)
+			for along: float in [-0.4, 0.0, 0.4]:
+				var spans := spans_near(place[0] + place[2] * along * LENGTH[agent.kind], 2.6)
+				if not spans.is_empty():
+					out.append(spans)
+		elif agent.urgent and not agent.on_scene:
+			for item: Array in _ahead(agent):
+				if item[1] - agent.s < 60.0 and item[2] > agent.s:
+					for id: StringName in item[0]:
+						out.append(PackedFloat64Array(_crossings[id]))
+	return out
+
+
+func _near_end(agent: Agent) -> bool:
+	return not agent.next.is_empty() and agent.road.total - agent.s < CLEAR_AHEAD_M
+
+
+func _is_shared(agent: Agent) -> bool:
+	var at := agent.s if agent.forward else agent.road.total - agent.s
+	return agent.road.shared.any(func(part: Array) -> bool: return at > part[0] - 2.0 and at < part[1] + 2.0)
 
 
 func _merge(road: Road) -> void:
@@ -166,40 +346,89 @@ func _merge(road: Road) -> void:
 func reset(seed_text: String, second: float, focus: Vector2) -> void:
 	_rng.seed = hash(seed_text)
 	agents.clear()
+	_made = 0
+	_count = 0
+	_holders.clear()
+	_near.clear()
+	_near_now.clear()
+	_urgent_wait = _rng.randf_range(0.2, 1.0) * URGENT_EVERY_S
 	for road in roads:
 		road.wait = [_rng.randf_range(0.0, 8.0), _rng.randf_range(0.0, 8.0)]
 	if enabled:
+		var kept := errors
+		errors = 0.0
 		for i in 200:
 			tick(0.1, second, focus, {}, [])
+		errors = kept
 
 
 ## trams: je Bahn [Spitze, Tempo, Belegung, Weichenlagen auf ihrem Weg, Türen offen].
 func tick(delta_s: float, second: float, focus: Vector2, road_states: Dictionary, trams: Array) -> void:
 	if not enabled:
 		return
+	_second = second
 	var density: float = DAY[floori(second / 3600.0) % 24]
 	var closed := {}
 	if _count % 6 == 0:
 		_find_near(trams)
+		_place_trams(trams)
+		_make_way()
 	_count += 1
 	for id: StringName in _crossings:
 		closed[id] = (0.0 if road_states[id] != &"go" else INF) if road_states.has(id) else _near.get(id, INF)
 	_spawn(delta_s, density, focus, closed)
+	_send_urgent(delta_s, focus)
 	var lanes := {}
 	for agent in agents:
-		lanes.get_or_add([agent.road, agent.forward], []).append(agent)
+		if agent.wreck == null:
+			lanes.get_or_add(agent.road.index * 2 + (0 if agent.forward else 1), []).append(agent)
 	for lane: Array in lanes.values():
 		lane.sort_custom(func(a: Agent, b: Agent) -> bool: return a.s > b.s)
-		var leader: Agent = null
-		for agent: Agent in lane:
-			_move(agent, leader, closed, delta_s)
-			leader = agent
+	for lane: Array in lanes.values():
+		for i in lane.size():
+			var agent: Agent = lane[i]
+			if delta_s > 0.05:
+				_decide(agent, lane, i, lanes, closed, delta_s)
+			elif agent.allowed < 0.0 or (agent.turn + _count) % THINK == 0:
+				_decide(agent, lane, i, lanes, closed, delta_s * THINK)
+			_drive(agent, delta_s)
 	var i := agents.size() - 1
 	while i >= 0:
 		var agent := agents[i]
-		if agent.s >= agent.road.total or agent.road.middle.distance_to(focus) > RANGE_M + 60.0:
+		if agent.wreck != null:
+			agent.wreck.age_s += delta_s
+		elif agent.s >= agent.road.total and not agent.next.is_empty():
+			_go_on(agent)
+		elif agent.s >= agent.road.total or i % 30 == _count % 30 and place_of(agent)[0].distance_to(focus) > (GIVE_UP_M if agent.still_s > GIVE_UP_S and not agent.on_scene else RANGE_M + 60.0):
 			agents.remove_at(i)
 		i -= 1
+
+
+func _go_on(agent: Agent) -> void:
+	agent.s -= agent.road.total
+	agent.before = [agent.road, agent.forward]
+	agent.road = agent.next[0]
+	agent.forward = agent.next[1]
+	agent.waited = 0.0
+	agent.granted = false
+	_choose(agent)
+
+
+## Der nächste Anschluss: beim Einsatz nach Weg, sonst zufällig, möglichst ohne Wenden.
+func _choose(agent: Agent) -> void:
+	agent.cruise = agent.road.speed * agent.pace
+	agent.next = []
+	if not agent.route.is_empty():
+		agent.next = agent.route.pop_front()
+		return
+	if agent.goal_s >= 0.0:
+		return
+	var options: Array = agent.road.ends[0 if agent.forward else 1]
+	var onward := options.filter(func(e: Array) -> bool: return e[0] != agent.road)
+	if not onward.is_empty():
+		options = onward
+	if not options.is_empty():
+		agent.next = options[_rng.randi_range(0, options.size() - 1)]
 
 
 func _spawn(delta_s: float, density: float, focus: Vector2, closed: Dictionary) -> void:
@@ -211,8 +440,6 @@ func _spawn(delta_s: float, density: float, focus: Vector2, closed: Dictionary) 
 		else:
 			cars += 1
 	for road in roads:
-		if road.middle.distance_to(focus) > RANGE_M:
-			continue
 		for way in 2 if road.both_ways or road.foot else 1:
 			road.wait[way] -= delta_s * density
 			if road.wait[way] > 0.0:
@@ -221,19 +448,21 @@ func _spawn(delta_s: float, density: float, focus: Vector2, closed: Dictionary) 
 			if road.foot and walkers >= MAX_WALKERS or not road.foot and cars >= MAX_CARS:
 				continue
 			var forward: bool = way == 0
-			if agents.any(func(a: Agent) -> bool: return a.road == road and a.forward == forward and a.s < 14.0 and a.kind != PEDESTRIAN):
+			var away: float = _point(road, 0.0 if forward else road.total)[0].distance_to(focus)
+			# Mitten im Netz taucht niemand auf: neu nur am Rand oder wo die Straße beginnt.
+			if away > RANGE_M or road.fed[way] and away < RANGE_M * 0.6:
 				continue
-			var agent := Agent.new()
-			agent.road = road
-			agent.forward = forward
-			agent.kind = PEDESTRIAN if road.foot else BUS if _rng.randf() < 0.07 else CAR
-			agent.cruise = road.speed * _rng.randf_range(0.85, 1.05)
-			agent.speed = agent.cruise
+			var from := FED_START_M if road.fed[way] else 0.0      # nicht mitten auf dem Knoten
+			if from > road.total / 2.0 or not _free_start(road, forward, from):
+				continue
+			var agent := _make(road, forward, PEDESTRIAN if road.foot else _any_kind())
+			if errors > 0.0 and not road.crossings.is_empty() and agent.kind in [CAR, VAN]:
+				var chance := _rng.randf() / errors
+				agent.fault = 1 if chance < 0.012 else 2 if chance < 0.017 else 0
+			agent.s = from
 			# Beginnt die Straße dicht vor dem Gleis, kommt nur jemand dazu, wenn frei ist.
 			if _blocked_at_start(agent, closed):
 				continue
-			agent.offset = _rng.randf_range(-1.0, 1.0) if road.foot else LANE_M
-			agent.look = _rng.randi_range(0, 7)
 			agents.append(agent)
 			if road.foot:
 				walkers += 1
@@ -241,14 +470,174 @@ func _spawn(delta_s: float, density: float, focus: Vector2, closed: Dictionary) 
 				cars += 1
 
 
+func _free_start(road: Road, forward: bool, at := 0.0) -> bool:
+	return not agents.any(func(a: Agent) -> bool: return a.road == road and a.forward == forward and absf(a.s - at) < 18.0 and a.kind != PEDESTRIAN)
+
+
+func _any_kind() -> int:
+	var lot := _rng.randf()
+	return BUS if lot < 0.06 else VAN if lot < 0.17 else TRUCK if lot < 0.23 else CAR
+
+
+func _make(road: Road, forward: bool, kind: int) -> Agent:
+	var agent := Agent.new()
+	agent.road = road
+	agent.forward = forward
+	agent.kind = kind
+	agent.pace = _rng.randf_range(0.85, 1.05)
+	agent.look = _rng.randi_range(0, 7)
+	agent.turn = _made % THINK
+	_made += 1
+	agent.offset = _rng.randf_range(-1.0, 1.0) if road.foot else 0.0
+	_choose(agent)
+	agent.speed = agent.cruise
+	return agent
+
+
+# --- Einsatzfahrzeuge -----------------------------------------------------------------------------------------------------
+
+func _send_urgent(delta_s: float, focus: Vector2) -> void:
+	_urgent_wait -= delta_s
+	if _urgent_wait > 0.0:
+		return
+	_urgent_wait = _rng.randf_range(0.5, 1.5) * URGENT_EVERY_S
+	var starts := []
+	for road in roads:
+		if road.foot:
+			continue
+		for way in 2 if road.both_ways else 1:
+			var away: float = _point(road, 0.0 if way == 0 else road.total)[0].distance_to(focus)
+			if away < RANGE_M and (not road.fed[way] or away > RANGE_M * 0.5) and _free_start(road, way == 0):
+				starts.append([road, way == 0])
+	if not starts.is_empty():
+		var start: Array = starts[_rng.randi_range(0, starts.size() - 1)]
+		agents.append(_rush(start[0], start[1], [AMBULANCE, AMBULANCE, POLICE, FIRE][_rng.randi_range(0, 3)]))
+
+
+func _rush(road: Road, forward: bool, kind: int) -> Agent:
+	var agent := _make(road, forward, kind)
+	agent.urgent = true
+	agent.pace = URGENT_SPEED
+	agent.cruise = road.speed * URGENT_SPEED
+	agent.speed = agent.cruise
+	return agent
+
+
+## Schickt ein Einsatzfahrzeug auf dem kürzesten Weg zur Straße, die at am nächsten liegt. false, wenn keine in der Nähe ist.
+func call_out(kind: int, at: Vector2) -> bool:
+	var best: Array = []
+	for road in roads:
+		if road.foot:
+			continue
+		for i in road.points.size() - 1:
+			var a := Vector2(road.points[i].x, road.points[i].y)
+			var spot := Geometry2D.get_closest_point_to_segment(at, a, Vector2(road.points[i + 1].x, road.points[i + 1].y))
+			if best.is_empty() or spot.distance_to(at) < best[0]:
+				best = [spot.distance_to(at), road, road.lengths[i] + spot.distance_to(a)]
+	if best.is_empty() or best[0] > RANGE_M:
+		return false
+	var before := {}       # Spur -> [[Vorgänger, Anschluss]]
+	for road in roads:
+		for way in 2:
+			for link: Array in road.ends[way]:
+				before.get_or_add(link[0].index * 2 + (0 if link[1] else 1), []).append([road.index * 2 + way, link])
+	var goal: Road = best[1]
+	var way_to := {}       # Spur -> [Länge bis zum Einsatzort, nächster Anschluss, nächste Spur]
+	var open := []
+	for way in 2 if goal.both_ways else 1:
+		way_to[goal.index * 2 + way] = [best[2] if way == 0 else goal.total - best[2], [], -1]
+		open.append(goal.index * 2 + way)
+	var pick := -1
+	var last: int = open[0]
+	while not open.is_empty():
+		open.sort_custom(func(a: int, b: int) -> bool: return way_to[a][0] > way_to[b][0])
+		var here: int = open.pop_back()
+		last = here
+		@warning_ignore("integer_division")
+		var road := roads[here / 2]
+		if (way_to[here][0] > 180.0 or not before.has(here)) and _free_start(road, here % 2 == 0):
+			pick = here
+			break
+		for entry: Array in before.get(here, []):
+			var length: float = way_to[here][0] + roads[entry[0] / 2].total
+			if not way_to.has(entry[0]) or length < way_to[entry[0]][0]:
+				if not way_to.has(entry[0]):
+					open.append(entry[0])
+				way_to[entry[0]] = [length, entry[1], here]
+	if pick < 0:
+		pick = last
+	@warning_ignore("integer_division")
+	var agent := _rush(roads[pick / 2], pick % 2 == 0, kind)
+	agent.route.clear()
+	var step := pick
+	while way_to[step][2] >= 0:
+		agent.route.append(way_to[step][1])
+		step = way_to[step][2]
+	agent.goal_s = maxf((best[2] if step % 2 == 0 else goal.total - best[2]) - 9.0 - 9.0 * agents.filter(func(a: Agent) -> bool: return a.goal_s >= 0.0).size(), 4.0)
+	_choose(agent)
+	agent.cruise = agent.road.speed * URGENT_SPEED
+	agents.append(agent)
+	return true
+
+
+## Einsatz beendet: Wracks sind weg, die Einsatzfahrzeuge fahren ohne Blaulicht weiter.
+func clear_scene(at: Vector2, reach: float) -> void:
+	for i in range(agents.size() - 1, -1, -1):
+		if agents[i].wreck != null and agents[i].wreck.position.distance_to(at) < reach:
+			agents.remove_at(i)
+		elif agents[i].goal_s >= 0.0:
+			agents[i].goal_s = -1.0
+			agents[i].on_scene = false
+			agents[i].urgent = false
+			agents[i].pace = 1.0
+			agents[i].route.clear()
+			_choose(agents[i])
+
+
+## Alle paar Ticks: Wer Blaulicht hinter sich oder vor sich hat, fährt rechts heran.
+func _make_way() -> void:
+	var urgent := agents.filter(func(a: Agent) -> bool: return a.urgent and not a.on_scene and a.wreck == null)
+	var places := urgent.map(func(a: Agent) -> Array: return place_of(a))
+	for agent in agents:
+		if agent.kind == PEDESTRIAN or agent.urgent or agent.wreck != null:
+			continue
+		agent.told = 0
+		if urgent.is_empty():
+			continue
+		var place := place_of(agent)
+		for i in urgent.size():
+			var gap: Vector2 = place[0] - places[i][0]
+			var along: float = gap.dot(places[i][2])
+			if gap.length() < URGENT_AHEAD_M and along > -4.0 and absf(gap.dot(Vector2(places[i][2].y, -places[i][2].x))) < 9.0:
+				agent.told = 1 if place[2].dot(places[i][2]) > 0.0 else 2
+
+
 func _length(agent: Agent) -> float:
-	return 0.5 if agent.kind == PEDESTRIAN else 11.0 if agent.kind == BUS else 4.5
+	return LENGTH[agent.kind]
 
 
 func _shut(agent: Agent, item: Array, closed: Dictionary) -> bool:
-	var clear: float = (item[2] - item[1] + _length(agent)) / agent.cruise + (CLEAR_S if agent.speed > agent.cruise / 2.0 else CLEAR_FROM_REST_S)
+	var clear: float = (item[2] - item[1] + _length(agent)) / maxf(agent.cruise, 1.0) + (CLEAR_S if agent.speed > agent.cruise / 2.0 else CLEAR_FROM_REST_S)
+	if agent.urgent:
+		return item[0].any(func(id: StringName) -> bool: return _near_now.get(id, INF) < clear)
+	if agent.fault == 1:
+		return item[0].any(func(id: StringName) -> bool: return _near_now.get(id, INF) < 2.2)
 	var needed := clampf(clear, APPROACH_S, APPROACH_MAX_S)
 	return item[0].any(func(id: StringName) -> bool: return closed.get(id, INF) < needed)
+
+
+## Übergänge auf dem Weg, auch die auf der nächsten Straße: [Übergänge, von, bis] ab dem Anfang dieser Straße.
+func _ahead(agent: Agent) -> Array:
+	var out := []
+	for item: Array in agent.road.crossings:
+		out.append([item[0], item[1], item[2]] if agent.forward else [item[0], agent.road.total - item[2], agent.road.total - item[1]])
+	if not agent.next.is_empty() and agent.road.total - agent.s < 60.0:
+		var road: Road = agent.next[0]
+		for item: Array in road.crossings:
+			var from: float = item[1] if agent.next[1] else road.total - item[2]
+			if from < 60.0:
+				out.append([item[0], agent.road.total + from, agent.road.total + (item[2] if agent.next[1] else road.total - item[1])])
+	return out
 
 
 ## Weg bis zum Gleis, auf dem noch angehalten werden kann.
@@ -257,21 +646,22 @@ func _stopping_m(agent: Agent) -> float:
 
 
 func _blocked_at_start(agent: Agent, closed: Dictionary) -> bool:
-	for item: Array in agent.road.crossings:
-		var from: float = item[1] if agent.forward else agent.road.total - item[2]
-		if _shut(agent, item, closed) and from - _length(agent) / 2.0 - STOP_LINE_M < _stopping_m(agent):
+	for item: Array in _ahead(agent):
+		if _shut(agent, item, closed) and item[1] - _length(agent) / 2.0 - STOP_LINE_M < _stopping_m(agent):
 			return true
 	return false
 
 
 func _find_near(trams: Array) -> void:
 	_near.clear()
+	_near_now.clear()
 	for tram: Array in trams:
 		var spans: PackedFloat64Array = tram[2]
 		for i in range(0, spans.size(), 3):
 			for part: Array in _on_segment.get(int(spans[i]), []):
 				if spans[i + 2] > part[0] - 1.0 and spans[i + 1] < part[1] + 1.0:
 					_near[part[2]] = 0.0
+					_near_now[part[2]] = 0.0
 		var sudden := 0.0 if tram[4] else APPROACH_MIN_M
 		var speed: float = tram[1]
 		var reach := speed * APPROACH_MAX_S + TRAM_ACCELERATION * APPROACH_MAX_S * APPROACH_MAX_S / 2.0
@@ -287,6 +677,8 @@ func _find_near(trams: Array) -> void:
 					if way > 0.0 and way >= sudden:
 						eta = (sqrt(speed * speed + 2.0 * TRAM_ACCELERATION * way) - speed) / TRAM_ACCELERATION + (TRAM_DOORS_S if tram[4] else 0.0)
 					_near[part[2]] = minf(_near.get(part[2], INF), eta)
+					if speed > 0.5:
+						_near_now[part[2]] = minf(_near_now.get(part[2], INF), maxf(way, 0.0) / speed)
 			var room := _track.segment_length_m(at.segment) - at.offset_m if at.facing_forward else at.offset_m
 			var next := _track.advance(at, room + 1e-6, tram[3])
 			if next.segment == at.segment:
@@ -295,29 +687,276 @@ func _find_near(trams: Array) -> void:
 			at = next
 
 
-func _move(agent: Agent, leader: Agent, closed: Dictionary, delta_s: float) -> void:
+## Punkte entlang der Bahnen, für Straßen mit Gleis in der Fahrbahn.
+func _place_trams(trams: Array) -> void:
+	_tram_boxes.clear()
+	if not roads.any(func(r: Road) -> bool: return not r.shared.is_empty()):
+		return
+	for tram: Array in trams:
+		var spans: PackedFloat64Array = tram[2]
+		for i in range(0, spans.size(), 3):
+			var count := maxi(1, ceili((spans[i + 2] - spans[i + 1]) / 4.0))
+			for k in count + 1:
+				var spot := _track.sample(PackedFloat64Array([spans[i], lerpf(spans[i + 1], spans[i + 2], float(k) / count)]))
+				_tram_boxes.append(Vector2(spot[0], spot[1]))
+
+
+## Freie Strecke bis zu Wracks, Stehengebliebenen und Bahnen in der eigenen Spur.
+func _free_ahead(agent: Agent) -> float:
+	var best := INF
+	var place: Array = []
+	var spots := []
+	for other in agents:
+		if other.wreck != null and other != agent:
+			spots.append([other.wreck.position, LENGTH[other.kind] / 2.0])
+	if not _tram_boxes.is_empty() and _is_shared(agent):
+		for spot: Vector2 in _tram_boxes:
+			spots.append([spot, 1.0])
+	for entry: Array in spots:
+		if place.is_empty():
+			place = place_of(agent)
+		var gap: Vector2 = entry[0] - place[0]
+		var along: float = gap.dot(place[2])
+		if along > 0.0 and along < 40.0 and absf(gap.dot(Vector2(place[2].y, -place[2].x))) < 1.4 + WIDTH[agent.kind] / 2.0:
+			best = minf(best, along - entry[1] - _length(agent) / 2.0)
+	return best
+
+
+## Erlaubtes Tempo aus Übergängen, Vorausfahrenden, Knoten und Blaulicht. delta_s ist die Zeit seit der letzten Entscheidung.
+func _decide(agent: Agent, lane: Array, place: int, lanes: Dictionary, closed: Dictionary, delta_s: float) -> void:
+	if agent.stall_s > 0.0:
+		agent.stall_s -= delta_s
+		agent.speed = 0.0
+		agent.allowed = 0.0
+		agent.blinker = 12
+		return
 	var allowed := agent.cruise
 	var length := _length(agent)
 	var front := agent.s
-	for item: Array in agent.road.crossings:
-		var from: float = item[1] if agent.forward else agent.road.total - item[2]
-		var to: float = item[2] if agent.forward else agent.road.total - item[1]
+	var walking := agent.kind == PEDESTRIAN
+	var room := INF          # Heck des Vorausfahrenden, ab Anfang dieser Straße
+	var leader_speed := INF
+	if not walking:
+		var ahead: Agent = null
+		var shift := 0.0
+		for i in range(place - 1, -1, -1):
+			if not (agent.urgent and lane[i].pull > 0.6 and not _near_end(lane[i]) and (agent.middle > 0.85 or lane[i].s - agent.s < (length + _length(lane[i])) / 2.0)):
+				ahead = lane[i]
+				break
+		if ahead == null and not agent.next.is_empty():
+			shift = agent.road.total
+			for other: Agent in lanes.get(agent.next[0].index * 2 + (0 if agent.next[1] else 1), []):
+				if other != agent and not (agent.urgent and other.pull > 0.6 and not _near_end(other)) and (ahead == null or other.s < ahead.s):
+					ahead = other
+		if ahead != null:
+			room = ahead.s + shift - _length(ahead) / 2.0 - length / 2.0
+			leader_speed = ahead.speed
+	for item: Array in _ahead(agent):
+		var from: float = item[1]
+		var to: float = item[2]
 		var line := from - STOP_LINE_M - length / 2.0
-		# Wer auf dem Gleis ist oder nicht mehr davor anhalten kann, räumt.
 		var gap := from - front - length / 2.0
+		if agent.fault == 2 and gap < -3.0 and front < to:
+			agent.fault = 0
+			agent.stall_s = _rng.randf_range(10.0, 25.0)
+		# Eilt es, läuft man los.
+		if walking and front > from - 0.5 and front < to and item[0].any(func(id: StringName) -> bool: return _near_now.get(id, INF) < 2.5):
+			allowed = 4.0
+		# Wer auf dem Gleis ist oder nicht mehr davor anhalten kann, räumt.
 		if gap <= 0.0 or gap < _stopping_m(agent) - 0.1:
 			continue
 		var shut := _shut(agent, item, closed)
+		if agent.urgent:
+			agent.held_s = agent.held_s + delta_s if shut and agent.speed < 2.0 else 0.0
+			allowed = minf(allowed, maxf(5.0, sqrt(2.0 * BRAKING * gap)))
 		# Niemand fährt auf die Gleise, wenn dahinter kein Platz ist.
-		if not shut and leader != null and agent.kind != PEDESTRIAN:
-			shut = leader.speed < 2.0 and leader.s > from and leader.s - (11.0 if leader.kind == BUS else 4.5) < to + length
+		if not shut and not walking:
+			shut = leader_speed < 2.0 and room + length / 2.0 > from and room - length / 2.0 < to
+		# Auch nicht, wenn er vor dem Knoten dahinter warten müsste und dabei auf dem Gleis stünde.
+		if not shut and agent.held_up and _waits_on(agent, item):
+			shut = true
 		if shut:
 			allowed = minf(allowed, sqrt(2.0 * BRAKING * maxf(line - front, 0.0)))
-	if leader != null and agent.kind != PEDESTRIAN:
-		var ahead := leader.s - (11.0 if leader.kind == BUS else 4.5) - 2.0 - agent.s
-		allowed = minf(allowed, sqrt(2.0 * BRAKING * maxf(ahead, 0.0)))
-	agent.speed = move_toward(agent.speed, allowed, (ACCELERATION if allowed > agent.speed else 2.0 * BRAKING) * delta_s)
+	if not walking:
+		allowed = minf(allowed, sqrt(2.0 * BRAKING * maxf(room - 2.0 - front, 0.0)))
+		var free := _free_ahead(agent)
+		if free < INF:
+			allowed = minf(allowed, sqrt(2.0 * BRAKING * maxf(free - 3.0, 0.0)))
+		agent.blinker = 0
+		if not agent.next.is_empty():
+			allowed = minf(allowed, _junction(agent, lanes, room, delta_s))
+		if agent.goal_s >= 0.0 and agent.next.is_empty():
+			allowed = minf(allowed, sqrt(2.0 * BRAKING * maxf(agent.goal_s - front, 0.0)))
+			agent.on_scene = agent.on_scene or agent.goal_s - front < 1.0
+		var tracks := agent.road.crossings.any(func(c: Array) -> bool:
+			var at := agent.s if agent.forward else agent.road.total - agent.s
+			return at > c[1] - length and at < c[2] + length)
+		tracks = tracks or _near_end(agent) or not agent.before.is_empty() and agent.s < TURN_M + length
+		if agent.urgent:
+			# In der eigenen Spur, zum Überholen in die Mitte.
+			var early := front > 12.0 and agent.road.total - front > 48.0
+			# Kommt jemand entgegen, der noch nicht Platz gemacht hat, bleibt es in der Spur.
+			early = early and not lanes.get(agent.road.index * 2 + (1 if agent.forward else 0), []).any(func(o: Agent) -> bool:
+				var at := agent.road.total - o.s
+				return o.pull < 0.6 and at > front - length and at < front + 65.0)
+			if agent.middle > 0.2:
+				for o: Agent in lanes.get(agent.road.index * 2 + (1 if agent.forward else 0), []):
+					var gap := agent.road.total - o.s - front - (length + _length(o)) / 2.0
+					if o.pull < 0.6 and gap > -2.0 and gap < 45.0:
+						allowed = minf(allowed, sqrt(2.0 * BRAKING * maxf(gap * 0.4 - 2.0, 0.0)))
+			var passing := lane.any(func(o: Agent) -> bool: 
+				return o != agent and (absf(o.s - front) < (length + _length(o)) / 2.0 + 2.0 or early and o.pull > 0.3 and o.s > front and o.s < front + 30.0 and not _near_end(o)))
+			agent.middle = move_toward(agent.middle, 1.0 if passing else 0.0, delta_s * 0.7)
+		# Fährt gerade jemand mit Blaulicht vorbei, bleibt man, wo man ist.
+		elif agent.pull > 0.3 and lane.any(func(o: Agent) -> bool: return o.urgent and not o.on_scene and absf(o.s - front) < (length + _length(o)) / 2.0 + 3.0):
+			agent.told = 1
+			tracks = false
+		if agent.told > 0 and not tracks:
+			allowed = minf(allowed, 1.0 if agent.told == 1 else 4.0)
+		agent.pull = move_toward(agent.pull, 1.0 if agent.told > 0 and not tracks else 0.0, delta_s * 0.5)
+	agent.allowed = allowed
+
+
+func _drive(agent: Agent, delta_s: float) -> void:
+	agent.braking = agent.allowed < agent.speed - 0.2 or agent.speed < 0.3
+	agent.still_s = agent.still_s + delta_s if agent.speed < 0.2 else 0.0
+	agent.speed = move_toward(agent.speed, agent.allowed, (ACCELERATION if agent.allowed > agent.speed else 2.0 * BRAKING) * delta_s)
 	agent.s += agent.speed * delta_s
+
+
+## Läge der Halteplatz vor dem Knoten auf diesem Übergang?
+func _waits_on(agent: Agent, item: Array) -> bool:
+	if agent.next.is_empty() or item[1] >= agent.road.total:
+		return false
+	var nose := agent.road.total - LINE_M
+	return nose > item[1] - 0.5 and nose - _length(agent) < item[2] + 0.5
+
+
+## Erlaubtes Tempo vor dem Knoten: Bogen, Vorfahrt, Ampel, Platz dahinter.
+func _junction(agent: Agent, lanes: Dictionary, room: float, delta_s: float) -> float:
+	var left := agent.road.total - agent.s
+	if left > 45.0:
+		return INF
+	var way := _heading(agent.road, agent.forward, agent.road.total)
+	var out := _heading(agent.next[0], agent.next[1], 0.0)
+	var turn := way.angle_to(out)          # positiv nach links (Ost, Nord)
+	if left < BLINK_M and absf(turn) > 0.45:
+		agent.blinker = 4 if turn > 0.0 else 8
+	var bend := 4.0 if absf(turn) > 1.0 else 7.0 if absf(turn) > 0.45 else INF
+	var allowed := sqrt(bend * bend + 2.0 * BRAKING * maxf(left - TURN_M, 0.0)) if bend < INF else INF
+	var line := left - LINE_M - _length(agent) / 2.0
+	var hurry := agent.urgent or agent.told == 1
+	var held: Array = _holders.get_or_add(agent.next[2], [])
+	for i in range(held.size() - 1, -1, -1):
+		var other: Agent = held[i][0]
+		if other.wreck != null or not agents.has(other) or other.road != held[i][1] and other.s > LINE_M + _length(other) / 2.0:
+			held.remove_at(i)
+	agent.held_up = false
+	if line < -0.5 or held.any(func(h: Array) -> bool: return h[0] == agent):          # schon im Knoten
+		return allowed
+	var stop := room < agent.road.total + TURN_M + _length(agent) / 2.0
+	var mine: Array = []
+	var others: Array = _junctions.get(agent.next[2], [])
+	for entry: Array in others:
+		if entry[0] == agent.road and entry[1] == agent.forward:
+			mine = entry
+	if not hurry and agent.next[3] == "signals" and not mine.is_empty():
+		var clock: float = fposmod(_second + float(hash(agent.next[2]) % 60), CYCLE_S) - mine[3] * CYCLE_S / 2.0
+		stop = stop or clock < 0.0 or clock > GREEN_S
+	var yielded_to: Agent = null
+	for entry: Array in others:
+		if stop:
+			break
+		if entry == mine:
+			continue
+		var from := _heading(entry[0], entry[1], entry[0].total)
+		var side := way.angle_to(from)
+		var facing := absf(side) > 2.4
+		for other: Agent in lanes.get(entry[0].index * 2 + (0 if entry[1] else 1), []):
+			var rest: float = other.road.total - other.s
+			if rest > 40.0:
+				break
+			var theirs := from.angle_to(_heading(other.next[0], other.next[1], 0.0)) if not other.next.is_empty() else 0.0
+			if facing and turn < 0.45 and theirs < 0.45:
+				continue                    # Gegenverkehr geradeaus oder nach rechts stört nicht
+			var soon := rest < other.speed * 4.0 + LINE_M + 3.0
+			var first := false
+			if hurry:
+				first = false
+			elif other.urgent or other.told == 1:
+				first = soon
+			elif agent.next[3] == "yield":
+				first = soon and (entry[2] != "yield" or side > 0.45 and side < 2.4 or facing and turn > 0.45)
+			else:
+				first = soon and (facing and turn > 0.45 and theirs < 0.45 or entry[2] == agent.next[3] and entry[2] != "signals" and side > 0.45 and side < 2.4) and (other.speed > 1.0 or not facing)
+			if first and not agent.granted:
+				stop = true
+				yielded_to = other
+				break
+	# Wer noch hindurchfährt und den Weg kreuzt, wird abgewartet.
+	if not stop:
+		for entry: Array in held:
+			if entry[1] == agent.road and entry[2] == agent.forward:
+				continue
+			var from := _heading(entry[1], entry[2], entry[1].total)
+			# Lange Fahrzeuge scheren auch beim Rechtsabbiegen aus.
+			var wide := absf(turn) > 0.45 and _length(agent) > 7.0 or absf(entry[3]) > 0.45 and _length(entry[0]) > 7.0
+			if absf(way.angle_to(from)) < 2.4 or turn > 0.45 or entry[3] > 0.45 or wide:
+				stop = true
+				break
+	# Stehen alle, verständigt man sich. Sonst lässt einen irgendwann jemand hinein.
+	agent.granted = agent.granted or agent.waited > 3.0 + agent.look and yielded_to != null and yielded_to.speed < 0.3 or agent.waited > 25.0
+	agent.waited = agent.waited + delta_s if stop and agent.speed < 0.5 else 0.0
+	# Wer auf dem Gleis steht und eine Bahn kommen sieht, fährt weg, solange dahinter Platz ist.
+	if stop and room >= agent.road.total + _length(agent) / 2.0 and _ahead(agent).any(func(c: Array) -> bool:
+			return agent.s + _length(agent) / 2.0 > c[1] and agent.s - _length(agent) / 2.0 < c[2] and c[0].any(func(id: StringName) -> bool: return _near.get(id, INF) < 20.0)):
+		stop = false
+		agent.granted = true
+	agent.held_up = stop
+	if not stop and (line < _stopping_m(agent) + 3.0 or agent.road.crossings.any(func(c: Array) -> bool: return _waits_on(agent, c if agent.forward else [c[0], agent.road.total - c[2], agent.road.total - c[1]]))):
+		held.append([agent, agent.road, agent.forward, turn])
+	if stop:
+		allowed = minf(allowed, sqrt(2.0 * BRAKING * maxf(line - 0.3, 0.0)))
+	elif agent.urgent:
+		allowed = minf(allowed, maxf(6.0, sqrt(2.0 * BRAKING * maxf(line, 0.0))))
+	return allowed
+
+
+## Ort, Höhe und Fahrtrichtung eines Teilnehmers, im Knoten auf dem Abbiegebogen.
+func place_of(agent: Agent) -> Array:
+	if agent.wreck != null:
+		return [agent.wreck.position, agent.wreck.height, Vector2(sin(agent.wreck.heading), cos(agent.wreck.heading))]
+	var road := agent.road
+	if not agent.next.is_empty() and road.total - agent.s < TURN_M:
+		return _bend(agent, road, agent.forward, agent.next[0], agent.next[1], 0.5 * (1.0 - (road.total - agent.s) / TURN_M))
+	if not agent.before.is_empty() and agent.s < TURN_M:
+		return _bend(agent, agent.before[0], agent.before[1], road, agent.forward, 0.5 + 0.5 * agent.s / TURN_M)
+	return _lane(road, agent.forward, agent.s, _side(agent, road))
+
+
+## Abstand rechts der Straßenachse.
+func _side(agent: Agent, road: Road) -> float:
+	if agent.kind == PEDESTRIAN:
+		return agent.offset
+	return lerpf(LANE_M * (1.0 - agent.middle) if road.both_ways else 0.0, 1.6 + WIDTH[agent.kind] / 2.0, agent.pull)
+
+
+func _lane(road: Road, forward: bool, s: float, side: float) -> Array:
+	var at := _point(road, s if forward else road.total - s)
+	var way: Vector2 = at[2] if forward else -at[2]
+	return [at[0] + Vector2(way.y, -way.x) * side, at[1], way]
+
+
+func _bend(agent: Agent, from: Road, from_way: bool, to: Road, to_way: bool, t: float) -> Array:
+	var a := _lane(from, from_way, maxf(from.total - TURN_M, 0.0), _side(agent, from))
+	var b := _lane(to, to_way, minf(TURN_M, to.total), _side(agent, to))
+	var middle: Vector2 = (a[0] + b[0]) / 2.0
+	var meet: Variant = Geometry2D.line_intersects_line(a[0], a[2], b[0], b[2])
+	if meet != null and absf(a[2].cross(b[2])) > 0.2 and middle.distance_to(meet) < TURN_M * 2.0:
+		middle = meet
+	var at: Vector2 = a[0].lerp(middle, t).lerp(middle.lerp(b[0], t), t)
+	var way: Vector2 = (middle - a[0]).lerp(b[0] - middle, t)
+	return [at, lerpf(a[1], b[1], t), way.normalized() if way.length() > 0.01 else a[2]]
 
 
 ## [Ort, Höhe, Richtung] an der Stelle d der Straße.
@@ -333,13 +972,16 @@ func _point(road: Road, d: float) -> Array:
 	return [Vector2(a.x, a.y).lerp(Vector2(b.x, b.y), t), lerpf(a.z, b.z, t), direction]
 
 
-## Zum Zeichnen: je Teilnehmer Art, Ost, Nord, Höhe, Azimut, Farbwahl wie in TvSnapshot.agents.
+## Zum Zeichnen: je Teilnehmer AGENT_STRIDE Werte wie in TvSnapshot.agents.
 func picture() -> PackedFloat64Array:
 	var out := PackedFloat64Array()
 	for agent in agents:
-		var at := _point(agent.road, agent.s if agent.forward else agent.road.total - agent.s)
-		var direction: Vector2 = at[2] if agent.forward else -at[2]
-		var right := Vector2(direction.y, -direction.x)
-		var position: Vector2 = at[0] + right * agent.offset
-		out.append_array(PackedFloat64Array([agent.kind, position.x, position.y, at[1], fposmod(rad_to_deg(atan2(direction.x, direction.y)), 360.0), agent.look, 0, 0]))
+		var place := place_of(agent)
+		var lights := agent.blinker if agent.kind != PEDESTRIAN else 0
+		if agent.urgent:
+			lights |= TvSnapshot.LIGHT_BLUE
+		if agent.braking and agent.kind != PEDESTRIAN:
+			lights |= TvSnapshot.LIGHT_BRAKE
+		out.append_array(PackedFloat64Array([agent.kind, place[0].x, place[0].y, place[1], fposmod(rad_to_deg(atan2(place[2].x, place[2].y)), 360.0), agent.look,
+			lights if agent.wreck == null else 12, agent.wreck.roll if agent.wreck != null else 0.0]))
 	return out

@@ -7,7 +7,8 @@ extends TvSimulationApi
 const Run := preload("res://systems/simulation/run.gd")
 const Driver := preload("res://systems/simulation/driver.gd")
 const Passengers := preload("res://systems/simulation/passengers.gd")
-const RoadTraffic := preload("res://systems/simulation/road_traffic.gd")
+const Road := preload("res://systems/simulation/road_traffic.gd")
+const Collisions := preload("res://systems/simulation/collisions.gd")
 const Supervision := preload("res://systems/simulation/supervision.gd")
 
 ## So weit vorher nimmt eine Weiche eine Anforderung an, so weit vorher stellt die Automatik.
@@ -24,6 +25,13 @@ const STUCK_S := 180.0
 const RAMP_S := 18.0
 ## Leitstelle: bis Hilfe da ist und alles geräumt hat. Spielregel, in Wirklichkeit dauert das viel länger.
 const HELP_S := 50.0
+## Unfälle werden nur so nah am Mittelpunkt gerechnet. Danach steht eine KI-Bahn so lange, bis die Stelle geräumt ist; beim Spieler
+## räumt die Leitstelle auf Anruf, sonst erst spät von selbst.
+const CRASH_M := 350.0
+const CLEAR_AFTER_S := 100.0
+const CLEAR_LATE_S := 420.0
+## Schaden und Ruck zählen wie beim Stoß zweier gleich schwerer Bahnen: Dort ist der Aufprall doppelt so groß wie die Tempoänderung.
+const STIFF := 2.0
 ## Ab diesem Schaden fährt der Wagen nicht weiter.
 const WRECK_DAMAGE := 0.6
 ## So weit offen bleibt eine klemmende Tür, wie in systems/vehicles/doors.gd.
@@ -52,7 +60,7 @@ var _platforms := {}
 var _switch_rows: Array = []
 var _trams := false
 var _passengers := Passengers.new()
-var _road := RoadTraffic.new()
+var _road := Road.new()
 var _supervision := Supervision.new()
 ## Fahrten, die die KI nicht mehr einsetzt.
 var _finished := {}
@@ -69,6 +77,7 @@ var _rng := RandomNumberGenerator.new()
 var _known_faults := {}
 var _deadman := &""
 var _help_s := -1.0
+var _road_hit := -1000
 var _departures: Dictionary[StringName, Array] = {}
 ## Fahrgastwagen für Kurse ohne Fahrzeugangabe, jede Bauart so oft, wie sie Wagen hat. Arbeitswagen fährt nur, wer sie wählt.
 var _fleet: Array[StringName] = []
@@ -134,6 +143,8 @@ func tick() -> void:
 		if index % 6 == slot:
 			run.reserve(_signals, now, not _waits(run, now))
 			run.gap_at = now.travelled_m + _gap(run, now)
+			if run.ai and _road.enabled:
+				run.gap_at = minf(run.gap_at, now.travelled_m + _road_gap(run, now))
 			if not player:
 				run.look(_track, _signals, now)
 				run.read_signals(_signals, now, _waits(run, now))
@@ -156,8 +167,11 @@ func tick() -> void:
 		_tiers()
 	if _tick % 600 == 0:
 		_write_departures()
+	if _road.enabled and _tick % 30 == 10:
+		_watch_road()
 	if _tick % 60 == 15 and _hazards > 0.0:
 		_break_down()
+	_crashes()
 	_road.tick(TICK_S, _second, _centre(), _signals.road_states(), _tram_view())
 	_retire()
 
@@ -418,7 +432,7 @@ func _fill(run: Run, now: TvVehicleState) -> void:
 		_deadman = deadman
 		if deadman != &"":
 			message.emit(&"deadman", {"code": deadman})
-	if now.impact_mps > 0.3:
+	if now.impact_mps > 0.3 and _tick - _road_hit > 60:
 		message.emit(&"impact", {"speed_mps": now.impact_mps})
 	if now.derailed and now.speed_mps == 0.0 and not _wrecked:
 		_wrecked = true
@@ -466,6 +480,167 @@ func _gap(run: Run, now: TvVehicleState) -> float:
 		passed += room
 		at = next
 	return best
+
+
+## Freier Weg einer KI-Bahn bis zu Autos auf dem Gleis, Unfällen oder Übergängen mit Blaulicht. Was zu dicht liegt, um noch zu halten, zählt nicht.
+func _road_gap(run: Run, now: TvVehicleState) -> float:
+	var spans := _road.blocked()
+	if spans.is_empty():
+		return INF
+	var sides := run.sides(_signals)
+	var at := now.front
+	var passed := 0.0
+	var need := now.speed_mps * now.speed_mps / 2.4
+	while passed <= 120.0:
+		var forward := at.facing_forward
+		var best := INF
+		for part in spans:
+			for i in range(0, part.size(), 3):
+				if int(part[i]) == at.segment:
+					var gap := part[i + 1] - at.offset_m if forward else at.offset_m - part[i + 2]
+					if gap > 0.0 and passed + gap >= need:
+						best = minf(best, passed + gap)
+		if best < INF:
+			return best
+		var room := _track.segment_length_m(at.segment) - at.offset_m if forward else at.offset_m
+		var next := _track.advance(at, room + 1e-6, sides)
+		if next.segment == at.segment:
+			break
+		passed += room
+		at = next
+	return INF
+
+
+## Stöße mit Straßenfahrzeugen und zwischen Bahnen auf kreuzenden Gleisen.
+func _crashes() -> void:
+	var near: Array = []       # [Kurs, Zustand, Stücke, Ort der Spitze]
+	var centre := _centre()
+	for run: Run in _runs.values():
+		var now := _vehicles.state(run.handle)
+		var tip := _position(now.front)
+		if tip.distance_to(centre) < CRASH_M:
+			near.append([run, now, [], tip])
+	for agent in _road.agents if _road.enabled else []:
+		if agent.wreck != null:
+			Collisions.slide(agent.wreck, TICK_S)
+	for i in near.size():
+		var run: Run = near[i][0]
+		var now: TvVehicleState = near[i][1]
+		var reach: float = run.length_m + 12.0
+		if _road.enabled:
+			for agent in _road.agents:
+				var place := _road.place_of(agent)
+				if place[0].distance_to(near[i][3]) < reach:
+					_touch_road(near[i], agent, place)
+		for k in range(i + 1, near.size()):
+			if near[k][3].distance_to(near[i][3]) < reach + near[k][0].length_m and (absf(now.speed_mps) > 0.05 or absf(near[k][1].speed_mps) > 0.05):
+				_touch_tram(near[i], near[k])
+
+
+func _pieces(entry: Array) -> Array:
+	if entry[2].is_empty():
+		entry[2] = Collisions.pieces(_track, entry[1].occupied, entry[1].front)
+	return entry[2]
+
+
+func _touch_road(entry: Array, agent: Road.Agent, place: Array) -> void:
+	var run: Run = entry[0]
+	var now: TvVehicleState = entry[1]
+	var half_long: float = Road.LENGTH[agent.kind] / 2.0
+	var half_broad: float = Road.WIDTH[agent.kind] / 2.0
+	var best: Array = []
+	for piece: Collisions.Piece in _pieces(entry):
+		var found := Collisions.touch(piece, Collisions.HALF_TRAM_M, place[0], place[2], half_long, half_broad)
+		if not found.is_empty() and (best.is_empty() or found[1] > best[1]):
+			best = [found[0], found[1], piece]
+	if best.is_empty():
+		return
+	if agent.kind == Road.PEDESTRIAN:
+		# Gezeigt wird nichts: Das Bild blendet ab, die Fahrt endet.
+		if absf(now.speed_mps) > 1.5 and best[0].dot(best[2].along) * now.speed_mps > 0.5:
+			_road.agents.erase(agent)
+			if run.course == _player_course:
+				_emit(_supervision.note(&"person", true))
+				_report = _supervision.report()
+				message.emit(&"person", {"report": _report})
+		return
+	var fresh: bool = agent.wreck == null
+	var wreck: Collisions.Wreck = agent.wreck
+	if fresh:
+		wreck = Collisions.Wreck.new()
+		wreck.position = place[0]
+		wreck.height = place[1]
+		wreck.heading = atan2(place[2].x, place[2].y)
+		wreck.velocity = place[2] * agent.speed
+	var result := Collisions.hit(wreck, Road.MASS[agent.kind], half_long, half_broad, best[2], best[0], now.speed_mps, now.mass_kg)
+	if fresh and result[1] < 0.3:
+		return                 # nur nebeneinander, kein Stoß
+	agent.wreck = wreck
+	wreck.position += best[0] * best[1] * 0.8
+	if result[1] > 0.0:
+		if run.course == _player_course:
+			_road_hit = _tick
+		_vehicles.strike(run.handle, result[0], absf(result[0]) * STIFF)
+	if not fresh:
+		return
+	if run.course == _player_course:
+		_road_hit = _tick
+		_emit(_supervision.note(&"traffic", true))
+		message.emit(&"crash", {"code": &"bus" if agent.kind == Road.BUS else &"truck" if agent.kind in [Road.TRUCK, Road.FIRE] else &"car", "speed_mps": result[1]})
+	else:
+		run.broken_until = maxf(run.broken_until, _second + CLEAR_AFTER_S)
+	_road.call_out(Road.POLICE, wreck.position)
+	if result[1] > 4.0:
+		_road.call_out(Road.AMBULANCE, wreck.position)
+
+
+func _touch_tram(one: Array, two: Array) -> void:
+	for a: Collisions.Piece in _pieces(one):
+		for b: Collisions.Piece in _pieces(two):
+			if a.middle.distance_squared_to(b.middle) > 36.0 or absf(a.along.dot(b.along)) > 0.995:
+				continue           # Hintereinander und auf Nachbargleisen rechnet rail_vehicles.gd oder gar nichts
+			var found := Collisions.touch(a, Collisions.HALF_CLASH_M, b.middle, b.along, b.half, Collisions.HALF_CLASH_M)
+			if found.is_empty() or _same_track(one[1].occupied, two[1].occupied):
+				continue
+			var result := Collisions.clash(a, one[1].speed_mps, one[1].mass_kg, b, two[1].speed_mps, two[1].mass_kg, found[0])
+			if result.is_empty():
+				continue
+			_vehicles.strike(one[0].handle, result[0], result[2])
+			_vehicles.strike(two[0].handle, result[1], result[2])
+			for entry: Array in [one, two]:
+				if entry[0].course == _player_course:
+					if result[2] > 0.5:
+						message.emit(&"crash", {"code": &"tram", "speed_mps": result[2]})
+				else:
+					entry[0].broken_until = maxf(entry[0].broken_until, _second + CLEAR_AFTER_S)
+			return
+
+
+func _same_track(a: PackedFloat64Array, b: PackedFloat64Array) -> bool:
+	for i in range(0, a.size(), 3):
+		for k in range(0, b.size(), 3):
+			if a[i] == b[k]:
+				return true
+	return false
+
+
+## Einsatzfahrzeuge beim Spieler ansagen und werten, ob er sie aufhält. Alte Unfallstellen räumt jemand von selbst.
+func _watch_road() -> void:
+	var player: Run = _runs.get(_player_course)
+	for agent in _road.agents.duplicate():
+		if agent.wreck != null and agent.wreck.age_s > (CLEAR_AFTER_S if player == null or agent.wreck.position.distance_to(_centre()) > 150.0 else CLEAR_LATE_S):
+			_road.clear_scene(agent.wreck.position, 30.0)
+			return
+		if player == null or not agent.urgent or agent.on_scene:
+			continue
+		var now := _vehicles.state(player.handle)
+		var away: float = _road.place_of(agent)[0].distance_to(_position(now.front))
+		if agent.told == 0 and away < 130.0:
+			agent.told = 1
+			message.emit(&"siren", {})
+		elif agent.told == 1 and agent.held_s > 3.0 and away < 60.0 and absf(now.speed_mps) > 1.0:
+			agent.told = 2
+			_emit(_supervision.note(&"siren", true))
 
 
 func _platform_at(platform_id: StringName) -> Array:
@@ -803,10 +978,14 @@ func act(action: StringName, value := 0) -> bool:
 		&"call_control":
 			if _help_s >= 0.0:
 				return false
-			_help_s = HELP_S if _needs_help(now) else 0.05
+			_help_s = HELP_S if _needs_help(now) or _wrecks_near(now) else 0.05
 			message.emit(&"helped", {"code": &"called"})
 			return true
 	return false
+
+
+func _wrecks_near(now: TvVehicleState) -> bool:
+	return _road.agents.any(func(a: Road.Agent) -> bool: return a.wreck != null and a.wreck.position.distance_to(_position(now.front)) < 60.0)
 
 
 func _needs_help(now: TvVehicleState) -> bool:
@@ -819,7 +998,13 @@ func _help(run: Run, now: TvVehicleState) -> void:
 	if _help_s > 0.0:
 		return
 	_help_s = -1.0
+	var wrecks := _wrecks_near(now)
+	if wrecks:
+		_road.clear_scene(_position(now.front), 60.0)
 	if not _needs_help(now):
+		if wrecks:
+			message.emit(&"helped", {"code": &"done"})
+			return
 		message.emit(&"helped", {"code": &"nothing"})
 		return
 	var stuck := now.derailed or now.damage >= WRECK_DAMAGE
@@ -865,6 +1050,7 @@ func cancel_trips(trip_ids: Array[StringName]) -> void:
 
 func set_hazards(level: float) -> void:
 	_hazards = level
+	_road.errors = level
 
 
 func trip_report() -> Dictionary:
@@ -932,6 +1118,7 @@ func load_state(state: Dictionary) -> Error:
 		_cancelled[StringName(id)] = true
 	_rules = TvOperationRules.restore(state.get("rules", {}))
 	_hazards = state.get("hazards", 0.0)
+	_road.errors = _hazards
 	_runs.clear()
 	_player_course = StringName(state.player)
 	for course: String in state.runs:

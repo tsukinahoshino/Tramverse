@@ -50,7 +50,7 @@ var _mode := &"free"
 
 func _write_notice() -> void:
 	_notice.text = ("" if guest == "" else "GAST aus %s: fuhr in dieser Stadt nie\n" % guest) + "PLATZHALTER: Fahrzeug, %sFahrdraht · Tempo angenommen%s\nMasten, Borde, %sGrün, Fassadenart: frei gesetzt" % [
-		"Gebäude, " if facts.get("assumed_buildings", true) else "", " · Gelände eben" if facts.get("flat", true) else "", "Dächer, " if facts.get("assumed_buildings", true) else ""]
+		"Gebäude, " if facts.get("assumed_buildings", true) else "", " · Gelände eben" if facts.get("flat", true) else "", "Haltestellen, " if facts.get("assumed_buildings", true) else ""]
 
 
 func _init() -> void:

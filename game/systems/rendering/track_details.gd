@@ -3,6 +3,7 @@ extends RefCounted
 ## je Rasterfeld. Alles ist Darstellung nach Regeln: Wo Masten, Borde und Dächer in Wirklichkeit stehen, ist nicht belegt.
 
 const MeshTools := preload("res://systems/rendering/mesh_tools.gd")
+const StopView := preload("res://systems/rendering/stop_view.gd")
 const Surfaces := preload("res://systems/rendering/surfaces.gd")
 
 const CELL_M := 128.0
@@ -34,6 +35,8 @@ var _instances := {}        # [Art, Feld] -> Array[Transform3D]
 var _kits := {}             # [Art, Feld] -> MeshTools, durchgehende Profile
 var _groups := {}           # Art -> Array[GeometryInstance3D]
 var _gauge := 1.435
+## Haltestellen mit Mast, für stop_view.gd.
+var stop_places: Array[StopView.Place] = []
 
 
 func build(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D, surfaces: Surfaces) -> void:
@@ -50,7 +53,7 @@ func build(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 		_crossed.get_or_add(row.segment_id, []).append([row.from_m, row.to_m])
 	_index_axes()
 	_index_houses(city)
-	var platforms := city.rows("SELECT p.id, p.side, p.travel, s.segment_id, s.from_m, s.to_m FROM platform p JOIN platform_span s ON s.platform_id = p.id ORDER BY p.id, s.seq")
+	var platforms := city.rows("SELECT p.id, p.side, p.travel, p.height_mm, p.stop_segment, p.stop_at_m, s.segment_id, s.from_m, s.to_m FROM platform p JOIN platform_span s ON s.platform_id = p.id ORDER BY p.id, s.seq")
 	_index_platforms(platforms)
 	_rails()
 	for row in segments:
@@ -61,7 +64,7 @@ func build(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 			_kerb_row(index, row.id)
 		if row.track_body != "street" and row.surface in ["unknown", "ballast"]:
 			_bed_row(index, row.id)
-	_shelters(platforms)
+	_stops(platforms)
 	_commit(surfaces)
 
 
@@ -320,61 +323,82 @@ func _kerb_row(segment: int, id: String) -> void:
 			_sweep("kerb", spine[i], spine[i + 1], side * KERB_OUT_M, 1.0, KERB, metres[i], metres[i + 1])
 
 
-## Ein Unterstand mit Haltestellenschild je Bahnsteig, hinter der Kante, offen zum Gleis.
-func _shelters(platforms: Array[Dictionary]) -> void:
+## Haltestellen: Leitstreifen auf ganzer Länge, Unterstand in der Mitte, Mast am Haltepunkt, Anzeige dazwischen. Teile, für die kein Platz ist, fallen weg.
+func _stops(platforms: Array[Dictionary]) -> void:
 	var done := {}
 	for row in platforms:
-		if done.has(row.id):
-			continue
 		var segment := _track.segment_index(row.segment_id)
+		var height: float = 0.2 if row.height_mm == null else row.height_mm / 1000.0
+		_guide(segment, row, height)
+		if done.has(row.id):
+			if row.segment_id == row.stop_segment and not done[row.id].has("mast"):
+				_mast_at_stop(row, segment, height, done[row.id])
+			continue
+		var parts := {}
+		done[row.id] = parts
+		var place := StopView.Place.new()
+		place.id = StringName(row.id)
+		parts.place = place
 		for share: float in [0.5, 0.3, 0.75]:
-			var spot_row := _sample(segment, PackedFloat64Array([lerpf(row.from_m, row.to_m, share)]))
-			var out := _left(spot_row[3]) * _platform_side(row)
-			var spot := Vector2(spot_row[0], spot_row[1]) + out * (PLATFORM_EDGE_M + 1.45)
-			if in_house(spot, 0.8) or not clear_of_track(spot, 2.0):
-				continue
-			var x := Vector3(-out.x, 0, out.y)          # zum Gleis
-			var basis := Basis(x, Vector3.UP, x.cross(Vector3.UP))
-			var foot := _world_point(spot, spot_row[2] + 0.2)
-			_add("shelter", foot, Transform3D(basis, foot))
-			_add("shelter_glass", foot, Transform3D(basis, foot))
-			done[row.id] = true
-			break
+			var foot: Variant = _stand_at(segment, lerpf(row.from_m, row.to_m, share), row, 1.45, height, 0.8)
+			if foot != null:
+				_add("shelter", foot.origin, foot)
+				_add("shelter_glass", foot.origin, foot)
+				place.shelter = foot
+				place.has_shelter = true
+				parts.share = share
+				break
+		var middle: float = lerpf(row.from_m, row.to_m, parts.get("share", 0.5))
+		for away: float in [4.6, -4.6, 7.0, -7.0]:
+			var spot := middle + away
+			var foot: Variant = _stand_at(segment, spot, row, 1.55, height, 0.2) if spot > row.from_m and spot < row.to_m else null
+			if foot != null:
+				_add("board", foot.origin, foot)
+				place.board = foot
+				parts.board = true
+				break
+		if not parts.has("board"):
+			place.board = Transform3D(Basis.IDENTITY, Vector3(0, -500, 0))
+		if row.segment_id == row.stop_segment:
+			_mast_at_stop(row, segment, height, parts)
+	for id: String in done:
+		if done[id].has("mast"):
+			stop_places.append(done[id].place)
 
 
-static func _shelter_mesh(material: Material) -> ArrayMesh:
-	var kit := MeshTools.new()
-	var frame := Color(0.22, 0.24, 0.27, 0.0)
-	var roof := Color(0.36, 0.38, 0.40, 0.0)
-	kit.box(Vector3(-0.05, 2.45, 0), Vector3(1.55, 0.09, 4.2), roof)
-	for z: float in [-2.0, 0.0, 2.0]:
-		kit.rod(Vector3(-0.72, 0, z), Vector3(-0.72, 2.42, z), 0.035, frame)
-	for z: float in [-2.0, 2.0]:
-		kit.rod(Vector3(0.58, 0, z), Vector3(0.58, 2.42, z), 0.035, frame)
-	kit.box(Vector3(-0.45, 0.46, 0.3), Vector3(0.34, 0.06, 2.4), Color(0.45, 0.30, 0.18, 0.0))
-	for z: float in [-0.7, 1.3]:
-		kit.box(Vector3(-0.45, 0.22, z), Vector3(0.05, 0.44, 0.05), frame)
-	# Haltestellenschild (Zeichen 224): gelbe Scheibe mit grünem Rand und grünem H, zum ankommenden Fahrer gedreht
-	var post := Vector3(0.65, 0, 2.55)
-	kit.rod(post, post + Vector3(0, 2.75, 0), 0.04, frame)
-	var centre := post + Vector3(0, 3.0, 0)
-	kit.rod(centre + Vector3(0, 0, -0.018), centre + Vector3(0, 0, 0.018), 0.30, Color(0.10, 0.45, 0.24, 0.0), 20)
-	kit.rod(centre + Vector3(0, 0, -0.022), centre + Vector3(0, 0, 0.022), 0.255, Color(0.96, 0.80, 0.08, 0.0), 20)
-	for face: float in [-1.0, 1.0]:
-		var at := centre + Vector3(0, 0, face * 0.024)
-		var green := Color(0.06, 0.40, 0.20, 0.0)
-		kit.box(at + Vector3(-0.085, 0, 0), Vector3(0.05, 0.30, 0.004), green)
-		kit.box(at + Vector3(0.085, 0, 0), Vector3(0.05, 0.30, 0.004), green)
-		kit.box(at, Vector3(0.17, 0.05, 0.004), green)
-	return kit.build(material)
+func _mast_at_stop(row: Dictionary, segment: int, height: float, parts: Dictionary) -> void:
+	var back := 1.0 if row.travel == "backward" else -1.0
+	for away: float in [0.6, 1.8, 3.5, 6.0]:
+		for out_m: float in [0.55, 1.1]:
+			var at: float = row.stop_at_m + back * away
+			var foot: Variant = _stand_at(segment, clampf(at, row.from_m, row.to_m), row, out_m, height, 0.1, 1.55)
+			if foot != null and (not parts.place.has_shelter or foot.origin.distance_to(parts.place.shelter.origin) > 3.2) and foot.origin.distance_to(parts.place.board.origin) > 1.6:
+				_add("stop_mast", foot.origin, foot)
+				parts.place.mast = foot
+				parts.mast = true
+				return
 
 
-static func _glass_mesh(material: Material) -> ArrayMesh:
-	var kit := MeshTools.new()
-	kit.quad(Vector3(-0.72, 0.25, -2.0), Vector3(-0.72, 0.25, 2.0), Vector3(-0.72, 2.3, 2.0), Vector3(-0.72, 2.3, -2.0), Vector3(1, 0, 0), Color(0.5, 0.62, 0.66, 0.22))
-	for z: float in [-2.0, 2.0]:
-		kit.quad(Vector3(-0.72, 0.25, z), Vector3(0.1, 0.25, z), Vector3(0.1, 2.3, z), Vector3(-0.72, 2.3, z), Vector3(0, 0, -signf(z)), Color(0.5, 0.62, 0.66, 0.22))
-	return kit.build(material)
+## Standplatz auf einem Bahnsteig, x zum Gleis. null, wenn dort ein Haus oder ein Gleis im Weg ist.
+func _stand_at(segment: int, metre: float, row: Dictionary, behind_m: float, height: float, margin: float, clear_m := 2.0) -> Variant:
+	var here := _sample(segment, PackedFloat64Array([metre]))
+	var out := _left(here[3]) * _platform_side(row)
+	var spot := Vector2(here[0], here[1]) + out * (PLATFORM_EDGE_M + behind_m)
+	if in_house(spot, margin) or not clear_of_track(spot, clear_m):
+		return null
+	var x := Vector3(-out.x, 0, out.y)          # zum Gleis
+	return Transform3D(Basis(x, Vector3.UP, x.cross(Vector3.UP)), _world_point(spot, here[2] + height))
+
+
+func _guide(segment: int, row: Dictionary, height: float) -> void:
+	var side := -_platform_side(row)
+	var count := maxi(1, ceili((row.to_m - row.from_m) / 2.5))
+	var metres := PackedFloat64Array()
+	for i in count + 1:
+		metres.append(lerpf(row.from_m, row.to_m, float(i) / count))
+	var spine := _spine(_sample(segment, metres), metres.size())
+	for i in count:
+		_sweep("guide", spine[i], spine[i + 1], 0.0, side, StopView.guide_profile(PLATFORM_EDGE_M, height), metres[i], metres[i + 1])
 
 
 func _commit(surfaces: Surfaces) -> void:
@@ -390,7 +414,7 @@ func _commit(surfaces: Surfaces) -> void:
 	pool.size = Vector2(11.0, 11.0)
 	pool.orientation = PlaneMesh.FACE_Y
 	pool.material = surfaces.shader("pool")
-	var strips := {"rail": steel, "kerb": furniture, "bed": surfaces.trackbed()}
+	var strips := {"rail": steel, "kerb": furniture, "guide": furniture, "bed": surfaces.trackbed()}
 	for key: Array in _kits:
 		var strip := MeshInstance3D.new()
 		strip.mesh = _kits[key].build(strips[key[0]])
@@ -399,7 +423,7 @@ func _commit(surfaces: Surfaces) -> void:
 		_world.add_child(strip)
 		_groups.get_or_add(key[0], []).append(strip)
 	_kits.clear()
-	var meshes := {"mast": _mast_mesh(furniture), "shelter": _shelter_mesh(furniture), "shelter_glass": _glass_mesh(glass), "pool": pool}
+	var meshes := {"mast": _mast_mesh(furniture), "shelter": StopView.shelter_mesh(furniture), "shelter_glass": StopView.glass_mesh(glass), "stop_mast": StopView.mast_mesh(furniture), "board": StopView.board_mesh(furniture), "pool": pool}
 	for key: Array in _instances:
 		var kind: String = key[0]
 		var cell: Vector2i = key[1]
@@ -416,7 +440,7 @@ func _commit(surfaces: Surfaces) -> void:
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = multi
 		node.position = centre
-		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if kind in ["mast", "shelter"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if kind in ["mast", "shelter", "stop_mast", "board"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_world.add_child(node)
 		_groups.get_or_add(kind, []).append(node)
 	_instances.clear()
@@ -425,7 +449,7 @@ func _commit(surfaces: Surfaces) -> void:
 ## Sichtweiten je Grafikstufe. Die flachen Schienenstreifen der Kacheln bleiben dahinter stehen.
 func set_quality(level: int) -> void:
 	var ranges := {"rail": [0.0, 200.0, 320.0, 500.0], "bed": [0.0, 200.0, 320.0, 500.0], "mast": [220.0, 350.0, 500.0, 800.0],
-		"kerb": [0.0, 160.0, 250.0, 400.0], "shelter": [220.0, 320.0, 450.0, 700.0], "shelter_glass": [120.0, 200.0, 300.0, 500.0], "pool": [120.0, 220.0, 320.0, 500.0]}
+		"kerb": [0.0, 160.0, 250.0, 400.0], "stop_mast": [160.0, 250.0, 400.0, 600.0], "board": [160.0, 250.0, 400.0, 600.0], "guide": [60.0, 110.0, 180.0, 260.0], "shelter": [220.0, 320.0, 450.0, 700.0], "shelter_glass": [120.0, 200.0, 300.0, 500.0], "pool": [120.0, 220.0, 320.0, 500.0]}
 	for kind: String in _groups:
 		var reach: float = ranges[kind][level]
 		for node: GeometryInstance3D in _groups[kind]:

@@ -1,5 +1,5 @@
 extends TvRenderApi
-## Darstellung: Fahrzeuge, Kameras, Himmel und Wetter, Haltestellennamen, Weichenpfeile und Geräusche. Alles folgt den Snapshots.
+## Darstellung: Fahrzeuge, Kameras, Himmel und Wetter, Haltestellen, Weichenpfeile und Geräusche. Alles folgt den Snapshots.
 
 const Sounds := preload("res://systems/rendering/sounds.gd")
 const Cameras := preload("res://systems/rendering/cameras.gd")
@@ -12,10 +12,10 @@ const Signals := preload("res://systems/rendering/signal_view.gd")
 const Windshield := preload("res://systems/rendering/windshield.gd")
 const Work := preload("res://systems/rendering/work_view.gd")
 const Hall := preload("res://systems/rendering/depot_hall.gd")
+const StopView := preload("res://systems/rendering/stop_view.gd")
 const Mirror := preload("res://systems/rendering/mirror.gd")
 
 const ARROW_COLOR := Color("e58fae")
-const LABEL_FAR_M := 180.0
 
 
 class Tram:
@@ -47,6 +47,7 @@ var _traffic := Traffic.new()
 var _signals := Signals.new()
 var _windshield := Windshield.new()
 var _work := Work.new()
+var _stop_view := StopView.new()
 var _mirror: Mirror
 var _hall: Hall
 var _hall_place := &""
@@ -57,7 +58,6 @@ var _desk_edge := Vector3.INF
 var _night := -1.0
 var _arrows := {}
 var _sides: Dictionary[StringName, StringName] = {}
-var _labels: Array[Label3D] = []
 var _quality := 1
 
 
@@ -81,6 +81,7 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D)
 	_stops()
 	_switches()
 	_details.build(city, track, map, world, _surfaces)
+	_stop_view.setup(city, _details.stop_places, world)
 	_vegetation.setup(_details, _surfaces)
 	_cameras.blocked = func(point: Vector3) -> bool:
 		var from: Vector3 = point - _map.to_world(0.0, 0.0, 0.0)
@@ -98,9 +99,9 @@ func _on_chunk(_chunk_id: StringName, lod: int, root: Node3D) -> void:
 		_vegetation.add_chunk(root)
 
 
-## Name und Haltepunkt jedes Bahnsteigs. Der Haltepunkt ist im Paket als Annahme gekennzeichnet.
+## Weiße Linie am Haltepunkt jedes Bahnsteigs. Der Haltepunkt ist im Paket als Annahme gekennzeichnet.
 func _stops() -> void:
-	var rows := _city.rows("SELECT p.id, s.name, p.stop_segment, p.stop_at_m, p.side, p.travel FROM platform p JOIN stop s ON s.id = p.stop_id")
+	var rows := _city.rows("SELECT stop_segment, stop_at_m FROM platform")
 	var places := PackedFloat64Array()
 	for row in rows:
 		places.append_array([_track.segment_index(row.stop_segment), row.stop_at_m])
@@ -112,21 +113,6 @@ func _stops() -> void:
 		var k := i * TvTrackApi.SAMPLE_STRIDE
 		var at := _map.to_world(spots[k], spots[k + 1], spots[k + 2])
 		var turn := Basis(Vector3.UP, -deg_to_rad(spots[k + 3]))
-		var side := 1.0 if rows[i].side == "right" else -1.0
-		if rows[i].travel == "backward":
-			side = -side
-		var label := Label3D.new()
-		label.text = rows[i].name
-		label.font_size = 72
-		label.pixel_size = 0.006
-		label.outline_size = 18
-		label.modulate = Color("fff4f8")
-		label.outline_modulate = Color("5a2f42")
-		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		label.position = at + turn * Vector3(side * 2.6, 3.1, 0)
-		label.visibility_range_end = LABEL_FAR_M
-		_world.add_child(label)
-		_labels.append(label)
 		var mark := MeshInstance3D.new()
 		mark.mesh = line
 		mark.transform = Transform3D(turn, at + Vector3(0, 0.035, 0))
@@ -236,6 +222,7 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	_work.follow(own.bodies if own else [], own.profile if own else {}, player)
 	_mirror.follow(own.bodies[0] if own else null, own.profile if own else {}, player, _quality >= 1 and _cameras.view == &"cab")
 	_lights(player)
+	_stop_view.update(current, _cameras.camera.global_position, _atmosphere.night, _quality)
 	_atmosphere.follow(_cameras.camera, _cameras.view)
 	_windshield.update(current.weather, player != null and player.wiper, _cameras.view, _desk_line())
 

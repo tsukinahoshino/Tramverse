@@ -56,7 +56,7 @@ func _places(city: TvCityPackage, track: TvTrackApi) -> void:
 		random.seed = String(row.id).hash()
 		var list: Array[Transform3D] = []
 		for i in MAX_PER_PLATFORM:
-			var metre := clampf(row.stop_at_m + way * (1.5 + i * 0.85 + random.randf() * 0.6), row.from_m, row.to_m)
+			var metre := clampf(row.stop_at_m + way * (2.4 + i * 0.85 + random.randf() * 0.6), row.from_m, row.to_m)
 			var spot := track.sample(PackedFloat64Array([segment, metre]))
 			var a := deg_to_rad(spot[3])
 			var out := Vector2(-cos(a), sin(a)) * side

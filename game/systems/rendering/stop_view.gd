@@ -1,0 +1,317 @@
+extends RefCounted
+## Haltestellen: Mast mit Zeichen 224, Namensschild und Fahrplankasten am Haltepunkt, Unterstand mit Bank und Papierkorb, elektronische
+## Abfahrtsanzeige und Leitstreifen je Bahnsteig. Namen, Linien und Abfahrten stehen im Paket. Form, Farben und Standorte sind Annahmen des
+## Projekts, der Aufbau folgt grob dem VBB-Handbuch zur Fahrgastinformation. Logos fehlen bewusst.
+##
+## Die festen Teile zeichnet track_details.gd als MultiMesh. Schriften und Licht gibt es nur an den Halten nahe der Kamera.
+
+const MeshTools := preload("res://systems/rendering/mesh_tools.gd")
+const STEEL := Color(0.24, 0.26, 0.28, 0.0)
+const LIGHT_STEEL := Color(0.55, 0.57, 0.59, 0.0)
+const SIGN_GREEN := Color(0.02, 0.36, 0.17, 0.0)
+const SIGN_YELLOW := Color(0.98, 0.78, 0.04, 0.0)
+const PLATE := Color(0.76, 0.76, 0.74, 0.0)
+const LED := Color(1.0, 0.66, 0.12)
+const INK := Color("14181c")
+const REACH_M := 70.0
+const ROWS := 3
+const NAME_WIDE := 1.25
+
+## Ein Bahnsteig: Lage der Teile in Weltkoordinaten, x zum Gleis, z entlang der Kante.
+class Place:
+	var id := &""
+	var name := ""
+	var lines := ""
+	var mast := Transform3D()
+	var board := Transform3D()
+	var shelter := Transform3D()
+	var has_shelter := false
+
+
+## Schriften und Lampe für einen nahen Bahnsteig, wandert mit der Kamera weiter.
+class Front:
+	var place: Place = null
+	var root := Node3D.new()
+	var names: Array[Label3D] = []
+	var lines: Array[Label3D] = []
+	var plans: Array[Label3D] = []
+	var columns: Array[Array] = []        # je Seite [Linie, Ziel, Minuten]
+	var clocks: Array[Label3D] = []
+	var lamp := OmniLight3D.new()
+
+
+var places: Array[Place] = []
+var _fronts: Array[Front] = []
+var _minute := -1
+var _shown := {}
+
+
+func setup(city: TvCityPackage, made: Array[Place], world: Node3D) -> void:
+	places = made
+	var lines := {}
+	for row in city.rows("SELECT DISTINCT p.platform_id, l.number FROM pattern_platform p JOIN pattern t ON t.id = p.pattern_id JOIN line l ON l.id = t.line_id WHERE EXISTS (SELECT 1 FROM trip x WHERE x.pattern_id = t.id) ORDER BY length(l.number), l.number"):
+		lines.get_or_add(row.platform_id, PackedStringArray()).append(row.number)
+	for row in city.rows("SELECT p.id, s.name FROM platform p JOIN stop s ON s.id = p.stop_id"):
+		for place in places:
+			if place.id == StringName(row.id):
+				place.name = row.name
+				var list: PackedStringArray = lines.get(row.id, PackedStringArray())
+				place.lines = "  ".join(list.slice(0, 7)) + ("  …" if list.size() > 7 else "") if not list.is_empty() else "Straßenbahn"
+	for i in 3:
+		_fronts.append(_front(world))
+
+
+func _front(world: Node3D) -> Front:
+	var made := Front.new()
+	world.add_child(made.root)
+	for face: float in [-1.0, 1.0]:
+		made.names.append(_label(made.root, 64, 0.0021, INK, HORIZONTAL_ALIGNMENT_CENTER))
+		made.lines.append(_label(made.root, 56, 0.0021, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER))
+		made.plans.append(_label(made.root, 32, 0.00095, INK, HORIZONTAL_ALIGNMENT_LEFT))
+		var row: Array[Label3D] = []
+		for column in 3:
+			row.append(_label(made.root, 44, 0.0019, LED, HORIZONTAL_ALIGNMENT_RIGHT if column == 2 else HORIZONTAL_ALIGNMENT_LEFT))
+		made.columns.append(row)
+		made.clocks.append(_label(made.root, 30, 0.0019, LED, HORIZONTAL_ALIGNMENT_RIGHT))
+	made.lamp.omni_range = 6.5
+	made.lamp.light_color = Color(1.0, 0.95, 0.86)
+	made.lamp.shadow_enabled = false
+	made.root.add_child(made.lamp)
+	made.root.visible = false
+	return made
+
+
+static func _label(root: Node3D, size: int, pixel: float, color: Color, align: HorizontalAlignment) -> Label3D:
+	var made := Label3D.new()
+	made.font_size = size
+	made.pixel_size = pixel
+	made.modulate = color
+	made.outline_size = 0
+	made.double_sided = false
+	made.horizontal_alignment = align
+	made.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	made.visibility_range_end = REACH_M
+	root.add_child(made)
+	return made
+
+
+## camera: Standpunkt der Kamera, night 0 bis 1, level Grafikstufe.
+func update(snapshot: TvSnapshot, camera: Vector3, night: float, level: int) -> void:
+	var near: Array = []
+	for place in places:
+		var away := place.mast.origin.distance_to(camera)
+		if away < REACH_M:
+			near.append([away, place])
+	near.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	near = near.slice(0, 1 if level == 0 else 2 if level == 1 else 3)
+	var wanted := near.map(func(entry: Array) -> Place: return entry[1])
+	for front in _fronts:
+		if not wanted.has(front.place):
+			front.place = null
+			front.root.visible = false
+	for place: Place in wanted:
+		if _fronts.any(func(front: Front) -> bool: return front.place == place):
+			continue
+		for front in _fronts:
+			if front.place == null:
+				_move(front, place)
+				_minute = -1
+				break
+	for front in _fronts:
+		front.lamp.light_energy = 1.7 * night
+		front.lamp.visible = night > 0.05 and front.place != null and front.place.has_shelter
+	var minute := int(snapshot.service_second / 10.0)
+	if minute != _minute or not is_same(_shown, snapshot.departures):
+		_minute = minute
+		_shown = snapshot.departures
+		for front in _fronts:
+			if front.place:
+				_write(front, snapshot.departures.get(front.place.id, []), snapshot.service_second)
+
+
+func _move(front: Front, place: Place) -> void:
+	front.place = place
+	front.root.visible = true
+	front.lamp.position = place.shelter * Vector3(-0.1, 2.2, 0)
+	for i in 2:
+		var face := -1.0 if i == 0 else 1.0
+		var turn := Basis(Vector3.UP, 0.0 if face > 0.0 else PI)
+		_lay(front.names[i], place.mast * Transform3D(turn, Vector3(-NAME_WIDE / 2.0 - 0.06, 2.60, face * 0.021)))
+		front.names[i].text = place.name
+		_fit(front.names[i], NAME_WIDE - 0.10)
+		front.names[i].vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_lay(front.lines[i], place.mast * Transform3D(turn, Vector3(-NAME_WIDE / 2.0 - 0.06, 2.38, face * 0.021)))
+		front.lines[i].text = place.lines
+		_fit(front.lines[i], NAME_WIDE - 0.12)
+		front.lines[i].vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_lay(front.plans[i], place.mast * Transform3D(turn, Vector3(-0.33 - face * 0.205, 1.80, face * 0.046)))
+		for column in 3:
+			_lay(front.columns[i][column], place.board * Transform3D(turn, Vector3(face * [-0.70, -0.44, 0.70][column], 3.085, face * 0.087)))
+		_lay(front.clocks[i], place.board * Transform3D(turn, Vector3(face * 0.70, 2.695, face * 0.087)))
+
+
+## Lange Texte werden kleiner statt über das Schild zu laufen.
+static func _fit(label: Label3D, room_m: float) -> void:
+	var wide := ThemeDB.fallback_font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.font_size).x
+	label.pixel_size = minf(0.0021, room_m / maxf(wide, 1.0))
+
+
+static func _lay(label: Label3D, at: Transform3D) -> void:
+	label.global_transform = at.orthonormalized()
+
+
+## list: [Linie, Ziel, Planzeit, Verspätung, fällt aus], nach Zeit geordnet.
+func _write(front: Front, list: Array, second: float) -> void:
+	var texts := ["", "", ""]
+	var ordered := list.duplicate()
+	ordered.sort_custom(func(a: Array, b: Array) -> bool: return a[2] + maxi(a[3], 0) < b[2] + maxi(b[3], 0))
+	for entry: Array in ordered.slice(0, ROWS):
+		var minutes := floori((entry[2] + maxi(entry[3], 0) - second) / 60.0)
+		texts[0] += "%s\n" % entry[0]
+		texts[1] += "%s\n" % shorten(entry[1], 17 if not entry[4] else 13)
+		texts[2] += "%s\n" % ("fällt aus" if entry[4] else "sofort" if minutes < 1 else "%d min" % minutes if minutes < 60 else clock(entry[2]))
+	if ordered.is_empty():
+		texts[1] = "Zurzeit keine Abfahrt"
+	var ways := {}
+	for entry: Array in ordered:
+		ways.get_or_add("%s  %s" % [entry[0], shorten(entry[1], 24)], PackedStringArray()).append(clock(entry[2]))
+	var plan := "Abfahrten  %s\n" % shorten(front.place.name, 22)
+	for way: String in ways.keys().slice(0, 4):
+		var times: PackedStringArray = ways[way]
+		plan += "\n%s\n%s\n" % [way, "  ".join(times.slice(0, 6))] + ("%s\n" % "  ".join(times.slice(6, 12)) if times.size() > 6 else "")
+	for i in 2:
+		for column in 3:
+			front.columns[i][column].text = texts[column].strip_edges(false, true)
+		front.clocks[i].text = clock(int(second))
+		front.plans[i].text = plan
+
+
+static func shorten(text: String, count: int) -> String:
+	return text if text.length() <= count else text.left(count - 1).strip_edges() + "."
+
+
+static func clock(second: int) -> String:
+	@warning_ignore("integer_division")
+	return "%02d:%02d" % [second / 3600 % 24, second / 60 % 60]
+
+
+## Texte der Tafel eines Bahnsteigs, wenn er gerade gezeigt wird. Für Tests.
+func shown(id: StringName) -> PackedStringArray:
+	for front in _fronts:
+		if front.place and front.place.id == id:
+			return PackedStringArray([front.names[0].text, front.lines[0].text, front.columns[0][0].text, front.columns[0][1].text, front.columns[0][2].text, front.plans[0].text])
+	return PackedStringArray()
+
+
+# --- Feste Teile ----------------------------------------------------------------------------------------------------------
+
+## Mast: H-Zeichen, Namensschild mit Linienband und beleuchteter Fahrplankasten, alles von beiden Seiten lesbar. Das Schild ragt vom Gleis weg.
+static func mast_mesh(material: Material) -> ArrayMesh:
+	var kit := MeshTools.new()
+	kit.rod(Vector3.ZERO, Vector3(0, 3.42, 0), 0.038, LIGHT_STEEL, 12)
+	kit.rod(Vector3.ZERO, Vector3(0, 0.02, 0), 0.11, STEEL, 14)
+	var centre := Vector3(-0.27, 3.12, 0)
+	kit.rod(Vector3(0, 3.12, 0), centre, 0.014, LIGHT_STEEL, 6)
+	kit.rod(centre - Vector3(0, 0, 0.014), centre + Vector3(0, 0, 0.014), 0.235, SIGN_GREEN, 36)
+	kit.rod(centre - Vector3(0, 0, 0.017), centre + Vector3(0, 0, 0.017), 0.205, SIGN_YELLOW, 36)
+	for face: float in [-1.0, 1.0]:
+		var at := centre + Vector3(0, 0, face * 0.0185)
+		for side: float in [-1.0, 1.0]:
+			kit.box(at + Vector3(side * 0.071, 0, 0), Vector3(0.046, 0.24, 0.003), SIGN_GREEN)
+		kit.box(at, Vector3(0.10, 0.044, 0.003), SIGN_GREEN)
+	# Namensschild und Linienband
+	var middle := -NAME_WIDE / 2.0 - 0.06
+	kit.box(Vector3(middle, 2.60, 0), Vector3(NAME_WIDE, 0.21, 0.036), PLATE)
+	kit.box(Vector3(middle, 2.38, 0), Vector3(NAME_WIDE, 0.19, 0.036), Color(0.10, 0.20, 0.34, 0.0))
+	kit.box(Vector3(middle, 2.715, 0), Vector3(NAME_WIDE + 0.02, 0.018, 0.046), STEEL)
+	kit.box(Vector3(middle, 2.275, 0), Vector3(NAME_WIDE + 0.02, 0.018, 0.046), STEEL)
+	# Fahrplankasten mit Rahmen, Blatt und Lichtleiste
+	kit.box(Vector3(-0.33, 1.46, 0), Vector3(0.52, 0.80, 0.080), STEEL)
+	for face: float in [-1.0, 1.0]:
+		kit.box(Vector3(-0.33, 1.44, face * 0.0415), Vector3(0.45, 0.70, 0.004), PLATE)
+		kit.box(Vector3(-0.33, 1.822, face * 0.046), Vector3(0.45, 0.018, 0.012), Color(0.95, 0.95, 0.88, 0.5))
+	kit.rod(Vector3(-0.60, 0, 0), Vector3(-0.60, 1.86, 0), 0.022, LIGHT_STEEL, 8)
+	return kit.build(material)
+
+
+## Zweiseitige Abfahrtsanzeige auf einem Mast.
+static func board_mesh(material: Material) -> ArrayMesh:
+	var kit := MeshTools.new()
+	kit.rod(Vector3(-0.92, 0, 0), Vector3(-0.92, 3.20, 0), 0.055, STEEL, 12)
+	kit.box(Vector3(-0.86, 2.86, 0), Vector3(0.14, 0.10, 0.09), STEEL)
+	kit.box(Vector3(0, 2.86, 0), Vector3(1.62, 0.60, 0.15), STEEL)
+	kit.box(Vector3(0, 3.175, 0), Vector3(1.68, 0.035, 0.24), Color(0.17, 0.18, 0.20, 0.0))
+	for face: float in [-1.0, 1.0]:
+		kit.box(Vector3(0, 2.85, face * 0.078), Vector3(1.50, 0.50, 0.008), Color(0.02, 0.021, 0.024, 0.0))
+	return kit.build(material)
+
+
+## Unterstand 4,2 m lang, offen zum Gleis: schlanke Stützen, flaches Dach mit Lichtband, Bank mit Lehnen, Papierkorb.
+static func shelter_mesh(material: Material) -> ArrayMesh:
+	var kit := MeshTools.new()
+	var roof := Color(0.30, 0.32, 0.34, 0.0)
+	kit.box(Vector3(-0.02, 2.50, 0), Vector3(1.62, 0.05, 4.36), roof)
+	kit.box(Vector3(-0.02, 2.46, 0), Vector3(1.50, 0.05, 4.24), Color(0.80, 0.81, 0.80, 0.0))
+	for side: float in [-1.0, 1.0]:      # Dachkante mit Tropfblech
+		kit.box(Vector3(-0.02 + side * 0.80, 2.475, 0), Vector3(0.03, 0.12, 4.38), STEEL)
+		kit.box(Vector3(-0.02, 2.475, side * 2.17), Vector3(1.60, 0.12, 0.03), STEEL)
+	kit.box(Vector3(0.05, 2.425, 0), Vector3(0.10, 0.02, 3.4), Color(0.98, 0.96, 0.90, 0.5))
+	for z: float in [-2.0, -0.67, 0.67, 2.0]:
+		kit.box(Vector3(-0.72, 1.22, z), Vector3(0.06, 2.44, 0.05), STEEL)
+	for z: float in [-2.0, 2.0]:
+		kit.box(Vector3(0.52, 1.22, z), Vector3(0.05, 2.44, 0.05), STEEL)
+		kit.box(Vector3(-0.10, 2.40, z), Vector3(1.24, 0.05, 0.04), STEEL)
+	for high: float in [0.20, 2.36]:
+		kit.box(Vector3(-0.72, high, 0), Vector3(0.04, 0.05, 4.0), STEEL)
+	# Bank: Latten aus Holz auf drei Böcken, mit Armlehnen
+	var wood := Color(0.47, 0.31, 0.18, 0.0)
+	for i in 4:
+		kit.box(Vector3(-0.60 + 0.105 * i, 0.47, 0.45), Vector3(0.085, 0.030, 2.2), wood)
+	for i in 2:
+		kit.box(Vector3(-0.655, 0.70 + 0.13 * i, 0.45), Vector3(0.025, 0.10, 2.2), wood)
+	for z: float in [-0.55, 0.45, 1.45]:
+		kit.box(Vector3(-0.45, 0.23, z), Vector3(0.36, 0.44, 0.045), STEEL)
+		kit.rod(Vector3(-0.60, 0.68, z), Vector3(-0.26, 0.68, z), 0.016, STEEL, 6)
+		kit.rod(Vector3(-0.27, 0.46, z), Vector3(-0.27, 0.68, z), 0.013, STEEL, 6)
+	# Aushang an der Rückwand
+	kit.box(Vector3(-0.675, 1.42, -1.33), Vector3(0.035, 1.04, 0.78), STEEL)
+	kit.box(Vector3(-0.655, 1.42, -1.33), Vector3(0.006, 0.94, 0.68), PLATE)
+	kit.box(Vector3(-0.651, 1.83, -1.33), Vector3(0.004, 0.08, 0.62), Color(0.10, 0.20, 0.34, 0.0))
+	for i in 9:
+		kit.box(Vector3(-0.651, 1.72 - 0.085 * i, -1.33 - (0.0 if i % 3 else 0.06)), Vector3(0.004, 0.018, 0.56 if i % 3 else 0.44), Color(0.45, 0.47, 0.50, 0.0))
+	# Papierkorb neben dem Unterstand
+	kit.rod(Vector3(0.30, 0.28, -2.42), Vector3(0.30, 0.86, -2.42), 0.17, STEEL, 16)
+	kit.rod(Vector3(0.30, 0.86, -2.42), Vector3(0.30, 0.90, -2.42), 0.185, LIGHT_STEEL, 16)
+	kit.rod(Vector3(0.30, 0.0, -2.42), Vector3(0.30, 0.28, -2.42), 0.03, STEEL, 8)
+	return kit.build(material)
+
+
+## Glasflächen mit einem hellen Streifen in Augenhöhe, damit niemand dagegenläuft.
+static func glass_mesh(material: Material) -> ArrayMesh:
+	var kit := MeshTools.new()
+	var clear := Color(0.55, 0.66, 0.68, 0.16)
+	var frosted := Color(0.92, 0.95, 0.96, 0.55)
+	for z: float in [-1.335, 0.0, 1.335]:
+		_pane(kit, Vector3(-0.72, 1.28, z), Vector3(0, 0, 1.24), 2.08, Vector3.RIGHT, clear)
+		for i in 9:
+			_pane(kit, Vector3(-0.717, 1.50, z - 0.52 + 0.13 * i), Vector3(0, 0, 0.06), 0.06, Vector3.RIGHT, frosted)
+	for z: float in [-2.0, 2.0]:
+		_pane(kit, Vector3(-0.10, 1.28, z), Vector3(1.16, 0, 0), 2.08, Vector3(0, 0, -signf(z)), clear)
+		for i in 8:
+			_pane(kit, Vector3(-0.56 + 0.13 * i, 1.50, z - signf(z) * 0.003), Vector3(0.06, 0, 0), 0.06, Vector3(0, 0, -signf(z)), frosted)
+	return kit.build(material)
+
+
+static func _pane(kit: MeshTools, centre: Vector3, wide: Vector3, high: float, normal: Vector3, colour: Color) -> void:
+	var up := Vector3(0, high / 2.0, 0)
+	kit.quad(centre - wide / 2.0 - up, centre + wide / 2.0 - up, centre + wide / 2.0 + up, centre - wide / 2.0 + up, normal, colour)
+
+
+## Leitstreifen aus weißen Rippenplatten 60 cm hinter der Kante, dazu die helle Warnlinie. x ab Gleisachse, height über der Achse.
+static func guide_profile(edge_m: float, height: float) -> Array:
+	var out := []
+	var y := height + 0.006
+	for i in 5:
+		var x := edge_m + 0.62 + 0.062 * i
+		out.append([Vector2(x, y), Vector2(x + 0.036, y), Vector2(0, 1), Color(0.88, 0.88, 0.85, 0.0)])
+	return out

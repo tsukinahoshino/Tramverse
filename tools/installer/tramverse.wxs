@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Windows-Installer-Paket (.msi). Aufruf über tools/installer/bauen.py. Nur für das eigene Benutzerkonto, ohne Administratorrechte. -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Tramverse $(var.VERSION)" Language="1031" Codepage="1252" Version="$(var.NUMMER)" Manufacturer="Tramverse" UpgradeCode="6E0B2B0C-6D0E-4C53-9C1B-3B1B7A0B5F21">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Description="Tramverse $(var.VERSION)" />
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von Tramverse ist bereits installiert." />
+    <Media Id="1" Cabinet="tramverse.cab" EmbedCab="yes" />
+    <Icon Id="symbol.ico" SourceFile="$(var.SYMBOL)" />
+    <Property Id="ARPPRODUCTICON" Value="symbol.ico" />
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ProgrammeOrdner" Name="Programs">
+          <Directory Id="INSTALLDIR" Name="Tramverse MSI">
+            <Component Id="Spiel" Guid="0C0E8D0A-55F7-4B5E-8C58-0F0A4B0E9D11" Win64="yes">
+              <File Id="Programm" Name="Tramverse.exe" Source="$(var.QUELLE)/Tramverse.exe" />
+              <File Id="Daten" Name="Tramverse.pck" Source="$(var.QUELLE)/Tramverse.pck" />
+              <File Id="Kern" Name="$(var.KERN)" Source="$(var.QUELLE)/$(var.KERN)" />
+              <RegistryValue Root="HKCU" Key="Software\Tramverse" Name="Msi" Type="string" Value="[INSTALLDIR]" KeyPath="yes" />
+              <RemoveFolder Id="OrdnerWeg" On="uninstall" />
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Component Id="Startmenue" Guid="5C6F5E57-0F0B-4B4A-9E63-7A7B2D9C1E02">
+          <Shortcut Id="StartmenueEintrag" Name="Tramverse" Target="[INSTALLDIR]Tramverse.exe" WorkingDirectory="INSTALLDIR" Icon="symbol.ico" />
+          <RegistryValue Root="HKCU" Key="Software\Tramverse" Name="MsiStartmenue" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+      <Directory Id="DesktopFolder">
+        <Component Id="Desktop" Guid="A9E1C6B4-3C6B-4F0F-8E3F-0D7D5B1B6A03">
+          <Shortcut Id="DesktopEintrag" Name="Tramverse" Target="[INSTALLDIR]Tramverse.exe" WorkingDirectory="INSTALLDIR" Icon="symbol.ico" />
+          <RegistryValue Root="HKCU" Key="Software\Tramverse" Name="MsiDesktop" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </Directory>
+    <Feature Id="Alles" Title="Tramverse" Level="1">
+      <ComponentRef Id="Spiel" />
+      <ComponentRef Id="Startmenue" />
+      <ComponentRef Id="Desktop" />
+    </Feature>
+  </Product>
+</Wix>

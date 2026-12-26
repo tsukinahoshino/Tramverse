@@ -10,7 +10,7 @@ def build_index(data):
     meta = data["metadata"]
     cities = {"brandenburg-havel-current": "Brandenburg an der Havel",
               "potsdam-current": "Potsdam", "erfurt-current": "Erfurt",
-              "frankfurt-oder-current": "Frankfurt (Oder)"}
+              "frankfurt-oder-current": "Frankfurt (Oder)", "cottbus-current": "Cottbus"}
     days = {}
     for idx, (sid, service) in enumerate(data["services"].items()):
         dates = sorted({d for group in service["groups"].values() for d in group})

@@ -38,6 +38,7 @@ def run(folder, *args, success=True):
     ("erfurt","Erfurter Verkehrsbetriebe AG (EVAG)"),
     ("potsdam","Verkehrsbetrieb Potsdam GmbH"),
     ("brandenburg","Verkehrsbetriebe Brandenburg an der Havel GmbH"),
+    ("cottbus","Cottbusverkehr GmbH"),
     ("frankfurt-oder","Stadtverkehrsgesellschaft mbH Frankfurt (Oder)")])
 def test_city(tmp_path,city,operator):
     fixture(tmp_path,operator)

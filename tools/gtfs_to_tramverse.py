@@ -12,6 +12,7 @@ CITIES = {
     "potsdam": ("potsdam", "ViP", "verkehrsbetrieb potsdam", "stadtwerke potsdam", "swp"),
     "frankfurt-oder": ("frankfurt-oder", "SVF", "stadtverkehrsgesellschaft mbh frankfurt",
                        "stadtverkehrsgesellschaft frankfurt"),
+    "cottbus": ("cottbus", "CV", "cottbusverkehr gmbh"),
     "erfurt": ("erfurt", "EVAG", "erfurter verkehrsbetriebe"),
 }
 SOURCES = {

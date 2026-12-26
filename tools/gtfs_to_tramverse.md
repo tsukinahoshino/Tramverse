@@ -9,6 +9,7 @@ Aus dem Repository mit bereits heruntergeladenen ZIPs oder entpackten GTFS-Verze
 ```powershell
 python tools/gtfs_to_tramverse.py vbb.zip --source vbb --city brandenburg --stops brandenburg-stops.json
 python tools/gtfs_to_tramverse.py vbb.zip --source vbb --city potsdam --stops potsdam-stops.json
+python tools/gtfs_to_tramverse.py vbb.zip --source vbb --city cottbus --stops cottbus-stops.json
 python tools/gtfs_to_tramverse.py vbb.zip --source vbb --city frankfurt-oder --stops frankfurt-oder-stops.json
 python tools/gtfs_to_tramverse.py vmt.zip --source vmt --city erfurt --stops erfurt-stops.json
 python tools/gtfs_to_tramverse.py feed --custom-agency "Name oder ID" --package-id beispiel-current --source https://example.org/feed --license dl-de-by-2.0

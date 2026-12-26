@@ -1,6 +1,6 @@
 # Prototyp Teil 4 und 5: Brandenburg an der Havel, Linie 6 und Ring
 
-Stand 26. Dezember 2026, App 0.1.0, Vertrag 1.5.0. Fahrbar sind der Ring um den Hauptbahnhof in beide Richtungen, die Linie 6 in beide Richtungen, soweit sie im Kartenausschnitt liegt, und die Abzweige bis zum Kartenrand.
+Stand 26. Dezember 2026, App 0.1.0-rc1, Vertrag 1.5.0. Fahrbar sind der Ring um den Hauptbahnhof in beide Richtungen, die Linie 6 in beide Richtungen, soweit sie im Kartenausschnitt liegt, und die Abzweige bis zum Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 

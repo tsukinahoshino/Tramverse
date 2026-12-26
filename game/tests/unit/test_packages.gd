@@ -118,3 +118,10 @@ func test_download_paths_cannot_leave_the_package() -> void:
 		assert_false(Downloader.safe_path(bad), bad)
 	assert_eq(Downloader.resolve("https://host:8443/pakete/verzeichnis.json", "stadt/1.0.0/"), "https://host:8443/pakete/stadt/1.0.0/")
 	assert_eq(Downloader.split("ftp://host/x"), {})
+
+
+## Eine Vorabversion der App nimmt Pakete für die fertige Version an, eine kleinere Nummer nicht.
+func test_release_candidate_counts_as_its_version() -> void:
+	assert_false(TvPackageVerifier.older("0.1.0-rc1", "0.1.0"))
+	assert_false(TvPackageVerifier.older("0.1.0", "0.1.0-rc1"))
+	assert_true(TvPackageVerifier.older("0.1.0-rc1", "0.1.1"))

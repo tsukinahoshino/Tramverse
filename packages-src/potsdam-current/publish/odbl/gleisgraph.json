@@ -11621,7 +11621,7 @@
     {
      "segment_id": "sg-o30566547-p119",
      "end": "start",
-     "side": "straight",
+     "side": "right",
      "max_speed_kmh": 15
     }
    ]
@@ -11985,7 +11985,7 @@
     {
      "segment_id": "sg-o9374560259-p488",
      "end": "start",
-     "side": "straight",
+     "side": "right",
      "max_speed_kmh": 15
     }
    ]
@@ -12185,7 +12185,7 @@
      "to_m": 127.4717
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12263,7 +12263,7 @@
      "to_m": 36.1873
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12341,7 +12341,7 @@
      "to_m": 11.2325
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12406,7 +12406,7 @@
      "to_m": 264.4762
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12445,7 +12445,7 @@
      "to_m": 94.2659
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12510,7 +12510,7 @@
      "to_m": 19.4552
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12588,7 +12588,7 @@
      "to_m": 294.6318
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12601,7 +12601,7 @@
      "to_m": 97.3572
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12614,7 +12614,7 @@
      "to_m": 409.0205
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12679,7 +12679,7 @@
      "to_m": 26.0702
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12692,7 +12692,7 @@
      "to_m": 5.0
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12757,7 +12757,7 @@
      "to_m": 307.4331
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12809,7 +12809,7 @@
      "to_m": 73.0622
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12861,7 +12861,7 @@
      "to_m": 19.0628
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12900,7 +12900,7 @@
      "to_m": 535.8439
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12926,7 +12926,7 @@
      "to_m": 90.2301
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -12978,7 +12978,7 @@
      "to_m": 217.0144
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -13004,7 +13004,7 @@
      "to_m": 46.1147
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -13186,7 +13186,7 @@
      "to_m": 68.4711
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -13420,7 +13420,7 @@
      "to_m": 183.5176
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {

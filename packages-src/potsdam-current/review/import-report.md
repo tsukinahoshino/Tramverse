@@ -24,6 +24,9 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Kacheln: 30
 - Gebäude: 1599
 - Gebäude mit LoD2: 1577
+- Straßen- und Wegstücke an Querungen (angenommen): 58
+- Signale aus OSM (Standort unbestätigt): 36
+- Übergänge mit Ampelsteuerung: 43
 - Fahrweg Runde Hauptbahnhof – Platz der Einheit m: 2805
 - Linie 91 nach Platz der Einheit/Nord m: 1271
 - Linie 91 nach Pirschheide Bhf m: 1106
@@ -45,11 +48,11 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Linie 99 nach Hauptbahnhof/Friedrich-Engels-Str. m: 1052
 - Linie 99 nach Bisamkiez m: 1052
 - Linie 99 nach Fontanestr. m: 305
-- Straßen- und Wegstücke an Querungen (angenommen): 58
 
 ## Warnungen
 
 - 13 Gebäude ohne brauchbaren Grundriss oder ohne Höhe übersprungen
+- 36 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
 
 ## Hinweise
 
@@ -60,7 +63,37 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - sg-p99-p100: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - sg-o3816936583-o12535113605: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
-- 34 Signalpunkte aus OSM in review/signals-candidates.json; keiner ist im Paket
+- Fahrsignal 3816936255: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
+- Fahrsignal 3816936432: OSM nennt voraus keine Ampel. Angenommen ist, dass es cx-o10278130461 sichert
+- Fahrsignal 3816936582: OSM nennt voraus keine Ampel. Angenommen ist, dass es cx-o13674804236 sichert
+- Signal 3816936582: Begriff w0 steht nicht im Signalkatalog, weggelassen
+- sw-o9374560259: Zweige heißen nach Weichensignal 3816936582 jetzt left und right statt left und straight
+- Weichensignal 3816936582: gehört nach der Lage zu sw-o9374560259, 41 m voraus
+- Fahrsignal 4113574856: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
+- Fahrsignal 6046980444: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
+- Fahrsignal 6046980445: OSM nennt voraus keine Ampel. Angenommen ist, dass es cx-o7616570830 sichert
+- Signal 6046980446: Begriff w0 steht nicht im Signalkatalog, weggelassen
+- Weichensignal 6046980446: gehört nach der Lage zu sw-o30566553, 4 m voraus
+- Signal 6046980447: Begriff w0 steht nicht im Signalkatalog, weggelassen
+- Weichensignal 6046980447: gehört nach der Lage zu sw-o1456277755, 1 m voraus
+- Signal 6046980448: Begriff w0 steht nicht im Signalkatalog, weggelassen
+- sw-o30566547: Zweige heißen nach Weichensignal 6046980448 jetzt left und right statt left und straight
+- Weichensignal 6046980448: gehört nach der Lage zu sw-o30566547, 119 m voraus
+- Fahrsignal 6046980449: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
+- Ampel ct-o10278130461: cx-o10278130461, cx-o10278130462, Signale sl-o3816936432
+- Ampel ct-o1196699909: cx-o1196699909, cx-o13049923262, cx-o13049923263, cx-o2182380486, cx-o5418279060, cx-o7616570815, cx-o7616570819, cx-o9503423430, cx-o9503423431, cx-o9503423435, Signale sl-o6046980446
+- Ampel ct-o13674804235: cx-o13674804235, cx-o13674804236, Signale sl-o3816936582
+- Ampel ct-o2043686737: cx-o2043686737, cx-o3816936440, cx-o9374560242, cx-o9374585806, cx-o9374585807, cx-o9374585809, Signale sl-o6046980451
+- Ampel ct-o2261350048: cx-o2261350048, cx-o3816936616, Signale sl-o2261350047, sl-o6046980450
+- Ampel ct-o3816936394: cx-o3816936394, cx-o3816936395, cx-o3816936397, cx-o473081443, cx-o473081480, cx-o5811573037, cx-o5811573038, cx-o881958610, cx-o9374585814, cx-o9374585815, Signale sl-o3816936390, sl-o3816936401
+- Ampel ct-o4097580761: cx-o4097580761, cx-o7616570816, cx-o7616570820, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel ct-o6046980442: cx-o6046980442, cx-o7616570831, Signale sl-o6046980441, sl-o7673783358
+- Ampel ct-o7359915395: cx-o7359915395, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel ct-o7616570795: cx-o7616570795, cx-o7616570809, Signale sl-o6047036212
+- Ampel ct-o7616570823: cx-o7616570823, cx-o7616570827, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel ct-o7616570830: cx-o7616570830, Signale sl-o6046980445
+- Ampel an Knoten 30566553: OSM trägt dort keinen Übergang ein, sondern switch. Nicht gesteuert
+- Ampel an Knoten 1456277752: OSM trägt dort keinen Übergang ein, sondern switch. Nicht gesteuert
 
 ## Quellen und Lizenzen
 

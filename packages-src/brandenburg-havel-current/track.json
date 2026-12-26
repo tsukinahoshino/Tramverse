@@ -1,6 +1,6 @@
 {
  "format": "tramverse.track-graph",
- "format_version": "1.2.0",
+ "format_version": "1.3.0",
  "package_id": "brandenburg-havel-current",
  "nodes": [
   {
@@ -9014,7 +9014,7 @@
      "to_m": 9.5303
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -9027,7 +9027,7 @@
      "to_m": 21.8396
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -9157,7 +9157,7 @@
      "to_m": 15.4633
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -9170,7 +9170,7 @@
      "to_m": 37.9113
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {

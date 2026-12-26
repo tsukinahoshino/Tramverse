@@ -43,6 +43,7 @@ Annahmen, die im Paket als solche gekennzeichnet sind:
 - Fahrtrichtungen nennt OSM hier nicht, sie sind abgeleitet. Alle Linienwege des Fahrplans gehen damit auf.
 - Die Fahrpläne der Linien sind veröffentlicht, die Umläufe daraus abgeleitet.
 - Lage und Dicke der Brückendecks sind aus Luftbild und Geländemodell geschätzt.
+- Signalstandorte stammen aus OSM und sind nicht bestätigt, siehe „Signale“.
 
 ## Gelände und LoD2-Gebäude nachrüsten
 
@@ -86,6 +87,39 @@ Nach jedem Lauf `review/vorschau.png` und `review/import-report.md` ansehen.
 | `publish/odbl/` | abgeleiteter Gleisgraph zur Weitergabe unter ODbL |
 | `review/` | Importbericht, Lageplan, unbestätigte Signalpunkte |
 
+## Signale
+
+`signals.py` liest `railway=signal` mit Angaben nach `DE-BOStrab` und die Übergänge mit Ampel. Eisenbahnsignale (`DE-ESO`) lässt es weg.
+
+| Aus OSM | Wird zu |
+|---|---|
+| Fahrsignal (`f0`, `f1` …) | Lichtsignal mit Steuerung für alle Übergänge mit Ampel bis zum nächsten Halt oder Signal, höchstens 90 m voraus; Übergänge derselben Straße am Gegengleis kommen dazu |
+| Weichensignal (`w12` …) | Lichtsignal mit Steuerung für die nächste spitz befahrene Weiche |
+| `st7` | Tafel „Streckentrenner“ über dem Gleis |
+| Übergang mit Ampel, aber ohne Signal davor | Steuerung ohne Mast, die Anzeige nennt sie „Simulationshilfe“ |
+| Fahrsignal ohne erkennbaren Übergang | Signal ohne Aufgabe, bleibt dunkel, steht im Bericht |
+
+Aus OSM stammen Lage, Fahrtrichtung und Begriffe. Angenommen sind Mastseite, Abstand, Höhe, Zuordnung und Schaltzeiten (Vorrang für die Bahn, Straße mindestens 5 s grün, 3 s gelb, 3 s Räumzeit). Der Begriff `w0` steht weder in der BOStrab noch im OSM-Wiki und wird weggelassen.
+
+| | Potsdam | Brandenburg |
+|---|---|---|
+| Fahrsignale | 16, davon 4 ohne erkennbare Aufgabe | – |
+| Weichensignale | 4 | – |
+| Tafeln St 7 | 16 | – |
+| Gesteuerte Übergänge | 43 | 4 |
+
+Für Brandenburg kennt OSM kein Straßenbahnsignal (Stand 26.12.2026). Eingleisige Abschnitte und Weichen sichert dort die Simulation wie bisher.
+
+### Was ein Foto für ein belegtes Signal zeigen muss
+
+1. **Standort:** Mast und Gleis zusammen mit etwas, das im Luftbild zu finden ist (Bordstein, Haltestelle, Hausecke, Weiche). Am besten dazu ein zweites Bild von der Seite.
+2. **Richtung:** Blick auf die Signalfläche, wie ihn der Fahrer hat.
+3. **Bauform:** Zahl und Anordnung der Leuchtfelder, bei Tafeln die Aufschrift.
+4. **Begriffe:** nur die, die auf Bild oder Video wirklich leuchten.
+5. **Angaben dazu:** Aufnahmedatum, Straße, Fahrtrichtung, Name des Fotografen und die Erlaubnis zur Nutzung.
+
+Bitte vom Gehweg oder Bahnsteig fotografieren, nie aus dem Gleis. Ein Foto belegt Standort und Bauform, keine Schaltzeiten. Dafür braucht es Unterlagen des Betreibers oder der Stadt.
+
 ## Koordinaten
 
 Vertrag: `[Ost, Nord, Höhe]` in Metern ab Paketursprung (EPSG:25833, Höhen DHHN2016). Godot: x = Ost, y = Höhe, z = −Nord.
@@ -104,7 +138,7 @@ Alle Nachweise stehen auf `workflow: raw`; der Kanal `stable` lehnt sie ab.
 - Bahnsteige: Kante und Länge aus OSM, wo eine Fläche oder Linie eingetragen ist, sonst 30 m rechts angenommen. Höhe leer.
 - Gebäude näher als 1,6 m an einer Gleisachse bleiben weg, der Bericht nennt die Zahl.
 - Fahrdraht: Höhe leer, ein einziger Speiseabschnitt.
-- Signale: keine im Paket.
+- Signale: nur Standorte aus OSM, alle `unconfirmed`. Zuordnung, Masthöhe und Schaltzeiten sind angenommen.
 - Fahrplan: Linien aus den Tabellen der Eingabe `timetable`, dazu Prüffahrwege.
 
 ## Nicht enthalten

@@ -9012,7 +9012,7 @@
      "to_m": 9.5303
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -9025,7 +9025,7 @@
      "to_m": 21.8396
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -9155,7 +9155,7 @@
      "to_m": 15.4633
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -9168,7 +9168,7 @@
      "to_m": 37.9113
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {

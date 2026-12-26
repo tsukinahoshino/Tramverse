@@ -1,0 +1,1404 @@
+{
+ "package_id": "potsdam-current",
+ "placements": [
+  {
+   "id": "sl-o11543974524",
+   "segment_id": "sg-o418150300-p470",
+   "at_m": 82.4096,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o12519382198",
+   "segment_id": "sg-o1456277755-p621",
+   "at_m": 149.7045,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o12519382199",
+   "segment_id": "sg-p44-p45",
+   "at_m": 466.2535,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o12533823562",
+   "segment_id": "sg-o1458695822-p153",
+   "at_m": 60.114,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o1458695803",
+   "segment_id": "sg-o1458695799-o1458695803",
+   "at_m": 12.7204,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o1458695806",
+   "segment_id": "sg-o1458695799-p169",
+   "at_m": 13.2769,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o2261350047",
+   "segment_id": "sg-p208-o2261350047",
+   "at_m": 70.1776,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o2261350048",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o30564809",
+   "segment_id": "sg-p442-p443",
+   "at_m": 39.6856,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o3816936255",
+   "segment_id": "sg-o9374560223-o12534020124",
+   "at_m": 54.658,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "dunkel",
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "dunkel"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o3816936390",
+   "segment_id": "sg-p442-p443",
+   "at_m": 85.8656,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o3816936394",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o3816936401",
+   "segment_id": "sg-o9374560259-p400",
+   "at_m": 255.9213,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o3816936394",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o3816936432",
+   "segment_id": "sg-o3816936405-p230",
+   "at_m": 61.1261,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o10278130461",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o3816936582",
+   "segment_id": "sg-o3816936582-p395",
+   "at_m": 0.0,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o13674804235",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o3816936582-w",
+   "segment_id": "sg-o3816936582-p395",
+   "at_m": 0.0,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.86,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "weiche",
+     "aspects": [
+      "W 12",
+      "W 13"
+     ],
+     "initial": "W 12"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-sw-o9374560259",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o3816936583",
+   "segment_id": "sg-o9026207431-o3816936440",
+   "at_m": 113.2964,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o4113574856",
+   "segment_id": "sg-o4113574856-p102",
+   "at_m": 0.0,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "dunkel",
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "dunkel"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o5418279092",
+   "segment_id": "sg-o1456277752-o13049923262",
+   "at_m": 8.1517,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o5418331273",
+   "segment_id": "sg-o9374560223-o12534020124",
+   "at_m": 16.0084,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o6046980441",
+   "segment_id": "sg-p44-p45",
+   "at_m": 194.3389,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o6046980442",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o6046980444",
+   "segment_id": "sg-p44-p45",
+   "at_m": 397.0119,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "dunkel",
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "dunkel"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o6046980445",
+   "segment_id": "sg-o1456277755-p621",
+   "at_m": 212.2874,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o7616570830",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o6046980446",
+   "segment_id": "sg-o418150300-p470",
+   "at_m": 120.7001,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o1196699909",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o6046980446-w",
+   "segment_id": "sg-o418150300-p470",
+   "at_m": 120.7001,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.86,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "weiche",
+     "aspects": [
+      "W 12",
+      "W 13"
+     ],
+     "initial": "W 12"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-sw-o30566553",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o6046980447-w",
+   "segment_id": "sg-o1456277752-o13049923262",
+   "at_m": 57.3447,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "weiche",
+     "aspects": [
+      "W 12",
+      "W 13"
+     ],
+     "initial": "W 12"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-sw-o1456277755",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o6046980448-w",
+   "segment_id": "sg-o4113574856-p102",
+   "at_m": 297.4994,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "weiche",
+     "aspects": [
+      "W 12",
+      "W 13"
+     ],
+     "initial": "W 12"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-sw-o30566547",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o6046980449",
+   "segment_id": "sg-o2261350031-o9680872268",
+   "at_m": 410.3553,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "dunkel",
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "dunkel"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o6046980450",
+   "segment_id": "sg-p355-p356",
+   "at_m": 52.8143,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o2261350048",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o6046980451",
+   "segment_id": "sg-o3816936432-p369",
+   "at_m": 110.7258,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o2043686737",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o6047036212",
+   "segment_id": "sg-o3829594701-o4073068969",
+   "at_m": 292.7811,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o7616570795",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o7673783358",
+   "segment_id": "sg-o1456277755-p621",
+   "at_m": 402.4461,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 1",
+      "F 4"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o6046980442",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o9680259124",
+   "segment_id": "sg-o3829594701-o4073068969",
+   "at_m": 116.418,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o9680259125",
+   "segment_id": "sg-o7616570795-o7616570796",
+   "at_m": 191.4878,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o9680872266",
+   "segment_id": "sg-o30566579-o252492600",
+   "at_m": 101.5929,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o9680872267",
+   "segment_id": "sg-o4073068953-o12533823563",
+   "at_m": 34.4261,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o9680872268",
+   "segment_id": "sg-o2261350031-o9680872268",
+   "at_m": 41.112,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o9680872269",
+   "segment_id": "sg-o4113574856-p102",
+   "at_m": 396.3119,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 7"
+     ],
+     "initial": "St 7"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  }
+ ],
+ "detectors": [],
+ "controllers": [
+  {
+   "id": "ct-o10278130461",
+   "kind": "road_intersection",
+   "target_id": "cx-o10278130461",
+   "crossing_ids": [
+    "cx-o10278130462"
+   ],
+   "signal_ids": [
+    "sl-o3816936432"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o1196699909",
+   "kind": "road_intersection",
+   "target_id": "cx-o1196699909",
+   "crossing_ids": [
+    "cx-o13049923262",
+    "cx-o13049923263",
+    "cx-o2182380486",
+    "cx-o5418279060",
+    "cx-o7616570815",
+    "cx-o7616570819",
+    "cx-o9503423430",
+    "cx-o9503423431",
+    "cx-o9503423435"
+   ],
+   "signal_ids": [
+    "sl-o6046980446"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o13674804235",
+   "kind": "road_intersection",
+   "target_id": "cx-o13674804235",
+   "crossing_ids": [
+    "cx-o13674804236"
+   ],
+   "signal_ids": [
+    "sl-o3816936582"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o2043686737",
+   "kind": "road_intersection",
+   "target_id": "cx-o2043686737",
+   "crossing_ids": [
+    "cx-o3816936440",
+    "cx-o9374560242",
+    "cx-o9374585806",
+    "cx-o9374585807",
+    "cx-o9374585809"
+   ],
+   "signal_ids": [
+    "sl-o6046980451"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o2261350048",
+   "kind": "road_intersection",
+   "target_id": "cx-o2261350048",
+   "crossing_ids": [
+    "cx-o3816936616"
+   ],
+   "signal_ids": [
+    "sl-o2261350047",
+    "sl-o6046980450"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o3816936394",
+   "kind": "road_intersection",
+   "target_id": "cx-o3816936394",
+   "crossing_ids": [
+    "cx-o3816936395",
+    "cx-o3816936397",
+    "cx-o473081443",
+    "cx-o473081480",
+    "cx-o5811573037",
+    "cx-o5811573038",
+    "cx-o881958610",
+    "cx-o9374585814",
+    "cx-o9374585815"
+   ],
+   "signal_ids": [
+    "sl-o3816936390",
+    "sl-o3816936401"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o4097580761",
+   "kind": "road_intersection",
+   "target_id": "cx-o4097580761",
+   "crossing_ids": [
+    "cx-o7616570816",
+    "cx-o7616570820"
+   ],
+   "signal_ids": [],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o6046980442",
+   "kind": "road_intersection",
+   "target_id": "cx-o6046980442",
+   "crossing_ids": [
+    "cx-o7616570831"
+   ],
+   "signal_ids": [
+    "sl-o6046980441",
+    "sl-o7673783358"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o7359915395",
+   "kind": "road_intersection",
+   "target_id": "cx-o7359915395",
+   "signal_ids": [],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o7616570795",
+   "kind": "road_intersection",
+   "target_id": "cx-o7616570795",
+   "crossing_ids": [
+    "cx-o7616570809"
+   ],
+   "signal_ids": [
+    "sl-o6047036212"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o7616570823",
+   "kind": "road_intersection",
+   "target_id": "cx-o7616570823",
+   "crossing_ids": [
+    "cx-o7616570827"
+   ],
+   "signal_ids": [],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o7616570830",
+   "kind": "road_intersection",
+   "target_id": "cx-o7616570830",
+   "signal_ids": [
+    "sl-o6046980445"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-sw-o1456277755",
+   "kind": "switch",
+   "target_id": "sw-o1456277755",
+   "signal_ids": [
+    "sl-o6046980447-w"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "on_request",
+    "release_delay_s": 0
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-sw-o30566547",
+   "kind": "switch",
+   "target_id": "sw-o30566547",
+   "signal_ids": [
+    "sl-o6046980448-w"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "on_request",
+    "release_delay_s": 0
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-sw-o30566553",
+   "kind": "switch",
+   "target_id": "sw-o30566553",
+   "signal_ids": [
+    "sl-o6046980446-w"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "on_request",
+    "release_delay_s": 0
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-sw-o9374560259",
+   "kind": "switch",
+   "target_id": "sw-o9374560259",
+   "signal_ids": [
+    "sl-o3816936582-w"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "on_request",
+    "release_delay_s": 0
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  }
+ ]
+}

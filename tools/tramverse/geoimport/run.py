@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from .. import contracts
-from . import buildings as buildings_mod, operation, osm, roads as roads_mod, scene, timetable as timetable_mod
+from . import buildings as buildings_mod, operation, osm, roads as roads_mod, scene, signals as signals_mod, timetable as timetable_mod
 from .common import GeoImportError, Report, expand
 from .crs import Projector
 from .dgm import Bridge, Terrain, read_tiles
@@ -102,8 +102,15 @@ def run(config_path, data_dir, out_dir):
     head = lambda name: {"format": f"tramverse.{name}", "format_version": FORMAT, "package_id": package_id}
     city = scene.build(package_id, track, found(), terrain, origin, area, prov, out, report, FORMAT, Ortho(photos) if photos else None, builder.platform_width)
 
+    stubs = []
+    if config.get("roads"):
+        sources = {s for c in track["crossings"] for s in prov.metas.get(c["meta"], {}).get("source_ids", [])}
+        meta = prov.meta("querungen", sources, "assumed", 5, config["roads"]["note"])
+        stubs = roads_mod.build(track, [b["footprint"] for b in city["buildings"]], meta, config["roads"].get("reach_m", roads_mod.REACH_M))
+        report.stats["Straßen- und Wegstücke an Querungen (angenommen)"] = len(stubs)
     routes = []
     paths = operation.Paths(track, builder.length)
+    signals = signals_mod.build(builder, track, paths, config["epoch"]["rulebook_id"], stubs, prov, report)
     for wanted in config.get("routes", []):
         found_route = operation.named_route(track, paths, wanted["via"], report)
         if found_route:
@@ -147,27 +154,23 @@ def run(config_path, data_dir, out_dir):
 
     _dump(out / "package.json", package)
     _dump(out / "track.json", {**head("track-graph"), **track})
-    _dump(out / "signals.json", {**head("signals"), "rulebook_id": config["epoch"]["rulebook_id"], "placements": [], "detectors": [], "controllers": []})
+    _dump(out / "signals.json", {**head("signals"), "rulebook_id": config["epoch"]["rulebook_id"], **signals})
     if timetable:
         _dump(out / "timetable.json", timetable)
     else:
         (out / "timetable.json").unlink(missing_ok=True)
     _dump(out / "city.json", city)
     if config.get("roads"):
-        sources = {s for c in track["crossings"] for s in prov.metas.get(c["meta"], {}).get("source_ids", [])}
-        meta = prov.meta("querungen", sources, "assumed", 5, config["roads"]["note"])
-        stubs = roads_mod.build(track, [b["footprint"] for b in city["buildings"]], meta, config["roads"].get("reach_m", roads_mod.REACH_M))
         _dump(out / "roads.json", {**head("roads"), "roads": stubs})
-        report.stats["Straßen- und Wegstücke an Querungen (angenommen)"] = len(stubs)
     else:
         (out / "roads.json").unlink(missing_ok=True)
     document = prov.document()
     _dump(out / "provenance" / "import.json", document)
     _vehicles(out, config.get("vehicles", []), package_id)
     _dump(out / "review" / "signals-candidates.json", builder.candidates)
-    if builder.candidates:
-        report.note(f"{len(builder.candidates)} Signalpunkte aus OSM in review/signals-candidates.json; keiner ist im Paket")
-    _odbl(out, track, document, package_id)
+    if signals["placements"]:
+        report.warn(f"{len(signals['placements'])} Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise")
+    _odbl(out, track, signals, document, package_id)
     _preview(out / "review" / "vorschau.png", track, city, origin)
     _report(out / "review" / "import-report.md", config, report, document)
     return report
@@ -189,14 +192,16 @@ def _vehicles(out, names, package_id):
         _dump(out / "provenance" / f"fahrzeug-{name}.json", {**json.loads((folder / "provenance.json").read_text(encoding="utf-8")), "package_id": package_id})
 
 
-def _odbl(out, track, document, package_id):
+def _odbl(out, track, signals, document, package_id):
     """Abgeleitete OSM-Daten gehören unter die ODbL und müssen weitergegeben werden können."""
     if not any(l["id"] == "lic-odbl-osm" for l in document["licenses"]):
         return
     folder = out / "publish" / "odbl"
     _dump(folder / "gleisgraph.json", {"package_id": package_id, **track})
+    if signals["placements"] or signals["controllers"]:
+        _dump(folder / "signale.json", {"package_id": package_id, **signals})
     (folder / "LIZENZ.txt").write_text(
-        "Dieser Gleisgraph ist aus OpenStreetMap-Daten abgeleitet und steht unter der Open Database License 1.0.\n"
+        "Gleisgraph und Signale sind aus OpenStreetMap-Daten abgeleitet und stehen unter der Open Database License 1.0.\n"
         "© OpenStreetMap-Mitwirkende, https://www.openstreetmap.org/copyright\n"
         "https://opendatacommons.org/licenses/odbl/1-0/\n"
         "Höhen stammen zusätzlich aus den im Paket genannten Geländedaten:\n"

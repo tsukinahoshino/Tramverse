@@ -339,6 +339,57 @@ def test_parallel_tracks_in_one_direction(imported, tmp_path):
     assert len(east) >= 4 and all((s["direction"] == "forward") == (where[s["to_node"]] > where[s["from_node"]]) and s["direction"] != "both" for s in east)
 
 
+LIGHT = lambda group, states, **more: {"railway": "signal", f"railway:signal:{group}": f"DE-BOStrab:{group[0].replace('m', 'f').replace('s', 'w')}",
+                                       f"railway:signal:{group}:form": "light", f"railway:signal:{group}:states": ";".join("DE-BOStrab:" + s for s in states.split(";")), "railway:signal:direction": "forward", **more}
+
+
+def test_signals_from_osm(imported, tmp_path):
+    """Fahr- und Weichensignal, Streckentrenner und ein Signal ohne erkennbare Aufgabe, dazu eine Ampel ohne Signal am Gegengleis."""
+    nodes = {1: (100, 500), 101: (110, 500, HALT("A")), 2: (150, 500, LIGHT("main", "f0;f1;f4")), 3: (160, 500, {"railway": "tram_crossing", "crossing": "traffic_signals"}),
+             4: (170, 500, {"railway": "tram_level_crossing"}), 5: (180, 500, {"railway": "tram_crossing", "crossing:signals": "yes"}), 6: (195, 500, {"railway": "tram_crossing"}),
+             7: (220, 500, LIGHT("switch", "w12;w13;w0")), 8: (260, 500), 9: (300, 500), 102: (330, 500, HALT("B")), 10: (350, 500, LIGHT("main", "f0;f1")), 11: (400, 500),
+             12: (290, 495), 13: (330, 480), 14: (240, 500, {"railway": "signal", "railway:signal:electricity": "DE-BOStrab:st7", "railway:signal:electricity:form": "sign"}),
+             20: (400, 503.2), 21: (180, 503.2, {"railway": "tram_crossing", "crossing": "traffic_signals"}), 22: (100, 503.2), 30: (380, 500, {"railway": "signal", "railway:signal:main": "DE-ESO:ks"})}
+    data, report = run_plan(imported, tmp_path, nodes, [([1, 101, 2, 3, 4, 5, 6, 7, 14, 8, 9, 102, 10, 30, 11], {}), ([8, 12, 13], {}), ([20, 21, 22], {})],
+                            roads={"note": "angenommen"})
+    signals = {s["id"]: s for s in data["signals"]["placements"]}
+    control = {c["id"]: c for c in data["signals"]["controllers"]}
+    assert set(signals) == {"sl-o2", "sl-o7-w", "sl-o14", "sl-o10"}
+    assert {s["position_claim"] for s in signals.values()} == {"unconfirmed"}
+    assert signals["sl-o2"]["heads"] == [{"id": "fahrt", "aspects": ["F 0", "F 1", "F 4"], "initial": "F 0"}]
+    junction = control[signals["sl-o2"]["controller_id"]]
+    # Bis zum letzten Übergang mit Ampel, samt Gegengleis an derselben Straße. Der ungeregelte dahinter gehört nicht dazu.
+    assert {junction["target_id"], *junction["crossing_ids"]} == {"cx-o3", "cx-o4", "cx-o5", "cx-o21"}
+    assert junction["program_claim"] == "generic" and junction["kind"] == "road_intersection"
+    switch = control[signals["sl-o7-w"]["controller_id"]]
+    assert (switch["kind"], switch["target_id"], signals["sl-o7-w"]["heads"][0]["aspects"]) == ("switch", "sw-o8", ["W 12", "W 13"])
+    assert [b["side"] for b in data["track"]["switches"][0]["branches"]] == ["left", "right"]
+    assert signals["sl-o14"]["heads"][0]["aspects"] == ["St 7"] and signals["sl-o14"]["controller_id"] is None
+    assert signals["sl-o10"]["controller_id"] is None and signals["sl-o10"]["heads"][0]["initial"] == "dunkel"
+    notes = " ".join(report.notes)
+    assert "Begriff w0" in notes and "Fahrsignal 10: kein Übergang" in notes and "Signal 30: kein Straßenbahnsignal" in notes
+    places = {n["id"]: n["position"][0] for n in data["track"]["nodes"]}
+    segment = {s["id"]: s for s in data["track"]["segments"]}
+    for s in signals.values():      # alle gelten nach Osten
+        run = segment[s["segment_id"]]
+        assert (places[run["to_node"]] > places[run["from_node"]]) == (s["applies_to"] == "forward")
+    assert not [e for e in errors(data) if e.split()[1].startswith("S")]
+    assert [e for e in errors(data, "stable") if e.split()[1] == "S3"], "unbestätigte Signale kommen in keine stabile Version"
+
+
+def test_signal_direction_follows_the_way(imported, tmp_path):
+    """Der Weg ist gegen die Fahrtrichtung gezeichnet, das Signal gilt laut OSM entgegen der Wegrichtung."""
+    main = {**LIGHT("main", "f0;f1"), "railway:signal:direction": "backward"}
+    nodes = {1: (100, 500), 101: (110, 500, HALT("A")), 2: (150, 500, main), 3: (160, 500, {"railway": "tram_level_crossing"}), 102: (330, 500, HALT("B")), 4: (400, 500), 5: (100, 503.2), 6: (400, 503.2)}
+    data, report = run_plan(imported, tmp_path, nodes, [([4, 102, 3, 2, 101, 1], {"oneway": "-1"}), ([6, 5], {})])
+    signal = data["signals"]["placements"][0]
+    where = {n["id"]: n["position"][0] for n in data["track"]["nodes"]}
+    segment = next(s for s in data["track"]["segments"] if s["id"] == signal["segment_id"])
+    assert (where[segment["to_node"]] > where[segment["from_node"]]) == (signal["applies_to"] == "forward")
+    assert data["signals"]["controllers"][0]["target_id"] == "cx-o3"
+    assert not [w for w in report.warnings if "gegen die angenommene Fahrtrichtung" in w]
+
+
 def test_geojson_keeps_node_numbers(tmp_path):
     """Export aus overpass-turbo.eu: Wege treffen sich über gleiche Koordinaten, eingetragene Knoten behalten ihre Nummer."""
     line = lambda i, *points: {"type": "Feature", "id": f"way/{i}", "properties": {"railway": "tram"}, "geometry": {"type": "LineString", "coordinates": points}}

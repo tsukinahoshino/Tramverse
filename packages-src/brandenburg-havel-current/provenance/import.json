@@ -1,6 +1,6 @@
 {
  "format": "tramverse.provenance",
- "format_version": "1.2.0",
+ "format_version": "1.3.0",
  "package_id": "brandenburg-havel-current",
  "licenses": [
   {
@@ -624,6 +624,19 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Fahrtrichtung nicht in der Quelle, als zweirichtig übernommen."
+  },
+  {
+   "id": "mt-signal-steuerung-angenommen",
+   "source_ids": [
+    "src-gleise-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Dass es eine Ampel oder ein Signal gibt, steht in OSM. Zuordnung, Anmeldung und Schaltzeiten sind angenommen."
   },
   {
    "id": "mt-speiseabschnitt-angenommen",

@@ -21,11 +21,13 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Kacheln: 35
 - Gebäude: 2394
 - Gebäude mit LoD2: 0
+- Straßen- und Wegstücke an Querungen (angenommen): 30
+- Signale aus OSM (Standort unbestätigt): 0
+- Übergänge mit Ampelsteuerung: 4
 - Fahrweg Ring im Uhrzeigersinn m: 2352
 - Fahrweg Ring gegen den Uhrzeigersinn m: 2373
 - Linie 6 nach Hohenstücken Nord m: 1298
 - Linie 6 nach Hauptbahnhof m: 1575
-- Straßen- und Wegstücke an Querungen (angenommen): 30
 
 ## Warnungen
 
@@ -35,16 +37,19 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 ## Hinweise
 
 - Weg 1164838308: teilt sich die Kante 4829017450–12610053118 mit einer Gleisverbindung, das Streckengleis geht vor
-- sg-o1617284560-o1617284581: Brücke – Höhe zwischen den Enden gerade verbunden, nicht aus dem Geländemodell
-- sg-o4828485602-o4828485601: Brücke – Höhe zwischen den Enden gerade verbunden, nicht aus dem Geländemodell
-- sg-o4828485603-o469477837: Brücke – Höhe zwischen den Enden gerade verbunden, nicht aus dem Geländemodell
-- sg-o4828485604-o4828485605: Brücke – Höhe zwischen den Enden gerade verbunden, nicht aus dem Geländemodell
-- sg-o4828485614-o4828485612: Brücke – Höhe zwischen den Enden gerade verbunden, nicht aus dem Geländemodell
-- sg-o4829017455-o4829017454: Brücke – Höhe zwischen den Enden gerade verbunden, nicht aus dem Geländemodell
+- sg-o1617284560-o1617284581: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
+- sg-o4828485602-o4828485601: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
+- sg-o4828485603-o469477837: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
+- sg-o4828485604-o4828485605: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
+- sg-o4828485614-o4828485612: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
+- sg-o4829017455-o4829017454: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - pf-hauptbahnhof-2: Kante laut OSM 0.6 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-steinstrasse-kino-2: Kante laut OSM 3.1 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-neustaedtischer-markt-3: Kante laut OSM 3.7 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
+- Ampel ct-o12556134700: cx-o12556134700, cx-o12556136401, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel ct-o8712276027: cx-o8712276027, cx-o8712276028, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel an Knoten 3659420952: OSM trägt dort keinen Übergang ein, sondern crossing. Nicht gesteuert
 
 ## Quellen und Lizenzen
 

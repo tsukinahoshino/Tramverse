@@ -655,7 +655,7 @@ class TrackBuilder:
         return list(stops.values()), platforms
 
     def _signal_candidates(self):
-        """Signalpunkte aus OSM kommen nur in den Prüfordner, nie ins Paket: ihre Lage ist nicht bestätigt."""
+        """Alle Signalpunkte aus OSM. Was davon ins Paket kommt, entscheidet signals.py, die ganze Liste liegt im Prüfordner."""
         out = []
         for node in sorted(self.x.nodes):
             lon, lat, tags = self.x.nodes[node]

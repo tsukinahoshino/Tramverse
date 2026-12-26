@@ -1,9 +1,46 @@
 {
  "format": "tramverse.signals",
- "format_version": "1.2.0",
+ "format_version": "1.3.0",
  "package_id": "brandenburg-havel-current",
  "rulebook_id": "de-bostrab-1987",
  "placements": [],
  "detectors": [],
- "controllers": []
+ "controllers": [
+  {
+   "id": "ct-o12556134700",
+   "kind": "level_crossing",
+   "target_id": "cx-o12556134700",
+   "crossing_ids": [
+    "cx-o12556136401"
+   ],
+   "signal_ids": [],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o8712276027",
+   "kind": "road_intersection",
+   "target_id": "cx-o8712276027",
+   "crossing_ids": [
+    "cx-o8712276028"
+   ],
+   "signal_ids": [],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  }
+ ]
 }

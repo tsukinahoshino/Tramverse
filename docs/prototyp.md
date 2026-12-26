@@ -189,10 +189,13 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | `drive_tests.gd` mit allen zehn Arbeitswagen | 87.334 Prüfungen, kein Fehler. Gelenke und Radsätze sitzen auf 1 µm, Gefahrbremswege unter BOStrab Anlage 2 |
 | Weichenschläge auf beiden Ringen | je Fahrwerk und Weiche genau einer (18 und 24) |
 | `app_tests.gd` | Potsdam 100, Brandenburg 124, beiliegendes Paket nach Vertrag 1.2.0 88 Prüfungen, kein Fehler |
+| KI-Betrieb: Potsdam zweimal 18 Minuten, Brandenburg zweimal 60 Minuten | keine Bahn steht länger als 150 s, keine Überlappung, kein überfahrenes Haltsignal |
+| Windows-Export unter Wine 12, ohne Grafikkarte | startet, fährt in Potsdam an, kein Skriptfehler |
+| Android-Export | gebaut, Signatur gültig, auf keinem Gerät gestartet |
 
 Die Städte laufen im Test mit einer vereinfachten Karte und Darstellung. `test_app` scheitert im Projektordner weiter an einem Knotennamen der Abfahrtstafel, der Test sucht ihn in der Testkopie anders.
 
-**Nicht geprüft:** ein echtes Android-Gerät, ein echter Windows-PC, eine echte Grafikkarte, Exporte dieses Standes, Bildrate, Speicherbedarf und Wärme auf einem Gerät, Ton. Alle Bilder stammen von einem Software-Renderer.
+**Nicht geprüft:** ein echtes Android-Gerät, ein echter Windows-PC, eine echte Grafikkarte, Bildrate, Speicherbedarf und Wärme auf einem Gerät, Ton. Alle Bilder stammen von einem Software-Renderer.
 
 Beim Stand von Teil 3 liefen noch ein Linux- und ein Windows-Export (unter Wine) und ein x86-Bau in einem virtuellen Android-Gerät mit OpenGL. **Vulkan auf Android ist offen:** Mit dem Vulkan-Treiber des virtuellen Geräts stürzte die App damals ab, ohne Vulkan lief sie.
 

@@ -98,7 +98,6 @@ func set_mode(mode: StringName) -> void:
 	_mode = mode
 	_clock.visible = mode == &"explore"
 	_view.visible = mode != &"explore" and mode != &"hall"
-	status.visible = mode != &"hall"
 	_notice.visible = mode != &"hall"
 	actions.visible = mode != &"hall" and mode != &"explore"
 	if mode == &"depot" and checklist == null:
@@ -156,7 +155,8 @@ func _place_toast() -> void:
 
 ## Jedes Bild: Sicherung, Fahrgäste, Uhr und Kontrollliste.
 func show_frame(picture: TvSnapshot, passengers: bool) -> void:
-	status.show_guidance(picture.guidance, passengers)
+	# In der Halle gelten Signale, Trenner und Fahrgäste des Streckengleises nicht.
+	status.show_guidance(null if _mode == &"hall" else picture.guidance, passengers)
 	if checklist and picture.player >= 0:
 		checklist.show_state(picture.vehicles[picture.player])
 	if actions.visible and picture.player >= 0:

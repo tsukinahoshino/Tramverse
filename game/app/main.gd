@@ -86,6 +86,7 @@ func _facts() -> Dictionary:
 		"flat": first.call("SELECT max(height_m) - min(height_m) AS value FROM node") == 0.0,
 		"assumed_buildings": first.call("SELECT count(*) AS value FROM building b JOIN meta m ON m.id = b.meta_id WHERE m.evidence = 'assumed'") > 0,
 		"unconfirmed_signals": first.call("SELECT count(*) AS value FROM signal WHERE position_claim = 'unconfirmed'"),
+		"roads": first.call("SELECT count(*) AS value FROM sqlite_master WHERE name = 'road_link'") > 0 and first.call("SELECT count(*) AS value FROM road_link") > 0,
 		"signals": first.call("SELECT count(*) AS value FROM signal"),
 		"works": _works(),
 	}

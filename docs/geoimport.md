@@ -1,6 +1,6 @@
 # Geodaten-Import
 
-Das Werkzeug liest vorhandene Dateien und schreibt eine Paketquelle nach Vertrag 1.1.0. Es lädt nichts herunter.
+Das Werkzeug liest vorhandene Dateien und schreibt eine Paketquelle nach dem Vertrag des Projekts. Es lädt nichts herunter.
 
 ## Stand der Prüfung
 
@@ -16,6 +16,7 @@ Mit echten Daten gelaufen, dargestellt mit einem Software-Renderer:
 | Eingabe | Herkunft | Lizenz |
 |---|---|---|
 | `osm/gleise.osm.json` | OpenStreetMap über Overpass, Datenstand 25.12.2026; abgeschrieben und an allen 56 Weglängen geprüft (`osm/abschrift/`) | ODbL 1.0 |
+| `osm/strassen.osm.json` | OpenStreetMap über Overpass, Datenstand 26.12.2026, zugeschnitten mit `tools/osm_strassen.py`, siehe „Straßen“ | ODbL 1.0 |
 | `luftbild/*.jpg` | DOP20 der LGB, 20 Kacheln je 250 m | dl-de/by-2-0 |
 | `gebaeude/gebaeude.city.json` | aus der ALKIS-Gebäudekarte der LGB nachgezeichnet (`nachzeichnen.py`), Höhen pauschal | dl-de/by-2-0 |
 
@@ -28,6 +29,7 @@ Höhen fehlen noch. Eingaben `dgm` und `buildings` wie unten ergänzen, dann rec
 | Eingabe | Herkunft | Lizenz |
 |---|---|---|
 | `osm/gleise.geojson` | OpenStreetMap, Export aus overpass-turbo.eu mit der Abfrage aus `tv_import.py overpass`, Datenstand 26.12.2026 | ODbL 1.0 |
+| `osm/strassen.osm.json` | wie in Brandenburg | ODbL 1.0 |
 | `luftbild/*.jpg` | DOP20 der LGB, 30 Kacheln je 250 m | dl-de/by-2-0 |
 | `gelaende/dgm1-ausschnitt.zip` | DGM1 der LGB | dl-de/by-2-0 |
 | `gebaeude/lod2_*-ausschnitt.zip` | LoD2-Gebäude der LGB | dl-de/by-2-0 |
@@ -39,7 +41,7 @@ Der Ausschnitt hat 6,2 km Gleis, 22 Weichen und 9 Haltestellen. Die Wendeschleif
 
 Annahmen, die im Paket als solche gekennzeichnet sind:
 
-- Alle Kurse fahren mit der Tramlink, weil es für Potsdam nur dieses Fahrzeugprofil gibt. In Wirklichkeit fahren dort auch ältere Baureihen.
+- Welcher Wagen auf welchem Kurs fährt, ist nicht belegt. Die Simulation teilt aus Tramlink, Combino, Variobahn und KT4DM ein.
 - Fahrtrichtungen nennt OSM hier nicht, sie sind abgeleitet. Alle Linienwege des Fahrplans gehen damit auf.
 - Die Fahrpläne der Linien sind veröffentlicht, die Umläufe daraus abgeleitet.
 - Lage und Dicke der Brückendecks sind aus Luftbild und Geländemodell geschätzt.
@@ -71,7 +73,8 @@ Nach jedem Lauf `review/vorschau.png` und `review/import-report.md` ansehen.
 | `infer_directions` | Fahrtrichtung aus der Lage zum Gegengleis, wo OSM keine nennt (Vorgabe: ja) |
 | `routes` | benannte Prüffahrwege über Haltestellen, `via` in Fahrtreihenfolge |
 | `vehicles` | Ordner unter `vehicles-src/`, die ins Paket kommen |
-| `bridges` | Brücken als konvexe Vierecke `corners` (Ost, Nord in Metern, zwei Ecken je Widerlager). Das Gleis liegt dort auf der Verbindung der Widerlagerhöhen statt im Tal |
+| `bridges` | Brücken als konvexe Vierecke `corners` (Ost, Nord in Metern, zwei Ecken je Widerlager). Das Gleis liegt dort auf der Verbindung der Widerlagerhöhen statt im Tal. `levels_m` setzt die beiden Höhen von Hand, etwa für eine Rampe in mehreren Teilen |
+| `roads.files` | Overpass-JSON mit Straßen, Pfade ab dem Datenordner, siehe „Straßen“ |
 | `timetable.stop_names` | Name im Fahrplan → Name in OSM, wenn beide denselben Halt verschieden schreiben |
 | `timetable.published` | `valid_from`, `valid_to`: Zeitraum, für den der Fahrplan veröffentlicht ist, wenn er kürzer ist als die Epoche |
 | Eingabe `ortho` | Luftbilder `<Ost>_<Nord>.jpg` im 250-m-Raster |
@@ -119,6 +122,30 @@ Für Brandenburg kennt OSM kein Straßenbahnsignal (Stand 26.12.2026). Eingleisi
 5. **Angaben dazu:** Aufnahmedatum, Straße, Fahrtrichtung, Name des Fotografen und die Erlaubnis zur Nutzung.
 
 Bitte vom Gehweg oder Bahnsteig fotografieren, nie aus dem Gleis. Ein Foto belegt Standort und Bauform, keine Schaltzeiten. Dafür braucht es Unterlagen des Betreibers oder der Stadt.
+
+## Straßen
+
+    python tools/osm_strassen.py <export.json> configs/import/potsdam-current.json data/potsdam/osm/strassen.osm.json
+
+1. Straßen für das Rechteck des Pakets bei https://overpass-turbo.eu abfragen und als Rohdaten (JSON) speichern:
+
+       [out:json][timeout:60];
+       (way["highway"~"^(primary|secondary|tertiary|unclassified|residential|living_street)(_link)?$"]({{B}});
+        node["highway"="traffic_signals"]({{B}}););
+       out body; >; out skel qt;
+
+2. Mit `tools/osm_strassen.py` auf das Paket zuschneiden, in `roads.files` eintragen, `retrieved_on` setzen und neu importieren.
+
+| | Straßen | Knoten | Länge | angenommene Stücke |
+| --- | --- | --- | --- | --- |
+| Potsdam | 34 | 12 | 7,3 km | 40 |
+| Brandenburg | 24 | 6 | 6,0 km | 19 |
+
+- **Aus OSM:** Lage, Einbahnregel, Tempo, Brücken, Sperrungen für Kraftfahrzeuge, Ampeln, Zusammenhang der Straßen.
+- **Höhe:** aus dem Geländemodell. Auf ein Brückendeck kommen nur Wege, die in OSM als Brücke eingetragen sind, alle anderen laufen darunter durch.
+- **Angenommen:** Vorfahrt nach Straßenart und ein fester Ampelplan an den Straßenknoten. Kreuzt eine Straße das Gleis, die im Export fehlt, bleibt dort ein kurzes Stück ohne Anschluss.
+- Der vorliegende Export enthält Straßen von `motorway` bis `tertiary`. Wohnstraßen (`unclassified`, `residential`, `living_street`) fehlen noch.
+- In Potsdam ist die Rampe zur Friedrich-List-Straße aus vier Brückenteilen gebaut. Ihre Höhen sind zwischen den Geländepunkten an beiden Enden gemittelt, die Breite von 10 m ist angenommen.
 
 ## Koordinaten
 

@@ -1,6 +1,6 @@
 # Prototyp Teil 4 und 5: Brandenburg an der Havel, Linie 6 und Ring
 
-Stand 25. Dezember 2026, App 0.1.0, Vertrag 1.2.0, Stadtpaket 0.2.0. Fahrbar sind der Ring um den Hauptbahnhof in beide Richtungen, die Linie 6 in beide Richtungen, soweit sie im Kartenausschnitt liegt, und die Abzweige bis zum Kartenrand.
+Stand 26. Dezember 2026, App 0.1.0, Vertrag 1.5.0. Fahrbar sind der Ring um den Hauptbahnhof in beide Richtungen, die Linie 6 in beide Richtungen, soweit sie im Kartenausschnitt liegt, und die Abzweige bis zum Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
@@ -21,7 +21,7 @@ Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Sign
 | Fahrplan | Linie 6 Montag bis Freitag nach den Zeiten der VBBr: Fahrt wählen, Halte abfertigen, Fahrgastwechsel, Verspätung, Punkte, Abschlussbericht. |
 | Karriere | Fünf Dienste, ab 60 Punkten ist der nächste offen. |
 | Historisch | Es gibt noch kein historisches Paket. Die Seite erklärt, was dafür belegt sein muss. |
-| Betriebshof | Abfahrtkontrolle am Fahrzeug. Die Liste ist eine Spielregel. |
+| Schichtdienst | Dienst antreten, zugeteilten Wagen prüfen und aufrüsten, nach Fahrplan fahren, abgelöst werden. Ersetzt den Betriebshof, die Abfahrtkontrolle gibt es dort auch einzeln. Siehe unten. |
 | Arbeitswagen | Zehn Arbeitstriebwagen, acht in Brandenburg und zwei in Potsdam. Wagen, Auftrag und Fahrweg wählen, Gerät einschalten und die Strecke im Tempobereich abfahren. Siehe unten. |
 | Abfahrtstafeln | Abfahrten offline für Brandenburg, Potsdam, Cottbus, Frankfurt (Oder) und Erfurt. |
 | Erkundung | Freie Kamera über der Stadt, Bahnen und Straßenverkehr laufen. |
@@ -42,6 +42,9 @@ Der Fahrplan gilt vom 13. bis 31. Dezember 2026. Außerhalb davon nimmt die App 
 | Feststellbremse, Stromabnehmer, Licht, Blinker, Warnblinker, Wischer | Leiste unten | P, U, L, Komma, Punkt, H, I |
 | Blick | ziehen; zwei Finger zoomen | Maus ziehen, Mausrad |
 | Gerät am Arbeitswagen | Tafel links antippen | E |
+| Totmann | Hebel, Pedal oder Taste gedrückt halten; einstellbar: alle 20 Sekunden antippen | Q |
+| Batterie, Fahrerstand, vordere Tür, Innenlicht (Schichtdienst) | Leiste unten | B, J, V, O |
+| Vorschläge auf der Tafel links, etwa Leitstelle rufen oder Tür sperren | antippen | 1, 2, 3 … |
 | Kamera, Pause | oben rechts | C, Esc |
 
 Bei Dämmerung, Nacht, Regen, Schnee oder Nebel ist das Fahrlicht beim Übernehmen schon an, außer in der Abfahrtkontrolle. Unter Pause lassen sich Wetter (außer in der Karriere), Weichenautomatik, Größe der Bedienflächen, Hebelseite, Grafik und Ton ändern.
@@ -66,6 +69,43 @@ Der Mobile-Renderer, den Android nimmt, kann weder SSAO noch SSIL. Asphalt, Kopf
 - **Grün:** Bäume und Sträucher aus Stamm und Blattkarten, die sich im Wind bewegen, Grasbüschel ab der Stufe Hoch. Art und Standort sind frei gesetzt.
 - **Licht:** Das Umgebungslicht folgt dem Himmel, Fassaden haben Verwitterung und Schatten in den Laibungen. Nachts bleibt der Fahrerraum dunkel.
 - **Verfolgerkamera:** Steht ein Haus im Weg, schwenkt sie zur freien Seite und rückt sonst näher heran.
+
+## Schichtdienst
+
+1. **Dienst wählen:** kurz (zwei Fahrten, Vorgabe), mittel (etwa 2 Stunden) oder voll (bis 8 Stunden mit Pause). Linie und Fahrten kommen aus dem Fahrplan im Paket.
+2. **Wagen:** Das Spiel teilt zufällig einen Fahrgastwagen der Stadt zu.
+3. **Halle:** Rundgang zu Front, Türen, Fahrwerken, Dach und Innenraum. Die Halle ist eine erfundene Kulisse und so beschriftet, ein echter Betriebshof braucht dessen Gleisdaten.
+4. **Aufrüsten:** 15 Schritte in fester Reihenfolge, von der Batterie über Stromabnehmer, Licht, Türen und Totmann bis zu Bremsprobe und Ziel. Die Uhr läuft bis zur Ausfahrt mit.
+5. **Fahren:** nach Fahrplan. Zwischen zwei Fahrten springt die Uhr zur nächsten Abfahrt, weil die Pakete nur einen Ausschnitt der Linien enthalten.
+6. **Ablösung und Abrechnung:** Wagen sichern, Mängel übergeben. Die Abrechnung zählt Pünktlichkeit, Sicherheit und gefundene, übersehene und falsch gemeldete Mängel. An Endhalten lässt sich zwischenspeichern.
+
+**Totmann.** Solange der Wagen rollt, muss er gehalten sein. Nach 2,5 Sekunden ohne Halten bremst der Wagen bis zum Stand, vorher warnt ein Ton. Die Pflicht zur Sicherheitsfahrschaltung steht in [§ 38 BOStrab](https://www.gesetze-im-internet.de/strabbo_1987/__38.html), die Zeiten sind angenommen.
+
+**Türen.** Du gibst frei, Fahrgäste drücken selbst, jede Tür öffnet und schließt einzeln mit Warnton und Lichtschranke. Anfahren geht erst, wenn alle Türen zu sind und die Türschleife leuchtet. Der Spiegelblick zeigt die Seite des Wagens. Eine klemmende Tür lässt sich sperren.
+
+**Störungen.** 14 Arten stehen in `contracts/catalogs/faults.json`, jede mit Zeichen beim Rundgang oder beim Aufrüsten und mit Wirkung in der Fahrt: melden und reparieren, Wagen tauschen oder mit Einschränkung fahren. Übersehenes kann unterwegs zur Panne werden. Auch KI-Bahnen bleiben gelegentlich liegen.
+
+**Krankmeldungen** betreffen Kolleginnen und Kollegen: Fahrten fallen aus, die Leitstelle bittet um eine Zusatzfahrt, oder die Ablösung kommt später.
+
+Störungen, Pannen und Krankmeldungen stehen auf „Keine“, „Normal“ oder „Viele“. Totmann und einzelne Türen sind im Schichtdienst an und lassen sich abschalten, in den anderen Modi sind sie aus und lassen sich einschalten. Dienstzuschnitt, Häufigkeiten, Arbeitszeiten und Reihenfolge sind Spielregel, keine Vorschrift eines Betriebs.
+
+## Fahrgastwagen
+
+| Wagen | Paket | Steuerung | Nummern laut Wagenparkliste |
+| --- | --- | --- | --- |
+| Škoda 48T | Brandenburg | Fahr-Brems-Hebel | – |
+| Duewag MGT6D | Brandenburg | Fahr-Brems-Hebel | 100–105 |
+| Tatra KTNF6 | Brandenburg | Pedale | 170, 176–178, 181–185 |
+| Stadler Tramlink | Potsdam | Fahr-Brems-Hebel | – |
+| Siemens Combino, kurz | Potsdam | Fahr-Brems-Hebel | 401–408 |
+| Stadler Variobahn | Potsdam | Fahr-Brems-Hebel | 421–438 |
+| Tatra KT4DM, Solowagen | Potsdam | Pedale | 14 Wagen zwischen 148 und 256 |
+
+Bestand nach tram-info.de ([Brandenburg](https://www.tram-info.de/wagenp/brandenburg.php), [Potsdam](https://www.tram-info.de/wagenp/potsdam.php)). Die Pedale sind von der [Grundbauart Tatra](https://en.wikipedia.org/wiki/Tatra_KT4) übernommen, für die umgebauten Wagen aber nicht belegt. Welcher Wagen auf welcher Linie fuhr, ist nicht belegt. Einzelheiten stehen in `docs/fahrzeugmodelle.md`.
+
+## Haltestellen
+
+Je Bahnsteig stehen ein Mast mit Zeichen 224, Namensschild, Linien und beleuchtetem Fahrplankasten, ein Unterstand aus Glas mit Bank und Papierkorb, Leitstreifen und eine Anzeige mit den nächsten Abfahrten, Verspätungen und Ausfällen. Namen, Linien und Zeiten kommen aus dem Paket. Aussehen und Standorte sind angenommen, der Aufbau folgt grob dem [VBB-Handbuch](https://www.vbb.de/handbuch). Logos fehlen bewusst.
 
 ## Arbeitswagen
 
@@ -104,7 +144,7 @@ Einen öffentlichen Paketserver gibt es nicht. Je Programmstart wird ein Paket e
 | Höhen | – | – | fehlen, das Gelände ist eben |
 | Signale | – | – | in Brandenburg keine sichtbar, die Standorte sind nicht belegt; zwei Ampelanlagen, Weichen und eingleisige Abschnitte arbeiten ohne Mast und erscheinen in der Anzeige als Simulationshilfe. In Potsdam stehen die Signale aus OSM mit dem Hinweis „laut OSM, unbestätigt“ |
 | Fahrplan | Fahrzeiten der Linie 6 (VBBr) | Kurse | Fahrzeug je Kurs, Umläufe, Fahrgastzahlen |
-| Straßenverkehr | Stellen, an denen Straßen und Wege das Gleis queren (OpenStreetMap) | – | kurze Straßenstücke quer zum Gleis, höchstens 35 m je Seite; Menge, Tempo, Busanteil, Spurlage |
+| Straßenverkehr | Lage, Einbahnregeln, Tempo und Brücken der Straßen von der Bundesstraße bis zur Kreisstraße, Querungen mit dem Gleis (OpenStreetMap) | Höhe aus Geländemodell und Brückendecks | Spurlage, Vorfahrt nach Straßenart, Ampelplan der Straßenknoten, Menge und Mischung; kurze Stücke an Querungen von Straßen, die im Export fehlen |
 | 48T | Länge, Breite, Leermasse, Leistung, Sitzplätze, Höchstgeschwindigkeit (Hersteller), Gelenk- und Achsabstände (Wikipedia, ungeprüft) | Überhang, größte Masse, Achslasten | Kennlinien, Laufwiderstand, rotierende Masse, Türlage, Pult, Modell, Töne |
 | Stadt | Luftbild (DOP20) als Boden | Grundrisse aus der ALKIS-Gebäudekarte | Gebäudehöhen, Fassadenart (Putz, Klinker, Platte), Fahrdrahthöhe, Masten, Borde, Wartehäuschen, Bäume |
 
@@ -142,9 +182,11 @@ Die App nennt die Platzhalter dauerhaft oben rechts, am Fahrzeug und unter „Hi
 
 **Entgleisen.** Aus Tempo, Krümmung und Überhöhung folgt die Querkraft je Fahrwerk. Hebt das innere Rad länger als 0,25 s ab, entgleist das Fahrzeug, rutscht mit Reibung 0,35 aus und die Fahrt ist zu Ende. Bei 1000 mm Spur und 25 m Radius liegt die Grenze bei rund 35 km/h. Auf dem Ring werden bei zulässiger Fahrt höchstens 17 % der Kippgrenze erreicht. Umkippen wird als Entgleisen dargestellt.
 
-**Zusammenstoß.** Trifft ein Fahrzeugende auf eine andere Bahn, tauschen beide Impuls aus, die getroffene Bahn wird angeschoben. Ab 7 m/s Aufprall entgleisen beide. Das Gleisende wirkt wie ein fester Prellbock. An Kreuzungen und beim Einfahren aus einem Weichenzweig gibt es noch keinen Aufprall, ebenso nicht mit Autos. Schwerpunkt, Federraten, Dämpfung, Stoßzahl und Grenzwerte sind Annahmen, kein Hersteller nennt sie.
+**Zusammenstoß.** Trifft ein Fahrzeugende auf eine andere Bahn, tauschen beide Impuls aus, die getroffene Bahn wird angeschoben. Ab 7 m/s Aufprall entgleisen beide. Das gilt auch an Kreuzungen und Weichen (`collisions.gd`). Das Gleisende wirkt wie ein fester Prellbock. Straßenfahrzeuge werden nach Masse, Tempo und Winkel weggeschoben, rutschen und drehen sich, die Bahn verliert Tempo und kann Schaden nehmen. Verformung wird nicht gerechnet. Danach ruft man die Leitstelle, Blaulicht kommt, das Gleis ist gesperrt und die KI-Bahnen warten. Fußgänger springen zurück; ein Personenunfall wird nicht gezeigt, das Bild blendet ab. Schwerpunkt, Federraten, Dämpfung, Stoßzahl und Grenzwerte sind Annahmen, kein Hersteller nennt sie.
 
-**Verkehr.** Autos, Busse und Fußgänger halten an gesteuerten Kreuzungen bei Gelb und Rot, an den anderen, wenn eine Bahn den Übergang in 8 Sekunden erreicht oder dort steht. Kreuzt eine Straße ein Gleis ohne eingetragenen Übergang, gilt dasselbe. Bahnen bremsen nicht für sie. Unter sich kennen die Autos keine Vorfahrt. Verkehr läuft nur im Umkreis von 300 m. In Brandenburg fährt er nur auf kurzen Stücken an den Querungen, ein Straßennetz gibt es noch nicht. Gesteuert sind die Übergänge, an denen OSM eine Ampel nennt: 43 in Potsdam, 4 in Brandenburg. Die Schaltzeiten sind angenommen, die Bahn hat Vorrang.
+**Verkehr.** Pkw, Transporter, Lkw, Busse und Fußgänger fahren und gehen auf den Straßen des Pakets, im Umkreis von 300 m, höchstens 40 Fahrzeuge. An Straßenknoten biegen sie ab, beachten Vorfahrt oder Ampel und fahren nur ein, wenn dahinter Platz ist. Vor dem Gleis halten sie an gesteuerten Übergängen bei Gelb und Rot, an den anderen, wenn eine Bahn kommt oder dort steht. KI-Bahnen halten vor Unfällen und Fahrzeugen auf dem Gleis. Die Verkehrsmenge folgt der Tageszeit. Im Schichtdienst machen Autofahrende selten Fehler, je nach Einstellung.
+
+**Einsatzfahrzeuge.** Rettungswagen, Feuerwehr und Polizei fahren zu zufälligen Einsätzen und zu Unfällen, mit Blaulicht und Martinshorn. Andere machen Platz, KI-Bahnen warten.
 
 **Signale.** Die Bahn meldet sich vor der Kreuzung an, das Signal wechselt von Halt auf Fahrt, wenn die Straße geräumt ist. Hinter der Bahn zeigt es kurz „Halt erwarten“, dann Halt. Ein überfahrenes Haltsignal kostet Punkte. Wo kein Mast steht, zeigt die Anzeige das Signalbild mit dem Zusatz „Simulationshilfe“, das Überfahren kostet dort nichts. Vor einem Streckentrenner erinnert die Anzeige daran, den Fahrstrom kurz abzuschalten.
 
@@ -193,6 +235,21 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | Windows-Export unter Wine 12, ohne Grafikkarte | startet, fährt in Potsdam an, kein Skriptfehler |
 | Android-Export | gebaut, Signatur gültig, auf keinem Gerät gestartet |
 
+### Schichtdienst, Unfälle, Straßenverkehr, 26. Dezember 2026
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Vertrag 1.5.0 mit Gegenbeispielen, Fahrdynamik, Fahrzeugmodelle, Import, Fahrplanwerkzeug, Paket-Manager | alle 124 Python-Tests bestanden |
+| GUT-Tests, darunter 7 für Unfälle, 5 für Verkehr, 16 für Totmann, Türen und Störungen | 66 von 66 bestanden |
+| `drive_tests.gd` mit allen 17 Wagen | 140.206 Prüfungen, kein Fehler. Gefahrbremswege unter BOStrab Anlage 2 |
+| `shift_tests.gd`: Dienstplan, Halle, Aufrüsten, Fahrt, Ablösung, Krankmeldung, Wagentausch, Speichern | je Stadt 59 Prüfungen, kein Fehler |
+| `app_tests.gd` | Potsdam 100, Brandenburg 124, beiliegendes Paket nach Vertrag 1.2.0 88 Prüfungen, kein Fehler |
+| Dauerlauf mit echtem Straßennetz, 12 Läufe in beiden Städten | kein Unfall zwischen KI-Fahrzeugen, kein Dauerstau, längster Halt 100 s |
+| Windows-Export unter Wine, ohne Grafikkarte | Dienst antreten, Halle und freie Fahrt in Potsdam laufen, kein Skriptfehler |
+| Android-Export | gebaut, Signatur gültig, auf keinem Gerät gestartet |
+
+Bekannt ist: Einsatzfahrzeuge und Busse in engen Kurven können sich mit anderen Fahrzeugen kurz optisch überschneiden. Auf einem künstlichen Straßengitter, das nur zum Testen dient, gab es in einem von drei Läufen einen Unfall mit Stau.
+
 Die Städte laufen im Test mit einer vereinfachten Karte und Darstellung. `test_app` scheitert im Projektordner weiter an einem Knotennamen der Abfahrtstafel, der Test sucht ihn in der Testkopie anders.
 
 **Nicht geprüft:** ein echtes Android-Gerät, ein echter Windows-PC, eine echte Grafikkarte, Bildrate, Speicherbedarf und Wärme auf einem Gerät, Ton. Alle Bilder stammen von einem Software-Renderer.
@@ -206,6 +263,9 @@ Beim Stand von Teil 3 liefen noch ein Linux- und ein Windows-Export (unter Wine)
 - Das Umsetzen in den hinteren Fahrerstand entfällt, der 48T hat nur einen. Rückwärts fahren geht.
 - Kein Signalstandort ist belegt. Potsdam zeigt die aus OpenStreetMap, Brandenburg keine. Erfundene Signale gibt es nur im Testfeld, das der App nicht beiliegt.
 - Der Fahrstrom fällt am Streckentrenner nicht wirklich aus.
+- Wohnstraßen fehlen, der Straßenexport enthält nur die größeren Straßen.
+- Potsdam hat im Paket nicht an jedem Tag Fahrten. Ohne Fahrplan am gewählten Tag gibt es keinen Dienst.
+- Die Potsdamer Tatras fahren im Spiel allein, üblich sind Züge aus zwei Wagen.
 
 ## Selbst bauen
 

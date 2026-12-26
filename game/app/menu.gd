@@ -37,7 +37,7 @@ var dusk_s := 16 * 3600
 var package := {}
 var packages: TvPackageApi
 var licenses := ""
-## Angaben aus dem Paket für die Hinweise: city, lines, timetable_by, flat, assumed_buildings, signals, unconfirmed_signals.
+## Angaben aus dem Paket für die Hinweise: city, lines, timetable_by, flat, assumed_buildings, signals, unconfirmed_signals, roads.
 var facts := {}
 var shifts := TvShiftPages.new(self)
 ## Dienst der Karriere -> bester Punktestand.
@@ -172,8 +172,9 @@ func _lines() -> String:
 
 func _notice() -> String:
 	var assumed: bool = facts.get("assumed_buildings", true)
-	var out := "Prototyp. Gleislage, Weichen und Haltestellen folgen OpenStreetMap, %s. " % ("Boden und Grundrisse amtlichen Karten" if assumed else "Gebäude und Luftbild amtlichen Geodaten")
-	out += "Fahrzeug, Fahrerstand, Fassaden, %sFahrdraht, Straßenverlauf, Verkehr, Töne, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. " % ("Gebäudehöhen, " if assumed else "")
+	var roads: bool = facts.get("roads", false)
+	var out := "Prototyp. Gleislage, Weichen, %sHaltestellen folgen OpenStreetMap, %s. " % ["Straßen und " if roads else "und ", ("Boden und Grundrisse amtlichen Karten" if assumed else "Gebäude und Luftbild amtlichen Geodaten")]
+	out += "Fahrzeug, Fahrerstand, Fassaden, %sFahrdraht, %sVerkehr, Töne, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. " % ["Gebäudehöhen, " if assumed else "", "" if roads else "Straßenverlauf, "]
 	out += "Höhen fehlen, das Gelände ist eben. " if facts.get("flat", true) else "Das Gelände folgt dem amtlichen Höhenmodell, Brücken sind vereinfacht. "
 	if facts.get("unconfirmed_signals", 0) > 0:
 		out += "Signale stehen nach OpenStreetMap und sind vor Ort nicht bestätigt, Zuordnung und Schaltzeiten sind angenommen."

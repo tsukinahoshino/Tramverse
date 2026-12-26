@@ -44,17 +44,20 @@ Das Skript baut 24 Fahrzeuge, mit `TRAMVERSE_NUR=<Namensanfang>` nur einen Teil.
 
 ## Stand
 
-Eingebaut sind zwei Fahrzeuge für Fahrgäste und zehn Arbeitstriebwagen (`atw-*`, siehe `docs/prototyp.md`). Alle bleiben bei Rekonstruktionsstufe 5 und tragen die Aufschrift „PLATZHALTERMODELL · kein Original“, weil Kopfform, Innenraum und Pult Annahmen sind.
+Eingebaut sind sieben Fahrzeuge für Fahrgäste und zehn Arbeitstriebwagen (`atw-*`, siehe `docs/prototyp.md`). Alle bleiben bei Rekonstruktionsstufe 5 und tragen die Aufschrift „PLATZHALTERMODELL · kein Original“, weil Kopfform, Innenraum und Pult Annahmen sind.
 
 | Fahrzeug | Paket | Belegt | Angenommen |
 | --- | --- | --- | --- |
 | Škoda 48T | `brandenburg-havel-current` | siehe `vehicles-src/skoda-48t/provenance.json` | Formen, Farbflächen, Kennlinien |
 | Stadler Tramlink Potsdam | `potsdam-current` | Hauptmaße, Türzahl, Raddurchmesser, Leistung und Höchstgeschwindigkeit laut Datenblatt TLViP0325d; Lage von Modulen, Türen, Fahrwerken und Stromabnehmer aus dessen Seitenansicht gemessen (etwa 2 cm genau) | Kennlinien, Fahrwiderstand, welches Fahrwerk antriebslos ist, Farbtöne, Pult |
+| Duewag MGT6D | `brandenburg-havel-current` | Bestand (100–105), Länge 28,62 m, Breite, Höhe, Leermasse, Leistung, 70 km/h, Plätze | Türen, Lage und Antrieb der Fahrwerke, Kennlinien, Pult |
+| Tatra KTNF6 | `brandenburg-havel-current` | Bestand, Umbau aus dem KT4D: rund 8 m länger, etwa 10 t schwerer, Motoren 50 bis 54 kW | Länge 26 m und Leermasse daraus, Höhe, Tempo, Plätze, Pedale |
+| Siemens Combino | `potsdam-current` | Bestand (401–408), fünf Wagenteile, 30,5 m | Leermasse, Leistung, Tempo, Plätze, Höhe, Pult |
+| Stadler Variobahn | `potsdam-current` | Bestand (421–438), Breite 2,30 m, Fußboden 350 mm. Die Quelle nennt 29,62 m Länge, das Modell hat 29,97 m | Leermasse, Leistung, Tempo, Plätze, Höhe, Pult |
+| Tatra KT4DM | `potsdam-current` | Bestand, Maße, Leermasse und Leistung der Bauart KT4D | Plätze, Pedale, Kennlinien |
 
-Der Zieltext steckt fest im Modell: Der 48T zeigt immer „6 Hauptbahnhof“, die Tramlink „Potsdam“.
+Der Zieltext steckt fest im Modell: Der 48T zeigt immer „6 Hauptbahnhof“, die Tramlink „Potsdam“, der KT4DM „92 Kirschallee“. Der Schritt „Linie und Ziel einstellen“ im Schichtdienst ändert deshalb nur die Aufgabe, nicht die Anzeige außen am Wagen.
 
 | Modell | Fehlt für den Einbau |
 | --- | --- |
-| MGT6D, KTNF6 (Brandenburg) | Profil mit Massen, Kennlinien und Nachweisen, Fahrerstand. |
-| Combino, Variobahn, KT4DM (Potsdam) | Profil und Fahrerstand. Das Stadtpaket gibt es |
-| 46T, 47T, Combino, Tramlink (Frankfurt, Cottbus, Erfurt) | dasselbe, dazu ein Stadtpaket |
+| 46T, 47T, Combino, Tramlink (Frankfurt, Cottbus, Erfurt) | Profil mit Massen, Kennlinien und Nachweisen, Fahrerstand, dazu ein Stadtpaket |

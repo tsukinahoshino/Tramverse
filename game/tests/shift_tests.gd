@@ -182,6 +182,8 @@ func _hall() -> void:
 	_check(await _wait(func() -> bool: return _app.driving, 40.0), "Halle wird geladen")
 	var hall: TvHallPanel = _app._hall
 	_check(hall != null and hall.walking(), "Rundgang beginnt")
+	_app.hud.show_frame(_app.systems.simulation.snapshot(), true)
+	_check(not _app.hud.status.visible, "In der Halle keine Hinweise vom Streckengleis")
 	_ticks(0.5)
 	_check(_state().battery_v == 0.0 and not _state().pantograph and _state().parking_brake, "Der Wagen steht abgerüstet da")
 	for i in TvShift.PLACES.size():

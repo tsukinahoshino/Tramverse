@@ -1,0 +1,9 @@
+{
+ "format": "tramverse.signals",
+ "format_version": "1.2.0",
+ "package_id": "potsdam-current",
+ "rulebook_id": "de-bostrab-1987",
+ "placements": [],
+ "detectors": [],
+ "controllers": []
+}

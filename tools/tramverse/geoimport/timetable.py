@@ -79,6 +79,7 @@ def build(config, data_dir, track, paths, prov, report):
             source_id, _profile = prov.source(spec["source"], path)
             line_sources.append(source_id)
             names, rows = read(path)
+            names = [spec.get("stop_names", {}).get(name, name) for name in names]
             route = operation.named_route(track, paths, names, report)
             if not route:
                 report.warn(f"Linie {line['number']} Richtung {direction['destination']}: kein Fahrweg, Richtung fehlt")

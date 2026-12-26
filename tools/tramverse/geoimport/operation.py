@@ -16,6 +16,23 @@ def _cross(a, b):
     return a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]
 
 
+def _twin_ways(b):
+    """Wege in Gleispaaren zwischen denselben zwei Weichen. Das sind Ausweichen (Gegenrichtung) oder Aufstellgleise (gleiche Richtung)."""
+    def follow(v, n):
+        members, before, at = [b.adj[v][n]], v, n
+        while len(b.adj[at]) == 2 and at != v:
+            before, at = at, next(x for x in b.neighbours(at) if x != before)
+            members.append(b.adj[before][at])
+        return at, before, members
+
+    out = set()
+    for v, tip in b.switch_tip.items():
+        legs = [follow(v, n) for n in b.neighbours(v) if n != tip]
+        if len(legs) == 2 and legs[0][0] == legs[1][0] != v and all(b.switch_tip.get(end) not in (None, before) for end, before, _ in legs):
+            out.update(e["way"] for _, _, members in legs for e in members)
+    return out
+
+
 def infer_directions(b):
     """Zweigleisige Strecken: Das Gegengleis liegt in Fahrtrichtung links. Gibt (geprüfte, bestätigte) Wege mit bekannter Richtung zurück."""
     edges, seen = [], set()
@@ -52,38 +69,43 @@ def infer_directions(b):
                 sign = aside[(at >= 0) & (at <= 1) & (np.abs(aside) >= 1.9) & (np.abs(aside) <= 7.0)][np.argmin(near)]
                 (left if sign > 0 else right)[e["way"]] += length[i] / count
     checked = agreed = 0
-    for way, members in sorted(by_way.items()):
-        votes = left[way] + right[way]
-        if votes < 0.3 * total[way] or max(left[way], right[way]) < 0.8 * votes:
-            continue
-        direction = "forward" if left[way] > right[way] else "backward"
-        if members[0]["known"]:
-            if members[0]["direction"] != "both":
-                checked += 1
-                agreed += members[0]["direction"] == direction
-        elif members[0]["tags"].get("service") not in SERVICE:
-            for e in members:
-                e["direction"], e["known"] = direction, "derived"
+    twins = _twin_ways(b)
 
     def into(e, v):
         return (e["direction"] == "backward") == (e["from"] == v)
 
-    changed = True
-    while changed:   # Lücken schließen: Wer in einen Knoten hineinfährt, fährt auf der anderen Seite heraus
-        changed = False
-        for v in sorted(b.adj, key=repr):
-            near = b.neighbours(v)
-            tip = b.switch_tip.get(v)
-            pairs = [(near[0], near[1])] if len(near) == 2 else [(tip, n) for n in near if n != tip] if tip is not None else []
-            for x, y in [p for pair in pairs for p in (pair, pair[::-1])]:
-                e, f = b.adj[v][x], b.adj[v][y]
-                if e["direction"] == "both" or f["direction"] != "both" or f["known"] or {e["tags"].get("service"), f["tags"].get("service")} & SERVICE:
-                    continue
-                away = into(e, v)
-                direction = "forward" if (f["from"] == v) == away else "backward"
-                for g in by_way[f["way"]]:
-                    g["direction"], g["known"] = direction, "derived"
-                changed = True
+    # Bei Gleispaaren zwischen zwei Weichen zählt zuerst, was die Strecke davor vorgibt. Erst dann gilt der Schluss vom Nachbargleis.
+    for late in (False, True):
+        for way, members in sorted(by_way.items()):
+            if (way in twins) != late or members[0]["known"] == "derived":
+                continue
+            votes = left[way] + right[way]
+            if votes < 0.3 * total[way] or max(left[way], right[way]) < 0.8 * votes:
+                continue
+            direction = "forward" if left[way] > right[way] else "backward"
+            if members[0]["known"]:
+                if members[0]["direction"] != "both":
+                    checked += 1
+                    agreed += members[0]["direction"] == direction
+            elif members[0]["tags"].get("service") not in SERVICE:
+                for e in members:
+                    e["direction"], e["known"] = direction, "derived"
+        changed = True
+        while changed:   # Lücken schließen: Wer in einen Knoten hineinfährt, fährt auf der anderen Seite heraus
+            changed = False
+            for v in sorted(b.adj, key=repr):
+                near = b.neighbours(v)
+                tip = b.switch_tip.get(v)
+                pairs = [(near[0], near[1])] if len(near) == 2 else [(tip, n) for n in near if n != tip] if tip is not None else []
+                for x, y in [p for pair in pairs for p in (pair, pair[::-1])]:
+                    e, f = b.adj[v][x], b.adj[v][y]
+                    if e["direction"] == "both" or f["direction"] != "both" or f["known"] or {e["tags"].get("service"), f["tags"].get("service")} & SERVICE:
+                        continue
+                    away = into(e, v)
+                    direction = "forward" if (f["from"] == v) == away else "backward"
+                    for g in by_way[f["way"]]:
+                        g["direction"], g["known"] = direction, "derived"
+                    changed = True
     return checked, agreed
 
 

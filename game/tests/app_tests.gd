@@ -7,7 +7,7 @@ extends SceneTree
 ## Je Stadtpaket: Kurs der freien Fahrt, Zahl der Fahrwege, erster Betriebstag, Linie der Karriere.
 const CITIES := {
 	"brandenburg-havel-current": ["frei/pt-ring-uhrzeigersinn", 4, "2026-12-13", "6"],
-	"potsdam-current": ["frei/pt-runde", 24, "2027-01-04", "92"],
+	"potsdam-current": ["frei/pt-runde", 24, "2027-01-04", "96"],
 }
 
 var _checks := 0

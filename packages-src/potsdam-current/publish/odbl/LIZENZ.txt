@@ -1,0 +1,6 @@
+Dieser Gleisgraph ist aus OpenStreetMap-Daten abgeleitet und steht unter der Open Database License 1.0.
+© OpenStreetMap-Mitwirkende, https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Höhen stammen zusätzlich aus den im Paket genannten Geländedaten:
+- Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet
+- © GeoBasis-DE/LGB 2026, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)

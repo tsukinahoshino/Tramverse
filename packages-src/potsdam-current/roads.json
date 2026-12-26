@@ -1,0 +1,1833 @@
+{
+ "format": "tramverse.roads",
+ "format_version": "1.2.0",
+ "package_id": "potsdam-current",
+ "roads": [
+  {
+   "id": "rd-001",
+   "kind": "foot",
+   "points": [
+    [
+     437.17,
+     -711.59,
+     5.94
+    ],
+    [
+     432.86,
+     -755.38,
+     5.94
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o10278130461",
+     "from_m": 3.11,
+     "to_m": 11.11
+    },
+    {
+     "crossing_id": "cx-o10278130462",
+     "from_m": 6.89,
+     "to_m": 14.89
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-002",
+   "kind": "foot",
+   "points": [
+    [
+     25.24,
+     70.28,
+     1.48
+    ],
+    [
+     -24.1,
+     53.88,
+     1.48
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9509132214",
+     "from_m": 12.42,
+     "to_m": 20.42
+    },
+    {
+     "crossing_id": "cx-o9509132215",
+     "from_m": 12.61,
+     "to_m": 20.61
+    },
+    {
+     "crossing_id": "cx-o7261930270",
+     "from_m": 12.94,
+     "to_m": 20.94
+    },
+    {
+     "crossing_id": "cx-o1114620210",
+     "from_m": 13.44,
+     "to_m": 21.44
+    },
+    {
+     "crossing_id": "cx-o7261930269",
+     "from_m": 13.59,
+     "to_m": 21.59
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-003",
+   "kind": "foot",
+   "points": [
+    [
+     -28.68,
+     66.54,
+     1.65
+    ],
+    [
+     -15.45,
+     -2.2,
+     1.65
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o1195386387",
+     "from_m": 29.67,
+     "to_m": 37.67
+    },
+    {
+     "crossing_id": "cx-o1456277755",
+     "from_m": 32.33,
+     "to_m": 40.33
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-004",
+   "kind": "car",
+   "points": [
+    [
+     1.97,
+     69.05,
+     1.49
+    ],
+    [
+     3.4,
+     -0.93,
+     1.49
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o1195419432",
+     "from_m": 29.5,
+     "to_m": 37.5
+    },
+    {
+     "crossing_id": "cx-o1456277759",
+     "from_m": 32.5,
+     "to_m": 40.5
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-005",
+   "kind": "car",
+   "points": [
+    [
+     -25.89,
+     65.97,
+     1.56
+    ],
+    [
+     25.51,
+     18.46,
+     1.56
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o1196673140",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-006",
+   "kind": "car",
+   "points": [
+    [
+     -75.64,
+     46.61,
+     1.79
+    ],
+    [
+     -132.13,
+     5.27,
+     1.79
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o1196699909",
+     "from_m": 29.58,
+     "to_m": 37.58
+    },
+    {
+     "crossing_id": "cx-o2182380486",
+     "from_m": 30.8,
+     "to_m": 38.8
+    },
+    {
+     "crossing_id": "cx-o7616570819",
+     "from_m": 32.61,
+     "to_m": 40.61
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-007",
+   "kind": "car",
+   "points": [
+    [
+     -37.81,
+     -183.69,
+     2.2
+    ],
+    [
+     -103.52,
+     -207.81,
+     2.2
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o12433378857",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-008",
+   "kind": "foot",
+   "points": [
+    [
+     -155.99,
+     290.22,
+     1.72
+    ],
+    [
+     -106.99,
+     289.54,
+     1.72
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o12979909327",
+     "from_m": 8.74,
+     "to_m": 16.74
+    },
+    {
+     "crossing_id": "cx-o12912473980",
+     "from_m": 11.26,
+     "to_m": 19.26
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-009",
+   "kind": "foot",
+   "points": [
+    [
+     -235.99,
+     294.63,
+     1.88
+    ],
+    [
+     -223.86,
+     225.69,
+     1.88
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o12979909332",
+     "from_m": 29.39,
+     "to_m": 37.39
+    },
+    {
+     "crossing_id": "cx-o12979909345",
+     "from_m": 32.61,
+     "to_m": 40.61
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-010",
+   "kind": "foot",
+   "points": [
+    [
+     -140.87,
+     303.43,
+     1.88
+    ],
+    [
+     -155.92,
+     263.15,
+     1.88
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o12980206126",
+     "from_m": 29.33,
+     "to_m": 37.33
+    },
+    {
+     "crossing_id": "cx-o12980206125",
+     "from_m": 32.67,
+     "to_m": 40.67
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-011",
+   "kind": "foot",
+   "points": [
+    [
+     -85.11,
+     53.37,
+     1.65
+    ],
+    [
+     -66.22,
+     -8.82,
+     1.65
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o13049923263",
+     "from_m": 29.24,
+     "to_m": 37.24
+    },
+    {
+     "crossing_id": "cx-o13049923262",
+     "from_m": 32.76,
+     "to_m": 40.76
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-012",
+   "kind": "foot",
+   "points": [
+    [
+     -70.93,
+     -13.84,
+     2.0
+    ],
+    [
+     -138.91,
+     -15.37,
+     2.0
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o4073068941",
+     "from_m": 26.18,
+     "to_m": 34.18
+    },
+    {
+     "crossing_id": "cx-o13477003989",
+     "from_m": 30.33,
+     "to_m": 38.33
+    },
+    {
+     "crossing_id": "cx-o9503423459",
+     "from_m": 30.49,
+     "to_m": 38.49
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-013",
+   "kind": "foot",
+   "points": [
+    [
+     279.42,
+     -669.66,
+     7.24
+    ],
+    [
+     225.05,
+     -686.76,
+     7.24
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o13674804235",
+     "from_m": 16.02,
+     "to_m": 24.02
+    },
+    {
+     "crossing_id": "cx-o13674804236",
+     "from_m": 19.98,
+     "to_m": 27.98
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-014",
+   "kind": "car",
+   "points": [
+    [
+     318.93,
+     -705.87,
+     8.45
+    ],
+    [
+     263.63,
+     -748.79,
+     8.45
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o13937024084",
+     "from_m": 30.97,
+     "to_m": 38.97
+    },
+    {
+     "crossing_id": "cx-o9374585801",
+     "from_m": 31.03,
+     "to_m": 39.03
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-015",
+   "kind": "foot",
+   "points": [
+    [
+     285.93,
+     -682.69,
+     7.38
+    ],
+    [
+     252.41,
+     -727.55,
+     7.38
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o3816936452",
+     "from_m": 13.83,
+     "to_m": 21.83
+    },
+    {
+     "crossing_id": "cx-o14109617726",
+     "from_m": 17.43,
+     "to_m": 25.43
+    },
+    {
+     "crossing_id": "cx-o9374560257",
+     "from_m": 19.74,
+     "to_m": 27.74
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-016",
+   "kind": "car",
+   "points": [
+    [
+     27.75,
+     59.84,
+     1.43
+    ],
+    [
+     -12.05,
+     27.95,
+     1.43
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o1456277771",
+     "from_m": 12.0,
+     "to_m": 20.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-017",
+   "kind": "foot",
+   "points": [
+    [
+     332.16,
+     -687.48,
+     6.31
+    ],
+    [
+     326.74,
+     -745.22,
+     6.31
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o3816936440",
+     "from_m": 17.55,
+     "to_m": 25.55
+    },
+    {
+     "crossing_id": "cx-o9374585809",
+     "from_m": 17.96,
+     "to_m": 25.96
+    },
+    {
+     "crossing_id": "cx-o2043686737",
+     "from_m": 21.5,
+     "to_m": 29.5
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-018",
+   "kind": "foot",
+   "points": [
+    [
+     244.12,
+     -497.01,
+     8.58
+    ],
+    [
+     187.84,
+     -538.63,
+     8.58
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o3816936616",
+     "from_m": 29.53,
+     "to_m": 37.53
+    },
+    {
+     "crossing_id": "cx-o2261350048",
+     "from_m": 32.47,
+     "to_m": 40.47
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-019",
+   "kind": "car",
+   "points": [
+    [
+     -105.71,
+     276.5,
+     1.72
+    ],
+    [
+     -175.32,
+     269.05,
+     1.72
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9509151519",
+     "from_m": 29.73,
+     "to_m": 37.73
+    },
+    {
+     "crossing_id": "cx-o7266648062",
+     "from_m": 29.79,
+     "to_m": 37.79
+    },
+    {
+     "crossing_id": "cx-o9509151520",
+     "from_m": 32.23,
+     "to_m": 40.23
+    },
+    {
+     "crossing_id": "cx-o3298832949",
+     "from_m": 32.25,
+     "to_m": 40.25
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-020",
+   "kind": "car",
+   "points": [
+    [
+     449.38,
+     -773.81,
+     6.58
+    ],
+    [
+     508.23,
+     -811.72,
+     6.58
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9374585815",
+     "from_m": 27.32,
+     "to_m": 35.32
+    },
+    {
+     "crossing_id": "cx-o3816936395",
+     "from_m": 29.54,
+     "to_m": 37.54
+    },
+    {
+     "crossing_id": "cx-o473081443",
+     "from_m": 30.95,
+     "to_m": 38.95
+    },
+    {
+     "crossing_id": "cx-o473081480",
+     "from_m": 32.92,
+     "to_m": 40.92
+    },
+    {
+     "crossing_id": "cx-o3816936394",
+     "from_m": 34.28,
+     "to_m": 42.28
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-021",
+   "kind": "foot",
+   "points": [
+    [
+     449.3,
+     -774.29,
+     6.04
+    ],
+    [
+     518.76,
+     -782.99,
+     6.04
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o3816936397",
+     "from_m": 29.15,
+     "to_m": 37.15
+    },
+    {
+     "crossing_id": "cx-o9374585814",
+     "from_m": 30.95,
+     "to_m": 38.95
+    },
+    {
+     "crossing_id": "cx-o881958610",
+     "from_m": 32.9,
+     "to_m": 40.9
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-022",
+   "kind": "car",
+   "points": [
+    [
+     -70.78,
+     4.34,
+     2.0
+    ],
+    [
+     -139.86,
+     -6.94,
+     2.0
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9503423436",
+     "from_m": 29.38,
+     "to_m": 37.38
+    },
+    {
+     "crossing_id": "cx-o7616570818",
+     "from_m": 30.43,
+     "to_m": 38.43
+    },
+    {
+     "crossing_id": "cx-o4071904683",
+     "from_m": 33.19,
+     "to_m": 41.19
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-023",
+   "kind": "car",
+   "points": [
+    [
+     -29.59,
+     -202.88,
+     2.2
+    ],
+    [
+     -87.4,
+     -227.92,
+     2.2
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o4073068924",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-024",
+   "kind": "foot",
+   "points": [
+    [
+     -133.33,
+     233.86,
+     1.34
+    ],
+    [
+     -101.02,
+     171.76,
+     1.34
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o4073068962",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-025",
+   "kind": "foot",
+   "points": [
+    [
+     -80.45,
+     48.77,
+     1.97
+    ],
+    [
+     -123.14,
+     22.74,
+     1.97
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570816",
+     "from_m": 29.9,
+     "to_m": 37.9
+    },
+    {
+     "crossing_id": "cx-o4097580761",
+     "from_m": 30.42,
+     "to_m": 38.42
+    },
+    {
+     "crossing_id": "cx-o7616570820",
+     "from_m": 32.68,
+     "to_m": 40.68
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-026",
+   "kind": "car",
+   "points": [
+    [
+     -129.61,
+     18.19,
+     2.12
+    ],
+    [
+     -71.21,
+     -12.56,
+     2.12
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o4099976184",
+     "from_m": 28.9,
+     "to_m": 36.9
+    },
+    {
+     "crossing_id": "cx-o5418279058",
+     "from_m": 33.1,
+     "to_m": 41.1
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-027",
+   "kind": "car",
+   "points": [
+    [
+     -146.42,
+     224.68,
+     1.34
+    ],
+    [
+     -98.87,
+     173.32,
+     1.34
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o473081467",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-028",
+   "kind": "foot",
+   "points": [
+    [
+     -123.56,
+     20.39,
+     2.12
+    ],
+    [
+     -71.46,
+     -11.34,
+     2.12
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9503423430",
+     "from_m": 25.16,
+     "to_m": 33.16
+    },
+    {
+     "crossing_id": "cx-o5418279060",
+     "from_m": 28.84,
+     "to_m": 36.84
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-029",
+   "kind": "foot",
+   "points": [
+    [
+     -10.45,
+     242.14,
+     1.24
+    ],
+    [
+     -46.28,
+     183.17,
+     1.24
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o5418279072",
+     "from_m": 30.0,
+     "to_m": 38.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-030",
+   "kind": "foot",
+   "points": [
+    [
+     -3.4,
+     212.03,
+     1.24
+    ],
+    [
+     -50.61,
+     187.94,
+     1.24
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o5418279088",
+     "from_m": 14.0,
+     "to_m": 22.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-031",
+   "kind": "foot",
+   "points": [
+    [
+     445.93,
+     -781.79,
+     7.38
+    ],
+    [
+     480.42,
+     -813.72,
+     7.38
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o5811573037",
+     "from_m": 29.4,
+     "to_m": 37.4
+    },
+    {
+     "crossing_id": "cx-o5811573038",
+     "from_m": 32.6,
+     "to_m": 40.6
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-032",
+   "kind": "foot",
+   "points": [
+    [
+     368.43,
+     137.15,
+     1.72
+    ],
+    [
+     382.44,
+     81.9,
+     1.72
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570831",
+     "from_m": 16.54,
+     "to_m": 24.54
+    },
+    {
+     "crossing_id": "cx-o6046980442",
+     "from_m": 19.46,
+     "to_m": 27.46
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-033",
+   "kind": "foot",
+   "points": [
+    [
+     -26.56,
+     64.89,
+     1.56
+    ],
+    [
+     27.18,
+     53.18,
+     1.56
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7261930275",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-034",
+   "kind": "car",
+   "points": [
+    [
+     -68.2,
+     -9.55,
+     2.39
+    ],
+    [
+     -136.07,
+     -21.98,
+     2.39
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7359915395",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-035",
+   "kind": "foot",
+   "points": [
+    [
+     -433.45,
+     260.6,
+     1.88
+    ],
+    [
+     -425.27,
+     217.37,
+     1.88
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570809",
+     "from_m": 29.46,
+     "to_m": 37.46
+    },
+    {
+     "crossing_id": "cx-o7616570795",
+     "from_m": 32.54,
+     "to_m": 40.54
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-036",
+   "kind": "car",
+   "points": [
+    [
+     -342.67,
+     252.15,
+     1.88
+    ],
+    [
+     -339.01,
+     232.49,
+     1.88
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570810",
+     "from_m": 4.63,
+     "to_m": 12.63
+    },
+    {
+     "crossing_id": "cx-o7616570796",
+     "from_m": 7.37,
+     "to_m": 15.37
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-037",
+   "kind": "car",
+   "points": [
+    [
+     -221.9,
+     278.18,
+     2.02
+    ],
+    [
+     -215.77,
+     242.7,
+     2.02
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570797",
+     "from_m": 14.0,
+     "to_m": 22.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-038",
+   "kind": "car",
+   "points": [
+    [
+     -114.58,
+     283.09,
+     1.88
+    ],
+    [
+     -154.36,
+     254.48,
+     1.88
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570811",
+     "from_m": 29.62,
+     "to_m": 37.62
+    },
+    {
+     "crossing_id": "cx-o7616570799",
+     "from_m": 32.38,
+     "to_m": 40.38
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-039",
+   "kind": "car",
+   "points": [
+    [
+     -239.97,
+     295.56,
+     1.73
+    ],
+    [
+     -232.12,
+     251.25,
+     1.73
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570800",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-040",
+   "kind": "car",
+   "points": [
+    [
+     -80.66,
+     54.55,
+     1.86
+    ],
+    [
+     -111.53,
+     -8.28,
+     1.86
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570815",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-041",
+   "kind": "car",
+   "points": [
+    [
+     -74.11,
+     22.42,
+     2.07
+    ],
+    [
+     -143.41,
+     12.54,
+     2.07
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570817",
+     "from_m": 29.45,
+     "to_m": 37.45
+    },
+    {
+     "crossing_id": "cx-o7616570821",
+     "from_m": 32.55,
+     "to_m": 40.55
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-042",
+   "kind": "car",
+   "points": [
+    [
+     48.19,
+     52.75,
+     1.87
+    ],
+    [
+     57.15,
+     7.63,
+     1.87
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570822",
+     "from_m": 7.0,
+     "to_m": 15.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-043",
+   "kind": "foot",
+   "points": [
+    [
+     60.72,
+     55.31,
+     1.72
+    ],
+    [
+     71.07,
+     9.46,
+     1.72
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570823",
+     "from_m": 6.76,
+     "to_m": 14.76
+    },
+    {
+     "crossing_id": "cx-o7616570827",
+     "from_m": 9.24,
+     "to_m": 17.24
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-044",
+   "kind": "car",
+   "points": [
+    [
+     68.96,
+     56.1,
+     1.72
+    ],
+    [
+     79.03,
+     11.22,
+     1.72
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570824",
+     "from_m": 5.73,
+     "to_m": 13.73
+    },
+    {
+     "crossing_id": "cx-o7616570828",
+     "from_m": 8.27,
+     "to_m": 16.27
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-045",
+   "kind": "car",
+   "points": [
+    [
+     81.29,
+     57.48,
+     1.56
+    ],
+    [
+     91.0,
+     12.52,
+     1.56
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570829",
+     "from_m": 7.0,
+     "to_m": 15.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-046",
+   "kind": "car",
+   "points": [
+    [
+     182.49,
+     104.59,
+     1.56
+    ],
+    [
+     197.23,
+     38.21,
+     1.56
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o7616570830",
+     "from_m": 29.0,
+     "to_m": 37.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-047",
+   "kind": "car",
+   "points": [
+    [
+     460.7,
+     -759.62,
+     3.34
+    ],
+    [
+     459.69,
+     -829.61,
+     3.34
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9374560221",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-048",
+   "kind": "car",
+   "points": [
+    [
+     270.61,
+     -722.01,
+     5.24
+    ],
+    [
+     339.32,
+     -735.37,
+     5.24
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9374560242",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-049",
+   "kind": "foot",
+   "points": [
+    [
+     339.37,
+     -735.5,
+     6.08
+    ],
+    [
+     310.92,
+     -799.46,
+     6.08
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9374560254",
+     "from_m": 30.77,
+     "to_m": 38.77
+    },
+    {
+     "crossing_id": "cx-o9374560252",
+     "from_m": 31.23,
+     "to_m": 39.23
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-050",
+   "kind": "foot",
+   "points": [
+    [
+     331.78,
+     -720.88,
+     6.84
+    ],
+    [
+     276.52,
+     -763.86,
+     6.84
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9374585804",
+     "from_m": 30.03,
+     "to_m": 38.03
+    },
+    {
+     "crossing_id": "cx-o9374585802",
+     "from_m": 31.97,
+     "to_m": 39.97
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-051",
+   "kind": "car",
+   "points": [
+    [
+     336.03,
+     -727.67,
+     6.84
+    ],
+    [
+     280.58,
+     -770.39,
+     6.84
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9374585805",
+     "from_m": 30.83,
+     "to_m": 38.83
+    },
+    {
+     "crossing_id": "cx-o9374585803",
+     "from_m": 31.17,
+     "to_m": 39.17
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-052",
+   "kind": "car",
+   "points": [
+    [
+     286.07,
+     -692.45,
+     5.24
+    ],
+    [
+     336.58,
+     -740.91,
+     5.24
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9374585806",
+     "from_m": 30.99,
+     "to_m": 38.99
+    },
+    {
+     "crossing_id": "cx-o9374585807",
+     "from_m": 31.01,
+     "to_m": 39.01
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-053",
+   "kind": "car",
+   "points": [
+    [
+     354.32,
+     -738.93,
+     6.08
+    ],
+    [
+     341.3,
+     -807.71,
+     6.08
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9374585812",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-054",
+   "kind": "foot",
+   "points": [
+    [
+     460.74,
+     -759.62,
+     3.34
+    ],
+    [
+     453.95,
+     -829.29,
+     3.34
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9374585816",
+     "from_m": 31.0,
+     "to_m": 39.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-055",
+   "kind": "foot",
+   "points": [
+    [
+     -83.59,
+     54.18,
+     1.81
+    ],
+    [
+     -114.15,
+     -8.79,
+     1.81
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9503423435",
+     "from_m": 29.19,
+     "to_m": 37.19
+    },
+    {
+     "crossing_id": "cx-o9503423431",
+     "from_m": 32.81,
+     "to_m": 40.81
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-056",
+   "kind": "foot",
+   "points": [
+    [
+     -74.9,
+     227.12,
+     1.24
+    ],
+    [
+     -66.26,
+     177.87,
+     1.24
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9509132216",
+     "from_m": 11.0,
+     "to_m": 19.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-057",
+   "kind": "foot",
+   "points": [
+    [
+     -94.98,
+     188.68,
+     1.62
+    ],
+    [
+     -144.51,
+     181.84,
+     1.62
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9509151517",
+     "from_m": 29.57,
+     "to_m": 37.57
+    },
+    {
+     "crossing_id": "cx-o9653344633",
+     "from_m": 31.46,
+     "to_m": 39.46
+    },
+    {
+     "crossing_id": "cx-o9509151518",
+     "from_m": 31.98,
+     "to_m": 39.98
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-058",
+   "kind": "foot",
+   "points": [
+    [
+     -115.08,
+     219.42,
+     1.34
+    ],
+    [
+     -135.79,
+     179.47,
+     1.34
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o9934449298",
+     "from_m": 6.0,
+     "to_m": 14.0
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  }
+ ]
+}

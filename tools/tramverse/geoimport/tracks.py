@@ -195,6 +195,12 @@ class TrackBuilder:
             return None if vertex[0] == "fit" else vertex[0]
         return vertex
 
+    @classmethod
+    def label(cls, vertex):
+        """o und OSM-Nummer oder p und laufende Nummer, wenn die Quelle keine OSM-Nummer nennt."""
+        number = cls.osm_id(vertex)
+        return f"p{-number}" if isinstance(number, int) and number < 0 else f"o{number}"
+
     def neighbours(self, v):
         return sorted(self.adj[v], key=repr)
 
@@ -388,7 +394,7 @@ class TrackBuilder:
         node_id, used = {}, set()
         nodes = []
         for v in ends:
-            node_id[v] = unique(f"nd-o{self.osm_id(v)}", used)
+            node_id[v] = unique(f"nd-{self.label(v)}", used)
             degree = len(self.adj[v])
             kind = "switch" if degree == 3 else "joint" if degree == 2 else "boundary" if self.osm_id(v) in self.cut else "end"
             e, n = self.xy[v]
@@ -400,8 +406,8 @@ class TrackBuilder:
         deviations, radii, speeds = [], [], {}
         for chain in self.chains:
             direction, status, maxspeed, bridge, tunnel, electrified, voltage, surface, embedded, highway, _, known = self.signature(chain[0], chain[1])
-            second = next(self.osm_id(v) for v in chain[1:] if self.osm_id(v) is not None)
-            sid = unique(f"sg-o{self.osm_id(chain[0])}-o{second}", seg_used)
+            second = next(self.label(v) for v in chain[1:] if self.osm_id(v) is not None)
+            sid = unique(f"sg-{self.label(chain[0])}-{second}", seg_used)
             parts, marks = [], [0.0]
             headings = [self.out[u, v] for u, v in zip(chain, chain[1:])] + [(-self.out[chain[-1], chain[-2]][0], -self.out[chain[-1], chain[-2]][1])]
             knots = range(len(chain))
@@ -476,7 +482,7 @@ class TrackBuilder:
                 sides = {left: "left", right: "straight"}
             else:
                 sides = {left: "straight", right: "right"}
-            switches.append({"id": f"sw-o{self.osm_id(v)}", "node_id": node_id[v], "tip": {"segment_id": tip_end[0], "end": tip_end[1]},
+            switches.append({"id": f"sw-{self.label(v)}", "node_id": node_id[v], "tip": {"segment_id": tip_end[0], "end": tip_end[1]},
                              "drive": "unknown", "locked": None, "default_side": None, "meta": m_switch,
                              "branches": [{"segment_id": self.segment_end[v, n][0], "end": self.segment_end[v, n][1], "side": sides[n],
                                            "max_speed_kmh": SWITCH_SPEED_KMH} for n in (left, right)]})
@@ -510,12 +516,12 @@ class TrackBuilder:
                     seen.add(v)
                     tracks.append(span(node, sid, at, 2.0))
             if len(tracks) == 2:
-                crossings.append({"id": f"cx-o{node}", "kind": "tram", "tracks": tracks, "protection": "unknown", "meta": m_track})
+                crossings.append({"id": f"cx-{self.label(node)}", "kind": "tram", "tracks": tracks, "protection": "unknown", "meta": m_track})
         for node in sorted(self.place):
             kind = {"tram_level_crossing": "road", "level_crossing": "road", "tram_crossing": "pedestrian", "crossing": "pedestrian"}.get(self.x.nodes[node][2].get("railway"))
             if kind:
                 sid, at, _ = self.place[node][0]
-                crossings.append({"id": f"cx-o{node}", "kind": kind, "tracks": [span(node, sid, at, 5.0)], "protection": "unknown", "meta": m_track})
+                crossings.append({"id": f"cx-{self.label(node)}", "kind": kind, "tracks": [span(node, sid, at, 5.0)], "protection": "unknown", "meta": m_track})
 
         paths = operation.Paths({"nodes": nodes, "segments": segments, "switches": switches}, self.length)
         stops, platforms = self._stops(m_track, m_unknown, captured, osm_sources, paths)

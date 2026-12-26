@@ -328,6 +328,29 @@ def test_directions_follow_right_hand_traffic(imported, tmp_path):
     assert {metas[s["meta"]]["evidence"] for s in south + north} == {"derived"}
 
 
+def test_parallel_tracks_in_one_direction(imported, tmp_path):
+    """Zwei Gleise zwischen denselben zwei Weichen: Kommt die Strecke davor nur in einer Richtung an, fahren beide dorthin."""
+    nodes = {1: (100, 500), 101: (120, 500, HALT("A")), 2: (200, 500), 3: (260, 500), 102: (280, 500, HALT("B")), 4: (330, 500), 5: (420, 500),
+             6: (100, 503.2), 7: (200, 503.2), 9: (275, 503.2), 10: (315, 503.2), 11: (260, 500)}
+    ways = [([1, 101, 2], {}), ([2, 3], {}), ([3, 102, 4], {}), ([3, 9, 10, 4], {}), ([4, 5], {}), ([7, 6], {})]
+    data, _ = run_plan(imported, tmp_path, nodes, ways)
+    where = {n["id"]: n["position"][0] for n in data["track"]["nodes"]}
+    east = [s for s in data["track"]["segments"] if max(where[s["from_node"]], where[s["to_node"]]) > 201]
+    assert len(east) >= 4 and all((s["direction"] == "forward") == (where[s["to_node"]] > where[s["from_node"]]) and s["direction"] != "both" for s in east)
+
+
+def test_geojson_keeps_node_numbers(tmp_path):
+    """Export aus overpass-turbo.eu: Wege treffen sich über gleiche Koordinaten, eingetragene Knoten behalten ihre Nummer."""
+    line = lambda i, *points: {"type": "Feature", "id": f"way/{i}", "properties": {"railway": "tram"}, "geometry": {"type": "LineString", "coordinates": points}}
+    stop = {"type": "Feature", "id": "node/2261350036", "properties": {"railway": "tram_stop", "name": "A"}, "geometry": {"type": "Point", "coordinates": [13.02, 52.4]}}
+    path = tmp_path / "export.geojson"
+    path.write_text(json.dumps({"type": "FeatureCollection", "features": [line(1, [13.01, 52.4], [13.02, 52.4]), line(2, [13.02, 52.4], [13.03, 52.4]), stop]}))
+    extract = next(osm.read_osm(path))
+    (first, _), (second, _) = extract.ways[1], extract.ways[2]
+    assert first[-1] == second[0] == 2261350036 and extract.nodes[2261350036][2]["name"] == "A"
+    assert len(extract.nodes) == 3
+
+
 def test_smoothing_keeps_points_and_radius(imported, tmp_path):
     """Verwackelter Bogen mit 30 m Radius: Nach der Glättung hält er den Mindestradius und bleibt an den Punkten."""
     rng = np.random.default_rng(3)

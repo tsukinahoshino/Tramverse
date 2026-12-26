@@ -39,7 +39,7 @@
   {
    "type": "osm",
    "files": [
-    "osm/gleise.osm.json"
+    "osm/gleise.geojson"
    ],
    "preset": "osm",
    "retrieved_on": "2026-12-26"
@@ -82,7 +82,7 @@
     "Platz der Einheit/West",
     "Alter Markt/Landtag",
     "Lange Brücke",
-    "Hauptbahnhof/Friedrich-Engels-Str.",
+    "S Potsdam Hauptbahnhof/Friedrich-Engels-Straße",
     "S Potsdam Hauptbahnhof"
    ]
   }
@@ -99,6 +99,9 @@
    "preset": "vbb-gtfs",
    "retrieved_on": "2026-12-26",
    "source_date": "2026-12-23"
+  },
+  "stop_names": {
+   "Hauptbahnhof/Friedrich-Engels-Str.": "S Potsdam Hauptbahnhof/Friedrich-Engels-Straße"
   },
   "published": {
    "valid_from": "2026-12-23",

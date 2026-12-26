@@ -58,14 +58,24 @@ def _overpass(data):
 
 
 def _geojson(data):
-    """GeoJSON kennt keine Knoten-IDs: Punkte mit gleicher Koordinate (7 Nachkommastellen) sind derselbe Knoten."""
+    """GeoJSON kennt in Wegen keine Knoten-IDs: Punkte mit gleicher Koordinate (7 Nachkommastellen) sind derselbe Knoten.
+
+    Knoten mit eigenem Eintrag behalten ihre OSM-Nummer, die übrigen bekommen eine laufende negative Nummer.
+    """
     out = Extract(timestamp=data.get("timestamp"))
     index = {}
+    known = {}
+    for feature in data["features"]:
+        geometry = feature.get("geometry") or {}
+        raw = str(feature.get("id") or (feature.get("properties") or {}).get("@id") or "")
+        if geometry.get("type") == "Point" and raw.startswith("node/") and raw[5:].isdigit():
+            lon, lat = geometry["coordinates"][:2]
+            known.setdefault((round(lon, 7), round(lat, 7)), int(raw[5:]))
 
     def node(lon, lat, tags=None):
         key = (round(lon, 7), round(lat, 7))
         if key not in index:
-            index[key] = len(index) + 1
+            index[key] = known.get(key) or -(len(index) + 1)
         out.add_node(index[key], lon, lat, tags or {})
         return index[key]
 

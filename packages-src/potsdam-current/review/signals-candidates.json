@@ -1,0 +1,550 @@
+[
+ {
+  "osm_node": 30564809,
+  "lon": 13.0666377,
+  "lat": 52.3898345,
+  "tags": {
+   "@id": "node/30564809",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "T21",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 1458695803,
+  "lon": 13.0598788,
+  "lat": 52.3981905,
+  "tags": {
+   "@id": "node/1458695803",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "closed",
+   "railway:electricity:ref": "T11",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 1458695806,
+  "lon": 13.0599209,
+  "lat": 52.3982012,
+  "tags": {
+   "@id": "node/1458695806",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "closed",
+   "railway:electricity:ref": "T11",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 2261350047,
+  "lon": 13.0632041,
+  "lat": 52.392739,
+  "tags": {
+   "@id": "node/2261350047",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3816936255,
+  "lon": 13.0664109,
+  "lat": 52.3895321,
+  "tags": {
+   "@id": "node/3816936255",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3816936390,
+  "lon": 13.0671081,
+  "lat": 52.3901335,
+  "tags": {
+   "@id": "node/3816936390",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3816936401,
+  "lon": 13.0672947,
+  "lat": 52.3904613,
+  "tags": {
+   "@id": "node/3816936401",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3816936432,
+  "lon": 13.0667945,
+  "lat": 52.3909338,
+  "tags": {
+   "@id": "node/3816936432",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3816936582,
+  "lon": 13.0638667,
+  "lat": 52.3915001,
+  "tags": {
+   "@id": "node/3816936582",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "T19",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "light",
+   "railway:signal:switch:states": "DE-BOStrab:w12;DE-BOStrab:w13;DE-BOStrab:w0",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3816936583,
+  "lon": 13.0639176,
+  "lat": 52.3915004,
+  "tags": {
+   "@id": "node/3816936583",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "T19",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 4113574856,
+  "lon": 13.0613119,
+  "lat": 52.3941129,
+  "tags": {
+   "@id": "node/4113574856",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 5418279092,
+  "lon": 13.0588709,
+  "lat": 52.3974679,
+  "tags": {
+   "@id": "node/5418279092",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "no",
+   "railway:electricity:ref": "none",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 5418331273,
+  "lon": 13.0666,
+  "lat": 52.3898515,
+  "tags": {
+   "@id": "node/5418331273",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "T21",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 6046980441,
+  "lon": 13.0655895,
+  "lat": 52.3984982,
+  "tags": {
+   "@id": "node/6046980441",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 6046980444,
+  "lon": 13.0627084,
+  "lat": 52.3980387,
+  "tags": {
+   "@id": "node/6046980444",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 6046980445,
+  "lon": 13.0626241,
+  "lat": 52.3979961,
+  "tags": {
+   "@id": "node/6046980445",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 6046980446,
+  "lon": 13.0588082,
+  "lat": 52.3974845,
+  "tags": {
+   "@id": "node/6046980446",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "light",
+   "railway:signal:switch:states": "DE-BOStrab:w12;DE-BOStrab:w13;DE-BOStrab:w0"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 6046980447,
+  "lon": 13.0595706,
+  "lat": 52.3975781,
+  "tags": {
+   "@id": "node/6046980447",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "light",
+   "railway:signal:switch:states": "DE-BOStrab:w12;DE-BOStrab:w13;DE-BOStrab:w0"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 6046980448,
+  "lon": 13.0588194,
+  "lat": 52.3959019,
+  "tags": {
+   "@id": "node/6046980448",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "light",
+   "railway:signal:switch:states": "DE-BOStrab:w12;DE-BOStrab:w13;DE-BOStrab:w0"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 6046980449,
+  "lon": 13.0608734,
+  "lat": 52.3941824,
+  "tags": {
+   "@id": "node/6046980449",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 6046980450,
+  "lon": 13.0635577,
+  "lat": 52.3924302,
+  "tags": {
+   "@id": "node/6046980450",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 6046980451,
+  "lon": 13.0651733,
+  "lat": 52.3910084,
+  "tags": {
+   "@id": "node/6046980451",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 6047036212,
+  "lon": 13.0537163,
+  "lat": 52.3992705,
+  "tags": {
+   "@id": "node/6047036212",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 7673783358,
+  "lon": 13.0653312,
+  "lat": 52.3984195,
+  "tags": {
+   "@id": "node/7673783358",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 9680259124,
+  "lon": 13.0562573,
+  "lat": 52.3995814,
+  "tags": {
+   "@id": "node/9680259124",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "T4",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey",
+   "source:ref": "extrapolation"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 9680259125,
+  "lon": 13.0562653,
+  "lat": 52.3995534,
+  "tags": {
+   "@id": "node/9680259125",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "T4",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey",
+   "source:ref": "extrapolation"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 9680872266,
+  "lon": 13.0581352,
+  "lat": 52.3979818,
+  "tags": {
+   "@id": "node/9680872266",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "T12",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 9680872267,
+  "lon": 13.0581967,
+  "lat": 52.3979878,
+  "tags": {
+   "@id": "node/9680872267",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "T12",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 9680872268,
+  "lon": 13.0584816,
+  "lat": 52.3967657,
+  "tags": {
+   "@id": "node/9680872268",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "closed",
+   "railway:electricity:ref": "T18",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 9680872269,
+  "lon": 13.0585328,
+  "lat": 52.3967726,
+  "tags": {
+   "@id": "node/9680872269",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "closed",
+   "railway:electricity:ref": "T18",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 11543974524,
+  "lon": 13.0593536,
+  "lat": 52.3975688,
+  "tags": {
+   "@id": "node/11543974524",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "T13",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12519382198,
+  "lon": 13.0617352,
+  "lat": 52.3978524,
+  "tags": {
+   "@id": "node/12519382198",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "no",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12519382199,
+  "lon": 13.0617258,
+  "lat": 52.3978777,
+  "tags": {
+   "@id": "node/12519382199",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "no",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12533823562,
+  "lon": 13.0588376,
+  "lat": 52.3992061,
+  "tags": {
+   "@id": "node/12533823562",
+   "check_date": "2025-01-26",
+   "operator": "Verkehrsbetrieb Potsdam GmbH",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "no",
+   "railway:electricity:ref": "none",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ }
+]

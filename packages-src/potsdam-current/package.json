@@ -1,0 +1,46 @@
+{
+ "format": "tramverse.package-source",
+ "format_version": "1.2.0",
+ "package_id": "potsdam-current",
+ "version": "0.1.0",
+ "channel": "dev",
+ "title": "Potsdam – Hauptbahnhof bis Platz der Einheit (Prototyp)",
+ "city": {
+  "slug": "potsdam",
+  "name": "Potsdam",
+  "country": "DE",
+  "state": "DE-BB",
+  "fictional": false
+ },
+ "epoch": {
+  "slug": "current",
+  "label": "heute",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-11",
+  "reference_date": "2026-12-26",
+  "rulebook_id": "de-bostrab-1987"
+ },
+ "spatial": {
+  "crs_horizontal": "EPSG:25833",
+  "crs_vertical": "EPSG:7837",
+  "origin": {
+   "easting_m": 368000,
+   "northing_m": 5807000,
+   "height_m": 30.0
+  },
+  "extent": {
+   "min_e": -500,
+   "min_n": -1000,
+   "min_h": -5,
+   "max_e": 750,
+   "max_n": 500,
+   "max_h": 74
+  }
+ },
+ "compatibility": {
+  "contract": "1.2.0",
+  "app_min": "0.1.0",
+  "app_max_exclusive": null,
+  "godot": "4.8"
+ }
+}

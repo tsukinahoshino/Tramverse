@@ -1,0 +1,1678 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.2.0",
+ "package_id": "potsdam-current",
+ "licenses": [
+  {
+   "id": "lic-cc-by-vbb",
+   "spdx": "CC-BY-4.0",
+   "name": "Creative Commons Namensnennung 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet"
+  },
+  {
+   "id": "lic-dl-de-by-lgb",
+   "spdx": "DL-DE-BY-2.0",
+   "name": "Datenlizenz Deutschland Namensnennung 2.0",
+   "url": "https://www.govdata.de/dl-de/by-2-0",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© GeoBasis-DE/LGB 2026, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)"
+  },
+  {
+   "id": "lic-odbl-osm",
+   "spdx": "ODbL-1.0",
+   "name": "Open Database License 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "share_alike": true,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-367500-5806000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "88c2cbe427effd8862b8c8b87fd436cf32f800ec7f95d06e2bc8e5170f812049",
+   "note": "Datei 367500_5806000.jpg"
+  },
+  {
+   "id": "src-367500-5806250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e0d4022b717e55148178716b176a0975a935b212f401e364682af1ce0adf8e9f",
+   "note": "Datei 367500_5806250.jpg"
+  },
+  {
+   "id": "src-367500-5806500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "468dbbd4499917fa74680d5a315a1c46673f99791da962decdcc09738938dce9",
+   "note": "Datei 367500_5806500.jpg"
+  },
+  {
+   "id": "src-367500-5806750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "362585b5db308f74b05e75cb3316157641ab8573f9c39a7ad3a71ceba2e34469",
+   "note": "Datei 367500_5806750.jpg"
+  },
+  {
+   "id": "src-367500-5807000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "25cb1cccf45ea80f347f873c58e40e27ec6d25ca61d36cf50e9d76830f194705",
+   "note": "Datei 367500_5807000.jpg"
+  },
+  {
+   "id": "src-367500-5807250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "75571bb959c88e62e25abb177131a0aa5797418185ae51075842119296a476fb",
+   "note": "Datei 367500_5807250.jpg"
+  },
+  {
+   "id": "src-367750-5806000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "027cb121ad92b5fed9b240fdc61b7b6110ad2f122d43a71632f348ad5ac8a8be",
+   "note": "Datei 367750_5806000.jpg"
+  },
+  {
+   "id": "src-367750-5806250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "64815e38d886b76c8d4375e840e55f364dc4d27699059b93fab60419177d3bc1",
+   "note": "Datei 367750_5806250.jpg"
+  },
+  {
+   "id": "src-367750-5806500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "7f384481f689ec5e488dd196e60783a4b776ba497532c6a8569868f4cf373e38",
+   "note": "Datei 367750_5806500.jpg"
+  },
+  {
+   "id": "src-367750-5806750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "0e17818f4256cf84f866e4d03d3ba91fb5a08f77781ba525df474388e6317c99",
+   "note": "Datei 367750_5806750.jpg"
+  },
+  {
+   "id": "src-367750-5807000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "729dcb9dbb62b8b11277bdb548b98b99da7916833e047160eb5fd1e1ceaa3209",
+   "note": "Datei 367750_5807000.jpg"
+  },
+  {
+   "id": "src-367750-5807250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "c7c0a85fc93dd4d1d6a7fbbbb04bb57b6e2babcd2ba179b6716657b789afcb9c",
+   "note": "Datei 367750_5807250.jpg"
+  },
+  {
+   "id": "src-368000-5806000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e2a93103be20b4fc8f4382bac62a79ae2f4a56cd44159ab772a23814d919b900",
+   "note": "Datei 368000_5806000.jpg"
+  },
+  {
+   "id": "src-368000-5806250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e2c3f8d5b97fbf0ead3b49ad88040518d612a0e70eba65551fdf351964d4df9a",
+   "note": "Datei 368000_5806250.jpg"
+  },
+  {
+   "id": "src-368000-5806500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "ab29ba3765211dbc92ab6c560056d393854d1dc2aecfcfcbe4b5a11fba50ba74",
+   "note": "Datei 368000_5806500.jpg"
+  },
+  {
+   "id": "src-368000-5806750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "b281ba8c2a8aca5d1342d9aebad01cd4625775d2ae4954540ad3bf3e891df6d9",
+   "note": "Datei 368000_5806750.jpg"
+  },
+  {
+   "id": "src-368000-5807000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "9cce80c26a056077067126e71c0fa77f4853d431e3049050c967fd7971b9a79e",
+   "note": "Datei 368000_5807000.jpg"
+  },
+  {
+   "id": "src-368000-5807250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "3b39f9fe4cbfe7f57474dd532ce9f652dd7c3147dc2355c24283f75e5949cbb2",
+   "note": "Datei 368000_5807250.jpg"
+  },
+  {
+   "id": "src-368250-5806000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "23230b3497bfbc2173842040566484a506fa6e9a6dd65223cbec06354725a2dc",
+   "note": "Datei 368250_5806000.jpg"
+  },
+  {
+   "id": "src-368250-5806250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "f30c74d9a880569553e867ffda09f6b97efa18e48c098c5da425ee55216f8723",
+   "note": "Datei 368250_5806250.jpg"
+  },
+  {
+   "id": "src-368250-5806500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "82f3b40765086677905335898d744f6f4921fae04bcbb39d82010065def34cd7",
+   "note": "Datei 368250_5806500.jpg"
+  },
+  {
+   "id": "src-368250-5806750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "247f3674f836684abf1be599b72edf869856b72b615d20ade3531dcf3cd1855f",
+   "note": "Datei 368250_5806750.jpg"
+  },
+  {
+   "id": "src-368250-5807000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "80163f4f24aa375aaf8cade2f1be927c2a2368693daa3b8714fb12d2b1c8fe09",
+   "note": "Datei 368250_5807000.jpg"
+  },
+  {
+   "id": "src-368250-5807250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "dfdc8ba14538a439c7f96ca32e05907c6005e2be8bea6272353d8b3457c67b26",
+   "note": "Datei 368250_5807250.jpg"
+  },
+  {
+   "id": "src-368500-5806000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "105cceecf4d23431d179ac2d3cda3ec3f746c375ea4fa529b091b08ec55b0671",
+   "note": "Datei 368500_5806000.jpg"
+  },
+  {
+   "id": "src-368500-5806250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "9d9cf9dafe134f53b22e7bda080c487d9d6981ec34d0c711f5cc1eae68e943cd",
+   "note": "Datei 368500_5806250.jpg"
+  },
+  {
+   "id": "src-368500-5806500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "a9c37dc2884398e1133136827449ab2e9dbf19ebc3b6dc2b744bfebf5d3ce82f",
+   "note": "Datei 368500_5806500.jpg"
+  },
+  {
+   "id": "src-368500-5806750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "950ddb619ff5d21bcb4e18a7afbfaacda558b5ea0eeae8342c9ca91c816b39c8",
+   "note": "Datei 368500_5806750.jpg"
+  },
+  {
+   "id": "src-368500-5807000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "7f8f7c5af3f9393b609a82350e7baa6a19e6b41ac4d15a705c21aecb5f7f810c",
+   "note": "Datei 368500_5807000.jpg"
+  },
+  {
+   "id": "src-368500-5807250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "14d661de1213117595208ab0e32c01f09f62b36e6eee7b491f7356e08b2e7880",
+   "note": "Datei 368500_5807250.jpg"
+  },
+  {
+   "id": "src-dgm1-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "d8219b597be84d733c7bf5d31f4c6b2e5fd371bb902d55663e1f7264db032bb1",
+   "note": "Datei dgm1-ausschnitt.zip"
+  },
+  {
+   "id": "src-gleise",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "72e915001a4d786bca107df76789ae4a6ce58e1f6e8bb13667a3ee6f1652bf85",
+   "note": "Datei gleise.geojson"
+  },
+  {
+   "id": "src-linie91-hbf-nord",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "f197080e31dc9e82567e047ad40cdb07c01bdc1fb43a2b341edcb248bc25af6a",
+   "note": "Datei linie91-hbf-nord.csv"
+  },
+  {
+   "id": "src-linie91-hbf-west",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "04c01f5d48503b4703ac6543c61c71a9bbe1bbfd5e5d3cd80d08259ff1e5ed38",
+   "note": "Datei linie91-hbf-west.csv"
+  },
+  {
+   "id": "src-linie91-nord-hbf",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "c26b2ba65d407c2bf898bde5cc295b49d8a975d0eb62691dec443f1552d0a05e",
+   "note": "Datei linie91-nord-hbf.csv"
+  },
+  {
+   "id": "src-linie91-west-hbf",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "45b8e9a6e75996db6be7e9e98835b3e19362ef89d3def396e4daf9d53f7dfe2c",
+   "note": "Datei linie91-west-hbf.csv"
+  },
+  {
+   "id": "src-linie92-hbf-west",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "03d89293b8fc44196a5d9545e07670e3bd5548cb053692d19a884bc79d96a701",
+   "note": "Datei linie92-hbf-west.csv"
+  },
+  {
+   "id": "src-linie92-west-engels",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "7218e2c159b2676d0b38d0deabf73d48dbe43acf5f9ba2f75b9fe8f81df83ec9",
+   "note": "Datei linie92-west-engels.csv"
+  },
+  {
+   "id": "src-linie92-west-hbf",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "4ab1620df1103f027eb74550e93396c0e487a2b673ccec06a64ac0fd73d37261",
+   "note": "Datei linie92-west-hbf.csv"
+  },
+  {
+   "id": "src-linie93-forum-hbf",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "388d76950b29bc2ae5305906382fdf4a1cb300e56212389b5ea2f1fef10beb60",
+   "note": "Datei linie93-forum-hbf.csv"
+  },
+  {
+   "id": "src-linie93-hbf-forum",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "c734bab352a4c35bcda1b602f05feb1a5e4451e9de0ba7b8f9e4eb8c36642cb2",
+   "note": "Datei linie93-hbf-forum.csv"
+  },
+  {
+   "id": "src-linie93-hbf-nord",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "14d3f25ec8a280c2dd2e8ec67e2c3a619fee48b7140657c76387c8c924e909da",
+   "note": "Datei linie93-hbf-nord.csv"
+  },
+  {
+   "id": "src-linie93-nord-hbf",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "37fc02af42bbf3f0941a20bfa9866b294ecd58c122de359772ed3bf1047b4574",
+   "note": "Datei linie93-nord-hbf.csv"
+  },
+  {
+   "id": "src-linie94-forum-west",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "df25586850ddc1b872dc72d5425b884e6a67ae4c87b27689fe891fdea82313df",
+   "note": "Datei linie94-forum-west.csv"
+  },
+  {
+   "id": "src-linie94-west-forum",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "bed611d18e904afe331def6cec0409237dee6f4f9825f55f6947cc2eb8dd4e1f",
+   "note": "Datei linie94-west-forum.csv"
+  },
+  {
+   "id": "src-linie96-hbf-nord",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "3c6605b194c81d851f326801163d6471baa5d921152a1afeb4749e31a4c0f80c",
+   "note": "Datei linie96-hbf-nord.csv"
+  },
+  {
+   "id": "src-linie96-hbf-west",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "514679aaae349318e13a53ce68c4ab5abe9897aa5a71cb829cb4f60b320e750c",
+   "note": "Datei linie96-hbf-west.csv"
+  },
+  {
+   "id": "src-linie96-nord-hbf",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "281d17a96c20c2fa510450515850afe401e34a49128f3aa82b238d59b8dae306",
+   "note": "Datei linie96-nord-hbf.csv"
+  },
+  {
+   "id": "src-linie96-west-hbf",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "0cdef6b945427f134a3113c274f4838705a50bbefc8765abca6690e881e89034",
+   "note": "Datei linie96-west-hbf.csv"
+  },
+  {
+   "id": "src-linie98-hbf-nord",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "80ae703690fb889cd2b97ba7aff08e32d505d6982d96e64b13abf8707c06a412",
+   "note": "Datei linie98-hbf-nord.csv"
+  },
+  {
+   "id": "src-linie98-nord-hbf",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "c4e81c15b66e3a435936f96e6f1ab3de8fb76c63833bd2d03a37857f901cfea6",
+   "note": "Datei linie98-nord-hbf.csv"
+  },
+  {
+   "id": "src-linie99-forum-engels",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "723ffd686d546e2d8d8fa898e7ffe4b86e6e0d7b535d21a430db1e7c9308e35f",
+   "note": "Datei linie99-forum-engels.csv"
+  },
+  {
+   "id": "src-linie99-forum-hbf",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "fe0c6a9cefb5d7409d1f29611f050c1a7f3d1e8483a20f365fc0eb1e9949d8c0",
+   "note": "Datei linie99-forum-hbf.csv"
+  },
+  {
+   "id": "src-linie99-hbf-forum",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "3a57c7a209ccb43545b38544d2958f3446c4d9e86bf56a423aaa884f691d720c",
+   "note": "Datei linie99-hbf-forum.csv"
+  },
+  {
+   "id": "src-linie99-nord-forum",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "224b3f9e71a0d95e1646386d91cde421542f06e440ee6a5a47a6d0b86b303f41",
+   "note": "Datei linie99-nord-forum.csv"
+  },
+  {
+   "id": "src-lod2-33367-5806-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "bf21099c824e4d7409f1a065fcf30b90452b75720b93925ee7f8780b9ef4bba9",
+   "note": "Datei lod2_33367-5806-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-33367-5807-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "39d9878f6c71e1693bbe3128bea7d94ab2543a7ff220f00cf0585239e42da630",
+   "note": "Datei lod2_33367-5807-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-33368-5806-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "a3d9462676a53e00ff86fa13e8714f2f94bdbffdf5bf2b5f768ab493e055fa84",
+   "note": "Datei lod2_33368-5806-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-33368-5807-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "c47faa1a45f3b21532e5b94df9d5d18b4c405cdba357f0962229efd9b29ee001",
+   "note": "Datei lod2_33368-5807-ausschnitt.zip"
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-bahnsteig-angenommen",
+   "source_ids": [
+    "src-gleise"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Halteplatz aus OSM. Lage und Länge der Bahnsteigspanne sowie die Seite sind angenommen."
+  },
+  {
+   "id": "mt-bahnsteig-darstellung",
+   "source_ids": [
+    "src-gleise"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Platzhalter: Bahnsteigplatte mit angenommener Höhe und angenommenem Kantenabstand."
+  },
+  {
+   "id": "mt-betriebstage",
+   "source_ids": [
+    "src-linie91-hbf-nord",
+    "src-linie91-hbf-west",
+    "src-linie91-nord-hbf",
+    "src-linie91-west-hbf",
+    "src-linie92-hbf-west",
+    "src-linie92-west-engels",
+    "src-linie92-west-hbf",
+    "src-linie93-forum-hbf",
+    "src-linie93-hbf-forum",
+    "src-linie93-hbf-nord",
+    "src-linie93-nord-hbf",
+    "src-linie94-forum-west",
+    "src-linie94-west-forum",
+    "src-linie96-hbf-nord",
+    "src-linie96-hbf-west",
+    "src-linie96-nord-hbf",
+    "src-linie96-west-hbf",
+    "src-linie98-hbf-nord",
+    "src-linie98-nord-hbf",
+    "src-linie99-forum-engels",
+    "src-linie99-forum-hbf",
+    "src-linie99-hbf-forum",
+    "src-linie99-nord-forum"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Alle Tage, an denen der Datensatz im Ausschnitt genau denselben Fahrplan zeigt wie am 12.01.2027. Andere Wochentage, Ferien und Feiertage sind ausgelassen."
+  },
+  {
+   "id": "mt-bruecken",
+   "source_ids": [
+    "src-367500-5806000",
+    "src-367500-5806250",
+    "src-367500-5806500",
+    "src-367500-5806750",
+    "src-367500-5807000",
+    "src-367500-5807250",
+    "src-367750-5806000",
+    "src-367750-5806250",
+    "src-367750-5806500",
+    "src-367750-5806750",
+    "src-367750-5807000",
+    "src-367750-5807250",
+    "src-368000-5806000",
+    "src-368000-5806250",
+    "src-368000-5806500",
+    "src-368000-5806750",
+    "src-368000-5807000",
+    "src-368000-5807250",
+    "src-368250-5806000",
+    "src-368250-5806250",
+    "src-368250-5806500",
+    "src-368250-5806750",
+    "src-368250-5807000",
+    "src-368250-5807250",
+    "src-368500-5806000",
+    "src-368500-5806250",
+    "src-368500-5806500",
+    "src-368500-5806750",
+    "src-368500-5807000",
+    "src-368500-5807250",
+    "src-dgm1-ausschnitt"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Brückendeck: Umriss aus dem Luftbild abgelesen, Höhe zwischen den Widerlagern gerade verbunden, Dicke angenommen. Pfeiler und Geländer fehlen."
+  },
+  {
+   "id": "mt-fahrplan-91-hbf-nord",
+   "source_ids": [
+    "src-linie91-hbf-nord"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Platz der Einheit/Nord (2). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-91-hbf-west",
+   "source_ids": [
+    "src-linie91-hbf-west"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Pirschheide Bhf (63). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-91-nord-hbf",
+   "source_ids": [
+    "src-linie91-nord-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Rehbrücke Bhf (2). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-91-west-hbf",
+   "source_ids": [
+    "src-linie91-west-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Rehbrücke Bhf (61), Bisamkiez (3). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-92-hbf-west",
+   "source_ids": [
+    "src-linie92-hbf-west"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 92, Ziele laut Datensatz: Kirschallee (101). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-92-west-engels",
+   "source_ids": [
+    "src-linie92-west-engels"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 92, Ziele laut Datensatz: Hauptbahnhof/Friedrich-Engels-Str. (50). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-92-west-hbf",
+   "source_ids": [
+    "src-linie92-west-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 92, Ziele laut Datensatz: Bisamkiez (31), Gaußstr. (19), Marie-Juchacz-Str. (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-93-forum-hbf",
+   "source_ids": [
+    "src-linie93-forum-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Rehbrücke Bhf (48), Bisamkiez (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-93-hbf-forum",
+   "source_ids": [
+    "src-linie93-hbf-forum"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Glienicker Brücke (49). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-93-hbf-nord",
+   "source_ids": [
+    "src-linie93-hbf-nord"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Platz der Einheit/Nord (2). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-93-nord-hbf",
+   "source_ids": [
+    "src-linie93-nord-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Rehbrücke Bhf (2). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-94-forum-west",
+   "source_ids": [
+    "src-linie94-forum-west"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 94, Ziele laut Datensatz: Schloss Charlottenhof (26), Pirschheide Bhf (18). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-94-west-forum",
+   "source_ids": [
+    "src-linie94-west-forum"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 94, Ziele laut Datensatz: Fontanestr. (43). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-96-hbf-nord",
+   "source_ids": [
+    "src-linie96-hbf-nord"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Platz der Einheit/Nord (3). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-96-hbf-west",
+   "source_ids": [
+    "src-linie96-hbf-west"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Campus Jungfernsee (106). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-96-nord-hbf",
+   "source_ids": [
+    "src-linie96-nord-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Bisamkiez (2), Marie-Juchacz-Str. (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-96-west-hbf",
+   "source_ids": [
+    "src-linie96-west-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Marie-Juchacz-Str. (105), Bisamkiez (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-98-hbf-nord",
+   "source_ids": [
+    "src-linie98-hbf-nord"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 98, Ziele laut Datensatz: Platz der Einheit/Nord (3). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-98-nord-hbf",
+   "source_ids": [
+    "src-linie98-nord-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 98, Ziele laut Datensatz: Rehbrücke Bhf (2), Bisamkiez (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-99-forum-engels",
+   "source_ids": [
+    "src-linie99-forum-engels"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Hauptbahnhof/Friedrich-Engels-Str. (10). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-99-forum-hbf",
+   "source_ids": [
+    "src-linie99-forum-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Bisamkiez (5). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-99-hbf-forum",
+   "source_ids": [
+    "src-linie99-hbf-forum"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Fontanestr. (16). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-fahrplan-99-nord-forum",
+   "source_ids": [
+    "src-linie99-nord-forum"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Fontanestr. (38). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+  },
+  {
+   "id": "mt-gebaeude-lod2-33367-5806-ausschnitt",
+   "source_ids": [
+    "src-lod2-33367-5806-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2026-12-21",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-33367-5807-ausschnitt",
+   "source_ids": [
+    "src-lod2-33367-5807-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2026-11-29",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-33368-5806-ausschnitt",
+   "source_ids": [
+    "src-lod2-33368-5806-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2026-12-22",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-33368-5807-ausschnitt",
+   "source_ids": [
+    "src-lod2-33368-5807-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2026-10-12",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gelaende",
+   "source_ids": [
+    "src-dgm1-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Geländemodell aus der genannten Quelle, auf ein gröberes Raster abgetastet."
+  },
+  {
+   "id": "mt-gleis-osm",
+   "source_ids": [
+    "src-dgm1-ausschnitt",
+    "src-gleise"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Lage aus OpenStreetMap, Radien rekonstruiert, Höhe aus dem Geländemodell. Bahnkörper nicht belegt."
+  },
+  {
+   "id": "mt-gleis-osm-richtung",
+   "source_ids": [
+    "src-dgm1-ausschnitt",
+    "src-gleise"
+   ],
+   "evidence": "derived",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Wie gleis-osm. Die Fahrtrichtung steht nicht in OSM, sie ist aus der Lage zum Gegengleis abgeleitet (Rechtsverkehr)."
+  },
+  {
+   "id": "mt-linie-91",
+   "source_ids": [
+    "src-linie91-hbf-nord",
+    "src-linie91-hbf-west",
+    "src-linie91-nord-hbf",
+    "src-linie91-west-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 91 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-92",
+   "source_ids": [
+    "src-linie92-hbf-west",
+    "src-linie92-west-engels",
+    "src-linie92-west-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 92 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-93",
+   "source_ids": [
+    "src-linie93-forum-hbf",
+    "src-linie93-hbf-forum",
+    "src-linie93-hbf-nord",
+    "src-linie93-nord-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 93 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-94",
+   "source_ids": [
+    "src-linie94-forum-west",
+    "src-linie94-west-forum"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 94 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-96",
+   "source_ids": [
+    "src-linie96-hbf-nord",
+    "src-linie96-hbf-west",
+    "src-linie96-nord-hbf",
+    "src-linie96-west-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 96 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-98",
+   "source_ids": [
+    "src-linie98-hbf-nord",
+    "src-linie98-nord-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 98 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-99",
+   "source_ids": [
+    "src-linie99-forum-engels",
+    "src-linie99-forum-hbf",
+    "src-linie99-hbf-forum",
+    "src-linie99-nord-forum"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 99 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-luftbild",
+   "source_ids": [
+    "src-367500-5806000",
+    "src-367500-5806250",
+    "src-367500-5806500",
+    "src-367500-5806750",
+    "src-367500-5807000",
+    "src-367500-5807250",
+    "src-367750-5806000",
+    "src-367750-5806250",
+    "src-367750-5806500",
+    "src-367750-5806750",
+    "src-367750-5807000",
+    "src-367750-5807250",
+    "src-368000-5806000",
+    "src-368000-5806250",
+    "src-368000-5806500",
+    "src-368000-5806750",
+    "src-368000-5807000",
+    "src-368000-5807250",
+    "src-368250-5806000",
+    "src-368250-5806250",
+    "src-368250-5806500",
+    "src-368250-5806750",
+    "src-368250-5807000",
+    "src-368250-5807250",
+    "src-368500-5806000",
+    "src-368500-5806250",
+    "src-368500-5806500",
+    "src-368500-5806750",
+    "src-368500-5807000",
+    "src-368500-5807250"
+   ],
+   "evidence": "confirmed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Amtliches Luftbild als Bodentextur, umgerechnet auf 0,28 m je Bildpunkt."
+  },
+  {
+   "id": "mt-prueffahrweg",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Prüffahrweg aus dem Importwerkzeug. Keine Linie, kein Fahrplan."
+  },
+  {
+   "id": "mt-querungen",
+   "source_ids": [
+    "src-dgm1-ausschnitt",
+    "src-gleise"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Straßen sind nicht erfasst. An belegten Querungen ist ein kurzes Stück quer zum Gleis angenommen, an Gebäuden gekürzt."
+  },
+  {
+   "id": "mt-richtung-offen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Fahrtrichtung nicht in der Quelle, als zweirichtig übernommen."
+  },
+  {
+   "id": "mt-speiseabschnitt-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Speiseabschnitte unbekannt, alles in einem."
+  },
+  {
+   "id": "mt-tempo-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Geschwindigkeit angenommen, kein Nachweis."
+  },
+  {
+   "id": "mt-umlaeufe",
+   "source_ids": [
+    "src-linie91-hbf-nord",
+    "src-linie91-hbf-west",
+    "src-linie91-nord-hbf",
+    "src-linie91-west-hbf",
+    "src-linie92-hbf-west",
+    "src-linie92-west-engels",
+    "src-linie92-west-hbf",
+    "src-linie93-forum-hbf",
+    "src-linie93-hbf-forum",
+    "src-linie93-hbf-nord",
+    "src-linie93-nord-hbf",
+    "src-linie94-forum-west",
+    "src-linie94-west-forum",
+    "src-linie96-hbf-nord",
+    "src-linie96-hbf-west",
+    "src-linie96-nord-hbf",
+    "src-linie96-west-hbf",
+    "src-linie98-hbf-nord",
+    "src-linie98-nord-hbf",
+    "src-linie99-forum-engels",
+    "src-linie99-forum-hbf",
+    "src-linie99-hbf-forum",
+    "src-linie99-nord-forum"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Umläufe aus Ankunft und nächster Abfahrt am Platz der Einheit/Nord abgeleitet, tatsächliche Umläufe sind unbekannt. Alle Kurse fahren hier als Tramlink, weil es nur dieses Fahrzeugprofil gibt. Welche Fahrzeuge wirklich fahren, ist nicht erfasst."
+  },
+  {
+   "id": "mt-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht belegt."
+  },
+  {
+   "id": "mt-weiche-angenommen",
+   "source_ids": [
+    "src-gleise"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Weichenlage aus OSM, Antrieb, Verschluss und Weichentempo nicht belegt."
+  }
+ ]
+}

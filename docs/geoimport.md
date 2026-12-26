@@ -27,7 +27,7 @@ Höhen fehlen noch. Eingaben `dgm` und `buildings` wie unten ergänzen, dann rec
 
 | Eingabe | Herkunft | Lizenz |
 |---|---|---|
-| `osm/gleise.osm.json` | OpenStreetMap über Overpass, Abfrage aus `tv_import.py overpass` | ODbL 1.0 |
+| `osm/gleise.geojson` | OpenStreetMap, Export aus overpass-turbo.eu mit der Abfrage aus `tv_import.py overpass`, Datenstand 26.12.2026 | ODbL 1.0 |
 | `luftbild/*.jpg` | DOP20 der LGB, 30 Kacheln je 250 m | dl-de/by-2-0 |
 | `gelaende/dgm1-ausschnitt.zip` | DGM1 der LGB | dl-de/by-2-0 |
 | `gebaeude/lod2_*-ausschnitt.zip` | LoD2-Gebäude der LGB | dl-de/by-2-0 |
@@ -35,9 +35,12 @@ Höhen fehlen noch. Eingaben `dgm` und `buildings` wie unten ergänzen, dann rec
 
 `data/potsdam/zuschneiden.py` schneidet die amtlichen Kacheln auf das Rechteck 367500–368750 Ost, 5806000–5807500 Nord zu. Die Rohdaten liegen nicht im Repository.
 
+Der Ausschnitt hat 6,2 km Gleis, 22 Weichen und 9 Haltestellen. Die Wendeschleifen am Hauptbahnhof und am Platz der Einheit stehen so in OSM, der Prüffahrweg „Runde“ nutzt beide (2,8 km). GeoJSON nennt in Wegen keine Knotennummern. Punkte ohne eigenen Eintrag heißen deshalb `p` und laufende Nummer statt `o` und OSM-Nummer.
+
 Annahmen, die im Paket als solche gekennzeichnet sind:
 
 - Alle Kurse fahren mit der Tramlink, weil es für Potsdam nur dieses Fahrzeugprofil gibt. In Wirklichkeit fahren dort auch ältere Baureihen.
+- Fahrtrichtungen nennt OSM hier nicht, sie sind abgeleitet. Alle Linienwege des Fahrplans gehen damit auf.
 - Die Fahrpläne der Linien sind veröffentlicht, die Umläufe daraus abgeleitet.
 - Lage und Dicke der Brückendecks sind aus Luftbild und Geländemodell geschätzt.
 
@@ -68,6 +71,7 @@ Nach jedem Lauf `review/vorschau.png` und `review/import-report.md` ansehen.
 | `routes` | benannte Prüffahrwege über Haltestellen, `via` in Fahrtreihenfolge |
 | `vehicles` | Ordner unter `vehicles-src/`, die ins Paket kommen |
 | `bridges` | Brücken als konvexe Vierecke `corners` (Ost, Nord in Metern, zwei Ecken je Widerlager). Das Gleis liegt dort auf der Verbindung der Widerlagerhöhen statt im Tal |
+| `timetable.stop_names` | Name im Fahrplan → Name in OSM, wenn beide denselben Halt verschieden schreiben |
 | `timetable.published` | `valid_from`, `valid_to`: Zeitraum, für den der Fahrplan veröffentlicht ist, wenn er kürzer ist als die Epoche |
 | Eingabe `ortho` | Luftbilder `<Ost>_<Nord>.jpg` im 250-m-Raster |
 
@@ -93,7 +97,7 @@ Erfurt: `crs.horizontal` = `EPSG:25832`, Profile `th-lod2` und `th-dgm`.
 Alle Nachweise stehen auf `workflow: raw`; der Kanal `stable` lehnt sie ab.
 
 - Kurven: Folge tangentialer Bögen, auf Wunsch vorher geglättet. Radien sind errechnet, keine Trassierungsdaten.
-- Fahrtrichtung: abgeleitet. An den 9 Wegen mit bekannter Richtung stimmt die Regel überall.
+- Fahrtrichtung: abgeleitet. Laufen zwei Gleise zwischen denselben zwei Weichen, zählt zuerst die Richtung der Strecke davor: Kommt sie nur in einer an, sind es Aufstellgleise und keine Gegengleise. An den 9 Wegen mit bekannter Richtung stimmt die Regel überall.
 - Neigung: aus dem Geländemodell. Brücken und Tunnel werden gerade verbunden.
 - Weichen: Antrieb und Verschluss unbekannt, 15 km/h angenommen.
 - Tempo: immer `basis: assumed` (OSM `maxspeed`, sonst 30), in Bögen nach 0,65 m/s² Seitenbeschleunigung begrenzt.

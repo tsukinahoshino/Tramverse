@@ -286,9 +286,17 @@ func show_free() -> void:
 		made.add_theme_font_size_override("font_size", 18)
 		made.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		routes.add_child(made)
-	_mode_page("Freie Fahrt", "Kein Fahrplan. Betriebstag für den Verkehr: %s" % _date(day),
-		[[_heading("Fahrweg"), routes, TvLook.button("Losfahren", func() -> void: start_pressed.emit(free_session(courses[_free_course])), true)],
-		_conditions(true, true, true)])
+	# Nur die Fahrwege rollen, „Losfahren“ bleibt auch bei vielen Linien sichtbar.
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	routes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(routes)
+	var picker := _column([_heading("Fahrweg"), scroll, TvLook.button("Losfahren", func() -> void: start_pressed.emit(free_session(courses[_free_course])), true)])
+	picker.set_meta(OWN_SCROLL, true)
+	_mode_page("Freie Fahrt", "Kein Fahrplan. Betriebstag für den Verkehr: %s" % _date(day), [picker, _conditions(true, true, true)])
+	if group.get_pressed_button():
+		_reveal(scroll, group.get_pressed_button())
 
 
 func show_timetable() -> void:

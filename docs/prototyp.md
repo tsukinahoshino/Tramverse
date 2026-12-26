@@ -9,7 +9,7 @@ Stand 25. Dezember 2026, App 0.1.0, Vertrag 1.2.0, Stadtpaket 0.2.0. Fahrbar sin
 | Weg | Was zu tun ist |
 | --- | --- |
 | Godot 4.8 | `game/project.godot` öffnen und F5 drücken. Die C++-Bibliotheken und das Stadtpaket liegen bei. |
-| Android, Windows | APK und EXE selbst exportieren, siehe „Selbst bauen“. Gebaut am 26. Dezember 2026 mit Godot 4.8 und einem Testschlüssel: Die EXE fährt unter Wine 12, das APK ist signiert, lief aber noch auf keinem Gerät. |
+| Android, Windows | APK und EXE selbst exportieren, siehe „Selbst bauen“. Gebaut am 26. Dezember 2026 mit Godot 4.8, beiden Städten und einem Testschlüssel: Die EXE fährt unter Wine 12, das APK ist signiert, lief aber noch auf keinem Gerät. |
 
 Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Signatur und Prüfsummen. Danach läuft alles ohne Netz und ohne Konto.
 

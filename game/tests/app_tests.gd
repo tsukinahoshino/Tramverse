@@ -112,6 +112,10 @@ func _run() -> void:
 		_app.menu.call(page[0])
 		await process_frame
 		_check(_app.menu.visible and _texts(_app.menu).contains(page[1]), "Seite %s zeigt „%s“" % [page[0], page[1]])
+		if page[0] == "show_free":
+			await process_frame
+			var starts: Array = _app.menu._center.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Losfahren")
+			_check(starts.size() == 1 and root.get_visible_rect().encloses(starts[0].get_global_rect()), "„Losfahren“ ist ohne Rollen erreichbar")
 
 	_check(await _start(_app.menu.free_session(_want[0])), "Die Fahrt beginnt, wenn die Kacheln geladen sind")
 	_check(_app.systems.map.is_ready() and _app._world.get_child_count() > 20, "Stadt und Fahrzeug stehen in der Szene")

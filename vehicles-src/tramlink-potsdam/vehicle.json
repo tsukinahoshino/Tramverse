@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.1.0",
+ "format_version": "1.5.0",
  "id": "vh-tramlink-potsdam",
  "type_name": "Stadler Tramlink Potsdam (Platzhalter)",
  "manufacturer": "Stadler Rail",
@@ -53,6 +53,34 @@
  "max_speed_kmh": {
   "value": 70,
   "meta": "mt-tlp-datenblatt"
+ },
+ "operation": {
+  "deadman": "lever",
+  "doors": "request",
+  "failures": [
+   "door-jam",
+   "door-sensor",
+   "sand-empty",
+   "headlight-out",
+   "indicator-out",
+   "bell-out",
+   "wiper-out",
+   "battery-weak",
+   "motor-out",
+   "brake-weak",
+   "flat-wheel",
+   "pantograph-worn",
+   "deadman-out",
+   "converter-out"
+  ],
+  "fleet_numbers": {
+   "value": [
+    441,
+    442
+   ],
+   "meta": "mt-tlp-wagenpark"
+  },
+  "meta": "mt-tlp-angenommen"
  },
  "bodies": [
   {

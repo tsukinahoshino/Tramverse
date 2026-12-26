@@ -93,6 +93,9 @@
  },
  "vehicles": [
   "tramlink-potsdam",
+  "combino-potsdam",
+  "variobahn-potsdam",
+  "kt4dm-potsdam",
   "atw-potsdam-303",
   "atw-potsdam-400"
  ],

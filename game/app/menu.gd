@@ -47,6 +47,7 @@ var _center := MarginContainer.new()
 var _paused := false
 var _inner := false
 var _free_course := 0
+var _car := ""       # Kennung des gewählten Wagens
 var _work_car := 0
 var _work_task := &""
 var _tt_day := ""
@@ -211,6 +212,17 @@ func _change(action: Callable) -> void:
 ## Bedingungen einer Fahrt. daytime und traffic schalten die passenden Felder ein.
 func _conditions(daytime: bool, traffic: bool, switches: bool, weather := true) -> Array:
 	var out := []
+	if switches and shifts.pool.size() > 1:
+		var picker := OptionButton.new()
+		picker.name = "Wagenwahl"
+		picker.add_theme_font_size_override("font_size", 18)
+		picker.add_item("Wie eingeteilt")
+		for i in shifts.pool.size():
+			picker.add_item(shifts.pool[i][1])
+			if shifts.pool[i][0] == _car:
+				picker.select(i + 1)
+		picker.item_selected.connect(func(i: int) -> void: _car = shifts.pool[i - 1][0] if i > 0 else "")
+		out += [_heading("Wagen"), picker]
 	if weather:
 		out += [_heading("Wetter"), TvLook.choice(WEATHER_NAMES, TvSettings.WEATHERS.find(settings.weather), func(i: int) -> void: _change(func() -> void: settings.weather = TvSettings.WEATHERS[i]), 3)]
 	if daytime:
@@ -226,11 +238,16 @@ func _conditions(daytime: bool, traffic: bool, switches: bool, weather := true) 
 # --- Sitzungen ---------------------------------------------------------------------------------------------------------
 
 func free_session(course: String, mode := &"free") -> Dictionary:
-	return {"mode": mode, "course": course, "date": day, "second": start_second()}
+	return {"mode": mode, "course": course, "date": day, "second": start_second(), "vehicle": _own_car()}
+
+
+## Gewählter Wagen, leer für den, den die Simulation einteilt.
+func _own_car() -> String:
+	return _car if shifts.pool.any(func(entry: Array) -> bool: return entry[0] == _car) else ""
 
 
 func trip_session(trip: TvTrip, date: String, mode := &"timetable") -> Dictionary:
-	return {"mode": mode, "course": String(trip.course_id), "trip": trip.trip_id, "date": date, "second": maxi(0, trip.start_s - 60)}
+	return {"mode": mode, "course": String(trip.course_id), "trip": trip.trip_id, "date": date, "second": maxi(0, trip.start_s - 60), "vehicle": _own_car() if mode == &"timetable" else ""}
 
 
 ## Leer, wenn am Bezugstag keine passende Fahrt fährt.

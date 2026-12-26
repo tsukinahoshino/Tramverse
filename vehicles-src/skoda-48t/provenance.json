@@ -57,9 +57,33 @@
    "source_date": null,
    "retrieved_on": "2026-12-25",
    "crs": null
+  },
+  {
+   "id": "src-traminfo-brandenburg",
+   "kind": "web",
+   "title": "Wagenpark Brandenburg an der Havel",
+   "publisher": "tram-info.de",
+   "reference": "https://www.tram-info.de/wagenp/brandenburg.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
   }
  ],
  "metas": [
+  {
+   "id": "mt-48t-wagenpark",
+   "source_ids": [
+    "src-traminfo-brandenburg"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "ForCity Plus in Brandenburg an der Havel: vier Wagen in Betrieb, Nummern 110 bis 113, weitere bestellt, Stand 9. Dezember 2026."
+  },
   {
    "id": "mt-48t-hersteller",
    "source_ids": [

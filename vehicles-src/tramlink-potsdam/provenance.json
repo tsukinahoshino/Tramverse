@@ -46,9 +46,33 @@
    "source_date": "2025-03-24",
    "retrieved_on": "2026-12-26",
    "crs": null
+  },
+  {
+   "id": "src-traminfo-potsdam",
+   "kind": "web",
+   "title": "Wagenpark Potsdam",
+   "publisher": "tram-info.de",
+   "reference": "https://www.tram-info.de/wagenp/potsdam.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
   }
  ],
  "metas": [
+  {
+   "id": "mt-tlp-wagenpark",
+   "source_ids": [
+    "src-traminfo-potsdam"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Tramlink in Potsdam: zwei Wagen in Betrieb, Nummern 441 und 442, weitere bestellt, Stand 13. Dezember 2026."
+  },
   {
    "id": "mt-tlp-datenblatt",
    "source_ids": [

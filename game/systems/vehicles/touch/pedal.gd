@@ -43,7 +43,7 @@ func _draw() -> void:
 	var well := Rect2(size.x * 0.14, size.y * 0.10, size.x * 0.72, size.y * 0.78)
 	draw_rect(well, Color(0, 0, 0, 0.35))
 	draw_rect(Rect2(well.position.x, well.end.y - well.size.y * value, well.size.x, well.size.y * value), Color(color, 0.55))
-	var plate_box := Rect2(well.position.x, well.end.y - well.size.y * value - size.y * 0.09, well.size.x, size.y * 0.18)
+	var plate_box := Rect2(well.position.x, well.end.y - (well.size.y - size.y * 0.14) * value - size.y * 0.18, well.size.x, size.y * 0.18)
 	plate(plate_box, Color("3b3843") if finger == -1 else Color("55505f"), color if value > 0.0 else Color(1, 1, 1, 0.5), size.x * 0.08, 3.0)
 	for i in 3:
 		var y := plate_box.position.y + plate_box.size.y * (0.3 + 0.2 * i)

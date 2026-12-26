@@ -59,6 +59,8 @@ var line_voltage := 0.0
 var line_current := 0.0
 var doors: Doors
 var faults := Faults.new()
+## Bauart, bei der der Fahrer alle Türen zugleich öffnet.
+var _central := false
 var rules := TvOperationRules.new()
 var doors_released: bool:
 	get: return doors.released
@@ -115,6 +117,7 @@ func _init(profile: Dictionary, nominal_voltage_v: float) -> void:
 	for key: String in DEFAULTS:
 		var given: Variant = profile.get("brake_control", {}).get(key, {}).get("value")
 		_limits[key] = given if given != null else DEFAULTS[key]
+	_central = profile.get("operation", {}).get("doors") == "central"
 	_effort = _curve(profile.traction.effort)
 	for brake: Dictionary in profile.brakes:
 		_curves[brake.kind] = _curve(brake.effort)
@@ -190,7 +193,7 @@ func doors_locked() -> bool:
 
 func set_rules(next: TvOperationRules) -> void:
 	rules = next
-	doors.single = next.single_doors
+	doors.single = next.single_doors and not _central
 
 
 func set_faults(list: Array[TvFault]) -> void:

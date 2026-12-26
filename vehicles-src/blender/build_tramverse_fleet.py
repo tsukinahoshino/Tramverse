@@ -1335,7 +1335,7 @@ KT4DM = dict(
                lambda x, u, z: abs(x) < 0.73 and u < 0.5 and 0.80 < z < 1.42)])
 
 # --- Gruppe 5: Arbeitstriebwagen -----------------------------------------------
-# Belegt sind Bauart, Baujahr, Farbe und Aufgabe (Wagenparklisten, siehe tools/work_vehicles.py) sowie die Hauptmaße der
+# Belegt sind Bauart, Baujahr, Farbe und Aufgabe (Wagenparklisten, siehe tools/vehicle_profiles.py) sowie die Hauptmaße der
 # Bauarten. Kopfformen, Fensterteilung, Zubehör und Farbgrenzen sind Annahmen.
 KOPF_T57 = Kopf(0.62, [(0.40, 0.06), (0.95, 0.0), (1.38, 0.0), (2.50, 0.10)], (1.38, 2.28), dach=0.42, s_front=0.62,
                 ecken=[(0.94, 0.42), (0.86, 0.74), (0.76, 0.92), (0.62, 1.0), (0.273, 1.0)], wischer=1,
@@ -1427,6 +1427,7 @@ FUHRPARK = {
     "Erfurt_Stadler_Tramlink": TRAMLINK,
     "Potsdam_Stadler_Tramlink": TRAMLINK_POTSDAM,
     "BRB_Tatra_KTNF6": KTNF6,
+    "Potsdam_Tatra_KT4DM_Solo": dict(KT4DM, nummern=("161",)),
     "Potsdam_Tatra_KT4DM_Doppeltraktion": dict(KT4DM, wagen=2),
     **ATW,
 }

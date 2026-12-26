@@ -70,11 +70,19 @@ var _known_faults := {}
 var _deadman := &""
 var _help_s := -1.0
 var _departures: Dictionary[StringName, Array] = {}
+## Fahrgastwagen für Kurse ohne Fahrzeugangabe, jede Bauart so oft, wie sie Wagen hat. Arbeitswagen fährt nur, wer sie wählt.
+var _fleet: Array[StringName] = []
 var _report := {}
 
 
 func setup(city: TvCityPackage, track: TvTrackApi, signals: TvSignalApi, vehicles: TvVehicleApi, timetable: TvTimetableApi) -> Error:
 	_city = city
+	_fleet.clear()
+	for id in city.vehicle_ids():
+		var profile := city.vehicle(id)
+		if not profile.has("work"):
+			for i in maxi(profile.get("operation", {}).get("fleet_numbers", {}).get("value", []).size(), 1):
+				_fleet.append(StringName(id))
 	_track = track
 	_signals = signals
 	_vehicles = vehicles
@@ -544,13 +552,9 @@ func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: boo
 		for row in _city.rows("SELECT vehicle_id FROM course_vehicle WHERE course_id = ? ORDER BY seq LIMIT 1", [course_id]):
 			vehicle = row.vehicle_id
 	if vehicle == &"":
-		# Ohne Angabe im Kurs das erste Fahrzeug für Fahrgäste. Arbeitswagen fährt nur, wer sie wählt.
-		for id in _city.vehicle_ids():
-			if not _city.vehicle(id).has("work"):
-				vehicle = id
-				break
-		if vehicle == &"":
+		if _fleet.is_empty():
 			return null
+		vehicle = _fleet[String(course_id).hash() % _fleet.size()]
 	var handle := _vehicles.spawn(vehicle, course_id, TvTrackPosition.new(segment, platform.stop_at_m, forward))
 	if handle < 0:
 		return null
@@ -561,6 +565,7 @@ func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: boo
 	run.ai = ai
 	var profile := _city.vehicle(vehicle)
 	if profile.has("capacity") and profile.capacity != null:
+		run.central = profile.get("operation", {}).get("doors") == "central"
 		run.capacity = int(profile.capacity.seated.value) + int(profile.capacity.standing.value)
 	var width := 0.0
 	for door: Dictionary in profile.get("doors", []):
@@ -672,7 +677,7 @@ func take_control(course_id: StringName, vehicle_id := &"") -> int:
 			return -1
 	run.ai = false
 	run.broken_until = -1.0
-	run.single = _rules.single_doors
+	run.single = _rules.single_doors and not run.central
 	_vehicles.set_rules(run.handle, _rules)
 	_known_faults.clear()
 	_player_course = course_id
@@ -762,7 +767,7 @@ func set_rules(rules: TvOperationRules) -> void:
 	_rules = rules
 	var run: Run = _runs.get(_player_course)
 	if run != null:
-		run.single = rules.single_doors
+		run.single = rules.single_doors and not run.central
 		_vehicles.set_rules(run.handle, rules)
 
 

@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.1.0",
+ "format_version": "1.5.0",
  "id": "vh-skoda-48t",
  "type_name": "Škoda ForCity Plus 48T (Platzhalter)",
  "manufacturer": "Škoda Group",
@@ -53,6 +53,36 @@
  "max_speed_kmh": {
   "value": 80,
   "meta": "mt-48t-hersteller"
+ },
+ "operation": {
+  "deadman": "lever",
+  "doors": "request",
+  "failures": [
+   "door-jam",
+   "door-sensor",
+   "sand-empty",
+   "headlight-out",
+   "indicator-out",
+   "bell-out",
+   "wiper-out",
+   "battery-weak",
+   "motor-out",
+   "brake-weak",
+   "flat-wheel",
+   "pantograph-worn",
+   "deadman-out",
+   "converter-out"
+  ],
+  "fleet_numbers": {
+   "value": [
+    110,
+    111,
+    112,
+    113
+   ],
+   "meta": "mt-48t-wagenpark"
+  },
+  "meta": "mt-48t-angenommen"
  },
  "bodies": [
   {

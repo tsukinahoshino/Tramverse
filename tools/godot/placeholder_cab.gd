@@ -14,7 +14,7 @@ const RIM := Color("47494e")
 const SCREEN := Color("0a0d10")
 const CONSOLE := Color("2b2c30")
 const COLORS := {"emergency-brake": Color("c22f36"), "bell": Color("d9a93c"), "sanding": Color("8a8f98"), "doors-release": Color("3f9a63"), "doors-close": Color("c98b34"),
-	"hazard": Color("c4423d"), "parking-brake": Color("b0486a")}
+	"hazard": Color("c4423d"), "drive": Color("3f9a63"), "brake": Color("c98b34"), "deadman": Color("5f636b"), "battery": Color("d9a93c"), "cab-key": Color("c9ccd1"), "parking-brake": Color("b0486a")}
 
 var _material: Callable
 var _attach: Callable
@@ -72,19 +72,22 @@ func build(cab: Dictionary, material: Callable, attach: Callable) -> Node3D:
 			"left":
 				at = Vector3(-0.42 - 0.13 * (i % 3), 0, 0.88 - 0.13 * floorf(i / 3.0))
 			"bottom":
-				at = Vector3(-0.33 + 0.085 * i, 0, 0.90)
+				at = Vector3(-0.33 + 0.085 * (i % 8), 0, 0.90 - 0.075 * floorf(i / 8.0))
 			_:
 				at = Vector3(-0.10 + 0.10 * i, 0, 0.74)
 		at.y = top + 0.04 - (at.z - 0.42) / 0.56 * 0.09
+		if control.function in ["drive", "brake", "deadman"] and control.element == "pedal":      # Fußpedale auf dem Boden
+			at = Vector3({"brake": -0.02, "drive": 0.18, "deadman": -0.24}[control.function], FLOOR_Y + 0.04, 0.92)
 		_control(root, control, at)
 	var lamps := 0
+	var across := 4 if cab.instruments.filter(func(item: Dictionary) -> bool: return item.element == "lamp").size() <= 8 else 5
 	var rows := 0
 	for item: Dictionary in cab.instruments:
 		var place := Vector3.ZERO
 		if item.element == "needle":
 			place = Vector3(0, 0.134, 0.02)
 		elif item.element == "lamp":
-			place = Vector3(-0.42 + 0.052 * (lamps % 4), 0.165 - 0.055 * floorf(lamps / 4.0), 0.02)
+			place = Vector3(-0.42 + 0.052 * (lamps % 4) if across == 4 else -0.438 + 0.048 * (lamps % 5), 0.165 - 0.055 * floorf(float(lamps) / across), 0.02)
 			lamps += 1
 		else:
 			var free := Vector2(0.31, 0.083 - 0.034 * rows)
@@ -152,7 +155,7 @@ func _instrument(root: Node3D, item: Dictionary, at: Vector3, tilt: Basis) -> vo
 			_attach.call(root, item.node, _node(needle, at, tilt))
 		"lamp":
 			var lamp := MeshKit.new()
-			var glow := {"doors-closed": "licht-gruen", "wheel-slip": "licht-gelb", "sanding": "licht-gelb", "indicator": "licht-gelb"}
+			var glow := {"doors-closed": "licht-gruen", "battery": "licht-gruen", "fault": "licht-gelb", "wheel-slip": "licht-gelb", "sanding": "licht-gelb", "indicator": "licht-gelb"}
 			lamp.box(glow.get(item.function, "licht-rot"), Vector3.ZERO, Vector3(0.040, 0.030, 0.008), Color.WHITE)
 			var part := _node(lamp, at, tilt)
 			part.visible = false

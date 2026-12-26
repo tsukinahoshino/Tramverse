@@ -21,6 +21,8 @@ var handle := -1
 var ai := true
 var length_m := 0.0
 var capacity := 0
+## Der Fahrer öffnet bei dieser Bauart alle Türen zugleich.
+var central := false
 ## Fahrgäste, die pro Sekunde durch alle Türen passen.
 var doors_per_s := 1.0
 var on_board := 0
@@ -342,7 +344,7 @@ func hold_distance(now: TvVehicleState) -> float:
 func save() -> Dictionary:
 	return {"ai": ai, "handle": handle, "on_board": on_board, "last": last_stop, "trip": trip_id, "exchange": exchange, "alighting": alighting, "limit": limit,
 		"rise": limit_rise_at if limit_rise_at < INF else -1.0, "target": target, "at": target_at, "served": served, "arrived": arrived,
-		"held": held.duplicate(), "asked": asked.duplicate(), "phase": phase, "dwell": dwell, "still": still, "length": length_m, "capacity": capacity, "doors": doors_per_s, "single": single, "widths": Array(widths), "broken": broken_until, "clearing": clearing,
+		"held": held.duplicate(), "asked": asked.duplicate(), "phase": phase, "dwell": dwell, "still": still, "length": length_m, "capacity": capacity, "doors": doors_per_s, "single": single, "central": central, "widths": Array(widths), "broken": broken_until, "clearing": clearing,
 		"hold": hold_at if hold_at < INF else -1.0, "reason": hold_reason, "element": hold_id, "signal": signal_hold_at if signal_hold_at < INF else -1.0, "gap": gap_at if gap_at < INF else -1.0}
 
 
@@ -374,6 +376,7 @@ func restore(state: Dictionary) -> void:
 	doors_per_s = state.doors
 	single = state.get("single", false)
 	widths = PackedFloat64Array(state.get("widths", []))
+	central = state.get("central", false)
 	broken_until = state.get("broken", -1.0)
 	clearing = state.get("clearing", false)
 	hold_at = state.hold if state.hold >= 0.0 else INF

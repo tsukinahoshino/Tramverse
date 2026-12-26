@@ -274,13 +274,13 @@ func _seven_parts(profile: Dictionary) -> void:
 			_check(way <= ONE_FAILED_M[kmh], "Tramlink ohne %s aus %d km/h: %.1f m, erlaubt %.0f m" % [kind, kmh, way, ONE_FAILED_M[kmh]])
 
 
-## Alle Arbeitswagen aus vehicles-src: durch das Testfeld geschoben, Gelenke geschlossen, Bremswege wie bei den übrigen Fahrzeugen.
+## Alle Wagen aus vehicles-src: durch das Testfeld geschoben, Gelenke geschlossen, Bremswege wie bei den übrigen Fahrzeugen.
 func _work_cars() -> void:
 	var folder := ProjectSettings.globalize_path("res://").path_join("../vehicles-src")
 	var sides := {}
 	var seen := 0
 	for name in DirAccess.get_directories_at(folder) if DirAccess.dir_exists_absolute(folder) else PackedStringArray():
-		if not name.begins_with("atw-"):
+		if not FileAccess.file_exists(folder.path_join(name).path_join("vehicle.json")):
 			continue
 		var profile: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join(name).path_join("vehicle.json")))
 		seen += 1
@@ -305,7 +305,7 @@ func _work_cars() -> void:
 			if kmh <= profile.max_speed_kmh.value:
 				var way := _stop_distance(profile, kmh, &"dry")
 				_check(way <= EMERGENCY_M[kmh], "%s: Gefahrbremsung aus %d km/h: %.1f m, erlaubt %.0f m" % [name, kmh, way, EMERGENCY_M[kmh]])
-	print("%d Arbeitswagen geprüft" % seen)
+	print("%d Wagen geprüft" % seen)
 
 
 # --- Fahrdynamik ----------------------------------------------------------------
@@ -663,7 +663,7 @@ func _ring(course: StringName) -> void:
 		if kind in [&"stop_arrival", &"stop_departure", &"stop_missed", &"track_end", &"switch_damaged"]:
 			calls.append([kind, data.get("name", ""), data.get("offset_m", 0.0)]))
 	systems.simulation.set_auto_switches(true)
-	var handle := systems.simulation.take_control(course)
+	var handle := systems.simulation.take_control(course, &"vh-skoda-48t")
 	_check(handle >= 0, "%s: Fahrzeug steht am ersten Halt" % course)
 	var command := TvDriveCommand.new()
 	systems.simulation.player_command(command)

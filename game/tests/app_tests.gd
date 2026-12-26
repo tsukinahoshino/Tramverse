@@ -125,8 +125,9 @@ func _run() -> void:
 	_check(_app.view == &"cab" and _app._cab.is_inside_tree(), "Die Kamera sitzt im Fahrerstand")
 	_check(_state().speed_mps == 0.0 and _app._current.guidance.at_stop, "Das Fahrzeug steht am Halteplatz")
 
-	# Hebel nach oben, dabei mit dem zweiten Finger klingeln.
-	var lever := _middle("fahrbremshebel")
+	# Hebel nach oben oder Fahrpedal treten, dabei mit dem zweiten Finger klingeln.
+	var pedals: bool = _app._cab._root.find_child("fahrpedal", true, false) != null
+	var lever := _middle("fahrpedal" if pedals else "fahrbremshebel")
 	_touch(0, lever, true)
 	_drag(0, lever, lever - Vector2(0, 140))
 	_touch(1, _middle("glocke"), true)
@@ -154,10 +155,16 @@ func _run() -> void:
 		_touch(2, at, false)
 		_check(await _wait(func() -> bool: return _app._current.switch_sides[view.switch_id] == before, 2.0), "und wieder zurück")
 
-	# Hebel nach unten bis zum Stand.
-	_drag(0, lever - Vector2(0, 140), lever + Vector2(0, 170))
+	# Hebel nach unten oder Bremspedal bis zum Stand.
+	if pedals:
+		_touch(0, lever - Vector2(0, 140), false)
+		lever = _middle("bremspedal")
+		_touch(0, lever, true)
+		_drag(0, lever, lever - Vector2(0, 60))
+	else:
+		_drag(0, lever - Vector2(0, 140), lever + Vector2(0, 170))
 	_check(await _wait(func() -> bool: return _state().speed_mps == 0.0, 12.0), "Nach unten ziehen bremst bis zum Stand")
-	_touch(0, lever + Vector2(0, 170), false)
+	_touch(0, lever + Vector2(0, -60 if pedals else 170), false)
 	_check(_state().stop_brake, "Im Stand hält die Haltestellenbremse")
 
 	for i in 4:

@@ -1,6 +1,6 @@
 {
  "format": "tramverse.cab",
- "format_version": "1.1.0",
+ "format_version": "1.5.0",
  "id": "cb-skoda-48t-a",
  "vehicle_id": "vh-skoda-48t",
  "scene": "vehicles/vh-skoda-48t/cab.scn",
@@ -622,6 +622,171 @@
     "press": "Right"
    },
    "meta": "mt-48t-angenommen"
+  },
+  {
+   "id": "totmann",
+   "function": "deadman",
+   "element": "pedal",
+   "node": "Pult/totmann",
+   "motion": {
+    "kind": "rotate",
+    "axis": "x",
+    "min": 0,
+    "max": -12
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "hold_button",
+    "zone": "left",
+    "order": 4
+   },
+   "keys": {
+    "press": "Q"
+   },
+   "meta": "mt-48t-angenommen"
+  },
+  {
+   "id": "batterie",
+   "function": "battery",
+   "element": "switch",
+   "node": "Pult/batterie",
+   "motion": {
+    "kind": "rotate",
+    "axis": "x",
+    "min": -20,
+    "max": 20
+   },
+   "positions": [],
+   "returns_to": null,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "bottom",
+    "order": 8
+   },
+   "keys": {
+    "press": "B"
+   },
+   "meta": "mt-48t-angenommen"
+  },
+  {
+   "id": "schluessel",
+   "function": "cab-key",
+   "element": "rotary",
+   "node": "Pult/schluessel",
+   "motion": {
+    "kind": "rotate",
+    "axis": "y",
+    "min": 0,
+    "max": 80
+   },
+   "positions": [],
+   "returns_to": null,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "bottom",
+    "order": 9
+   },
+   "keys": {
+    "press": "J"
+   },
+   "meta": "mt-48t-angenommen"
+  },
+  {
+   "id": "tuer-vorn",
+   "function": "door-front",
+   "element": "button",
+   "node": "Pult/tuer-vorn",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "button",
+    "zone": "bottom",
+    "order": 10
+   },
+   "keys": {
+    "press": "V"
+   },
+   "meta": "mt-48t-angenommen"
+  },
+  {
+   "id": "innenlicht",
+   "function": "interior-light",
+   "element": "switch",
+   "node": "Pult/innenlicht",
+   "motion": {
+    "kind": "rotate",
+    "axis": "x",
+    "min": -20,
+    "max": 20
+   },
+   "positions": [],
+   "returns_to": null,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "bottom",
+    "order": 11
+   },
+   "keys": {
+    "press": "O"
+   },
+   "meta": "mt-48t-angenommen"
   }
  ],
  "instruments": [
@@ -759,6 +924,33 @@
    "function": "time",
    "element": "digital",
    "node": "Pult/uhr",
+   "range": null,
+   "unit": null,
+   "meta": "mt-48t-angenommen"
+  },
+  {
+   "id": "m-totmann",
+   "function": "deadman",
+   "element": "lamp",
+   "node": "Pult/m-totmann",
+   "range": null,
+   "unit": null,
+   "meta": "mt-48t-angenommen"
+  },
+  {
+   "id": "m-batterie",
+   "function": "battery",
+   "element": "digital",
+   "node": "Pult/m-batterie",
+   "range": null,
+   "unit": "V",
+   "meta": "mt-48t-angenommen"
+  },
+  {
+   "id": "m-stoerung",
+   "function": "fault",
+   "element": "lamp",
+   "node": "Pult/m-stoerung",
    "range": null,
    "unit": null,
    "meta": "mt-48t-angenommen"

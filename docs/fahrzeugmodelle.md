@@ -38,7 +38,7 @@ Der zweite Kopierschritt ersetzt den Import, solange sich nur das Modell ändert
 
 Für die Tramlink gilt dasselbe mit `Potsdam_Stadler_Tramlink.glb`, `vehicles-src/tramlink-potsdam` und `packages-src/potsdam-current/geometry/vehicles/vh-tramlink-potsdam`.
 
-Für die Arbeitstriebwagen schreibt `tools/work_vehicles.py <Exportordner>` Modell, Profil, Fahrerstand und Nachweise in einem Zug.
+Für die Arbeitstriebwagen schreibt `tools/vehicle_profiles.py <Exportordner>` Modell, Profil, Fahrerstand und Nachweise in einem Zug.
 
 Das Skript baut 24 Fahrzeuge, mit `TRAMVERSE_NUR=<Namensanfang>` nur einen Teil. Neben jeder GLB-Datei liegt `<Name>_config.txt` mit allen Lagen ab Fahrzeugspitze, daraus lassen sich `bodies`, `bogies`, `doors` und `pantographs` eines neuen Profils füllen.
 

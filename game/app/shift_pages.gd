@@ -86,7 +86,7 @@ func show_plan() -> void:
 	var last := _trip(shift.trip_ids[-1])
 	list.append(TvLook.label("Ablösung um %s: %s" % [clock(last.end_s), last.names[-1]], 18))
 	var fresh := shift.index == 0
-	var info: Array = [TvLook.label("%s, Wagen %d" % [shift.vehicle_name, shift.car_number], 21), _menu._note("Zufällig zugeteilt. Die Wagennummer ist eine Spielnummer.")]
+	var info: Array = [TvLook.label("%s, Wagen %d" % [shift.vehicle_name, shift.car_number], 21), _menu._note("Zufällig zugeteilt. Die Wagennummer %s." % ("steht in der Wagenparkliste" if shift.real_number else "ist eine Spielnummer"))]
 	if shift.sick > 0:
 		info.append(TvLook.label("%d %s heute krankgemeldet. %s" % [shift.sick, "Person ist" if shift.sick == 1 else "Personen sind", "Es fallen %d Fahrten aus, an den Halten warten mehr Leute." % shift.cancelled.size() if not shift.cancelled.is_empty() else "Alle Fahrten sind trotzdem besetzt."], 18))
 	else:

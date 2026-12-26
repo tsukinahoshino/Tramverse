@@ -81,7 +81,7 @@ Der Mobile-Renderer, den Android nimmt, kann weder SSAO noch SSIL. Asphalt, Kopf
 - **Gäste:** Für Cottbus und Frankfurt (Oder) gibt es noch kein Gleisnetz im Spiel. Ihre Wagen passen zur Spurweite 1000 mm und fahren deshalb in Brandenburg. Menü und Fahrt sagen, dass sie dort nie fuhren. In stabilen Paketen verbietet Regel V7 Gäste.
 - **Spielregel:** Tempobereiche, Länge der Aufträge und Wirkung der Geräte. Betriebliche Vorgaben sind nicht belegt.
 
-Neu erzeugen: Modelle mit `vehicles-src/blender/build_tramverse_fleet.py` (`TRAMVERSE_NUR=ATW` baut nur diese), danach `python tools/work_vehicles.py <Exportordner>` und den Import beider Städte.
+Neu erzeugen: Modelle mit `vehicles-src/blender/build_tramverse_fleet.py` (`TRAMVERSE_NUR=ATW` baut nur diese), danach `python tools/vehicle_profiles.py <Exportordner>` und den Import beider Städte.
 
 ## Stadtpakete
 

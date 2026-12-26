@@ -17,8 +17,9 @@ from tramverse import package  # noqa: E402
 from tramverse.geoimport import run as importer  # noqa: E402
 
 LIBRARY = ROOT / "vehicles-src"
-VEHICLES = {"skoda-48t": "vh-skoda-48t", "tramlink-potsdam": "vh-tramlink-potsdam"}
-CITIES = {"brandenburg-havel-current": "skoda-48t", "potsdam-current": "tramlink-potsdam"}
+CITIES = {"brandenburg-havel-current": ["skoda-48t", "mgt6d-brandenburg", "ktnf6-brandenburg"],
+          "potsdam-current": ["tramlink-potsdam", "combino-potsdam", "variobahn-potsdam", "kt4dm-potsdam"]}
+VEHICLES = {name: f"vh-{name}" for names in CITIES.values() for name in names}
 both = pytest.mark.parametrize("name", VEHICLES)
 needs_godot = pytest.mark.skipif(not os.environ.get("GODOT"), reason="GODOT nicht gesetzt")
 
@@ -35,9 +36,8 @@ def test_import_takes_the_model(tmp_path, name):
     assert (tmp_path / place(name)).read_bytes() == (LIBRARY / name / "model.glb").read_bytes()
 
 
-@pytest.mark.parametrize("city", CITIES)
-def test_city_package_has_the_model_of_the_library(city):
-    name = CITIES[city]
+@pytest.mark.parametrize("city, name", [(city, name) for city, names in CITIES.items() for name in names])
+def test_city_package_has_the_model_of_the_library(city, name):
     copy = ROOT / "packages-src" / city / place(name)
     assert copy.read_bytes() == (LIBRARY / name / "model.glb").read_bytes(), "Modell geändert? Neu importieren, siehe docs/fahrzeugmodelle.md"
 

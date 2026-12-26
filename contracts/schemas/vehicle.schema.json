@@ -58,6 +58,10 @@
         "deadman": { "enum": [ "lever", "pedal", "button", "unknown" ], "description": "Womit die Sicherheitsfahrschaltung gehalten wird." },
         "doors": { "enum": [ "request", "central" ], "description": "request: Fahrgäste öffnen freigegebene Türen einzeln. central: Der Fahrer öffnet alle zugleich." },
         "failures": { "type": "array", "uniqueItems": true, "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" }, "description": "Störungen aus contracts/catalogs/faults.json, die zu dieser Bauart passen." },
+        "fleet_numbers": {
+          "type": "object", "required": [ "value", "meta" ], "additionalProperties": false, "description": "Wagennummern dieser Bauart im Linienverkehr. Ihre Zahl gewichtet die zufällige Zuteilung.",
+          "properties": { "value": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "integer", "minimum": 1 } }, "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } }
+        },
         "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
       }
     },

@@ -1,0 +1,101 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "potsdam-current",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-traminfo-potsdam",
+   "kind": "web",
+   "title": "Wagenpark Potsdam",
+   "publisher": "tram-info.de",
+   "reference": "https://www.tram-info.de/wagenp/potsdam.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-combino",
+   "kind": "web",
+   "title": "Siemens Combino",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Siemens_Combino",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-combinopotsdam-wagenpark",
+   "source_ids": [
+    "src-traminfo-potsdam"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Siemens Combino, Potsdam: Wagen 401 bis 408, Stand 13. Dezember 2026. Die Wagen 409 bis 416 sind verlängert und fehlen im Spiel."
+  },
+  {
+   "id": "mt-combinopotsdam-bauart",
+   "source_ids": [
+    "src-wiki-combino"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Potsdamer Combino in der kurzen Ausführung: fünf Wagenteile, 30,5 m, gebaut 1998 bis 1999, acht Wagen nicht verlängert."
+  },
+  {
+   "id": "mt-combinopotsdam-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Dazu Leermasse, Leistung, Höchstgeschwindigkeit, Plätze, Höhe und die genaue Länge von 30,52 m."
+  },
+  {
+   "id": "mt-combinopotsdam-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

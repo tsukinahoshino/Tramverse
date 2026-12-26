@@ -47,8 +47,9 @@ var vehicle := &""
 var vehicle_name := ""
 ## Alle Fahrgastwagen, aus denen zugeteilt wird, als [Kennung, Name].
 var pool: Array = []
-## Nummer am Wagen, eine Spielnummer.
+## Nummer am Wagen. Steht keine im Profil, ist sie eine Spielnummer.
 var car_number := 0
+var real_number := false
 var faults: Array[TvFault] = []
 var damage := 0.0
 ## Vom Spieler gemeldete Störungen: Kennung -> gemeldet in der Halle, unterwegs oder bei der Übergabe.
@@ -125,10 +126,18 @@ func _assign(other_than := &"") -> void:
 	var from := pool.filter(func(entry: Array) -> bool: return entry[0] != other_than)
 	if from.is_empty():
 		from = pool
-	var pick: Array = from[_rng.randi_range(0, from.size() - 1)]
+	# Jede bekannte Wagennummer ist ein Los. Bauarten ohne Nummern im Profil bekommen vier.
+	var lots := []
+	for entry: Array in from:
+		var numbers: Array = entry[2].get("numbers", []) if entry.size() > 2 else []
+		for n in 4 if numbers.is_empty() else numbers.size():
+			lots.append([entry, 0 if numbers.is_empty() else numbers[n]])
+	var lot: Array = lots[_rng.randi_range(0, lots.size() - 1)]
+	var pick: Array = lot[0]
 	vehicle = StringName(pick[0])
 	vehicle_name = pick[1]
-	car_number = _rng.randi_range(1, 40)
+	real_number = lot[1] > 0
+	car_number = lot[1] if real_number else _rng.randi_range(1, 40)
 	damage = 0.0
 	reported.clear()
 	missed.clear()
@@ -176,7 +185,8 @@ static func parts_of(profile: Dictionary) -> Dictionary:
 		kinds = TvFault.CATALOG.keys()
 	if driven.size() < 2:      # ohne zweites Triebdrehgestell bliebe der Wagen einfach stehen
 		kinds = kinds.filter(func(id: StringName) -> bool: return id != &"motor-out")
-	return {"doors": profile.doors.size(), "driven": driven if not driven.is_empty() else [0], "faults": kinds}
+	var numbers: Array = profile.get("operation", {}).get("fleet_numbers", {}).get("value", [])
+	return {"doors": profile.doors.size(), "driven": driven if not driven.is_empty() else [0], "faults": kinds, "numbers": numbers.map(func(n: Variant) -> int: return int(n))}
 
 
 ## Kolleg:innen melden sich krank: Fahrten anderer fallen aus, eine davon kann die Zusatzfahrt werden, die Ablösung kommt später.
@@ -374,7 +384,7 @@ func result() -> Dictionary:
 
 func save() -> Dictionary:
 	return {"format": 1, "date": date, "line": line, "length": length, "trouble": trouble, "trips": trip_ids.map(func(id: StringName) -> String: return String(id)), "index": index,
-		"vehicle": vehicle, "vehicle_name": vehicle_name, "car": car_number, "faults": faults.map(func(f: TvFault) -> Dictionary: return f.save()), "damage": damage,
+		"vehicle": vehicle, "vehicle_name": vehicle_name, "car": car_number, "real": real_number, "faults": faults.map(func(f: TvFault) -> Dictionary: return f.save()), "damage": damage,
 		"reported": reported, "missed": missed, "false_alarms": false_alarms, "repaired": repaired, "clock": clock, "hall": starts_in_hall, "sick": sick,
 		"cancelled": cancelled.map(func(id: StringName) -> String: return String(id)), "relief_late": relief_late_s, "extra": extra, "extra_state": extra_state, "reports": reports,
 		"crashes": crashes, "swaps": swaps, "broken_down": broken_down, "handed_over": handed_over, "rng": str(_rng.state), "seed": str(_rng.seed)}
@@ -400,6 +410,7 @@ static func restore(state: Dictionary, timetable: TvTimetableApi, p_pool: Array)
 	out.vehicle = StringName(state.vehicle)
 	out.vehicle_name = state.vehicle_name
 	out.car_number = int(state.car)
+	out.real_number = state.get("real", false)
 	for fault: Dictionary in state.faults:
 		out.faults.append(TvFault.restore(fault))
 	out.damage = state.damage

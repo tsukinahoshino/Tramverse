@@ -1,0 +1,113 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "fahrzeugvorlage",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-traminfo-potsdam",
+   "kind": "web",
+   "title": "Wagenpark Potsdam",
+   "publisher": "tram-info.de",
+   "reference": "https://www.tram-info.de/wagenp/potsdam.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-potsdam",
+   "kind": "web",
+   "title": "Straßenbahn Potsdam",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Straßenbahn_Potsdam",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-kt4d",
+   "kind": "web",
+   "title": "Tatra KT4",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Tatra_KT4",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-kt4dmpotsdam-wagenpark",
+   "source_ids": [
+    "src-traminfo-potsdam",
+    "src-wiki-potsdam"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Tatra KT4DM, Potsdam: 18 Wagen, davon 151, 154, 254 und 255 abgestellt, Stand 13. Dezember 2026. Die Wagenparkliste nennt sie KT4DC und KT4DCG. Das Modell trägt immer die Nummer 161."
+  },
+  {
+   "id": "mt-kt4dmpotsdam-bauart",
+   "source_ids": [
+    "src-wiki-kt4d"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Bauart KT4D: Länge 18,11 m, Breite 2,20 m, Höhe 3,10 m, leer 20,3 t, vier Motoren mit zusammen 160 kW Stundenleistung. Die Potsdamer Wagen bekamen eine Choppersteuerung, neue Schwenktüren und einen erneuerten Fahrerraum. Die Quelle nennt 55 bis 65 km/h, hier der kleinere Wert."
+  },
+  {
+   "id": "mt-kt4dmpotsdam-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Dazu Plätze und Pedale statt Fahrhebel, übernommen von der Grundbauart Tatra. Im Spiel fährt der Wagen allein, in Potsdam sind Züge aus zwei Wagen üblich."
+  },
+  {
+   "id": "mt-kt4dmpotsdam-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

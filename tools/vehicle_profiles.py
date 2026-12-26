@@ -1,8 +1,8 @@
-"""Schreibt die Fahrzeugprofile der Arbeitstriebwagen nach vehicles-src/atw-<stadt>-<nummer>/.
+"""Schreibt Fahrzeugprofile, Fahrerstände und Nachweise nach vehicles-src/: Arbeitstriebwagen (CARS) und Fahrgastwagen (PASSENGER).
 
-  python tools/work_vehicles.py <Exportordner von build_tramverse_fleet.py>
+  python tools/vehicle_profiles.py <Exportordner von build_tramverse_fleet.py>
 
-Belegt sind Wagennummer, Bauart, Baujahr, Verwendung und die Hauptmaße der Bauart, siehe SOURCES und TYPES. Lagen von Türen,
+Vorhandene Ordner anderer Fahrzeuge bleiben unberührt. Belegt sind Wagennummer, Bauart, Baujahr, Verwendung und die Hauptmaße der Bauart, siehe SOURCES und TYPES. Lagen von Türen,
 Fahrwerken und Stromabnehmern stammen aus dem Modell und sind Annahmen. Kennlinien sind aus Masse und Leistung gerechnet, nicht belegt.
 """
 import json
@@ -26,6 +26,9 @@ SOURCES = {
     "wiki-t57": ("Gothawagen", "Wikipedia", "https://de.wikipedia.org/wiki/Gothawagen"),
     "wiki-kt4d": ("Tatra KT4", "Wikipedia", "https://de.wikipedia.org/wiki/Tatra_KT4"),
     "wiki-t6a2": ("Tatra T6A2", "Wikipedia", "https://de.wikipedia.org/wiki/Tatra_T6A2"),
+    "wiki-mgt6d": ("Duewag MGT6D", "Wikipedia", "https://de.wikipedia.org/wiki/Duewag_MGT6D"),
+    "wiki-combino": ("Siemens Combino", "Wikipedia", "https://de.wikipedia.org/wiki/Siemens_Combino"),
+    "wiki-variobahn": ("Variobahn", "Wikipedia", "https://de.wikipedia.org/wiki/Variobahn"),
     "bahninfo-sf60": ("Beitrag zum Windhoff SF60 der BVG", "bahninfo-forum.de", "https://bahninfo-forum.de/read.php?9%2C384426%2C384431="),
 }
 # Belegt je Bauart: Quelle, Hersteller, Leermasse, Höchstgeschwindigkeit, Leistung, Höhe. Die Namen in „offen“ sind Annahmen.
@@ -40,6 +43,46 @@ TYPES = {
                   note="Angaben zum SF60 der BVG, nicht zum Potsdamer Wagen: Länge 12,5 m, Drehzapfenabstand 6,4 m, Achsstand 1,8 m, 29,5 t, 60 km/h."),
     "Combino": dict(source="wiki-potsdam", maker="DUEWAG", mass=27000, speed=70, power=400, height=3.55, control="inverter", offen=("mass", "speed", "power", "height", "length"),
                     note="Combino-Prototyp: vier Segmente, fünf Achsen, ein Endteil mit einzelnem Radsatz, Breite 2,30 m."),
+}
+# Fahrgastwagen. powered: angetriebene Fahrwerke von vorn, wo das Modell anderes sagt. deadman: Womit der Totmann gehalten wird, angenommen.
+TYPES |= {
+    "MGT6D": dict(source="wiki-mgt6d", maker="Duewag", mass=32000, speed=70, power=420, height=3.377, control="inverter", offen=(), seated=68, standing=98, powered=(0, 2),
+                  deadman="lever", auxiliary=25, jerk=1.1,
+                  note="Bauart MGT6D in der Bochumer Ausführung, Plätze für Brandenburg: Länge 28,62 m, Breite 2,30 m, Höhe 3,377 m, leer rund 32 t, 70 km/h, 4 x 105 kW Dauerleistung, "
+                       "Drehstromantrieb, 68 Sitz- und 98 Stehplätze.",
+                  guess="welche Fahrwerke angetrieben sind (die beiden äußeren) und der Fahrerstand."),
+    "KTNF6": dict(source="wiki-kt4d", maker="ČKD Tatra, umgebaut", mass=30300, speed=55, power=200, height=3.10, control="chopper",
+                  offen=("height", "length", "power", "speed", "control", "seated", "standing", "mass", "width"), seated=55, standing=95, powered=(0, 3), deadman="pedal", auxiliary=20, jerk=1.6, service=1.3,
+                  note="Umbau des KT4D mit niederflurigem Mittelteil: rund 8 m länger und etwa 10 t schwerer als der KT4D (18,11 m, 20,3 t), Motoren mit 50 bis 54 kW statt 45 kW, 17 Sitzplätze im Mittelteil.",
+                  guess="Leermasse aus KT4D plus 10 t, Leistung aus vier Motoren mit 50 kW, Höhe und Höchstgeschwindigkeit wie beim KT4D, die übrigen Plätze und die Lage der Fahrwerke. "
+                        "Pedale statt Fahrhebel sind von der Grundbauart Tatra übernommen."),
+    "Combino5": dict(source="wiki-combino", maker="Siemens (Duewag)", mass=36000, speed=70, power=400, height=3.50, control="inverter",
+                     offen=("mass", "speed", "power", "height", "length", "seated", "standing", "control", "width"), seated=60, standing=110, deadman="lever", auxiliary=30, service=1.25,
+                     note="Potsdamer Combino in der kurzen Ausführung: fünf Wagenteile, 30,5 m, gebaut 1998 bis 1999, acht Wagen nicht verlängert.",
+                     guess="Leermasse, Leistung, Höchstgeschwindigkeit, Plätze, Höhe und die genaue Länge von 30,52 m."),
+    "Variobahn": dict(source="wiki-variobahn", maker="Stadler Pankow", mass=39000, speed=70, power=360, height=3.50, control="inverter",
+                      offen=("mass", "speed", "power", "height", "length", "seated", "standing", "control"), seated=61, standing=115, deadman="lever", auxiliary=35, jerk=1.0,
+                      note="Potsdamer Variobahn: Breite 2,30 m, Fußboden 350 mm, durchgehend niederflurig, getriebelose Radnabenmotoren, gebaut 2011 bis 2014. Die Quelle nennt 29,62 m Länge, das Modell hat 29,97 m.",
+                      guess="Länge, Leermasse, Leistung, Höchstgeschwindigkeit, Plätze und Höhe."),
+    "KT4DM": dict(source="wiki-kt4d", maker="ČKD Tatra, modernisiert", mass=20300, speed=55, power=160, height=3.10, control="chopper", offen=("seated", "standing", "speed"), seated=38, standing=61,
+                  deadman="pedal", auxiliary=15, jerk=1.6, service=1.3,
+                  note="Bauart KT4D: Länge 18,11 m, Breite 2,20 m, Höhe 3,10 m, leer 20,3 t, vier Motoren mit zusammen 160 kW Stundenleistung. Die Potsdamer Wagen bekamen eine Choppersteuerung, "
+                       "neue Schwenktüren und einen erneuerten Fahrerraum. Die Quelle nennt 55 bis 65 km/h, hier der kleinere Wert.",
+                  guess="Plätze und Pedale statt Fahrhebel, übernommen von der Grundbauart Tatra. Im Spiel fährt der Wagen allein, in Potsdam sind Züge aus zwei Wagen üblich."),
+}
+# Ordner: Daten eines Fahrgastwagens. numbers: Wagen, die laut Liste vom Dezember 2026 im Linienverkehr und nicht abgestellt sind.
+PASSENGER = {
+    "mgt6d-brandenburg": dict(model="BRB_DUEWAG_MGT6D", kind="MGT6D", name="Duewag MGT6D", home="Brandenburg an der Havel", years=None, numbers=[*range(100, 106)],
+                              sources=["traminfo-brandenburg"], note="sechs Wagen im Linienverkehr, Nummern 100 bis 105, Stand 9. Dezember 2026."),
+    "ktnf6-brandenburg": dict(model="BRB_Tatra_KTNF6", kind="KTNF6", name="Tatra KTNF6", home="Brandenburg an der Havel", years=None, numbers=[170, 176, 177, 178, 181, 182, 183, 184, 185],
+                              sources=["traminfo-brandenburg"], note="zehn Wagen im Linienverkehr, davon 172 abgestellt, Stand 9. Dezember 2026. Das Modell trägt immer die Nummer 183."),
+    "combino-potsdam": dict(model="Potsdam_Combino_5Teilig", kind="Combino5", name="Siemens Combino", home="Potsdam", years={"from": "1998", "to": "1999"}, numbers=[*range(401, 409)],
+                            sources=["traminfo-potsdam"], note="Wagen 401 bis 408, Stand 13. Dezember 2026. Die Wagen 409 bis 416 sind verlängert und fehlen im Spiel."),
+    "variobahn-potsdam": dict(model="Potsdam_Stadler_Variobahn", kind="Variobahn", name="Stadler Variobahn", home="Potsdam", years={"from": "2011", "to": "2014"}, numbers=[*range(421, 439)],
+                              sources=["traminfo-potsdam"], note="18 Wagen im Linienverkehr, Nummern 421 bis 438, Stand 13. Dezember 2026."),
+    "kt4dm-potsdam": dict(model="Potsdam_Tatra_KT4DM_Solo", kind="KT4DM", name="Tatra KT4DM", home="Potsdam", years=None, numbers=[148, 149, 152, 153, 156, 157, 159, 161, 248, 249, 251, 252, 253, 256],
+                          sources=["traminfo-potsdam", "wiki-potsdam"],
+                          note="18 Wagen, davon 151, 154, 254 und 255 abgestellt, Stand 13. Dezember 2026. Die Wagenparkliste nennt sie KT4DC und KT4DCG. Das Modell trägt immer die Nummer 161."),
 }
 # Ordner: Name der Datei, Bauart, Anzeigename, Baujahr, Heimat, Nummer, Verwendung, Aufgaben, Quellen, Anmerkung
 CARS = {
@@ -67,6 +110,38 @@ CARS = {
 }
 
 
+# Störungen, die jede Bauart treffen können. Häufigkeit und Auswahl sind Spielregel.
+FAILURES = ["door-jam", "door-sensor", "sand-empty", "headlight-out", "indicator-out", "bell-out", "wiper-out", "battery-weak", "motor-out", "brake-weak",
+            "flat-wheel", "pantograph-worn", "deadman-out", "converter-out"]
+
+
+def _desk(cab, t, meta):
+    """Fahrerstand eines Fahrgastwagens: Schalter des Aufrüstens, neue Lampen und bei Tatra Pedale statt Hebel."""
+    cab["format_version"] = "1.5.0"
+    slide, turn = ({"kind": "slide", "axis": "y", "min": 0, "max": -0.004}, {"kind": "rotate", "axis": "x", "min": -20, "max": 20})
+    row = lambda name, function, element, motion, back, touch, keys: {
+        "id": name, "function": function, "element": element, "node": f"Pult/{name}", "motion": motion, "positions": [], "returns_to": back,
+        "mapping": [[0, 0], [1, 1]], "touch": touch, "keys": keys, "meta": meta}
+    at = lambda widget, zone, order: {"widget": widget, "zone": zone, "order": order}
+    new = {"deadman", "battery", "cab-key", "door-front", "interior-light", "fault"}
+    controls = cab["controls"] = [c for c in cab["controls"] if c["function"] not in new]
+    cab["instruments"] = [i for i in cab["instruments"] if i["function"] not in new]
+    if t["deadman"] == "pedal":
+        tread = {"kind": "rotate", "axis": "x", "min": 0, "max": -22}
+        controls[0:1] = [row("fahrpedal", "drive", "pedal", tread, 0, at("slider_vertical", "right", 0), {"increase": "W"}),
+                         row("bremspedal", "brake", "pedal", tread, 0, at("slider_vertical", "right", 2), {"increase": "S"})]
+        for control in controls:
+            if control["function"] == "bell":        # bei Tatra ein Taster am Pult
+                control["element"] = "button"
+    controls += [row("totmann", "deadman", "pedal", {"kind": "rotate", "axis": "x", "min": 0, "max": -12}, 0, at("hold_button", "left", 4), {"press": "Q"}),
+                 row("batterie", "battery", "switch", turn, None, at("toggle", "bottom", 8), {"press": "B"}),
+                 row("schluessel", "cab-key", "rotary", {"kind": "rotate", "axis": "y", "min": 0, "max": 80}, None, at("toggle", "bottom", 9), {"press": "J"}),
+                 row("tuer-vorn", "door-front", "button", slide, 0, at("button", "bottom", 10), {"press": "V"}),
+                 row("innenlicht", "interior-light", "switch", turn, None, at("toggle", "bottom", 11), {"press": "O"})]
+    cab["instruments"] += [{"id": f"m-{name}", "function": function, "element": element, "node": f"Pult/m-{name}", "range": None, "unit": unit, "meta": meta}
+                           for name, function, element, unit in (("totmann", "deadman", "lamp", None), ("batterie", "battery", "digital", "V"), ("stoerung", "fault", "lamp", None))]
+
+
 def _read(path):
     """Abschnitte der Konfigurationsdatei aus dem Blender-Export."""
     out, now = {}, None
@@ -90,9 +165,9 @@ def _effort(mass, power, top):
     return points
 
 
-def _brakes(mass, top, meta):
+def _brakes(mass, top, meta, full=0):
     """Bremsen wie bei den übrigen Fahrzeugen des Projekts, mit der Masse skaliert. Erfüllt die Bremswege der BOStrab Anlage 2."""
-    k = mass / 55900
+    k = max(mass / 55900, full / 74350)
     cut = lambda points: [[v, round(f * k, 1)] for v, f in points if v < top] + [[top, round(k * _at(points, top), 1)]]
     row = lambda i, kind, points, response, used: {"id": i, "kind": kind, "effort": {"points": cut(points), "meta": meta},
                                                     "response_s": {"value": response, "meta": meta}, "used_in": used}
@@ -110,7 +185,11 @@ def _at(points, v):
 
 
 def write(folder, exports):
-    model, kind, name, year, home, number, use, tasks, sources, note = CARS[folder]
+    guest = PASSENGER.get(folder)
+    if guest:
+        model, kind, name, home, sources, note = (guest[k] for k in ("model", "kind", "name", "home", "sources", "note"))
+    else:
+        model, kind, name, year, home, number, use, tasks, sources, note = CARS[folder]
     t = TYPES[kind]
     parts = _read(exports / f"{model}_config.txt")
     car = parts["Fahrzeug"]
@@ -136,7 +215,7 @@ def write(folder, exports):
     bodies[-1]["mass_share"] = round(1 - sum(b["mass_share"] for b in bodies[:-1]), 4)
     many = {w: sum(b["wagen"] == w for b in bogies) for w in carried}
     axles = [{"id": f"d{i + 1}", "body_id": body_of[b["wagen"]], "offset_m": num(round(b["offset_m"], 4), assumed), "wheelbase_m": num(b["achsstand_m"], fact("length")),
-              "wheel_diameter_mm": num(round(b["raddurchmesser_m"] * 1000), build if kind == "T57" else assumed), "powered": b["angetrieben"],
+              "wheel_diameter_mm": num(round(b["raddurchmesser_m"] * 1000), build if kind == "T57" else assumed), "powered": i in t["powered"] if "powered" in t else b["angetrieben"],
               "load_share": round(load[b["wagen"]] / many[b["wagen"]], 4)} for i, b in enumerate(bogies)]
     axles[-1]["load_share"] = round(1 - sum(b["load_share"] for b in axles[:-1]), 4)
     hung = [f"Wagon_{i + 1:02d}" not in carried for i in range(len(wagons))]
@@ -170,23 +249,26 @@ def write(folder, exports):
         visual["part_nodes"].pop("doors")
     drag = t["mass"] / 55900
     vehicle = {
-        "format": "tramverse.vehicle", "format_version": "1.4.0", "id": f"vh-{folder}", "type_name": f"{name} (Platzhalter)", "manufacturer": t["maker"],
-        "build_years": {"from": year, "to": year},
+        "format": "tramverse.vehicle", "format_version": "1.5.0" if guest else "1.4.0", "id": f"vh-{folder}", "type_name": f"{name} (Platzhalter)", "manufacturer": t["maker"],
+        "build_years": guest["years"] if guest else {"from": year, "to": year},
         "reconstruction": {"level": 5, "license_id": "lic-projekt", "rights_holder": None, "permission_reference": None, "meta": assumed},
-        "gauge_mm": num(car["spurweite_mm"], fleet), "length_m": num(length, fact("length")), "width_m": num(car["breite_m"], build),
-        "height_m": num(t["height"], fact("height")), "mass_empty_kg": num(t["mass"], fact("mass")), "mass_max_kg": num(t["mass"] + 2000, assumed),
-        "rotating_mass_factor": num(1.1, assumed), "capacity": {"seated": num(0, assumed), "standing": num(0, assumed)}, "max_speed_kmh": num(t["speed"], fact("speed")),
-        "work": {"fleet_number": number, "home": home, "designation": use, "tasks": tasks, "meta": fleet},
+        "gauge_mm": num(car["spurweite_mm"], fleet), "length_m": num(length, fact("length")), "width_m": num(car["breite_m"], fact("width")),
+        "height_m": num(t["height"], fact("height")), "mass_empty_kg": num(t["mass"], fact("mass")), "mass_max_kg": num(t["mass"] + (75 * (t["seated"] + t["standing"]) if guest else 2000), assumed),
+        "rotating_mass_factor": num(1.1, assumed), "capacity": {"seated": num(t["seated"], fact("seated")), "standing": num(t["standing"], fact("standing"))} if guest else {"seated": num(0, assumed), "standing": num(0, assumed)}, "max_speed_kmh": num(t["speed"], fact("speed")),
+        **({"operation": {"deadman": t["deadman"], "doors": "request", "failures": FAILURES, "fleet_numbers": {"value": guest["numbers"], "meta": fleet}, "meta": assumed}} if guest else
+           {"work": {"fleet_number": number, "home": home, "designation": use, "tasks": tasks, "meta": fleet}}),
         "bodies": bodies, "bogies": axles, "joints": joints,
         "traction": {"control": t["control"], "power_continuous_kw": num(t["power"], fact("power")),
-                     "effort": {"points": _effort(t["mass"], t["power"], t["speed"]), "meta": assumed}, "auxiliary_kw": num(10, assumed)},
-        "brakes": _brakes(t["mass"], t["speed"], assumed),
-        "brake_control": {"service_deceleration_mps2": num(1.2, assumed), "emergency_wheel_deceleration_mps2": num(1.9, assumed), "jerk_mps3": num(1.2, assumed), "door_release_max_kmh": num(3, assumed)},
+                     "effort": {"points": _effort(t["mass"], t["power"], t["speed"]), "meta": assumed}, "auxiliary_kw": num(t.get("auxiliary", 10), assumed)},
+        "brakes": _brakes(t["mass"], t["speed"], assumed, t["mass"] + 75 * (t["seated"] + t["standing"]) if guest else 0),
+        "brake_control": {"service_deceleration_mps2": num(t.get("service", 1.2), assumed), "emergency_wheel_deceleration_mps2": num(1.9, assumed), "jerk_mps3": num(t.get("jerk", 1.2), assumed), "door_release_max_kmh": num(3, assumed)},
         "resistance": {"a_n": num(round(3300 * drag), assumed), "b_n_per_kmh": num(round(22 * drag, 1), assumed), "c_n_per_kmh2": num(0.35, assumed), "curve_n_m_per_kg": num(3.5, assumed)},
         "pantographs": [{"id": "sa" if len(bars) == 1 else f"sa{i + 1}", "offset_m": num(round(p["offset_m"], 3), assumed), "working_height_min_m": num(4.0, assumed), "working_height_max_m": num(6.2, assumed)} for i, p in enumerate(bars)],
         "doors": doors, "cabs": [{"cab_id": f"cb-{folder}-a", "position": "front"}], "visual": visual, "meta": fleet}
     cab = json.loads(CAB.read_text(encoding="utf-8").replace("mt-48t-angenommen", assumed).replace("skoda-48t", folder))
-    used = [*sources, t["source"]]
+    if guest:
+        _desk(cab, t, assumed)
+    used = [*sources, t["source"], *t.get("more", ())]
     entry = lambda i, src, evidence, quality, text: {"id": i, "source_ids": [f"src-{s}" for s in src], "evidence": evidence, "captured_on": DAY, "valid_from": None,
                                                      "valid_to": None, "quality": quality, "workflow": "raw", "note": text}
     licence = lambda i, text: {"id": i, "spdx": None, "name": text, "url": None, "attribution": "", "share_alike": False, "redistribution": "allowed", "commercial_use": "allowed"}
@@ -196,10 +278,10 @@ def write(folder, exports):
                      licence("lic-fakten", "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen")],
         "sources": [{"id": f"src-{s}", "kind": "web", "title": SOURCES[s][0], "publisher": SOURCES[s][1], "reference": SOURCES[s][2], "license_id": "lic-fakten",
                      "source_date": None, "retrieved_on": DAY, "crs": None} for s in dict.fromkeys(used)],
-        "metas": [entry(fleet, sources, "single_source", 3, f"{name}, Baujahr {year}, {home}: {use}. {note}"),
-                  entry(build, [t["source"]], "single_source", 4, t["note"]),
+        "metas": [entry(fleet, sources, "single_source", 3, f"{name}, {home}: {note}" if guest else f"{name}, Baujahr {year}, {home}: {use}. {note}"),
+                  entry(build, [t["source"], *t.get("more", ())], "single_source", 4, t["note"]),
                   entry(assumed, [], "assumed", 5, "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, "
-                        "Kennlinien und Zuladung. Fahrgäste befördert der Wagen im Spiel nicht."),
+                        "Kennlinien und Zuladung." + (f" Dazu {t['guess']}" if guest else " Fahrgäste befördert der Wagen im Spiel nicht.")),
                   entry(unknown, [], "unknown", 5, "Wert nicht gefunden.")]}
     out = ROOT / "vehicles-src" / folder
     out.mkdir(parents=True, exist_ok=True)
@@ -209,6 +291,8 @@ def write(folder, exports):
 
 
 if __name__ == "__main__":
-    for folder in CARS:
-        write(folder, pathlib.Path(sys.argv[1]))
-    print(f"{len(CARS)} Arbeitstriebwagen geschrieben")
+    exports = pathlib.Path(sys.argv[1])
+    done = [folder for folder in [*CARS, *PASSENGER] if (exports / f"{(CARS.get(folder) or [PASSENGER.get(folder, {}).get('model')])[0]}.glb").is_file()]
+    for folder in done:
+        write(folder, exports)
+    print("geschrieben:", ", ".join(done))

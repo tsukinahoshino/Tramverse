@@ -1,0 +1,101 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "brandenburg-havel-current",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-traminfo-brandenburg",
+   "kind": "web",
+   "title": "Wagenpark Brandenburg an der Havel",
+   "publisher": "tram-info.de",
+   "reference": "https://www.tram-info.de/wagenp/brandenburg.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-mgt6d",
+   "kind": "web",
+   "title": "Duewag MGT6D",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Duewag_MGT6D",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-mgt6dbrandenburg-wagenpark",
+   "source_ids": [
+    "src-traminfo-brandenburg"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Duewag MGT6D, Brandenburg an der Havel: sechs Wagen im Linienverkehr, Nummern 100 bis 105, Stand 9. Dezember 2026."
+  },
+  {
+   "id": "mt-mgt6dbrandenburg-bauart",
+   "source_ids": [
+    "src-wiki-mgt6d"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Bauart MGT6D in der Bochumer Ausführung, Plätze für Brandenburg: Länge 28,62 m, Breite 2,30 m, Höhe 3,377 m, leer rund 32 t, 70 km/h, 4 x 105 kW Dauerleistung, Drehstromantrieb, 68 Sitz- und 98 Stehplätze."
+  },
+  {
+   "id": "mt-mgt6dbrandenburg-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Dazu welche Fahrwerke angetrieben sind (die beiden äußeren) und der Fahrerstand."
+  },
+  {
+   "id": "mt-mgt6dbrandenburg-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

@@ -16,25 +16,35 @@ sys.path.insert(0, str(ROOT / "tools"))
 from tramverse import package  # noqa: E402
 from tramverse.geoimport import run as importer  # noqa: E402
 
-LIBRARY = ROOT / "vehicles-src" / "skoda-48t"
-PLACE = pathlib.PurePath("geometry/vehicles/vh-skoda-48t/model.glb")
+LIBRARY = ROOT / "vehicles-src"
+VEHICLES = {"skoda-48t": "vh-skoda-48t", "tramlink-potsdam": "vh-tramlink-potsdam"}
+CITIES = {"brandenburg-havel-current": "skoda-48t"}
+both = pytest.mark.parametrize("name", VEHICLES)
 needs_godot = pytest.mark.skipif(not os.environ.get("GODOT"), reason="GODOT nicht gesetzt")
 
 
-def test_import_takes_the_model(tmp_path):
-    for name in ("vehicles", "cabs", "provenance"):
-        (tmp_path / name).mkdir()
-    importer._vehicles(tmp_path, ["skoda-48t"], "brandenburg-havel-current")
-    assert (tmp_path / PLACE).read_bytes() == (LIBRARY / "model.glb").read_bytes()
+def place(name):
+    return pathlib.PurePath("geometry/vehicles") / VEHICLES[name] / "model.glb"
 
 
-def test_city_package_has_the_model_of_the_library():
-    copy = ROOT / "packages-src" / "brandenburg-havel-current" / PLACE
-    assert copy.read_bytes() == (LIBRARY / "model.glb").read_bytes(), "Modell geändert? Neu importieren, siehe docs/fahrzeugmodelle.md"
+@both
+def test_import_takes_the_model(tmp_path, name):
+    for folder in ("vehicles", "cabs", "provenance"):
+        (tmp_path / folder).mkdir()
+    importer._vehicles(tmp_path, [name], "stadt-current")
+    assert (tmp_path / place(name)).read_bytes() == (LIBRARY / name / "model.glb").read_bytes()
 
 
-def test_model_is_plain_data():
-    raw = (LIBRARY / "model.glb").read_bytes()
+@pytest.mark.parametrize("city", CITIES)
+def test_city_package_has_the_model_of_the_library(city):
+    name = CITIES[city]
+    copy = ROOT / "packages-src" / city / place(name)
+    assert copy.read_bytes() == (LIBRARY / name / "model.glb").read_bytes(), "Modell geändert? Neu importieren, siehe docs/fahrzeugmodelle.md"
+
+
+@both
+def test_model_is_plain_data(name):
+    raw = (LIBRARY / name / "model.glb").read_bytes()
     assert raw[:4] == b"glTF"
     head = json.loads(raw[20:20 + struct.unpack("<I", raw[12:16])[0]])
     assert not head.get("images") and not head.get("extensionsRequired")
@@ -42,27 +52,29 @@ def test_model_is_plain_data():
         assert node.get("rotation", [0, 0, 0, 1]) == [0, 0, 0, 1] and node.get("scale", [1, 1, 1]) == [1, 1, 1], node["name"]
 
 
-def build(folder, change=lambda profile: None):
-    """Testfeld mit dem Škoda 48T als zweitem Fahrzeug."""
+def build(folder, change=lambda profile: None, name="skoda-48t"):
+    """Testfeld mit einem weiteren Fahrzeug aus der Sammlung."""
     source = folder / "quelle"
     shutil.copytree(ROOT / "packages-src" / "testfeld-synthetic", source)
-    profile = json.loads((LIBRARY / "vehicle.json").read_text(encoding="utf-8"))
+    profile = json.loads((LIBRARY / name / "vehicle.json").read_text(encoding="utf-8"))
     change(profile)
-    (source / "vehicles" / "vh-skoda-48t.json").write_text(json.dumps(profile), encoding="utf-8")
-    shutil.copy(LIBRARY / "cab.json", source / "cabs" / "cb-skoda-48t-a.json")
-    (source / PLACE).parent.mkdir(parents=True)
-    shutil.copy(LIBRARY / "model.glb", source / PLACE)
+    (source / "vehicles" / f"{VEHICLES[name]}.json").write_text(json.dumps(profile), encoding="utf-8")
+    cab = profile["cabs"][0]["cab_id"]
+    shutil.copy(LIBRARY / name / "cab.json", source / "cabs" / f"{cab}.json")
+    (source / place(name)).parent.mkdir(parents=True)
+    shutil.copy(LIBRARY / name / "model.glb", source / place(name))
     target = folder / "assets.android.pck"
     package._assets(source, target, os.environ["GODOT"], "android")
     return target
 
 
 @needs_godot
-def test_model_becomes_the_scene_of_the_profile(tmp_path):
+@both
+def test_model_becomes_the_scene_of_the_profile(tmp_path, name):
     """Der Bau prüft selbst jede Lage und jeden Knotennamen. Zweimal gebaut kommt dasselbe heraus."""
     (tmp_path / "a").mkdir()
     (tmp_path / "b").mkdir()
-    assert build(tmp_path / "a").read_bytes() == build(tmp_path / "b").read_bytes()
+    assert build(tmp_path / "a", name=name).read_bytes() == build(tmp_path / "b", name=name).read_bytes()
 
 
 @needs_godot

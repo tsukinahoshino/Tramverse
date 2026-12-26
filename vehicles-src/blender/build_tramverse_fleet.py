@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Tramverse-Fuhrpark: baut 13 Straßenbahnen nacheinander auf und exportiert jede als
+Tramverse-Fuhrpark: baut 14 Straßenbahnen nacheinander auf und exportiert jede als
 <Name>.fbx, <Name>.glb und <Name>_config.txt. Für Blender 4.x.
 
 Ausführen:  Blender > Scripting > Text öffnen > Run Script (Alt+P)
@@ -214,12 +214,12 @@ class Netz:
         alt = self.mi(von)
         treffer = [f for f in self.bm.faces
                    if f.material_index == alt and bereich(f.calc_center_median())]
-        geom = {*treffer, *(e for f in treffer for e in f.edges),
-                *(v for f in treffer for v in f.verts)}
+        geom = dict.fromkeys((*treffer, *(e for f in treffer for e in f.edges),   # feste Reihenfolge
+                              *(v for f in treffer for v in f.verts)))
         neu = bmesh.ops.bisect_plane(self.bm, geom=list(geom), dist=1e-4,
                                      plane_co=punkt, plane_no=normale)['geom']
-        for f in {*(g for g in neu if isinstance(g, bmesh.types.BMFace)),
-                  *(f for f in treffer if f.is_valid)}:
+        for f in (*(g for g in neu if isinstance(g, bmesh.types.BMFace)),
+                  *(f for f in treffer if f.is_valid)):
             if f.material_index == alt and \
                     max(((v.co - punkt).dot(normale) for v in f.verts), key=abs) > 0:
                 f.material_index = self.mi(nach)
@@ -410,6 +410,9 @@ class Kasten(Netz):
     def _stationen(self, anfang):
         """Teilt die Seitenwand in Türen und Fenster auf: [(u1, u2, Tür oder None), ...]."""
         felder = [(u - b / 2, u + b / 2, (u, b, n)) for u, b, n in self.tueren]
+        if self.w['fenster'] is not None:              # vermessene Fensterbänder: Pfostenlagen
+            felder += [(a, b, None) for band in self.w['fenster'] for a, b in zip(band, band[1:])]
+            return sorted(felder, key=lambda f: f[0])
         grenzen = [anfang + 0.06] + [w for f in sorted(felder) for w in f[:2]] + [self.u_b - 0.12]
         for a, b in zip(grenzen[::2], grenzen[1::2]):
             a, b = a + 0.07, b - 0.07
@@ -524,7 +527,7 @@ class Kasten(Netz):
     # --- Ausstattung ----------------------------------------------------------
     def durchbruch(self, flaechen, richtung, tiefe, mat='schwarz'):
         """Schneidet ein Feld aus und zieht seinen Rand als Laibung nach innen."""
-        rand = [e for e in {e for f in flaechen for e in f.edges}
+        rand = [e for e in dict.fromkeys(e for f in flaechen for e in f.edges)
                 if sum(f in flaechen for f in e.link_faces) == 1]
         bmesh.ops.delete(self.bm, geom=flaechen, context='FACES')
         geo = bmesh.ops.extrude_edge_only(self.bm, edges=rand)['geom']
@@ -545,8 +548,11 @@ class Kasten(Netz):
                     self.durchbruch(self.seitenfeld(s, a, b, h['schwelle'], h['fenster_o']),
                                     (1 if s == 'R' else -1, 0, 0), 0.055)
                 else:
-                    self.fenster(self.seitenfeld(s, a, b, h['fenster_u'], h['fenster_o']),
-                                 rand=0.022, radius=radius, rahmen=rahmen)
+                    feld = self.seitenfeld(s, a, b, h['fenster_u'], h['fenster_o'])
+                    if self.w['fenster'] is not None:
+                        for f in feld:
+                            f.material_index = self.mi('schwarz')
+                    self.fenster(feld, rand=0.022, radius=radius, rahmen=rahmen)
         for art in ('ende',) if self.kopf else ('ende', 'stirn'):
             felder = [self.f[art, r] for r in self.zeilen_von(h['schwelle'], h['fenster_o'])]
             ring = bmesh.ops.inset_region(self.bm, faces=felder, thickness=0.30,
@@ -808,7 +814,7 @@ def baue_fahrerstand(fz, k, wagen):
     """Pult, Sitz, Hebel, Anzeigen und Rückwand; Origin unter dem Fahrersitz."""
     t, d = Netz(), k.richtung
     z = k.h['boden'] if 'rahmen' in k.h else k.h['boden'] + 0.22
-    pult = max(0.42, k.kopf.ruecksprung(1.1) + (0.55 if k.kopf.eben else 0.80))
+    pult = fz.d.get('pult') or max(0.42, k.kopf.ruecksprung(1.1) + (0.55 if k.kopf.eben else 0.80))
     sitz = pult + 0.95
     wand = max(sitz + 0.42, k.kopf.tiefe)
 
@@ -910,7 +916,7 @@ def rahmen_mesh(fz, achsen, angetrieben):
                        'metall', segmente=12)
         else:
             t.quader((s * xr, 0, r + 0.16), (0.08, 0.80, 0.10), 'fahrwerk')
-        for y in {-a, a}:                              # Achslager und Primärfedern
+        for y in sorted({-a, a}):                              # Achslager und Primärfedern
             t.quader((s * xr, y, r), (0.13, 0.20, 0.17), 'fahrwerk')
             t.stab((s * (xr + 0.06), y, r), (s * (xr + 0.095), y, r), 0.062, 'metall', segmente=12)
             t.stab((s * xr, y, r + 0.07), (s * xr, y, r + 0.17), 0.05, 'metall', segmente=10)
@@ -1075,6 +1081,11 @@ KOPF_TRAMLINK = Kopf(2.05, [(0.22, 0.28), (0.60, 0.0), (0.88, 0.05), (2.80, 1.06
                          0.62, 0.76, vorn1=(0, 0, (0.30, 0.060)), hinten=(0, 0, (0.30, 0.060)),
                          vorn2=(-0.02, 0.10, (0.30, 0.028)), brems=(-0.02, 0.10, (0.30, 0.040)),
                          blink=(0.02, -0.09, (0.26, 0.035))))
+KOPF_TRAMLINK_VIP = Kopf(
+    1.80, [(0.20, 0.06), (0.30, 0.0), (0.72, 0.10), (1.15, 0.18), (2.88, 0.60)], (1.15, 2.88),
+    p=3.4, q=2.2, dach=0.35, anzeige=(2.74, 0.15, 1.05), lampen=lampen(
+        0.72, 0.92, vorn1=(-0.09, 0, (0.055,)), blink=(0.05, 0, (0.055,)),
+        hinten=(-0.09, 0, (0.055,)), brems=(-0.22, 0, (0.045,))))
 KOPF_MGT6D = Kopf(1.05, [(0.22, 0.08), (0.60, 0.0), (1.10, 0.0), (2.80, 0.30)], (1.20, 2.80),
                   p=4.2, q=2.8, dach=0.40, s_front=0.80, anzeige=(2.60, 0.16, 1.20), wischer=2,
                   lampen=lampen(0.66, 0.86, vorn=(0, 0, (0.080,)), hinten=(-0.19, 0.03, (0.045,)),
@@ -1176,6 +1187,27 @@ TRAMLINK = dict(
             ('stirn', 0.46, 0.92, 'rot'), ('stirn', 0.92, 9.0, 'schwarz')],
     schnitte=[(art, (0, 3.60, 0.46), (0, -1.0, -0.9), 'weiss', 'rot',
                lambda x, u, z: abs(x) > 0.95 and u < 4.6 and z < 1.01) for art in ('bug', 'heck')])
+# Potsdam: Hauptmaße laut Stadler-Datenblatt TLViP0325d, Modulteilung, Türen, Fenster und Fahrwerke
+# aus dessen Seitenansicht gemessen (auf etwa 2 cm). Angenommen sind Laufdrehgestell, Heck und Farbtöne.
+TRAMLINK_BAND_ENDE = [[3.50, 4.26, 5.80, 6.56]]        # Endmodule, ab Fahrzeugende
+TRAMLINK_BAND_FAHRWERK = [[0.74, 1.50, 3.04, 3.80]]
+TRAMLINK_BAND_TUEREN = [[2.57, 3.53]]
+TRAMLINK_VIP_TUEREN = [(1.62, 1.30, 2), (4.48, 1.30, 2)]
+TRAMLINK_POTSDAM = dict(
+    laenge=42.00, breite=2.30, spur=1.435, rad=0.3075, achsstand=1.76, radkasten=2.70,
+    hoehen=dict(unten=0.20, schwelle=0.30, fenster_u=1.22, fenster_o=2.55, traufe=2.88, dach=3.38,
+                einzug=0.30, geraete=3.61, boden=0.36), kopf=KOPF_TRAMLINK_VIP, pult=0.62,
+    module=[7.31, 6.10, 4.54, 6.10, 4.54, 6.10, 7.31], laufwerke=(3,), buegel=(2, 2.27),
+    fahrwerke=[[(5.04, 2)], [], [(2.27, 2)], [], [(2.27, 2)], [], [(5.04, 2)]],
+    tueren=[[(2.49, 0.80, 1)], TRAMLINK_VIP_TUEREN, [], TRAMLINK_VIP_TUEREN, [],
+            TRAMLINK_VIP_TUEREN, [(2.49, 0.80, 1)]],
+    fenster=[TRAMLINK_BAND_ENDE, TRAMLINK_BAND_TUEREN, TRAMLINK_BAND_FAHRWERK, TRAMLINK_BAND_TUEREN,
+             TRAMLINK_BAND_FAHRWERK, TRAMLINK_BAND_TUEREN, TRAMLINK_BAND_ENDE],
+    tuerfarbe='schwarz', ziel="Potsdam",
+    farben=[('alles', 0.0, 9.0, 'weiss'), ('kopf', 1.22, 2.55, 'schwarz'),
+            ('stirn', 1.15, 3.30, 'schwarz')],
+    schnitte=[('bug', (0, 3.09, 0), (0, -1, 0), 'weiss', 'vipgruen',
+               lambda x, u, z: u < 7.0 and not (abs(x) < 0.83 and u < 1.0 and z < 1.2))])
 
 # --- Gruppe 4: ČKD Tatra -------------------------------------------------------
 KT4_TUEREN = [(2.55, 1.30, 2), (6.95, 1.30, 2)]
@@ -1226,6 +1258,7 @@ FUHRPARK = {
     "BRB_DUEWAG_MGT6D": MGT6D,
     "Potsdam_Stadler_Variobahn": VARIOBAHN,
     "Erfurt_Stadler_Tramlink": TRAMLINK,
+    "Potsdam_Stadler_Tramlink": TRAMLINK_POTSDAM,
     "BRB_Tatra_KTNF6": KTNF6,
     "Potsdam_Tatra_KT4DM_Doppeltraktion": dict(KT4DM, wagen=2),
 }
@@ -1266,6 +1299,7 @@ def baue_fahrzeug(name, d):
             art = 'bug' if i == 0 else 'heck' if i == n - 1 else 'mitte'
             innen = zug > 0 if art == 'bug' else zug < zuege - 1
             wagen = dict(art=art, laenge=l, s0=s, tueren=d['tueren'][i], fahrwerke=d['fahrwerke'][i],
+                         fenster=d['fenster'][i] if 'fenster' in d else None,
                          kopf=d['kopf'] if art != 'mitte' else None, erster=i == 0 and zug == 0,
                          hoehen=d.get('hoehen_mitte', d['hoehen']) if art == 'mitte' else d['hoehen'],
                          buegel=d['buegel'][1] if d['buegel'][0] == i else None,

@@ -7,6 +7,8 @@ extends SceneTree
 
 const FIELD := "res://tests/data"
 const CITY := "res://packages/brandenburg-havel-current"
+## Profil aus der Fahrzeugsammlung. Es läuft hier auch ohne Stadtpaket mit passender Spurweite.
+const TRAMLINK := "res://../vehicles-src/tramlink-potsdam/vehicle.json"
 const TICK := TvSimulationApi.TICK_S
 ## BOStrab Anlage 2: Tabelle 2 (alle Bremsen) und Tabelle 1 (eine Bremse ausgefallen), Bremswege in m über km/h.
 const EMERGENCY_M := {20: 9.0, 30: 17.0, 40: 27.0, 50: 39.0, 60: 54.0, 70: 69.0}
@@ -31,6 +33,8 @@ func _run() -> void:
 	_kinematics_field()
 	_dynamics()
 	_hill()
+	if FileAccess.file_exists(TRAMLINK):
+		_seven_parts(JSON.parse_string(FileAccess.get_file_as_string(TRAMLINK)))
 	if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(CITY)):
 		_ring(&"frei/pt-ring-uhrzeigersinn")
 		_ring(&"frei/pt-ring-gegen-uhrzeigersinn")
@@ -224,6 +228,45 @@ func _kinematics_field() -> void:
 	_measured["gelenkfehler_testbahn_m"] = worst
 
 
+## Sieben Wagenkästen auf vier Fahrwerken, drei Kästen hängen frei zwischen ihren Nachbarn. Dazu die Bremswege dieses Profils.
+func _seven_parts(profile: Dictionary) -> void:
+	var systems := _open(FIELD)
+	var path := Path.new(systems.track, TvTrackPosition.new(systems.track.segment_index(&"sg-s-1"), 60.0, true))
+	var joints := Articulation.new(profile, systems.track)
+	var state := TvVehicleState.new()
+	var length: float = profile.length_m.value
+	var sides := systems.signals.switch_sides()
+	var worst := 0.0
+	var bend := 0.0
+	var front := 0.0
+	_check(path.reach_rear(-length, sides), "Die Tramlink passt auf das Startgleis")
+	while front < 1500.0 and path.reach_front(front, sides):
+		state.frames = joints.solve(path, front)
+		var pivots := joints.pivots(front)
+		state.bogies.resize(pivots.size() * 2)
+		for i in pivots.size():
+			path.locate(pivots[i], state.bogies, i * 2)
+		worst = maxf(worst, _pose_error(profile, systems.track, state))
+		for k in profile.bodies.size() - 1:
+			bend = maxf(bend, _angle(state.frames, k, k + 1))
+		front += 0.25
+	_check(front > 900.0, "Die Tramlink fährt durch das Testfeld (%.0f m)" % front)
+	_check(worst < 1e-6, "Sieben Teile: Gelenke bleiben auf %s m geschlossen" % String.num_scientific(worst))
+	_check(bend > 3.0 and bend < 45.0, "Sieben Teile: größter Knick an einem Gelenk %.1f Grad" % bend)
+	_measured["gelenkfehler_tramlink_m"] = worst
+	_measured["groesster_knick_tramlink_grad"] = bend
+	for kmh: int in EMERGENCY_M:
+		var way := _stop_distance(profile, kmh, &"dry")
+		_measured["tramlink_gefahrbremsweg_%d_m" % kmh] = way
+		_check(way <= EMERGENCY_M[kmh], "Tramlink: Gefahrbremsung aus %d km/h: %.1f m, erlaubt %.0f m" % [kmh, way, EMERGENCY_M[kmh]])
+	for kind: String in ["electrodynamic", "friction", "magnetic_track"]:
+		for kmh: int in ONE_FAILED_M:
+			if kmh > profile.max_speed_kmh.value:
+				continue
+			var way := _stop_distance(_without(profile, kind), kmh, &"dry")
+			_check(way <= ONE_FAILED_M[kmh], "Tramlink ohne %s aus %d km/h: %.1f m, erlaubt %.0f m" % [kind, kmh, way, ONE_FAILED_M[kmh]])
+
+
 # --- Fahrdynamik ----------------------------------------------------------------
 
 func _profile() -> Dictionary:
@@ -237,7 +280,8 @@ func _stop_distance(profile: Dictionary, kmh: float, rail: StringName, service :
 	var command := TvDriveCommand.new()
 	command.emergency_brake = not service
 	command.brake = 1.0 if service else 0.0
-	var flat := PackedFloat64Array([0.0, 0.0, 0.0])
+	var flat := PackedFloat64Array()
+	flat.resize(profile.bogies.size())
 	var way := 0.0
 	for i in 60 * 200:
 		way += d.step(command, flat, flat, TICK)

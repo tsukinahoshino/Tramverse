@@ -36,13 +36,23 @@ python tools/tv.py build packages-src/brandenburg-havel-current --key ~/.tramver
 
 Der zweite Kopierschritt ersetzt den Import, solange sich nur das Modell ändert. Beim Import geschieht er von selbst.
 
-Das Skript baut 13 Fahrzeuge. Neben jeder GLB-Datei liegt `<Name>_config.txt` mit allen Lagen ab Fahrzeugspitze, daraus lassen sich `bodies`, `bogies`, `doors` und `pantographs` eines neuen Profils füllen.
+Für die Tramlink gilt dasselbe mit `Potsdam_Stadler_Tramlink.glb`, `vehicles-src/tramlink-potsdam` und `packages-src/potsdam-current/geometry/vehicles/vh-tramlink-potsdam`.
+
+Das Skript baut 14 Fahrzeuge. Neben jeder GLB-Datei liegt `<Name>_config.txt` mit allen Lagen ab Fahrzeugspitze, daraus lassen sich `bodies`, `bogies`, `doors` und `pantographs` eines neuen Profils füllen.
 
 ## Stand
 
-Eingebaut ist nur der Škoda 48T. Formen und Farbflächen sind Annahmen, deshalb bleibt er bei Rekonstruktionsstufe 5 und trägt die Aufschrift „PLATZHALTERMODELL · kein Original“.
+Eingebaut sind zwei Fahrzeuge. Beide bleiben bei Rekonstruktionsstufe 5 und tragen die Aufschrift „PLATZHALTERMODELL · kein Original“, weil Kopfform, Innenraum und Pult Annahmen sind.
+
+| Fahrzeug | Paket | Belegt | Angenommen |
+| --- | --- | --- | --- |
+| Škoda 48T | `brandenburg-havel-current` | siehe `vehicles-src/skoda-48t/provenance.json` | Formen, Farbflächen, Kennlinien |
+| Stadler Tramlink Potsdam | `potsdam-current` | Hauptmaße, Türzahl, Raddurchmesser, Leistung und Höchstgeschwindigkeit laut Datenblatt TLViP0325d; Lage von Modulen, Türen, Fahrwerken und Stromabnehmer aus dessen Seitenansicht gemessen (etwa 2 cm genau) | Kennlinien, Fahrwiderstand, welches Fahrwerk antriebslos ist, Farbtöne, Pult |
+
+Der Zieltext steckt fest im Modell: Der 48T zeigt immer „6 Hauptbahnhof“, die Tramlink „Potsdam“.
 
 | Modell | Fehlt für den Einbau |
 | --- | --- |
 | MGT6D, KTNF6 (Brandenburg) | Profil mit Massen, Kennlinien und Nachweisen, Fahrerstand. `articulation.gd` kann noch keine Einzelachs-Fahrwerke (Achsstand 0) |
-| 46T, 47T, Combino, Variobahn, Tramlink, KT4DM | dasselbe, dazu ein Stadtpaket für Frankfurt (Oder), Cottbus, Potsdam oder Erfurt |
+| Combino, Variobahn, KT4DM (Potsdam) | Profil und Fahrerstand. Das Stadtpaket gibt es |
+| 46T, 47T, Combino, Tramlink (Frankfurt, Cottbus, Erfurt) | dasselbe, dazu ein Stadtpaket |

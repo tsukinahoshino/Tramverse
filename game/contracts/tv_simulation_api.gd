@@ -6,8 +6,8 @@ extends RefCounted
 const TICK_S := 1.0 / 60.0
 
 ## Ereignis für den Spieler. kind ist stop_arrival, stop_departure, stop_missed, switch_set, switch_refused, switch_trailed,
-## switch_damaged, track_end, warning, violation oder trip_end. data enthält je nach Art name, side, reason, offset_m,
-## code (bei warning und violation) oder report (bei trip_end, wie trip_report()).
+## switch_damaged, track_end, warning, violation, impact, derailed oder trip_end. data enthält je nach Art name, side, reason,
+## offset_m, code (bei warning und violation), speed_mps (bei impact) oder report (bei trip_end und derailed, wie trip_report()).
 @warning_ignore("unused_signal")
 signal message(kind: StringName, data: Dictionary)
 

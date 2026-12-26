@@ -52,6 +52,7 @@ var _focus := Vector2(INF, INF)
 var _last_request := &""
 var _doors_close_seen := false
 var _at_end := false
+var _wrecked := false
 var _report := {}
 
 
@@ -78,6 +79,7 @@ func start(service_date: String, service_second: int) -> Error:
 	_runs.clear()
 	_finished.clear()
 	_report = {}
+	_wrecked = false
 	release_control()
 	_signals.reset(service_second)
 	var courses := _timetable.open_day(service_date)
@@ -250,6 +252,12 @@ func _fill(run: Run, now: TvVehicleState) -> void:
 		view.hold_m = hold
 		view.hold_reason = &"signal" if run.signal_hold_at < run.hold_at else run.hold_reason
 	_emit(_supervision.check(run, now, _signals, gap, _second, TICK_S))
+	if now.impact_mps > 0.3:
+		message.emit(&"impact", {"speed_mps": now.impact_mps})
+	if now.derailed and now.speed_mps == 0.0 and not _wrecked:
+		_wrecked = true
+		_report = _supervision.report()
+		message.emit(&"derailed", {"report": _report})
 	var blocked := _track_end(run, now)
 	if blocked and not _at_end:
 		message.emit(&"track_end", {})

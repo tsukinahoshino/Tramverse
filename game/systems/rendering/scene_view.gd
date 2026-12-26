@@ -26,6 +26,7 @@ class Tram:
 	var leaves: Array[Array] = []
 	var parts := {}
 	var frames := PackedFloat64Array()
+	var sway := PackedFloat64Array()
 
 
 var _city: TvCityPackage
@@ -299,11 +300,14 @@ func _pose(tram: Tram, before: TvVehicleState, now: TvVehicleState, alpha: float
 	tram.frames.resize(now.frames.size())
 	for i in now.frames.size():
 		tram.frames[i] = lerpf(before.frames[i], now.frames[i], alpha)
+	tram.sway.resize(now.sway.size())
+	for i in now.sway.size():
+		tram.sway[i] = lerpf(before.sway[i], now.sway[i], alpha) if before.sway.size() == now.sway.size() else now.sway[i]
 	for i in tram.bodies.size():
-		tram.bodies[i].global_transform = _frame(tram.frames, i, 0.0)
+		tram.bodies[i].global_transform = _frame(tram.frames, tram.sway, i, 0.0)
 	var travelled := lerpf(before.travelled_m, now.travelled_m, alpha)
 	for i in tram.bogies.size():
-		tram.bogies[i].global_transform = _frame(tram.frames, tram.bodies.size() + i, 0.5)
+		tram.bogies[i].global_transform = _frame(tram.frames, tram.sway, tram.bodies.size() + i, 0.5)
 		for wheel: Node3D in tram.wheelsets[i]:
 			wheel.rotation.x = -fmod(travelled / tram.wheel_radius[i], TAU)
 	var opening := lerpf(before.door_opening, now.door_opening, alpha)
@@ -318,14 +322,21 @@ func _pose(tram: Tram, before: TvVehicleState, now: TvVehicleState, alpha: float
 
 
 ## Lage eines Rahmens: Ursprung bei share zwischen vorderem (0) und hinterem Punkt (1), -z zeigt nach vorn.
-func _frame(frames: PackedFloat64Array, i: int, share: float) -> Transform3D:
+func _frame(frames: PackedFloat64Array, sway: PackedFloat64Array, i: int, share: float) -> Transform3D:
 	var k := i * TvVehicleState.FRAME_STRIDE
 	var front := _map.to_world(frames[k], frames[k + 1], frames[k + 2])
 	var rear := _map.to_world(frames[k + 3], frames[k + 4], frames[k + 5])
+	var lean := frames[k + 6]
+	var s := i * TvVehicleState.SWAY_STRIDE
+	if s < sway.size():
+		var aside := Vector3.UP.cross(rear - front).normalized()
+		front += aside * sway[s + 2] + Vector3(0, sway[s], 0)
+		rear += aside * sway[s + 3] + Vector3(0, sway[s + 1], 0)
+		lean += sway[s + 4]
 	var back := (rear - front).normalized()
 	var right := Vector3.UP.cross(back).normalized()
 	var turn := Basis(right, back.cross(right), back)
-	return Transform3D(turn.rotated(back, -deg_to_rad(frames[k + 6])), front.lerp(rear, share))
+	return Transform3D(turn.rotated(back, -deg_to_rad(lean)), front.lerp(rear, share))
 
 
 func set_cab(course_id: StringName, cab: TvCab) -> void:

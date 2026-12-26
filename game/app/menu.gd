@@ -558,10 +558,10 @@ func show_pause(mode := &"free") -> void:
 
 
 ## Fahrtabschluss aus TvSimulationApi.trip_report().
-func show_report(report: Dictionary, can_continue: bool, mode: StringName) -> void:
+func show_report(report: Dictionary, can_continue: bool, mode: StringName, derailed := false) -> void:
 	_paused = true
 	_shade.color.a = 0.75
-	var names := {&"speed": "Geschwindigkeit", &"signal": "Halt zeigendes Signal", &"route": "Fahrweg ohne Freigabe", &"collision": "Zusammenstoß",
+	var names := {&"speed": "Geschwindigkeit", &"signal": "Halt zeigendes Signal", &"route": "Fahrweg ohne Freigabe", &"collision": "Zusammenstoß", &"derailment": "Entgleisung",
 		&"distance": "Abstand", &"early": "Zu früh abgefahren", &"doors": "Türen zu früh geschlossen", &"missed": "Haltestelle ausgelassen"}
 	var tally := func(codes: Array) -> String:
 		var count := {}
@@ -588,7 +588,7 @@ func show_report(report: Dictionary, can_continue: bool, mode: StringName) -> vo
 			quit_pressed.emit()
 			show_career()))
 	buttons.append(TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()))
-	_page("Fahrtabschluss – Linie %s → %s" % [report.line, report.destination], "", [_column(result), _column(buttons)])
+	_page("Fahrzeug entgleist" if derailed else "Fahrtabschluss – Linie %s → %s" % [report.line, report.destination], "", [_column(result), _column(buttons)])
 
 
 func _back() -> void:

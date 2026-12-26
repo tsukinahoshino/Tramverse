@@ -8,6 +8,7 @@ const WARN_KMH := 5.0
 const FAIL_KMH := 10.0
 const FAIL_S := 3.0
 const EARLY_S := 30
+const IMPACT_MPS := 0.3
 
 var line := ""
 var destination := ""
@@ -27,6 +28,7 @@ var _armed_id := &""
 var _close := false
 var _crashed := false
 var _last_route := -100.0
+var _derailed := false
 
 
 func reset(p_line: String, p_destination: String) -> void:
@@ -47,6 +49,7 @@ func reset(p_line: String, p_destination: String) -> void:
 	_close = false
 	_crashed = false
 	_last_route = -100.0
+	_derailed = false
 
 
 func _violate(code: StringName, out: Array) -> void:
@@ -100,7 +103,10 @@ func check(run: Run, now: TvVehicleState, signals: TvSignalApi, gap: float, seco
 		_armed_hold = run.hold_at
 		_armed_id = run.hold_id
 
-	if gap < 0.3 and absf(now.speed_mps) > 0.1:
+	if now.derailed and not _derailed:
+		_derailed = true
+		_violate(&"derailment", out)
+	if now.impact_mps > IMPACT_MPS or gap < 0.3 and absf(now.speed_mps) > 0.1:
 		if not _crashed:
 			_crashed = true
 			_violate(&"collision", out)

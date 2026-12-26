@@ -80,6 +80,12 @@ func locate(way_m: float, into: PackedFloat64Array, at: int) -> float:
 	return 1.0 if _forward[i] == 1 else -1.0
 
 
+## 1.0, wenn das Fahrzeug auf diesem Segment zum to_node schaut, -1.0 andersherum, 0.0, wenn es nicht darauf steht.
+func facing_on(segment: int) -> float:
+	var i := _segment.find(segment)
+	return 0.0 if i < 0 else 1.0 if _forward[i] == 1 else -1.0
+
+
 func position(way_m: float) -> TvTrackPosition:
 	var i := _start.size() - 1
 	while i > 0 and way_m < _start[i]:

@@ -4,6 +4,7 @@ extends TvVehicleApi
 const Path := preload("res://systems/vehicles/vehicle_path.gd")
 const Articulation := preload("res://systems/vehicles/articulation.gd")
 const Dynamics := preload("res://systems/vehicles/drive_dynamics.gd")
+const Ride := preload("res://systems/vehicles/ride.gd")
 const CabView := preload("res://systems/vehicles/cab_view.gd")
 
 
@@ -13,6 +14,9 @@ class Car:
 	var path: Path
 	var joints: Articulation
 	var dynamics: Dynamics
+	var ride: Ride
+	## Aufprall in diesem Tick, m/s.
+	var impact := 0.0
 	var command := TvDriveCommand.new()
 	var state := TvVehicleState.new()
 	## Spitze als Weg auf path.
@@ -28,6 +32,11 @@ var _next := 0
 var _rail := &"dry"
 var _nominal_v := 0.0
 var _query := PackedFloat64Array()
+var _spot := PackedFloat64Array([0.0, 0.0])
+
+## Stoßzahl eines Aufpralls. Unter SOFT_MPS federn die Fahrzeuge nicht zurück. Annahmen.
+const RESTITUTION := 0.1
+const SOFT_MPS := 0.5
 
 
 func setup(city: TvCityPackage, track: TvTrackApi, signals: TvSignalApi) -> Error:
@@ -62,6 +71,7 @@ func _build(profile: Dictionary) -> Car:
 	car.joints = Articulation.new(profile, _track)
 	car.dynamics = Dynamics.new(profile, _nominal_v)
 	car.dynamics.rail = _rail
+	car.ride = Ride.new(profile)
 	return car
 
 
@@ -90,8 +100,12 @@ func set_load(handle: int, share: float) -> void:
 
 func tick(delta_s: float) -> void:
 	for car: Car in _cars.values():
+		car.impact = 0.0
 		_move(car, delta_s)
 		_settle(car)
+	_impacts()
+	for car: Car in _cars.values():
+		car.state.impact_mps = car.impact
 
 
 func _move(car: Car, delta: float) -> void:
@@ -103,16 +117,68 @@ func _move(car: Car, delta: float) -> void:
 	var here := _track.sample(_query)
 	var grade := PackedFloat64Array()
 	var bend := PackedFloat64Array()
+	var turn := PackedFloat64Array()
 	for i in pivots.size():
+		turn.append(here[i * TvTrackApi.SAMPLE_STRIDE + 5] * ways[i])
 		grade.append(here[i * TvTrackApi.SAMPLE_STRIDE + 4] * 0.001 * ways[i])
 		bend.append(absf(here[i * TvTrackApi.SAMPLE_STRIDE + 5]))
 	var wanted := car.front_m + car.dynamics.step(car.command, grade, bend, delta)
+	if car.tier == 0:
+		car.ride.step(car.dynamics.speed, car.dynamics.acceleration, _query, turn, car.joints.leans(), delta)
+		car.dynamics.derailed = car.ride.derailed
 	var sides := _signals.switch_sides()
 	var free := car.path.reach_front(wanted, sides) if wanted >= car.front_m else car.path.reach_rear(wanted - car.length_m, sides)
 	if not free:      # Gleisende: Das Fahrzeug steht am letzten Meter.
 		wanted = minf(wanted, car.path.front_m()) if wanted >= car.front_m else maxf(wanted, car.path.rear_m() + car.length_m)
-		car.dynamics.speed = 0.0
+		_strike(car, 0.0, absf(car.dynamics.speed))
 	car.front_m = wanted
+
+
+func _strike(car: Car, speed: float, impact: float) -> void:
+	car.ride.hit(speed - car.dynamics.speed, impact)
+	car.dynamics.speed = speed
+	car.dynamics.derailed = car.ride.derailed
+	car.impact = maxf(car.impact, impact)
+
+
+## Zusammenstöße: Trifft ein Fahrzeugende auf ein anderes Fahrzeug, tauschen beide Impuls aus und drücken sich nicht ineinander.
+## Gilt auf demselben Gleis. Kreuzende Gleise sind verschiedene Segmente, dort gibt es keinen Aufprall.
+func _impacts() -> void:
+	for car: Car in _cars.values():
+		var going := signf(car.dynamics.speed)
+		if going == 0.0:
+			continue
+		var way := car.path.locate(car.front_m if going > 0.0 else car.front_m - car.length_m, _spot, 0) * going
+		for other: Car in _cars.values():
+			if other == car or car.tier > 0 and other.tier > 0:
+				continue
+			var depth := _overlap(other.state.occupied, way)
+			if depth < 0.0:
+				continue
+			# Alles in Fahrtrichtung des auffahrenden Fahrzeugs gerechnet.
+			var side := other.path.facing_on(int(_spot[0])) * way
+			var mine := absf(car.dynamics.speed)
+			var theirs := other.dynamics.speed * side
+			var closing := mine - theirs
+			if closing > 0.0:
+				var total := car.dynamics.mass_kg + other.dynamics.mass_kg
+				var push := closing * (1.0 + (RESTITUTION if closing > SOFT_MPS else 0.0)) / total
+				_strike(car, (mine - push * other.dynamics.mass_kg) * going, closing)
+				_strike(other, (theirs + push * car.dynamics.mass_kg) * side, closing)
+			var back := car.front_m - depth * going
+			var sides := _signals.switch_sides()
+			if depth < 0.5 and car.path.reach_rear(back - car.length_m, sides) and car.path.reach_front(back, sides):
+				car.front_m = back
+				_settle(car)
+			break
+
+
+## Wie tief die Stelle _spot in belegtem Gleis steckt, gemessen gegen die Fahrtrichtung way. Negativ: gar nicht.
+func _overlap(occupied: PackedFloat64Array, way: float) -> float:
+	for i in range(0, occupied.size(), 3):
+		if occupied[i] == _spot[0] and _spot[1] > occupied[i + 1] and _spot[1] < occupied[i + 2]:
+			return _spot[1] - occupied[i + 1] if way > 0.0 else occupied[i + 2] - _spot[1]
+	return -1.0
 
 
 ## Kinematik rechnen und den Zustand für alle anderen Systeme füllen.
@@ -129,6 +195,10 @@ func _settle(car: Car) -> void:
 	for i in pivots.size():
 		car.path.locate(pivots[i], state.bogies, i * 2)
 	state.occupied = car.path.spans(car.front_m - car.length_m, car.front_m)
+	state.sway = car.ride.sway
+	state.lateral_mps2 = car.ride.lateral_mps2
+	state.unloading = car.ride.unloading
+	state.derailed = car.ride.derailed
 	state.speed_mps = d.speed
 	state.acceleration_mps2 = d.acceleration
 	state.traction_n = d.traction
@@ -178,7 +248,7 @@ func save_state() -> Dictionary:
 	var out := {}
 	for handle in _cars:
 		var car := _cars[handle]
-		out[str(handle)] = {"vehicle": car.state.vehicle_id, "course": car.state.course_id, "front_m": car.front_m, "path": car.path.save(), "dynamics": car.dynamics.save()}
+		out[str(handle)] = {"vehicle": car.state.vehicle_id, "course": car.state.course_id, "front_m": car.front_m, "path": car.path.save(), "dynamics": car.dynamics.save(), "ride": car.ride.save()}
 	return {"next": _next, "rail": _rail, "cars": out}
 
 
@@ -194,6 +264,7 @@ func load_state(state_in: Dictionary) -> Error:
 		if car.path.restore(saved.path) != OK:
 			return ERR_INVALID_DATA
 		car.dynamics.restore(saved.dynamics)
+		car.ride.restore(saved.get("ride", {}))
 		car.front_m = saved.front_m
 		car.state.vehicle_id = saved.vehicle
 		car.state.course_id = saved.course

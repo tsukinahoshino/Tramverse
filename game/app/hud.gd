@@ -14,7 +14,7 @@ const SIDES := {&"left": "links", &"straight": "geradeaus", &"right": "rechts"}
 const REFUSED := {&"none": "Keine Weiche in Reichweite", &"side": "Diese Lage gibt es hier nicht", &"occupied": "Weiche ist belegt", &"locked": "Weiche ist verschlossen", &"damaged": "Weiche ist beschädigt"}
 const WARNINGS := {&"speed": "Zu schnell", &"early": "Zu früh abgefahren", &"doors": "Türen während des Fahrgastwechsels geschlossen", &"distance": "Abstand halten"}
 const VIOLATIONS := {&"speed": "Verstoß: Höchstgeschwindigkeit deutlich überschritten", &"signal": "Verstoß: Halt zeigendes Signal überfahren",
-	&"route": "Verstoß: Fahrweg ohne Freigabe befahren", &"collision": "Zusammenstoß", &"missed": "Verstoß: Haltestelle ausgelassen"}
+	&"route": "Verstoß: Fahrweg ohne Freigabe befahren", &"collision": "Zusammenstoß", &"derailment": "Entgleist: zu schnell im Bogen oder zu harter Aufprall", &"missed": "Verstoß: Haltestelle ausgelassen"}
 const HINTS := {&"explore": "Ziehen dreht den Blick · Mausrad oder zwei Finger bewegen die Kamera"}
 
 var status := Status.new()
@@ -163,6 +163,8 @@ func tell(kind: StringName, data: Dictionary) -> void:
 			toast("Weiche aufgefahren: Die Zungen liegen jetzt %s" % SIDES.get(data.side, ""), 4.0)
 		&"switch_damaged":
 			toast("Verschlossene Weiche aufgefahren und beschädigt", 5.0)
+		&"impact":
+			toast("Aufprall mit %d km/h" % roundi(data.speed_mps * 3.6), 5.0)
 		&"track_end":
 			toast("Ende des abgebildeten Gleisnetzes. Fahrtrichtung wechseln und zurückfahren.", 5.0)
 		&"warning":

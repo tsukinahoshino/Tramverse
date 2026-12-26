@@ -95,6 +95,7 @@ Die App nennt die Platzhalter dauerhaft oben rechts, am Fahrzeug und unter „Hi
 | Gleisgraph, Weichenwege, Objekte voraus | `game/systems/track/track_network.gd`, Geometrie in `native/tram_core` |
 | Weichen, eingleisige Abschnitte, Vorrang an Kreuzungen | `game/systems/signals/` |
 | Gelenkkinematik, Fahrdynamik und Haftung | `game/systems/vehicles/articulation.gd`, `drive_dynamics.gd` |
+| Federung, Querkräfte, Entgleisen, Zusammenstoß | `game/systems/vehicles/ride.gd`, `rail_vehicles.gd` |
 | Fahrerstand und Touch | `game/systems/vehicles/cab_view.gd`, `touch/`, `game/core/touch/` |
 | Takt, KI-Bahnen, Fahrgäste, Straßenverkehr, Bewertung | `game/systems/simulation/` |
 | Fahrplan | `game/systems/timetable/` |
@@ -110,6 +111,12 @@ Die App nennt die Platzhalter dauerhaft oben rechts, am Fahrzeug und unter „Hi
 **Bremsen.** Alle Drehgestelle bremsen im Verhältnis ihrer Last. Die elektrodynamische Bremse geht vor und klingt unter 7 km/h aus, die Scheibenbremse füllt auf. Bei Gefahr kommen Magnetschienenbremse und Sand dazu. Die Haltestellenbremse legt sich im Stand ein, sperrt mit den Türen das Anfahren und löst erst, wenn die Zugkraft das Fahrzeug am Hang hält. Der Federspeicher wirkt als Feststellbremse.
 
 **Haftung und Sicht.** Trocken nach Curtius und Kniffler, bei Regen 62 %, bei Schnee 40 % davon. Die Abschläge sind Annahmen. Übersteigt die geforderte Kraft die Haftung, gleiten oder schleudern die Räder dieses Drehgestells, bis der Schutz die Kraft zurücknimmt. Die Sicht sinkt bei Regen auf 500 m, bei Schnee auf 300 m, bei Nebel auf 80 m. Bei Schnee und Nebel fahren die KI-Bahnen deshalb langsamer.
+
+**Federung.** Jeder Aufbau federt, nickt und wankt über seinen Fahrwerken (`ride.gd`). Im Bogen lehnt er sich nach außen, beim Bremsen taucht die Front ein, kleine Gleislagefehler regen ihn an. Auf dem Brandenburger Ring sind es bei zulässiger Fahrt höchstens 1,2 Grad und 11 mm. Die Kamera im Fahrerstand sitzt im Aufbau und bewegt sich mit.
+
+**Entgleisen.** Aus Tempo, Krümmung und Überhöhung folgt die Querkraft je Fahrwerk. Hebt das innere Rad länger als 0,25 s ab, entgleist das Fahrzeug, rutscht mit Reibung 0,35 aus und die Fahrt ist zu Ende. Bei 1000 mm Spur und 25 m Radius liegt die Grenze bei rund 35 km/h. Auf dem Ring werden bei zulässiger Fahrt höchstens 17 % der Kippgrenze erreicht. Umkippen wird als Entgleisen dargestellt.
+
+**Zusammenstoß.** Trifft ein Fahrzeugende auf eine andere Bahn, tauschen beide Impuls aus, die getroffene Bahn wird angeschoben. Ab 7 m/s Aufprall entgleisen beide. Das Gleisende wirkt wie ein fester Prellbock. An Kreuzungen und beim Einfahren aus einem Weichenzweig gibt es noch keinen Aufprall, ebenso nicht mit Autos. Schwerpunkt, Federraten, Dämpfung, Stoßzahl und Grenzwerte sind Annahmen, kein Hersteller nennt sie.
 
 **Verkehr.** Autos, Busse und Fußgänger halten an gesteuerten Kreuzungen bei Gelb und Rot, an den anderen, wenn eine Bahn kommt oder dort steht. Bahnen bremsen nicht für sie. Unter sich kennen die Autos keine Vorfahrt. Verkehr läuft nur im Umkreis von 300 m. In Brandenburg fährt er nur auf kurzen Stücken an den Querungen, ein Straßennetz gibt es noch nicht. Gesteuerte Kreuzungen hat nur das Testfeld, in Brandenburg sind weder Ampeln noch Signale belegt.
 

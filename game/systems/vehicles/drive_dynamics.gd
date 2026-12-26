@@ -22,6 +22,8 @@ const GUARD_RISE_PER_S := 0.6
 const GUARD_MIN := 0.25
 const INTERNAL_OHM := 0.055
 const DRIVE_EFFICIENCY := 0.88
+## Reibung eines entgleisten Fahrzeugs auf Pflaster und Schotter. Annahme.
+const DERAILED_FRICTION := 0.35
 const DOOR_MOVE_S := 1.6
 const DOOR_WARNING_S := 1.2
 
@@ -41,6 +43,7 @@ var slipping := false
 var stop_brake := true
 var parking_engaged := false
 var emergency := false
+var derailed := false
 var reverser := 1
 var sanding := false
 var line_voltage := 0.0
@@ -176,13 +179,13 @@ func step(command: TvDriveCommand, grade: PackedFloat64Array, curvature: PackedF
 	for i in _share.size():
 		gravity -= weight * _share[i] * grade[i] / sqrt(1.0 + grade[i] * grade[i])
 		bend += mass_kg * _share[i] * curvature[i] * _resistance[3]
-	var drag := _resistance[0] + _resistance[1] * kmh + _resistance[2] * kmh * kmh + bend
+	var drag := _resistance[0] + _resistance[1] * kmh + _resistance[2] * kmh * kmh + bend + (weight * DERAILED_FRICTION if derailed else 0.0)
 
 	# Sollwerte. Eine Gefahrbremsung löst sich erst im Stand und mit zurückgenommenem Befehl.
 	emergency = command.emergency_brake or not command.deadman or emergency and not standing
 	parking_engaged = command.parking_brake or standing and (command.reverser == 0 or not command.pantograph)
 	sanding = command.sanding or emergency and not standing
-	var may_pull := doors_locked() and not emergency and not parking_engaged and command.pantograph and reverser != 0 and command.reverser == reverser
+	var may_pull := not derailed and doors_locked() and not emergency and not parking_engaged and command.pantograph and reverser != 0 and command.reverser == reverser
 	var jerk: float = _limits["jerk_mps3"] * inertia * delta
 	# Bei Höchstgeschwindigkeit regelt der Umrichter ab.
 	var wanted_pull := command.drive * _at(_effort, kmh) * clampf((_top_kmh - kmh) / 2.0, 0.0, 1.0) if may_pull and command.brake <= 0.0 else 0.0
@@ -199,7 +202,11 @@ func step(command: TvDriveCommand, grade: PackedFloat64Array, curvature: PackedF
 		stop_brake = false
 
 	_wheels(command, kmh, weight, inertia, standing, delta)
-	magnetic = move_toward(magnetic, _at(_curves["magnetic_track"], kmh) * MAGNET_FACTOR.get(rail, 1.0) if emergency and _curves.has("magnetic_track") else 0.0,
+	if derailed:     # Die Räder berühren keine Schiene mehr.
+		traction = 0.0
+		electric = 0.0
+		friction = 0.0
+	magnetic = move_toward(magnetic, _at(_curves["magnetic_track"], kmh) * MAGNET_FACTOR.get(rail, 1.0) if emergency and not derailed and _curves.has("magnetic_track") else 0.0,
 		_peak(_curves["magnetic_track"]) / _response["magnetic_track"] * delta) if _curves.has("magnetic_track") else 0.0
 
 	# Bewegungsgleichung. Bremsen und Widerstände wirken der Bewegung entgegen, im Stand nur bis zur Höhe der treibenden Kraft.
@@ -331,7 +338,7 @@ func _power(command: TvDriveCommand, _delta: float) -> void:
 func save() -> Dictionary:
 	return {"speed": speed, "travelled": travelled, "load": load_share, "reverser": reverser, "stop_brake": stop_brake, "emergency": emergency,
 		"doors_released": doors_released, "door_opening": door_opening, "traction": _asked_traction, "brake": _asked_brake,
-		"brake_e": Array(_brake_e), "brake_f": Array(_brake_f), "parking": parking, "magnetic": magnetic, "guard": Array(_guard)}
+		"brake_e": Array(_brake_e), "brake_f": Array(_brake_f), "parking": parking, "magnetic": magnetic, "guard": Array(_guard), "derailed": derailed}
 
 
 func restore(state: Dictionary) -> void:
@@ -349,4 +356,5 @@ func restore(state: Dictionary) -> void:
 	_brake_f = PackedFloat64Array(state.brake_f)
 	parking = state.parking
 	magnetic = state.magnetic
+	derailed = state.get("derailed", false)
 	_guard = PackedFloat64Array(state.guard)

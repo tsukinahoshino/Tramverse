@@ -193,6 +193,7 @@ func _run() -> void:
 	await _timetable()
 	await _career_depot_explore()
 	await _lights()
+	await _derail()
 	_app.queue_free()
 	await process_frame
 	saved.load_file()
@@ -219,6 +220,19 @@ func _lights() -> void:
 	_check(await _start(depot), "Abfahrtkontrolle bei Nacht beginnt")
 	await create_timer(0.3).timeout
 	_check(not _state().headlight, "Dort schaltet man selbst ein")
+	_app._to_start()
+	await process_frame
+
+
+## Entgleist beendet das Fahrzeug die Fahrt mit einem Bericht.
+func _derail() -> void:
+	_check(await _start(_app.menu.free_session(_want[0])), "Fahrt vor dem Entgleisen beginnt")
+	var car: Object = _app.systems.vehicles._cars.values()[0]
+	car.dynamics.start_rolling(5.0)
+	car.ride.hit(0.0, 10.0)
+	_check(await _wait(func() -> bool: return paused and _texts(_app.menu).contains("Fahrzeug entgleist"), 12.0), "Nach dem Entgleisen erscheint der Bericht")
+	_check(_state().derailed and _state().speed_mps == 0.0 and _texts(_app.menu).contains("Entgleisung (1)"), "Das Fahrzeug steht neben dem Gleis, der Bericht nennt es")
+	_app.resume()
 	_app._to_start()
 	await process_frame
 

@@ -14,6 +14,9 @@ var occupied: PackedFloat64Array
 ## (Ost, Nord, Höhe), hinterer Punkt (Ost, Nord, Höhe) auf Schienenhöhe, Querneigung in Grad (nach rechts geneigt positiv).
 ## Beim Kasten sind das seine beiden Enden, beim Drehgestell der vordere und der hintere Radsatz.
 var frames: PackedFloat64Array
+## Bewegung der Aufbauten in der Federung, gleiche Reihenfolge wie frames, je SWAY_STRIDE Werte: Höhe vorn und hinten, Versatz nach
+## rechts vorn und hinten in m, Wanken in Grad (nach rechts positiv). Kommt zu frames dazu, leer heißt keine Bewegung.
+var sway: PackedFloat64Array
 ## Geschwindigkeit in Blickrichtung, negativ bei Rückwärtsfahrt.
 var speed_mps := 0.0
 var acceleration_mps2 := 0.0
@@ -32,6 +35,13 @@ var doors_released := false
 ## 0 zu bis 1 ganz offen.
 var door_opening := 0.0
 var wheel_slip := false
+## Unausgeglichene Querbeschleunigung, nach rechts positiv, und Entlastung der inneren Schiene (ab 1 hebt das Rad ab).
+var lateral_mps2 := 0.0
+var unloading := 0.0
+## Entgleist: Das Fahrzeug rutscht bis zum Stand und fährt nicht mehr.
+var derailed := false
+## Geschwindigkeit eines Aufpralls in diesem Tick, sonst 0.
+var impact_mps := 0.0
 ## Fahrtrichtung des Umrichters: 1 vorwärts, 0 aus, -1 rückwärts.
 var reverser := 1
 ## Haltestellenbremse hält das Fahrzeug, Federspeicher ist eingelegt, Gefahrbremsung läuft.
@@ -52,6 +62,7 @@ var mass_kg := 0.0
 var tier := 0
 
 const FRAME_STRIDE := 7
+const SWAY_STRIDE := 5
 
 
 ## Unabhängige Kopie für einen Snapshot.

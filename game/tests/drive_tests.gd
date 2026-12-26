@@ -17,6 +17,7 @@ const ONE_FAILED_M := {20: 20.0, 30: 40.0, 40: 65.0, 50: 94.0, 60: 131.0, 70: 17
 const Path := preload("res://systems/vehicles/vehicle_path.gd")
 const Articulation := preload("res://systems/vehicles/articulation.gd")
 const Dynamics := preload("res://systems/vehicles/drive_dynamics.gd")
+const Ride := preload("res://systems/vehicles/ride.gd")
 
 var _checks := 0
 var _failures := 0
@@ -33,6 +34,9 @@ func _run() -> void:
 	_kinematics_field()
 	_dynamics()
 	_hill()
+	_suspension()
+	_too_fast()
+	_collisions()
 	if FileAccess.file_exists(TRAMLINK):
 		_seven_parts(JSON.parse_string(FileAccess.get_file_as_string(TRAMLINK)))
 	if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(CITY)):
@@ -290,6 +294,143 @@ func _stop_distance(profile: Dictionary, kmh: float, rail: StringName, service :
 	return INF
 
 
+func _field_profile() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(FIELD + "/vehicles/vh-testbahn.json"))
+
+
+## Federung: Endlagen gegen die Handrechnung, Gelenke geschlossen, Ruhe im Stand.
+func _suspension() -> void:
+	var profile := _field_profile()
+	var count: int = profile.bogies.size()
+	var bodies: int = profile.bodies.size()
+	var none := PackedFloat64Array()
+	none.resize(count)
+	var at := PackedFloat64Array()
+	at.resize(count * 2)
+	var still := Ride.new(profile)
+	for i in 600:
+		still.step(0.0, 0.0, at, none, none, TICK)
+	_check(Array(still.sway).all(func(v: float) -> bool: return absf(v) < 1e-9), "Im Stand bewegt sich der Aufbau nicht")
+	# Linksbogen, Radius 100 m, 10 m/s: 1 m/s² nach rechts.
+	var bend := none.duplicate()
+	bend.fill(0.01)
+	var ride := Ride.new(profile)
+	for i in 1200:
+		ride.step(10.0, 0.0, at, bend, none, TICK)
+	var lean := rad_to_deg(Ride.SOFTNESS * 1.0 / Ride.GRAVITY)
+	_check(absf(ride.lateral_mps2 - 1.0) < 1e-9 and absf(ride.sway[4] - lean) < 0.01, "Im Linksbogen wankt der Aufbau %.2f Grad nach rechts, gerechnet %.2f" % [ride.sway[4], lean])
+	# Richtig überhöht hebt sich die Querkraft auf.
+	var canted := none.duplicate()
+	canted.fill(-rad_to_deg(asin(1.0 / Ride.GRAVITY)))
+	var level := Ride.new(profile)
+	for i in 1200:
+		level.step(10.0, 0.0, at, bend, canted, TICK)
+	_check(absf(level.lateral_mps2) < 1e-9 and absf(level.sway[4]) < 1e-6, "Passende Überhöhung hebt die Querkraft auf")
+	var braking := Ride.new(profile)
+	for i in 1200:
+		braking.step(10.0, -1.2, at, none, none, TICK)
+	var last: int = (bodies - 1) * TvVehicleState.SWAY_STRIDE
+	_check(braking.sway[0] < 0.0 and braking.sway[last + 1] > 0.0, "Beim Bremsen taucht die Front ein (%.1f mm) und das Heck steigt" % (braking.sway[0] * 1000.0))
+	for i in bodies - 1:
+		var k := i * TvVehicleState.SWAY_STRIDE
+		_check(absf(braking.sway[k + 1] - braking.sway[k + 5]) < 1e-12, "Am Gelenk %d bleiben die Kästen auf einer Höhe" % (i + 1))
+
+
+## Entgleisen im Bogen: Grenze gegen die Handrechnung am Kippmoment, darunter bleibt alles auf dem Gleis.
+func _too_fast() -> void:
+	var profile := _field_profile()
+	var base: float = profile.gauge_mm.value / 1000.0 + Ride.RAIL_HEAD_M
+	var radius := 25.0
+	var edge := sqrt(Ride.GRAVITY * base / 2.0 / Ride.CENTRE_M * radius)
+	_measured["kippgrenze_r25_kmh"] = edge * 3.6
+	var none := PackedFloat64Array()
+	none.resize(profile.bogies.size())
+	var at := PackedFloat64Array()
+	at.resize(profile.bogies.size() * 2)
+	var bend := none.duplicate()
+	bend.fill(1.0 / radius)
+	for pair: Array in [[0.97, false], [1.03, true]]:
+		var ride := Ride.new(profile)
+		for i in 120:
+			ride.step(edge * pair[0], 0.0, at, bend, none, TICK)
+		_check(ride.derailed == pair[1], "Radius 25 m, %.0f km/h: %s" % [edge * pair[0] * 3.6, "entgleist" if pair[1] else "bleibt im Gleis"])
+	_check(0.65 * Ride.CENTRE_M / (Ride.GRAVITY * base / 2.0) < 0.25, "Bei zulässiger Geschwindigkeit bleibt mehr als drei Viertel Sicherheit")
+	# Entgleist rutscht das Fahrzeug aus und fährt nicht mehr an.
+	var d := Dynamics.new(profile, 600.0)
+	d.start_rolling(10.0)
+	d.derailed = true
+	var go := TvDriveCommand.new()
+	go.drive = 1.0
+	var way := 0.0
+	for i in 600:
+		way += d.step(go, none, none, TICK)
+	_check(d.speed == 0.0 and way > 8.0 and way < 100.0 / 2.0 / (Dynamics.DERAILED_FRICTION * Dynamics.GRAVITY) * 1.4, "Entgleist rutscht das Fahrzeug %.1f m und bleibt stehen" % way)
+	_check(Dynamics.new(profile, 600.0).derailed == false and d.save().derailed, "Der Spielstand merkt sich das Entgleisen")
+
+
+## Aufprall: Impulserhaltung, kein Durchfahren, Fahrt gegen ein stehendes und gegen ein entgegenkommendes Fahrzeug, Gleisende.
+func _collisions() -> void:
+	for pair: Array in [["auf ein stehendes", 5.0, 0.0, true], ["auf ein langsameres", 5.0, 2.0, true], ["gegen ein entgegenkommendes", 3.0, 2.0, false]]:
+		var systems := _open(FIELD)
+		var vehicles: Object = systems.vehicles
+		var length: float = _field_profile().length_m.value
+		var line: int = systems.track.segment_index(&"sg-s-1")
+		var none: Dictionary[StringName, StringName] = systems.signals.switch_sides()
+		var rear := TvTrackPosition.new(line, length + 5.0, true)
+		var ahead: TvTrackPosition = systems.track.advance(rear, length + 10.0 if pair[3] else 10.0, none)
+		if not pair[3]:
+			ahead = TvTrackPosition.new(ahead.segment, ahead.offset_m, false)
+		var a: int = vehicles.spawn(&"vh-testbahn", &"k1", rear)
+		var b: int = vehicles.spawn(&"vh-testbahn", &"k2", ahead)
+		_check(a >= 0 and b >= 0, "Beide Bahnen stehen im Gleis")
+		if a < 0 or b < 0:
+			continue
+		for item: Array in [[a, pair[1]], [b, pair[2]]]:
+			if item[1] > 0.0:
+				vehicles._cars[item[0]].dynamics.start_rolling(item[1])
+		var hit := 0.0
+		var lost := 0.0
+		var worst := 0.0
+		var side := 1.0 if pair[3] else -1.0
+		var momentum := func() -> float:
+			var first: Object = vehicles._cars[a].dynamics
+			var second: Object = vehicles._cars[b].dynamics
+			return first.mass_kg * first.speed + side * second.mass_kg * second.speed
+		for i in 60 * 6:
+			# Impuls vor und nach dem Aufprall allein, ohne Fahrwiderstand.
+			for car: Object in vehicles._cars.values():
+				car.impact = 0.0
+				vehicles._move(car, TICK)
+				vehicles._settle(car)
+			var before: float = momentum.call()
+			vehicles._impacts()
+			if vehicles._cars[a].impact > hit:
+				hit = vehicles._cars[a].impact
+				lost = absf(momentum.call() - before) / absf(before)
+			var front: TvTrackPosition = vehicles.state(a).front
+			var occupied: PackedFloat64Array = vehicles.state(b).occupied
+			for k in range(0, occupied.size(), 3):
+				if int(occupied[k]) == front.segment and front.offset_m > occupied[k + 1] and front.offset_m < occupied[k + 2]:
+					worst = maxf(worst, minf(front.offset_m - occupied[k + 1], occupied[k + 2] - front.offset_m))
+		var closing: float = pair[1] - side * pair[2]
+		_check(hit > closing * 0.8 and hit <= closing + 0.01, "Aufprall %s Fahrzeug mit %.1f m/s" % [pair[0], hit])
+		_check(lost < 1e-9, "Der Impuls bleibt beim Aufprall erhalten (%s)" % String.num_scientific(lost))
+		_check(worst < 0.05, "Die Bahnen fahren nicht ineinander (%.3f m)" % worst)
+	# Zu schnell aufs Gleisende.
+	var systems := _open(FIELD)
+	var depot: int = systems.track.segment_index(&"sg-depot")
+	var spot := TvTrackPosition.new(depot, systems.track.segment_length_m(depot) - 4.0, true)
+	var handle: int = systems.vehicles.spawn(&"vh-testbahn", &"k1", spot)
+	_check(handle >= 0, "Bahn steht vor dem Gleisende")
+	if handle >= 0:
+		systems.vehicles._cars[handle].dynamics.start_rolling(3.0)
+		var impact := 0.0
+		for i in 120:
+			systems.vehicles.tick(TICK)
+			impact = maxf(impact, systems.vehicles.state(handle).impact_mps)
+		_check(impact > 2.5 and systems.vehicles.state(handle).speed_mps == 0.0 and not systems.vehicles.state(handle).derailed, "Am Gleisende prallt sie mit %.1f m/s auf und steht" % impact)
+
+
 func _without(profile: Dictionary, kind: String) -> Dictionary:
 	var other := profile.duplicate(true)
 	for brake: Dictionary in other.brakes:
@@ -494,6 +635,9 @@ func _ring(course: StringName) -> void:
 	var swing := [0.0, 0.0, 0.0]
 	var bend := [0.0, 0.0]
 	var over := 0.0
+	var lateral := 0.0
+	var lift := 0.0
+	var sway := [0.0, 0.0]
 	var saved := {}
 	var i := 0
 	while i < 60 * 1200 and calls.filter(func(c: Array) -> bool: return c[0] == &"stop_arrival").size() < 9:
@@ -501,6 +645,9 @@ func _ring(course: StringName) -> void:
 		var now := systems.vehicles.state(handle)
 		var picture := systems.simulation.snapshot()
 		driver.drive(command, now, picture.guidance)
+		lateral = maxf(lateral, absf(now.lateral_mps2))
+		lift = maxf(lift, now.unloading)
+		sway = [maxf(sway[0], absf(now.sway[4])), maxf(sway[1], absf(now.sway[0]))]
 		if i % 15 == 0:
 			worst = maxf(worst, _pose_error(profile, systems.track, now))
 			for k in 3:
@@ -516,7 +663,9 @@ func _ring(course: StringName) -> void:
 	_check(calls.filter(func(c: Array) -> bool: return c[0] in [&"stop_missed", &"track_end", &"switch_damaged"]).is_empty(), "%s: kein Halt verpasst" % course)
 	_check(worst < 1e-6, "%s: Gelenke und Achsen auf %s m genau" % [course, String.num_scientific(worst)])
 	_check(over < 2.0, "%s: zulässige Geschwindigkeit eingehalten (%.1f km/h darüber)" % [course, over])
-	_measured[String(course)] = {"dauer_s": i / 60.0, "gelenkfehler_m": worst, "ausdrehwinkel_grad": swing, "gelenkwinkel_grad": bend, "halte": arrivals.map(func(c: Array) -> Array: return [c[1], c[2]])}
+	_check(lift < 0.4 and not systems.vehicles.state(handle).derailed, "%s: bei zulässiger Fahrt höchstens %.2f m/s² quer, %.0f %% der Kippgrenze" % [course, lateral, lift * 100.0])
+	_check(sway[0] > 0.2 and sway[0] < 5.0 and sway[1] < 0.03, "%s: Aufbau wankt höchstens %.1f Grad und federt %.0f mm" % [course, sway[0], sway[1] * 1000.0])
+	_measured[String(course)] = {"dauer_s": i / 60.0, "quer_mps2": lateral, "kippgrenze_anteil": lift, "wanken_grad": sway[0], "federn_mm": sway[1] * 1000.0, "gelenkfehler_m": worst, "ausdrehwinkel_grad": swing, "gelenkwinkel_grad": bend, "halte": arrivals.map(func(c: Array) -> Array: return [c[1], c[2]])}
 	# Spielstand: Zwei Fahrten aus demselben Stand mit denselben Befehlen bleiben gleich.
 	var a := _open(CITY)
 	var b := _open(CITY)

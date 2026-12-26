@@ -231,6 +231,9 @@ func _place_camera() -> void:
 func _on_message(kind: StringName, data: Dictionary) -> void:
 	if kind == &"trip_end":
 		_finish_trip(data.report)
+	elif kind == &"derailed":
+		get_tree().paused = true
+		menu.show_report(data.report, false, session.mode, true)
 	elif hud:
 		hud.tell(kind, data)
 

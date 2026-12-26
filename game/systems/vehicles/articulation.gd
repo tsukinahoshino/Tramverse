@@ -70,6 +70,14 @@ func axle_range() -> Vector2:
 	return Vector2(_pivot[0] - _reach[0], _pivot[-1] + _reach[-1])
 
 
+## Querneigung des Gleises unter jedem Drehgestell in Grad, nach rechts positiv.
+func leans() -> PackedFloat64Array:
+	var out := PackedFloat64Array()
+	for axle in _axles:
+		out.append(axle[9] if axle.size() > 9 else 0.0)
+	return out
+
+
 ## Stellen der Drehzapfen als Weg auf path, wenn die Spitze bei front_m steht.
 func pivots(front_m: float) -> PackedFloat64Array:
 	var out := PackedFloat64Array()

@@ -98,7 +98,15 @@
   "tolerance_m": 0.4
  },
  "vehicles": [
-  "skoda-48t"
+  "skoda-48t",
+  "atw-brandenburg-154",
+  "atw-brandenburg-174",
+  "atw-brandenburg-306",
+  "atw-cottbus-65",
+  "atw-cottbus-92",
+  "atw-cottbus-901",
+  "atw-frankfurt-2",
+  "atw-frankfurt-501"
  ],
  "timetable": {
   "source": {

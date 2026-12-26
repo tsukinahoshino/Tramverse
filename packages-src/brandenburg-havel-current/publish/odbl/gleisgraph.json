@@ -407,150 +407,150 @@
    "id": "sg-o1025421478-o12610053095",
    "from_node": "nd-o1025421478",
    "to_node": "nd-o1507770541",
-   "start_azimuth_deg": 245.109916735,
+   "start_azimuth_deg": 245.10992166,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 12.478651134,
-     "radius_m": 794.693026,
+     "length_m": 12.478651529,
+     "radius_m": 794.680727,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 12.478463401,
-     "radius_m": 603.807798,
+     "length_m": 12.47846381,
+     "radius_m": 603.812267,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 12.277556652,
-     "radius_m": 4635.222375,
+     "length_m": 12.27755634,
+     "radius_m": 4635.028034,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 12.276897658,
-     "radius_m": 481.130845,
+     "length_m": 12.27689734,
+     "radius_m": 481.128294,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.048618875,
-     "radius_m": 3376.083899,
+     "length_m": 9.048619008,
+     "radius_m": 3376.072625,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.048623233,
-     "radius_m": 7635.181606,
+     "length_m": 9.048623365,
+     "radius_m": 7634.845869,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 15.291023815,
-     "radius_m": 1591.56057,
+     "length_m": 15.291023956,
+     "radius_m": 1591.554927,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 15.291140448,
-     "radius_m": 17360.668052,
+     "length_m": 15.29114059,
+     "radius_m": 17360.352467,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.706282861,
-     "radius_m": 39720.561797,
+     "length_m": 7.706282897,
+     "radius_m": 39715.034463,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.706043881,
-     "radius_m": 399.449551,
+     "length_m": 7.706043917,
+     "radius_m": 399.448815,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.280255569,
-     "radius_m": 705.890314,
+     "length_m": 6.280255408,
+     "radius_m": 705.887509,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.280296561,
-     "radius_m": 6888.081051,
+     "length_m": 6.280296399,
+     "radius_m": 6887.752767,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.375576243,
-     "radius_m": 279.558525,
+     "length_m": 5.375576337,
+     "radius_m": 279.559657,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.370834586,
-     "radius_m": 51.320259,
+     "length_m": 5.370834676,
+     "radius_m": 51.320244,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.714792376,
-     "radius_m": 39.72381,
+     "length_m": 5.714792351,
+     "radius_m": 39.723793,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.708433885,
-     "radius_m": 30.952384,
+     "length_m": 5.708433867,
+     "radius_m": 30.952382,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.257271519,
-     "radius_m": 29.193235,
+     "length_m": 6.257271528,
+     "radius_m": 29.193239,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.259028539,
-     "radius_m": 30.328707,
+     "length_m": 6.259028543,
+     "radius_m": 30.328708,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.708696889,
-     "radius_m": 32.131359,
+     "length_m": 4.708696896,
+     "radius_m": 32.131355,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.712464229,
-     "radius_m": 43.204456,
+     "length_m": 4.712464242,
+     "radius_m": 43.204476,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 1.015780486,
-     "radius_m": 43.834096,
+     "length_m": 1.015780455,
+     "radius_m": 43.834122,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 1.015810748,
-     "radius_m": 75.814993,
+     "length_m": 1.015810717,
+     "radius_m": 75.815092,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.624103197,
-     "radius_m": 101.105576,
+     "length_m": 5.62410289,
+     "radius_m": 101.105675,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.625114403,
-     "radius_m": 183.727784,
+     "length_m": 5.625114097,
+     "radius_m": 183.72856,
      "turn": "left"
     }
    ],
@@ -594,198 +594,198 @@
    "id": "sg-o1025421478-o1507770544",
    "from_node": "nd-o1025421478",
    "to_node": "nd-o1507770541",
-   "start_azimuth_deg": 245.109916735,
+   "start_azimuth_deg": 245.10992166,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 7.895976693,
-     "radius_m": 58.410497,
+     "length_m": 7.895976927,
+     "radius_m": 58.410619,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.900305394,
-     "radius_m": 73.011659,
+     "length_m": 7.900305546,
+     "radius_m": 73.011506,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.0139791,
-     "radius_m": 292.835627,
+     "length_m": 4.013978995,
+     "radius_m": 292.833564,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.012440265,
-     "radius_m": 57.987948,
+     "length_m": 4.012440158,
+     "radius_m": 57.987879,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.524744169,
-     "radius_m": 41.31427,
+     "length_m": 3.524744225,
+     "radius_m": 41.314217,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.524340865,
-     "radius_m": 37.892693,
+     "length_m": 3.524340926,
+     "radius_m": 37.892687,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.978695848,
-     "radius_m": 49.405854,
+     "length_m": 3.978695946,
+     "radius_m": 49.40588,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.980795998,
-     "radius_m": 319.583193,
+     "length_m": 3.980796095,
+     "radius_m": 319.583948,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.994472091,
-     "radius_m": 991.423418,
+     "length_m": 4.994472189,
+     "radius_m": 991.428182,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.994390245,
-     "radius_m": 335.181444,
+     "length_m": 4.994390341,
+     "radius_m": 335.18217,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.981695449,
-     "radius_m": 576.150126,
+     "length_m": 3.981695505,
+     "radius_m": 576.147528,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.981708697,
-     "radius_m": 1422.827971,
+     "length_m": 3.981708754,
+     "radius_m": 1422.797547,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 13.205345928,
-     "radius_m": 3034.980395,
+     "length_m": 13.205345983,
+     "radius_m": 3035.00098,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 13.205359658,
-     "radius_m": 5197.429719,
+     "length_m": 13.205359712,
+     "radius_m": 5197.317868,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.82790171,
-     "radius_m": 724.296771,
+     "length_m": 9.82790151,
+     "radius_m": 724.302058,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.828035388,
-     "radius_m": 2150.04575,
+     "length_m": 9.828035187,
+     "radius_m": 2150.067024,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.779306537,
-     "radius_m": 2139.967769,
+     "length_m": 6.779306513,
+     "radius_m": 2140.01263,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.779267241,
-     "radius_m": 759.876561,
+     "length_m": 6.779267217,
+     "radius_m": 759.888204,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.096898186,
-     "radius_m": 51862.436628,
+     "length_m": 6.096898454,
+     "radius_m": 51859.628787,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.096888152,
-     "radius_m": 1371.510528,
+     "length_m": 6.096888421,
+     "radius_m": 1371.554939,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.06887223,
-     "radius_m": 507.793961,
+     "length_m": 4.068872076,
+     "radius_m": 507.790716,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.067643335,
-     "radius_m": 66.978182,
+     "length_m": 4.067643184,
+     "radius_m": 66.978215,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.196070772,
-     "radius_m": 48.170268,
+     "length_m": 4.196070712,
+     "radius_m": 48.170284,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.192493946,
-     "radius_m": 31.418529,
+     "length_m": 4.192493885,
+     "radius_m": 31.418531,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.167495352,
-     "radius_m": 28.906447,
+     "length_m": 5.167495332,
+     "radius_m": 28.906445,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.164708852,
-     "radius_m": 26.354887,
+     "length_m": 5.164708844,
+     "radius_m": 26.354895,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.521592319,
-     "radius_m": 26.490709,
+     "length_m": 4.521592247,
+     "radius_m": 26.490715,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.526532606,
-     "radius_m": 35.71379,
+     "length_m": 4.526532527,
+     "radius_m": 35.713786,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.707645378,
-     "radius_m": 45.961654,
+     "length_m": 3.707645294,
+     "radius_m": 45.961647,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.709009663,
-     "radius_m": 81.037475,
+     "length_m": 3.709009579,
+     "radius_m": 81.03745,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.383915887,
-     "radius_m": 85.306651,
+     "length_m": 4.383915883,
+     "radius_m": 85.30659,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.3831218,
-     "radius_m": 63.173967,
+     "length_m": 4.383121797,
+     "radius_m": 63.173958,
      "turn": "right"
     }
    ],
@@ -845,253 +845,253 @@
    "id": "sg-o12610053118-o1507777843",
    "from_node": "nd-o12610053118",
    "to_node": "nd-o1507777865",
-   "start_azimuth_deg": 131.382591627,
+   "start_azimuth_deg": 131.382588071,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 13.530111064,
-     "radius_m": 257.506823,
+     "length_m": 13.530113001,
+     "radius_m": 257.504531,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 13.532091993,
-     "radius_m": 426.995826,
+     "length_m": 13.532093953,
+     "radius_m": 426.989221,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.354936026,
-     "radius_m": 459.301565,
+     "length_m": 6.354935841,
+     "radius_m": 459.303066,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.355023179,
-     "radius_m": 1226.032741,
+     "length_m": 6.355022994,
+     "radius_m": 1226.02087,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.39814663,
-     "radius_m": 282.785728,
+     "length_m": 5.398146986,
+     "radius_m": 282.784487,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.398223001,
-     "radius_m": 386.939556,
+     "length_m": 5.398223358,
+     "radius_m": 386.939455,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.565404638,
-     "radius_m": 588.181335,
+     "length_m": 4.565404764,
+     "radius_m": 588.176076,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.562731213,
-     "radius_m": 54.20169,
+     "length_m": 4.562731334,
+     "radius_m": 54.201639,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.329352957,
-     "radius_m": 37.817424,
+     "length_m": 4.329352815,
+     "radius_m": 37.817412,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.325195491,
-     "radius_m": 27.571116,
+     "length_m": 4.325195358,
+     "radius_m": 27.571125,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.835751816,
-     "radius_m": 28.996544,
+     "length_m": 7.835751822,
+     "radius_m": 28.996547,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.840078153,
-     "radius_m": 30.412881,
+     "length_m": 7.840078143,
+     "radius_m": 30.41288,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.960152034,
-     "radius_m": 29.403283,
+     "length_m": 3.960151985,
+     "radius_m": 29.403294,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.962028942,
-     "radius_m": 35.48875,
+     "length_m": 3.962028889,
+     "radius_m": 35.488754,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.972287862,
-     "radius_m": 42.987039,
+     "length_m": 3.972287799,
+     "radius_m": 42.987026,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.974668388,
-     "radius_m": 108.021232,
+     "length_m": 3.974668326,
+     "radius_m": 108.021177,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.398001082,
-     "radius_m": 190.012387,
+     "length_m": 4.398001035,
+     "radius_m": 190.0125,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.398168248,
-     "radius_m": 492.836693,
+     "length_m": 4.398168202,
+     "radius_m": 492.837172,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 10.914198381,
-     "radius_m": 424.13949,
+     "length_m": 10.914198567,
+     "radius_m": 424.140857,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 10.91479277,
-     "radius_m": 3703.342572,
+     "length_m": 10.914792952,
+     "radius_m": 3703.428829,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.969222349,
-     "radius_m": 2095.336672,
+     "length_m": 8.969222279,
+     "radius_m": 2095.362739,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.969234156,
-     "radius_m": 5642.461974,
+     "length_m": 8.969234085,
+     "radius_m": 5642.031891,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.776329654,
-     "radius_m": 619.897445,
+     "length_m": 6.776329826,
+     "radius_m": 619.89756,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.776262386,
-     "radius_m": 438.674114,
+     "length_m": 6.776262557,
+     "radius_m": 438.67122,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.08688339,
-     "radius_m": 1789.701262,
+     "length_m": 7.086883206,
+     "radius_m": 1789.681569,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.086708575,
-     "radius_m": 401.406752,
+     "length_m": 7.086708389,
+     "radius_m": 401.40479,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.879370666,
-     "radius_m": 532.741662,
+     "length_m": 8.879370805,
+     "radius_m": 532.739735,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.879574603,
-     "radius_m": 5992.17091,
+     "length_m": 8.879574745,
+     "radius_m": 5992.612371,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.920494293,
-     "radius_m": 1535.334791,
+     "length_m": 5.920494049,
+     "radius_m": 1535.349754,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.920282779,
-     "radius_m": 281.098582,
+     "length_m": 5.920282535,
+     "radius_m": 281.098643,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.830757507,
-     "radius_m": 150.279482,
+     "length_m": 4.830757544,
+     "radius_m": 150.279891,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.830981079,
-     "radius_m": 220.963365,
+     "length_m": 4.830981116,
+     "radius_m": 220.964387,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.869329337,
-     "radius_m": 1548.717479,
+     "length_m": 4.869329613,
+     "radius_m": 1548.733456,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.869164473,
-     "radius_m": 238.680466,
+     "length_m": 4.86916475,
+     "radius_m": 238.681774,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.368915817,
-     "radius_m": 363.616046,
+     "length_m": 7.368915529,
+     "radius_m": 363.618643,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.368935401,
-     "radius_m": 378.613943,
+     "length_m": 7.36893511,
+     "radius_m": 378.614017,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.236889816,
-     "radius_m": 445.11583,
+     "length_m": 9.236890095,
+     "radius_m": 445.12058,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.237192422,
-     "radius_m": 1508.00876,
+     "length_m": 9.237192695,
+     "radius_m": 1508.01446,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.784233528,
-     "radius_m": 2115.56282,
+     "length_m": 6.78423339,
+     "radius_m": 2115.673966,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.784185092,
-     "radius_m": 692.558325,
+     "length_m": 6.784184953,
+     "radius_m": 692.558815,
      "turn": "left"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 271.966291,
+     "to_m": 271.966295,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -1159,7 +1159,7 @@
     },
     {
      "from_m": 103.3673,
-     "to_m": 271.966291,
+     "to_m": 271.966295,
      "direction": "forward",
      "limit_kmh": 30.0,
      "basis": "assumed",
@@ -1169,7 +1169,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 271.966291,
+     "to_m": 271.966295,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -1184,37 +1184,37 @@
    "id": "sg-o12610053118-o12610053106",
    "from_node": "nd-o12610053118",
    "to_node": "nd-o4829017451",
-   "start_azimuth_deg": 131.382591627,
+   "start_azimuth_deg": 131.382588071,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 6.878972578,
-     "radius_m": 54.540245,
+     "length_m": 6.878974351,
+     "radius_m": 54.540622,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.888104254,
-     "radius_m": 3667.927204,
+     "length_m": 6.888105906,
+     "radius_m": 3666.601414,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.413590253,
-     "radius_m": 96.75211,
+     "length_m": 4.413590129,
+     "radius_m": 96.752576,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.409664071,
-     "radius_m": 39.050705,
+     "length_m": 4.409663931,
+     "radius_m": 39.050668,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 22.590331,
+     "to_m": 22.590334,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -1242,7 +1242,7 @@
     },
     {
      "from_m": 12.5903,
-     "to_m": 22.590331,
+     "to_m": 22.590334,
      "direction": "both",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -1252,7 +1252,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 22.590331,
+     "to_m": 22.590334,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -1267,37 +1267,37 @@
    "id": "sg-o1507770541-o12556134700",
    "from_node": "nd-o1507770541",
    "to_node": "nd-o4829017451",
-   "start_azimuth_deg": 310.790082525,
+   "start_azimuth_deg": 310.790083342,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 4.185907098,
-     "radius_m": 2583.699889,
+     "length_m": 4.185907323,
+     "radius_m": 2583.578906,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.185578142,
-     "radius_m": 136.110399,
+     "length_m": 4.185578369,
+     "radius_m": 136.110448,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.292238457,
-     "radius_m": 160.271168,
+     "length_m": 6.29223858,
+     "radius_m": 160.271444,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.292550727,
-     "radius_m": 204.598187,
+     "length_m": 6.292550847,
+     "radius_m": 204.597969,
      "turn": "left"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 20.956274,
+     "to_m": 20.956275,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -1317,7 +1317,7 @@
     },
     {
      "from_m": 18.9563,
-     "to_m": 20.956274,
+     "to_m": 20.956275,
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -1327,7 +1327,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 20.956274,
+     "to_m": 20.956275,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -1342,25 +1342,25 @@
    "id": "sg-o1507777859-o1025421478",
    "from_node": "nd-o1507777859",
    "to_node": "nd-o1025421478",
-   "start_azimuth_deg": 245.138834584,
+   "start_azimuth_deg": 245.138839508,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 3.926387651,
-     "radius_m": 565.692328,
+     "length_m": 3.926387451,
+     "radius_m": 565.693775,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.926389861,
-     "radius_m": 610.053354,
+     "length_m": 3.926389661,
+     "radius_m": 610.055039,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 7.852778,
+     "to_m": 7.852777,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -1380,7 +1380,7 @@
     },
     {
      "from_m": 5.8528,
-     "to_m": 7.852778,
+     "to_m": 7.852777,
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -1390,7 +1390,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 7.852778,
+     "to_m": 7.852777,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -1405,30 +1405,30 @@
    "id": "sg-o1507777859-o12610053090",
    "from_node": "nd-o1507777859",
    "to_node": "nd-o1507777865",
-   "start_azimuth_deg": 65.138834584,
+   "start_azimuth_deg": 65.138839508,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 10.077888896,
-     "radius_m": 56.672449,
+     "length_m": 10.077888984,
+     "radius_m": 56.672497,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 10.097347964,
-     "radius_m": 109.337507,
+     "length_m": 10.097348011,
+     "radius_m": 109.337527,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.384428943,
-     "radius_m": 107.635456,
+     "length_m": 6.384428814,
+     "radius_m": 107.635648,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.38546738,
-     "radius_m": 161.297384,
+     "length_m": 6.385467246,
+     "radius_m": 161.297468,
      "turn": "left"
     }
    ],
@@ -1480,397 +1480,397 @@
    "id": "sg-o1507777865-o1507777870",
    "from_node": "nd-o1507777865",
    "to_node": "nd-o1617284559",
-   "start_azimuth_deg": 64.369536994,
+   "start_azimuth_deg": 64.369541719,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 17.532752199,
-     "radius_m": 289.77152,
+     "length_m": 17.532752209,
+     "radius_m": 289.770915,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 17.497833178,
-     "radius_m": 105.437467,
+     "length_m": 17.497833234,
+     "radius_m": 105.437495,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.204419038,
-     "radius_m": 114.093639,
+     "length_m": 7.204419077,
+     "radius_m": 114.09363,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.206806739,
-     "radius_m": 2098.910948,
+     "length_m": 7.206806779,
+     "radius_m": 2098.904928,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.080366879,
-     "radius_m": 371.24626,
+     "length_m": 6.080367008,
+     "radius_m": 371.246025,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.077004961,
-     "radius_m": 73.146508,
+     "length_m": 6.077005092,
+     "radius_m": 73.146524,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.699271207,
-     "radius_m": 80.752213,
+     "length_m": 6.699271312,
+     "radius_m": 80.752225,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.701014535,
-     "radius_m": 109.25062,
+     "length_m": 6.701014636,
+     "radius_m": 109.250563,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.935797199,
-     "radius_m": 113.018366,
+     "length_m": 7.935796877,
+     "radius_m": 113.018449,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.932152856,
-     "radius_m": 77.641401,
+     "length_m": 7.932152534,
+     "radius_m": 77.641426,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.077964863,
-     "radius_m": 81.54987,
+     "length_m": 6.077964243,
+     "radius_m": 81.549832,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.07863185,
-     "radius_m": 93.365315,
+     "length_m": 6.078631229,
+     "radius_m": 93.36525,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.69228938,
-     "radius_m": 128.606468,
+     "length_m": 8.692289813,
+     "radius_m": 128.606463,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.691096223,
-     "radius_m": 110.248694,
+     "length_m": 8.69109666,
+     "radius_m": 110.248721,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.877535003,
-     "radius_m": 129.898256,
+     "length_m": 7.877535569,
+     "radius_m": 129.898248,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.875951081,
-     "radius_m": 100.929231,
+     "length_m": 7.875951648,
+     "radius_m": 100.929245,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.992215079,
-     "radius_m": 78.744751,
+     "length_m": 3.992214823,
+     "radius_m": 78.744737,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.991924365,
-     "radius_m": 68.02347,
+     "length_m": 3.99192411,
+     "radius_m": 68.023448,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.409164635,
-     "radius_m": 90.222714,
+     "length_m": 5.40916412,
+     "radius_m": 90.222694,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.410697575,
-     "radius_m": 387.575568,
+     "length_m": 5.410697061,
+     "radius_m": 387.576054,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.915803699,
-     "radius_m": 1294.351856,
+     "length_m": 7.915804251,
+     "radius_m": 1294.361244,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.915791527,
-     "radius_m": 1059.206568,
+     "length_m": 7.915792079,
+     "radius_m": 1059.202847,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.294946373,
-     "radius_m": 629.255444,
+     "length_m": 11.294946263,
+     "radius_m": 629.254629,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.295230949,
-     "radius_m": 2534.485963,
+     "length_m": 11.295230841,
+     "radius_m": 2534.470611,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.253057403,
-     "radius_m": 5980.296113,
+     "length_m": 8.253057093,
+     "radius_m": 5980.435362,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.253034684,
-     "radius_m": 1396.256032,
+     "length_m": 8.253034376,
+     "radius_m": 1396.256483,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.030270392,
-     "radius_m": 1606.506178,
+     "length_m": 13.030270351,
+     "radius_m": 1606.512893,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.030052197,
-     "radius_m": 797.832993,
+     "length_m": 13.030052157,
+     "radius_m": 797.834663,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.109376978,
-     "radius_m": 3293.669271,
+     "length_m": 7.109377084,
+     "radius_m": 3293.707213,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.10932425,
-     "radius_m": 734.600817,
+     "length_m": 7.109324356,
+     "radius_m": 734.602182,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.958826358,
-     "radius_m": 508.850026,
+     "length_m": 4.95882669,
+     "radius_m": 508.850396,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.956906539,
-     "radius_m": 71.995325,
+     "length_m": 4.956906873,
+     "radius_m": 71.99534,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.914284165,
-     "radius_m": 59.59516,
+     "length_m": 4.914284055,
+     "radius_m": 59.59517,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.916550369,
-     "radius_m": 137.963871,
+     "length_m": 4.916550259,
+     "radius_m": 137.963864,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.044604926,
-     "radius_m": 357.564405,
+     "length_m": 5.044604623,
+     "radius_m": 357.564339,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.044270506,
-     "radius_m": 159.952561,
+     "length_m": 5.044270204,
+     "radius_m": 159.952542,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.070428115,
-     "radius_m": 117.141845,
+     "length_m": 8.070428516,
+     "radius_m": 117.14185,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.0734712,
-     "radius_m": 539.643894,
+     "length_m": 8.073471601,
+     "radius_m": 539.643818,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.919515821,
-     "radius_m": 236.65585,
+     "length_m": 4.91951584,
+     "radius_m": 236.655838,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.91882932,
-     "radius_m": 107.170578,
+     "length_m": 4.918829338,
+     "radius_m": 107.170582,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.223225259,
-     "radius_m": 149.011589,
+     "length_m": 6.22322514,
+     "radius_m": 149.011576,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.224126201,
-     "radius_m": 2314.509413,
+     "length_m": 6.224126082,
+     "radius_m": 2314.509566,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 12.144129997,
-     "radius_m": 1585.007857,
+     "length_m": 12.144130167,
+     "radius_m": 1585.006155,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 12.144181879,
-     "radius_m": 4452.754472,
+     "length_m": 12.144182048,
+     "radius_m": 4452.756119,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 30.984747694,
-     "radius_m": 7648.030273,
+     "length_m": 30.984747234,
+     "radius_m": 7648.054981,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 30.984789051,
-     "radius_m": 49186.390946,
+     "length_m": 30.984788589,
+     "radius_m": 49187.034704,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 21.997988089,
-     "radius_m": 4631.020841,
+     "length_m": 21.99798843,
+     "radius_m": 4631.021557,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 21.998028619,
-     "radius_m": 32632.35719,
+     "length_m": 21.998028961,
+     "radius_m": 32632.692888,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.99054743,
-     "radius_m": 1844.340057,
+     "length_m": 7.990547233,
+     "radius_m": 1844.348435,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.990544621,
-     "radius_m": 1666.442109,
+     "length_m": 7.990544422,
+     "radius_m": 1666.447847,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.050267438,
-     "radius_m": 440.669014,
+     "length_m": 4.050267473,
+     "radius_m": 440.668985,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.050294347,
-     "radius_m": 1858.318692,
+     "length_m": 4.050294383,
+     "radius_m": 1858.312421,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.17588171,
-     "radius_m": 801.319697,
+     "length_m": 3.175881672,
+     "radius_m": 801.31949,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.175320836,
-     "radius_m": 68.722765,
+     "length_m": 3.175320797,
+     "radius_m": 68.722756,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.100430138,
-     "radius_m": 50.230548,
+     "length_m": 3.100430319,
+     "radius_m": 50.23055,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.098256872,
-     "radius_m": 28.031449,
+     "length_m": 3.098257052,
+     "radius_m": 28.031452,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.959799435,
-     "radius_m": 26.288628,
+     "length_m": 3.959799274,
+     "radius_m": 26.288627,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.960272828,
-     "radius_m": 27.162191,
+     "length_m": 3.960272662,
+     "radius_m": 27.162181,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.508333963,
-     "radius_m": 30.732157,
+     "length_m": 4.508333692,
+     "radius_m": 30.732153,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.51258008,
-     "radius_m": 44.58429,
+     "length_m": 4.512579817,
+     "radius_m": 44.584326,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.314996738,
-     "radius_m": 47.056137,
+     "length_m": 4.31499709,
+     "radius_m": 47.056173,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.315985779,
-     "radius_m": 57.364522,
+     "length_m": 4.315986125,
+     "radius_m": 57.364501,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.508841543,
-     "radius_m": 80.630622,
+     "length_m": 4.508841451,
+     "radius_m": 80.630492,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.510013523,
-     "radius_m": 1517.026467,
+     "length_m": 4.510013434,
+     "radius_m": 1516.995914,
      "turn": "left"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 519.913049,
+     "to_m": 519.913048,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -1986,7 +1986,7 @@
     },
     {
      "from_m": 477.8392,
-     "to_m": 519.913049,
+     "to_m": 519.913048,
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -1996,7 +1996,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 519.913049,
+     "to_m": 519.913048,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -2011,289 +2011,289 @@
    "id": "sg-o1507777934-o4048759192",
    "from_node": "nd-o1507777934",
    "to_node": "nd-o12610053118",
-   "start_azimuth_deg": 127.573853146,
+   "start_azimuth_deg": 127.573850277,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 19.833621796,
-     "radius_m": 1245.728839,
+     "length_m": 19.833621828,
+     "radius_m": 1245.722281,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 19.83395351,
-     "radius_m": 2729.687838,
+     "length_m": 19.833953545,
+     "radius_m": 2729.671872,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.071306095,
-     "radius_m": 3976.73976,
+     "length_m": 13.071305931,
+     "radius_m": 3976.727675,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.071317589,
-     "radius_m": 26058.492027,
+     "length_m": 13.071317426,
+     "radius_m": 26058.171132,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 10.255483288,
-     "radius_m": 7254.546396,
+     "length_m": 10.255483349,
+     "radius_m": 7254.759814,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 10.255203268,
-     "radius_m": 564.830512,
+     "length_m": 10.255203328,
+     "radius_m": 564.830303,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.180013164,
-     "radius_m": 522.868912,
+     "length_m": 6.180013221,
+     "radius_m": 522.867625,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.17341522,
-     "radius_m": 54.252483,
+     "length_m": 6.173415281,
+     "radius_m": 54.252503,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.534133613,
-     "radius_m": 50.855087,
+     "length_m": 4.534133607,
+     "radius_m": 50.85507,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.53665765,
-     "radius_m": 127.077166,
+     "length_m": 4.536657644,
+     "radius_m": 127.07693,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.041859167,
-     "radius_m": 367.315509,
+     "length_m": 5.041859119,
+     "radius_m": 367.315878,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.04131834,
-     "radius_m": 131.239696,
+     "length_m": 5.041318288,
+     "radius_m": 131.239373,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.92860929,
-     "radius_m": 91.450899,
+     "length_m": 3.928609399,
+     "radius_m": 91.45082,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.928437757,
-     "radius_m": 80.707071,
+     "length_m": 3.928437868,
+     "radius_m": 80.707152,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.022822754,
-     "radius_m": 112.764073,
+     "length_m": 4.022822711,
+     "radius_m": 112.764293,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.023222034,
-     "radius_m": 444.85575,
+     "length_m": 4.023221989,
+     "radius_m": 444.856478,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.010597228,
-     "radius_m": 257.961069,
+     "length_m": 6.01059724,
+     "radius_m": 257.960336,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.007724746,
-     "radius_m": 75.829767,
+     "length_m": 6.00772476,
+     "radius_m": 75.829786,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.914605757,
-     "radius_m": 91.199047,
+     "length_m": 4.91460572,
+     "radius_m": 91.199074,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.915779529,
-     "radius_m": 788.820886,
+     "length_m": 4.915779491,
+     "radius_m": 788.819403,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 13.777117532,
-     "radius_m": 1157.036116,
+     "length_m": 13.777117554,
+     "radius_m": 1157.038392,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.777271924,
-     "radius_m": 5096.735274,
+     "length_m": 13.777271947,
+     "radius_m": 5096.819446,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 10.861301249,
-     "radius_m": 3823.269629,
+     "length_m": 10.86130124,
+     "radius_m": 3823.301877,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 10.861239102,
-     "radius_m": 1239.906589,
+     "length_m": 10.861239093,
+     "radius_m": 1239.903837,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.423241322,
-     "radius_m": 929.769649,
+     "length_m": 11.423241244,
+     "radius_m": 929.772912,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.423377099,
-     "radius_m": 3960.730864,
+     "length_m": 11.42337702,
+     "radius_m": 3960.761119,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 42.937789046,
-     "radius_m": 474378.949163,
+     "length_m": 42.937788874,
+     "radius_m": 474414.48178,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 42.937788608,
-     "radius_m": 118619.638604,
+     "length_m": 42.937788434,
+     "radius_m": 118616.38823,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.878098244,
-     "radius_m": 2105.812504,
+     "length_m": 3.878098358,
+     "radius_m": 2105.851419,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.878093735,
-     "radius_m": 931.203944,
+     "length_m": 3.878093849,
+     "radius_m": 931.211837,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.975655783,
-     "radius_m": 1521.192156,
+     "length_m": 11.975655886,
+     "radius_m": 1521.179206,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.975712984,
-     "radius_m": 5547.602954,
+     "length_m": 11.975713088,
+     "radius_m": 5547.688362,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 17.111537958,
-     "radius_m": 26110.272102,
+     "length_m": 17.111538012,
+     "radius_m": 26113.45575,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 17.111535693,
-     "radius_m": 12046.769572,
+     "length_m": 17.111535748,
+     "radius_m": 12047.676843,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 15.843595632,
-     "radius_m": 1059.124065,
+     "length_m": 15.843595443,
+     "radius_m": 1059.119522,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 15.843886305,
-     "radius_m": 8322.499704,
+     "length_m": 15.843886118,
+     "radius_m": 8322.411868,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 21.581098129,
-     "radius_m": 24080.051546,
+     "length_m": 21.581098258,
+     "radius_m": 24080.337258,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 21.581097361,
-     "radius_m": 19455.452413,
+     "length_m": 21.581097491,
+     "radius_m": 19457.391467,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 16.757593512,
-     "radius_m": 1491.337108,
+     "length_m": 16.75759341,
+     "radius_m": 1491.31755,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 16.757765664,
-     "radius_m": 9697.648842,
+     "length_m": 16.757765566,
+     "radius_m": 9697.284623,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 14.802574639,
-     "radius_m": 14187.252218,
+     "length_m": 14.802574555,
+     "radius_m": 14187.898963,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 14.802571403,
-     "radius_m": 7682.990911,
+     "length_m": 14.80257132,
+     "radius_m": 7683.680251,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.922588873,
-     "radius_m": 1045.776229,
+     "length_m": 5.922587882,
+     "radius_m": 1045.784649,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.922582675,
-     "radius_m": 886.534419,
+     "length_m": 5.922581683,
+     "radius_m": 886.507821,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.137709684,
-     "radius_m": 299.353205,
+     "length_m": 3.137708794,
+     "radius_m": 299.349354,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.137665612,
-     "radius_m": 188.045538,
+     "length_m": 3.137664728,
+     "radius_m": 188.050404,
      "turn": "left"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 535.600572,
+     "to_m": 535.600567,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -2345,7 +2345,7 @@
     },
     {
      "from_m": 533.6006,
-     "to_m": 535.600572,
+     "to_m": 535.600567,
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -2355,7 +2355,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 535.600572,
+     "to_m": 535.600567,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -2370,78 +2370,78 @@
    "id": "sg-o1507777960-o4828485608",
    "from_node": "nd-o1507777960",
    "to_node": "nd-o1507777934",
-   "start_azimuth_deg": 210.949493026,
+   "start_azimuth_deg": 210.949491057,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 6.237222058,
-     "radius_m": 30.31726,
+     "length_m": 6.237221617,
+     "radius_m": 30.317271,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.22134123,
-     "radius_m": 23.07162,
+     "length_m": 6.221340757,
+     "radius_m": 23.071613,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.89211644,
-     "radius_m": 27.703881,
+     "length_m": 3.892116565,
+     "radius_m": 27.703882,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.893165071,
-     "radius_m": 30.297598,
+     "length_m": 3.893165195,
+     "radius_m": 30.297601,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.12950836,
-     "radius_m": 27.498776,
+     "length_m": 4.129508453,
+     "radius_m": 27.498778,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.127699672,
-     "radius_m": 24.759493,
+     "length_m": 4.127699761,
+     "radius_m": 24.759489,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.249756081,
-     "radius_m": 25.702593,
+     "length_m": 4.249755952,
+     "radius_m": 25.702587,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.255032756,
-     "radius_m": 38.084703,
+     "length_m": 4.255032633,
+     "radius_m": 38.084713,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.068945527,
-     "radius_m": 52.757844,
+     "length_m": 4.068945605,
+     "radius_m": 52.757875,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.070911077,
-     "radius_m": 326.999767,
+     "length_m": 4.070911152,
+     "radius_m": 326.999972,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.365211207,
-     "radius_m": 596.920486,
+     "length_m": 5.365211229,
+     "radius_m": 596.918908,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.365097709,
-     "radius_m": 293.285477,
+     "length_m": 5.36509773,
+     "radius_m": 293.284389,
      "turn": "left"
     }
    ],
@@ -2501,49 +2501,49 @@
    "id": "sg-o1507777960-o8931269665",
    "from_node": "nd-o1507777960",
    "to_node": "nd-o4828486222",
-   "start_azimuth_deg": 210.949493026,
+   "start_azimuth_deg": 210.949491057,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 14.651390376,
-     "radius_m": 172.656302,
+     "length_m": 14.651390205,
+     "radius_m": 172.656163,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 14.660137706,
-     "radius_m": 2267.646512,
+     "length_m": 14.660137549,
+     "radius_m": 2267.633895,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.100897923,
-     "radius_m": 2337.559721,
+     "length_m": 9.100897611,
+     "radius_m": 2337.584648,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.100817352,
-     "radius_m": 825.996017,
+     "length_m": 9.10081704,
+     "radius_m": 825.997636,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.365240827,
-     "radius_m": 318.165989,
+     "length_m": 7.365240759,
+     "radius_m": 318.165952,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.365297058,
-     "radius_m": 349.435925,
+     "length_m": 7.365296991,
+     "radius_m": 349.436777,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 62.243781,
+     "to_m": 62.24378,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -2563,7 +2563,7 @@
     },
     {
      "from_m": 10.0,
-     "to_m": 62.243781,
+     "to_m": 62.24378,
      "direction": "forward",
      "limit_kmh": 30.0,
      "basis": "assumed",
@@ -2573,7 +2573,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 62.243781,
+     "to_m": 62.24378,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -2588,18 +2588,18 @@
    "id": "sg-o1617284559-o6354668558",
    "from_node": "nd-o1617284559",
    "to_node": "nd-o1617284560",
-   "start_azimuth_deg": 314.724238352,
+   "start_azimuth_deg": 314.724233242,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 7.426282983,
-     "radius_m": 936.251906,
+     "length_m": 7.426282862,
+     "radius_m": 936.243656,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.426229152,
-     "radius_m": 606.555927,
+     "length_m": 7.426229034,
+     "radius_m": 606.559708,
      "turn": "left"
     }
    ],
@@ -2643,30 +2643,30 @@
    "id": "sg-o1617284560-o1617284581",
    "from_node": "nd-o1617284560",
    "to_node": "nd-o1617284581",
-   "start_azimuth_deg": 314.47721656,
+   "start_azimuth_deg": 314.477219827,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 8.910053218,
-     "radius_m": 502.34287,
+     "length_m": 8.910053421,
+     "radius_m": 502.341815,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.910270391,
-     "radius_m": 1894.405605,
+     "length_m": 8.910270595,
+     "radius_m": 1894.41015,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.94020907,
-     "radius_m": 11899.838615,
+     "length_m": 5.940208853,
+     "radius_m": 11898.308316,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.940108587,
-     "radius_m": 416.6692,
+     "length_m": 5.940108369,
+     "radius_m": 416.668722,
      "turn": "left"
     }
    ],
@@ -2710,121 +2710,121 @@
    "id": "sg-o1617284581-o8712276021",
    "from_node": "nd-o1617284581",
    "to_node": "nd-o3246825196",
-   "start_azimuth_deg": 312.88503054,
+   "start_azimuth_deg": 312.885026417,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 8.839571078,
-     "radius_m": 503.600849,
+     "length_m": 8.839571084,
+     "radius_m": 503.604085,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.839788521,
-     "radius_m": 2458.997924,
+     "length_m": 8.839788522,
+     "radius_m": 2459.029207,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.857829735,
-     "radius_m": 5664.98965,
+     "length_m": 7.857829763,
+     "radius_m": 5665.072422,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.857829417,
-     "radius_m": 5061.603719,
+     "length_m": 7.857829445,
+     "radius_m": 5061.55491,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.390617237,
-     "radius_m": 520.601379,
+     "length_m": 6.390617514,
+     "radius_m": 520.599262,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.390330847,
-     "radius_m": 243.550554,
+     "length_m": 6.390331123,
+     "radius_m": 243.550187,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.687819706,
-     "radius_m": 582.231323,
+     "length_m": 7.687819678,
+     "radius_m": 582.236627,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.687331818,
-     "radius_m": 251.28539,
+     "length_m": 7.687331787,
+     "radius_m": 251.285225,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.898845651,
-     "radius_m": 291.310257,
+     "length_m": 7.898845623,
+     "radius_m": 291.310747,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.899310638,
-     "radius_m": 1470.452322,
+     "length_m": 7.899310608,
+     "radius_m": 1470.439849,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.431505744,
-     "radius_m": 21143.197483,
+     "length_m": 9.431505939,
+     "radius_m": 21144.268663,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.431086185,
-     "radius_m": 408.118337,
+     "length_m": 9.431086381,
+     "radius_m": 408.118313,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.903341863,
-     "radius_m": 1200.465448,
+     "length_m": 8.903341734,
+     "radius_m": 1200.462221,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.903373474,
-     "radius_m": 2528.279203,
+     "length_m": 8.903373344,
+     "radius_m": 2528.337041,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 25.720368338,
-     "radius_m": 37453.848557,
+     "length_m": 25.720368151,
+     "radius_m": 37459.798159,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 25.720364178,
-     "radius_m": 16559.211206,
+     "length_m": 25.720363991,
+     "radius_m": 16559.586051,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.279197689,
-     "radius_m": 2943.455345,
+     "length_m": 9.279197701,
+     "radius_m": 2943.447071,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.279171168,
-     "radius_m": 1395.154439,
+     "length_m": 9.279171179,
+     "radius_m": 1395.156814,
      "turn": "left"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 184.017683,
+     "to_m": 184.017684,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -2836,7 +2836,7 @@
    "speed": [
     {
      "from_m": 0,
-     "to_m": 184.017683,
+     "to_m": 184.017684,
      "direction": "forward",
      "limit_kmh": 30.0,
      "basis": "assumed",
@@ -2846,7 +2846,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 184.017683,
+     "to_m": 184.017684,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -2861,66 +2861,66 @@
    "id": "sg-o3096400581-o4962096442",
    "from_node": "nd-o3096400581",
    "to_node": "nd-o7289738991",
-   "start_azimuth_deg": 309.781464095,
+   "start_azimuth_deg": 309.781464246,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 9.778548266,
-     "radius_m": 877.732345,
+     "length_m": 9.77854869,
+     "radius_m": 877.737484,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.778275082,
-     "radius_m": 456.235443,
+     "length_m": 9.778275507,
+     "radius_m": 456.236362,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.04833945,
-     "radius_m": 2230.426724,
+     "length_m": 6.048339449,
+     "radius_m": 2230.513164,
      "turn": "right"
     },
     {
      "kind": "arc",
      "length_m": 6.048264457,
-     "radius_m": 484.030984,
+     "radius_m": 484.035677,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.000330469,
-     "radius_m": 7136.691584,
+     "length_m": 7.00033,
+     "radius_m": 7136.759029,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.000310278,
-     "radius_m": 1173.690597,
+     "length_m": 7.00030981,
+     "radius_m": 1173.714461,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 2.000812121,
-     "radius_m": 4354.63064,
+     "length_m": 2.00081214,
+     "radius_m": 4354.452744,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 2.000804034,
-     "radius_m": 286.674072,
+     "length_m": 2.000804054,
+     "radius_m": 286.673536,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.160555018,
-     "radius_m": 159.567248,
+     "length_m": 6.1605551,
+     "radius_m": 159.567244,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.160783957,
-     "radius_m": 190.607686,
+     "length_m": 6.16078404,
+     "radius_m": 190.607965,
      "turn": "right"
     }
    ],
@@ -2964,66 +2964,66 @@
    "id": "sg-o3246825196-o10835706878",
    "from_node": "nd-o3246825196",
    "to_node": "nd-o435223571",
-   "start_azimuth_deg": 310.209074554,
+   "start_azimuth_deg": 310.209075215,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 10.409596974,
-     "radius_m": 1861.990939,
+     "length_m": 10.409597019,
+     "radius_m": 1861.981954,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 10.409608789,
-     "radius_m": 2478.801004,
+     "length_m": 10.409608833,
+     "radius_m": 2478.767315,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 18.886076218,
-     "radius_m": 41784.790998,
+     "length_m": 18.886076125,
+     "radius_m": 41776.103848,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 18.886074287,
-     "radius_m": 15787.436779,
+     "length_m": 18.886074195,
+     "radius_m": 15786.240119,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 18.155658107,
-     "radius_m": 2695.165863,
+     "length_m": 18.155658025,
+     "radius_m": 2695.186701,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 18.15557883,
-     "radius_m": 1836.085447,
+     "length_m": 18.155578747,
+     "radius_m": 1836.081559,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 20.177359161,
-     "radius_m": 126197.85797,
+     "length_m": 20.177359311,
+     "radius_m": 126251.254312,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 20.177359092,
-     "radius_m": 78145.647323,
+     "length_m": 20.177359242,
+     "radius_m": 78137.32097,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.026372689,
-     "radius_m": 1553.087419,
+     "length_m": 3.026372722,
+     "radius_m": 1553.067643,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.026367025,
-     "radius_m": 590.633201,
+     "length_m": 3.026367059,
+     "radius_m": 590.636387,
      "turn": "right"
     }
    ],
@@ -3067,241 +3067,241 @@
    "id": "sg-o435223545-o30653247",
    "from_node": "nd-o435223545",
    "to_node": "nd-o4829017480",
-   "start_azimuth_deg": 122.878123287,
+   "start_azimuth_deg": 122.878137428,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 7.122016574,
-     "radius_m": 423.803356,
+     "length_m": 7.122016539,
+     "radius_m": 423.81165,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.122177093,
-     "radius_m": 2059.804245,
+     "length_m": 7.122177051,
+     "radius_m": 2059.82445,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.981141692,
-     "radius_m": 537.941569,
+     "length_m": 5.98114156,
+     "radius_m": 537.946551,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.981060575,
-     "radius_m": 353.440616,
+     "length_m": 5.981060441,
+     "radius_m": 353.440829,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.177295455,
-     "radius_m": 1621.158214,
+     "length_m": 7.177295579,
+     "radius_m": 1621.166275,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.177244853,
-     "radius_m": 703.100495,
+     "length_m": 7.177244977,
+     "radius_m": 703.096307,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.086928115,
-     "radius_m": 3031.346204,
+     "length_m": 11.086928025,
+     "radius_m": 3031.460947,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.086548656,
-     "radius_m": 538.357906,
+     "length_m": 11.086548567,
+     "radius_m": 538.358848,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.997497764,
-     "radius_m": 1013.17817,
+     "length_m": 13.997497893,
+     "radius_m": 1013.180576,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.997701612,
-     "radius_m": 3487.232672,
+     "length_m": 13.99770174,
+     "radius_m": 3487.283321,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.158526861,
-     "radius_m": 2614.178761,
+     "length_m": 7.158526778,
+     "radius_m": 2614.297157,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.158527653,
-     "radius_m": 2881.905453,
+     "length_m": 7.15852757,
+     "radius_m": 2881.914222,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.127900948,
-     "radius_m": 352.513999,
+     "length_m": 5.127900963,
+     "radius_m": 352.515517,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.127562563,
-     "radius_m": 161.869274,
+     "length_m": 5.127562578,
+     "radius_m": 161.869426,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.275109309,
-     "radius_m": 247.422864,
+     "length_m": 7.275109317,
+     "radius_m": 247.42238,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.275605807,
-     "radius_m": 1076.395845,
+     "length_m": 7.275605816,
+     "radius_m": 1076.395398,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.134712779,
-     "radius_m": 675.181449,
+     "length_m": 8.134712805,
+     "radius_m": 675.178621,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.134811163,
-     "radius_m": 47570.018204,
+     "length_m": 8.134811189,
+     "radius_m": 47545.999321,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.019613032,
-     "radius_m": 620.446576,
+     "length_m": 5.019612933,
+     "radius_m": 620.444587,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.01963443,
-     "radius_m": 1327.454741,
+     "length_m": 5.019634332,
+     "radius_m": 1327.48305,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.908386812,
-     "radius_m": 423.365189,
+     "length_m": 4.90838696,
+     "radius_m": 423.362085,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.906916728,
-     "radius_m": 80.36359,
+     "length_m": 4.906916879,
+     "radius_m": 80.363645,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.737590853,
-     "radius_m": 80.503042,
+     "length_m": 6.737590884,
+     "radius_m": 80.503117,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.74145921,
-     "radius_m": 616.141489,
+     "length_m": 6.741459234,
+     "radius_m": 616.138951,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 15.021853484,
-     "radius_m": 1342.585681,
+     "length_m": 15.021853542,
+     "radius_m": 1342.583432,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 15.022002203,
-     "radius_m": 5944.004751,
+     "length_m": 15.022002263,
+     "radius_m": 5944.02031,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.028468422,
-     "radius_m": 440.828235,
+     "length_m": 6.02846825,
+     "radius_m": 440.829657,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.02828747,
-     "radius_m": 257.703581,
+     "length_m": 6.028287298,
+     "radius_m": 257.703817,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.083176482,
-     "radius_m": 578.777471,
+     "length_m": 7.083176215,
+     "radius_m": 578.77709,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.083254293,
-     "radius_m": 1671.825202,
+     "length_m": 7.083254027,
+     "radius_m": 1671.839247,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 14.166462239,
-     "radius_m": 11579.150403,
+     "length_m": 14.166462381,
+     "radius_m": 11579.9149,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 14.166460912,
-     "radius_m": 8750.014935,
+     "length_m": 14.166461053,
+     "radius_m": 8749.587115,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.292527269,
-     "radius_m": 1038.023428,
+     "length_m": 5.292527402,
+     "radius_m": 1038.005431,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.292388561,
-     "radius_m": 286.811379,
+     "length_m": 5.292388694,
+     "radius_m": 286.811846,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.909382482,
-     "radius_m": 371.769167,
+     "length_m": 5.909382554,
+     "radius_m": 371.770214,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.909506182,
-     "radius_m": 4871.223235,
+     "length_m": 5.909506253,
+     "radius_m": 4871.426974,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.096858812,
-     "radius_m": 446.503398,
+     "length_m": 5.096859092,
+     "radius_m": 446.50107,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.096192705,
-     "radius_m": 123.654914,
+     "length_m": 5.096192989,
+     "radius_m": 123.655134,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 296.652792,
+     "to_m": 296.652793,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -3337,7 +3337,7 @@
     },
     {
      "from_m": 294.6528,
-     "to_m": 296.652792,
+     "to_m": 296.652793,
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -3347,7 +3347,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 296.652792,
+     "to_m": 296.652793,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -3362,37 +3362,37 @@
    "id": "sg-o435223571-o8712276028",
    "from_node": "nd-o435223571",
    "to_node": "nd-o4829017462",
-   "start_azimuth_deg": 310.372700524,
+   "start_azimuth_deg": 310.372700675,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 5.740943781,
-     "radius_m": 454.496747,
+     "length_m": 5.740943569,
+     "radius_m": 454.500059,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.741019387,
-     "radius_m": 4656.13803,
+     "length_m": 5.741019173,
+     "radius_m": 4655.873913,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.178854831,
-     "radius_m": 254.768017,
+     "length_m": 5.17885494,
+     "radius_m": 254.769013,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.178760626,
-     "radius_m": 206.083155,
+     "length_m": 5.178760732,
+     "radius_m": 206.082833,
      "turn": "left"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 21.839579,
+     "to_m": 21.839578,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -3412,7 +3412,7 @@
     },
     {
      "from_m": 19.8396,
-     "to_m": 21.839579,
+     "to_m": 21.839578,
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -3422,7 +3422,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 21.839579,
+     "to_m": 21.839578,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -3437,138 +3437,138 @@
    "id": "sg-o4546728419-o8712276027",
    "from_node": "nd-o4546728419",
    "to_node": "nd-o4829017437",
-   "start_azimuth_deg": 128.406844236,
+   "start_azimuth_deg": 128.406845157,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 14.904415139,
-     "radius_m": 305.714532,
+     "length_m": 14.904415173,
+     "radius_m": 305.714652,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 14.907197133,
-     "radius_m": 1271.304905,
+     "length_m": 14.907197165,
+     "radius_m": 1271.305487,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.733578522,
-     "radius_m": 1476.144058,
+     "length_m": 11.73357863,
+     "radius_m": 1476.134173,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.733632787,
-     "radius_m": 4232.235724,
+     "length_m": 11.733632897,
+     "radius_m": 4232.424293,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.780537496,
-     "radius_m": 27743.124568,
+     "length_m": 11.780537342,
+     "radius_m": 27738.306455,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.780534257,
-     "radius_m": 6315.424457,
+     "length_m": 11.780534103,
+     "radius_m": 6315.354611,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 12.186564927,
-     "radius_m": 1066.030483,
+     "length_m": 12.186565162,
+     "radius_m": 1066.039804,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 12.186560484,
-     "radius_m": 1048.618766,
+     "length_m": 12.186560713,
+     "radius_m": 1048.60663,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.162145536,
-     "radius_m": 1009.000866,
+     "length_m": 11.162145402,
+     "radius_m": 1009.004192,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.162251896,
-     "radius_m": 3937.118746,
+     "length_m": 11.162251761,
+     "radius_m": 3937.090728,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 12.176993701,
-     "radius_m": 9882.20607,
+     "length_m": 12.176993637,
+     "radius_m": 9882.199837,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 12.176987964,
-     "radius_m": 4546.857568,
+     "length_m": 12.1769879,
+     "radius_m": 4546.950269,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.65920429,
-     "radius_m": 846.209362,
+     "length_m": 11.659204587,
+     "radius_m": 846.2029,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.659257488,
-     "radius_m": 1003.156649,
+     "length_m": 11.659257789,
+     "radius_m": 1003.155579,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 10.206026139,
-     "radius_m": 3311.766876,
+     "length_m": 10.206025892,
+     "radius_m": 3311.607902,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 10.206011627,
-     "radius_m": 1980.321724,
+     "length_m": 10.20601138,
+     "radius_m": 1980.336726,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 25.015442899,
-     "radius_m": 53606.630177,
+     "length_m": 25.015442876,
+     "radius_m": 53601.533144,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 25.015443317,
-     "radius_m": 192248.712313,
+     "length_m": 25.015443294,
+     "radius_m": 192225.202136,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 10.488994463,
-     "radius_m": 1826.199435,
+     "length_m": 10.488994517,
+     "radius_m": 1826.199274,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 10.489023282,
-     "radius_m": 75765.732608,
+     "length_m": 10.489023335,
+     "radius_m": 75799.773414,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 0.876072295,
-     "radius_m": 888.926458,
+     "length_m": 0.876072272,
+     "radius_m": 888.92217,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 0.876071647,
-     "radius_m": 278.877351,
+     "length_m": 0.876071622,
+     "radius_m": 278.876788,
      "turn": "right"
     }
    ],
@@ -3612,78 +3612,78 @@
    "id": "sg-o469414818-o8931269660",
    "from_node": "nd-o469414818",
    "to_node": "nd-o4828486230",
-   "start_azimuth_deg": 36.579344615,
+   "start_azimuth_deg": 36.579342871,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 8.814251391,
-     "radius_m": 196.265375,
+     "length_m": 8.814251262,
+     "radius_m": 196.26569,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.813307262,
-     "radius_m": 153.375076,
+     "length_m": 8.813307134,
+     "radius_m": 153.375252,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.034829355,
-     "radius_m": 490.397507,
+     "length_m": 3.034829442,
+     "radius_m": 490.397806,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.034788985,
-     "radius_m": 215.715611,
+     "length_m": 3.034789072,
+     "radius_m": 215.71616,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.874401018,
-     "radius_m": 200.102945,
+     "length_m": 9.874400772,
+     "radius_m": 200.103058,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.876324027,
-     "radius_m": 994.127488,
+     "length_m": 9.876323779,
+     "radius_m": 994.133295,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.941061629,
-     "radius_m": 318.910786,
+     "length_m": 4.941061515,
+     "radius_m": 318.910037,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.94110333,
-     "radius_m": 419.43529,
+     "length_m": 4.941103216,
+     "radius_m": 419.433939,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 0.941922056,
-     "radius_m": 424.193158,
+     "length_m": 0.941921983,
+     "radius_m": 424.192142,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 0.941920978,
-     "radius_m": 218.082712,
+     "length_m": 0.941920906,
+     "radius_m": 218.082011,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.106661344,
-     "radius_m": 124.775937,
+     "length_m": 5.106661543,
+     "radius_m": 124.775707,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.104717854,
-     "radius_m": 64.618222,
+     "length_m": 5.104718056,
+     "radius_m": 64.618203,
      "turn": "left"
     }
    ],
@@ -3751,73 +3751,73 @@
    "id": "sg-o469414818-o12610053047",
    "from_node": "nd-o469414818",
    "to_node": "nd-o1507777934",
-   "start_azimuth_deg": 36.579344615,
+   "start_azimuth_deg": 36.579342871,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 8.847460866,
-     "radius_m": 284.961633,
+     "length_m": 8.847460568,
+     "radius_m": 284.960889,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.812129466,
-     "radius_m": 39.873862,
+     "length_m": 8.812129177,
+     "radius_m": 39.873863,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.828389696,
-     "radius_m": 28.866769,
+     "length_m": 5.828389716,
+     "radius_m": 28.866779,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.827892759,
-     "radius_m": 28.510438,
+     "length_m": 5.827892758,
+     "radius_m": 28.510433,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.537410854,
-     "radius_m": 28.710003,
+     "length_m": 7.537410861,
+     "radius_m": 28.710004,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.538698608,
-     "radius_m": 29.148165,
+     "length_m": 7.538698609,
+     "radius_m": 29.148164,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.526662909,
-     "radius_m": 30.584264,
+     "length_m": 4.526662904,
+     "radius_m": 30.584271,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.5308901,
-     "radius_m": 43.74805,
+     "length_m": 4.530890086,
+     "radius_m": 43.74802,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.390716845,
-     "radius_m": 56.895689,
+     "length_m": 5.390716952,
+     "radius_m": 56.895659,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.393008468,
-     "radius_m": 86.571636,
+     "length_m": 5.393008588,
+     "radius_m": 86.571827,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 64.233261,
+     "to_m": 64.23326,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -3829,7 +3829,7 @@
    "speed": [
     {
      "from_m": 0,
-     "to_m": 64.233261,
+     "to_m": 64.23326,
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -3839,7 +3839,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 64.233261,
+     "to_m": 64.23326,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -3854,97 +3854,97 @@
    "id": "sg-o469414821-o12610053059",
    "from_node": "nd-o469414821",
    "to_node": "nd-o4828486222",
-   "start_azimuth_deg": 309.123050071,
+   "start_azimuth_deg": 309.123054991,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 9.875777852,
-     "radius_m": 74.257404,
+     "length_m": 9.875777431,
+     "radius_m": 74.257243,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.8347738,
-     "radius_m": 37.89137,
+     "length_m": 9.834773538,
+     "radius_m": 37.891401,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.256125795,
-     "radius_m": 34.196271,
+     "length_m": 6.256125794,
+     "radius_m": 34.196259,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.258596819,
-     "radius_m": 36.912325,
+     "length_m": 6.258596827,
+     "radius_m": 36.912319,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.65169324,
-     "radius_m": 34.211799,
+     "length_m": 5.65169329,
+     "radius_m": 34.211809,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.642777485,
+     "length_m": 5.642777527,
      "radius_m": 26.265552,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 1.187005001,
-     "radius_m": 25.11879,
+     "length_m": 1.187005021,
+     "radius_m": 25.118786,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 1.187047025,
+     "length_m": 1.187047044,
      "radius_m": 27.914203,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.744075029,
-     "radius_m": 29.669805,
+     "length_m": 3.744075019,
+     "radius_m": 29.669809,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.747731092,
-     "radius_m": 57.65163,
+     "length_m": 3.747731084,
+     "radius_m": 57.651698,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 0.894352602,
-     "radius_m": 59.001421,
+     "length_m": 0.894352528,
+     "radius_m": 59.001499,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 0.894362276,
-     "radius_m": 89.452751,
+     "length_m": 0.894362204,
+     "radius_m": 89.452769,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.989043024,
-     "radius_m": 94.025401,
+     "length_m": 5.989042682,
+     "radius_m": 94.025369,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.987131656,
-     "radius_m": 67.425152,
+     "length_m": 5.987131306,
+     "radius_m": 67.42507,
      "turn": "left"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 67.150493,
+     "to_m": 67.150491,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -3956,7 +3956,7 @@
    "speed": [
     {
      "from_m": 0,
-     "to_m": 67.150493,
+     "to_m": 67.150491,
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -3966,7 +3966,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 67.150493,
+     "to_m": 67.150491,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -3981,73 +3981,73 @@
    "id": "sg-o469414821-o12610053064",
    "from_node": "nd-o469414821",
    "to_node": "nd-o4828486230",
-   "start_azimuth_deg": 309.123050071,
+   "start_azimuth_deg": 309.123054991,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 7.906097042,
-     "radius_m": 390.561762,
+     "length_m": 7.906096517,
+     "radius_m": 390.557009,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.90261756,
-     "radius_m": 104.762181,
+     "length_m": 7.902617038,
+     "radius_m": 104.762128,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.022923361,
-     "radius_m": 53.171693,
+     "length_m": 4.022923214,
+     "radius_m": 53.171629,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.018136952,
-     "radius_m": 28.420493,
+     "length_m": 4.018136804,
+     "radius_m": 28.420479,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.821238445,
-     "radius_m": 25.048763,
+     "length_m": 4.821238788,
+     "radius_m": 25.048761,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.81826124,
-     "radius_m": 22.860385,
+     "length_m": 4.818261596,
+     "radius_m": 22.860392,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.290572233,
-     "radius_m": 23.877543,
+     "length_m": 3.290572074,
+     "radius_m": 23.877547,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.290908837,
-     "radius_m": 24.689394,
+     "length_m": 3.290908672,
+     "radius_m": 24.689389,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.593823701,
-     "radius_m": 24.033205,
+     "length_m": 5.593823709,
+     "radius_m": 24.033202,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.597028987,
-     "radius_m": 25.724018,
+     "length_m": 5.59702902,
+     "radius_m": 25.724029,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 51.261608,
+     "to_m": 51.261607,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -4083,7 +4083,7 @@
     },
     {
      "from_m": 22.1129,
-     "to_m": 51.261608,
+     "to_m": 51.261607,
      "direction": "forward",
      "limit_kmh": 10.0,
      "basis": "assumed",
@@ -4093,7 +4093,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 51.261608,
+     "to_m": 51.261607,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -4108,42 +4108,42 @@
    "id": "sg-o469477837-o8931269666",
    "from_node": "nd-o469477837",
    "to_node": "nd-o1507777960",
-   "start_azimuth_deg": 211.692474026,
+   "start_azimuth_deg": 211.69247664,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 4.865824019,
-     "radius_m": 657.942105,
+     "length_m": 4.865823889,
+     "radius_m": 657.939201,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.865467064,
-     "radius_m": 159.118578,
+     "length_m": 4.865466933,
+     "radius_m": 159.118414,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 2.007337807,
-     "radius_m": 184.352565,
+     "length_m": 2.007337878,
+     "radius_m": 184.352564,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 2.00735747,
-     "radius_m": 1994.351393,
+     "length_m": 2.00735754,
+     "radius_m": 1994.360151,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.41413327,
-     "radius_m": 334.795993,
+     "length_m": 6.414133518,
+     "radius_m": 334.796051,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.4141612,
-     "radius_m": 361.515127,
+     "length_m": 6.414161447,
+     "radius_m": 361.515517,
      "turn": "right"
     }
    ],
@@ -4195,30 +4195,30 @@
    "id": "sg-o4828485601-o4828485548",
    "from_node": "nd-o4828485601",
    "to_node": "nd-o4828485604",
-   "start_azimuth_deg": 32.86567928,
+   "start_azimuth_deg": 32.865678066,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 5.609792101,
-     "radius_m": 585.375903,
+     "length_m": 5.609792284,
+     "radius_m": 585.375679,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.609312024,
-     "radius_m": 167.704064,
+     "length_m": 5.60931221,
+     "radius_m": 167.704202,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.301080118,
-     "radius_m": 221.429857,
+     "length_m": 7.301079941,
+     "radius_m": 221.430052,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.301448808,
-     "radius_m": 332.822905,
+     "length_m": 7.301448631,
+     "radius_m": 332.823616,
      "turn": "right"
     }
    ],
@@ -4262,18 +4262,18 @@
    "id": "sg-o4828485602-o4828485601",
    "from_node": "nd-o4828485602",
    "to_node": "nd-o4828485601",
-   "start_azimuth_deg": 32.558187641,
+   "start_azimuth_deg": 32.558188061,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 3.760812472,
-     "radius_m": 603.867875,
+     "length_m": 3.760812521,
+     "radius_m": 603.869395,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.760824395,
-     "radius_m": 4367.306136,
+     "length_m": 3.760824444,
+     "radius_m": 4367.239521,
      "turn": "left"
     }
    ],
@@ -4317,25 +4317,25 @@
    "id": "sg-o4828485603-o469477837",
    "from_node": "nd-o4828485603",
    "to_node": "nd-o469477837",
-   "start_azimuth_deg": 210.404457514,
+   "start_azimuth_deg": 210.404457046,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 3.755254049,
-     "radius_m": 234.245747,
+     "length_m": 3.755253871,
+     "radius_m": 234.245177,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.755321463,
-     "radius_m": 582.322334,
+     "length_m": 3.755321284,
+     "radius_m": 582.320902,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 7.510576,
+     "to_m": 7.510575,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -4347,7 +4347,7 @@
    "speed": [
     {
      "from_m": 0,
-     "to_m": 7.510576,
+     "to_m": 7.510575,
      "direction": "forward",
      "limit_kmh": 30.0,
      "basis": "assumed",
@@ -4357,7 +4357,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 7.510576,
+     "to_m": 7.510575,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -4372,30 +4372,30 @@
    "id": "sg-o4828485604-o4828485605",
    "from_node": "nd-o4828485604",
    "to_node": "nd-o4828485605",
-   "start_azimuth_deg": 29.767960041,
+   "start_azimuth_deg": 29.767959102,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 6.276038231,
-     "radius_m": 363.836989,
+     "length_m": 6.276038371,
+     "radius_m": 363.837063,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.276168645,
-     "radius_m": 903.996519,
+     "length_m": 6.276168784,
+     "radius_m": 903.992113,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.13778884,
-     "radius_m": 412.727797,
+     "length_m": 3.137788743,
+     "radius_m": 412.72743,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.137691286,
-     "radius_m": 151.158608,
+     "length_m": 3.137691188,
+     "radius_m": 151.158699,
      "turn": "right"
     }
    ],
@@ -4439,217 +4439,217 @@
    "id": "sg-o4828485605-o7303974799",
    "from_node": "nd-o4828485605",
    "to_node": "nd-o4828486228",
-   "start_azimuth_deg": 32.778993694,
+   "start_azimuth_deg": 32.778994121,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 8.731431578,
-     "radius_m": 115.570023,
+     "length_m": 8.731431797,
+     "radius_m": 115.570129,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.726463244,
-     "radius_m": 77.955764,
+     "length_m": 8.726463438,
+     "radius_m": 77.955693,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.803019979,
-     "radius_m": 89.641346,
+     "length_m": 6.803019438,
+     "radius_m": 89.641224,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.806276949,
-     "radius_m": 1613.431022,
+     "length_m": 6.806276415,
+     "radius_m": 1613.493563,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 12.543701624,
-     "radius_m": 493.459263,
+     "length_m": 12.543702245,
+     "radius_m": 493.458134,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 12.54435778,
-     "radius_m": 2916.589912,
+     "length_m": 12.544358402,
+     "radius_m": 2916.537743,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 22.994647672,
-     "radius_m": 2654.145982,
+     "length_m": 22.994647567,
+     "radius_m": 2654.137145,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 22.994789987,
-     "radius_m": 25860.935676,
+     "length_m": 22.994789883,
+     "radius_m": 25859.507767,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 25.064629882,
-     "radius_m": 121495.201773,
+     "length_m": 25.064629809,
+     "radius_m": 121499.467292,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 25.06462914,
-     "radius_m": 39741.544523,
+     "length_m": 25.064629066,
+     "radius_m": 39747.229118,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.008194216,
-     "radius_m": 2368.25935,
+     "length_m": 3.008193999,
+     "radius_m": 2368.269717,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.008193419,
-     "radius_m": 1374.075675,
+     "length_m": 3.008193202,
+     "radius_m": 1374.054532,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.981135571,
-     "radius_m": 2583.668467,
+     "length_m": 13.981135856,
+     "radius_m": 2583.613371,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.981167043,
-     "radius_m": 9277.973468,
+     "length_m": 13.981167328,
+     "radius_m": 9277.404715,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 26.000873667,
-     "radius_m": 6827.986313,
+     "length_m": 26.000873247,
+     "radius_m": 6827.964811,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 26.000903817,
-     "radius_m": 33965.908781,
+     "length_m": 26.000903396,
+     "radius_m": 33963.254367,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.003720249,
-     "radius_m": 10856.468178,
+     "length_m": 13.003720251,
+     "radius_m": 10856.182753,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 13.003712579,
-     "radius_m": 4457.183337,
+     "length_m": 13.003712583,
+     "radius_m": 4457.198568,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.738680144,
-     "radius_m": 1408.426333,
+     "length_m": 13.738680703,
+     "radius_m": 1408.408442,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.738785647,
-     "radius_m": 7927.914355,
+     "length_m": 13.738786208,
+     "radius_m": 7928.64527,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 37.145079631,
-     "radius_m": 27209.341625,
+     "length_m": 37.145079377,
+     "radius_m": 27208.515732,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 37.145084968,
-     "radius_m": 99476.029999,
+     "length_m": 37.145084715,
+     "radius_m": 99461.996602,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.86426257,
-     "radius_m": 1629.810327,
+     "length_m": 8.864262347,
+     "radius_m": 1629.838467,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.864204874,
-     "radius_m": 854.20451,
+     "length_m": 8.864204652,
+     "radius_m": 854.205595,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 2.767435942,
-     "radius_m": 445.118838,
+     "length_m": 2.767435926,
+     "radius_m": 445.12139,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 2.767432747,
-     "radius_m": 381.905106,
+     "length_m": 2.76743273,
+     "radius_m": 381.906277,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.06885939,
-     "radius_m": 586.84108,
+     "length_m": 9.068859772,
+     "radius_m": 586.842218,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.069030213,
-     "radius_m": 2536.224522,
+     "length_m": 9.069030595,
+     "radius_m": 2536.233585,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.260522256,
-     "radius_m": 10653.056804,
+     "length_m": 11.260522203,
+     "radius_m": 10652.481342,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.260512732,
-     "radius_m": 3354.513182,
+     "length_m": 11.260512677,
+     "radius_m": 3354.509331,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.198217422,
-     "radius_m": 836.441756,
+     "length_m": 6.198217296,
+     "radius_m": 836.443731,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.198152861,
-     "radius_m": 462.107931,
+     "length_m": 6.198152736,
+     "radius_m": 462.109067,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.500530324,
-     "radius_m": 633.986646,
+     "length_m": 4.500530386,
+     "radius_m": 633.988501,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.49889326,
-     "radius_m": 67.707748,
+     "length_m": 4.498893321,
+     "radius_m": 67.707745,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 451.347533,
+     "to_m": 451.347534,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -4693,7 +4693,7 @@
     },
     {
      "from_m": 449.3475,
-     "to_m": 451.347533,
+     "to_m": 451.347534,
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -4703,7 +4703,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 451.347533,
+     "to_m": 451.347534,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -4718,37 +4718,37 @@
    "id": "sg-o4828485613-o4828485603",
    "from_node": "nd-o4828485613",
    "to_node": "nd-o4828485603",
-   "start_azimuth_deg": 207.991961883,
+   "start_azimuth_deg": 207.991962293,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 7.186779089,
-     "radius_m": 238.997575,
+     "length_m": 7.186778928,
+     "radius_m": 238.997369,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.187298893,
-     "radius_m": 1191.61798,
+     "length_m": 7.187298733,
+     "radius_m": 1191.606453,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.163000262,
-     "radius_m": 2127.658685,
+     "length_m": 6.163000707,
+     "radius_m": 2127.639467,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.162778862,
-     "radius_m": 293.97467,
+     "length_m": 6.162779307,
+     "radius_m": 293.974074,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 26.699857,
+     "to_m": 26.699858,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -4760,7 +4760,7 @@
    "speed": [
     {
      "from_m": 0,
-     "to_m": 26.699857,
+     "to_m": 26.699858,
      "direction": "forward",
      "limit_kmh": 30.0,
      "basis": "assumed",
@@ -4770,7 +4770,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 26.699857,
+     "to_m": 26.699858,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -4785,30 +4785,30 @@
    "id": "sg-o4828485614-o4828485612",
    "from_node": "nd-o4828485614",
    "to_node": "nd-o4828485613",
-   "start_azimuth_deg": 212.920978564,
+   "start_azimuth_deg": 212.920978266,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 4.71787184,
-     "radius_m": 51.268619,
+     "length_m": 4.717871825,
+     "radius_m": 51.268622,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.720996306,
-     "radius_m": 205.490295,
+     "length_m": 4.720996291,
+     "radius_m": 205.490369,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.919597189,
-     "radius_m": 22215.052835,
+     "length_m": 4.919597161,
+     "radius_m": 22216.305579,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.91925839,
-     "radius_m": 171.117229,
+     "length_m": 4.919258363,
+     "radius_m": 171.117165,
      "turn": "right"
     }
    ],
@@ -4852,210 +4852,210 @@
    "id": "sg-o4828486222-o10833769540",
    "from_node": "nd-o4828486222",
    "to_node": "nd-o7875139945",
-   "start_azimuth_deg": 218.383344199,
+   "start_azimuth_deg": 218.383342316,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 16.579864787,
-     "radius_m": 585.404319,
+     "length_m": 16.579865021,
+     "radius_m": 585.405195,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 16.580440537,
-     "radius_m": 844.506498,
+     "length_m": 16.580440768,
+     "radius_m": 844.507879,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.255432811,
-     "radius_m": 3728.037956,
+     "length_m": 6.255432837,
+     "radius_m": 3728.05722,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.255404008,
-     "radius_m": 820.886216,
+     "length_m": 6.255404034,
+     "radius_m": 820.891035,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.040718141,
-     "radius_m": 7288.881488,
+     "length_m": 4.040717879,
+     "radius_m": 7289.290984,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.040210858,
-     "radius_m": 104.082726,
+     "length_m": 4.040210597,
+     "radius_m": 104.082819,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.091252929,
-     "radius_m": 66.348325,
+     "length_m": 4.091253039,
+     "radius_m": 66.348384,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.085146038,
-     "radius_m": 27.73107,
+     "length_m": 4.085146149,
+     "radius_m": 27.731076,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.766072871,
-     "radius_m": 22.829076,
+     "length_m": 3.766073011,
+     "radius_m": 22.829078,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.76304551,
-     "radius_m": 19.608618,
+     "length_m": 3.763045644,
+     "radius_m": 19.608615,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.463025972,
-     "radius_m": 20.110003,
+     "length_m": 6.46302596,
+     "radius_m": 20.109997,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.465991028,
-     "radius_m": 20.670893,
+     "length_m": 6.465991058,
+     "radius_m": 20.670895,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.716315853,
-     "radius_m": 22.581899,
+     "length_m": 4.71631588,
+     "radius_m": 22.581902,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.726846542,
-     "radius_m": 36.306167,
+     "length_m": 4.726846564,
+     "radius_m": 36.306164,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.910629212,
-     "radius_m": 46.898325,
+     "length_m": 3.910629258,
+     "radius_m": 46.898323,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.912638453,
-     "radius_m": 139.030436,
+     "length_m": 3.912638501,
+     "radius_m": 139.03043,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.883768546,
-     "radius_m": 338.471934,
+     "length_m": 5.88376858,
+     "radius_m": 338.47218,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.883916628,
-     "radius_m": 14026.56059,
+     "length_m": 5.883916661,
+     "radius_m": 14025.862363,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 17.253356429,
-     "radius_m": 4847.268871,
+     "length_m": 17.253356355,
+     "radius_m": 4847.269628,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 17.253373093,
-     "radius_m": 16611.226502,
+     "length_m": 17.253373019,
+     "radius_m": 16611.855143,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.045529258,
-     "radius_m": 865.432935,
+     "length_m": 8.045529318,
+     "radius_m": 865.432758,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.045524314,
-     "radius_m": 830.720015,
+     "length_m": 8.045524375,
+     "radius_m": 830.725955,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 26.904366049,
-     "radius_m": 124910.781012,
+     "length_m": 26.904365898,
+     "radius_m": 124943.589404,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 26.904366074,
-     "radius_m": 142373.686641,
+     "length_m": 26.904365922,
+     "radius_m": 142392.986707,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.069388706,
-     "radius_m": 853.628963,
+     "length_m": 9.069388644,
+     "radius_m": 853.627905,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.06942771,
-     "radius_m": 1158.617364,
+     "length_m": 9.069427647,
+     "radius_m": 1158.626431,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.184358862,
-     "radius_m": 5595.652245,
+     "length_m": 11.184359395,
+     "radius_m": 5595.563664,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.184356411,
-     "radius_m": 4344.867165,
+     "length_m": 11.184356943,
+     "radius_m": 4344.924823,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.65766062,
-     "radius_m": 564.962069,
+     "length_m": 6.65766033,
+     "radius_m": 564.9561,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.657634909,
-     "radius_m": 489.202203,
+     "length_m": 6.657634622,
+     "radius_m": 489.203572,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.789069866,
-     "radius_m": 1571.798485,
+     "length_m": 9.789069631,
+     "radius_m": 1571.804523,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.788904281,
-     "radius_m": 629.555413,
+     "length_m": 9.788904046,
+     "radius_m": 629.554695,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.119548901,
-     "radius_m": 392.187804,
+     "length_m": 7.119548955,
+     "radius_m": 392.187035,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.119652424,
-     "radius_m": 571.747006,
+     "length_m": 7.119652479,
+     "radius_m": 571.748656,
      "turn": "right"
     }
    ],
@@ -5163,85 +5163,85 @@
    "id": "sg-o4828486228-o7289726907",
    "from_node": "nd-o4828486228",
    "to_node": "nd-o4546728419",
-   "start_azimuth_deg": 52.35586312,
+   "start_azimuth_deg": 52.355862187,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 6.39532038,
-     "radius_m": 35.13321,
+     "length_m": 6.395320385,
+     "radius_m": 35.133207,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.409456173,
-     "radius_m": 78.292354,
+     "length_m": 6.409456179,
+     "radius_m": 78.29233,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.886541021,
-     "radius_m": 51.226639,
+     "length_m": 4.886540979,
+     "radius_m": 51.226634,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.882740609,
-     "radius_m": 35.975732,
+     "length_m": 4.882740569,
+     "radius_m": 35.975735,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.14198445,
-     "radius_m": 33.00399,
+     "length_m": 6.141984447,
+     "radius_m": 33.004003,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.143632332,
-     "radius_m": 34.656282,
+     "length_m": 6.143632319,
+     "radius_m": 34.656287,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.333619809,
-     "radius_m": 37.361503,
+     "length_m": 5.333619841,
+     "radius_m": 37.361472,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.338230998,
-     "radius_m": 53.308143,
+     "length_m": 5.338231045,
+     "radius_m": 53.308141,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 1.012976805,
-     "radius_m": 57.232189,
+     "length_m": 1.01297682,
+     "radius_m": 57.232217,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 1.012990583,
-     "radius_m": 82.691448,
+     "length_m": 1.012990597,
+     "radius_m": 82.691584,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.077689148,
-     "radius_m": 99.01053,
+     "length_m": 6.07768909,
+     "radius_m": 99.010639,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.070399239,
-     "radius_m": 45.056621,
+     "length_m": 6.070399168,
+     "radius_m": 45.056598,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 59.705582,
+     "to_m": 59.705581,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -5253,7 +5253,7 @@
    "speed": [
     {
      "from_m": 0,
-     "to_m": 59.705582,
+     "to_m": 59.705581,
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -5263,7 +5263,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 59.705582,
+     "to_m": 59.705581,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -5278,90 +5278,90 @@
    "id": "sg-o4828486228-o7289726909",
    "from_node": "nd-o4828486228",
    "to_node": "nd-o7289738991",
-   "start_azimuth_deg": 52.35586312,
+   "start_azimuth_deg": 52.355862187,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 2.890681275,
-     "radius_m": 15.17915,
+     "length_m": 2.890681284,
+     "radius_m": 15.179151,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 2.897720737,
-     "radius_m": 34.261412,
+     "length_m": 2.897720746,
+     "radius_m": 34.261417,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 1.575848911,
-     "radius_m": 26.143983,
+     "length_m": 1.575848873,
+     "radius_m": 26.143985,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 1.575932667,
-     "radius_m": 28.793378,
+     "length_m": 1.575932627,
+     "radius_m": 28.793375,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.459586542,
-     "radius_m": 30.641608,
+     "length_m": 6.459586467,
+     "radius_m": 30.641606,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.470745696,
-     "radius_m": 41.933768,
+     "length_m": 6.470745626,
+     "radius_m": 41.93377,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.861021777,
+     "length_m": 6.861021963,
      "radius_m": 39.264325,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.847869995,
-     "radius_m": 29.620943,
+     "length_m": 6.847870185,
+     "radius_m": 29.620945,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 2.414883554,
-     "radius_m": 27.852373,
+     "length_m": 2.414883561,
+     "radius_m": 27.852371,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 2.414794313,
-     "radius_m": 27.065183,
+     "length_m": 2.414794321,
+     "radius_m": 27.065179,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 0.899592569,
-     "radius_m": 26.926923,
+     "length_m": 0.89959255,
+     "radius_m": 26.92692,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 0.899603315,
-     "radius_m": 28.842823,
+     "length_m": 0.899603297,
+     "radius_m": 28.842821,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.484766392,
-     "radius_m": 32.017713,
+     "length_m": 6.484766315,
+     "radius_m": 32.017714,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.497842281,
-     "radius_m": 49.938471,
+     "length_m": 6.497842201,
+     "radius_m": 49.938465,
      "turn": "left"
     }
    ],
@@ -5413,25 +5413,25 @@
    "id": "sg-o4828486230-o6049566993",
    "from_node": "nd-o4828486230",
    "to_node": "nd-o4828485602",
-   "start_azimuth_deg": 29.160185161,
+   "start_azimuth_deg": 29.160181776,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 13.275186157,
-     "radius_m": 814.403682,
+     "length_m": 13.275185956,
+     "radius_m": 814.408619,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.269155516,
-     "radius_m": 175.502075,
+     "length_m": 13.269155316,
+     "radius_m": 175.502148,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 26.544342,
+     "to_m": 26.544341,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -5443,7 +5443,7 @@
    "speed": [
     {
      "from_m": 0,
-     "to_m": 26.544342,
+     "to_m": 26.544341,
      "direction": "forward",
      "limit_kmh": 30.0,
      "basis": "assumed",
@@ -5453,7 +5453,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 26.544342,
+     "to_m": 26.544341,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -5468,66 +5468,66 @@
    "id": "sg-o4829017437-o3094839539",
    "from_node": "nd-o4829017437",
    "to_node": "nd-o4829017455",
-   "start_azimuth_deg": 130.941815016,
+   "start_azimuth_deg": 130.941813299,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 11.354632166,
-     "radius_m": 342.581548,
+     "length_m": 11.354632204,
+     "radius_m": 342.580776,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.35559315,
-     "radius_m": 1246.024051,
+     "length_m": 11.355593192,
+     "radius_m": 1246.012243,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 2.064699516,
-     "radius_m": 855.374282,
+     "length_m": 2.064699437,
+     "radius_m": 855.371628,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 2.064699245,
-     "radius_m": 759.061706,
+     "length_m": 2.064699166,
+     "radius_m": 759.063582,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.195340191,
-     "radius_m": 1316.31053,
+     "length_m": 11.195340295,
+     "radius_m": 1316.32486,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.195400145,
-     "radius_m": 3940.004268,
+     "length_m": 11.195400248,
+     "radius_m": 3940.094089,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 13.215254248,
-     "radius_m": 49354.519122,
+     "length_m": 13.215253996,
+     "radius_m": 49345.287528,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.215252737,
-     "radius_m": 10997.308581,
+     "length_m": 13.215252486,
+     "radius_m": 10998.348174,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.410270131,
-     "radius_m": 1097.11399,
+     "length_m": 4.410270453,
+     "radius_m": 1097.093811,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.410218456,
-     "radius_m": 352.239021,
+     "length_m": 4.410218778,
+     "radius_m": 352.24049,
      "turn": "right"
     }
    ],
@@ -5571,253 +5571,253 @@
    "id": "sg-o4829017451-o12610053120",
    "from_node": "nd-o4829017451",
    "to_node": "nd-o469414821",
-   "start_azimuth_deg": 313.132091564,
+   "start_azimuth_deg": 313.132090432,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 18.188929403,
-     "radius_m": 3222.775341,
+     "length_m": 18.188929244,
+     "radius_m": 3222.759908,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 18.188938511,
-     "radius_m": 3577.921337,
+     "length_m": 18.188938352,
+     "radius_m": 3577.890931,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 60.084597544,
-     "radius_m": 684295.646654,
+     "length_m": 60.084597471,
+     "radius_m": 684651.148634,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 60.084595852,
-     "radius_m": 102246.722885,
+     "length_m": 60.08459578,
+     "radius_m": 102246.463721,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 12.866536783,
-     "radius_m": 6792.124432,
+     "length_m": 12.866536809,
+     "radius_m": 6792.094971,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 12.866506934,
-     "radius_m": 2295.159432,
+     "length_m": 12.866506961,
+     "radius_m": 2295.153957,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 23.932695902,
-     "radius_m": 93656.067029,
+     "length_m": 23.932695886,
+     "radius_m": 93653.760632,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 23.932695599,
-     "radius_m": 51313.625983,
+     "length_m": 23.932695582,
+     "radius_m": 51311.425456,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 2.991577809,
-     "radius_m": 3009.167363,
+     "length_m": 2.991577872,
+     "radius_m": 3009.137055,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 2.991577368,
-     "radius_m": 1802.451581,
+     "length_m": 2.991577431,
+     "radius_m": 1802.44256,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 16.12729995,
-     "radius_m": 4035.216761,
+     "length_m": 16.127300185,
+     "radius_m": 4035.263168,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 16.127319773,
-     "radius_m": 14581.678873,
+     "length_m": 16.127320008,
+     "radius_m": 14582.593894,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 56.291034337,
-     "radius_m": 252555.027252,
+     "length_m": 56.291034101,
+     "radius_m": 252622.535158,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 56.29103424,
-     "radius_m": 212144.100177,
+     "length_m": 56.291034003,
+     "radius_m": 212087.148134,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 10.976502133,
-     "radius_m": 6829.594083,
+     "length_m": 10.976502412,
+     "radius_m": 6830.200542,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 10.976351308,
-     "radius_m": 848.177872,
+     "length_m": 10.976351586,
+     "radius_m": 848.178913,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.978120397,
-     "radius_m": 486.057087,
+     "length_m": 5.97812029,
+     "radius_m": 486.053571,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.974478585,
-     "radius_m": 69.169566,
+     "length_m": 5.974478475,
+     "radius_m": 69.169529,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.051899328,
-     "radius_m": 71.798794,
+     "length_m": 5.051899095,
+     "radius_m": 71.798774,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.053849643,
-     "radius_m": 282.32315,
+     "length_m": 5.053849412,
+     "radius_m": 282.324357,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.040638779,
-     "radius_m": 259.040696,
+     "length_m": 6.040639019,
+     "radius_m": 259.042394,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.037417463,
-     "radius_m": 72.461827,
+     "length_m": 6.037417693,
+     "radius_m": 72.461754,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.965743725,
-     "radius_m": 81.384866,
+     "length_m": 4.965743641,
+     "radius_m": 81.384727,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.967273679,
-     "radius_m": 954.949238,
+     "length_m": 4.967273601,
+     "radius_m": 954.94114,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.915324511,
-     "radius_m": 263.479819,
+     "length_m": 5.915324363,
+     "radius_m": 263.4796,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.910650837,
-     "radius_m": 59.156422,
+     "length_m": 5.91065068,
+     "radius_m": 59.156357,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.876992694,
-     "radius_m": 49.017424,
+     "length_m": 3.876992826,
+     "radius_m": 49.017398,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.878293155,
-     "radius_m": 82.065055,
+     "length_m": 3.878293289,
+     "radius_m": 82.065063,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.994086963,
-     "radius_m": 153.793285,
+     "length_m": 3.994087104,
+     "radius_m": 153.793374,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.994295627,
-     "radius_m": 578.996022,
+     "length_m": 3.994295767,
+     "radius_m": 578.992847,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.965744885,
-     "radius_m": 627.879071,
+     "length_m": 9.965744661,
+     "radius_m": 627.875372,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.965941091,
-     "radius_m": 2517.37326,
+     "length_m": 9.965940868,
+     "radius_m": 2517.31382,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 15.723501996,
-     "radius_m": 10701.836755,
+     "length_m": 15.723502303,
+     "radius_m": 10701.726609,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 15.723478694,
-     "radius_m": 3520.976597,
+     "length_m": 15.723479002,
+     "radius_m": 3520.982414,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.913258821,
-     "radius_m": 905.261733,
+     "length_m": 4.91325883,
+     "radius_m": 905.268111,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.913042433,
-     "radius_m": 207.994868,
+     "length_m": 4.913042441,
+     "radius_m": 207.995049,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.724916557,
-     "radius_m": 197.242359,
+     "length_m": 6.724916572,
+     "radius_m": 197.242332,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.725565462,
-     "radius_m": 3111.350239,
+     "length_m": 6.725565475,
+     "radius_m": 3111.231446,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.316503374,
-     "radius_m": 386.469964,
+     "length_m": 4.316503748,
+     "radius_m": 386.473096,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.31625986,
-     "radius_m": 152.440445,
+     "length_m": 4.316260233,
+     "radius_m": 152.440082,
      "turn": "left"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 557.845472,
+     "to_m": 557.845473,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -5893,7 +5893,7 @@
     },
     {
      "from_m": 555.8455,
-     "to_m": 557.845472,
+     "to_m": 557.845473,
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -5903,7 +5903,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 557.845472,
+     "to_m": 557.845473,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -5918,25 +5918,25 @@
    "id": "sg-o4829017454-o6354668557",
    "from_node": "nd-o4829017454",
    "to_node": "nd-o6354668557",
-   "start_azimuth_deg": 132.530543249,
+   "start_azimuth_deg": 132.530539972,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 4.562215684,
-     "radius_m": 652.117247,
+     "length_m": 4.562215288,
+     "radius_m": 652.109523,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.562135163,
-     "radius_m": 282.53093,
+     "length_m": 4.562134765,
+     "radius_m": 282.530035,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 9.124351,
+     "to_m": 9.12435,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -5948,7 +5948,7 @@
    "speed": [
     {
      "from_m": 0,
-     "to_m": 9.124351,
+     "to_m": 9.12435,
      "direction": "forward",
      "limit_kmh": 30.0,
      "basis": "assumed",
@@ -5958,7 +5958,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 9.124351,
+     "to_m": 9.12435,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -5973,30 +5973,30 @@
    "id": "sg-o4829017455-o4829017454",
    "from_node": "nd-o4829017455",
    "to_node": "nd-o4829017454",
-   "start_azimuth_deg": 132.563534278,
+   "start_azimuth_deg": 132.56353838,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 9.897185741,
-     "radius_m": 442.744324,
+     "length_m": 9.89718585,
+     "radius_m": 442.746565,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.897583176,
-     "radius_m": 2342.270517,
+     "length_m": 9.897583282,
+     "radius_m": 2342.325473,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.949546524,
-     "radius_m": 768.381502,
+     "length_m": 4.949546617,
+     "radius_m": 768.380441,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.949501613,
-     "radius_m": 403.618467,
+     "length_m": 4.949501705,
+     "radius_m": 403.614984,
      "turn": "left"
     }
    ],
@@ -6040,18 +6040,18 @@
    "id": "sg-o4829017462-o3096400581",
    "from_node": "nd-o4829017462",
    "to_node": "nd-o3096400581",
-   "start_azimuth_deg": 308.562568252,
+   "start_azimuth_deg": 308.562569348,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 7.835651306,
-     "radius_m": 336.639001,
+     "length_m": 7.835651298,
+     "radius_m": 336.639516,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.836002473,
-     "radius_m": 3913.346783,
+     "length_m": 7.836002463,
+     "radius_m": 3913.383934,
      "turn": "left"
     }
    ],
@@ -6103,78 +6103,78 @@
    "id": "sg-o4829017462-o4829017457",
    "from_node": "nd-o4829017462",
    "to_node": "nd-o4829017484",
-   "start_azimuth_deg": 308.562568252,
+   "start_azimuth_deg": 308.562569348,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 5.963394883,
-     "radius_m": 47.066607,
+     "length_m": 5.963394925,
+     "radius_m": 47.066602,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.970953838,
-     "radius_m": 202.770578,
+     "length_m": 5.970953884,
+     "radius_m": 202.770718,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.369061133,
-     "radius_m": 123.285099,
+     "length_m": 5.369061186,
+     "radius_m": 123.285059,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.365331268,
-     "radius_m": 53.04688,
+     "length_m": 5.365331326,
+     "radius_m": 53.046903,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.355637923,
-     "radius_m": 40.658569,
+     "length_m": 4.355637969,
+     "radius_m": 40.65857,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.351495528,
-     "radius_m": 28.773532,
+     "length_m": 4.351495565,
+     "radius_m": 28.773517,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.007605816,
-     "radius_m": 29.82968,
+     "length_m": 6.007605828,
+     "radius_m": 29.829681,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.018577863,
-     "radius_m": 43.965053,
+     "length_m": 6.018577872,
+     "radius_m": 43.965051,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.309156019,
-     "radius_m": 50.412062,
+     "length_m": 7.309156003,
+     "radius_m": 50.412058,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.312003889,
-     "radius_m": 57.171939,
+     "length_m": 7.312003892,
+     "radius_m": 57.17199,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.740444196,
-     "radius_m": 41.27709,
+     "length_m": 4.740443905,
+     "radius_m": 41.277103,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.738152934,
-     "radius_m": 34.392385,
+     "length_m": 4.738152625,
+     "radius_m": 34.392352,
      "turn": "left"
     }
    ],
@@ -6234,85 +6234,85 @@
    "id": "sg-o4829017480-o4829017435",
    "from_node": "nd-o4829017480",
    "to_node": "nd-o4546728419",
-   "start_azimuth_deg": 133.554792699,
+   "start_azimuth_deg": 133.554794424,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 7.713208577,
-     "radius_m": 294.359198,
+     "length_m": 7.71320787,
+     "radius_m": 294.356594,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.712571575,
-     "radius_m": 188.304693,
+     "length_m": 7.712570883,
+     "radius_m": 188.305224,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.988344249,
-     "radius_m": 1570.585789,
+     "length_m": 6.98834466,
+     "radius_m": 1570.66715,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.98833988,
-     "radius_m": 1337.452656,
+     "length_m": 6.988340291,
+     "radius_m": 1337.465397,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 10.694274853,
-     "radius_m": 8275.785456,
+     "length_m": 10.694274707,
+     "radius_m": 8274.722469,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 10.694265765,
-     "radius_m": 3104.424201,
+     "length_m": 10.694265619,
+     "radius_m": 3104.445252,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 2.890399602,
-     "radius_m": 4227.221011,
+     "length_m": 2.890399544,
+     "radius_m": 4227.122936,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 2.890395913,
-     "radius_m": 727.556473,
+     "length_m": 2.890395853,
+     "radius_m": 727.553336,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.19058453,
-     "radius_m": 439.086956,
+     "length_m": 5.190584541,
+     "radius_m": 439.086184,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.190630638,
-     "radius_m": 901.545784,
+     "length_m": 5.19063065,
+     "radius_m": 901.549093,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.960733136,
-     "radius_m": 385.978158,
+     "length_m": 4.960733116,
+     "radius_m": 385.978145,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.96047479,
-     "radius_m": 176.474291,
+     "length_m": 4.960474771,
+     "radius_m": 176.474454,
      "turn": "left"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 76.874224,
+     "to_m": 76.874223,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -6332,7 +6332,7 @@
     },
     {
      "from_m": 10.0,
-     "to_m": 76.874224,
+     "to_m": 76.874223,
      "direction": "forward",
      "limit_kmh": 30.0,
      "basis": "assumed",
@@ -6342,7 +6342,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 76.874224,
+     "to_m": 76.874223,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -6357,49 +6357,49 @@
    "id": "sg-o4829017480-o4829017482",
    "from_node": "nd-o4829017480",
    "to_node": "nd-o4829017484",
-   "start_azimuth_deg": 133.554792699,
+   "start_azimuth_deg": 133.554794424,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 18.449014882,
-     "radius_m": 32.924232,
+     "length_m": 18.449014447,
+     "radius_m": 32.924235,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 18.446726343,
-     "radius_m": 32.84522,
+     "length_m": 18.446725713,
+     "radius_m": 32.845217,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 1.496712354,
-     "radius_m": 29.671485,
+     "length_m": 1.496712239,
+     "radius_m": 29.671479,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 1.496775486,
-     "radius_m": 33.151614,
+     "length_m": 1.49677537,
+     "radius_m": 33.151599,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.516122375,
-     "radius_m": 35.452184,
+     "length_m": 5.516121823,
+     "radius_m": 35.452167,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.496508805,
-     "radius_m": 21.278296,
+     "length_m": 5.496508283,
+     "radius_m": 21.278302,
      "turn": "right"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 50.90186,
+     "to_m": 50.901858,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -6419,7 +6419,7 @@
     },
     {
      "from_m": 42.7576,
-     "to_m": 50.90186,
+     "to_m": 50.901858,
      "direction": "forward",
      "limit_kmh": 10.0,
      "basis": "assumed",
@@ -6429,7 +6429,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 50.90186,
+     "to_m": 50.901858,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -6444,253 +6444,253 @@
    "id": "sg-o4829017484-o6055196121",
    "from_node": "nd-o4829017484",
    "to_node": "nd-o4828485614",
-   "start_azimuth_deg": 227.031383011,
+   "start_azimuth_deg": 227.031383049,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 6.984172314,
-     "radius_m": 991.584028,
+     "length_m": 6.984172894,
+     "radius_m": 991.566967,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.983899261,
-     "radius_m": 306.631248,
+     "length_m": 6.983899841,
+     "radius_m": 306.630662,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 22.736084979,
-     "radius_m": 4162.545755,
+     "length_m": 22.736084926,
+     "radius_m": 4162.652284,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 22.736122362,
-     "radius_m": 7152.967973,
+     "length_m": 22.736122307,
+     "radius_m": 7153.211182,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.060847047,
-     "radius_m": 744.654806,
+     "length_m": 6.060846859,
+     "radius_m": 744.664185,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.060698421,
-     "radius_m": 319.200822,
+     "length_m": 6.060698232,
+     "radius_m": 319.200666,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.653427579,
-     "radius_m": 996.995974,
+     "length_m": 6.653427727,
+     "radius_m": 996.984175,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.653390264,
-     "radius_m": 629.155427,
+     "length_m": 6.653390415,
+     "radius_m": 629.158565,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.789075887,
-     "radius_m": 4270.148107,
+     "length_m": 11.789076047,
+     "radius_m": 4269.984127,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.789080087,
-     "radius_m": 6444.115747,
+     "length_m": 11.789080248,
+     "radius_m": 6443.953383,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 23.258579066,
-     "radius_m": 4826.556892,
+     "length_m": 23.25857894,
+     "radius_m": 4826.607992,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 23.258621288,
-     "radius_m": 19400.733042,
+     "length_m": 23.258621163,
+     "radius_m": 19401.507552,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.459007965,
-     "radius_m": 1596.744083,
+     "length_m": 8.459007822,
+     "radius_m": 1596.761877,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.459010043,
-     "radius_m": 1687.818165,
+     "length_m": 8.459009899,
+     "radius_m": 1687.805134,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.203126256,
-     "radius_m": 1116.854508,
+     "length_m": 7.203126194,
+     "radius_m": 1116.851373,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.202965095,
-     "radius_m": 409.048323,
+     "length_m": 7.202965033,
+     "radius_m": 409.049051,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.087530689,
-     "radius_m": 1232.740939,
+     "length_m": 9.087531042,
+     "radius_m": 1232.748743,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.087567389,
-     "radius_m": 3746.813744,
+     "length_m": 9.087567741,
+     "radius_m": 3746.861433,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.745973832,
-     "radius_m": 37923.729598,
+     "length_m": 6.745973455,
+     "radius_m": 37902.396954,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.74596125,
-     "radius_m": 1424.940393,
+     "length_m": 6.745960874,
+     "radius_m": 1424.947282,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.35801237,
-     "radius_m": 1798.618051,
+     "length_m": 13.358012573,
+     "radius_m": 1798.574397,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.358072444,
-     "radius_m": 12240.50214,
+     "length_m": 13.358072651,
+     "radius_m": 12239.393718,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.043238117,
-     "radius_m": 3267.480041,
+     "length_m": 11.043238074,
+     "radius_m": 3267.471005,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.043223842,
-     "radius_m": 2127.835413,
+     "length_m": 11.0432238,
+     "radius_m": 2127.86734,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 20.973045686,
-     "radius_m": 1286979.759454,
+     "length_m": 20.9730456,
+     "radius_m": 1293284.570718,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 20.973039383,
-     "radius_m": 11043.079743,
+     "length_m": 20.973039296,
+     "radius_m": 11043.105754,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 23.042244328,
-     "radius_m": 56580.625787,
+     "length_m": 23.042244352,
+     "radius_m": 56579.442204,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 23.042226331,
-     "radius_m": 7460.984007,
+     "length_m": 23.042226355,
+     "radius_m": 7460.825759,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.988040217,
-     "radius_m": 14623.928812,
+     "length_m": 11.988040256,
+     "radius_m": 14624.949572,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 11.988038165,
-     "radius_m": 7259.532578,
+     "length_m": 11.988038204,
+     "radius_m": 7259.412377,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 17.270952448,
-     "radius_m": 1005.943555,
+     "length_m": 17.270952463,
+     "radius_m": 1005.945394,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 17.271334024,
-     "radius_m": 3171.428443,
+     "length_m": 17.271334037,
+     "radius_m": 3171.407551,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.936236181,
-     "radius_m": 19992.322868,
+     "length_m": 8.936236342,
+     "radius_m": 19991.558942,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.935848981,
-     "radius_m": 391.808167,
+     "length_m": 8.935849142,
+     "radius_m": 391.807886,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.369765024,
-     "radius_m": 3053.800003,
+     "length_m": 4.369764991,
+     "radius_m": 3053.784741,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.368892593,
-     "radius_m": 89.221078,
+     "length_m": 4.36889256,
+     "radius_m": 89.221094,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.209838755,
-     "radius_m": 60.224288,
+     "length_m": 4.209838697,
+     "radius_m": 60.224289,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.207489261,
-     "radius_m": 39.101014,
+     "length_m": 4.207489201,
+     "radius_m": 39.101008,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 1.243501029,
-     "radius_m": 37.683703,
+     "length_m": 1.243501034,
+     "radius_m": 37.683697,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 1.243542001,
-     "radius_m": 47.21999,
+     "length_m": 1.243542008,
+     "radius_m": 47.219988,
      "turn": "left"
     }
    ],
    "gradient": [
     {
      "from_m": 0.0,
-     "to_m": 450.821722,
+     "to_m": 450.821723,
      "start_permille": 0.0,
      "end_permille": 0.0
     }
@@ -6726,7 +6726,7 @@
     },
     {
      "from_m": 442.8071,
-     "to_m": 450.821722,
+     "to_m": 450.821723,
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
@@ -6736,7 +6736,7 @@
    "overhead": [
     {
      "from_m": 0,
-     "to_m": 450.821722,
+     "to_m": 450.821723,
      "kind": "trolley_wire",
      "feeding_section_id": "fd-import",
      "contact_wire_height_m": {
@@ -6751,462 +6751,462 @@
    "id": "sg-o6354668557-o4829017467",
    "from_node": "nd-o6354668557",
    "to_node": "nd-o1507777859",
-   "start_azimuth_deg": 133.054878568,
+   "start_azimuth_deg": 133.054873426,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 7.065235898,
-     "radius_m": 187.872676,
+     "length_m": 7.065235845,
+     "radius_m": 187.87221,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.063837402,
-     "radius_m": 114.756052,
+     "length_m": 7.06383735,
+     "radius_m": 114.755971,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.334599423,
-     "radius_m": 91.45662,
+     "length_m": 4.334599757,
+     "radius_m": 91.456562,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.332550892,
-     "radius_m": 48.697332,
+     "length_m": 4.332551227,
+     "radius_m": 48.697342,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.761134886,
-     "radius_m": 36.589854,
+     "length_m": 3.761135022,
+     "radius_m": 36.589873,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.757495307,
-     "radius_m": 25.240406,
+     "length_m": 3.757495444,
+     "radius_m": 25.240413,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.300294851,
-     "radius_m": 24.466321,
+     "length_m": 4.300294284,
+     "radius_m": 24.466323,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.302793447,
-     "radius_m": 27.806348,
+     "length_m": 4.30279287,
+     "radius_m": 27.806339,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.928224161,
-     "radius_m": 31.227651,
+     "length_m": 3.928223609,
+     "radius_m": 31.227639,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.93206252,
-     "radius_m": 61.275669,
+     "length_m": 3.93206197,
+     "radius_m": 61.275679,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.875429168,
-     "radius_m": 101.479429,
+     "length_m": 3.875429634,
+     "radius_m": 101.479508,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.875878254,
-     "radius_m": 469.807227,
+     "length_m": 3.87587872,
+     "radius_m": 469.806966,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.419251,
-     "radius_m": 361.851996,
+     "length_m": 9.419251295,
+     "radius_m": 361.852409,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.419762245,
-     "radius_m": 1836.036996,
+     "length_m": 9.419762538,
+     "radius_m": 1836.032676,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 16.142980526,
-     "radius_m": 6452.190842,
+     "length_m": 16.142980683,
+     "radius_m": 6452.238999,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 16.142966125,
-     "radius_m": 3919.127671,
+     "length_m": 16.142966278,
+     "radius_m": 3919.135695,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 14.028954297,
-     "radius_m": 2165.698182,
+     "length_m": 14.028954116,
+     "radius_m": 2165.699961,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 14.029000806,
-     "radius_m": 9502.841056,
+     "length_m": 14.029000625,
+     "radius_m": 9502.90633,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 31.951000207,
-     "radius_m": 73307.475516,
+     "length_m": 31.951000273,
+     "radius_m": 73308.936983,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 31.950999826,
-     "radius_m": 55346.132914,
+     "length_m": 31.950999892,
+     "radius_m": 55347.141865,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.782769077,
-     "radius_m": 1175.702491,
+     "length_m": 6.782768797,
+     "radius_m": 1175.700119,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.782768772,
-     "radius_m": 1166.256132,
+     "length_m": 6.78276849,
+     "radius_m": 1166.258472,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.823207622,
-     "radius_m": 266.54862,
+     "length_m": 4.823207738,
+     "radius_m": 266.548365,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.822961587,
-     "radius_m": 157.347415,
+     "length_m": 4.822961704,
+     "radius_m": 157.347365,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.709967199,
-     "radius_m": 290.939735,
+     "length_m": 5.709967772,
+     "radius_m": 290.93985,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.710138803,
-     "radius_m": 1152.482439,
+     "length_m": 5.710139377,
+     "radius_m": 1152.48548,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.487609704,
-     "radius_m": 243.94075,
+     "length_m": 4.487609381,
+     "radius_m": 243.940718,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.486707151,
-     "radius_m": 85.531889,
+     "length_m": 4.486706826,
+     "radius_m": 85.531877,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.224242537,
+     "length_m": 5.224242515,
      "radius_m": 92.361377,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.225545471,
-     "radius_m": 362.739299,
+     "length_m": 5.22554545,
+     "radius_m": 362.739361,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.209438611,
-     "radius_m": 246.171038,
+     "length_m": 5.209438597,
+     "radius_m": 246.171016,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.20613316,
+     "length_m": 5.206133147,
      "radius_m": 57.987114,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.632147095,
-     "radius_m": 54.198631,
+     "length_m": 4.632147032,
+     "radius_m": 54.198629,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.634591233,
-     "radius_m": 148.241391,
+     "length_m": 4.634591168,
+     "radius_m": 148.241347,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.888000574,
-     "radius_m": 761.481598,
+     "length_m": 4.8880004,
+     "radius_m": 761.481691,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.887955754,
-     "radius_m": 397.463143,
+     "length_m": 4.88795558,
+     "radius_m": 397.46309,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.726100491,
-     "radius_m": 533.048937,
+     "length_m": 9.726100635,
+     "radius_m": 533.048152,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.726112994,
-     "radius_m": 545.844744,
+     "length_m": 9.726113139,
+     "radius_m": 545.845558,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.773550673,
-     "radius_m": 3848.382354,
+     "length_m": 6.773550344,
+     "radius_m": 3848.41529,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.773471088,
-     "radius_m": 564.277075,
+     "length_m": 6.773470758,
+     "radius_m": 564.278414,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.351663485,
-     "radius_m": 553.995885,
+     "length_m": 8.351663783,
+     "radius_m": 553.996272,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 8.351790034,
-     "radius_m": 1238.981515,
+     "length_m": 8.351790331,
+     "radius_m": 1238.983552,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.146048498,
-     "radius_m": 333.284181,
+     "length_m": 6.146048517,
+     "radius_m": 333.284274,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.146092907,
-     "radius_m": 386.12645,
+     "length_m": 6.146092927,
+     "radius_m": 386.126318,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.994608173,
-     "radius_m": 7948.024671,
+     "length_m": 5.99460825,
+     "radius_m": 7948.043896,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.994483909,
-     "radius_m": 379.639671,
+     "length_m": 5.994483984,
+     "radius_m": 379.639535,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.873469391,
-     "radius_m": 1518.334979,
+     "length_m": 7.87346959,
+     "radius_m": 1518.334328,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.871388465,
-     "radius_m": 139.185599,
+     "length_m": 7.871388662,
+     "radius_m": 139.185536,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 10.017859441,
-     "radius_m": 145.319195,
+     "length_m": 10.017859023,
+     "radius_m": 145.319278,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 10.017181196,
-     "radius_m": 134.28916,
+     "length_m": 10.017180773,
+     "radius_m": 134.289146,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.647387459,
-     "radius_m": 97.264017,
+     "length_m": 8.647387619,
+     "radius_m": 97.263997,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.642795328,
-     "radius_m": 72.349863,
+     "length_m": 8.642795492,
+     "radius_m": 72.349874,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.858341724,
-     "radius_m": 78.445362,
+     "length_m": 4.858341976,
+     "radius_m": 78.445366,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.859513194,
-     "radius_m": 158.220441,
+     "length_m": 4.859513446,
+     "radius_m": 158.220508,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.864717141,
-     "radius_m": 126.495455,
+     "length_m": 5.864717292,
+     "radius_m": 126.495463,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.863005672,
-     "radius_m": 77.997853,
+     "length_m": 5.863005817,
+     "radius_m": 77.997807,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.926077551,
-     "radius_m": 84.463341,
+     "length_m": 6.926077276,
+     "radius_m": 84.46334,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.929218509,
-     "radius_m": 193.227653,
+     "length_m": 6.929218235,
+     "radius_m": 193.227778,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.941959536,
-     "radius_m": 158.832894,
+     "length_m": 6.941959649,
+     "radius_m": 158.832955,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.934757902,
-     "radius_m": 57.882698,
+     "length_m": 6.934758012,
+     "radius_m": 57.882691,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.96806181,
-     "radius_m": 51.006345,
+     "length_m": 3.96806174,
+     "radius_m": 51.006326,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.969306775,
-     "radius_m": 82.95352,
+     "length_m": 3.969306706,
+     "radius_m": 82.953539,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.017016043,
-     "radius_m": 161.855391,
+     "length_m": 4.017016029,
+     "radius_m": 161.855537,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.017221867,
-     "radius_m": 3755.044066,
+     "length_m": 4.017221852,
+     "radius_m": 3755.105945,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.011222501,
-     "radius_m": 414.510835,
+     "length_m": 5.011222386,
+     "radius_m": 414.509987,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.009209326,
-     "radius_m": 71.079537,
+     "length_m": 5.009209212,
+     "radius_m": 71.07955,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.129634214,
-     "radius_m": 73.345081,
+     "length_m": 6.129634393,
+     "radius_m": 73.345158,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.133193586,
-     "radius_m": 1336.943812,
+     "length_m": 6.133193759,
+     "radius_m": 1336.939107,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.120119611,
-     "radius_m": 4986.997468,
+     "length_m": 7.120119482,
+     "radius_m": 4986.657758,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.117267292,
-     "radius_m": 102.634321,
+     "length_m": 7.117267161,
+     "radius_m": 102.634291,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.872498368,
-     "radius_m": 126.331982,
+     "length_m": 5.872498313,
+     "radius_m": 126.332132,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.873556045,
-     "radius_m": 66653.655632,
+     "length_m": 5.873555987,
+     "radius_m": 66628.442626,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 10.773218324,
-     "radius_m": 1127.184887,
+     "length_m": 10.773218421,
+     "radius_m": 1127.185202,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 10.773209352,
-     "radius_m": 1070.165509,
+     "length_m": 10.773209449,
+     "radius_m": 1070.166486,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.895279531,
-     "radius_m": 482.82236,
+     "length_m": 4.895279418,
+     "radius_m": 482.819428,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 4.895140026,
-     "radius_m": 232.113224,
+     "length_m": 4.895139913,
+     "radius_m": 232.112845,
      "turn": "right"
     }
    ],
@@ -7394,216 +7394,216 @@
    "id": "sg-o7289738991-o4829017486",
    "from_node": "nd-o7289738991",
    "to_node": "nd-o4922612139",
-   "start_azimuth_deg": 312.991128195,
+   "start_azimuth_deg": 312.991127171,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 25.419682097,
-     "radius_m": 348.587426,
+     "length_m": 25.419682125,
+     "radius_m": 348.587658,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 25.430933657,
-     "radius_m": 8544.765456,
+     "length_m": 25.430933668,
+     "radius_m": 8544.565468,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 10.048261901,
-     "radius_m": 12045.04865,
+     "length_m": 10.048261767,
+     "radius_m": 12045.377254,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 10.048255979,
-     "radius_m": 3605.337846,
+     "length_m": 10.048255845,
+     "radius_m": 3605.140943,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.037210493,
-     "radius_m": 638.702892,
+     "length_m": 6.037210695,
+     "radius_m": 638.701446,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.036812316,
-     "radius_m": 203.411518,
+     "length_m": 6.036812514,
+     "radius_m": 203.410807,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.098097023,
-     "radius_m": 316.75189,
+     "length_m": 7.098096926,
+     "radius_m": 316.751702,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.098387234,
-     "radius_m": 2087.681329,
+     "length_m": 7.098387137,
+     "radius_m": 2087.623415,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.155618147,
-     "radius_m": 15464.885903,
+     "length_m": 11.155618337,
+     "radius_m": 15465.605775,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 11.155494918,
-     "radius_m": 967.025916,
+     "length_m": 11.155495108,
+     "radius_m": 967.023581,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 5.933970321,
-     "radius_m": 1034.051471,
+     "length_m": 5.933970326,
+     "radius_m": 1034.043702,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.931279344,
-     "radius_m": 80.165171,
+     "length_m": 5.931279347,
+     "radius_m": 80.165144,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.36381904,
-     "radius_m": 77.418902,
+     "length_m": 6.363818931,
+     "radius_m": 77.418892,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.367376798,
-     "radius_m": 877.748554,
+     "length_m": 6.367376691,
+     "radius_m": 877.747353,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 13.192273593,
-     "radius_m": 864.537822,
+     "length_m": 13.192273722,
+     "radius_m": 864.5299,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 13.192411894,
-     "radius_m": 1275.068497,
+     "length_m": 13.192412025,
+     "radius_m": 1275.050955,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 7.955464564,
-     "radius_m": 2749.285542,
+     "length_m": 7.955464229,
+     "radius_m": 2749.422635,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 7.953994442,
-     "radius_m": 168.593418,
+     "length_m": 7.953994091,
+     "radius_m": 168.592494,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.113508721,
-     "radius_m": 231.193546,
+     "length_m": 6.113508999,
+     "radius_m": 231.192969,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.113862896,
-     "radius_m": 3021.084812,
+     "length_m": 6.113863177,
+     "radius_m": 3020.914414,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 14.264819007,
-     "radius_m": 2220.96279,
+     "length_m": 14.264818975,
+     "radius_m": 2220.963589,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 14.264846737,
-     "radius_m": 3369.222665,
+     "length_m": 14.264846705,
+     "radius_m": 3369.286101,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.056565831,
-     "radius_m": 723.380003,
+     "length_m": 3.05656581,
+     "radius_m": 723.371824,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 3.056556549,
-     "radius_m": 414.81651,
+     "length_m": 3.056556528,
+     "radius_m": 414.814414,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.139022706,
-     "radius_m": 566.061973,
+     "length_m": 9.139022654,
+     "radius_m": 566.06381,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.139211337,
-     "radius_m": 2536.434958,
+     "length_m": 9.139211284,
+     "radius_m": 2536.455026,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.034428521,
-     "radius_m": 3712.375363,
+     "length_m": 9.034428591,
+     "radius_m": 3712.316334,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.034401284,
-     "radius_m": 1392.407757,
+     "length_m": 9.034401355,
+     "radius_m": 1392.419349,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.864927352,
-     "radius_m": 2175.606851,
+     "length_m": 6.86492724,
+     "radius_m": 2175.584478,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.864905631,
-     "radius_m": 991.654701,
+     "length_m": 6.86490552,
+     "radius_m": 991.647675,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.040754061,
-     "radius_m": 266.989643,
+     "length_m": 6.040754059,
+     "radius_m": 266.989604,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.040770328,
-     "radius_m": 275.837951,
+     "length_m": 6.040770326,
+     "radius_m": 275.838104,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.267852204,
-     "radius_m": 1142.534212,
+     "length_m": 8.267852416,
+     "radius_m": 1142.523571,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 8.26785719,
-     "radius_m": 1230.761375,
+     "length_m": 8.267857404,
+     "radius_m": 1230.759825,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 2.066692662,
-     "radius_m": 1717.656086,
+     "length_m": 2.066692724,
+     "radius_m": 1717.644514,
      "turn": "left"
     }
    ],
@@ -7663,186 +7663,186 @@
    "id": "sg-o7875139943-o12441877216",
    "from_node": "nd-o7875139943",
    "to_node": "nd-o469414818",
-   "start_azimuth_deg": 135.76483597,
+   "start_azimuth_deg": 135.764836965,
    "alignment": [
     {
      "kind": "arc",
-     "length_m": 22.471479527,
-     "radius_m": 681955.499599,
+     "length_m": 22.471479596,
+     "radius_m": 681430.542338,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 22.471473792,
-     "radius_m": 12837.346308,
+     "length_m": 22.47147386,
+     "radius_m": 12837.192194,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 26.236113077,
-     "radius_m": 13863.189062,
+     "length_m": 26.236113098,
+     "radius_m": 13863.204787,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 26.236120235,
-     "radius_m": 47288.16233,
+     "length_m": 26.236120255,
+     "radius_m": 47284.561323,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 20.181643192,
-     "radius_m": 136307.092917,
+     "length_m": 20.181643282,
+     "radius_m": 136274.682685,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 20.181643194,
-     "radius_m": 139898.4944,
+     "length_m": 20.181643284,
+     "radius_m": 139860.170722,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.222160072,
-     "radius_m": 1035.341068,
+     "length_m": 9.222160029,
+     "radius_m": 1035.331988,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.222192737,
-     "radius_m": 1519.472312,
+     "length_m": 9.222192696,
+     "radius_m": 1519.481563,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 14.399631106,
-     "radius_m": 276940.279347,
+     "length_m": 14.399630956,
+     "radius_m": 276751.137327,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 14.399631007,
-     "radius_m": 49600.447593,
+     "length_m": 14.399630858,
+     "radius_m": 49610.128483,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 6.129155786,
-     "radius_m": 827.675448,
+     "length_m": 6.12915593,
+     "radius_m": 827.674891,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 6.12917336,
-     "radius_m": 1355.993091,
+     "length_m": 6.129173505,
+     "radius_m": 1355.990404,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.974941807,
-     "radius_m": 225.800516,
+     "length_m": 4.974941783,
+     "radius_m": 225.800145,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.97188475,
-     "radius_m": 56.087386,
+     "length_m": 4.971884728,
+     "radius_m": 56.087388,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.440858022,
+     "length_m": 5.440857966,
      "radius_m": 40.842684,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.426762794,
-     "radius_m": 24.577551,
+     "length_m": 5.426762726,
+     "radius_m": 24.577544,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.797854229,
-     "radius_m": 23.480366,
+     "length_m": 5.797854192,
+     "radius_m": 23.48037,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.803032668,
-     "radius_m": 25.867365,
+     "length_m": 5.803032639,
+     "radius_m": 25.867374,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.339692272,
-     "radius_m": 25.054713,
+     "length_m": 5.339692234,
+     "radius_m": 25.054711,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.340327311,
-     "radius_m": 25.458704,
+     "length_m": 5.340327262,
+     "radius_m": 25.458695,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.630787711,
-     "radius_m": 26.783189,
+     "length_m": 3.63078777,
+     "radius_m": 26.78319,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 3.633385069,
-     "radius_m": 36.684315,
+     "length_m": 3.63338513,
+     "radius_m": 36.684333,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.005705515,
-     "radius_m": 46.540652,
+     "length_m": 4.005705284,
+     "radius_m": 46.540673,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 4.007983176,
-     "radius_m": 165.042635,
+     "length_m": 4.007982942,
+     "radius_m": 165.042569,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.009575967,
-     "radius_m": 592.997352,
+     "length_m": 5.009575898,
+     "radius_m": 592.994424,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 5.009559732,
-     "radius_m": 477.084872,
+     "length_m": 5.009559664,
+     "radius_m": 477.086491,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.100353957,
-     "radius_m": 2203.941053,
+     "length_m": 9.100354259,
+     "radius_m": 2203.94637,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.100366679,
-     "radius_m": 17353.739993,
+     "length_m": 9.100366981,
+     "radius_m": 17355.293662,
      "turn": "left"
     },
     {
      "kind": "arc",
-     "length_m": 9.276350979,
-     "radius_m": 10697.850871,
+     "length_m": 9.276351168,
+     "radius_m": 10698.158126,
      "turn": "right"
     },
     {
      "kind": "arc",
-     "length_m": 9.275878041,
-     "radius_m": 374.788449,
+     "length_m": 9.275878228,
+     "radius_m": 374.788227,
      "turn": "left"
     }
    ],

@@ -36,6 +36,19 @@
     "rotating_mass_factor": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourcedNumber", "description": "Zuschlag für rotierende Massen, zum Beispiel 1.1." },
     "capacity": { "type": "object", "required": [ "seated", "standing" ], "additionalProperties": false, "properties": { "seated": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourcedNumber" }, "standing": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourcedNumber" } } },
     "max_speed_kmh": { "$ref": "urn:tramverse:contracts:1:common#/$defs/sourcedNumber" },
+    "work": {
+      "type": "object",
+      "description": "Ab 1.4.0, nur bei Arbeitswagen. Ein solches Fahrzeug fährt keinen Fahrgastkurs. Ist home eine andere Stadt als die des Pakets, ist es ein Gast, und die App sagt das.",
+      "required": [ "fleet_number", "home", "designation", "tasks", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "fleet_number": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" },
+        "home": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text", "description": "Name der Stadt, zu deren Betrieb der Wagen gehört, geschrieben wie city.name." },
+        "designation": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text", "description": "Verwendung laut Quelle in einem kurzen Satz." },
+        "tasks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": [ "rail_grinding", "rail_lubrication", "wire_deicing", "wire_inspection", "snow_clearing", "driver_training", "service_run" ] } },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    },
     "bodies": {
       "type": "array", "minItems": 1, "description": "Wagenkästen von vorn nach hinten.",
       "items": { "type": "object", "required": [ "id", "length_m", "mass_share" ], "additionalProperties": false,

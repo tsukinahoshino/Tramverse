@@ -280,7 +280,8 @@ func _pantographs(wagon: String, body: Dictionary, origin: Vector3) -> void:
 	for item: String in parts.get("pantograph_raised", []) + parts.get("pantograph_lowered", []):
 		if item.begins_with(path) and _parts(wagon, "Pantograph_Base").is_empty():
 			_fail.call("%s hat kein Pantograph_Base für %s" % [wagon, item])
-	for base: String in _parts(wagon, "Pantograph_Base"):
+	var bases := _parts(wagon, "Pantograph_Base")
+	for base: String in bases:
 		var number := base.trim_prefix("Pantograph_Base")
 		if not _profile.pantographs.any(func(entry: Dictionary) -> bool: return absf(entry.offset_m.value - _place(base).z) < TOLERANCE_M):
 			_fail.call("Stromabnehmer bei %.3f m fehlt im Profil" % _place(base).z)
@@ -290,9 +291,13 @@ func _pantographs(wagon: String, body: Dictionary, origin: Vector3) -> void:
 		for state: Array in [["pantograph_raised", Vector3(0, 5.40, foot.z + 0.20)], ["pantograph_lowered", foot + Vector3(0, 0.20, -0.42)]]:
 			var target: Vector3 = state[1]
 			var bend := _knee(foot, target, knee.distance_to(foot), head.distance_to(knee))
-			for item: String in parts.get(state[0], []):
-				if not item.begins_with(path):
-					continue
+			var items: Array = parts.get(state[0], []).filter(func(item: String) -> bool: return item.begins_with(path))
+			# Mehrere Stromabnehmer auf einem Wagenkasten: jeder bekommt einen eigenen Knoten, der vordere den ersten.
+			if bases.size() > 1:
+				items = [items[bases.find(base)]] if items.size() == bases.size() else []
+				if items.is_empty():
+					_fail.call("%s hat %d Stromabnehmer, das Profil nennt eine andere Zahl" % [wagon, bases.size()])
+			for item: String in items:
 				var kit := Builder.new()
 				_take(kit, base, origin)
 				_take(kit, "Pantograph_LowerArm" + number, origin, "", [], Callable(), _swing(foot, knee, foot, bend))

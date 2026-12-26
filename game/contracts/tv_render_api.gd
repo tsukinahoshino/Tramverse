@@ -20,5 +20,7 @@ extends RefCounted
 @abstract func camera_point() -> Vector3
 ## 0 niedrig, 1 mittel, 2 hoch, 3 ultra.
 @abstract func set_quality(level: int) -> void
+## Gerät eines Arbeitswagens am Fahrzeug des Spielers zeigen und hören: Aufgabe wie work.tasks im Fahrzeugprofil, leer schaltet ab.
+@abstract func set_work(task: StringName) -> void
 ## Messwerte des letzten Bilds: frame_ms, triangles, draw_calls, texture_bytes.
 @abstract func stats() -> Dictionary

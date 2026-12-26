@@ -38,6 +38,8 @@ var wheel_slip := false
 ## Unausgeglichene Querbeschleunigung, nach rechts positiv, und Entlastung der inneren Schiene (ab 1 hebt das Rad ab).
 var lateral_mps2 := 0.0
 var unloading := 0.0
+## Zahl der Fahrwerke, die seit dem Einsetzen über eine Weiche gerollt sind. Steigt der Wert, gab es gerade einen Schlag.
+var knocks := 0
 ## Entgleist: Das Fahrzeug rutscht bis zum Stand und fährt nicht mehr.
 var derailed := false
 ## Geschwindigkeit eines Aufpralls in diesem Tick, sonst 0.

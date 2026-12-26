@@ -8,8 +8,11 @@ const DIAL_M := 0.062
 ## Plätze der Ziffernanzeigen auf der Tafel, alle oberhalb der Tastenleiste am unteren Bildrand.
 const TEXT_AT := {"next-stop": Vector2(0.13, 0.185), "speed": Vector2(0.13, 0.151), "time": Vector2(0.31, 0.151), "line-voltage": Vector2(0.13, 0.117),
 	"brake-effort": Vector2(0.31, 0.117), "traction-current": Vector2(0.13, 0.083)}
-const DESK := Color("3a383f")
-const PANEL := Color("29282d")
+const DESK := Color("35363a")
+const PANEL := Color("1d1e21")
+const RIM := Color("47494e")
+const SCREEN := Color("0a0d10")
+const CONSOLE := Color("2b2c30")
 const COLORS := {"emergency-brake": Color("c22f36"), "bell": Color("d9a93c"), "sanding": Color("8a8f98"), "doors-release": Color("3f9a63"), "doors-close": Color("c98b34"),
 	"hazard": Color("c4423d"), "parking-brake": Color("b0486a")}
 
@@ -30,10 +33,30 @@ func build(cab: Dictionary, material: Callable, attach: Callable) -> Node3D:
 	kit.quad("farbe", Vector3(-0.86, top + 0.04, 0.42), Vector3(0.86, top + 0.04, 0.42), Vector3(0.86, top - 0.05, 0.98), Vector3(-0.86, top - 0.05, 0.98), Vector3.UP, DESK)
 	kit.quad("farbe", Vector3(-0.86, top - 0.05, 0.98), Vector3(0.86, top - 0.05, 0.98), Vector3(0.86, top - 0.13, 0.98), Vector3(-0.86, top - 0.13, 0.98), Vector3.BACK, PANEL)
 	kit.quad("farbe", Vector3(-0.86, top - 0.13, 0.98), Vector3(0.86, top - 0.13, 0.98), Vector3(0.86, top - 0.13, 0.42), Vector3(-0.86, top - 0.13, 0.42), Vector3.DOWN, PANEL)
-	# Anzeigentafel
+	# Runde Vorderkante mit Handauflage
+	kit.rod("farbe", Vector3(-0.86, top - 0.075, 0.985), Vector3(0.86, top - 0.075, 0.985), 0.030, RIM, 14)
+	# Ablage unter der Scheibe mit Lüftungsschlitzen
+	kit.box("farbe", Vector3(0, top + 0.035, 0.30), Vector3(1.72, 0.02, 0.26), CONSOLE)
+	for i in 26:
+		kit.box("farbe", Vector3(-0.75 + 0.06 * i, top + 0.047, 0.26), Vector3(0.042, 0.004, 0.10), PANEL)
+	# Seitenkonsolen, zum Fahrer gedreht
+	for side: float in [-1.0, 1.0]:
+		var turn := Basis(Vector3.UP, side * deg_to_rad(-24))
+		kit.box("farbe", Vector3(side * 0.80, top - 0.07, 0.98), Vector3(0.26, 0.10, 0.50), CONSOLE, turn)
+		kit.box("farbe", Vector3(side * 0.80, top - 0.018, 0.98), Vector3(0.23, 0.006, 0.46), DESK, turn)
+	# Anzeigentafel mit Blendschirm: Rahmen, eingelassene dunkle Felder, Schrauben
 	var panel_low := Vector3(0, top + 0.03, 0.55)
 	var tilt := Basis(Vector3.RIGHT, deg_to_rad(-28))
-	kit.box("farbe", panel_low + tilt * Vector3(0, 0.10, 0), Vector3(0.96, 0.23, 0.03), PANEL, tilt)
+	kit.box("farbe", panel_low + tilt * Vector3(0, 0.10, -0.012), Vector3(1.04, 0.25, 0.05), RIM, tilt)
+	kit.box("farbe", panel_low + tilt * Vector3(0, 0.10, 0.004), Vector3(0.99, 0.215, 0.024), PANEL, tilt)
+	kit.box("farbe", panel_low + tilt * Vector3(0, 0.236, 0.030), Vector3(1.06, 0.014, 0.12), CONSOLE, tilt)
+	for side: float in [-1.0, 1.0]:
+		kit.box("farbe", panel_low + tilt * Vector3(side * 0.524, 0.115, 0.022), Vector3(0.014, 0.245, 0.10), CONSOLE, tilt)
+		for high: float in [0.012, 0.195]:
+			kit.rod("farbe", panel_low + tilt * Vector3(side * 0.483, high, 0.014), panel_low + tilt * Vector3(side * 0.483, high, 0.019), 0.0045, RIM, 8)
+	for field: Array in [[-0.342, 0.135, 0.25, 0.125], [0.29, 0.116, 0.37, 0.185]]:
+		kit.box("farbe", panel_low + tilt * Vector3(field[0], field[1], 0.013), Vector3(field[2] + 0.014, field[3] + 0.014, 0.008), RIM, tilt)
+		kit.box("farbe", panel_low + tilt * Vector3(field[0], field[1], 0.0165), Vector3(field[2], field[3], 0.003), SCREEN, tilt)
 	var part := MeshInstance3D.new()
 	part.mesh = kit.build(material)
 	_attach.call(root, "Pultkoerper", part)
@@ -84,8 +107,15 @@ func _control(root: Node3D, control: Dictionary, at: Vector3) -> void:
 	var color: Color = COLORS.get(control.function, Color("9a98a0"))
 	match control.element:
 		"lever":
-			kit.rod("farbe", Vector3.ZERO, Vector3(0, 0.17, 0), 0.011, Color("a9a9b0"), 8)
-			kit.rod("farbe", Vector3(0, 0.15, 0), Vector3(0, 0.23, 0), 0.024, Color("1f1e22"), 10)
+			kit.rod("farbe", Vector3(0, -0.005, 0), Vector3(0, 0.022, 0), 0.040, Color("17181a"), 16)
+			kit.rod("farbe", Vector3(0, 0.02, 0), Vector3(0, 0.045, 0), 0.026, Color("26272a"), 14)
+			kit.rod("farbe", Vector3(0, 0.04, 0), Vector3(0, 0.17, 0), 0.009, Color("b4b6ba"), 10)
+			kit.rod("farbe", Vector3(-0.034, 0.185, 0), Vector3(0.034, 0.185, 0), 0.021, Color("17181a"), 14)
+			kit.rod("farbe", Vector3(0, 0.15, 0), Vector3(0, 0.185, 0), 0.016, Color("17181a"), 12)
+			if control.function == "drive-brake":
+				# Kulisse mit Strichen für die Fahr- und Bremsstufen
+				for i in 7:
+					kit.box("farbe", Vector3(0.062, 0.004, -0.06 + 0.02 * i), Vector3(0.016 if i == 3 else 0.010, 0.002, 0.0025), Color("d9dade"))
 		"switch":
 			kit.rod("farbe", Vector3.ZERO, Vector3(0, 0.035, 0), 0.007, color, 6)
 		"rotary":
@@ -95,7 +125,8 @@ func _control(root: Node3D, control: Dictionary, at: Vector3) -> void:
 			kit.box("farbe", Vector3(0, 0.012, 0), Vector3(0.07, 0.024, 0.09), color)
 		_:
 			var wide := 0.034 if control.function == "emergency-brake" else 0.018
-			kit.rod("farbe", Vector3.ZERO, Vector3(0, 0.014 if wide < 0.03 else 0.03, 0), wide, color, 12)
+			kit.rod("farbe", Vector3(0, -0.004, 0), Vector3(0, 0.006, 0), wide * 1.28, Color("6b6e74") if wide < 0.03 else Color("d9b32c"), 18)
+			kit.rod("farbe", Vector3.ZERO, Vector3(0, 0.013 if wide < 0.03 else 0.034, 0), wide, color, 18)
 	_attach.call(root, control.node, _node(kit, at))
 
 
@@ -104,14 +135,19 @@ func _instrument(root: Node3D, item: Dictionary, at: Vector3, tilt: Basis) -> vo
 	match item.element:
 		"needle":
 			var dial := MeshKit.new()
-			dial.rod("farbe", Vector3(0, 0, -0.012), Vector3(0, 0, -0.004), DIAL_M, Color("f4f2ee"), 28)
+			dial.rod("farbe", Vector3(0, 0, -0.014), Vector3(0, 0, -0.002), DIAL_M * 1.10, Color("5a5d63"), 36)
+			dial.rod("farbe", Vector3(0, 0, -0.012), Vector3(0, 0, -0.0012), DIAL_M, Color("15171a"), 36)
+			for i in 17:
+				var fine := deg_to_rad(225.0 - 270.0 * i / 16.0)
+				var mark := Vector3(cos(fine), sin(fine), 0)
+				dial.rod("farbe", mark * DIAL_M * 0.86, mark * DIAL_M * 0.94, 0.0009, Color("c9ccd1"), 4, false)
 			for i in 9:
 				var angle := deg_to_rad(225.0 - 270.0 * i / 8.0)
 				var way := Vector3(cos(angle), sin(angle), 0)
-				dial.rod("farbe", way * DIAL_M * 0.76 + Vector3(0, 0, -0.003), way * DIAL_M * 0.93 + Vector3(0, 0, -0.003), 0.0018, Color("26252a"), 4, false)
+				dial.rod("farbe", way * DIAL_M * 0.76 + Vector3(0, 0, -0.003), way * DIAL_M * 0.93 + Vector3(0, 0, -0.003), 0.0016, Color("f1f2f4"), 4, false)
 			_attach.call(root, item.node + "-blatt", _node(dial, at, tilt))
 			var needle := MeshKit.new()
-			needle.box("farbe", Vector3(0, DIAL_M * 0.33, 0.002), Vector3(0.004, DIAL_M * 0.88, 0.002), Color("c22f36"))
+			needle.box("farbe", Vector3(0, DIAL_M * 0.33, 0.002), Vector3(0.0032, DIAL_M * 0.92, 0.002), Color("ff5a3c"))
 			needle.rod("farbe", Vector3(0, 0, 0), Vector3(0, 0, 0.005), 0.007, Color("26252a"), 10)
 			_attach.call(root, item.node, _node(needle, at, tilt))
 		"lamp":

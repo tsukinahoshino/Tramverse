@@ -81,6 +81,12 @@ def second_vehicle(d):
     d["vehicles"]["vh-zwei"] = {**copy.deepcopy(d["vehicles"][VEH]), "id": "vh-zwei"}
 
 
+def work_car(d, **changes):
+    second_vehicle(d)
+    d["vehicles"]["vh-zwei"]["work"] = {"fleet_number": "9", "home": d["package"]["city"]["name"], "designation": "Schleifwagen", "tasks": ["rail_grinding"], "meta": "mt-testfeld", **changes}
+    return d["vehicles"]["vh-zwei"]
+
+
 def unclear_model(d):
     d["provenance"]["licenses"].append({**d["provenance"]["licenses"][0], "id": "lic-cad", "redistribution": "unclear"})
     d["vehicles"][VEH]["reconstruction"]["license_id"] = "lic-cad"
@@ -196,6 +202,9 @@ MUTATIONS = [
     ("V5", E, "ohne Quelle", lambda d: d["vehicles"][VEH]["reconstruction"].update(level=4, meta=add_meta(d, "mt-ohne-quelle", source_ids=[]))),
     ("V5", W, "Weitergabe des Modells", unclear_model),
     ("V5", W, "Platzhalter", real_city),
+    ("F8", E, "fährt keinen Fahrgastkurs", lambda d: (work_car(d), d["timetable"]["courses"][0]["vehicle_ids"].append("vh-zwei"))),
+    ("V7", E, "andere Spurweite", lambda d: work_car(d).update(gauge_mm={**d["vehicles"][VEH]["gauge_mm"], "value": 1435})),
+    ("V7", W, "Gast aus Cottbus", lambda d: work_car(d, home="Cottbus")),
     ("V6", W, "Kraftschluss", lambda d: d["vehicles"][VEH]["traction"]["effort"]["points"][0].__setitem__(1, 200)),
     ("C1", E, "Glocke fehlt", lambda d: d["cabs"][CAB]["controls"].remove(control(d, "glocke"))),
     ("C1", E, "nicht im Katalog", lambda d: control(d, "blinker-l").update(function="gibt-es-nicht")),

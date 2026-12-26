@@ -567,6 +567,8 @@ class Checker:
                 veh = self.d["vehicles"][vid]
                 if veh["gauge_mm"]["value"] != gauge:
                     self.error("F8", co["id"], f"{vid} hat eine andere Spurweite als das Netz")
+                if "work" in veh:
+                    self.error("F8", co["id"], f"{vid} ist ein Arbeitswagen und fährt keinen Fahrgastkurs")
 
     # --- V: Fahrzeuge
     def vehicles(self):
@@ -598,6 +600,11 @@ class Checker:
             for key, item in needed.items():
                 if item["value"] is None:
                     self.error("V4", vid, f"{key} ist unbekannt, so ist das Fahrzeug nicht fahrbereit")
+            if "work" in v:
+                if v["gauge_mm"]["value"] != self.d["track"]["gauge_mm"]["value"]:
+                    self.error("V7", vid, "Arbeitswagen hat eine andere Spurweite als das Netz")
+                if v["work"]["home"] != self.d["package"]["city"]["name"]:
+                    self.policy("V7", vid, f"Gast aus {v['work']['home']}, gehört nicht zu dieser Stadt, die App zeigt das an")
             rec = v["reconstruction"]
             if rec["level"] <= 4 and not self.meta[rec["meta"]]["source_ids"]:
                 self.error("V5", vid, f"Rekonstruktionsstufe {rec['level']} ohne Quelle")

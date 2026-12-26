@@ -6,7 +6,7 @@ Tramverse ist ein Straßenbahn-Simulator in Godot 4.8. Architektur und Begründu
 
 - Keine erfundenen Angaben über Originale. Unbekannt heißt `null` mit `evidence: unknown`, Annahmen heißen `assumed`.
 - Ein Signal ist nur `original`, wenn sein Standort belegt ist. Nennt nur OpenStreetMap den Standort, heißt er `unconfirmed`: In Entwicklungspaketen ist das Signal sichtbar und als „laut OSM, unbestätigt“ beschriftet, in stabilen Paketen verboten. Ohne jede Angabe gibt es kein sichtbares Signal, die Simulation sichert unsichtbar. Erfundene Signale gibt es in echten Städten nie.
-- Ein Paket ist genau eine Stadt in genau einer Epoche. Jedes Objekt muss am Stichtag bestanden haben.
+- Ein Paket ist genau eine Stadt in genau einer Epoche. Jedes Objekt muss am Stichtag bestanden haben. Einzige Ausnahme: Arbeitswagen aus einer anderen Stadt derselben Epoche dürfen in Entwicklungspaketen als gekennzeichnete Gäste stehen (Regel V7), solange ihre Stadt kein Paket hat.
 - Pakete enthalten nur Daten, nie Skripte oder Bibliotheken.
 - Berichte trennen ausgeführte Prüfungen, simulierte Prüfungen und Offenes. Nie einen Test melden, der nicht lief.
 

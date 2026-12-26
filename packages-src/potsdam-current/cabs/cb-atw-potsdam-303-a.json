@@ -1,0 +1,768 @@
+{
+ "format": "tramverse.cab",
+ "format_version": "1.1.0",
+ "id": "cb-atw-potsdam-303-a",
+ "vehicle_id": "vh-atw-potsdam-303",
+ "scene": "vehicles/vh-atw-potsdam-303/cab.scn",
+ "eye": {
+  "position_m": [
+   1.35,
+   0.0,
+   2.05
+  ],
+  "yaw_limit_deg": 120,
+  "pitch_limit_deg": 50
+ },
+ "controls": [
+  {
+   "id": "fahrbremshebel",
+   "function": "drive-brake",
+   "element": "lever",
+   "node": "Pult/fahrbremshebel",
+   "motion": {
+    "kind": "rotate",
+    "axis": "x",
+    "min": -38,
+    "max": 38
+   },
+   "positions": [
+    {
+     "value": -1,
+     "label": "B voll"
+    },
+    {
+     "value": -0.5,
+     "label": "B"
+    },
+    {
+     "value": 0,
+     "label": "0"
+    },
+    {
+     "value": 0.5,
+     "label": "F"
+    },
+    {
+     "value": 1,
+     "label": "F voll"
+    }
+   ],
+   "returns_to": null,
+   "mapping": [
+    [
+     -1,
+     -1
+    ],
+    [
+     -0.06,
+     0
+    ],
+    [
+     0.06,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "slider_vertical",
+    "zone": "right",
+    "order": 0
+   },
+   "keys": {
+    "increase": "W",
+    "decrease": "S"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "gefahrbremse",
+   "function": "emergency-brake",
+   "element": "button",
+   "node": "Pult/gefahrbremse",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": null,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "right",
+    "order": 1
+   },
+   "keys": {
+    "press": "Backspace"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "glocke",
+   "function": "bell",
+   "element": "pedal",
+   "node": "Pult/glocke",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "hold_button",
+    "zone": "left",
+    "order": 0
+   },
+   "keys": {
+    "press": "Space"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "sand",
+   "function": "sanding",
+   "element": "button",
+   "node": "Pult/sand",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "hold_button",
+    "zone": "left",
+    "order": 1
+   },
+   "keys": {
+    "press": "X"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "tueren-frei",
+   "function": "doors-release",
+   "element": "button",
+   "node": "Pult/tueren-frei",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "button",
+    "zone": "left",
+    "order": 2
+   },
+   "keys": {
+    "press": "T"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "tueren-zu",
+   "function": "doors-close",
+   "element": "button",
+   "node": "Pult/tueren-zu",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "button",
+    "zone": "left",
+    "order": 3
+   },
+   "keys": {
+    "press": "G"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "richtung",
+   "function": "reverser",
+   "element": "rotary",
+   "node": "Pult/richtung",
+   "motion": {
+    "kind": "rotate",
+    "axis": "y",
+    "min": 45,
+    "max": -45
+   },
+   "positions": [
+    {
+     "value": -1,
+     "label": "R"
+    },
+    {
+     "value": 0,
+     "label": "0"
+    },
+    {
+     "value": 1,
+     "label": "V"
+    }
+   ],
+   "returns_to": null,
+   "mapping": [
+    [
+     -1,
+     -1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "stepper",
+    "zone": "bottom",
+    "order": 0
+   },
+   "keys": {
+    "increase": "R",
+    "decrease": "F"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "feststellbremse",
+   "function": "parking-brake",
+   "element": "switch",
+   "node": "Pult/feststellbremse",
+   "motion": {
+    "kind": "rotate",
+    "axis": "x",
+    "min": -20,
+    "max": 20
+   },
+   "positions": [],
+   "returns_to": null,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "bottom",
+    "order": 1
+   },
+   "keys": {
+    "press": "P"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "stromabnehmer",
+   "function": "pantograph",
+   "element": "switch",
+   "node": "Pult/stromabnehmer",
+   "motion": {
+    "kind": "rotate",
+    "axis": "x",
+    "min": -20,
+    "max": 20
+   },
+   "positions": [],
+   "returns_to": null,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "bottom",
+    "order": 2
+   },
+   "keys": {
+    "press": "U"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "fahrlicht",
+   "function": "headlight",
+   "element": "switch",
+   "node": "Pult/fahrlicht",
+   "motion": {
+    "kind": "rotate",
+    "axis": "x",
+    "min": -20,
+    "max": 20
+   },
+   "positions": [],
+   "returns_to": null,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "bottom",
+    "order": 3
+   },
+   "keys": {
+    "press": "L"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "blinker-links",
+   "function": "indicator-left",
+   "element": "switch",
+   "node": "Pult/blinker-links",
+   "motion": {
+    "kind": "rotate",
+    "axis": "x",
+    "min": -20,
+    "max": 20
+   },
+   "positions": [],
+   "returns_to": null,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "bottom",
+    "order": 4
+   },
+   "keys": {
+    "press": "Comma"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "blinker-rechts",
+   "function": "indicator-right",
+   "element": "switch",
+   "node": "Pult/blinker-rechts",
+   "motion": {
+    "kind": "rotate",
+    "axis": "x",
+    "min": -20,
+    "max": 20
+   },
+   "positions": [],
+   "returns_to": null,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "bottom",
+    "order": 5
+   },
+   "keys": {
+    "press": "Period"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "warnblinker",
+   "function": "hazard",
+   "element": "button",
+   "node": "Pult/warnblinker",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": null,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "bottom",
+    "order": 6
+   },
+   "keys": {
+    "press": "H"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "scheibenwischer",
+   "function": "wiper",
+   "element": "rotary",
+   "node": "Pult/scheibenwischer",
+   "motion": {
+    "kind": "rotate",
+    "axis": "y",
+    "min": 0,
+    "max": 60
+   },
+   "positions": [],
+   "returns_to": null,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "toggle",
+    "zone": "bottom",
+    "order": 7
+   },
+   "keys": {
+    "press": "I"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "weiche-links",
+   "function": "switch-left",
+   "element": "button",
+   "node": "Pult/weiche-links",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "button",
+    "zone": "top",
+    "order": 0
+   },
+   "keys": {
+    "press": "Left"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "weiche-gerade",
+   "function": "switch-straight",
+   "element": "button",
+   "node": "Pult/weiche-gerade",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "button",
+    "zone": "top",
+    "order": 1
+   },
+   "keys": {
+    "press": "Up"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "weiche-rechts",
+   "function": "switch-right",
+   "element": "button",
+   "node": "Pult/weiche-rechts",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.004
+   },
+   "positions": [],
+   "returns_to": 0,
+   "mapping": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "touch": {
+    "widget": "button",
+    "zone": "top",
+    "order": 2
+   },
+   "keys": {
+    "press": "Right"
+   },
+   "meta": "mt-potsdam303-angenommen"
+  }
+ ],
+ "instruments": [
+  {
+   "id": "tacho",
+   "function": "speed",
+   "element": "needle",
+   "node": "Pult/tacho",
+   "range": [
+    0,
+    80
+   ],
+   "unit": "km/h",
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "tacho-zahl",
+   "function": "speed",
+   "element": "digital",
+   "node": "Pult/tacho-zahl",
+   "range": null,
+   "unit": "km/h",
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "fahrdraht",
+   "function": "line-voltage",
+   "element": "digital",
+   "node": "Pult/fahrdraht",
+   "range": [
+    0,
+    800
+   ],
+   "unit": "V",
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "strom",
+   "function": "traction-current",
+   "element": "digital",
+   "node": "Pult/strom",
+   "range": [
+    -1000,
+    1000
+   ],
+   "unit": "A",
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "bremskraft",
+   "function": "brake-effort",
+   "element": "digital",
+   "node": "Pult/bremskraft",
+   "range": [
+    0,
+    200
+   ],
+   "unit": "kN",
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "m-tueren",
+   "function": "doors-closed",
+   "element": "lamp",
+   "node": "Pult/m-tueren",
+   "range": null,
+   "unit": null,
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "m-haltebremse",
+   "function": "stop-brake",
+   "element": "lamp",
+   "node": "Pult/m-haltebremse",
+   "range": null,
+   "unit": null,
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "m-federspeicher",
+   "function": "parking-brake",
+   "element": "lamp",
+   "node": "Pult/m-federspeicher",
+   "range": null,
+   "unit": null,
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "m-gefahr",
+   "function": "emergency-brake",
+   "element": "lamp",
+   "node": "Pult/m-gefahr",
+   "range": null,
+   "unit": null,
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "m-sand",
+   "function": "sanding",
+   "element": "lamp",
+   "node": "Pult/m-sand",
+   "range": null,
+   "unit": null,
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "m-schlupf",
+   "function": "wheel-slip",
+   "element": "lamp",
+   "node": "Pult/m-schlupf",
+   "range": null,
+   "unit": null,
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "m-blinker",
+   "function": "indicator",
+   "element": "lamp",
+   "node": "Pult/m-blinker",
+   "range": null,
+   "unit": null,
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "haltestelle",
+   "function": "next-stop",
+   "element": "display",
+   "node": "Pult/haltestelle",
+   "range": null,
+   "unit": null,
+   "meta": "mt-potsdam303-angenommen"
+  },
+  {
+   "id": "uhr",
+   "function": "time",
+   "element": "digital",
+   "node": "Pult/uhr",
+   "range": null,
+   "unit": null,
+   "meta": "mt-potsdam303-angenommen"
+  }
+ ],
+ "meta": "mt-potsdam303-angenommen"
+}

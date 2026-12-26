@@ -16,8 +16,8 @@ signal message(kind: StringName, data: Dictionary)
 ## Genau ein Schritt von TICK_S. Reihenfolge: Fahrplan, Signale, Fahrzeuge, Belegung, Snapshot.
 @abstract func tick() -> void
 @abstract func snapshot() -> TvSnapshot
-## Übernimmt einen Kurs. Gibt die Fahrzeugnummer zurück oder -1.
-@abstract func take_control(course_id: StringName) -> int
+## Übernimmt einen Kurs. vehicle_id ersetzt das Fahrzeug des Kurses, zum Beispiel durch einen Arbeitswagen. Gibt die Fahrzeugnummer zurück oder -1.
+@abstract func take_control(course_id: StringName, vehicle_id := &"") -> int
 @abstract func release_control() -> void
 @abstract func player_command(command: TvDriveCommand) -> void
 ## Schienenzustand (dry, rain, snow) und Beladung des Spielerfahrzeugs von 0 bis 1.

@@ -1,0 +1,113 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "fahrzeugvorlage",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-traminfo-potsdam",
+   "kind": "web",
+   "title": "Wagenpark Potsdam",
+   "publisher": "tram-info.de",
+   "reference": "https://www.tram-info.de/wagenp/potsdam.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-potsdam",
+   "kind": "web",
+   "title": "Straßenbahn Potsdam",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Straßenbahn_Potsdam",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-bahninfo-sf60",
+   "kind": "web",
+   "title": "Beitrag zum Windhoff SF60 der BVG",
+   "publisher": "bahninfo-forum.de",
+   "reference": "https://bahninfo-forum.de/read.php?9%2C384426%2C384431=",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-potsdam303-wagenpark",
+   "source_ids": [
+    "src-traminfo-potsdam",
+    "src-wiki-potsdam"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Windhoff SPF60 Tw 303, Baujahr 1997, Potsdam: Schienenpflege- und Schleifwagen. Orange, vierachsig, Fahrerstand an beiden Enden."
+  },
+  {
+   "id": "mt-potsdam303-bauart",
+   "source_ids": [
+    "src-bahninfo-sf60"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Angaben zum SF60 der BVG, nicht zum Potsdamer Wagen: Länge 12,5 m, Drehzapfenabstand 6,4 m, Achsstand 1,8 m, 29,5 t, 60 km/h."
+  },
+  {
+   "id": "mt-potsdam303-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Fahrgäste befördert der Wagen im Spiel nicht."
+  },
+  {
+   "id": "mt-potsdam303-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

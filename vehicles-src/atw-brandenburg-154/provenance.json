@@ -1,0 +1,113 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "fahrzeugvorlage",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-traminfo-brandenburg",
+   "kind": "web",
+   "title": "Wagenpark Brandenburg an der Havel",
+   "publisher": "tram-info.de",
+   "reference": "https://www.tram-info.de/wagenp/brandenburg.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-tram2000",
+   "kind": "web",
+   "title": "Arbeitswagen der Straßenbahn Brandenburg",
+   "publisher": "tram2000.de",
+   "reference": "https://www.tram2000.de/wagenpark/arbeitswagen/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-kt4d",
+   "kind": "web",
+   "title": "Tatra KT4",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Tatra_KT4",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-brandenburg154-wagenpark",
+   "source_ids": [
+    "src-traminfo-brandenburg",
+    "src-tram2000"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "KT4D Tw 154, Baujahr 1990, Brandenburg an der Havel: Schlepp- und Fahrleitungsenteisungswagen. Orange, 1997 ex Cottbus 54, seit 2006 Arbeitswagen."
+  },
+  {
+   "id": "mt-brandenburg154-bauart",
+   "source_ids": [
+    "src-wiki-kt4d"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Bauart KT4D: Länge 18,11 m, Breite 2,20 m, Höhe 3,10 m, Drehzapfenabstand 8,90 m, Achsstand 1,90 m, leer 20,3 t, 160 kW. Die Quellen nennen 55 bis 65 km/h, hier der kleinere Wert. Der Umbau zum Arbeitswagen kann abweichen."
+  },
+  {
+   "id": "mt-brandenburg154-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Fahrgäste befördert der Wagen im Spiel nicht."
+  },
+  {
+   "id": "mt-brandenburg154-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

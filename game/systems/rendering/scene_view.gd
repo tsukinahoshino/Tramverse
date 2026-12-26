@@ -11,6 +11,8 @@ const Traffic := preload("res://systems/rendering/traffic_view.gd")
 const Signals := preload("res://systems/rendering/signal_view.gd")
 const Windshield := preload("res://systems/rendering/windshield.gd")
 const Work := preload("res://systems/rendering/work_view.gd")
+const Hall := preload("res://systems/rendering/depot_hall.gd")
+const Mirror := preload("res://systems/rendering/mirror.gd")
 
 const ARROW_COLOR := Color("e58fae")
 const LABEL_FAR_M := 180.0
@@ -23,7 +25,7 @@ class Tram:
 	var bogies: Array[Node3D] = []
 	var wheelsets: Array[Array] = []
 	var wheel_radius: Array[float] = []
-	## [Knoten, Ruhelage, Richtung, Weg, nach außen]
+	## [Knoten, Ruhelage, Richtung, Weg, nach außen, Nummer der Tür]
 	var leaves: Array[Array] = []
 	var parts := {}
 	var frames := PackedFloat64Array()
@@ -45,6 +47,9 @@ var _traffic := Traffic.new()
 var _signals := Signals.new()
 var _windshield := Windshield.new()
 var _work := Work.new()
+var _mirror: Mirror
+var _hall: Hall
+var _hall_place := &""
 var _headlight: SpotLight3D
 var _cab_lamp: OmniLight3D
 ## Obere vordere Pultkante im Fahrerstand, für die Spiegelung in der Scheibe. INF ohne Pult.
@@ -71,6 +76,8 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D)
 	_sounds = Sounds.new()
 	world.add_child(_sounds)
 	_windshield.setup(_cameras.camera)
+	_mirror = Mirror.new()
+	world.add_child(_mirror)
 	_stops()
 	_switches()
 	_details.build(city, track, map, world, _surfaces)
@@ -221,11 +228,13 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 			_trams[course].scene.queue_free()
 			_trams.erase(course)
 	var player := current.vehicles[current.player] if current.player >= 0 and current.player < current.vehicles.size() else null
+	_in_hall(player)
 	_cameras.follow(_trams.get(player.course_id) if player else null, player)
 	_sounds.work = _work.task
 	_sounds.follow(player, _cameras.view, current.weather)
 	var own: Tram = _trams.get(player.course_id) if player else null
 	_work.follow(own.bodies if own else [], own.profile if own else {}, player)
+	_mirror.follow(own.bodies[0] if own else null, own.profile if own else {}, player, _quality >= 1 and _cameras.view == &"cab")
 	_lights(player)
 	_atmosphere.follow(_cameras.camera, _cameras.view)
 	_windshield.update(current.weather, player != null and player.wiper, _cameras.view, _desk_line())
@@ -293,12 +302,13 @@ func _tram(vehicle_id: StringName) -> Tram:
 		tram.bogies.append(tram.scene.get_node(visual.bogie_nodes[bogie.id]))
 		tram.wheelsets.append(parts.get("wheelsets", {}).get(bogie.id, []).map(func(path: String) -> Node: return tram.scene.get_node(path)))
 		tram.wheel_radius.append(bogie.wheel_diameter_mm.value / 2000.0)
-	for door: Dictionary in tram.profile.doors:
+	for number: int in tram.profile.doors.size():
+		var door: Dictionary = tram.profile.doors[number]
 		var leaves: Array = parts.get("doors", {}).get(door.id, [])
 		for i in leaves.size():
 			var node: Node3D = tram.scene.get_node(leaves[i])
 			var way := -1.0 if i == 0 and leaves.size() > 1 else 1.0
-			tram.leaves.append([node, node.position, way, door.width_m.value / leaves.size() * 0.96, 1.0 if door.side == "right" else -1.0])
+			tram.leaves.append([node, node.position, way, door.width_m.value / leaves.size() * 0.96, 1.0 if door.side == "right" else -1.0, number])
 	for name: String in ["pantograph_raised", "pantograph_lowered", "headlights", "taillights", "brakelights", "indicators_left", "indicators_right"]:
 		tram.parts[name] = parts.get(name, []).map(func(path: String) -> Node: return tram.scene.get_node(path))
 	return tram
@@ -318,8 +328,9 @@ func _pose(tram: Tram, before: TvVehicleState, now: TvVehicleState, alpha: float
 		tram.bogies[i].global_transform = _frame(tram.frames, tram.sway, tram.bodies.size() + i, 0.5)
 		for wheel: Node3D in tram.wheelsets[i]:
 			wheel.rotation.x = -fmod(travelled / tram.wheel_radius[i], TAU)
-	var opening := lerpf(before.door_opening, now.door_opening, alpha)
 	for leaf in tram.leaves:
+		var door: int = leaf[5]
+		var opening := lerpf(before.doors[door], now.doors[door], alpha) if door < now.doors.size() and door < before.doors.size() else 0.0
 		var out: float = minf(opening * 4.0, 1.0) * 0.075
 		leaf[0].position = leaf[1] + Vector3(leaf[4] * out, 0, leaf[2] * leaf[3] * maxf(0.0, (opening - 0.12) / 0.88))
 	var blink := fmod(Time.get_ticks_msec() / 1000.0, 0.8) < 0.4
@@ -407,6 +418,54 @@ func set_quality(level: int) -> void:
 
 func set_work(task: StringName) -> void:
 	_work.task = task
+
+
+func show_hall(place: StringName) -> void:
+	_hall_place = place
+
+
+## Halle um den Wagen: Wagen gerade ausrichten, Kamera stellen, Sichtebene schalten.
+func _in_hall(player: TvVehicleState) -> void:
+	var tram: Tram = _trams.get(player.course_id) if player else null
+	if _hall_place == &"" or tram == null:
+		if _hall:
+			_hall.queue_free()
+			_hall = null
+			_cameras.fixed = null
+			_cameras.camera.cull_mask = 0xFFFFF
+			_cameras.camera.environment = null
+			if tram:
+				Hall.dress(tram.scene, false)
+		return
+	if _hall == null:
+		_hall = Hall.new()
+		_world.add_child(_hall)
+		_hall.build(tram.profile, _gauge_m(), _surfaces)
+		_hall.global_transform = tram.bodies[0].global_transform
+		_hall.global_basis = Basis(Vector3.UP, tram.bodies[0].global_rotation.y)
+		_cameras.camera.cull_mask = Hall.LAYER
+		_cameras.camera.environment = _hall.air
+	Hall.dress(tram.scene, true)
+	for i in tram.bodies.size():
+		tram.bodies[i].global_transform = _hall.global_transform * _hall.body_at(i)
+	for i in tram.bogies.size():
+		tram.bogies[i].global_transform = _hall.global_transform * _hall.bogie_at(i)
+	if _hall_place in [&"cab", &"interior"]:
+		_cameras.fixed = null
+		_cameras.view = &"cab" if _hall_place == &"cab" else &"passenger"
+	elif _hall.get_meta(&"spot", &"") != _hall_place:
+		_cameras.fixed = _hall.global_transform * _hall.spot(_hall_place)
+	_hall.set_meta(&"spot", _hall_place)
+
+
+func _gauge_m() -> float:
+	for row in _city.rows("SELECT gauge_mm FROM track_info"):
+		return row.gauge_mm / 1000.0
+	return 1.435
+
+
+func mirror() -> Texture2D:
+	return _mirror.picture()
 
 
 func stats() -> Dictionary:

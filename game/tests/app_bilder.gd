@@ -9,6 +9,9 @@ extends SceneTree
 ##   fahrplan:<Sekunde>                erste Fahrt der Linie 6 ab dieser Sekunde
 ##   arbeit:<Ende der Kennung>:<Aufgabe>:<Nummer>   Arbeitswagen, geraet schaltet sein Gerät
 ##   karriere:<Stufe>  depot  erkunden:<Sekunde>
+##   dienst:<Zufallszahl>              Schichtdienst planen, seite:<Name> nimmt die gezeigte Menüseite auf
+##   halle                             in die Halle, stelle:<Name>:<Nummer> geht zur Stelle des Rundgangs und nimmt auf, Nummer 5 ist der Fahrerstand
+##   ruesten:<Schritte>                so viele Schritte des Aufrüstens als erledigt gelten lassen
 ##   bild:<Name>:<Weg>:<Ansicht>[:drehen:heben]   bis zur Wegmarke fahren und aufnehmen
 ##   befehl:<Funktion>:<Wert>          z. B. befehl:wiper:1, gilt ab dem nächsten bild
 ##   wetter:<clear|cloudy|rain|snow|fog>  grafik:<0..3>  verkehr:<0|1>  warten:<Sekunden>  kamera:<Ost>:<Nord>:<Höhe>:<Azimut>:<Höhenwinkel>
@@ -68,6 +71,38 @@ func _run() -> void:
 			"arbeit":
 				var car: Dictionary = _app.menu.facts.works.filter(func(entry: Dictionary) -> bool: return entry.id.ends_with(part[1]))[0]
 				await _begin(_app.menu.work_session(car, StringName(part[2]), _app.systems.timetable.free_courses()[part[3].to_int()]))
+			"dienst":
+				_app.menu.shifts.seed_value = part[1].to_int()
+				_app.menu.shifts.new_shift()
+				_app.menu.shifts.shift.starts_in_hall = true
+				await _settle(4)
+			"seite":
+				await _settle(4)
+				await _shot(part[1])
+			"halle":
+				await _begin(_app.menu.shifts.hall_session())
+				_app._physics_process(1.0 / 60.0)
+			"dienstfahrt":
+				_app.menu.shifts.shift.leave()
+				await _begin(_app.menu.shifts.trip_session())
+			"stelle":
+				var hall: TvHallPanel = _app._hall
+				while hall._place < part[2].to_int():
+					hall.shift.inspect(TvShift.PLACES[hall._place][0], [])
+					hall._place += 1
+				hall.place_wanted.emit(TvShift.PLACES[hall._place][0] if hall.walking() else &"cab")
+				hall._show()
+				for i in 30:
+					_app._physics_process(1.0 / 60.0)
+				await _shot(part[1])
+			"ruesten":
+				_app._cab._put({&"battery": 1.0, &"cab-key": 1.0, &"pantograph": 1.0, &"reverser": 1.0, &"headlight": 1.0, &"parking-brake": 0.0, &"interior-light": 1.0})
+				_app._cab.command_changed.emit(_app._cab._command)
+				for i in part[1].to_int():
+					_app._hall.prep._next()
+				for i in 300:
+					_app._physics_process(1.0 / 60.0)
+				await _shot("ruesten-%s" % part[1])
 			"geraet":
 				_app.toggle_tool()
 			"erkunden":

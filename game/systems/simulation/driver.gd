@@ -17,6 +17,11 @@ static func command(run: Run, now: TvVehicleState, second: float, gap: float, si
 	var out := TvDriveCommand.new()
 	out.headlight = true
 	out.wiper = wet
+	if second < run.broken_until:
+		# Panne: Wagen steht mit Warnblinker, bis er wieder läuft.
+		out.brake = 0.7
+		out.hazard = true
+		return out
 	match run.phase:
 		&"dwell":
 			run.dwell += delta

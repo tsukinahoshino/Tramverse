@@ -18,7 +18,9 @@ var _next_ring := 0.0
 var _next_chime := 0.0
 var _next_tick := 0.0
 var _opening := 0.0
-var _moving_door := 0
+var _doors := PackedFloat64Array()
+var _ways := {}
+var _next_alarm := 0.0
 var _held := true
 var _knocks := -1
 var _echoes: Array[Vector2] = []      # Zeitpunkt und Lautstärke in dB der zweiten Achse
@@ -34,7 +36,7 @@ func _init() -> void:
 		stream.loop_end = int(stream.get_length() * stream.mix_rate)
 		_loops[name] = _player(stream)
 		_level[name] = 0.0
-	for name: String in ["schlag_1", "schlag_2", "schlag_3", "glocke", "tuer", "tuer_zu", "warnton", "bremse", "blinker"]:
+	for name: String in ["schlag_1", "schlag_2", "schlag_3", "glocke", "tuer", "tuer_zu", "warnton", "totmann", "bremse", "blinker"]:
 		_shots[name] = _player(load(FOLDER + name + ".wav"))
 	for name: String in ["schlag_1", "schlag_2", "schlag_3"]:
 		_shots[name].max_polyphony = 4
@@ -84,6 +86,8 @@ func follow(state: TvVehicleState, view: StringName, weather := &"clear") -> voi
 		_course = state.course_id
 		_knocks = state.knocks
 		_opening = state.door_opening
+		_doors = state.doors
+		_ways.clear()
 		_held = state.stop_brake
 	_run(state, inside, wet)
 	_events(state, inside, now)
@@ -133,16 +137,22 @@ func _events(state: TvVehicleState, inside: bool, now: float) -> void:
 	if state.stop_brake != _held:
 		_shot("bremse", -17.0 if inside else -13.0, 1.0 if state.stop_brake else 1.15)
 		_held = state.stop_brake
-	var way := signi(int(signf(state.door_opening - _opening) if absf(state.door_opening - _opening) > 1e-4 else 0.0))
-	if way != 0 and way != _moving_door:
-		_shot("tuer", -15.0 if inside else -13.0, 1.0 if way > 0 else 0.93)
-	if way < 0 and now > _next_chime:
+	for i in state.doors.size():
+		var change := state.doors[i] - _doors[i] if i < _doors.size() else 0.0
+		var way := 0 if absf(change) < 1e-4 else 1 if change > 0.0 else -1
+		if way != 0 and way != _ways.get(i, 0):
+			_shot("tuer", (-15.0 if inside else -13.0) - minf(i, 4) * 1.5, (1.0 if way > 0 else 0.93) + 0.015 * i)
+		if way < 0 and state.doors[i] <= 0.0:
+			_shot("tuer_zu", -12.0 - minf(i, 4) * 1.5)
+		_ways[i] = way
+	if state.doors_closing and now > _next_chime:
 		_shot("warnton", -14.0)
 		_next_chime = now + 0.32
-	if _opening > 0.0 and state.door_opening <= 0.0:
-		_shot("tuer_zu", -12.0)
-	_moving_door = way
-	_opening = state.door_opening
+	_doors = state.doors
+	# Totmann: heller, schneller Ton, solange noch Zeit zum Zugreifen ist.
+	if (state.deadman_warning or state.deadman_braking) and now > _next_alarm:
+		_shot("totmann", -8.0 if inside else -16.0)
+		_next_alarm = now + (0.24 if state.deadman_warning else 0.5)
 	if (state.indicator_left or state.indicator_right) and inside and now > _next_tick:
 		_shot("blinker", -20.0, 1.0 if int(now / 0.4) % 2 == 0 else 0.86)
 		_next_tick = now + 0.4

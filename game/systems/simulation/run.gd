@@ -30,6 +30,17 @@ var last_stop := false
 var exchange := 0.0
 var alighting := -1
 var boarding := false
+## Einzeltüren: Der Halt zählt schon mit der Freigabe. widths: Breite je Tür, order: in dieser Reihenfolge drücken Fahrgäste die Taster.
+var single := false
+var widths := PackedFloat64Array()
+var order: Array = []
+## Rampe: 0 nicht gebraucht, 1 angefragt, 2 wird angelegt. ramp_s: Rest.
+var ramp := 0
+var ramp_s := 0.0
+## Alle Fahrgäste sollen aussteigen, egal wo.
+var clearing := false
+## Nur KI: Panne bis zu dieser Sekunde.
+var broken_until := -1.0
 
 var trip_id: StringName
 var job: TvDuty
@@ -158,7 +169,7 @@ func stops(now: TvVehicleState) -> Array:
 	view.stop_id = target
 	view.stop_m = gap
 	view.at_stop = gap <= STOP_EARLY_M and gap >= -STOP_LATE_M and now.speed_mps == 0.0
-	if view.at_stop and now.door_opening > 0.5 and not arrived:
+	if view.at_stop and (now.door_opening > 0.5 or single and now.doors_released) and not arrived:
 		arrived = true
 		return [&"arrival", id, gap]
 	if arrived and absf(now.speed_mps) > 0.5:
@@ -331,7 +342,7 @@ func hold_distance(now: TvVehicleState) -> float:
 func save() -> Dictionary:
 	return {"ai": ai, "handle": handle, "on_board": on_board, "last": last_stop, "trip": trip_id, "exchange": exchange, "alighting": alighting, "limit": limit,
 		"rise": limit_rise_at if limit_rise_at < INF else -1.0, "target": target, "at": target_at, "served": served, "arrived": arrived,
-		"held": held.duplicate(), "asked": asked.duplicate(), "phase": phase, "dwell": dwell, "still": still, "length": length_m, "capacity": capacity, "doors": doors_per_s,
+		"held": held.duplicate(), "asked": asked.duplicate(), "phase": phase, "dwell": dwell, "still": still, "length": length_m, "capacity": capacity, "doors": doors_per_s, "single": single, "widths": Array(widths), "broken": broken_until, "clearing": clearing,
 		"hold": hold_at if hold_at < INF else -1.0, "reason": hold_reason, "element": hold_id, "signal": signal_hold_at if signal_hold_at < INF else -1.0, "gap": gap_at if gap_at < INF else -1.0}
 
 
@@ -361,6 +372,10 @@ func restore(state: Dictionary) -> void:
 	length_m = state.length
 	capacity = int(state.capacity)
 	doors_per_s = state.doors
+	single = state.get("single", false)
+	widths = PackedFloat64Array(state.get("widths", []))
+	broken_until = state.get("broken", -1.0)
+	clearing = state.get("clearing", false)
 	hold_at = state.hold if state.hold >= 0.0 else INF
 	hold_reason = StringName(state.reason)
 	hold_id = StringName(state.element)

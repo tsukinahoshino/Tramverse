@@ -22,6 +22,11 @@ var _world: Node3D
 var _cab: TvCab
 ## Auftrag im Modus „Arbeitswagen“, sonst null.
 var _order: TvWorkOrder
+## Laufender Dienst, solange eine Fahrt oder die Halle dazu gehört.
+var _shift: TvShift
+var _hall: TvHallPanel
+## Endhalt einer Dienstfahrt: Bericht, bis alle ausgestiegen sind.
+var _arrived := {}
 ## Breite und Länge des Pakets, für den Sonnenstand.
 var _place := Vector2.ZERO
 var _previous: TvSnapshot
@@ -62,6 +67,7 @@ func _ready() -> void:
 		return
 	menu.licenses = _licenses(chosen.attribution)
 	menu.facts = _facts()
+	menu.shifts.pool = _pool()
 	_to_start()
 
 
@@ -83,6 +89,16 @@ func _facts() -> Dictionary:
 		"signals": first.call("SELECT count(*) AS value FROM signal"),
 		"works": _works(),
 	}
+
+
+## Fahrgastwagen für die Zuteilung im Schichtdienst.
+func _pool() -> Array:
+	var out := []
+	for id in _city.vehicle_ids():
+		var profile := _city.vehicle(StringName(id))
+		if not profile.has("work") and profile.get("capacity") != null:
+			out.append([String(id), profile.type_name.trim_suffix(" (Platzhalter)"), TvShift.parts_of(profile)])
+	return out
 
 
 ## Arbeitswagen des Pakets, eigene vor Gästen aus anderen Städten.
@@ -165,6 +181,8 @@ func _drop_hud() -> void:
 	if hud:
 		hud.queue_free()
 		hud = null
+	_hall = null
+	_arrived = {}
 
 
 ## Beginnt eine Fahrt. next: mode, course, date, second und je nach Modus trip, weather, traffic, passengers, level.
@@ -185,6 +203,11 @@ func start(next: Dictionary) -> void:
 		menu.show_error("Für diese Fahrt fehlen Fahrwege im Paket.")
 		return
 	var exploring: bool = session.mode == &"explore"
+	var in_hall: bool = session.mode == &"hall"
+	_shift = menu.shifts.shift if in_hall or session.mode == &"shift" else null
+	var rules := settings.rules(session.mode)
+	rules.standing_test = in_hall
+	simulation.set_rules(rules)
 	var handle := -1
 	if not exploring:
 		if session.has("trip") and not systems.timetable.select(StringName(session.course), session.trip):
@@ -196,7 +219,11 @@ func start(next: Dictionary) -> void:
 			return
 	_apply_settings()
 	# Wer übernimmt, findet bei wenig Licht das Fahrlicht schon an. Nicht in der Abfahrtkontrolle: Dort ist es eine Aufgabe.
-	if not exploring and session.mode != &"depot" and _poor_light():
+	if _shift:
+		simulation.set_faults(_shift.faults)
+		simulation.cancel_trips(_shift.cancelled)
+	simulation.set_hazards(0.0 if in_hall or exploring or not settings.traffic else float(settings.trouble) if _shift or settings.realistic else 0.0)
+	if not exploring and session.mode != &"depot" and not in_hall and (_shift or _poor_light()):
 		var lights := TvDriveCommand.new()
 		lights.headlight = true
 		simulation.player_command(lights)
@@ -209,7 +236,12 @@ func start(next: Dictionary) -> void:
 	systems.rendering.apply(_previous, _current, 1.0)
 	_cab = systems.vehicles.create_cab(handle, 0) if handle >= 0 else null
 	if _cab:
-		_cab.command_changed.connect(simulation.player_command)
+		_cab.set_rules(rules)
+		if in_hall:
+			_cab.command_changed.connect(_hall_command)
+			_cab.shut_down()
+		else:
+			_cab.command_changed.connect(simulation.player_command)
 		systems.rendering.set_cab(StringName(session.course), _cab)
 	view = &"free" if exploring else &"cab"
 	if exploring:
@@ -227,6 +259,7 @@ func start(next: Dictionary) -> void:
 	hud.view_pressed.connect(next_view)
 	hud.tool_pressed.connect(toggle_tool)
 	hud.checked.connect(func() -> void: hud.toast("Abfahrtkontrolle abgeschlossen. Der Wagen ist einsatzbereit.", 6.0))
+	hud.action_chosen.connect(_act)
 	simulation.message.connect(_on_message)
 	_apply_settings()
 	hud.set_mode(session.mode)
@@ -234,12 +267,100 @@ func start(next: Dictionary) -> void:
 	if _order:
 		hud.set_work(_order)
 		hud.guest = session.get("guest", "")
+	if in_hall:
+		_enter_hall()
 	menu.visible = false
 	driving = true
 	set_physics_process(true)
 	set_process(true)
-	if not exploring:
+	if _shift and not in_hall:
+		if rules.deadman == &"hold":
+			hud.toast("Totmann: Beim Fahren Hebel, Pedal oder Taste Q halten.", 6.0)
+		else:
+			hud.toast("Linie %s nach %s" % [_shift.line, systems.timetable.trip(_shift.trip_id()).destination], 5.0)
+	elif not exploring and not in_hall:
 		hud.toast("Hebel nach oben: fahren. Nach unten: bremsen. Ziehen dreht den Blick." if _order == null else "%s Gerät mit Taste E oder Tipp auf die Tafel." % TvWorkOrder.TASKS[_order.task][5], 6.0)
+
+
+## Halle: Panel für Rundgang und Aufrüsten. Das Tor bleibt zu, deshalb kommt kein Fahrbefehl an.
+func _enter_hall() -> void:
+	_hall = TvHallPanel.new()
+	hud.add_child(_hall)
+	_hall.place_wanted.connect(func(place: StringName) -> void:
+		systems.rendering.show_hall(place)
+		_cab.set_overlay(place == &"cab"))
+	_hall.finished.connect(func() -> void:
+		get_tree().paused = true
+		systems.simulation.set_faults(_shift.faults)
+		menu.shifts.show_book())
+	_hall.set_layout(settings.control_scale * TvSettings.device_scale())
+	_hall.begin(_shift, menu.shifts.signs())
+
+
+func _hall_command(command: TvDriveCommand) -> void:
+	var held := command.copy()
+	held.drive = 0.0
+	if _hall:
+		_hall.prep.cab_key = command.cab_key
+	systems.simulation.player_command(held)
+
+
+## Handlung aus der Liste links im Bild.
+func _act(action: StringName, value: int) -> void:
+	match action:
+		&"leave_stop":
+			_end_shift_trip()
+		&"bypass":
+			var state := _current.vehicles[_current.player]
+			var id := state.faults[value].id
+			if _shift:
+				_shift.report(id, &"road")
+			if systems.simulation.act(action, value):
+				hud.toast("Umrichter läuft wieder an" if id == &"converter-out" else "Überbrückt. Der Mangel steht im Wagenbuch.", 3.0)
+			else:
+				hud.toast("Das hat nicht geklappt. Noch einmal versuchen.", 3.0)
+		_:
+			systems.simulation.act(action, value)
+
+
+## Dienstfahrt am Endhalt: erst alle aussteigen lassen, dann geht es weiter.
+func _wait_at_end() -> void:
+	var state := _current.vehicles[_current.player]
+	var last := _shift.index + 1 >= _shift.trip_ids.size()
+	if hud.actions.extra.is_empty():
+		hud.toast("Endhalt. Alle aussteigen lassen%s." % (", Feststellbremse anziehen, Fahrerstand aus" if last else " und Türen schließen"), 7.0)
+	var empty := _current.guidance == null or _current.guidance.on_board == 0
+	var ready := empty and (state.parking_brake if last else not state.doors_open)
+	hud.actions.extra = [[&"leave_stop", "Wagen übergeben" if last else "Zur nächsten Fahrt"]] if ready else [[&"leave_stop", "Halt vorzeitig verlassen"]]
+
+
+func _end_shift_trip() -> void:
+	if _arrived.is_empty():
+		return
+	var report := _arrived
+	var state := _current.vehicles[_current.player]
+	if _current.guidance and _current.guidance.on_board > 0:       # Leute im Wagen gelassen
+		report.score = maxi(int(report.score) - 15, 0)
+	_arrived = {}
+	get_tree().paused = true
+	_shift.finish_trip(report, state, floori(_current.service_second))
+	_after_trip(report)
+
+
+func _after_trip(report: Dictionary) -> void:
+	if not _shift.done():
+		menu.shifts.show_between(report)
+	elif _shift.extra != &"" and _shift.extra_state == 0 and not report.get("abandoned", false):
+		menu.shifts.show_extra(_after_trip.bind(report))
+	else:
+		menu.shifts.show_relief()
+
+
+## Panne oder schwerer Unfall im Dienst.
+func _strand(report: Dictionary, text: String) -> void:
+	get_tree().paused = true
+	_shift.abandon(report, floori(_current.service_second))
+	menu.shifts.show_stranded(text)
 
 
 ## Schaltet das Gerät des Arbeitswagens.
@@ -272,13 +393,42 @@ func _on_message(kind: StringName, data: Dictionary) -> void:
 	# Ein Arbeitswagen bedient keine Haltestellen.
 	if _order and (kind == &"stop_missed" or kind == &"stop_arrival" or data.get("code", &"") in [&"missed", &"early", &"doors"]):
 		return
+	if _hall:
+		return
+	if kind == &"crash" and _shift:
+		_shift.crashes += 1
 	if kind == &"trip_end":
-		_finish_trip(data.report)
+		if _shift:
+			_arrived = data.report
+		else:
+			_finish_trip(data.report)
+	elif kind == &"person":
+		_person(data)
+	elif kind == &"stranded":
+		if _shift:
+			_strand(data.report, "Der Wagen fährt nicht weiter. Die Werkstatt schleppt ihn ab.")
+		else:
+			get_tree().paused = true
+			menu.show_report(data.report, false, session.mode, false, "Wagen liegen geblieben")
+	elif kind == &"derailed" and _shift:
+		_strand(data.report, "Der Wagen ist entgleist. Die Unfallhilfe gleist ihn wieder ein, du fährst mit einem anderen weiter.")
 	elif kind == &"derailed":
 		get_tree().paused = true
 		menu.show_report(data.report, false, session.mode, true)
 	elif hud:
 		hud.tell(kind, data)
+
+
+## Personenunfall: Das Bild blendet ab, gezeigt wird nichts. Die Fahrt endet hier.
+func _person(data: Dictionary) -> void:
+	get_tree().paused = true
+	if _shift:
+		_shift.crashes += 1
+		_shift.abandon(data.report, floori(_current.service_second))
+		menu.shifts.show_stranded("Personenunfall. Der Rettungsdienst ist da, die Strecke ist gesperrt. Du wirst abgelöst und betreut, die Fahrt endet hier.")
+	else:
+		menu.show_report(data.report, false, session.mode, false, "Personenunfall, Fahrt beendet")
+	menu.fade_in()
 
 
 ## Fahrtabschluss: Punkte merken und Bericht zeigen.
@@ -324,7 +474,7 @@ func resume() -> void:
 
 
 func next_view() -> void:
-	if session.get("mode") != &"explore":
+	if not session.get("mode") in [&"explore", &"hall"]:
 		set_view(VIEWS[(VIEWS.find(view) + 1) % VIEWS.size()])
 
 
@@ -345,6 +495,8 @@ func _apply_settings() -> void:
 		_cab.set_layout(scale_factor, settings.lever_left)
 	if hud:
 		hud.set_layout(scale_factor)
+	if _hall:
+		_hall.set_layout(scale_factor)
 
 
 func _physics_process(_delta: float) -> void:
@@ -356,6 +508,8 @@ func _physics_process(_delta: float) -> void:
 		systems.map.set_focus(player.front, player.speed_mps)
 		if _order:
 			_work()
+		if not _arrived.is_empty():
+			_wait_at_end()
 	elif _current.tick % 15 == 0:
 		var at := systems.rendering.camera_point()
 		systems.simulation.set_focus(at.x, at.y)
@@ -367,7 +521,10 @@ func _process(delta: float) -> void:
 	systems.rendering.apply(_previous, _current, Engine.get_physics_interpolation_fraction())
 	if _cab and _current.player >= 0:
 		_cab.show_state(_current.vehicles[_current.player])
-		_cab.show_guidance(_current.guidance, _current.service_second)
+		_cab.show_guidance(null if _hall else _current.guidance, _shift.clock if _hall else _current.service_second)
+		_cab.show_mirror(systems.rendering.mirror())
+	if _hall and _current.player >= 0 and not get_tree().paused:
+		_hall.show_state(_current.vehicles[_current.player], delta)
 	if hud:
 		hud.show_frame(_current, session.get("passengers", settings.passengers) > 0)
 	if session.get("mode") == &"explore" and not get_tree().paused:

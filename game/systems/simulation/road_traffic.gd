@@ -341,5 +341,5 @@ func picture() -> PackedFloat64Array:
 		var direction: Vector2 = at[2] if agent.forward else -at[2]
 		var right := Vector2(direction.y, -direction.x)
 		var position: Vector2 = at[0] + right * agent.offset
-		out.append_array(PackedFloat64Array([agent.kind, position.x, position.y, at[1], fposmod(rad_to_deg(atan2(direction.x, direction.y)), 360.0), agent.look]))
+		out.append_array(PackedFloat64Array([agent.kind, position.x, position.y, at[1], fposmod(rad_to_deg(atan2(direction.x, direction.y)), 360.0), agent.look, 0, 0]))
 	return out

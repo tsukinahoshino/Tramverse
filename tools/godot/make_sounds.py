@@ -112,6 +112,39 @@ def chime():
     return edge(0.6 * np.sin(2 * np.pi * 1180 * t) + 0.15 * np.sin(2 * np.pi * 2360 * t), 0.004, 0.03)
 
 
+def alarm():
+    # Totmann: zwei Töne nah beieinander, schwebend und durchdringend
+    t = time(0.16)
+    return edge(0.5 * np.sign(np.sin(2 * np.pi * 2350 * t)) * 0.4 + 0.5 * np.sin(2 * np.pi * 2350 * t) + 0.4 * np.sin(2 * np.pi * 2480 * t), 0.003, 0.02)
+
+
+def siren():
+    # Martinshorn: a' und d'' im Wechsel, dazu Obertöne eines Horns. DIN 14610 nennt nur den Quartabstand, die Klangfarbe ist gerechnet.
+    parts, phase = [], 0.0
+    for f in (435, 580):
+        t = time(0.7)
+        horn = sum(a * np.sin(2 * np.pi * f * k * t) for k, a in ((1, 1.0), (2, 0.8), (3, 0.6), (4, 0.35), (5, 0.25), (6, 0.12)))
+        parts.append(edge(horn, 0.02, 0.02))
+    return np.concatenate(parts)
+
+
+def crash():
+    t = time(1.3)
+    body = modes(t, [(62, 1.0, 9), (97, 0.7, 11), (188, 0.5, 14), (377, 0.35, 18), (911, 0.2, 22)])
+    glass = noise(1.3, band(2200, 11000)) * (np.exp(-t * 14) * 0.6 + 0.35 * np.exp(-((t - 0.22) / 0.09) ** 2) + 0.2 * np.exp(-((t - 0.5) / 0.14) ** 2))
+    return edge(body + 0.8 * noise(1.3, band(120, 2400)) * np.exp(-t * 7) + glass, 0.001, 0.2)
+
+
+def flat():
+    t = time(0.09)
+    return edge(modes(t, [(118, 1.0, 55), (243, 0.5, 70), (620, 0.25, 110)]), 0.001, 0.02)
+
+
+def click():
+    t = time(0.12)
+    return edge(modes(t, [(420, 0.8, 70), (1150, 0.5, 120)]) + 0.3 * noise(0.12, band(800, 5000)) * np.exp(-t * 90), 0.0005, 0.02)
+
+
 def brake():
     # Löse- und Anlegegeräusch der Bremszangen: Schlag und kurzes Zischen
     t = time(0.6)
@@ -132,12 +165,16 @@ def rain():
     return out
 
 
+NEW = {"totmann": alarm, "martinshorn": siren, "aufprall": crash, "flachstelle": flat, "schuetz": click}
 SOUNDS = {
     "rollen_tief": roll_low, "rollen_hoch": roll_high, "motor": motor, "getriebe": gear, "quietschen": squeal,
     "schlag_1": lambda: knock(0), "schlag_2": lambda: knock(1), "schlag_3": lambda: knock(2), "glocke": bell, "tuer": door,
     "tuer_zu": thud, "warnton": chime, "bremse": brake, "blinker": tick, "regen": rain,
     "sand": lambda: noise(2.0, band(1800, 8000)), "schleifen": lambda: noise(2.0, lambda f: band(250, 5000, 1.0)(f) * (1 + 6 * np.exp(-((f - 640) / 60) ** 2) + 5 * np.exp(-((f - 1910) / 90) ** 2))),
     "wind": lambda: noise(4.0, band(60, 700, 1.0)) * (1 + 0.3 * noise(4.0, band(0.3, 2.0)))}
+
+
+SOUNDS.update(NEW)       # zuletzt, damit die älteren Töne bei gleichem Zufallskeim gleich bleiben
 
 
 def main(target):

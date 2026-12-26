@@ -109,6 +109,7 @@ def hanging_body(d):
 VEH, CAB = "vh-testbahn", "cb-testbahn-a"
 E, W = "Fehler", "Warnung"
 control = lambda d, key: find(d["cabs"][CAB]["controls"], key)
+road = lambda d, key: find(d["roads"]["roads"], key)
 steer = lambda d, key: find(d["signals"]["controllers"], key)
 # Code, erwartete Stufe im Kanal dev, Teil der Meldung, Eingriff ins gültige Beispiel. Jede Meldestelle in rules.py kommt vor.
 MUTATIONS = [
@@ -214,6 +215,9 @@ MUTATIONS = [
     ("C3", E, "Taste W", lambda d: control(d, "notbremse")["keys"].update(press="W")),
     ("R1", E, "verlässt die Paketgrenzen", lambda d: d["roads"]["roads"][0]["points"][0].__setitem__(1, -50.0)),
     ("R2", E, "nicht queren kann", lambda d: d["roads"]["roads"][0]["crossings"][0].update(crossing_id="cx-quer")),
+    ("R4", E, "passt nicht zusammen", lambda d: road(d, "rd-ast")["links"][0].update(enters_at="start")),
+    ("R4", E, "gegen eine Einbahnstraße", lambda d: road(d, "rd-ast").update(both_ways=False)),
+    ("V8", E, "steht nicht im Katalog", lambda d: d["vehicles"][VEH]["operation"]["failures"].append("gibt-es-nicht")),
     ("R2", E, "außerhalb des Wegs", lambda d: d["roads"]["roads"][0]["crossings"][0].update(to_m=999)),
     ("R3", E, "echten Stadt", real_city),
     ("R3", E, "ohne Lagenachweis", lambda d: d["roads"]["roads"][0].update(claim="documented")),

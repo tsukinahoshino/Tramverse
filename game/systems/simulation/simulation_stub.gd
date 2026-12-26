@@ -99,6 +99,26 @@ func set_focus(_east: float, _north: float) -> void:
 	pass
 
 
+func set_rules(_rules: TvOperationRules) -> void:
+	pass
+
+
+func set_faults(_faults: Array[TvFault]) -> void:
+	pass
+
+
+func act(_action: StringName, _value := 0) -> bool:
+	return false
+
+
+func cancel_trips(_trip_ids: Array[StringName]) -> void:
+	pass
+
+
+func set_hazards(_level: float) -> void:
+	pass
+
+
 func trip_report() -> Dictionary:
 	return {}
 

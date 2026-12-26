@@ -1,0 +1,183 @@
+class_name TvHallPanel
+extends Control
+## Halle: Rundgang mit Beobachtungen, danach Aufrüsten Schritt für Schritt. Die Kamera stellt main.gd nach place_wanted.
+
+signal place_wanted(place: StringName)
+signal finished
+
+const Prep := preload("res://app/prep_check.gd")
+const PLACE_KEYS := "Beobachtung antippen, wenn sie ein Mangel ist"
+
+var shift: TvShift
+var prep := Prep.new()
+## Ziele zur Auswahl beim Einstellen der Anzeige, das erste ist richtig.
+var signs: PackedStringArray = []
+var _place := 0
+var _panel := PanelContainer.new()
+var _body := VBoxContainer.new()
+var _scale := 1.0
+var _clock: Label
+var _started := 0
+var _note := ""
+
+
+func _init() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	theme = TvLook.theme()
+	_panel.add_child(_body)
+	add_child(_panel)
+	resized.connect(_arrange)
+	prep.advanced.connect(func(_step: int) -> void:
+		_note = ""
+		_show())
+
+
+func begin(p_shift: TvShift, p_signs: PackedStringArray) -> void:
+	shift = p_shift
+	signs = p_signs
+	_started = shift.clock
+	_show()
+	place_wanted.emit(TvShift.PLACES[0][0])
+
+
+func set_layout(scale_factor: float) -> void:
+	_scale = scale_factor
+	_arrange()
+
+
+func walking() -> bool:
+	return _place < TvShift.PLACES.size()
+
+
+func _arrange() -> void:
+	var u := clampf(_scale * size.y / 720.0, 0.62, 1.5)
+	_panel.scale = Vector2.ONE * minf(u, 1.0)
+	var width := 440.0 if walking() else 392.0
+	_panel.custom_minimum_size = Vector2(width, 0)
+	_panel.reset_size()
+	var s := _panel.scale.x
+	# Rundgang rechts, beim Aufrüsten links oben: Dort ist das Pult frei.
+	_panel.position = Vector2(size.x - (width + 28.0) * s - 16.0, 104.0 * s + 16.0) if walking() else Vector2(16, 16)
+
+
+func _clear() -> void:
+	for child in _body.get_children():
+		_body.remove_child(child)
+		child.queue_free()
+
+
+func _head(title: String) -> void:
+	_body.add_child(TvLook.label(title, 23))
+	_clock = TvLook.label("", 16, TvLook.SOFT)
+	_body.add_child(_clock)
+	_tell_time()
+
+
+func _tell_time() -> void:
+	if _clock == null or shift == null:
+		return
+	@warning_ignore("integer_division")
+	var text := func(s: int) -> String: return "%02d:%02d" % [s / 3600 % 24, s / 60 % 60]
+	var leave: int = _started + TvShift.LEAD_S - 180
+	_clock.text = "Es ist %s · Ausfahrt %s%s" % [text.call(shift.clock), text.call(leave), "" if shift.clock <= leave else " · verspätet"]
+
+
+func _show() -> void:
+	_clear()
+	if walking():
+		_show_place()
+	elif not prep.finished():
+		_show_step()
+	_arrange()
+
+
+func _show_place() -> void:
+	var row: Array = TvShift.PLACES[_place]
+	_head("Rundgang %d/%d: %s" % [_place + 1, TvShift.PLACES.size(), row[1]])
+	_body.add_child(TvLook.label(PLACE_KEYS, 16, TvLook.SOFT))
+	var marked := {}
+	var seen := shift.observations(row[0])
+	for i in seen.size():
+		var made := Button.new()
+		made.text = seen[i][0]
+		made.name = "Beobachtung%d" % i
+		made.toggle_mode = true
+		made.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		made.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		made.custom_minimum_size = Vector2(0, 58)
+		made.add_theme_font_size_override("font_size", 18)
+		made.toggled.connect(func(on: bool) -> void:
+			made.text = ("MANGEL: " if on else "") + seen[i][0]
+			if on:
+				marked[i] = true
+			else:
+				marked.erase(i))
+		_body.add_child(made)
+	var next := TvLook.button("Weiter" if _place < TvShift.PLACES.size() - 1 else "In den Fahrerstand", func() -> void:
+		shift.inspect(row[0], marked.keys())
+		_place += 1
+		place_wanted.emit(TvShift.PLACES[_place][0] if walking() else &"cab")
+		_show(), true)
+	next.name = "Weiter"
+	_body.add_child(next)
+
+
+func _show_step() -> void:
+	var step: Array = TvShift.STEPS[prep.step]
+	_head("Aufrüsten %d/%d" % [prep.step + 1, TvShift.STEPS.size()])
+	var bar := ProgressBar.new()
+	bar.max_value = TvShift.STEPS.size()
+	bar.value = prep.step
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(0, 8)
+	bar.add_theme_stylebox_override("background", TvLook.box(Color(1, 1, 1, 0.12), Color.TRANSPARENT, 4, 1))
+	bar.add_theme_stylebox_override("fill", TvLook.box(TvLook.ACCENT, Color.TRANSPARENT, 4, 1))
+	_body.add_child(bar)
+	_body.add_child(TvLook.label(step[1], 21))
+	if step[0] == &"sign":
+		var order := Array(signs)
+		order.sort()
+		for name: String in order:
+			var made := TvLook.button("%s %s" % [shift.line, name], func() -> void:
+				if name == signs[0]:
+					prep.confirm_sign()
+					if prep.finished():
+						finished.emit()
+				else:
+					_note = "Falsches Ziel. Im Dienstplan steht: %s" % signs[0]
+					_show())
+			made.name = "Ziel_%s" % name.validate_node_name()
+			made.custom_minimum_size = Vector2(0, 46)
+			made.add_theme_font_size_override("font_size", 18)
+			_body.add_child(made)
+	else:
+		var report := TvLook.button("Geht nicht: Mangel melden", complain)
+		report.name = "Mangel"
+		report.custom_minimum_size = Vector2(0, 46)
+		report.add_theme_font_size_override("font_size", 18)
+		_body.add_child(report)
+	if _note != "":
+		_body.add_child(TvLook.label(_note, 16, TvLook.ACCENT))
+
+
+## Meldet den jetzigen Schritt. Fehlt wirklich etwas, geht es mit dem nächsten weiter.
+func complain() -> void:
+	var step := prep.step
+	if shift.complain(step):
+		prep.skip()
+		_note = "Eingetragen. Weiter mit dem nächsten Schritt."
+	else:
+		_note = "Die Werkstatt findet nichts. Das hat zwei Minuten gekostet."
+	_show()
+
+
+## Jedes Bild: Zustand des Wagens und die Uhr der Schicht.
+func show_state(state: TvVehicleState, delta: float) -> void:
+	if not walking():
+		prep.watch(state, delta)
+	if _clock:
+		_tell_time()
+	# Umbrochene Zeilen kennen ihre Höhe erst, wenn die Breite steht.
+	if absf(_panel.size.y - _panel.get_combined_minimum_size().y) > 1.0:
+		_arrange()

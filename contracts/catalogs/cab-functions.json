@@ -22,6 +22,10 @@
     { "id": "switch-right", "kind": "trigger", "range": [0, 1], "label": "Weiche nach rechts" },
     { "id": "pantograph", "kind": "toggle", "range": [0, 1], "label": "Stromabnehmer" },
     { "id": "headlight", "kind": "toggle", "range": [0, 1], "label": "Fahrlicht" },
-    { "id": "wiper", "kind": "toggle", "range": [0, 1], "label": "Scheibenwischer" }
+    { "id": "wiper", "kind": "toggle", "range": [0, 1], "label": "Scheibenwischer" },
+    { "id": "battery", "kind": "toggle", "range": [0, 1], "label": "Batterie" },
+    { "id": "cab-key", "kind": "toggle", "range": [0, 1], "label": "Fahrerstand besetzt" },
+    { "id": "door-front", "kind": "trigger", "range": [0, 1], "label": "Vordere Tür" },
+    { "id": "interior-light", "kind": "toggle", "range": [0, 1], "label": "Innenlicht" }
   ]
 }

@@ -6,22 +6,26 @@ signal pause_pressed
 signal view_pressed
 signal checked
 signal tool_pressed
+signal action_chosen(action: StringName, value: int)
 
 const Push := preload("res://core/touch/push.gd")
 const Status := preload("res://app/hud_status.gd")
 const Checklist := preload("res://app/checklist.gd")
+const ActionPanel := preload("res://app/action_panel.gd")
 const WorkPanel := preload("res://app/work_panel.gd")
 const VIEW_NAMES := {&"cab": "Fahrerstand", &"passenger": "Fahrgastraum", &"chase": "Außen", &"free": "Frei"}
 const SIDES := {&"left": "links", &"straight": "geradeaus", &"right": "rechts"}
 const REFUSED := {&"none": "Keine Weiche in Reichweite", &"side": "Diese Lage gibt es hier nicht", &"occupied": "Weiche ist belegt", &"locked": "Weiche ist verschlossen", &"damaged": "Weiche ist beschädigt"}
-const WARNINGS := {&"speed": "Zu schnell", &"early": "Zu früh abgefahren", &"doors": "Türen während des Fahrgastwechsels geschlossen", &"distance": "Abstand halten"}
+const WARNINGS := {&"speed": "Zu schnell", &"early": "Zu früh abgefahren", &"doors": "Türen während des Fahrgastwechsels geschlossen", &"distance": "Abstand halten", &"deadman": "Zwangsbremsung: Totmann losgelassen", &"siren": "Einsatzfahrzeug mit Blaulicht: Platz machen"}
 const VIOLATIONS := {&"speed": "Verstoß: Höchstgeschwindigkeit deutlich überschritten", &"signal": "Verstoß: Halt zeigendes Signal überfahren",
-	&"route": "Verstoß: Fahrweg ohne Freigabe befahren", &"collision": "Zusammenstoß", &"derailment": "Entgleist: zu schnell im Bogen oder zu harter Aufprall", &"missed": "Verstoß: Haltestelle ausgelassen"}
+	&"route": "Verstoß: Fahrweg ohne Freigabe befahren", &"collision": "Zusammenstoß", &"derailment": "Entgleist: zu schnell im Bogen oder zu harter Aufprall", &"missed": "Verstoß: Haltestelle ausgelassen", &"ramp": "Verstoß: Rampe wurde gebraucht, aber nicht angelegt",
+	&"traffic": "Unfall mit einem Fahrzeug", &"person": "Personenunfall"}
 const HINTS := {&"explore": "Ziehen dreht den Blick · Mausrad oder zwei Finger bewegen die Kamera"}
 
 var status := Status.new()
 var checklist: Checklist
 var work: WorkPanel
+var actions := ActionPanel.new()
 var _root := Control.new()
 var _pause := Push.new()
 var _view := Push.new()
@@ -63,6 +67,8 @@ func _init() -> void:
 				pair[2].emit())
 		_root.add_child(push)
 	_root.add_child(status)
+	_root.add_child(actions)
+	actions.chosen.connect(func(action: StringName, value: int) -> void: action_chosen.emit(action, value))
 	_write_notice()
 	for label: Label in [_notice, _clock]:
 		label.add_theme_color_override("font_color", Color(1, 1, 1, 0.72))
@@ -87,11 +93,14 @@ func set_work(order: TvWorkOrder) -> void:
 	_arrange()
 
 
-## mode: free, timetable, career, depot, works oder explore.
+## mode: free, timetable, career, depot, works, shift, hall oder explore.
 func set_mode(mode: StringName) -> void:
 	_mode = mode
 	_clock.visible = mode == &"explore"
-	_view.visible = mode != &"explore"
+	_view.visible = mode != &"explore" and mode != &"hall"
+	status.visible = mode != &"hall"
+	_notice.visible = mode != &"hall"
+	actions.visible = mode != &"hall" and mode != &"explore"
 	if mode == &"depot" and checklist == null:
 		checklist = Checklist.new()
 		checklist.completed.connect(func() -> void: checked.emit())
@@ -134,6 +143,8 @@ func _arrange() -> void:
 		work.size = Vector2(330.0, 116.0) * u
 		work.position = area.position + Vector2(0, 236.0 * u)
 		work.queue_redraw()
+	actions.position = area.position + Vector2(0, 236.0 * u)
+	actions.set_unit(u)
 	_toast.add_theme_font_size_override("font_size", roundi(20.0 * clampf(u, 0.75, 1.2)))
 	_place_toast()
 
@@ -148,6 +159,8 @@ func show_frame(picture: TvSnapshot, passengers: bool) -> void:
 	status.show_guidance(picture.guidance, passengers)
 	if checklist and picture.player >= 0:
 		checklist.show_state(picture.vehicles[picture.player])
+	if actions.visible and picture.player >= 0:
+		actions.show_state(picture.vehicles[picture.player], picture.guidance.on_board if picture.guidance else 0)
 	if work and picture.player >= 0:
 		work.show_state(picture.vehicles[picture.player])
 	if _clock.visible:
@@ -192,6 +205,27 @@ func tell(kind: StringName, data: Dictionary) -> void:
 			toast("Aufprall mit %d km/h" % roundi(data.speed_mps * 3.6), 5.0)
 		&"track_end":
 			toast("Ende des abgebildeten Gleisnetzes. Fahrtrichtung wechseln und zurückfahren.", 5.0)
+		&"deadman":
+			toast("Totmann! Hebel, Pedal oder Taste Q halten" if data.code == &"release" else "Zwangsbremsung bis zum Halt", 2.5)
+		&"fault":
+			var entry: Dictionary = TvFault.CATALOG[data.id]
+			actions.known[data.id] = true
+			toast("Störung: %s%s. %s" % [entry.label, " (Tür %d)" % (data.part + 1) if data.id in [&"door-jam", &"door-sensor"] else "", entry.effect], 6.0)
+		&"ramp":
+			actions.ramp = data.code == &"asked"
+			toast({&"asked": "Jemand braucht die Rampe. Tür 2 offen lassen und Rampe anlegen.", &"busy": "Rampe wird angelegt …", &"done": "Rampe ist wieder verstaut."}[data.code], 5.0)
+		&"cleared":
+			toast("Alle sind ausgestiegen", 3.0)
+		&"crash":
+			actions.trouble = true
+			toast("Zusammenstoß mit %d km/h. Anhalten und Leitstelle rufen." % roundi(data.speed_mps * 3.6), 7.0)
+		&"siren":
+			toast(WARNINGS[&"siren"], 4.0)
+		&"helped":
+			actions.called = data.code == &"called"
+			if data.code == &"done":
+				actions.trouble = false
+			toast({&"called": "Leitstelle: Hilfe ist unterwegs, etwa eine Minute.", &"done": "Leitstelle: Strecke ist frei. Du kannst weiterfahren.", &"nothing": "Leitstelle: Hier liegt nichts vor. Gute Fahrt."}[data.code], 6.0)
 		&"warning":
 			toast(WARNINGS.get(data.code, "Hinweis"), 3.0)
 		&"violation":

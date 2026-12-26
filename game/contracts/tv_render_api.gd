@@ -22,5 +22,10 @@ extends RefCounted
 @abstract func set_quality(level: int) -> void
 ## Gerät eines Arbeitswagens am Fahrzeug des Spielers zeigen und hören: Aufgabe wie work.tasks im Fahrzeugprofil, leer schaltet ab.
 @abstract func set_work(task: StringName) -> void
+## Hallenkulisse um den Wagen des Spielers. Sie ist erfunden und zeigt nur Wagen und Halle. place: cab, front, doors, running-gear, roof
+## oder interior stellt die Kamera, leer blendet die Halle wieder aus.
+@abstract func show_hall(place: StringName) -> void
+## Außenspiegel am Halt: Blick an den Türen des Spielers entlang nach hinten. null, solange er nicht gebraucht wird oder die Grafikstufe ihn auslässt.
+@abstract func mirror() -> Texture2D
 ## Messwerte des letzten Bilds: frame_ms, triangles, draw_calls, texture_bytes.
 @abstract func stats() -> Dictionary

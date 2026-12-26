@@ -52,6 +52,37 @@ static func paint(on: CanvasItem, name: String, box: Rect2, color: Color) -> voi
 		"wiper":
 			on.draw_arc(p.call(0, 0.85), s * 0.80, -PI * 0.80, -PI * 0.20, 20, color, w, true)
 			on.draw_line(p.call(0, 0.85), p.call(0.55, -0.50), color, w, true)
+		"deadman":
+			on.draw_circle(p.call(0.0, -0.62), s * 0.11, color)
+			on.draw_polyline([p.call(-0.42, -0.10), p.call(0.0, -0.32), p.call(0.42, -0.10)], color, w, true)
+			on.draw_line(p.call(0.0, -0.32), p.call(0.0, 0.26), color, w, true)
+			on.draw_line(p.call(-0.75, 0.62), p.call(0.75, 0.62), color, w * 1.8, true)
+			on.draw_polyline([p.call(-0.22, 0.30), p.call(0.0, 0.50), p.call(0.22, 0.30)], color, w, true)
+		"battery":
+			on.draw_rect(Rect2(p.call(-0.85, -0.42), Vector2(s * 0.85, s * 0.50)), color, false, w)
+			for x: float in [-0.45, 0.45]:
+				on.draw_line(p.call(x - 0.16, -0.62), p.call(x + 0.16, -0.62), color, w, true)
+				on.draw_line(p.call(x - 0.16, 0.08), p.call(x + 0.16, 0.08), color, w * 0.8, true)
+			on.draw_line(p.call(0.45, -0.08), p.call(0.45, 0.24), color, w * 0.8, true)
+		"key":
+			on.draw_circle(p.call(-0.45, 0.0), s * 0.17, color, false, w, true)
+			on.draw_polyline([p.call(-0.10, 0.0), p.call(0.85, 0.0), p.call(0.85, 0.34)], color, w, true)
+			on.draw_line(p.call(0.50, 0.0), p.call(0.50, 0.28), color, w, true)
+		"door-front":
+			on.draw_rect(Rect2(p.call(-0.42, -0.85), Vector2(s * 0.42, s * 0.85)), color, false, w)
+			on.draw_circle(p.call(0.22, 0.05), s * 0.05, color)
+			on.draw_line(p.call(-0.90, 0.85), p.call(0.90, 0.85), color, w * 0.7, true)
+		"lamp":
+			on.draw_arc(p.call(0, -0.20), s * 0.27, PI * 0.80, PI * 2.20, 20, color, w, true)
+			on.draw_polyline([p.call(-0.30, 0.16), p.call(-0.22, 0.55), p.call(0.22, 0.55), p.call(0.30, 0.16)], color, w, true)
+			on.draw_line(p.call(-0.16, 0.80), p.call(0.16, 0.80), color, w, true)
+		"mirror":
+			on.draw_rect(Rect2(p.call(-0.55, -0.85), Vector2(s * 0.55, s * 0.85)), color, false, w)
+			on.draw_line(p.call(-0.25, 0.30), p.call(0.25, -0.40), color, w * 0.8, true)
+			on.draw_line(p.call(0.55, 0.0), p.call(0.90, 0.0), color, w, true)
+		"wrench":
+			on.draw_arc(p.call(-0.42, -0.42), s * 0.20, 0.1, PI * 1.45, 14, color, w * 1.2, true)
+			on.draw_line(p.call(-0.22, -0.22), p.call(0.72, 0.72), color, w * 1.8, true)
 		"pause":
 			for x: float in [-0.35, 0.35]:
 				on.draw_line(p.call(x, -0.65), p.call(x, 0.65), color, w * 2.0)

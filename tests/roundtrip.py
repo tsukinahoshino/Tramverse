@@ -98,6 +98,10 @@ def read_back(path):
                             "clusters": [c["cluster_id"] for c in q("SELECT * FROM visibility_cluster WHERE visibility_id=? ORDER BY cluster_id", r["id"])]} for r in q("SELECT * FROM visibility ORDER BY id")]}
     roads = [{**{k: r[k] for k in ("id", "kind", "speed_kmh", "claim")}, "both_ways": bool(r["both_ways"]), "points": json.loads(r["points"]), "meta": r["meta_id"],
               "crossings": [{k: c[k] for k in ("crossing_id", "from_m", "to_m")} for c in q("SELECT * FROM road_crossing WHERE road_id=? ORDER BY seq", r["id"])]} for r in q("SELECT * FROM road")]
+    for road in roads:
+        links = [{k: x[k] for k in ("leaves_at", "to_road_id", "enters_at", "junction", "control")} for x in q("SELECT * FROM road_link WHERE road_id=? ORDER BY seq", road["id"])]
+        if links:
+            road["links"] = links
     out = {"provenance": prov, "track": track, "signals": signals, "timetable": timetable, "city": city}
     if roads:
         out["roads"] = {**head("roads"), "roads": roads}

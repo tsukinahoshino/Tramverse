@@ -15,6 +15,7 @@ var _failures := 0
 func _initialize() -> void:
 	_contracts()
 	_cab_functions()
+	_faults()
 	_loop()
 	_versions()
 	_kernel()
@@ -54,6 +55,15 @@ func _cab_functions() -> void:
 	command.apply(&"drive-brake", -0.5)
 	_check(command.drive == 0.0 and command.brake == 0.5, "Bremsseite des Fahrhebels löst Zugkraft auf")
 	_check(not command.apply(&"gibt-es-nicht", 1.0), "Unbekannte Funktion wird abgelehnt")
+
+
+func _faults() -> void:
+	var path := ProjectSettings.globalize_path("res://").path_join("../contracts/catalogs/faults.json")
+	var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	_check(catalog.faults.size() == TvFault.CATALOG.size(), "TvFault kennt genau die Störungen des Katalogs")
+	for entry: Dictionary in catalog.faults:
+		var here: Dictionary = TvFault.CATALOG.get(StringName(entry.id), {})
+		_check(not here.is_empty() and ["label", "place", "sign", "effect", "bypass", "unfit"].all(func(key: String) -> bool: return str(here[key]) == str(entry[key])), "Störung %s steht gleich in Katalog und Spiel" % entry.id)
 
 
 ## Der Takt mit lauter Platzhaltern. Die fertigen Systeme prüft drive_tests.gd.

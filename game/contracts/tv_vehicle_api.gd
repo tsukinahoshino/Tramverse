@@ -14,6 +14,14 @@ extends RefCounted
 @abstract func set_rail(condition: StringName) -> void
 ## Beladung von 0 (leer) bis 1 (zulässige Gesamtmasse).
 @abstract func set_load(handle: int, share: float) -> void
+## Totmann und Türen eines Fahrzeugs, ohne Aufruf die einfachen Vorgaben.
+@abstract func set_rules(handle: int, rules: TvOperationRules) -> void
+## Ein Fahrgast drückt den Türtaster oder steht in der Lichtschranke. Wirkt nur bei freigegebenen Türen, door zählt wie im Profil.
+@abstract func request_door(handle: int, door: int) -> void
+## Setzt alle Störungen eines Fahrzeugs neu.
+@abstract func set_faults(handle: int, faults: Array[TvFault]) -> void
+## Stoß von außen, zum Beispiel durch ein Auto: Änderung der Geschwindigkeit in Blickrichtung und Aufprallgeschwindigkeit in m/s.
+@abstract func strike(handle: int, change_mps: float, impact_mps: float) -> void
 @abstract func tick(delta_s: float) -> void
 @abstract func state(handle: int) -> TvVehicleState
 ## Fahrerstand für den Spieler, end_index zählt die Fahrerstände im Profil. null, wenn es ihn nicht gibt.

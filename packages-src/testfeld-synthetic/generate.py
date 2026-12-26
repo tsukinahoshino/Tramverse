@@ -274,6 +274,7 @@ vehicle = {
     "pantographs": [{"id": "sa", "offset_m": v(12), "working_height_min_m": v(4.0), "working_height_max_m": v(6.0)}],
     "doors": [{"id": f"t{i}", "body_id": b, "side": "right", "offset_m": v(o), "width_m": v(1.3)} for i, (b, o) in enumerate((("a", 4.5), ("a", 7.5), ("b", 13.5), ("c", 20.0)), 1)],
     "cabs": [{"cab_id": "cb-testbahn-a", "position": "front"}],
+    "operation": {"deadman": "lever", "doors": "request", "failures": ["door-jam", "sand-empty", "motor-out"], "meta": VMETA},
     "visual": {"scene": "vehicles/vh-testbahn/model.scn", "body_nodes": {"a": "BodyA", "b": "BodyB", "c": "BodyC"}, "bogie_nodes": {"d1": "BogieD1", "d2": "BogieD2", "d3": "BogieD3", "d4": "BogieD4"}},
     "meta": VMETA,
 }
@@ -368,7 +369,24 @@ def road(rid, kind, x, y0, y1, crossing, speed):
 
 roads = {**header("roads"), "roads": [
     road("rd-strasse", "car", 350, 70, 205, "cx-strasse", 50), road("rd-nord", "car", 525, 70, 205, "cx-nord", 50),
-    road("rd-steg", "foot", 495, 116, 141, "cx-steg", None)]}
+    road("rd-steg", "foot", 495, 116, 141, "cx-steg", None),
+    *({"id": rid, "kind": "car", "points": [[*a, 0.0], [*b, 0.0]], "speed_kmh": 30, "both_ways": True, "crossings": [], "claim": "fictional", "meta": META}
+      for rid, a, b in (("rd-quer-w", (350, 205), (440, 205)), ("rd-quer-o", (440, 205), (525, 205)), ("rd-ast", (440, 205), (440, 248)), ("rd-sued", (350, 70), (525, 70))))]}
+road_of = {x["id"]: x for x in roads["roads"]}
+
+
+def junction(name, control, *ends):
+    """Jeder Weg führt an seinem Ende in alle anderen des Knotens. control gilt je Weg."""
+    for i, (rid, end) in enumerate(ends):
+        road_of[rid].setdefault("links", []).extend(
+            {"leaves_at": end, "to_road_id": other, "enters_at": there, "junction": f"kn-{name}", "control": control[i]} for other, there in ends if other != rid)
+
+
+junction("nordwest", ["signals", "signals"], ("rd-strasse", "end"), ("rd-quer-w", "start"))
+junction("ast", ["free", "free", "yield"], ("rd-quer-w", "end"), ("rd-quer-o", "start"), ("rd-ast", "start"))
+junction("nordost", ["free", "free"], ("rd-quer-o", "end"), ("rd-nord", "end"))
+junction("suedwest", ["free", "free"], ("rd-strasse", "start"), ("rd-sued", "start"))
+junction("suedost", ["free", "free"], ("rd-nord", "start"), ("rd-sued", "end"))
 
 # --- Herkunft und Paket --------------------------------------------------------
 LICENSE = {"id": "lic-projekt", "spdx": None, "name": "Eigene Projektdaten", "url": None, "attribution": "", "share_alike": False, "redistribution": "allowed", "commercial_use": "allowed"}

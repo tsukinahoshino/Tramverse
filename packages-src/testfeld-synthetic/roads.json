@@ -1,6 +1,6 @@
 {
  "format": "tramverse.roads",
- "format_version": "1.4.0",
+ "format_version": "1.5.0",
  "package_id": "testfeld-synthetic",
  "roads": [
   {
@@ -28,7 +28,23 @@
     }
    ],
    "claim": "fictional",
-   "meta": "mt-testfeld"
+   "meta": "mt-testfeld",
+   "links": [
+    {
+     "leaves_at": "end",
+     "to_road_id": "rd-quer-w",
+     "enters_at": "start",
+     "junction": "kn-nordwest",
+     "control": "signals"
+    },
+    {
+     "leaves_at": "start",
+     "to_road_id": "rd-sued",
+     "enters_at": "start",
+     "junction": "kn-suedwest",
+     "control": "free"
+    }
+   ]
   },
   {
    "id": "rd-nord",
@@ -55,7 +71,23 @@
     }
    ],
    "claim": "fictional",
-   "meta": "mt-testfeld"
+   "meta": "mt-testfeld",
+   "links": [
+    {
+     "leaves_at": "end",
+     "to_road_id": "rd-quer-o",
+     "enters_at": "end",
+     "junction": "kn-nordost",
+     "control": "free"
+    },
+    {
+     "leaves_at": "start",
+     "to_road_id": "rd-sued",
+     "enters_at": "end",
+     "junction": "kn-suedost",
+     "control": "free"
+    }
+   ]
   },
   {
    "id": "rd-steg",
@@ -83,6 +115,168 @@
    ],
    "claim": "fictional",
    "meta": "mt-testfeld"
+  },
+  {
+   "id": "rd-quer-w",
+   "kind": "car",
+   "points": [
+    [
+     350,
+     205,
+     0.0
+    ],
+    [
+     440,
+     205,
+     0.0
+    ]
+   ],
+   "speed_kmh": 30,
+   "both_ways": true,
+   "crossings": [],
+   "claim": "fictional",
+   "meta": "mt-testfeld",
+   "links": [
+    {
+     "leaves_at": "start",
+     "to_road_id": "rd-strasse",
+     "enters_at": "end",
+     "junction": "kn-nordwest",
+     "control": "signals"
+    },
+    {
+     "leaves_at": "end",
+     "to_road_id": "rd-quer-o",
+     "enters_at": "start",
+     "junction": "kn-ast",
+     "control": "free"
+    },
+    {
+     "leaves_at": "end",
+     "to_road_id": "rd-ast",
+     "enters_at": "start",
+     "junction": "kn-ast",
+     "control": "free"
+    }
+   ]
+  },
+  {
+   "id": "rd-quer-o",
+   "kind": "car",
+   "points": [
+    [
+     440,
+     205,
+     0.0
+    ],
+    [
+     525,
+     205,
+     0.0
+    ]
+   ],
+   "speed_kmh": 30,
+   "both_ways": true,
+   "crossings": [],
+   "claim": "fictional",
+   "meta": "mt-testfeld",
+   "links": [
+    {
+     "leaves_at": "start",
+     "to_road_id": "rd-quer-w",
+     "enters_at": "end",
+     "junction": "kn-ast",
+     "control": "free"
+    },
+    {
+     "leaves_at": "start",
+     "to_road_id": "rd-ast",
+     "enters_at": "start",
+     "junction": "kn-ast",
+     "control": "free"
+    },
+    {
+     "leaves_at": "end",
+     "to_road_id": "rd-nord",
+     "enters_at": "end",
+     "junction": "kn-nordost",
+     "control": "free"
+    }
+   ]
+  },
+  {
+   "id": "rd-ast",
+   "kind": "car",
+   "points": [
+    [
+     440,
+     205,
+     0.0
+    ],
+    [
+     440,
+     248,
+     0.0
+    ]
+   ],
+   "speed_kmh": 30,
+   "both_ways": true,
+   "crossings": [],
+   "claim": "fictional",
+   "meta": "mt-testfeld",
+   "links": [
+    {
+     "leaves_at": "start",
+     "to_road_id": "rd-quer-w",
+     "enters_at": "end",
+     "junction": "kn-ast",
+     "control": "yield"
+    },
+    {
+     "leaves_at": "start",
+     "to_road_id": "rd-quer-o",
+     "enters_at": "start",
+     "junction": "kn-ast",
+     "control": "yield"
+    }
+   ]
+  },
+  {
+   "id": "rd-sued",
+   "kind": "car",
+   "points": [
+    [
+     350,
+     70,
+     0.0
+    ],
+    [
+     525,
+     70,
+     0.0
+    ]
+   ],
+   "speed_kmh": 30,
+   "both_ways": true,
+   "crossings": [],
+   "claim": "fictional",
+   "meta": "mt-testfeld",
+   "links": [
+    {
+     "leaves_at": "start",
+     "to_road_id": "rd-strasse",
+     "enters_at": "start",
+     "junction": "kn-suedwest",
+     "control": "free"
+    },
+    {
+     "leaves_at": "end",
+     "to_road_id": "rd-nord",
+     "enters_at": "start",
+     "junction": "kn-suedost",
+     "control": "free"
+    }
+   ]
   }
  ]
 }

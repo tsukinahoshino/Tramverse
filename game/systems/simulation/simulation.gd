@@ -20,6 +20,14 @@ const MAX_AI := 8
 const LAYOVER_S := 300
 ## Steht eine KI so lange fest und weit weg, wird sie entfernt, damit sich nichts verklemmt.
 const STUCK_S := 180.0
+## So lange dauert das Anlegen der Rampe. Spielregel.
+const RAMP_S := 18.0
+## Leitstelle: bis Hilfe da ist und alles geräumt hat. Spielregel, in Wirklichkeit dauert das viel länger.
+const HELP_S := 50.0
+## Ab diesem Schaden fährt der Wagen nicht weiter.
+const WRECK_DAMAGE := 0.6
+## So weit offen bleibt eine klemmende Tür, wie in systems/vehicles/doors.gd.
+const JAM_AT := 0.45
 ## Ab diesem Abstand zum Mittelpunkt werden Bahnen vereinfacht.
 const FAR_M := 400.0
 ## Wetter -> [Schienenzustand, Sichtweite in m]. Nasse Schienen bei Nebel sind eine Annahme.
@@ -53,6 +61,15 @@ var _last_request := &""
 var _doors_close_seen := false
 var _at_end := false
 var _wrecked := false
+var _rules := TvOperationRules.new()
+var _cancelled := {}
+var _hazards := 0.0
+var _rng := RandomNumberGenerator.new()
+## Störungen, von deren Wirkung der Spieler schon weiß.
+var _known_faults := {}
+var _deadman := &""
+var _help_s := -1.0
+var _departures: Dictionary[StringName, Array] = {}
 var _report := {}
 
 
@@ -78,6 +95,10 @@ func start(service_date: String, service_second: int) -> Error:
 		_vehicles.despawn(run.handle)
 	_runs.clear()
 	_finished.clear()
+	_cancelled.clear()
+	_known_faults.clear()
+	_help_s = -1.0
+	_rng.seed = hash(service_date) + service_second
 	_report = {}
 	_wrecked = false
 	release_control()
@@ -88,6 +109,7 @@ func start(service_date: String, service_second: int) -> Error:
 	if courses.is_empty():
 		return ERR_DOES_NOT_EXIST
 	_schedule()
+	_write_departures()
 	return OK
 
 
@@ -124,6 +146,10 @@ func tick() -> void:
 	if slot == 0:
 		_passengers.tick(TICK_S * 6.0, _second)
 		_tiers()
+	if _tick % 600 == 0:
+		_write_departures()
+	if _tick % 60 == 15 and _hazards > 0.0:
+		_break_down()
 	_road.tick(TICK_S, _second, _centre(), _signals.road_states(), _tram_view())
 	_retire()
 
@@ -172,6 +198,9 @@ func _stop_event(run: Run, event: Array, player: bool) -> void:
 			_timetable.report_call(run.course, id, second, true)
 			_passengers.close(run)
 			if player:
+				if run.ramp == 1:
+					run.ramp = 0
+					_emit(_supervision.note(&"ramp", true))
 				_emit(_supervision.departure(departure_s, _second))
 				message.emit(&"stop_departure", {"name": name})
 		&"missed":
@@ -212,8 +241,21 @@ func _emit(events: Array) -> void:
 
 
 func _board(run: Run, now: TvVehicleState) -> void:
-	if _passengers.level <= 0.0:
+	if run.ramp == 2:
+		run.ramp_s -= TICK_S
+		_vehicles.request_door(run.handle, _ramp_door(run))
+		if run.ramp_s <= 0.0:
+			run.ramp = 0
+			run.on_board += int(run.on_board < run.capacity)
+			message.emit(&"ramp", {"code": &"done"})
+	if run.single and _rules.standing_test and now.doors_released:       # Türprobe in der Halle: Alle Taster werden gedrückt.
+		for i in run.widths.size():
+			_vehicles.request_door(run.handle, i)
+	if _passengers.level <= 0.0 and not run.clearing:
 		run.boarding = false
+		return
+	if run.single:
+		_board_singly(run, now)
 		return
 	if now.door_opening > 0.5 and run.target != &"" and run.arrived:
 		var before := run.on_board
@@ -223,6 +265,109 @@ func _board(run: Run, now: TvVehicleState) -> void:
 			_vehicles.set_load(run.handle, float(run.on_board) / run.capacity)
 	elif not now.doors_released:
 		run.boarding = false
+
+
+## Einzeltüren: Wer wechseln will, drückt den Taster und hält die Lichtschranke besetzt. Es passt nur hindurch, was offen ist.
+func _board_singly(run: Run, now: TvVehicleState) -> void:
+	if not (run.arrived or run.clearing) or not now.doors_released and now.door_opening <= 0.3:
+		run.boarding = false
+		return
+	var was := run.ramp
+	_passengers.prepare(run, run.last_stop or run.clearing)
+	if run.ramp == 1 and was == 0:
+		message.emit(&"ramp", {"code": &"asked"})
+	var may_board := run.job != null and now.doors_released and not run.clearing
+	var wanting := run.alighting + (mini(_passengers.count(run.target), run.capacity - run.on_board) if may_board else 0)
+	var open := 0.0
+	var all := 0.0
+	var used := 0
+	for i: int in run.order:
+		all += run.widths[i]
+		if i < now.doors.size() and now.doors[i] > 0.8:
+			open += run.widths[i]
+		if used < ceili(wanting / 4.0) and not _shut_out(now, i):
+			_vehicles.request_door(run.handle, i)
+			used += 1
+	var before := run.on_board
+	_passengers.exchange(run, run.target, run.last_stop or run.clearing, may_board, TICK_S, open / maxf(all, 0.1))
+	if run.on_board != before and run.capacity > 0:
+		_vehicles.set_load(run.handle, float(run.on_board) / run.capacity)
+	if run.clearing and run.on_board == 0:
+		run.clearing = false
+		message.emit(&"cleared", {})
+
+
+static func _shut_out(now: TvVehicleState, door: int) -> bool:
+	return now.faults.any(func(f: TvFault) -> bool: return f.bypassed and f.part == door and TvFault.CATALOG[f.id].place == &"doors")
+
+
+## Tür für die Rampe: die zweite, weil vorn meist der Fahrerstand im Weg ist.
+static func _ramp_door(run: Run) -> int:
+	return mini(1, run.widths.size() - 1)
+
+
+## Meldet, sobald eine Störung zu spüren ist.
+func _notice_faults(run: Run, now: TvVehicleState) -> void:
+	for fault in now.faults:
+		if fault.bypassed or _known_faults.has(fault.id):
+			continue
+		var felt := false
+		match fault.id:
+			&"door-jam":
+				felt = fault.part < now.doors.size() and is_equal_approx(now.doors[fault.part], JAM_AT)
+			&"door-sensor":
+				felt = fault.part < now.doors.size() and not now.doors_released and now.doors[fault.part] > 0.5
+			&"sand-empty":
+				felt = _command.sanding
+			&"headlight-out":
+				felt = false       # nur von außen zu sehen
+			&"indicator-out":
+				felt = _command.indicator_left and fault.part == 0 or _command.indicator_right and fault.part == 1
+			&"bell-out":
+				felt = _command.bell
+			&"wiper-out":
+				felt = _command.wiper
+			&"battery-weak":
+				felt = now.battery_v > 0.0 and now.battery_v < 19.0
+			&"motor-out":
+				felt = _command.drive > 0.7 and now.speed_mps > 4.0
+			&"brake-weak":
+				felt = now.emergency_brake and now.speed_mps > 2.0
+			&"flat-wheel":
+				felt = now.speed_mps > 5.0
+			&"pantograph-worn":
+				felt = now.line_voltage_v == 0.0 and _command.pantograph and now.speed_mps > 3.0
+			&"converter-out":
+				felt = _command.battery and _command.cab_key and _command.pantograph
+		if felt:
+			_known_faults[fault.id] = true
+			message.emit(&"fault", {"id": fault.id, "part": fault.part})
+
+
+## KI-Bahnen bleiben selten für ein paar Minuten liegen.
+func _break_down() -> void:
+	for run: Run in _runs.values():
+		if run.ai and run.broken_until < _second and _rng.randf() < 0.0006 * _hazards:
+			run.broken_until = _second + _rng.randf_range(60.0, 240.0)
+
+
+## Nächste Abfahrten je Bahnsteig für die Anzeigetafeln.
+func _write_departures() -> void:
+	var out: Dictionary[StringName, Array] = {}
+	for trip in _timetable.trips():
+		var run: Run = _runs.get(trip.course_id)
+		var running := run != null and run.trip_id == trip.trip_id
+		var delay := _timetable.delay_s(trip.course_id) if running else 0
+		if trip.end_s < _second - 1800 or trip.start_s > _second + 5400:
+			continue
+		for i in trip.platform_ids.size() - 1:
+			if trip.departures[i] + maxi(delay, 0) < _second or trip.departures[i] > _second + 5400 or running and run.job != null and run.job.call_index > i:
+				continue
+			out.get_or_add(trip.platform_ids[i], []).append([trip.line, trip.destination, trip.departures[i], delay, _cancelled.has(trip.trip_id)])
+	for id in out:
+		out[id].sort_custom(func(a: Array, b: Array) -> bool: return a[2] < b[2])
+		out[id] = out[id].slice(0, 4)
+	_departures = out
 
 
 ## Fahrplan und Sicherung in die Vorschau des Spielers eintragen und die Fahrt überwachen.
@@ -257,6 +402,14 @@ func _fill(run: Run, now: TvVehicleState) -> void:
 		view.guard_m = maxf(run.guard[1] - now.travelled_m, 0.0)
 		view.guard_open = run.guard[2]
 	_emit(_supervision.check(run, now, _signals, gap, _second, TICK_S))
+	_notice_faults(run, now)
+	if _help_s >= 0.0:
+		_help(run, now)
+	var deadman := &"brake" if now.deadman_braking else &"release" if now.deadman_warning else &""
+	if deadman != _deadman:
+		_deadman = deadman
+		if deadman != &"":
+			message.emit(&"deadman", {"code": deadman})
 	if now.impact_mps > 0.3:
 		message.emit(&"impact", {"speed_mps": now.impact_mps})
 	if now.derailed and now.speed_mps == 0.0 and not _wrecked:
@@ -349,7 +502,7 @@ func _schedule() -> void:
 	for trip in _timetable.trips():
 		if trip.start_s - SPAWN_BEFORE_S > _second or count >= MAX_AI:
 			break
-		if trip.end_s <= _second + 60.0 or _finished.has(trip.trip_id) or _runs.has(trip.course_id) or trip.course_id == _player_course:
+		if trip.end_s <= _second + 60.0 or _finished.has(trip.trip_id) or _cancelled.has(trip.trip_id) or _runs.has(trip.course_id) or trip.course_id == _player_course:
 			continue
 		var job := _timetable.duty(trip.course_id, floori(_second))
 		if job == null or job.trip_id != trip.trip_id or job.call_index > 0:
@@ -412,6 +565,7 @@ func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: boo
 	var width := 0.0
 	for door: Dictionary in profile.get("doors", []):
 		width += door.width_m.value
+		run.widths.append(door.width_m.value)
 	run.doors_per_s = maxf(width / 0.65 * 0.5, 0.5)
 	var now := _vehicles.state(handle)
 	for i in range(0, now.occupied.size(), 3):
@@ -489,6 +643,7 @@ func snapshot() -> TvSnapshot:
 	picture.rail = _rail
 	picture.weather = _weather
 	picture.agents = _road.picture()
+	picture.departures = _departures
 	for id: StringName in _passengers.waiting:
 		if _passengers.count(id) > 0:
 			picture.waiting[id] = _passengers.count(id)
@@ -516,6 +671,10 @@ func take_control(course_id: StringName, vehicle_id := &"") -> int:
 		if run == null:
 			return -1
 	run.ai = false
+	run.broken_until = -1.0
+	run.single = _rules.single_doors
+	_vehicles.set_rules(run.handle, _rules)
+	_known_faults.clear()
 	_player_course = course_id
 	_command = TvDriveCommand.new()
 	_doors_close_seen = false
@@ -537,6 +696,8 @@ func release_control() -> void:
 	if _player_course != &"" and _runs.has(_player_course):
 		var run: Run = _runs[_player_course]
 		_report = _supervision.report()
+		_vehicles.set_rules(run.handle, TvOperationRules.new())
+		run.single = false
 		if _trams:
 			run.ai = true
 			run.phase = &"leave"
@@ -547,7 +708,7 @@ func release_control() -> void:
 
 func player_command(command: TvDriveCommand) -> void:
 	var run: Run = _runs.get(_player_course)
-	if command.doors_close and not _doors_close_seen and run != null and run.boarding:
+	if command.doors_close and not _doors_close_seen and run != null and run.boarding and not run.single:
 		_emit(_supervision.doors_closed_early())
 	_doors_close_seen = command.doors_close
 	_command = command
@@ -597,6 +758,110 @@ func set_auto_switches(enabled: bool) -> void:
 	_auto = enabled
 
 
+func set_rules(rules: TvOperationRules) -> void:
+	_rules = rules
+	var run: Run = _runs.get(_player_course)
+	if run != null:
+		run.single = rules.single_doors
+		_vehicles.set_rules(run.handle, rules)
+
+
+func set_faults(faults: Array[TvFault]) -> void:
+	var run: Run = _runs.get(_player_course)
+	if run != null:
+		_vehicles.set_faults(run.handle, faults)
+
+
+func act(action: StringName, value := 0) -> bool:
+	var run: Run = _runs.get(_player_course)
+	if run == null:
+		return false
+	var now := _vehicles.state(run.handle)
+	if now.speed_mps != 0.0:
+		return false
+	match action:
+		&"bypass":
+			return _bypass(run, now, value)
+		&"ramp":
+			if run.ramp != 1 or not now.doors_released:
+				return false
+			run.ramp = 2
+			run.ramp_s = RAMP_S
+			message.emit(&"ramp", {"code": &"busy"})
+			return true
+		&"clear_train":
+			if not now.doors_released or run.on_board == 0:
+				return false
+			run.clearing = true
+			run.alighting = run.on_board
+			return true
+		&"call_control":
+			if _help_s >= 0.0:
+				return false
+			_help_s = HELP_S if _needs_help(now) else 0.05
+			message.emit(&"helped", {"code": &"called"})
+			return true
+	return false
+
+
+func _needs_help(now: TvVehicleState) -> bool:
+	return now.derailed or now.damage > 0.0 or now.faults.any(func(f: TvFault) -> bool: return not f.bypassed)
+
+
+## Hilfe ist da: Räumen, kleine Schäden beheben oder den Wagen abschleppen.
+func _help(run: Run, now: TvVehicleState) -> void:
+	_help_s -= TICK_S
+	if _help_s > 0.0:
+		return
+	_help_s = -1.0
+	if not _needs_help(now):
+		message.emit(&"helped", {"code": &"nothing"})
+		return
+	var stuck := now.derailed or now.damage >= WRECK_DAMAGE
+	var left: Array[TvFault] = []
+	for fault in now.faults:
+		if fault.bypassed or fault.id != &"battery-weak":
+			left.append(fault)
+		stuck = stuck or not fault.bypassed and TvFault.CATALOG[fault.id].unfit and _known_faults.has(fault.id)
+	if stuck:
+		_report = _supervision.report()
+		message.emit(&"stranded", {"report": _report})
+		return
+	_vehicles.set_faults(run.handle, left)
+	message.emit(&"helped", {"code": &"done"})
+
+
+func _bypass(run: Run, now: TvVehicleState, value: int) -> bool:
+	if value < 0 or value >= now.faults.size():
+		return false
+	var fault := now.faults[value]
+	if fault.bypassed or not TvFault.CATALOG[fault.id].bypass:
+		return false
+	var next: Array[TvFault] = []
+	for other in now.faults:
+		if other != fault:
+			next.append(other)
+		elif fault.id != &"converter-out":
+			next.append(TvFault.new(fault.id, fault.part, true))
+	# Zurücksetzen des Umrichters gelingt nicht immer.
+	if fault.id == &"converter-out" and _rng.randf() < 0.4:
+		return false
+	_vehicles.set_faults(run.handle, next)
+	_known_faults.erase(fault.id)
+	return true
+
+
+func cancel_trips(trip_ids: Array[StringName]) -> void:
+	_cancelled.clear()
+	for id in trip_ids:
+		_cancelled[id] = true
+	_write_departures()
+
+
+func set_hazards(level: float) -> void:
+	_hazards = level
+
+
 func trip_report() -> Dictionary:
 	return _supervision.report() if _player_course != &"" else _report
 
@@ -631,7 +896,7 @@ func save_state() -> Dictionary:
 		runs[String(run.course)] = run.save()
 	return {
 		"date": _date, "second": _second, "tick": _tick, "rail": _rail, "load": _load, "weather": _weather, "player": _player_course,
-		"trams": _trams, "road": _road.enabled, "runs": runs, "finished": _finished.keys(),
+		"trams": _trams, "road": _road.enabled, "runs": runs, "finished": _finished.keys(), "cancelled": _cancelled.keys(), "rules": _rules.save(), "hazards": _hazards,
 		"passengers": _passengers.save(), "supervision": _supervision.save(),
 		"signals": _signals.save_state(), "vehicles": _vehicles.save_state(), "timetable": _timetable.save_state(),
 	}
@@ -657,6 +922,11 @@ func load_state(state: Dictionary) -> Error:
 	_finished.clear()
 	for id: String in state.finished:
 		_finished[StringName(id)] = true
+	_cancelled.clear()
+	for id: String in state.get("cancelled", []):
+		_cancelled[StringName(id)] = true
+	_rules = TvOperationRules.restore(state.get("rules", {}))
+	_hazards = state.get("hazards", 0.0)
 	_runs.clear()
 	_player_course = StringName(state.player)
 	for course: String in state.runs:
@@ -669,6 +939,7 @@ func load_state(state: Dictionary) -> Error:
 		_runs[run.course] = run
 		run.look(_track, _signals, _vehicles.state(run.handle))
 	_road.reset(_date, _second, _centre())
+	_write_departures()
 	var player: Run = _runs.get(_player_course)
 	if player != null:
 		_operate(player, _vehicles.state(player.handle))

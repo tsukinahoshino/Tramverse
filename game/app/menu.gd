@@ -39,6 +39,7 @@ var packages: TvPackageApi
 var licenses := ""
 ## Angaben aus dem Paket für die Hinweise: city, lines, timetable_by, flat, assumed_buildings, signals, unconfirmed_signals.
 var facts := {}
+var shifts := TvShiftPages.new(self)
 ## Dienst der Karriere -> bester Punktestand.
 var scores := {}
 var _shade := ColorRect.new()
@@ -149,7 +150,7 @@ func show_start() -> void:
 		return made
 	var first: VBoxContainer = modes.call([["Freie Fahrt", "Ohne Zeiten, wann und wie du willst", show_free, true], ["Abfahrtstafeln", "Fünf Städte offline", _show_board], ["Fahrplan", "Linie und Kurs nach Zeit", show_timetable],
 		["Karriere", "Dienste mit Punkten", show_career], ["Historisch", "Frühere Netze", show_historic]])
-	var second: VBoxContainer = modes.call([["Betriebshof", "Abfahrtkontrolle am Fahrzeug", show_depot], ["Arbeitswagen", _works_hint(), show_works],
+	var second: VBoxContainer = modes.call([["Schichtdienst", "Aufrüsten, fahren, abgelöst werden", show_shift], ["Arbeitswagen", _works_hint(), show_works],
 		["Erkundung", "Freie Kamera über der Stadt", show_explore], ["Stadtpakete", "Laden, prüfen, entfernen", show_packages]])
 	var third := _column([TvLook.button("Einstellungen", _show_settings), TvLook.button("Hinweise und Lizenzen", _show_info), _note(_notice())])
 	_page("Tramverse", package.get("title", ""), [first, second, third])
@@ -500,17 +501,27 @@ func show_historic() -> void:
 	_mode_page("Historisch", "", [parts])
 
 
-func show_depot() -> void:
-	var courses := timetable.free_courses()
-	timetable.open_day(day)
-	_mode_page("Betriebshof", "Abfahrtkontrolle am Fahrzeug",
-		[[TvLook.label("Vor dem Dienst werden Licht, Klingel, Blinker, Sander, Türen, Bremse und Stromabnehmer geprüft, zuletzt eine kurze Probefahrt.", 19),
-			_note("Ein Betriebshof ist im Stadtpaket nicht abgebildet. Die Kontrolle läuft am Startpunkt eines Fahrwegs. Die Liste ist eine Spielregel."),
-			TvLook.button("Kontrolle beginnen", func() -> void:
-				var session := free_session(courses[0], &"depot")
-				session.merge({"traffic": false, "passengers": 0}, true)
-				start_pressed.emit(session), true)],
-		_conditions(true, false, false)])
+func show_shift() -> void:
+	shifts.show_choice()
+
+
+## Kurze Abfahrtkontrolle am Startpunkt eines Fahrwegs, ohne Dienst.
+func start_inspection() -> void:
+	var session := free_session(timetable.free_courses()[0], &"depot")
+	session.merge({"traffic": false, "passengers": 0}, true)
+	start_pressed.emit(session)
+
+
+## Härtegrad. shift: für den Schichtdienst, sonst für alle anderen Modi.
+func realism(shift := true) -> Array:
+	return [_heading("Totmann und einzelne Türen" if shift else "Totmann und einzelne Türen auch außerhalb des Schichtdiensts"),
+		TvLook.choice(["Aus", "An"], int(settings.realistic_shift if shift else settings.realistic), func(i: int) -> void: _change(func() -> void:
+			if shift:
+				settings.realistic_shift = i == 1
+			else:
+				settings.realistic = i == 1)),
+		_heading("Totmann bedienen"), TvLook.choice(["Halten", "Antippen"], int(settings.deadman_pulse), func(i: int) -> void: _change(func() -> void: settings.deadman_pulse = i == 1)),
+		_heading("Störungen, Pannen, Krankmeldungen"), TvLook.choice(["Keine", "Normal", "Viele"], settings.trouble, func(i: int) -> void: _change(func() -> void: settings.trouble = i))]
 
 
 func show_works() -> void:
@@ -648,27 +659,33 @@ func show_pause(mode := &"free") -> void:
 	_page("Pause", package.get("title", ""), [_column(left), _column(middle), _column(_display())])
 
 
+const CODES := {&"speed": "Geschwindigkeit", &"signal": "Halt zeigendes Signal", &"route": "Fahrweg ohne Freigabe", &"collision": "Zusammenstoß", &"derailment": "Entgleisung",
+	&"distance": "Abstand", &"early": "Zu früh abgefahren", &"doors": "Türen zu früh geschlossen", &"missed": "Haltestelle ausgelassen", &"deadman": "Zwangsbremsung durch den Totmann",
+	&"ramp": "Rampe nicht angelegt", &"traffic": "Unfall im Straßenverkehr", &"siren": "Einsatzfahrzeug behindert", &"person": "Personenunfall"}
+
+
+## Verstöße oder Hinweise gezählt, zum Beispiel „Abstand (2)“.
+static func tally(codes: Array) -> String:
+	var count := {}
+	for code: String in codes:
+		count[code] = count.get(code, 0) + 1
+	var out := PackedStringArray()
+	for code: String in count:
+		out.append("%s (%d)" % [CODES.get(StringName(code), code), count[code]])
+	return ", ".join(out) if not out.is_empty() else "keine"
+
+
 ## Fahrtabschluss aus TvSimulationApi.trip_report().
-func show_report(report: Dictionary, can_continue: bool, mode: StringName, derailed := false) -> void:
+func show_report(report: Dictionary, can_continue: bool, mode: StringName, derailed := false, title := "") -> void:
 	_paused = true
 	_shade.color.a = 0.75
-	var names := {&"speed": "Geschwindigkeit", &"signal": "Halt zeigendes Signal", &"route": "Fahrweg ohne Freigabe", &"collision": "Zusammenstoß", &"derailment": "Entgleisung",
-		&"distance": "Abstand", &"early": "Zu früh abgefahren", &"doors": "Türen zu früh geschlossen", &"missed": "Haltestelle ausgelassen"}
-	var tally := func(codes: Array) -> String:
-		var count := {}
-		for code: StringName in codes:
-			count[code] = count.get(code, 0) + 1
-		var out := PackedStringArray()
-		for code: StringName in count:
-			out.append("%s (%d)" % [names.get(code, String(code)), count[code]])
-		return ", ".join(out) if not out.is_empty() else "keine"
 	@warning_ignore("integer_division")
 	var delay := func(s: int) -> String: return "%s%d:%02d" % ["+" if s > 0 else "−" if s < 0 else "±", absi(s) / 60, absi(s) % 60]
 	var result: Array = [TvLook.label("%d von 100 Punkten" % report.score, 34),
 		TvLook.label("Halte: %d bedient, %d ausgelassen" % [report.served, report.missed], 19),
 		TvLook.label("Mittlere Abweichung vom Haltepunkt: %s m" % String.num(report.offset_m, 1).replace(".", ","), 19),
 		TvLook.label("Verspätung am Ziel: %s, höchstens %s" % [delay.call(report.delay_s), delay.call(report.max_delay_s)], 19),
-		TvLook.label("Verstöße: %s" % tally.call(report.violations), 19), TvLook.label("Hinweise: %s" % tally.call(report.warnings), 19),
+		TvLook.label("Verstöße: %s" % tally(report.violations), 19), TvLook.label("Hinweise: %s" % tally(report.warnings), 19),
 		_note("Grenzwerte und Punkte sind eine Spielregel, keine Dienstvorschrift.")]
 	var buttons: Array = []
 	if can_continue:
@@ -679,7 +696,14 @@ func show_report(report: Dictionary, can_continue: bool, mode: StringName, derai
 			quit_pressed.emit()
 			show_career()))
 	buttons.append(TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()))
-	_page("Fahrzeug entgleist" if derailed else "Fahrtabschluss – Linie %s › %s" % [report.line, report.destination], "", [_column(result), _column(buttons)])
+	_page(title if title != "" else "Fahrzeug entgleist" if derailed else "Fahrtabschluss – Linie %s › %s" % [report.line, report.destination], "", [_column(result), _column(buttons)])
+
+
+## Schwarz, danach blendet die Seite langsam auf.
+func fade_in() -> void:
+	_shade.color.a = 1.0
+	_center.modulate.a = 0.0
+	create_tween().tween_property(_center, "modulate:a", 1.0, 2.0)
 
 
 ## Abschluss eines Arbeitsauftrags. work aus TvWorkOrder.report(), report aus der Simulation.
@@ -707,12 +731,12 @@ func _back() -> void:
 
 
 func _show_settings() -> void:
-	_page("Einstellungen", "", [_column(_display() + [TvLook.button("Zurück", _back, true)])])
+	_page("Einstellungen", "", [_column(_display() + [TvLook.button("Zurück", _back, true)]), _column(realism(false))])
 	_inner = true
 
 
 func _show_info() -> void:
-	var keys := "Tastatur: W/S Fahrhebel, Rücktaste Gefahrbremse, Leertaste Klingel, X Sand, T/G Türen, R/F Fahrtrichtung, P Feststellbremse, Pfeile Weiche, C Kamera, E Gerät am Arbeitswagen, Esc Pause. Blick: ziehen, zoomen mit zwei Fingern oder Mausrad."
+	var keys := "Tastatur: W/S Fahrhebel, Rücktaste Gefahrbremse, Leertaste Klingel, X Sand, T/G Türen, R/F Fahrtrichtung, P Feststellbremse, Pfeile Weiche, C Kamera, Q Totmann, B Batterie, J Fahrerstand, V vordere Tür, O Innenlicht, 1 bis 5 Handlungen links im Bild, E Gerät am Arbeitswagen, Esc Pause. Blick: ziehen, zoomen mit zwei Fingern oder Mausrad."
 	_page("Hinweise und Lizenzen", "", [_column([TvLook.label(_notice(), 18), TvLook.label(keys, 18, TvLook.SOFT), TvLook.button("Zurück", _back, true)]), _column([TvLook.label(licenses, 16, TvLook.SOFT)])])
 	_inner = true
 

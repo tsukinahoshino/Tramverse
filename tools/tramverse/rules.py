@@ -477,7 +477,8 @@ class Checker:
     def roads(self):
         crossing = {c["id"]: c for c in self.d["track"]["crossings"]}
         extent = self.d["package"]["spatial"]["extent"]
-        for road in self.d.get("roads", {}).get("roads", []):
+        road_of = {r["id"]: r for r in self.d.get("roads", {}).get("roads", [])}
+        for road in road_of.values():
             length = sum(math.dist(a, b) for a, b in zip(road["points"], road["points"][1:]))
             outside = [p for p in road["points"] if not (extent["min_e"] <= p[0] <= extent["max_e"] and extent["min_n"] <= p[1] <= extent["max_n"])]
             if length < 1.0 or outside:
@@ -492,6 +493,13 @@ class Checker:
                 self.error("R3", road["id"], "erfundener Weg in einer echten Stadt")
             if road["claim"] == "documented" and not {self.source[s]["kind"] for s in self.meta[road["meta"]]["source_ids"]} & POSITION_PROOF:
                 self.error("R3", road["id"], "Weg als belegt bezeichnet, aber ohne Lagenachweis")
+            for link in road.get("links", []):
+                other = road_of[link["to_road_id"]]
+                here, there = road["points"][0 if link["leaves_at"] == "start" else -1], other["points"][0 if link["enters_at"] == "start" else -1]
+                if other["kind"] != road["kind"] or math.dist(here[:2], there[:2]) > 1.0:
+                    self.error("R4", road["id"], f"Anschluss an {other['id']} passt nicht zusammen")
+                if link["leaves_at"] == "start" and not road["both_ways"] or link["enters_at"] == "end" and not other["both_ways"]:
+                    self.error("R4", road["id"], f"Anschluss an {other['id']} führt gegen eine Einbahnstraße")
 
     # --- F: Fahrplan
     def timetable(self):
@@ -572,6 +580,7 @@ class Checker:
 
     # --- V: Fahrzeuge
     def vehicles(self):
+        faults = {f["id"] for f in catalog("faults.json")["faults"]}
         for vid, v in self.d["vehicles"].items():
             for key, share in (("bodies", "mass_share"), ("bogies", "load_share")):
                 total = sum(x[share] for x in v[key])
@@ -605,6 +614,9 @@ class Checker:
                     self.error("V7", vid, "Arbeitswagen hat eine andere Spurweite als das Netz")
                 if v["work"]["home"] != self.d["package"]["city"]["name"]:
                     self.policy("V7", vid, f"Gast aus {v['work']['home']}, gehört nicht zu dieser Stadt, die App zeigt das an")
+            for name in v.get("operation", {}).get("failures", []):
+                if name not in faults:
+                    self.error("V8", vid, f"Störung {name} steht nicht im Katalog")
             rec = v["reconstruction"]
             if rec["level"] <= 4 and not self.meta[rec["meta"]]["source_ids"]:
                 self.error("V5", vid, f"Rekonstruktionsstufe {rec['level']} ohne Quelle")

@@ -112,6 +112,7 @@ def _roads(db, roads):
         return
     _put(db, "road", ((r["id"], r["kind"], r["speed_kmh"], int(r["both_ways"]), r["claim"], _json(r["points"]), r["meta"]) for r in roads["roads"]))
     _put(db, "road_crossing", ((r["id"], i, c["crossing_id"], c["from_m"], c["to_m"]) for r in roads["roads"] for i, c in enumerate(r["crossings"])))
+    _put(db, "road_link", ((r["id"], i, k["leaves_at"], k["to_road_id"], k["enters_at"], k["junction"], k["control"]) for r in roads["roads"] for i, k in enumerate(r.get("links", []))))
 
 
 def _city(db, city):

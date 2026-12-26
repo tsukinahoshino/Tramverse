@@ -226,6 +226,8 @@ Bilder aufnehmen: `game/tests/app_bilder.gd`.
 
 ## Änderungen am Vertrag
 
+**1.5.0** (Schichtdienst): Das Fahrzeugprofil kennt `operation` mit Art des Totmanns, Türsteuerung und möglichen Störungen, die Störungen stehen in `contracts/catalogs/faults.json` (V8). Fahrerstand: Funktionen `battery`, `cab-key`, `door-front`, `interior-light`, Anzeigen `deadman`, `battery`, `fault`. Straßen können mit `links` an Knoten zusammenhängen, dazu die Tabelle `road_link` (R4). Neue Klassen `TvFault` und `TvOperationRules`. `TvVehicleState` nennt jede Tür einzeln, Batterie, Totmann, Störungen und Schaden. `TvSimulationApi` kennt `set_rules`, `set_faults`, `act`, `cancel_trips` und `set_hazards`, `TvRenderApi` `show_hall` und `mirror`. Verkehrsteilnehmer haben im Snapshot acht statt sechs Werte. Pakete nach 1.4.0 bleiben lesbar.
+
 **1.4.0** (Arbeitswagen): Das Fahrzeugprofil kennt `work` mit Nummer, Heimatstadt, Verwendung und Aufgaben. Arbeitswagen fahren keinen Fahrgastkurs (F8) und brauchen die Spurweite des Netzes (V7). `take_control` nimmt ein Fahrzeug an, neu sind `TvRenderApi.set_work` und `TvVehicleState.knocks`. Ein Achsstand von 0 steht für einen einzelnen Radsatz. Pakete nach 1.3.0 bleiben lesbar.
 
 **1.3.0** (Signaltechnik): Eine Steuerung kann mit `crossing_ids` mehrere Übergänge schalten, dazu die Tabelle `controller_crossing`. Lichtsignale ohne Steuerung sind erlaubt, wenn sie dunkel stehen. Pakete nach 1.2.0 bleiben lesbar.

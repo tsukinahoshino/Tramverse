@@ -29,6 +29,7 @@ var _close := false
 var _crashed := false
 var _last_route := -100.0
 var _derailed := false
+var _deadman := false
 
 
 func reset(p_line: String, p_destination: String) -> void:
@@ -50,6 +51,7 @@ func reset(p_line: String, p_destination: String) -> void:
 	_crashed = false
 	_last_route = -100.0
 	_derailed = false
+	_deadman = false
 
 
 func _violate(code: StringName, out: Array) -> void:
@@ -103,6 +105,9 @@ func check(run: Run, now: TvVehicleState, signals: TvSignalApi, gap: float, seco
 		_armed_hold = run.hold_at
 		_armed_id = run.hold_id
 
+	if now.deadman_braking and not _deadman:
+		_warn(&"deadman", out)
+	_deadman = now.deadman_braking
 	if now.derailed and not _derailed:
 		_derailed = true
 		_violate(&"derailment", out)
@@ -137,6 +142,16 @@ func departure(planned_s: int, second: float) -> Array:
 func doors_closed_early() -> Array:
 	var out := []
 	_warn(&"doors", out)
+	return out
+
+
+## Verstoß oder Hinweis, den die Simulation selbst feststellt.
+func note(code: StringName, violation: bool) -> Array:
+	var out := []
+	if violation:
+		_violate(code, out)
+	else:
+		_warn(code, out)
 	return out
 
 

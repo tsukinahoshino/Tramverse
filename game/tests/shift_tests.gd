@@ -1,0 +1,375 @@
+extends SceneTree
+## Spielt einen ganzen Dienst durch: Dienstplan, Halle, Aufrüsten, Mängelbuch, zwei Fahrten mit Totmann und Einzeltüren, Endhalt,
+## Speichern, Ablösung und Abrechnung. Dazu Wagentausch, Panne und Leitstelle.
+##
+## godot --headless --path game --script res://tests/shift_tests.gd [-- <Paket>]
+
+const Driver := preload("res://systems/simulation/driver.gd")
+
+var _checks := 0
+var _failures := 0
+var _app: Node3D
+var _city := "brandenburg-havel-current"
+var _errors: Array = []
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _check(ok: bool, text: String) -> void:
+	_checks += 1
+	if not ok:
+		_failures += 1
+		printerr("FEHLER  ", text)
+
+
+func _wait(until: Callable, seconds: float) -> bool:
+	var end := Time.get_ticks_msec() + seconds * 1000.0
+	while not until.call():
+		if Time.get_ticks_msec() > end:
+			return false
+		await process_frame
+	return true
+
+
+func _state() -> TvVehicleState:
+	return _app._current.vehicles[_app._current.player]
+
+
+func _texts(node: Node) -> String:
+	var out := ""
+	if node is Label or node is Button:
+		out += node.text + "\n"
+	for child in node.get_children():
+		if not child.is_queued_for_deletion():
+			out += _texts(child)
+	return out
+
+
+## Drückt den ersten Knopf unter node, dessen Text mit begin anfängt.
+func _press(node: Node, begin: String) -> bool:
+	for child in node.find_children("*", "Button", true, false):
+		if child.text.begins_with(begin) and not child.disabled and not child.is_queued_for_deletion():
+			if child.toggle_mode:
+				child.button_pressed = not child.button_pressed
+			child.pressed.emit()
+			return true
+	return false
+
+
+func _cab_item(function: StringName) -> Object:
+	return _app._cab._items.filter(func(i: Object) -> bool: return i.function == function)[0]
+
+
+## Bedienelement stellen, wie es ein Finger täte.
+func _put(function: StringName, value: float) -> void:
+	var item := _cab_item(function)
+	item.widget.value = value
+	item.widget.value_changed.emit(value)
+
+
+func _ticks(seconds: float) -> void:
+	for i in roundi(seconds * 60.0):
+		_app._physics_process(1.0 / 60.0)
+
+
+func _run() -> void:
+	root.size = Vector2i(1600, 720)
+	if not OS.get_cmdline_user_args().is_empty():
+		_city = OS.get_cmdline_user_args()[0]
+	var saved := TvSettings.new()
+	saved.load_file()
+	saved.package = _city
+	saved.save_file()
+	_logic()
+	_app = load("res://app/main.tscn").instantiate()
+	root.add_child(_app)
+	_check(await _wait(func() -> bool: return _app._city != null and _app.menu.visible and _app.menu.day != "", 40.0), "Paket ist offen")
+	_app.settings.weather = &"clear"
+	_app.settings.traffic = false
+	_app.settings.passengers = 1
+	_app.settings.auto_switches = true
+	_app.settings.shift_length = 0
+	_app.settings.trouble = 1
+	_app.settings.realistic_shift = true
+	_app.settings.deadman_pulse = false
+	_app.menu.shifts.remove()
+	_check(_app.menu.shifts.pool.size() >= 1, "Fahrgastwagen für die Zuteilung: %d" % _app.menu.shifts.pool.size())
+	await _hall()
+	await _trips()
+	await _breakdown()
+	_app.queue_free()
+	await process_frame
+	print("%d Prüfungen, %d Fehler" % [_checks, _failures])
+	quit(1 if _failures else 0)
+
+
+## Regeln des Diensts ohne Oberfläche, mit vielen Zufallszahlen.
+func _logic() -> void:
+	var trips: Array[TvTrip] = []
+	for i in 80:
+		var trip := TvTrip.new()
+		trip.trip_id = StringName("t%d" % i)
+		trip.course_id = StringName("c%d" % i)
+		trip.line = "6"
+		trip.destination = ["Nord", "Süd"][i % 2]
+		trip.start_s = 18000 + 600 * i
+		trip.end_s = trip.start_s + 400
+		trip.platform_ids = [&"a", &"b"]
+		trip.names = PackedStringArray(["A", "B"])
+		trips.append(trip)
+	var parts := {"doors": 4, "driven": [0, 2], "faults": TvFault.CATALOG.keys()}
+	var pool := [["vh-a", "Wagen A", parts], ["vh-b", "Wagen B", parts], ["vh-c", "Wagen C", parts]]
+	var seen := {}
+	var ill := 0
+	var clean := 0
+	var hall := 0
+	for seed_value in 400:
+		var shift := TvShift.new()
+		_check_quiet(shift.plan("2026-05-04", trips, "6", 18000, seed_value % 3, 1, pool, seed_value), "Dienst %d lässt sich planen" % seed_value)
+		seen[shift.vehicle] = seen.get(shift.vehicle, 0) + 1
+		ill += int(shift.sick > 0)
+		clean += int(shift.faults.is_empty())
+		hall += int(shift.starts_in_hall)
+		var mine := {}
+		for id in shift.trip_ids:
+			_check_quiet(not mine.has(id) and not shift.cancelled.has(id), "Keine Fahrt doppelt und keine eigene fällt aus")
+			mine[id] = true
+		var first := int(String(shift.trip_ids[0]).substr(1))
+		var last := int(String(shift.trip_ids[-1]).substr(1))
+		var span := (last - first) * 600 + 400
+		_check_quiet([shift.trip_ids.size() == 2, span <= 7200 and span > 5400, span <= 28800 and span > 25000][seed_value % 3], "Länge %d: %d Fahrten über %d s" % [seed_value % 3, shift.trip_ids.size(), span])
+		for fault in shift.faults:
+			_check_quiet(fault.part < 4, "Störung an einem vorhandenen Teil")
+			var shown := false
+			for row: Array in TvShift.PLACES:
+				shown = shown or shift.observations(row[0]).any(func(o: Array) -> bool: return o[1] == fault.id)
+			shown = shown or TvShift.STEPS.any(func(s: Array) -> bool: return s[2] == fault.id)
+			_check_quiet(shown, "%s ist beim Prüfen zu erkennen" % fault.id)
+		var state: Dictionary = JSON.parse_string(JSON.stringify(shift.save()))
+		_check_quiet(state.rng == str(shift._rng.state), "Zufall bleibt beim Speichern erhalten")
+	_check(_errors.is_empty(), "400 Dienste: %s" % ", ".join(_errors.slice(0, 4)))
+	_check(seen.size() == 3 and seen.values().min() > 90, "Alle Wagen kommen dran (%s)" % seen)
+	_check(ill > 250 and ill < 390, "Krankmeldungen an %d von 400 Tagen" % ill)
+	_check(clean > 80 and clean < 170, "%d von 400 Wagen ohne Mangel" % clean)
+	_check(hall > 260 and hall < 340, "%d von 400 Diensten beginnen in der Halle" % hall)
+	var calm := TvShift.new()
+	calm.plan("2026-05-04", trips, "6", 18000, 0, 0, pool, 5)
+	_check(calm.faults.is_empty() and calm.sick == 0, "Ohne Störungen bleibt alles heil und gesund")
+
+
+func _check_quiet(ok: bool, text: String) -> void:
+	if not ok:
+		_errors.append(text)
+
+
+func _hall() -> void:
+	var pages: TvShiftPages = _app.menu.shifts
+	pages.show_choice()
+	await process_frame
+	_check(_texts(_app.menu).contains("Dienst antreten") and _texts(_app.menu).contains("Totmann"), "Seite Schichtdienst mit Härtegrad")
+	pages.seed_value = 11
+	pages.new_shift()
+	await process_frame
+	var shift := pages.shift
+	shift.starts_in_hall = true
+	shift.faults = [TvFault.new(&"wiper-out"), TvFault.new(&"bell-out"), TvFault.new(&"flat-wheel")]
+	pages.show_plan()
+	await process_frame
+	_check(_texts(_app.menu).contains("Ablösung um") and _texts(_app.menu).contains("In die Halle"), "Dienstplan nennt Fahrten und Ablösung")
+	_check(_press(_app.menu, "In die Halle"), "Knopf zur Halle")
+	_check(await _wait(func() -> bool: return _app.driving, 40.0), "Halle wird geladen")
+	var hall: TvHallPanel = _app._hall
+	_check(hall != null and hall.walking(), "Rundgang beginnt")
+	_ticks(0.5)
+	_check(_state().battery_v == 0.0 and not _state().pantograph and _state().parking_brake, "Der Wagen steht abgerüstet da")
+	for i in TvShift.PLACES.size():
+		await process_frame
+		var place: StringName = TvShift.PLACES[i][0]
+		if place == &"front":
+			_check(_press(hall, TvFault.CATALOG[&"wiper-out"].sign), "Der Wischer fällt vorn auf")
+		if place == &"roof":
+			_check(_press(hall, "Das Schleifstück ist ganz"), "Falscher Alarm am Dach")
+		_check(_press(hall, "Weiter") or _press(hall, "In den Fahrerstand"), "Weiter nach %s" % place)
+	_check(shift.reported.has(&"wiper-out") and shift.false_alarms == 1 and not shift.reported.has(&"flat-wheel"), "Gemeldet ist nur der Wischer")
+	await process_frame
+	var prep: RefCounted = hall.prep
+	var from: float = _state().travelled_m
+	var stuck := ""
+	while not prep.finished() and stuck == "":
+		var step: StringName = prep.current()
+		match step:
+			&"battery": _put(&"battery", 1.0)
+			&"key": _put(&"cab-key", 1.0)
+			&"pantograph": _put(&"pantograph", 1.0)
+			&"light": _put(&"headlight", 1.0)
+			&"indicators":
+				_put(&"indicator-left", 1.0)
+				_step(hall, 0.3)
+				_put(&"indicator-left", 0.0)
+				_put(&"indicator-right", 1.0)
+				_step(hall, 0.3)
+				_put(&"indicator-right", 0.0)
+			&"bell":
+				_put(&"bell", 1.0)
+				_step(hall, 0.4)
+				_put(&"bell", 0.0)
+				_check(prep.current() == &"bell", "Die stumme Klingel hält den Schritt auf")
+				hall.complain()
+			&"sand":
+				_put(&"sanding", 1.0)
+				_step(hall, 0.3)
+				_put(&"sanding", 0.0)
+			&"doors":
+				_put(&"doors-release", 1.0)
+				_step(hall, 0.2)
+				_put(&"doors-release", 0.0)
+				_step(hall, 3.0)
+				_check(_state().door_opening == 1.0, "Bei der Probe gehen alle Türen auf")
+				_put(&"doors-close", 1.0)
+				_step(hall, 0.2)
+				_put(&"doors-close", 0.0)
+				_step(hall, 6.0)
+			&"reverser": _put(&"reverser", 1.0)
+			&"parking": _put(&"parking-brake", 0.0)
+			&"deadman":
+				_put(&"deadman", 1.0)
+				_app._cab._hold_deadman()
+				_step(hall, 1.0)
+				_put(&"drive-brake", 1.0)
+				_step(hall, 2.0)
+				_check(_state().travelled_m == from, "Das Hallentor ist zu, der Wagen bleibt stehen")
+				_put(&"drive-brake", 0.0)
+				_put(&"deadman", 0.0)
+				_app._cab._hold_deadman()
+				_step(hall, 4.0)
+			&"brake":
+				_put(&"deadman", 1.0)
+				_app._cab._hold_deadman()
+				_step(hall, 0.5)
+				_put(&"emergency-brake", 1.0)
+				_step(hall, 0.5)
+				_put(&"emergency-brake", 0.0)
+			&"sign":
+				await process_frame
+				_check(_press(hall, "%s %s" % [shift.line, hall.signs[1]]) and prep.current() == &"sign", "Ein falsches Ziel gilt nicht")
+				await process_frame
+				_check(_press(hall, "%s %s" % [shift.line, hall.signs[0]]), "Ziel eingestellt")
+		_step(hall, 4.0)
+		if not prep.finished() and prep.current() == step:
+			stuck = step
+	_check(stuck == "", "Aufrüsten bis zum Ende, hängt bei: %s" % stuck)
+	await process_frame
+	_check(paused and _app.menu.visible and _texts(_app.menu).contains("Mängelbuch"), "Mängelbuch öffnet sich")
+	_check(not shift.may_leave(), "Ohne Klingel keine Ausfahrt")
+	var before: int = shift.clock
+	_app.menu.find_child("Reparatur_bell-out", true, false).pressed.emit()
+	await process_frame
+	_check(shift.find(&"bell-out") == null and shift.may_leave() and shift.clock == before + 300, "Repariert, das kostet fünf Minuten")
+	_check(_press(_app.menu, "Ausfahrt"), "Ausfahrt frei")
+	_check(await _wait(func() -> bool: return _app.driving, 40.0), "Die erste Fahrt beginnt")
+	_check(shift.missed == ([&"flat-wheel"] as Array[StringName]), "Übersehen: Flachstelle")
+
+
+## Zeit in der Halle: Simulation und Prüfliste.
+func _step(hall: TvHallPanel, seconds: float) -> void:
+	for i in roundi(seconds * 60.0):
+		_app._physics_process(1.0 / 60.0)
+		hall.show_state(_state(), 1.0 / 60.0)
+
+
+## Fährt den Spielerwagen mit den Regeln der KI bis zum Ende der Fahrt, als hielte jemand den Totmann.
+func _drive(limit_s: float) -> bool:
+	var simulation: Object = _app.systems.simulation
+	var end := Time.get_ticks_msec() + 100000
+	for i in roundi(limit_s * 60.0):
+		var run: Object = simulation._runs[simulation._player_course]
+		var now := _state()
+		var command: TvDriveCommand = Driver.command(run, now, _app._current.service_second, run.gap_at - now.travelled_m, 1000.0, false, 1.0 / 60.0)
+		command.headlight = true
+		_app._cab.command_changed.emit(command)
+		_app._physics_process(1.0 / 60.0)
+		if not _app._arrived.is_empty():
+			return true
+		if i % 3600 == 0 and OS.has_environment("LAUT"):
+			print(i / 60, " s ", run.phase, " v=", now.speed_mps, " Ziel ", run.target, " ", run.target_at - now.travelled_m, " Türen ", now.doors, now.doors_released, " Bord ", run.on_board, "/", run.alighting, " einst ", run.boarding, " halt ", run.hold_distance(now), " Lücke ", run.gap_at - now.travelled_m, " Zeit ", _app._current.service_second, " ab ", run.job.departure_s if run.job else -1, " tot ", now.deadman_braking, now.emergency_brake)
+		if i % 600 == 0:
+			if Time.get_ticks_msec() > end:
+				return false
+			await process_frame
+	return false
+
+
+func _trips() -> void:
+	var pages: TvShiftPages = _app.menu.shifts
+	var shift := pages.shift
+	for number in 2:
+		_app.set_physics_process(false)
+		_ticks(0.1)
+		_check(_state().vehicle_id == shift.vehicle and _state().faults.size() == shift.faults.size(), "Fahrt %d: richtiger Wagen mit seinen Mängeln" % (number + 1))
+		_check(_app.systems.simulation._rules.single_doors and _app.systems.simulation._rules.deadman == &"hold", "Strenge Regeln gelten")
+		_check(await _drive(1500.0), "Fahrt %d kommt an" % (number + 1))
+		if _app._arrived.is_empty():
+			return
+		var last := number == 1
+		var command := TvDriveCommand.new()
+		command.brake = 1.0
+		command.doors_release = true
+		command.headlight = true
+		for i in 3600:
+			command.doors_close = not last and _app._current.guidance.on_board == 0
+			command.parking_brake = last and _app._current.guidance.on_board == 0
+			_app._cab.command_changed.emit(command)
+			_app._physics_process(1.0 / 60.0)
+			if not _app.hud.actions.extra.is_empty() and _app.hud.actions.extra[0][1] != "Halt vorzeitig verlassen":
+				break
+		_app.hud.show_frame(_app._current, true)
+		_check(_app._current.guidance.on_board == 0, "Am Endhalt sind alle ausgestiegen")
+		_check(_press(_app.hud, "1  Wagen übergeben" if last else "1  Zur nächsten Fahrt"), "Handlung am Endhalt (%s)" % [_app.hud.actions.extra])
+		await process_frame
+		if not last:
+			_check(_texts(_app.menu).contains("Endhalt") and shift.index == 1, "Bericht am Endhalt")
+			var again := pages.read()
+			_check(again != null and again.index == 1 and again.vehicle == shift.vehicle and again.reports.size() == 1, "Der Stand ist gespeichert und lesbar")
+			_check(_press(_app.menu, "Weiter"), "Weiter zur nächsten Fahrt")
+			_check(await _wait(func() -> bool: return _app.driving, 40.0), "Die nächste Fahrt beginnt")
+	if _texts(_app.menu).contains("Personalausfall"):
+		_check(_press(_app.menu, "Nein"), "Zusatzfahrt abgelehnt")
+		await process_frame
+	_check(_texts(_app.menu).contains("Schichtablösung"), "Die Ablösung ist da")
+	_app.menu.find_child("Mangel_flat-wheel", true, false).button_pressed = true
+	_check(_press(_app.menu, "Wagen übergeben"), "Übergabe")
+	await process_frame
+	_check(_texts(_app.menu).contains("Feierabend") and shift.reported.has(&"flat-wheel") and shift.missed.is_empty(), "Abrechnung, die Flachstelle ist nachgemeldet")
+	_check(shift.reports.size() == 2 and shift.reports[0].score > 50, "Punkte: %s" % [shift.reports.map(func(r: Dictionary) -> int: return r.score)])
+	_check(pages.read() == null, "Der Spielstand ist nach dem Dienst weg")
+
+
+func _breakdown() -> void:
+	_app._to_start()
+	await process_frame
+	var pages: TvShiftPages = _app.menu.shifts
+	pages.seed_value = 5
+	pages.new_shift()
+	var shift := pages.shift
+	shift.faults = [TvFault.new(&"converter-out")]
+	shift.damage = 0.0
+	shift.swap_vehicle()
+	_check(shift.swaps == 1, "Wagentausch")
+	shift.faults = [TvFault.new(&"converter-out")]
+	pages.start_trip()
+	_check(await _wait(func() -> bool: return _app.driving, 40.0), "Fahrt mit gestörtem Umrichter")
+	_app.set_physics_process(false)
+	_ticks(1.0)
+	_app.hud.show_frame(_app._current, true)
+	_check(_app.hud.actions.known.has(&"converter-out") and _press(_app.hud, "2  Leitstelle rufen"), "Leitstelle lässt sich rufen")
+	for i in 60:
+		_ticks(1.0)
+		if paused:
+			break
+	await process_frame
+	_check(_app.menu.visible and _texts(_app.menu).contains("Ersatzwagen") and shift.broken_down == 1 and shift.index == 1, "Ersatzwagen zur nächsten Fahrt")
+	pages.remove()
+	_app._to_start()
+	await process_frame

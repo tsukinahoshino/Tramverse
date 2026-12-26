@@ -6,6 +6,8 @@ const Run := preload("res://systems/simulation/run.gd")
 
 ## Ankünfte je Bahnsteig und Stunde zur Mittagszeit und der Tagesgang je Stunde.
 const PER_HOUR := 30.0
+## So oft braucht jemand an einem Halt die Rampe. Spielregel.
+const RAMP_SHARE := 0.04
 const DAY := [0.1, 0.05, 0.05, 0.05, 0.2, 0.5, 1.2, 2.0, 1.6, 1.0, 0.9, 1.0, 1.1, 1.2, 1.3, 1.6, 1.8, 1.7, 1.2, 0.8, 0.6, 0.5, 0.3, 0.2]
 
 var level := 0.0
@@ -35,13 +37,23 @@ func count(platform_id: StringName) -> int:
 	return floori(waiting.get(platform_id, 0.0))
 
 
-## Fahrgastwechsel eines Fahrzeugs am Bahnsteig: erst steigen Leute aus, dann ein. everyone_off am letzten Halt,
-## may_board ohne nächste Fahrt false.
-func exchange(run: Run, platform_id: StringName, everyone_off: bool, may_board: bool, delta_s: float) -> void:
+## Legt fest, wer an diesem Halt aussteigt und in welcher Reihenfolge die Türtaster gedrückt werden.
+func prepare(run: Run, everyone_off: bool) -> void:
 	if run.alighting < 0:
 		run.alighting = run.on_board if everyone_off else roundi(run.on_board * _rng.randf_range(0.1, 0.35))
 		run.exchange = 0.0
-	run.exchange += run.doors_per_s * delta_s
+		run.order.clear()
+		for i in run.widths.size():
+			run.order.insert(_rng.randi_range(0, run.order.size()), i)
+		if run.single and level > 0.0 and not everyone_off and _rng.randf() < RAMP_SHARE:
+			run.ramp = 1
+
+
+## Fahrgastwechsel eines Fahrzeugs am Bahnsteig: erst steigen Leute aus, dann ein. everyone_off am letzten Halt,
+## may_board ohne nächste Fahrt false.
+func exchange(run: Run, platform_id: StringName, everyone_off: bool, may_board: bool, delta_s: float, open_share := 1.0) -> void:
+	prepare(run, everyone_off)
+	run.exchange += run.doors_per_s * open_share * delta_s
 	var people := floori(run.exchange)
 	run.exchange -= people
 	var out := mini(people, run.alighting)

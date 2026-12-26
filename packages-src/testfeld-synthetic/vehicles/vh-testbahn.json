@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.4.0",
+ "format_version": "1.5.0",
  "id": "vh-testbahn",
  "type_name": "Testbahn (Platzhalter)",
  "manufacturer": null,
@@ -423,6 +423,16 @@
    "position": "front"
   }
  ],
+ "operation": {
+  "deadman": "lever",
+  "doors": "request",
+  "failures": [
+   "door-jam",
+   "sand-empty",
+   "motor-out"
+  ],
+  "meta": "mt-testbahn"
+ },
  "visual": {
   "scene": "vehicles/vh-testbahn/model.scn",
   "body_nodes": {

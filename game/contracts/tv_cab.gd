@@ -13,3 +13,11 @@ signal command_changed(command: TvDriveCommand)
 @abstract func show_guidance(guidance: TvGuidance, service_second: float) -> void
 ## Größe der Bedienflächen (1.0 normal) und Seite des Fahrhebels.
 @abstract func set_layout(scale_factor: float, lever_left: bool) -> void
+## Touchflächen und Anzeigen ein- oder ausblenden, das Pult bleibt.
+@abstract func set_overlay(shown: bool) -> void
+## Bild des Außenspiegels für die Abfertigung, null blendet es aus.
+@abstract func show_mirror(picture: Texture2D) -> void
+## Totmann und Türen bedienen sich je nach Regel anders.
+@abstract func set_rules(rules: TvOperationRules) -> void
+## Alles aus: Batterie, Fahrerstand, Stromabnehmer, Fahrtrichtung. Feststellbremse an. So steht ein Wagen in der Halle.
+@abstract func shut_down() -> void

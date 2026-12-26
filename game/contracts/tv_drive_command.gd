@@ -21,8 +21,22 @@ var hazard := false
 var pantograph := true
 var headlight := false
 var wiper := false
+## Batterie und Fahrerstand sind die beiden ersten Schritte beim Aufrüsten. Ohne sie läuft im Wagen nichts.
+var battery := true
+var cab_key := true
+## Kurzer Impuls: öffnet oder schließt nur die vordere Tür.
+var door_front := false
+var interior_light := true
 ## Gewünschte Weichenlage: left, straight, right oder leer.
 var switch_request := &""
+
+
+func copy() -> TvDriveCommand:
+	var out := TvDriveCommand.new()
+	for property in get_property_list():
+		if property.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			out.set(property.name, get(property.name))
+	return out
 
 
 ## Wendet eine Funktion aus contracts/catalogs/cab-functions.json an. false bei unbekannter Funktion.
@@ -44,7 +58,8 @@ func apply(function_id: StringName, value: float) -> bool:
 		&"switch-right":
 			switch_request = &"right" if value > 0.5 else &""
 		&"emergency-brake", &"parking-brake", &"deadman", &"bell", &"sanding", &"doors-release", &"doors-close", &"indicator-left", \
-		&"indicator-right", &"hazard", &"pantograph", &"headlight", &"wiper":
+		&"indicator-right", &"hazard", &"pantograph", &"headlight", &"wiper", \
+		&"battery", &"cab-key", &"door-front", &"interior-light":
 			set(String(function_id).replace("-", "_"), value > 0.5)
 		_:
 			return false

@@ -5,6 +5,9 @@ extends RefCounted
 ## Neigung, Bogen und Haftung aber je Drehgestell an seiner eigenen Stelle. Kennlinien und Massen kommen aus dem Profil.
 ## Was dort fehlt, ersetzen die Annahmen in DEFAULTS.
 
+const Doors := preload("res://systems/vehicles/doors.gd")
+const Faults := preload("res://systems/vehicles/faults.gd")
+
 const GRAVITY := 9.81
 const STANDSTILL_MPS := 0.05
 const DEFAULTS := {"service_deceleration_mps2": 1.2, "emergency_wheel_deceleration_mps2": 1.9, "jerk_mps3": 1.2, "door_release_max_kmh": 3.0}
@@ -24,8 +27,14 @@ const INTERNAL_OHM := 0.055
 const DRIVE_EFFICIENCY := 0.88
 ## Reibung eines entgleisten Fahrzeugs auf Pflaster und Schotter. Annahme.
 const DERAILED_FRICTION := 0.35
-const DOOR_MOVE_S := 1.6
-const DOOR_WARNING_S := 1.2
+## Sicherheitsfahrschaltung: So lange warnt sie nach dem Loslassen, so oft muss sie im Tippbetrieb betätigt werden. Vorgeschrieben ist
+## nach BOStrab § 38 nur, dass es sie gibt. Die Zeiten sind Annahmen.
+const DEADMAN_RELEASE_S := 2.5
+const DEADMAN_PULSE_S := 20.0
+const DEADMAN_ANSWER_S := 3.0
+## Umrichter braucht nach dem Heben des Stromabnehmers so lange. Annahme.
+const CONVERTER_S := 3.0
+const BATTERY_V := 24.0
 
 var mass_kg: float
 var speed := 0.0
@@ -48,8 +57,19 @@ var reverser := 1
 var sanding := false
 var line_voltage := 0.0
 var line_current := 0.0
-var doors_released := false
-var door_opening := 0.0
+var doors: Doors
+var faults := Faults.new()
+var rules := TvOperationRules.new()
+var doors_released: bool:
+	get: return doors.released
+var door_opening: float:
+	get: return doors.widest()
+## Batterie eingeschaltet und nicht leer, Wagen bereit zum Fahren.
+var powered := true
+var ready := true
+var battery_v := BATTERY_V
+var deadman_warning := false
+var deadman_braking := false
 
 var _empty_kg: float
 var _max_kg: float
@@ -75,10 +95,13 @@ var _brake_f := PackedFloat64Array()
 var _wheel := PackedFloat64Array()
 var _guard := PackedFloat64Array()
 var _slides := PackedByteArray()
-var _door_timer := 0.0
-var _closing := false
-var _release_seen := false
-var _close_seen := false
+var _converter := CONVERTER_S
+var _drained := 0.0
+var _deadman_s := 0.0
+var _deadman_seen := false
+var _deadman_primed := false
+var _lever := 0.0
+var _contact := true
 
 
 func _init(profile: Dictionary, nominal_voltage_v: float) -> void:
@@ -108,6 +131,7 @@ func _init(profile: Dictionary, nominal_voltage_v: float) -> void:
 	var r: Dictionary = profile.resistance
 	_resistance = [r.a_n.value, r.b_n_per_kmh.value, r.c_n_per_kmh2.value, r.curve_n_m_per_kg.value]
 	_auxiliary_w = (profile.traction.auxiliary_kw.value if profile.traction.auxiliary_kw.value != null else 20.0) * 1000.0
+	doors = Doors.new(profile.get("doors", []))
 	set_load(0.0)
 	# Abgestellt mit eingelegter Haltestellenbremse.
 	if _curves.has("friction"):
@@ -161,7 +185,16 @@ static func adhesion(speed_mps: float, condition: StringName, with_sand: bool) -
 
 
 func doors_locked() -> bool:
-	return door_opening <= 0.0 and not doors_released
+	return doors.locked()
+
+
+func set_rules(next: TvOperationRules) -> void:
+	rules = next
+	doors.single = next.single_doors
+
+
+func set_faults(list: Array[TvFault]) -> void:
+	faults.apply(list, doors)
 
 
 ## Ein Schritt. grade: Steigung in Blickrichtung je Drehgestell (1 = 45 Grad), curvature: Betrag der Krümmung je Drehgestell in 1/m.
@@ -169,7 +202,8 @@ func doors_locked() -> bool:
 func step(command: TvDriveCommand, grade: PackedFloat64Array, curvature: PackedFloat64Array, delta: float) -> float:
 	var kmh := absf(speed) * 3.6
 	var standing := absf(speed) < STANDSTILL_MPS
-	_doors(command, kmh, delta)
+	_supply(command, delta)
+	doors.step(command.doors_release and command.cab_key, command.doors_close, command.door_front, powered, standing, kmh <= _limits["door_release_max_kmh"], delta)
 	if standing:
 		reverser = command.reverser
 	var weight := mass_kg * GRAVITY
@@ -182,10 +216,10 @@ func step(command: TvDriveCommand, grade: PackedFloat64Array, curvature: PackedF
 	var drag := _resistance[0] + _resistance[1] * kmh + _resistance[2] * kmh * kmh + bend + (weight * DERAILED_FRICTION if derailed else 0.0)
 
 	# Sollwerte. Eine Gefahrbremsung löst sich erst im Stand und mit zurückgenommenem Befehl.
-	emergency = command.emergency_brake or not command.deadman or emergency and not standing
-	parking_engaged = command.parking_brake or standing and (command.reverser == 0 or not command.pantograph)
-	sanding = command.sanding or emergency and not standing
-	var may_pull := not derailed and doors_locked() and not emergency and not parking_engaged and command.pantograph and reverser != 0 and command.reverser == reverser
+	emergency = command.emergency_brake or _deadman(command, standing, delta) or not standing and not (powered and command.cab_key) or emergency and not standing
+	parking_engaged = command.parking_brake or standing and (command.reverser == 0 or not command.pantograph or not powered or not command.cab_key)
+	sanding = (command.sanding and powered or emergency and not standing) and not faults.has(&"sand-empty")
+	var may_pull := not derailed and doors_locked() and not emergency and not parking_engaged and ready and _contact and reverser != 0 and command.reverser == reverser
 	var jerk: float = _limits["jerk_mps3"] * inertia * delta
 	# Bei Höchstgeschwindigkeit regelt der Umrichter ab.
 	var wanted_pull := command.drive * _at(_effort, kmh) * clampf((_top_kmh - kmh) / 2.0, 0.0, 1.0) if may_pull and command.brake <= 0.0 else 0.0
@@ -233,8 +267,8 @@ func _wheels(command: TvDriveCommand, kmh: float, weight: float, inertia: float,
 	var grip := adhesion(speed, rail, sanding)
 	var electric_peak := _peak(_curves["electrodynamic"]) if _curves.has("electrodynamic") else 0.0
 	var friction_peak := _peak(_curves["friction"]) if _curves.has("friction") else 0.0
-	var electric_max := _at(_curves["electrodynamic"], kmh) if electric_peak > 0.0 and command.pantograph else 0.0
-	var friction_max := _at(_curves["friction"], kmh) if friction_peak > 0.0 else 0.0
+	var electric_max := _at(_curves["electrodynamic"], kmh) if electric_peak > 0.0 and command.pantograph and _contact else 0.0
+	var friction_max := _at(_curves["friction"], kmh) * faults.brake_factor() if friction_peak > 0.0 else 0.0
 	var spring_max := _at(_curves["spring_applied"], kmh) if _curves.has("spring_applied") else 0.0
 	var spring_rate: float = _peak(_curves["spring_applied"]) / _response["spring_applied"] * delta if _curves.has("spring_applied") else 0.0
 	parking = move_toward(parking, spring_max if parking_engaged else 0.0, spring_rate)
@@ -242,14 +276,16 @@ func _wheels(command: TvDriveCommand, kmh: float, weight: float, inertia: float,
 	var sum_electric := 0.0
 	var sum_friction := 0.0
 	slipping = false
+	var split := faults.has(&"motor-out")
 	for i in _share.size():
 		var normal := weight * _share[i]
 		var limit := grip * normal
 		var guard := _guard[i]
-		var pull := _asked_traction * _share[i] / _powered_share * reverser if _powered[i] == 1 else 0.0
+		var drives := _powered[i] == 1 and not (split and faults.has(&"motor-out", i))
+		var pull := _asked_traction * _share[i] / _powered_share * reverser if drives else 0.0
 		# Alle Drehgestelle bremsen im Verhältnis ihrer Last. Die elektrische Bremse geht vor, die Scheibenbremse füllt auf.
 		var share := _asked_brake * _share[i] * guard
-		var electric_i := minf(share, electric_max * _share[i] / _powered_share) if _powered[i] == 1 else 0.0
+		var electric_i := minf(share, electric_max * _share[i] / _powered_share) if drives else 0.0
 		if electric_peak > 0.0 and _powered[i] == 1:
 			_brake_e[i] = move_toward(_brake_e[i], electric_i, electric_peak * _share[i] / _powered_share / _response["electrodynamic"] * delta)
 			_brake_e[i] = minf(_brake_e[i], electric_max * _share[i] / _powered_share)
@@ -299,31 +335,52 @@ func _wheels(command: TvDriveCommand, kmh: float, weight: float, inertia: float,
 	friction = sum_friction
 
 
-func _doors(command: TvDriveCommand, kmh: float, delta: float) -> void:
-	var release := command.doors_release and not _release_seen
-	var close := command.doors_close and not _close_seen
-	_release_seen = command.doors_release
-	_close_seen = command.doors_close
-	if release and kmh <= _limits["door_release_max_kmh"]:
-		doors_released = true
-		_closing = false
-	if close and doors_released and not _closing:
-		_closing = true
-		_door_timer = DOOR_WARNING_S
-	if doors_released and not _closing and absf(speed) < STANDSTILL_MPS:
-		door_opening = minf(1.0, door_opening + delta / DOOR_MOVE_S)
-	elif _closing:
-		_door_timer -= delta
-		if _door_timer <= 0.0:
-			door_opening = maxf(0.0, door_opening - delta / DOOR_MOVE_S)
-			if door_opening <= 0.0:
-				doors_released = false
-				_closing = false
+## Batterie, Fahrdraht und Umrichter.
+func _supply(command: TvDriveCommand, delta: float) -> void:
+	_contact = command.pantograph and faults.contact(travelled, speed)
+	var weak := faults.has(&"battery-weak")
+	_converter = minf(_converter + delta, CONVERTER_S) if command.pantograph and command.battery and _drained < Faults.WEAK_BATTERY_S else 0.0
+	var charging := _converter >= CONVERTER_S
+	if weak and command.battery and not charging:
+		_drained = minf(_drained + delta, Faults.WEAK_BATTERY_S)
+	powered = command.battery and (charging or _drained < Faults.WEAK_BATTERY_S)
+	ready = powered and command.cab_key and charging and not faults.has(&"converter-out")
+	battery_v = 0.0 if not powered else BATTERY_V + 3.0 if charging and not weak else BATTERY_V if not weak else lerpf(Faults.WEAK_BATTERY_V, 16.0, _drained / Faults.WEAK_BATTERY_S)
+
+
+## Sicherheitsfahrschaltung. true löst die Zwangsbremsung aus, sie hält bis zum Stand an.
+func _deadman(command: TvDriveCommand, standing: bool, delta: float) -> bool:
+	if rules.deadman == &"off":
+		deadman_warning = false
+		deadman_braking = false
+		return not command.deadman
+	var lever := command.drive - command.brake
+	var answered := command.deadman if rules.deadman == &"hold" else command.deadman and not _deadman_seen or absf(lever - _lever) > 0.02
+	_deadman_seen = command.deadman
+	if absf(lever - _lever) > 0.02:
+		_lever = lever
+	var testing := rules.standing_test and standing and rules.deadman != &"off"
+	if testing:
+		_deadman_primed = _deadman_primed or command.deadman
+		answered = command.deadman
+		if deadman_braking and answered:
+			deadman_braking = false
+	elif standing:
+		deadman_braking = false
+	if standing and not (testing and _deadman_primed) or answered:
+		_deadman_s = 0.0
+	else:
+		_deadman_s += delta
+	var late := _deadman_s - (0.0 if rules.deadman == &"hold" or testing else DEADMAN_PULSE_S)
+	var works := not faults.has(&"deadman-out")
+	deadman_warning = works and late > 0.0 and not deadman_braking
+	deadman_braking = deadman_braking or works and late > (DEADMAN_RELEASE_S if rules.deadman == &"hold" or testing else DEADMAN_ANSWER_S)
+	return deadman_braking
 
 
 ## Fahrdrahtspannung mit Spannungsabfall. Beim Bremsen fließt Strom zurück.
 func _power(command: TvDriveCommand, _delta: float) -> void:
-	if not command.pantograph:
+	if not _contact:
 		line_voltage = 0.0
 		line_current = 0.0
 		return
@@ -337,7 +394,8 @@ func _power(command: TvDriveCommand, _delta: float) -> void:
 
 func save() -> Dictionary:
 	return {"speed": speed, "travelled": travelled, "load": load_share, "reverser": reverser, "stop_brake": stop_brake, "emergency": emergency,
-		"doors_released": doors_released, "door_opening": door_opening, "traction": _asked_traction, "brake": _asked_brake,
+		"doors": doors.save(), "converter": _converter, "drained": _drained, "deadman_s": _deadman_s, "deadman": deadman_braking, "rules": rules.save(),
+		"faults": faults.list.map(func(f: TvFault) -> Dictionary: return f.save()), "traction": _asked_traction, "brake": _asked_brake,
 		"brake_e": Array(_brake_e), "brake_f": Array(_brake_f), "parking": parking, "magnetic": magnetic, "guard": Array(_guard), "derailed": derailed}
 
 
@@ -348,8 +406,17 @@ func restore(state: Dictionary) -> void:
 	reverser = int(state.reverser)
 	stop_brake = state.stop_brake
 	emergency = state.emergency
-	doors_released = state.doors_released
-	door_opening = state.door_opening
+	set_rules(TvOperationRules.restore(state.get("rules", {})))
+	var list: Array[TvFault] = []
+	for item: Dictionary in state.get("faults", []):
+		list.append(TvFault.restore(item))
+	set_faults(list)
+	if state.has("doors"):
+		doors.restore(state.doors)
+	_converter = state.get("converter", CONVERTER_S)
+	_drained = state.get("drained", 0.0)
+	_deadman_s = state.get("deadman_s", 0.0)
+	deadman_braking = state.get("deadman", false)
 	_asked_traction = state.traction
 	_asked_brake = state.brake
 	_brake_e = PackedFloat64Array(state.brake_e)

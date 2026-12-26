@@ -20,6 +20,11 @@ const TURN_IN_MAX_DEG := 9.0
 var camera := Camera3D.new()
 var view := &"chase"
 var cab: TvCab
+## Fester Standpunkt in der Halle, null ohne. Ziehen dreht den Blick ein Stück.
+var fixed: Variant = null:
+	set(value):
+		fixed = value
+		_look[&"fixed"] = Vector2.ZERO
 ## Liegt der Weltpunkt in einem Haus? Damit hält der Verfolger Abstand von Wänden.
 var blocked := Callable()
 var _room := 1000.0
@@ -89,6 +94,9 @@ func is_inside() -> bool:
 
 
 func steer(turn: Vector2, zoom: float, move: Vector3) -> void:
+	if fixed != null:
+		_look[&"fixed"] = (_look[&"fixed"] + turn).clamp(Vector2(-55, -35), Vector2(55, 35))
+		return
 	var look: Vector2 = _look[view] + turn
 	match view:
 		&"cab":
@@ -109,6 +117,11 @@ func follow(tram: RefCounted, state: TvVehicleState) -> void:
 	var look: Vector2 = _look[view]
 	if cab:
 		cab.visible = true
+	if fixed != null:
+		var aside: Vector2 = _look[&"fixed"]
+		camera.global_transform = (fixed as Transform3D) * Transform3D(Basis.from_euler(Vector3(deg_to_rad(aside.y), -deg_to_rad(aside.x), 0)), Vector3.ZERO)
+		camera.fov = 62.0
+		return
 	if view == &"free" or tram == null:
 		camera.global_basis = Basis.from_euler(Vector3(deg_to_rad(look.y), -deg_to_rad(look.x), 0))
 		camera.fov = 62.0

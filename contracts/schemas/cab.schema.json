@@ -52,7 +52,7 @@
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" },
-        "function": { "enum": [ "speed", "line-voltage", "traction-current", "brake-effort", "doors-closed", "stop-brake", "parking-brake", "emergency-brake", "departure-signal", "sanding", "wheel-slip", "indicator", "hazard", "headlight", "next-stop", "time", "delay" ] },
+        "function": { "enum": [ "speed", "line-voltage", "traction-current", "brake-effort", "doors-closed", "stop-brake", "parking-brake", "emergency-brake", "departure-signal", "sanding", "wheel-slip", "indicator", "hazard", "headlight", "next-stop", "time", "delay", "deadman", "battery", "fault" ] },
         "element": { "enum": [ "needle", "lamp", "digital", "display" ] },
         "node": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" },
         "range": { "oneOf": [ { "type": "null" }, { "type": "array", "prefixItems": [ { "type": "number" }, { "type": "number" } ], "items": false, "minItems": 2 } ] },

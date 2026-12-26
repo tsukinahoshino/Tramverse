@@ -38,6 +38,19 @@
             }
           }
         },
+        "links": {
+          "type": "array", "description": "Ab 1.5.0: Wohin der Verkehr am Anfang oder Ende des Wegs weiterfährt. Ohne Anschluss endet er dort.",
+          "items": {
+            "type": "object", "required": [ "leaves_at", "to_road_id", "enters_at", "junction", "control" ], "additionalProperties": false,
+            "properties": {
+              "leaves_at": { "enum": [ "start", "end" ], "description": "Ende dieses Wegs." },
+              "to_road_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/roadId" },
+              "enters_at": { "enum": [ "start", "end" ], "description": "Ende des anderen Wegs, an dem es weitergeht." },
+              "junction": { "type": "string", "pattern": "^kn-[a-z0-9-]+$", "description": "Gemeinsame Kennung aller Anschlüsse eines Knotens." },
+              "control": { "enum": [ "free", "yield", "signals" ], "description": "free: hat Vorfahrt, yield: wartet, signals: Ampel im Spieltakt." }
+            }
+          }
+        },
         "claim": { "enum": [ "documented", "derived", "assumed", "fictional" ] },
         "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
       }

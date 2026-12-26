@@ -1,5 +1,5 @@
 extends "res://core/touch/touch_widget.gd"
-## Abfahrtkontrolle des Betriebshofs: Die Punkte haken sich ab, sobald das Fahrzeug die Handlung zeigt.
+## Kurze Abfahrtkontrolle ohne Dienst: Die Punkte haken sich ab, sobald das Fahrzeug die Handlung zeigt.
 ## Welche Prüfungen ein Betrieb wirklich verlangt, ist nicht belegt; die Liste ist eine Spielregel.
 
 signal completed

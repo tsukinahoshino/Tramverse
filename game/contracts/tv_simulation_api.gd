@@ -8,6 +8,9 @@ const TICK_S := 1.0 / 60.0
 ## Ereignis für den Spieler. kind ist stop_arrival, stop_departure, stop_missed, switch_set, switch_refused, switch_trailed,
 ## switch_damaged, track_end, warning, violation, impact, derailed oder trip_end. data enthält je nach Art name, side, reason,
 ## offset_m, code (bei warning und violation), speed_mps (bei impact) oder report (bei trip_end und derailed, wie trip_report()).
+## Ab Vertrag 1.5.0 dazu: deadman (code release oder brake), fault (id, part: eine Störung wirkt zum ersten Mal), ramp (code asked, busy oder
+## done), crash (code car, bus, truck oder tram, speed_mps), person (jemand ist ins Gleis geraten, das Spiel zeigt nichts davon), siren
+## (Einsatzfahrzeug in der Nähe), helped (Leitstelle hat geräumt), stranded (Wagen fährt nicht weiter) und cleared (Fahrgäste ausgestiegen).
 @warning_ignore("unused_signal")
 signal message(kind: StringName, data: Dictionary)
 
@@ -30,6 +33,17 @@ signal message(kind: StringName, data: Dictionary)
 @abstract func set_traffic(trams: bool, road: bool, passengers: float) -> void
 ## Mittelpunkt für Verkehr und Detailstufen in Paketkoordinaten, sonst das Fahrzeug des Spielers.
 @abstract func set_focus(east: float, north: float) -> void
+## Totmann und Türen für den Wagen des Spielers, gilt auch nach einem Wagentausch.
+@abstract func set_rules(rules: TvOperationRules) -> void
+## Störungen am Wagen des Spielers.
+@abstract func set_faults(faults: Array[TvFault]) -> void
+## Handlung außerhalb des Pults. false, wenn sie gerade nicht geht. action: bypass (value: Nummer der Störung in TvVehicleState.faults),
+## ramp (Rampe anlegen), clear_train (Fahrgäste aussteigen lassen), call_control (Leitstelle rufen, Unfall oder Panne räumen lassen).
+@abstract func act(action: StringName, value := 0) -> bool
+## Fahrten, die heute ausfallen, zum Beispiel weil Personal fehlt.
+@abstract func cancel_trips(trip_ids: Array[StringName]) -> void
+## Häufigkeit von Fehlern im Straßenverkehr und von Pannen der KI-Bahnen: 0 keine, 1 normal, 2 viele.
+@abstract func set_hazards(level: float) -> void
 ## Bewertung der laufenden oder zuletzt beendeten Fahrt des Spielers, leer ohne Fahrt.
 @abstract func trip_report() -> Dictionary
 ## Ganzer Spielstand. Fasst die Teile der anderen Systeme zusammen, nur Werte, die JSON kennt.

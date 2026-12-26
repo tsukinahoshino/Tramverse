@@ -32,8 +32,20 @@ var line_current_a := 0.0
 ## true, solange eine Tür nicht verriegelt ist.
 var doors_open := false
 var doors_released := false
-## 0 zu bis 1 ganz offen.
+## 0 zu bis 1 ganz offen, die am weitesten offene Tür. doors nennt jede Tür in der Reihenfolge des Profils.
 var door_opening := 0.0
+var doors: PackedFloat64Array
+## Der Warnton vor dem Schließen läuft, oder eine Tür geht zu.
+var doors_closing := false
+## Batteriespannung in V, 0 ausgeschaltet. ready: Batterie, Fahrerstand und Umrichter sind an, der Wagen kann fahren.
+var battery_v := 24.0
+var ready := true
+## Totmann: Der Warnton läuft, die Zwangsbremsung läuft.
+var deadman_warning := false
+var deadman_braking := false
+## Störungen, die Liste wird nie verändert, sondern ersetzt. damage: Schaden durch Aufprall, 0 bis 1.
+var faults: Array[TvFault] = []
+var damage := 0.0
 var wheel_slip := false
 ## Unausgeglichene Querbeschleunigung, nach rechts positiv, und Entlastung der inneren Schiene (ab 1 hebt das Rad ab).
 var lateral_mps2 := 0.0
@@ -55,6 +67,7 @@ var sanding := false
 var indicator_left := false
 var indicator_right := false
 var headlight := false
+var interior_light := true
 var wiper := false
 var pantograph := true
 ## Gefahrener Weg seit dem Einsetzen, Rückwärtsfahrt zählt zurück. Daraus dreht die Darstellung die Räder.

@@ -49,6 +49,22 @@ func set_load(_handle: int, _share: float) -> void:
 	pass
 
 
+func set_rules(_handle: int, _rules: TvOperationRules) -> void:
+	pass
+
+
+func request_door(_handle: int, _door: int) -> void:
+	pass
+
+
+func set_faults(_handle: int, _faults: Array[TvFault]) -> void:
+	pass
+
+
+func strike(_handle: int, _change_mps: float, _impact_mps: float) -> void:
+	pass
+
+
 func tick(delta_s: float) -> void:
 	for handle in _states:
 		var now := _states[handle]

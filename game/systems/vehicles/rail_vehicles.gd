@@ -17,6 +17,7 @@ class Car:
 	var ride: Ride
 	## Aufprall in diesem Tick, m/s.
 	var impact := 0.0
+	var damage := 0.0
 	var command := TvDriveCommand.new()
 	var state := TvVehicleState.new()
 	## Spitze als Weg auf path.
@@ -39,6 +40,9 @@ var _switches := {}
 ## Stoßzahl eines Aufpralls. Unter SOFT_MPS federn die Fahrzeuge nicht zurück. Annahmen.
 const RESTITUTION := 0.1
 const SOFT_MPS := 0.5
+## Ab diesem Aufprall bleibt Schaden, so viel mehr macht den Wagen unbrauchbar. Annahmen.
+const DAMAGE_FROM_MPS := 1.5
+const DAMAGE_FULL_MPS := 9.0
 
 
 func setup(city: TvCityPackage, track: TvTrackApi, signals: TvSignalApi) -> Error:
@@ -102,14 +106,31 @@ func set_load(handle: int, share: float) -> void:
 	_cars[handle].dynamics.set_load(share)
 
 
+func set_rules(handle: int, rules: TvOperationRules) -> void:
+	_cars[handle].dynamics.set_rules(rules)
+
+
+func request_door(handle: int, door: int) -> void:
+	_cars[handle].dynamics.doors.request(door)
+
+
+func set_faults(handle: int, faults: Array[TvFault]) -> void:
+	_cars[handle].dynamics.set_faults(faults)
+
+
+func strike(handle: int, change_mps: float, impact_mps: float) -> void:
+	var car := _cars[handle]
+	_strike(car, car.dynamics.speed + change_mps, impact_mps)
+
+
 func tick(delta_s: float) -> void:
 	for car: Car in _cars.values():
-		car.impact = 0.0
 		_move(car, delta_s)
 		_settle(car)
 	_impacts()
 	for car: Car in _cars.values():
 		car.state.impact_mps = car.impact
+		car.impact = 0.0       # Stöße zwischen zwei Ticks zählen zum nächsten
 
 
 func _move(car: Car, delta: float) -> void:
@@ -143,6 +164,7 @@ func _strike(car: Car, speed: float, impact: float) -> void:
 	car.dynamics.speed = speed
 	car.dynamics.derailed = car.ride.derailed
 	car.impact = maxf(car.impact, impact)
+	car.damage = minf(1.0, car.damage + maxf(0.0, impact - DAMAGE_FROM_MPS) / DAMAGE_FULL_MPS)
 
 
 ## Zusammenstöße: Trifft ein Fahrzeugende auf ein anderes Fahrzeug, tauschen beide Impuls aus und drücken sich nicht ineinander.
@@ -217,6 +239,14 @@ func _settle(car: Car) -> void:
 	state.doors_open = not d.doors_locked()
 	state.doors_released = d.doors_released
 	state.door_opening = d.door_opening
+	state.doors = d.doors.opening.duplicate()
+	state.doors_closing = d.doors.moving_shut()
+	state.battery_v = d.battery_v
+	state.ready = d.ready
+	state.deadman_warning = d.deadman_warning
+	state.deadman_braking = d.deadman_braking
+	state.faults = d.faults.list
+	state.damage = car.damage
 	state.wheel_slip = d.slipping
 	state.reverser = d.reverser
 	state.stop_brake = d.stop_brake
@@ -225,11 +255,12 @@ func _settle(car: Car) -> void:
 	state.sanding = d.sanding
 	state.travelled_m = d.travelled
 	state.mass_kg = d.mass_kg
-	state.bell = car.command.bell
-	state.indicator_left = car.command.indicator_left or car.command.hazard
-	state.indicator_right = car.command.indicator_right or car.command.hazard
-	state.headlight = car.command.headlight
-	state.wiper = car.command.wiper
+	state.bell = car.command.bell and d.powered and not d.faults.has(&"bell-out")
+	state.indicator_left = (car.command.indicator_left or car.command.hazard) and d.powered and not d.faults.has(&"indicator-out", 0)
+	state.indicator_right = (car.command.indicator_right or car.command.hazard) and d.powered and not d.faults.has(&"indicator-out", 1)
+	state.headlight = car.command.headlight and d.powered
+	state.interior_light = car.command.interior_light and d.powered
+	state.wiper = car.command.wiper and d.powered and not d.faults.has(&"wiper-out")
 	state.pantograph = car.command.pantograph
 	state.tier = car.tier
 
@@ -253,7 +284,7 @@ func save_state() -> Dictionary:
 	var out := {}
 	for handle in _cars:
 		var car := _cars[handle]
-		out[str(handle)] = {"vehicle": car.state.vehicle_id, "course": car.state.course_id, "front_m": car.front_m, "path": car.path.save(), "dynamics": car.dynamics.save(), "ride": car.ride.save()}
+		out[str(handle)] = {"vehicle": car.state.vehicle_id, "course": car.state.course_id, "front_m": car.front_m, "path": car.path.save(), "dynamics": car.dynamics.save(), "ride": car.ride.save(), "damage": car.damage}
 	return {"next": _next, "rail": _rail, "cars": out}
 
 
@@ -271,6 +302,7 @@ func load_state(state_in: Dictionary) -> Error:
 		car.dynamics.restore(saved.dynamics)
 		car.ride.restore(saved.get("ride", {}))
 		car.front_m = saved.front_m
+		car.damage = saved.get("damage", 0.0)
 		car.state.vehicle_id = saved.vehicle
 		car.state.course_id = saved.course
 		cars[key.to_int()] = car

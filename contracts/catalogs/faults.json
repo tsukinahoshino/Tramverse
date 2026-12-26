@@ -1,0 +1,21 @@
+{
+  "format": "tramverse.faults",
+  "format_version": "1.0.0",
+  "note": "Störungen im Schichtdienst. Art, Zeichen und Wirkung sind Spielregel, keine Angabe eines Betriebs oder Herstellers. place: Stelle im Rundgang. bypass: Der Fahrer kann sie unterwegs überbrücken. unfit: Damit fährt kein Wagen aus.",
+  "faults": [
+    {"id": "door-jam", "label": "Tür klemmt", "place": "doors", "sign": "Ein Türblatt läuft ruckelnd und bleibt halb offen stehen.", "effect": "Die Tür schließt nicht, die Türschleife bleibt dunkel.", "bypass": true, "unfit": false},
+    {"id": "door-sensor", "label": "Lichtschranke verschmutzt", "place": "doors", "sign": "Die Tür öffnet beim Schließen immer wieder.", "effect": "Die Tür braucht mehrere Anläufe zum Schließen.", "bypass": true, "unfit": false},
+    {"id": "sand-empty", "label": "Sandkasten leer", "place": "running-gear", "sign": "Unter dem Sandrohr rieselt nichts.", "effect": "Sanden wirkt nicht.", "bypass": false, "unfit": false},
+    {"id": "headlight-out", "label": "Scheinwerfer defekt", "place": "front", "sign": "Ein Scheinwerfer bleibt dunkel.", "effect": "Das Fahrlicht leuchtet nur schwach.", "bypass": false, "unfit": false},
+    {"id": "indicator-out", "label": "Blinker defekt", "place": "front", "sign": "Eine Seite blinkt nicht.", "effect": "Der Blinker dieser Seite bleibt dunkel.", "bypass": false, "unfit": false},
+    {"id": "bell-out", "label": "Klingel stumm", "place": "cab", "sign": "Das Pedal klackt, es klingelt nicht.", "effect": "Die Klingel gibt keinen Ton.", "bypass": false, "unfit": true},
+    {"id": "wiper-out", "label": "Scheibenwischer defekt", "place": "front", "sign": "Das Wischerblatt hängt lose.", "effect": "Der Wischer bewegt sich nicht.", "bypass": false, "unfit": false},
+    {"id": "battery-weak", "label": "Batterie schwach", "place": "cab", "sign": "Die Anzeige steht unter 21 V.", "effect": "Ohne Stromabnehmer ist die Batterie nach kurzer Zeit leer.", "bypass": false, "unfit": false},
+    {"id": "motor-out", "label": "Fahrmotor ausgefallen", "place": "running-gear", "sign": "Am Motor eines Drehgestells riecht es verschmort.", "effect": "Ein Triebdrehgestell zieht und bremst elektrisch nicht mehr.", "bypass": true, "unfit": false},
+    {"id": "brake-weak", "label": "Bremsbeläge verschlissen", "place": "running-gear", "sign": "Die Beläge sind bis an die Marke abgefahren.", "effect": "Die Scheibenbremse wirkt nur noch zum Teil.", "bypass": false, "unfit": true},
+    {"id": "flat-wheel", "label": "Flachstelle am Rad", "place": "running-gear", "sign": "Auf der Lauffläche ist eine blanke Stelle.", "effect": "Das Rad schlägt bei jeder Umdrehung.", "bypass": false, "unfit": false},
+    {"id": "pantograph-worn", "label": "Schleifstück verschlissen", "place": "roof", "sign": "Die Kohle am Stromabnehmer ist ausgebrochen.", "effect": "Der Kontakt zum Fahrdraht setzt aus.", "bypass": false, "unfit": false},
+    {"id": "deadman-out", "label": "Totmann ohne Wirkung", "place": "cab", "sign": "Beim Loslassen fehlt der Warnton.", "effect": "Die Sicherheitsfahrschaltung bremst nicht.", "bypass": false, "unfit": true},
+    {"id": "converter-out", "label": "Umrichter gestört", "place": "cab", "sign": "Die Störlampe leuchtet, der Wagen zieht nicht.", "effect": "Keine Zugkraft. Rücksetzen hilft manchmal.", "bypass": true, "unfit": true}
+  ]
+}

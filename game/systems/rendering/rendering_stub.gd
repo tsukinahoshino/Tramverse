@@ -40,5 +40,13 @@ func set_work(_task: StringName) -> void:
 	pass
 
 
+func show_hall(_place: StringName) -> void:
+	pass
+
+
+func mirror() -> Texture2D:
+	return null
+
+
 func stats() -> Dictionary:
 	return {"frame_ms": 0.0, "triangles": 0, "draw_calls": 0, "texture_bytes": 0}

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Startet die ganze App ohne Fenster und bedient sie: Paket einbinden, Menüseiten, freie Fahrt mit Hebel, Klingel, Weiche,
-## Kamera, Pause und Neustart, dann Fahrplan mit Fahrgästen, Karriere, Betriebshof, Erkundung und Fahrtabschluss.
+## Kamera, Pause und Neustart, dann Fahrplan mit Fahrgästen, Karriere, Abfahrtkontrolle, Erkundung und Fahrtabschluss.
 ##
 ## godot --headless --path game --script res://tests/app_tests.gd [-- <Paket>]
 
@@ -110,7 +110,7 @@ func _run() -> void:
 
 	# Jede Seite öffnet sich, mit Zurück oder Start.
 	for page: Array in [["show_free", "Losfahren"], ["show_timetable", "Dienst beginnen"], ["show_career", "Einweisung"], ["show_historic", "historisches Paket"],
-			["show_depot", "Kontrolle beginnen"], ["show_explore", "Erkunden"], ["show_packages", "Paketverzeichnis"],
+			["show_shift", "Dienst antreten"], ["show_explore", "Erkunden"], ["show_packages", "Paketverzeichnis"],
 			["_show_settings", "Ultra"], ["_show_info", "OpenStreetMap"], ["show_start", "Erkundung"]]:
 		_app.menu.call(page[0])
 		await process_frame

@@ -49,6 +49,18 @@
         "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
       }
     },
+    "operation": {
+      "type": "object",
+      "description": "Ab 1.5.0: Bedienung und Einbauteile, die im Schichtdienst ausfallen können. Fehlt das Feld, gelten die Vorgaben der App.",
+      "required": [ "deadman", "doors", "failures", "meta" ],
+      "additionalProperties": false,
+      "properties": {
+        "deadman": { "enum": [ "lever", "pedal", "button", "unknown" ], "description": "Womit die Sicherheitsfahrschaltung gehalten wird." },
+        "doors": { "enum": [ "request", "central" ], "description": "request: Fahrgäste öffnen freigegebene Türen einzeln. central: Der Fahrer öffnet alle zugleich." },
+        "failures": { "type": "array", "uniqueItems": true, "items": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" }, "description": "Störungen aus contracts/catalogs/faults.json, die zu dieser Bauart passen." },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+      }
+    },
     "bodies": {
       "type": "array", "minItems": 1, "description": "Wagenkästen von vorn nach hinten.",
       "items": { "type": "object", "required": [ "id", "length_m", "mass_share" ], "additionalProperties": false,

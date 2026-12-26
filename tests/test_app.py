@@ -9,10 +9,12 @@ GAME = pathlib.Path(__file__).resolve().parents[1] / "game"
 
 
 @pytest.mark.skipif(not os.environ.get("GODOT"), reason="GODOT nicht gesetzt")
-@pytest.mark.skipif(not (GAME / "packages" / "brandenburg-havel-current").is_dir(), reason="Paket brandenburg-havel-current ist nicht gebaut")
-def test_app_drives_and_pauses():
+@pytest.mark.parametrize("city", ["brandenburg-havel-current", "potsdam-current"])
+def test_app_drives_and_pauses(city):
+    if not (GAME / "packages" / city).is_dir():
+        pytest.skip(f"Paket {city} ist nicht gebaut")
     subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--import"], capture_output=True, text=True, timeout=300)
-    run = subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--script", "res://tests/app_tests.gd"], capture_output=True, text=True, timeout=300)
+    run = subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--script", "res://tests/app_tests.gd", "--", city], capture_output=True, text=True, timeout=300)
     output = run.stdout + run.stderr
     assert run.returncode == 0, output[-3000:]
     assert "ERROR" not in output and "leaked" not in output, output[-3000:]

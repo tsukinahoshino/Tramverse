@@ -59,7 +59,25 @@ func _ready() -> void:
 		menu.show_error("Das Stadtpaket ist unvollständig oder verändert: %s" % systems.packages.verify(chosen.package_id))
 		return
 	menu.licenses = _licenses(chosen.attribution)
+	menu.facts = _facts()
 	_to_start()
+
+
+## Was die Hinweise über dieses Paket sagen dürfen, aus dem Paket selbst gelesen.
+func _facts() -> Dictionary:
+	var first := func(sql: String) -> Variant:
+		var rows := _city.rows(sql)
+		return rows[0].value if not rows.is_empty() else null
+	var lines := PackedStringArray()
+	for row in _city.rows("SELECT DISTINCT l.number FROM line l JOIN pattern p ON p.line_id = l.id JOIN trip t ON t.pattern_id = p.id ORDER BY l.number"):
+		lines.append(row.number)
+	return {
+		"city": JSON.parse_string(first.call("SELECT value FROM package WHERE key = 'city'")).name,
+		"lines": lines,
+		"timetable_by": first.call("SELECT publisher AS value FROM source WHERE kind = 'timetable' ORDER BY id LIMIT 1"),
+		"flat": first.call("SELECT max(height_m) - min(height_m) AS value FROM node") == 0.0,
+		"assumed_buildings": first.call("SELECT count(*) AS value FROM building b JOIN meta m ON m.id = b.meta_id WHERE m.evidence = 'assumed'") > 0,
+	}
 
 
 func _licenses(attribution: Array) -> String:
@@ -185,6 +203,7 @@ func start(next: Dictionary) -> void:
 	while systems.map.update(20000) > 0:
 		await get_tree().process_frame
 	hud = TvHud.new()
+	hud.facts = menu.facts
 	add_child(hud)
 	hud.pause_pressed.connect(pause)
 	hud.view_pressed.connect(next_view)

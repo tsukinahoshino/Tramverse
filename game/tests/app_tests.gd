@@ -2,13 +2,19 @@ extends SceneTree
 ## Startet die ganze App ohne Fenster und bedient sie: Paket einbinden, Menüseiten, freie Fahrt mit Hebel, Klingel, Weiche,
 ## Kamera, Pause und Neustart, dann Fahrplan mit Fahrgästen, Karriere, Betriebshof, Erkundung und Fahrtabschluss.
 ##
-## godot --headless --path game --script res://tests/app_tests.gd
+## godot --headless --path game --script res://tests/app_tests.gd [-- <Paket>]
 
-const COURSE := "frei/pt-ring-uhrzeigersinn"
+## Je Stadtpaket: Kurs der freien Fahrt, Zahl der Fahrwege, erster Betriebstag, Linie der Karriere.
+const CITIES := {
+	"brandenburg-havel-current": ["frei/pt-ring-uhrzeigersinn", 4, "2026-12-13", "6"],
+	"potsdam-current": ["frei/pt-runde", 24, "2027-01-04", "92"],
+}
 
 var _checks := 0
 var _failures := 0
 var _app: Node3D
+var _city := "brandenburg-havel-current"
+var _want: Array
 
 
 func _initialize() -> void:
@@ -79,16 +85,25 @@ func _tap(id: String, finger := 3) -> void:
 
 func _run() -> void:
 	root.size = Vector2i(1600, 720)
+	if not OS.get_cmdline_user_args().is_empty():
+		_city = OS.get_cmdline_user_args()[0]
+	_want = CITIES[_city]
+	var saved := TvSettings.new()
+	saved.load_file()
+	var before_test := saved.package
+	saved.package = _city
+	saved.save_file()
 	_app = load("res://app/main.tscn").instantiate()
 	root.add_child(_app)
 	_check(await _wait(func() -> bool: return _app._city != null and _app.menu.visible and _app.menu.day != "", 30.0), "Paket wird geprüft und eingebunden")
+	_check(_app.menu.package.package_id == _city, "Das gewählte Stadtpaket ist offen")
 	_app.settings.auto_switches = false
 	_app.settings.weather = &"clear"
 	_app.settings.traffic = false
 	_app.settings.passengers = 0
 	_app.settings.daytime = 0
-	_check(_app.systems.timetable.free_courses().size() == 4, "Ring in beiden Richtungen und Linie 6 hin und zurück")
-	_check(_app.menu.days.size() > 0 and _app.menu.day >= "2026-12-13", "Betriebstage der Linie 6 (%s)" % _app.menu.day)
+	_check(_app.systems.timetable.free_courses().size() == _want[1], "Fahrwege der freien Fahrt (%d)" % _app.systems.timetable.free_courses().size())
+	_check(_app.menu.days.size() > 0 and _app.menu.day >= _want[2], "Betriebstage (%s)" % _app.menu.day)
 
 	# Jede Seite öffnet sich, mit Zurück oder Start.
 	for page: Array in [["show_free", "Losfahren"], ["show_timetable", "Dienst beginnen"], ["show_career", "Einweisung"], ["show_historic", "historisches Paket"],
@@ -98,7 +113,7 @@ func _run() -> void:
 		await process_frame
 		_check(_app.menu.visible and _texts(_app.menu).contains(page[1]), "Seite %s zeigt „%s“" % [page[0], page[1]])
 
-	_check(await _start(_app.menu.free_session(COURSE)), "Die Fahrt beginnt, wenn die Kacheln geladen sind")
+	_check(await _start(_app.menu.free_session(_want[0])), "Die Fahrt beginnt, wenn die Kacheln geladen sind")
 	_check(_app.systems.map.is_ready() and _app._world.get_child_count() > 20, "Stadt und Fahrzeug stehen in der Szene")
 	_check(_app.view == &"cab" and _app._cab.is_inside_tree(), "Die Kamera sitzt im Fahrerstand")
 	_check(_state().speed_mps == 0.0 and _app._current.guidance.at_stop, "Das Fahrzeug steht am Halteplatz")
@@ -116,7 +131,7 @@ func _run() -> void:
 
 	# Weiche von Hand: Die nächste Weiche liegt nach dem Fahrweg richtig, also einmal umstellen und zurück.
 	var view: TvSwitchView = _app._current.guidance.switch_ahead
-	_check(view != null and view.sides.size() == 2, "Vor dem Hauptbahnhof liegt eine Weiche voraus")
+	_check(view != null and view.sides.size() == 2, "Voraus liegt eine Weiche")
 	if view and view.settable:
 		var before := view.side
 		var other: StringName = view.sides[0] if view.sides[1] == before else view.sides[1]
@@ -180,6 +195,9 @@ func _run() -> void:
 	await _lights()
 	_app.queue_free()
 	await process_frame
+	saved.load_file()
+	saved.package = before_test
+	saved.save_file()
 	print("%d Prüfungen, %d Fehler" % [_checks, _failures])
 	quit(1 if _failures else 0)
 
@@ -205,7 +223,7 @@ func _lights() -> void:
 	await process_frame
 
 
-## Ein Kurs der Linie 6 mit Fahrgästen und übrigen Bahnen.
+## Ein Kurs nach Fahrplan mit Fahrgästen und übrigen Bahnen.
 func _timetable() -> void:
 	_app.settings.weather = &"clear"
 	_app.settings.traffic = true
@@ -216,12 +234,12 @@ func _timetable() -> void:
 		if candidate.start_s >= 39600:
 			trip = candidate
 			break
-	_check(trip != null, "Am Bezugstag fährt die Linie 6")
+	_check(trip != null, "Am Bezugstag fährt eine Bahn")
 	if trip == null:
 		return
 	_check(await _start(_app.menu.trip_session(trip, _app.menu.day)), "Der Fahrplandienst beginnt")
 	var guidance: TvGuidance = _app._current.guidance
-	_check(guidance.line == "6" and guidance.departure_s == trip.departures[0] and guidance.destination == trip.destination, "Anzeige mit Linie, Ziel und Abfahrtszeit")
+	_check(guidance.line == trip.line and guidance.departure_s == trip.departures[0] and guidance.destination == trip.destination, "Anzeige mit Linie, Ziel und Abfahrtszeit")
 	_check(_app._current.service_second < trip.start_s and guidance.at_stop, "Dienstbeginn vor der Abfahrt am ersten Halt")
 	_tap("tueren-frei")
 	_check(await _wait(func() -> bool: return _app._current.guidance.on_board > 0, 10.0), "Fahrgäste steigen ein")
@@ -237,7 +255,7 @@ func _timetable() -> void:
 func _career_depot_explore() -> void:
 	var career: Dictionary = _app.menu.career_session(TvMenu.CAREER[0])
 	_check(not career.is_empty() and await _start(career), "Erster Karrieredienst beginnt")
-	_check(_app._current.guidance.line == "6" and _app._current.weather == &"clear" and _app._current.vehicles.size() == 1, "Einweisung ohne andere Bahnen")
+	_check(_app._current.guidance.line == _want[3] and _app._current.weather == &"clear" and _app._current.vehicles.size() == 1, "Einweisung ohne andere Bahnen")
 	_app._to_start()
 	await process_frame
 
@@ -253,7 +271,7 @@ func _career_depot_explore() -> void:
 
 	_app.settings.traffic = true
 	_app.settings.passengers = 1
-	# 10:45: laut Fahrplan sind gerade Fahrten der Linie 6 unterwegs.
+	# 10:45: laut Fahrplan sind gerade Bahnen unterwegs.
 	_check(await _start({"mode": &"explore", "course": "", "date": _app.menu.day, "second": 38700}), "Erkundung beginnt")
 	_check(_app._current.player == -1 and _app._cab == null and _app.view == &"free", "Freie Kamera ohne Fahrzeug")
 	_check(await _wait(func() -> bool: return _app._current.vehicles.size() > 0 and not _app._current.agents.is_empty(), 20.0), "Bahnen nach Fahrplan und Straßenverkehr sind unterwegs")

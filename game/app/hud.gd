@@ -23,11 +23,21 @@ var _root := Control.new()
 var _pause := Push.new()
 var _view := Push.new()
 var _notice := Label.new()
+## Siehe TvMenu.facts.
+var facts := {}:
+	set(value):
+		facts = value
+		_write_notice()
 var _toast := Label.new()
 var _clock := Label.new()
 var _toast_until := 0.0
 var _scale := 1.0
 var _mode := &"free"
+
+
+func _write_notice() -> void:
+	_notice.text = "PLATZHALTER: Fahrzeug, %sFahrdraht · Tempo angenommen%s\nMasten, Borde, %sGrün, Fassadenart: frei gesetzt" % [
+		"Gebäude, " if facts.get("assumed_buildings", true) else "", " · Gelände eben" if facts.get("flat", true) else "", "Dächer, " if facts.get("assumed_buildings", true) else ""]
 
 
 func _init() -> void:
@@ -44,7 +54,7 @@ func _init() -> void:
 				pair[2].emit())
 		_root.add_child(push)
 	_root.add_child(status)
-	_notice.text = "PLATZHALTER: Fahrzeug, Gebäude, Fahrdraht · Tempo angenommen · Gelände eben\nMasten, Borde, Dächer, Grün, Fassadenart: frei gesetzt"
+	_write_notice()
 	for label: Label in [_notice, _clock]:
 		label.add_theme_color_override("font_color", Color(1, 1, 1, 0.72))
 		label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))

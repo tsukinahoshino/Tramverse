@@ -12,7 +12,6 @@ signal view_pressed
 
 const PackagePage := preload("res://app/package_page.gd")
 
-const NOTICE := "Prototyp. Gleislage, Weichen und Haltestellen folgen OpenStreetMap, Boden und Grundrisse amtlichen Karten. Fahrzeug, Fahrerstand, Fassaden, Gebäudehöhen, Fahrdraht, Straßenverlauf, Verkehr, Töne, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Höhen fehlen, das Gelände ist eben. Signalstandorte sind nicht belegt, deshalb gibt es keine sichtbaren Signale; die Sicherung läuft unsichtbar mit. Fahrzeiten der Linie 6 (Mo–Fr) aus den Tabellen der VBBr, die Umläufe sind daraus abgeleitet."
 const WEATHER_NAMES := ["Klar", "Wolken", "Regen", "Schnee", "Nebel"]
 const PASSENGER_NAMES := ["Keine", "Normal", "Viele"]
 const QUALITY_NAMES := ["Niedrig", "Mittel", "Hoch", "Ultra"]
@@ -38,6 +37,8 @@ var dusk_s := 16 * 3600
 var package := {}
 var packages: TvPackageApi
 var licenses := ""
+## Angaben aus dem Paket für die Hinweise: city, lines, timetable_by, flat, assumed_buildings.
+var facts := {}
 ## Dienst der Karriere -> bester Punktestand.
 var scores := {}
 var _shade := ColorRect.new()
@@ -46,6 +47,7 @@ var _paused := false
 var _inner := false
 var _free_course := 0
 var _tt_day := ""
+var _tt_line := ""
 var _tt_way := ""
 var _tt_course := ""
 var _tt_trip := &""
@@ -147,8 +149,27 @@ func show_start() -> void:
 		["Karriere", "Dienste mit Punkten", show_career], ["Historisch", "Frühere Netze", show_historic]])
 	var second: VBoxContainer = modes.call([["Betriebshof", "Abfahrtkontrolle am Fahrzeug", show_depot], ["Arbeitswagen", "Noch nicht spielbar", show_works],
 		["Erkundung", "Freie Kamera über der Stadt", show_explore], ["Stadtpakete", "Laden, prüfen, entfernen", show_packages]])
-	var third := _column([TvLook.button("Einstellungen", _show_settings), TvLook.button("Hinweise und Lizenzen", _show_info), _note(NOTICE)])
+	var third := _column([TvLook.button("Einstellungen", _show_settings), TvLook.button("Hinweise und Lizenzen", _show_info), _note(_notice())])
 	_page("Tramverse", package.get("title", ""), [first, second, third])
+
+
+## „Linie 6“ oder „Linien 91, 92 und 96“, leer ohne Fahrplan.
+func _lines() -> String:
+	var lines: Array = Array(facts.get("lines", PackedStringArray()))
+	if lines.size() < 2:
+		return "Linie %s" % lines[0] if lines.size() == 1 else ""
+	return "Linien %s und %s" % [", ".join(lines.slice(0, -1)), lines[-1]]
+
+
+func _notice() -> String:
+	var assumed: bool = facts.get("assumed_buildings", true)
+	var out := "Prototyp. Gleislage, Weichen und Haltestellen folgen OpenStreetMap, %s. " % ("Boden und Grundrisse amtlichen Karten" if assumed else "Gebäude und Luftbild amtlichen Geodaten")
+	out += "Fahrzeug, Fahrerstand, Fassaden, %sFahrdraht, Straßenverlauf, Verkehr, Töne, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. " % ("Gebäudehöhen, " if assumed else "")
+	out += "Höhen fehlen, das Gelände ist eben. " if facts.get("flat", true) else "Das Gelände folgt dem amtlichen Höhenmodell, Brücken sind vereinfacht. "
+	out += "Signalstandorte sind nicht belegt, deshalb gibt es keine sichtbaren Signale; die Sicherung läuft unsichtbar mit."
+	if _lines() != "":
+		out += " Fahrzeiten der %s: %s. Die Umläufe sind daraus abgeleitet, die eingesetzten Fahrzeuge nicht belegt." % [_lines(), facts.timetable_by]
+	return out
 
 
 func _clock(second: int) -> String:
@@ -204,7 +225,7 @@ func trip_session(trip: TvTrip, date: String, mode := &"timetable") -> Dictionar
 ## Leer, wenn am Bezugstag keine passende Fahrt fährt.
 func career_session(level: Dictionary) -> Dictionary:
 	timetable.open_day(day)
-	var trips := timetable.trips()
+	var trips := _main_line(timetable.trips())
 	var ways := _destinations(trips)
 	if ways.is_empty():
 		return {}
@@ -215,6 +236,21 @@ func career_session(level: Dictionary) -> Dictionary:
 			session.merge({"level": level.id, "weather": level.weather, "traffic": level.traffic, "passengers": level.passengers}, true)
 			return session
 	return {}
+
+
+## Fahrten der Linie mit den meisten Fahrten zu ihren zwei häufigsten Zielen. Nachtfahrten und Kurzläufer bleiben weg.
+static func _main_line(trips: Array[TvTrip]) -> Array[TvTrip]:
+	var top := func(names: Array, count: int) -> Array:
+		var often := {}
+		for name: String in names:
+			often[name] = often.get(name, 0) + 1
+		var order := often.keys()
+		order.sort_custom(func(a: String, b: String) -> bool: return often[a] > often[b] or often[a] == often[b] and a < b)
+		return order.slice(0, count)
+	var line: Array = top.call(trips.map(func(t: TvTrip) -> String: return t.line), 1)
+	var of_line := trips.filter(func(t: TvTrip) -> bool: return line.has(t.line))
+	var ways: Array = top.call(of_line.map(func(t: TvTrip) -> String: return t.destination), 2)
+	return of_line.filter(func(t: TvTrip) -> bool: return ways.has(t.destination))
 
 
 static func _destinations(trips: Array[TvTrip]) -> PackedStringArray:
@@ -234,8 +270,14 @@ func show_free() -> void:
 	var group := ButtonGroup.new()
 	_free_course = clampi(_free_course, 0, maxi(courses.size() - 1, 0))
 	timetable.open_day(day)
+	var seen := {}
 	for i in courses.size():
 		var trip := timetable.trip(StringName(courses[i]))
+		# Mehrere Linien können denselben Weg zum selben Ziel haben.
+		var way := "%s>%s" % [trip.platform_ids, trip.destination] if trip else courses[i]
+		if seen.has(way):
+			continue
+		seen[way] = true
 		var made := TvLook.button("%s → %s" % [trip.names[0], trip.destination] if trip and trip.names.size() > 1 else timetable.course_title(courses[i]), func() -> void: _free_course = i)
 		made.toggle_mode = true
 		made.button_group = group
@@ -257,6 +299,14 @@ func show_timetable() -> void:
 	if trips.is_empty():
 		_mode_page("Fahrplan", _date(_tt_day), [[_note("Für diesen Tag enthält das Paket keinen Fahrplan.")]])
 		return
+	var lines := PackedStringArray()
+	for trip in trips:
+		if not lines.has(trip.line):
+			lines.append(trip.line)
+	lines.sort()
+	if not lines.has(_tt_line):
+		_tt_line = lines[0]
+	trips = trips.filter(func(t: TvTrip) -> bool: return t.line == _tt_line)
 	var ways := _destinations(trips)
 	if not ways.has(_tt_way):
 		_tt_way = ways[0]
@@ -302,11 +352,10 @@ func show_timetable() -> void:
 			button.custom_minimum_size = Vector2(56, 48)
 			button.disabled = at + step[1] < 0 or at + step[1] >= days.size()
 			steps.add_child(button)
-	var line := trips[0].line
 	var choice := TvLook.choice(Array(ways).map(func(w: String) -> String: return "→ " + w), ways.find(_tt_way), func(i: int) -> void:
 		_tt_way = ways[i]
 		_tt_trip = &""
-		show_timetable())
+		show_timetable(), 2 if ways.size() > 2 else 0)
 	for button: Button in choice.get_children():
 		button.add_theme_font_size_override("font_size", 16)
 		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -320,6 +369,23 @@ func show_timetable() -> void:
 		_tt_course = courses[i]
 		_tt_trip = &""
 		show_timetable())
+
+	var selection := HBoxContainer.new()
+	if lines.size() > 1:
+		var line_choice := OptionButton.new()
+		for number in lines:
+			line_choice.add_item("Linie %s" % number)
+		line_choice.selected = lines.find(_tt_line)
+		line_choice.custom_minimum_size = Vector2(0, 48)
+		line_choice.item_selected.connect(func(i: int) -> void:
+			_tt_line = lines[i]
+			_tt_way = ""
+			_tt_course = ""
+			_tt_trip = &""
+			show_timetable())
+		selection.add_child(line_choice)
+	course_choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	selection.add_child(course_choice)
 
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -351,9 +417,9 @@ func show_timetable() -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
-	var picker := _column([steps, choice, course_choice, scroll])
+	var picker := _column([steps, choice, selection, scroll])
 	picker.set_meta(OWN_SCROLL, true)
-	_mode_page("Fahrplan – Linie %s" % line, "Zeiten aus den Tabellen der VBBr. Kurse sind daraus abgeleitet, Fahrzeug und Umläufe nicht belegt.",
+	_mode_page("Fahrplan – Linie %s" % _tt_line, "Zeiten: %s. Kurse sind daraus abgeleitet, Fahrzeug und Umläufe nicht belegt." % facts.timetable_by,
 		[picker, stops, _conditions(false, true, true)])
 	if pressed:
 		_reveal(scroll, pressed)
@@ -401,7 +467,8 @@ func show_career() -> void:
 			WEATHER_NAMES[TvSettings.WEATHERS.find(level.weather)], PASSENGER_NAMES[level.passengers], "an" if level.traffic else "aus"]))
 		details.append(TvLook.button("Dienst beginnen", func() -> void: start_pressed.emit(session), true))
 	details.append(_note("Ab %d Punkten ist der nächste Dienst offen. Punkte und Bedingungen sind Spielregeln, keine Dienstvorschrift." % CAREER_PASS))
-	_mode_page("Karriere", "Dienste nach echten Fahrzeiten der Linie 6", [[list], details])
+	var line := "" if session.is_empty() else " der Linie %s" % timetable.trip(session.trip).line
+	_mode_page("Karriere", "Dienste nach echten Fahrzeiten%s" % line, [[list], details])
 
 
 func show_historic() -> void:
@@ -436,7 +503,7 @@ func show_depot() -> void:
 
 func show_works() -> void:
 	_mode_page("Arbeitswagen", "Noch nicht spielbar",
-		[[TvLook.label("Für Schienenschleif-, Turm- und Schneefahrzeuge in Brandenburg an der Havel liegen keine belegten Daten vor.", 19),
+		[[TvLook.label("Für Schienenschleif-, Turm- und Schneefahrzeuge in %s liegen keine belegten Daten vor." % facts.get("city", "dieser Stadt"), 19),
 			_note("Ein erfundener Arbeitswagen würde als Original erscheinen. Er kommt erst, wenn Fahrzeug und Einsatz belegt sind oder ein eigenes, als erfunden gekennzeichnetes Testpaket ihn enthält.")]])
 
 
@@ -538,7 +605,7 @@ func _show_settings() -> void:
 
 func _show_info() -> void:
 	var keys := "Tastatur: W/S Fahrhebel, Rücktaste Gefahrbremse, Leertaste Klingel, X Sand, T/G Türen, R/F Fahrtrichtung, P Feststellbremse, Pfeile Weiche, C Kamera, Esc Pause. Blick: ziehen, zoomen mit zwei Fingern oder Mausrad."
-	_page("Hinweise und Lizenzen", "", [_column([TvLook.label(NOTICE, 18), TvLook.label(keys, 18, TvLook.SOFT), TvLook.button("Zurück", _back, true)]), _column([TvLook.label(licenses, 16, TvLook.SOFT)])])
+	_page("Hinweise und Lizenzen", "", [_column([TvLook.label(_notice(), 18), TvLook.label(keys, 18, TvLook.SOFT), TvLook.button("Zurück", _back, true)]), _column([TvLook.label(licenses, 16, TvLook.SOFT)])])
 	_inner = true
 
 

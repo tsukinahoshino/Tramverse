@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="Tramverse"
-config/version="0.1.0-rc1"
+config/version="0.1.0-rc2"
 config/quit_on_go_back=false
 run/main_scene="res://app/main.tscn"
 config/icon="res://app/symbol/symbol.png"

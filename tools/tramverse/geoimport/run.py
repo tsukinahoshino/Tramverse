@@ -111,7 +111,7 @@ def run(config_path, data_dir, out_dir):
 
     builder = TrackBuilder(extract, projector, config["bbox"], terrain, prov, origin,
                            {"dgm_sources": dgm_sources, "default_speed_kmh": config.get("default_speed_kmh", 30), "gauge_mm": config.get("gauge_mm"),
-                            "infer_directions": config.get("infer_directions", True), "smooth": config.get("smooth_track")}, report)
+                            "infer_directions": config.get("infer_directions", True), "track_to_edge": config.get("track_to_edge", False), "smooth": config.get("smooth_track")}, report)
     track = builder.build()
 
     def found():

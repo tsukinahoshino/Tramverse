@@ -1,7 +1,6 @@
-# VBBr Fahrplantabelle Linie 6, Montag–Freitag, gültig ab 13.12.2026, Richtung Hohenstücken Nord (Ausschnitt Hauptbahnhof bis Hauptstraße)
-# Quelle: https://www.vbbr.de/fahrplan/Haltestellen-Fahrplan-Dateien/Fahrplantabellen/6_mo-fr.pdf, abgerufen 2026-12-25
-# Maschinell aus dem PDF gelesen. Stichprobe 14:00–15:35 (7 Fahrten) durch eine zweite maschinelle Auslesung bestätigt, nicht von Hand geprüft. Keine Gewähr.
-Hauptbahnhof;Geschwister-Scholl-Straße;Sankt-Annen-Straße;Neustädtischer Markt;Hauptstraße
+# Linie 6, Fahrplan vom 12.01.2027, Ausschnitt aus dem GTFS-Datensatz des VBB, CC BY 4.0
+# Ziele laut Datensatz: Hohenstücken Nord (62)
+Brandenburg an der Havel, Hauptbahnhof;Geschwister-Scholl-Str.;Sankt-Annen-Str.;Neustädtischer Markt;Hauptstr.
 04:17;04:18;04:19;04:20;04:22
 05:04;05:05;05:06;05:07;05:09
 05:14;05:15;05:17;05:18;05:20

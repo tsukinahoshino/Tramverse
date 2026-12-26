@@ -101,6 +101,10 @@ def _number(text):
         return None
 
 
+# Kürzere Reste bis zum Kartenrand entfallen.
+EDGE_MIN_M = 2.0
+
+
 class TrackBuilder:
     def __init__(self, extract, projector, bbox, terrain, prov, origin, config, report):
         self.x, self.prov, self.report, self.terrain = extract, prov, report, terrain
@@ -125,11 +129,35 @@ class TrackBuilder:
         w, s, e, n = self.bbox
         return w <= lon <= e and s <= lat <= n
 
+    def _to_edge(self, refs):
+        """Wo ein Weg den Ausschnitt verlässt, endet das Gleis am Rand statt am letzten Punkt davor. Der neue Punkt liegt auf der Geraden."""
+        out = refs[:1]
+        for u, v in zip(refs, refs[1:]):
+            if u in self.world and v in self.world and self.inside(u) != self.inside(v):
+                a, b = (u, v) if self.inside(u) else (v, u)
+                (lon, lat, _), (far_lon, far_lat, _) = self.x.nodes[a], self.x.nodes[b]
+                w, s, e, n = self.bbox
+                share = min([(edge - at) / (to - at) for at, to, low, high in ((lon, far_lon, w, e), (lat, far_lat, s, n))
+                             for edge in (low, high) if to != at and (edge - at) / (to - at) >= 0.0 and not low <= to <= high])
+                share *= 1.0 - 1e-9          # sicher innerhalb
+                near, far = self.world[a], self.world[b]
+                point = (near[0] + share * (far[0] - near[0]), near[1] + share * (far[1] - near[1]))
+                if math.dist(near, point) >= EDGE_MIN_M:
+                    key = min(0, min(k for k in self.x.nodes if isinstance(k, int))) - 1
+                    self.x.nodes[key] = (lon + share * (far_lon - lon), lat + share * (far_lat - lat), {})
+                    self.world[key] = point
+                    self.report.count("Gleise bis zum Kartenrand verlängert")
+                    out.append(key)
+            out.append(v)
+        return out
+
     def graph(self):
         self.xy, self.adj, self.tags_of, self.cut = {}, defaultdict(dict), {}, set()
         for way_id in sorted(self.x.ways):
             refs, tags = self.x.ways[way_id]
             kind = tags.get("railway")
+            if kind == "tram" and self.config.get("track_to_edge"):
+                refs = self._to_edge(refs)
             if kind != "tram":
                 if kind in ("construction", "disused", "abandoned", "proposed", "razed") and "tram" in (tags.get(kind), tags.get(f"{kind}:railway")):
                     self.report.count(f"Wege übersprungen ({kind})")

@@ -1,7 +1,7 @@
 {
  "package": {
-  "title": "Brandenburg an der Havel – Linie 6 und Ring (Prototyp)",
-  "version": "0.2.0"
+  "title": "Brandenburg an der Havel – Linien 1 und 6 (Prototyp)",
+  "version": "0.3.0"
  },
  "city": {
   "slug": "brandenburg-havel",
@@ -14,8 +14,8 @@
   "slug": "current",
   "label": "heute",
   "valid_from": "2026-01-01",
-  "valid_to": "2026-12-31",
-  "reference_date": "2026-12-25",
+  "valid_to": "2027-04-30",
+  "reference_date": "2026-12-28",
   "rulebook_id": "de-bostrab-1987"
  },
  "crs": {
@@ -93,6 +93,7 @@
    ]
   }
  ],
+ "track_to_edge": true,
  "smooth_track": {
   "min_radius_m": 20,
   "tolerance_m": 0.4
@@ -112,10 +113,24 @@
  ],
  "timetable": {
   "source": {
-   "preset": "vbbr-fahrplan",
-   "retrieved_on": "2026-12-25",
-   "reference": "https://www.vbbr.de/fahrplan/Haltestellen-Fahrplan-Dateien/Fahrplantabellen/6_mo-fr.pdf",
-   "source_date": "2026-12-13"
+   "preset": "vbb-gtfs",
+   "retrieved_on": "2026-12-26",
+   "source_date": "2026-12-23"
+  },
+  "stop_names": {
+   "Brandenburg an der Havel, Hauptbahnhof": "Hauptbahnhof",
+   "Blumenstr.": "Blumenstraße",
+   "Große Gartenstr.": "Große Gartenstraße",
+   "Bauhofstr.": "Bauhofstraße",
+   "Jacobstr.": "Jacobstraße",
+   "Steinstr.": "Steinstraße/Kino",
+   "Sankt-Annen-Str.": "Sankt-Annen-Straße",
+   "Geschwister-Scholl-Str.": "Geschwister-Scholl-Straße",
+   "Hauptstr.": "Hauptstraße"
+  },
+  "published": {
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-04-30"
   },
   "service": {
    "id": "mofr",
@@ -129,30 +144,50 @@
     false,
     false
    ],
-   "valid_from": "2026-12-13",
-   "valid_to": "2026-12-31",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-04-30",
    "removed": [
     "2026-12-24",
     "2026-12-25",
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01",
+    "2027-03-26",
+    "2027-03-29"
    ],
-   "note": "Gültig ab 13.12.2026 laut Tabelle. Feiertag 25.12. ausgenommen. Heiligabend und Silvester ausgelassen, weil Abweichungen nicht geprüft sind. Fußnoten der Tabelle wurden nicht ausgewertet."
+   "note": "Alle Tage, an denen der Datensatz im Ausschnitt genau denselben Fahrplan zeigt wie am 12.01.2027. Wochenenden und Feiertage sind ausgelassen."
   },
   "lines": [
+   {
+    "number": "1",
+    "directions": [
+     {
+      "id": "bauhof-hbf",
+      "file": "fahrplan/linie1-bauhof-hbf.csv",
+      "destination": "Hauptbahnhof",
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Brandenburg an der Havel, Hauptbahnhof (59). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "hbf-bauhof",
+      "file": "fahrplan/linie1-hbf-bauhof.csv",
+      "destination": "Anton-Saefkow-Allee",
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Anton-Saefkow-Allee (59). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
    {
     "number": "6",
     "directions": [
      {
-      "id": "hohenstuecken",
-      "file": "fahrplan/linie6-mofr-richtung-hohenstuecken.csv",
+      "id": "hbf-haupt",
+      "file": "fahrplan/linie6-hbf-haupt.csv",
       "destination": "Hohenstücken Nord",
-      "note": "Ausschnitt Hauptbahnhof bis Hauptstraße der Fahrten nach Hohenstücken Nord. Maschinell gelesen, Stichprobe bestätigt, nicht von Hand geprüft."
+      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Hohenstücken Nord (62). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
-      "id": "hauptbahnhof",
-      "file": "fahrplan/linie6-mofr-richtung-hauptbahnhof.csv",
+      "id": "haupt-hbf",
+      "file": "fahrplan/linie6-haupt-hbf.csv",
       "destination": "Hauptbahnhof",
-      "note": "Ausschnitt Hauptstraße bis Hauptbahnhof. Maschinell gelesen, Stichprobe bestätigt, nicht von Hand geprüft."
+      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Brandenburg an der Havel, Hauptbahnhof (62). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      }
     ]
    }

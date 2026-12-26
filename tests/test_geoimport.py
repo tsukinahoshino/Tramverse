@@ -572,3 +572,22 @@ def test_closed_streets_and_uncovered_crossings():
     piece = lambda name, y, kind="car": {"kind": kind, "points": [[50, y, 0], [80, y, 0]], "crossings": [{"crossing_id": name}]}
     left = roads.uncovered([piece("cx-a", 50), piece("cx-b", 4), piece("cx-c", 50), piece("cx-d", 50, "foot")], net)
     assert [s["crossings"][0]["crossing_id"] for s in left] == ["cx-c"]
+
+
+def test_track_reaches_the_map_edge(imported, tmp_path):
+    """Ohne den Schalter endet das Gleis am letzten Punkt vor dem Rand, mit ihm am Rand."""
+    config = json.loads((imported[0] / "config.json").read_text(encoding="utf-8"))
+    lon, lat = fx.TO_WGS.transform(fx.E0 + 20, fx.N0 + 500)
+    config["bbox"][0] = lon                       # zwischen den Punkten bei 0 m und 60 m, der Halt liegt bei 60 m
+    west = {}
+    for reach in (False, True):
+        config["track_to_edge"] = reach
+        path = tmp_path / f"{reach}.json"
+        path.write_text(json.dumps(config), encoding="utf-8")
+        importer.run(path, imported[0] / "data", tmp_path / str(reach))
+        data, _ = contracts.load_source(tmp_path / str(reach))
+        assert errors(data) == []
+        nodes = json.loads((tmp_path / str(reach) / "track.json").read_text(encoding="utf-8"))["nodes"]
+        west[reach] = min(nodes, key=lambda n: n["position"][0])
+    assert west[True]["kind"] == west[False]["kind"] == "boundary"
+    assert west[False]["position"][0] - west[True]["position"][0] == pytest.approx(40.0, abs=0.5)

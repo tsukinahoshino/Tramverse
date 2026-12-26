@@ -1,6 +1,6 @@
-# Prototyp Teil 4 und 5: Brandenburg an der Havel, Linie 6 und Ring
+# Prototyp Teil 4 und 5: Brandenburg an der Havel, Linien 1 und 6 und Ring
 
-Stand 26. Dezember 2026, App 0.1.0-rc1, Vertrag 1.5.0. Fahrbar sind der Ring um den Hauptbahnhof in beide Richtungen, die Linie 6 in beide Richtungen, soweit sie im Kartenausschnitt liegt, und die Abzweige bis zum Kartenrand.
+Stand 26. Dezember 2026, App 0.1.0-rc2, Vertrag 1.5.0. Fahrbar sind der Ring um den Hauptbahnhof in beide Richtungen, die Linien 1 und 6 in beide Richtungen, soweit sie im Kartenausschnitt liegen, und die Abzweige bis zum Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
@@ -18,7 +18,7 @@ Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Sign
 | Modus | Inhalt |
 | --- | --- |
 | Freie Fahrt | Ohne Zeiten. Fahrweg, Tageszeit, Wetter, Verkehr, Fahrgäste und Weichenautomatik sind wählbar. |
-| Fahrplan | Linie 6 Montag bis Freitag nach den Zeiten der VBBr: Fahrt wählen, Halte abfertigen, Fahrgastwechsel, Verspätung, Punkte, Abschlussbericht. |
+| Fahrplan | In Brandenburg die Linien 1 und 6, in Potsdam sieben Linien, nach den offenen Fahrplandaten des VBB: Fahrt wählen, Halte abfertigen, Fahrgastwechsel, Verspätung, Punkte, Abschlussbericht. |
 | Karriere | Fünf Dienste, ab 60 Punkten ist der nächste offen. |
 | Historisch | Es gibt noch kein historisches Paket. Die Seite erklärt, was dafür belegt sein muss. |
 | Schichtdienst | Dienst antreten, zugeteilten Wagen prüfen und aufrüsten, nach Fahrplan fahren, abgelöst werden. Ersetzt den Betriebshof, die Abfahrtkontrolle gibt es dort auch einzeln. Siehe unten. |
@@ -27,7 +27,7 @@ Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Sign
 | Erkundung | Freie Kamera über der Stadt, Bahnen und Straßenverkehr laufen. |
 | Stadtpakete | Pakete laden, prüfen und entfernen. |
 
-Der Fahrplan gilt vom 13. bis 31. Dezember 2026. Außerhalb davon nimmt die App den letzten Betriebstag im Paket. **Die Nutzungsrechte an den Fahrplantabellen der VBBr sind nicht geklärt.** Vor einer Veröffentlichung des Pakets ist die Erlaubnis einzuholen.
+Der Brandenburger Fahrplan gilt montags bis freitags vom 23. Dezember 2026 bis 30. April 2027, ohne Feiertage. An anderen Tagen nimmt die App den letzten Betriebstag davor, sonst den ersten im Paket. Quelle beider Städte ist der GTFS-Datensatz des VBB, CC BY 4.0. Die Linie 1 fährt im Ausschnitt vom Hauptbahnhof über Blumenstraße bis Bauhofstraße und zurück über Neustädtischer Markt.
 
 ## Bedienen
 
@@ -143,7 +143,7 @@ Einen öffentlichen Paketserver gibt es nicht. Je Programmstart wird ein Paket e
 | Geschwindigkeit | – | – | alles: 30 km/h Grundwert, Bögen nach 0,65 m/s² Seitenbeschleunigung, 15 km/h gegen die Spitze |
 | Höhen | – | – | fehlen, das Gelände ist eben |
 | Signale | – | – | in Brandenburg keine sichtbar, die Standorte sind nicht belegt; zwei Ampelanlagen, Weichen und eingleisige Abschnitte arbeiten ohne Mast und erscheinen in der Anzeige als Simulationshilfe. In Potsdam stehen die Signale aus OSM mit dem Hinweis „laut OSM, unbestätigt“ |
-| Fahrplan | Fahrzeiten der Linie 6 (VBBr) | Kurse | Fahrzeug je Kurs, Umläufe, Fahrgastzahlen |
+| Fahrplan | Fahrzeiten der Linien (GTFS-Datensatz des VBB, CC BY 4.0) | Kurse | Fahrzeug je Kurs, Umläufe, Fahrgastzahlen |
 | Straßenverkehr | Lage, Einbahnregeln, Tempo und Brücken der Straßen von der Bundesstraße bis zur Kreisstraße, Querungen mit dem Gleis (OpenStreetMap) | Höhe aus Geländemodell und Brückendecks | Spurlage, Vorfahrt nach Straßenart, Ampelplan der Straßenknoten, Menge und Mischung; kurze Stücke an Querungen von Straßen, die im Export fehlen |
 | 48T | Länge, Breite, Leermasse, Leistung, Sitzplätze, Höchstgeschwindigkeit (Hersteller), Gelenk- und Achsabstände (Wikipedia, ungeprüft) | Überhang, größte Masse, Achslasten | Kennlinien, Laufwiderstand, rotierende Masse, Türlage, Pult, Modell, Töne |
 | Stadt | Luftbild (DOP20) als Boden | Grundrisse aus der ALKIS-Gebäudekarte | Gebäudehöhen, Fassadenart (Putz, Klinker, Platte), Fahrdrahthöhe, Masten, Borde, Wartehäuschen, Bäume |

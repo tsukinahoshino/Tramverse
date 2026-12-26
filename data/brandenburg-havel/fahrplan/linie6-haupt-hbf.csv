@@ -1,7 +1,6 @@
-# VBBr Fahrplantabelle Linie 6, Montag–Freitag, gültig ab 13.12.2026, Richtung Hauptbahnhof (Ausschnitt Hauptstraße bis Hauptbahnhof)
-# Quelle: https://www.vbbr.de/fahrplan/Haltestellen-Fahrplan-Dateien/Fahrplantabellen/6_mo-fr.pdf, abgerufen 2026-12-25
-# Maschinell aus dem PDF gelesen. Stichprobe 14:00–15:35 (7 Fahrten) durch eine zweite maschinelle Auslesung bestätigt, nicht von Hand geprüft. Keine Gewähr.
-Hauptstraße;Neustädtischer Markt;Steinstraße/Kino;Jacobstraße;Große Gartenstraße;Blumenstraße;Hauptbahnhof
+# Linie 6, Fahrplan vom 12.01.2027, Ausschnitt aus dem GTFS-Datensatz des VBB, CC BY 4.0
+# Ziele laut Datensatz: Brandenburg an der Havel, Hauptbahnhof (62)
+Hauptstr.;Neustädtischer Markt;Steinstr.;Jacobstr.;Große Gartenstr.;Blumenstr.;Brandenburg an der Havel, Hauptbahnhof
 04:04;04:06;04:07;04:08;04:09;04:10;04:11
 04:44;04:45;04:46;04:47;04:48;04:49;04:50
 05:03;05:04;05:05;05:06;05:07;05:08;05:09

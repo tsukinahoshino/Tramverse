@@ -1,16 +1,17 @@
-# Importbericht Brandenburg an der Havel – Linie 6 und Ring (Prototyp)
+# Importbericht Brandenburg an der Havel – Linien 1 und 6 (Prototyp)
 
 Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable lässt sich daraus nicht bauen.
 
 ## Zahlen
 
+- Gleise bis zum Kartenrand verlängert: 4
 - Rechtsfahrregel an Wegen mit bekannter Richtung bestätigt: 9 von 9
 - Glättung: größte Verschiebung eines OSM-Punkts m: 0.37
 - Glättung: mittlere Verschiebung m: 0.04
 - Segmente ohne Richtungsangabe: 3
 - Bahnsteige mit Kante aus OSM: 16
 - Segmente: 47
-- Gleislänge m: 6697.8
+- Gleislänge m: 6932.5
 - Weichen: 18
 - Kreuzungen: 73
 - Haltestellen: 10
@@ -29,6 +30,8 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Übergänge mit Ampelsteuerung: 4
 - Fahrweg Ring im Uhrzeigersinn m: 2352
 - Fahrweg Ring gegen den Uhrzeigersinn m: 2373
+- Linie 1 nach Hauptbahnhof m: 2031
+- Linie 1 nach Anton-Saefkow-Allee m: 1008
 - Linie 6 nach Hohenstücken Nord m: 1298
 - Linie 6 nach Hauptbahnhof m: 1575
 
@@ -78,12 +81,14 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - src-334500-5809000: Digitale Orthophotos DOP20 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-25, Lizenz lic-dl-de-by-lgb, SHA-256 31edfc6a72268469…
 - src-gebaeude-city: Gebäudekarte aus ALKIS (WMS-Bild), nachgezeichnet (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-25, Lizenz lic-dl-de-by-lgb, SHA-256 122bcf0073d6cb72…
 - src-gleise-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-25, Lizenz lic-odbl-osm, SHA-256 f396801a7ad1efaf…
-- src-linie6-mofr-richtung-hauptbahnhof: Fahrplantabelle VBBr (Verkehrsbetriebe Brandenburg an der Havel GmbH), abgerufen 2026-12-25, Lizenz lic-vbbr-fahrplan, SHA-256 89b72756d6d6aa78…
-- src-linie6-mofr-richtung-hohenstuecken: Fahrplantabelle VBBr (Verkehrsbetriebe Brandenburg an der Havel GmbH), abgerufen 2026-12-25, Lizenz lic-vbbr-fahrplan, SHA-256 8725830ec46aa63e…
+- src-linie1-bauhof-hbf: Fahrplandaten VBB (GTFS), Auszug (VBB Verkehrsverbund Berlin-Brandenburg GmbH), abgerufen 2026-12-26, Lizenz lic-cc-by-vbb, SHA-256 74a795f5877a026e…
+- src-linie1-hbf-bauhof: Fahrplandaten VBB (GTFS), Auszug (VBB Verkehrsverbund Berlin-Brandenburg GmbH), abgerufen 2026-12-26, Lizenz lic-cc-by-vbb, SHA-256 63674754ed2133c8…
+- src-linie6-haupt-hbf: Fahrplandaten VBB (GTFS), Auszug (VBB Verkehrsverbund Berlin-Brandenburg GmbH), abgerufen 2026-12-26, Lizenz lic-cc-by-vbb, SHA-256 b085735c71964aea…
+- src-linie6-hbf-haupt: Fahrplandaten VBB (GTFS), Auszug (VBB Verkehrsverbund Berlin-Brandenburg GmbH), abgerufen 2026-12-26, Lizenz lic-cc-by-vbb, SHA-256 f58bd5024bd6c189…
 - src-strassen-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 cd1f0158dfbe6b00…
 
 ## Namensnennung für die App
 
+- Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet
 - © GeoBasis-DE/LGB 2026, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)
 - © OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)
-- Fahrzeiten: Verkehrsbetriebe Brandenburg an der Havel GmbH (VBBr), https://www.vbbr.de

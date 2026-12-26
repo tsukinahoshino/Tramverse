@@ -18,6 +18,7 @@ Mit echten Daten gelaufen, dargestellt mit einem Software-Renderer:
 | `osm/gleise.osm.json` | OpenStreetMap über Overpass, Datenstand 25.12.2026; abgeschrieben und an allen 56 Weglängen geprüft (`osm/abschrift/`) | ODbL 1.0 |
 | `osm/strassen.osm.json` | OpenStreetMap über Overpass, Datenstand 26.12.2026, zugeschnitten mit `tools/osm_strassen.py`, siehe „Straßen“ | ODbL 1.0 |
 | `luftbild/*.jpg` | DOP20 der LGB, 20 Kacheln je 250 m | dl-de/by-2-0 |
+| `fahrplan/linie*.csv` | GTFS des VBB, Linien 1 und 6, umgerechnet mit `tools/gtfs_ausschnitt.py` | CC BY 4.0 |
 | `gebaeude/gebaeude.city.json` | aus der ALKIS-Gebäudekarte der LGB nachgezeichnet (`nachzeichnen.py`), Höhen pauschal | dl-de/by-2-0 |
 
 Höhen fehlen noch. Eingaben `dgm` und `buildings` wie unten ergänzen, dann rechnet das Werkzeug Neigungen und ersetzt die Platzhaltergebäude. In Potsdam ist das so gemacht.
@@ -33,7 +34,7 @@ Höhen fehlen noch. Eingaben `dgm` und `buildings` wie unten ergänzen, dann rec
 | `luftbild/*.jpg` | DOP20 der LGB, 30 Kacheln je 250 m | dl-de/by-2-0 |
 | `gelaende/dgm1-ausschnitt.zip` | DGM1 der LGB | dl-de/by-2-0 |
 | `gebaeude/lod2_*-ausschnitt.zip` | LoD2-Gebäude der LGB | dl-de/by-2-0 |
-| `fahrplan/linie*.csv` | GTFS des VBB, umgerechnet mit `fahrplan/aus_gtfs.py` | CC BY 4.0 |
+| `fahrplan/linie*.csv` | GTFS des VBB, umgerechnet mit `tools/gtfs_ausschnitt.py` | CC BY 4.0 |
 
 `data/potsdam/zuschneiden.py` schneidet die amtlichen Kacheln auf das Rechteck 367500–368750 Ost, 5806000–5807500 Nord zu. Die Rohdaten liegen nicht im Repository.
 
@@ -70,6 +71,7 @@ Nach jedem Lauf `review/vorschau.png` und `review/import-report.md` ansehen.
 | Feld | Wirkung |
 |---|---|
 | `smooth_track` | glättet die OSM-Punkte: `min_radius_m`, `tolerance_m`. Ohne Angabe gehen die Bögen genau durch jeden Punkt |
+| `track_to_edge` | Gleise laufen bis zum Kartenrand statt bis zum letzten OSM-Punkt davor (Vorgabe: nein). Nötig, wenn kurz vor dem Rand ein Halt liegt und dahinter sonst kein Zug passt |
 | `infer_directions` | Fahrtrichtung aus der Lage zum Gegengleis, wo OSM keine nennt (Vorgabe: ja) |
 | `routes` | benannte Prüffahrwege über Haltestellen, `via` in Fahrtreihenfolge |
 | `vehicles` | Ordner unter `vehicles-src/`, die ins Paket kommen |

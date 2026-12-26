@@ -186,25 +186,25 @@
       "id": "hbf-nord",
       "file": "fahrplan/linie91-hbf-nord.csv",
       "destination": "Platz der Einheit/Nord",
-      "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Platz der Einheit/Nord (2). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Platz der Einheit/Nord (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "hbf-west",
       "file": "fahrplan/linie91-hbf-west.csv",
       "destination": "Pirschheide Bhf",
-      "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Pirschheide Bhf (63). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Pirschheide Bhf (63). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "nord-hbf",
       "file": "fahrplan/linie91-nord-hbf.csv",
       "destination": "Rehbrücke Bhf",
-      "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Rehbrücke Bhf (2). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Rehbrücke Bhf (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "west-hbf",
       "file": "fahrplan/linie91-west-hbf.csv",
       "destination": "Rehbrücke Bhf",
-      "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Rehbrücke Bhf (61), Bisamkiez (3). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Rehbrücke Bhf (61), Bisamkiez (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      }
     ]
    },
@@ -215,19 +215,19 @@
       "id": "hbf-west",
       "file": "fahrplan/linie92-hbf-west.csv",
       "destination": "Kirschallee",
-      "note": "Ausschnitt der Fahrten von Linie 92, Ziele laut Datensatz: Kirschallee (101). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 92, Ziele laut Datensatz: Kirschallee (101). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "west-engels",
       "file": "fahrplan/linie92-west-engels.csv",
       "destination": "Hauptbahnhof/Friedrich-Engels-Str.",
-      "note": "Ausschnitt der Fahrten von Linie 92, Ziele laut Datensatz: Hauptbahnhof/Friedrich-Engels-Str. (50). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 92, Ziele laut Datensatz: Hauptbahnhof/Friedrich-Engels-Str. (50). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "west-hbf",
       "file": "fahrplan/linie92-west-hbf.csv",
       "destination": "Bisamkiez",
-      "note": "Ausschnitt der Fahrten von Linie 92, Ziele laut Datensatz: Bisamkiez (31), Gaußstr. (19), Marie-Juchacz-Str. (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 92, Ziele laut Datensatz: Bisamkiez (31), Gaußstr. (19), Marie-Juchacz-Str. (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      }
     ]
    },
@@ -238,25 +238,25 @@
       "id": "forum-hbf",
       "file": "fahrplan/linie93-forum-hbf.csv",
       "destination": "Rehbrücke Bhf",
-      "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Rehbrücke Bhf (48), Bisamkiez (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Rehbrücke Bhf (48), Bisamkiez (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "hbf-forum",
       "file": "fahrplan/linie93-hbf-forum.csv",
       "destination": "Glienicker Brücke",
-      "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Glienicker Brücke (49). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Glienicker Brücke (49). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "hbf-nord",
       "file": "fahrplan/linie93-hbf-nord.csv",
       "destination": "Platz der Einheit/Nord",
-      "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Platz der Einheit/Nord (2). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Platz der Einheit/Nord (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "nord-hbf",
       "file": "fahrplan/linie93-nord-hbf.csv",
       "destination": "Rehbrücke Bhf",
-      "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Rehbrücke Bhf (2). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Rehbrücke Bhf (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      }
     ]
    },
@@ -267,13 +267,13 @@
       "id": "forum-west",
       "file": "fahrplan/linie94-forum-west.csv",
       "destination": "Schloss Charlottenhof",
-      "note": "Ausschnitt der Fahrten von Linie 94, Ziele laut Datensatz: Schloss Charlottenhof (26), Pirschheide Bhf (18). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 94, Ziele laut Datensatz: Schloss Charlottenhof (26), Pirschheide Bhf (18). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "west-forum",
       "file": "fahrplan/linie94-west-forum.csv",
       "destination": "Fontanestr.",
-      "note": "Ausschnitt der Fahrten von Linie 94, Ziele laut Datensatz: Fontanestr. (43). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 94, Ziele laut Datensatz: Fontanestr. (43). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      }
     ]
    },
@@ -284,25 +284,25 @@
       "id": "hbf-nord",
       "file": "fahrplan/linie96-hbf-nord.csv",
       "destination": "Platz der Einheit/Nord",
-      "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Platz der Einheit/Nord (3). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Platz der Einheit/Nord (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "hbf-west",
       "file": "fahrplan/linie96-hbf-west.csv",
       "destination": "Campus Jungfernsee",
-      "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Campus Jungfernsee (106). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Campus Jungfernsee (106). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "nord-hbf",
       "file": "fahrplan/linie96-nord-hbf.csv",
       "destination": "Bisamkiez",
-      "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Bisamkiez (2), Marie-Juchacz-Str. (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Bisamkiez (2), Marie-Juchacz-Str. (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "west-hbf",
       "file": "fahrplan/linie96-west-hbf.csv",
       "destination": "Marie-Juchacz-Str.",
-      "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Marie-Juchacz-Str. (105), Bisamkiez (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Marie-Juchacz-Str. (105), Bisamkiez (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      }
     ]
    },
@@ -313,13 +313,13 @@
       "id": "hbf-nord",
       "file": "fahrplan/linie98-hbf-nord.csv",
       "destination": "Platz der Einheit/Nord",
-      "note": "Ausschnitt der Fahrten von Linie 98, Ziele laut Datensatz: Platz der Einheit/Nord (3). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 98, Ziele laut Datensatz: Platz der Einheit/Nord (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "nord-hbf",
       "file": "fahrplan/linie98-nord-hbf.csv",
       "destination": "Rehbrücke Bhf",
-      "note": "Ausschnitt der Fahrten von Linie 98, Ziele laut Datensatz: Rehbrücke Bhf (2), Bisamkiez (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 98, Ziele laut Datensatz: Rehbrücke Bhf (2), Bisamkiez (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      }
     ]
    },
@@ -330,25 +330,25 @@
       "id": "forum-engels",
       "file": "fahrplan/linie99-forum-engels.csv",
       "destination": "Hauptbahnhof/Friedrich-Engels-Str.",
-      "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Hauptbahnhof/Friedrich-Engels-Str. (10). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Hauptbahnhof/Friedrich-Engels-Str. (10). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "forum-hbf",
       "file": "fahrplan/linie99-forum-hbf.csv",
       "destination": "Bisamkiez",
-      "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Bisamkiez (5). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Bisamkiez (5). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "hbf-forum",
       "file": "fahrplan/linie99-hbf-forum.csv",
       "destination": "Fontanestr.",
-      "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Fontanestr. (16). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Fontanestr. (16). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
       "id": "nord-forum",
       "file": "fahrplan/linie99-nord-forum.csv",
       "destination": "Fontanestr.",
-      "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Fontanestr. (38). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+      "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Fontanestr. (38). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      }
     ]
    }

@@ -4,6 +4,16 @@
  "package_id": "brandenburg-havel-current",
  "licenses": [
   {
+   "id": "lic-cc-by-vbb",
+   "spdx": "CC-BY-4.0",
+   "name": "Creative Commons Namensnennung 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet"
+  },
+  {
    "id": "lic-dl-de-by-lgb",
    "spdx": "DL-DE-BY-2.0",
    "name": "Datenlizenz Deutschland Namensnennung 2.0",
@@ -22,16 +32,6 @@
    "redistribution": "allowed",
    "commercial_use": "allowed",
    "attribution": "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
-  },
-  {
-   "id": "lic-vbbr-fahrplan",
-   "spdx": null,
-   "name": "Fahrplantabellen VBBr, Nutzungsrechte nicht geklärt",
-   "url": null,
-   "share_alike": false,
-   "redistribution": "unclear",
-   "commercial_use": "unclear",
-   "attribution": "Fahrzeiten: Verkehrsbetriebe Brandenburg an der Havel GmbH (VBBr), https://www.vbbr.de"
   }
  ],
  "sources": [
@@ -388,30 +388,56 @@
    "note": "Datei gleise.osm.json"
   },
   {
-   "id": "src-linie6-mofr-richtung-hauptbahnhof",
+   "id": "src-linie1-bauhof-hbf",
    "kind": "timetable",
-   "title": "Fahrplantabelle VBBr",
-   "publisher": "Verkehrsbetriebe Brandenburg an der Havel GmbH",
-   "reference": "https://www.vbbr.de/fahrplan/Haltestellen-Fahrplan-Dateien/Fahrplantabellen/6_mo-fr.pdf",
-   "license_id": "lic-vbbr-fahrplan",
-   "source_date": "2026-12-13",
-   "retrieved_on": "2026-12-25",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
    "crs": null,
-   "file_sha256": "89b72756d6d6aa78d80abdda68dd39887257f62b17fdab7a4be5922f12de6dc6",
-   "note": "Datei linie6-mofr-richtung-hauptbahnhof.csv"
+   "file_sha256": "74a795f5877a026e61177c6a5084207830892cad83b1366005da0a7f4f9c6b95",
+   "note": "Datei linie1-bauhof-hbf.csv"
   },
   {
-   "id": "src-linie6-mofr-richtung-hohenstuecken",
+   "id": "src-linie1-hbf-bauhof",
    "kind": "timetable",
-   "title": "Fahrplantabelle VBBr",
-   "publisher": "Verkehrsbetriebe Brandenburg an der Havel GmbH",
-   "reference": "https://www.vbbr.de/fahrplan/Haltestellen-Fahrplan-Dateien/Fahrplantabellen/6_mo-fr.pdf",
-   "license_id": "lic-vbbr-fahrplan",
-   "source_date": "2026-12-13",
-   "retrieved_on": "2026-12-25",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
    "crs": null,
-   "file_sha256": "8725830ec46aa63e1d2c37ce32734fbba98a9f052c2890df94bd04ac84de404c",
-   "note": "Datei linie6-mofr-richtung-hohenstuecken.csv"
+   "file_sha256": "63674754ed2133c89a513c9626bace3a94d02fd77b24a160e1210a37c604e08e",
+   "note": "Datei linie1-hbf-bauhof.csv"
+  },
+  {
+   "id": "src-linie6-haupt-hbf",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "b085735c71964aeadc291396e1669aa6d1bb21e015dd9198923faa2adf39f24f",
+   "note": "Datei linie6-haupt-hbf.csv"
+  },
+  {
+   "id": "src-linie6-hbf-haupt",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "f58bd5024bd6c189490094c37bf0f508297531b189b21c9f7c8dfa7d8168586f",
+   "note": "Datei linie6-hbf-haupt.csv"
   },
   {
    "id": "src-strassen-osm",
@@ -473,42 +499,70 @@
   {
    "id": "mt-betriebstage",
    "source_ids": [
-    "src-linie6-mofr-richtung-hauptbahnhof",
-    "src-linie6-mofr-richtung-hohenstuecken"
+    "src-linie1-bauhof-hbf",
+    "src-linie1-hbf-bauhof",
+    "src-linie6-haupt-hbf",
+    "src-linie6-hbf-haupt"
    ],
    "evidence": "single_source",
-   "captured_on": "2026-12-25",
+   "captured_on": "2026-12-26",
    "valid_from": null,
    "valid_to": null,
    "quality": 3,
    "workflow": "raw",
-   "note": "Gültig ab 13.12.2026 laut Tabelle. Feiertag 25.12. ausgenommen. Heiligabend und Silvester ausgelassen, weil Abweichungen nicht geprüft sind. Fußnoten der Tabelle wurden nicht ausgewertet."
+   "note": "Alle Tage, an denen der Datensatz im Ausschnitt genau denselben Fahrplan zeigt wie am 12.01.2027. Wochenenden und Feiertage sind ausgelassen."
   },
   {
-   "id": "mt-fahrplan-6-hauptbahnhof",
+   "id": "mt-fahrplan-1-bauhof-hbf",
    "source_ids": [
-    "src-linie6-mofr-richtung-hauptbahnhof"
+    "src-linie1-bauhof-hbf"
    ],
    "evidence": "single_source",
-   "captured_on": "2026-12-25",
-   "valid_from": "2026-12-13",
-   "valid_to": "2026-12-31",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-04-30",
    "quality": 3,
    "workflow": "raw",
-   "note": "Ausschnitt Hauptstraße bis Hauptbahnhof. Maschinell gelesen, Stichprobe bestätigt, nicht von Hand geprüft."
+   "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Brandenburg an der Havel, Hauptbahnhof (59). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
   },
   {
-   "id": "mt-fahrplan-6-hohenstuecken",
+   "id": "mt-fahrplan-1-hbf-bauhof",
    "source_ids": [
-    "src-linie6-mofr-richtung-hohenstuecken"
+    "src-linie1-hbf-bauhof"
    ],
    "evidence": "single_source",
-   "captured_on": "2026-12-25",
-   "valid_from": "2026-12-13",
-   "valid_to": "2026-12-31",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-04-30",
    "quality": 3,
    "workflow": "raw",
-   "note": "Ausschnitt Hauptbahnhof bis Hauptstraße der Fahrten nach Hohenstücken Nord. Maschinell gelesen, Stichprobe bestätigt, nicht von Hand geprüft."
+   "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Anton-Saefkow-Allee (59). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-6-haupt-hbf",
+   "source_ids": [
+    "src-linie6-haupt-hbf"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-04-30",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Brandenburg an der Havel, Hauptbahnhof (62). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-6-hbf-haupt",
+   "source_ids": [
+    "src-linie6-hbf-haupt"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-04-30",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Hohenstücken Nord (62). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
   },
   {
    "id": "mt-gebaeude-gebaeude-city",
@@ -561,13 +615,27 @@
    "note": "Wie gleis-osm. Die Fahrtrichtung steht nicht in OSM, sie ist aus der Lage zum Gegengleis abgeleitet (Rechtsverkehr)."
   },
   {
-   "id": "mt-linie-6",
+   "id": "mt-linie-1",
    "source_ids": [
-    "src-linie6-mofr-richtung-hauptbahnhof",
-    "src-linie6-mofr-richtung-hohenstuecken"
+    "src-linie1-bauhof-hbf",
+    "src-linie1-hbf-bauhof"
    ],
    "evidence": "single_source",
-   "captured_on": "2026-12-25",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 1 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-6",
+   "source_ids": [
+    "src-linie6-haupt-hbf",
+    "src-linie6-hbf-haupt"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
    "valid_from": null,
    "valid_to": null,
    "quality": 3,
@@ -692,8 +760,10 @@
   {
    "id": "mt-umlaeufe",
    "source_ids": [
-    "src-linie6-mofr-richtung-hauptbahnhof",
-    "src-linie6-mofr-richtung-hohenstuecken"
+    "src-linie1-bauhof-hbf",
+    "src-linie1-hbf-bauhof",
+    "src-linie6-haupt-hbf",
+    "src-linie6-hbf-haupt"
    ],
    "evidence": "assumed",
    "captured_on": null,

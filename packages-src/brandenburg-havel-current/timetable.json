@@ -34,13 +34,16 @@
     false,
     false
    ],
-   "valid_from": "2026-12-13",
-   "valid_to": "2026-12-31",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-04-30",
    "added": [],
    "removed": [
     "2026-12-24",
     "2026-12-25",
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01",
+    "2027-03-26",
+    "2027-03-29"
    ],
    "meta": "mt-betriebstage"
   }
@@ -50,6 +53,11 @@
    "id": "ln-import",
    "number": "IMPORT",
    "meta": "mt-prueffahrweg"
+  },
+  {
+   "id": "ln-1",
+   "number": "1",
+   "meta": "mt-linie-1"
   },
   {
    "id": "ln-6",
@@ -229,7 +237,118 @@
    "meta": "mt-prueffahrweg"
   },
   {
-   "id": "pt-6-hohenstuecken",
+   "id": "pt-1-bauhof-hbf",
+   "line_id": "ln-1",
+   "destination": "Hauptbahnhof",
+   "platform_ids": [
+    "pf-bauhofstrasse",
+    "pf-jacobstrasse-2",
+    "pf-steinstrasse-kino-2",
+    "pf-neustaedtischer-markt-3",
+    "pf-sankt-annen-strasse-2",
+    "pf-geschwister-scholl-strasse",
+    "pf-hauptbahnhof-2"
+   ],
+   "route": [
+    {
+     "segment_id": "sg-p66-o7875139943",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o469414818-o8931269660",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828486230-o6049566993",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828485602-o4828485601",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828485601-o4828485548",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828485604-o4828485605",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828485605-o7303974799",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828486228-o7289726907",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4546728419-o8712276027",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4829017437-o3094839539",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4829017455-o4829017454",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4829017454-o6354668557",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o6354668557-o4829017467",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1507777859-o1025421478",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1025421478-o12610053095",
+     "travel": "forward"
+    }
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "pt-1-hbf-bauhof",
+   "line_id": "ln-1",
+   "destination": "Anton-Saefkow-Allee",
+   "platform_ids": [
+    "pf-hauptbahnhof-2",
+    "pf-blumenstrasse",
+    "pf-grosse-gartenstrasse",
+    "pf-bauhofstrasse-2"
+   ],
+   "route": [
+    {
+     "segment_id": "sg-o1025421478-o12610053095",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1507770541-o12556134700",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4829017451-o12610053120",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o469414821-o12610053059",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o4828486222-o10833769540",
+     "travel": "forward"
+    }
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "pt-6-hbf-haupt",
    "line_id": "ln-6",
    "destination": "Hohenstücken Nord",
    "platform_ids": [
@@ -281,10 +400,10 @@
      "travel": "forward"
     }
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "pt-6-hauptbahnhof",
+   "id": "pt-6-haupt-hbf",
    "line_id": "ln-6",
    "destination": "Hauptbahnhof",
    "platform_ids": [
@@ -298,7 +417,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o435223545-o30653247",
+     "segment_id": "sg-p65-o435223545",
      "travel": "forward"
     },
     {
@@ -338,13 +457,3553 @@
      "travel": "forward"
     }
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   }
  ],
  "trips": [
   {
-   "id": "tr-6-hohenstuecken-0417",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-1-bauhof-hbf-0502",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     18120,
+     18120
+    ],
+    [
+     18240,
+     18240
+    ],
+    [
+     18300,
+     18300
+    ],
+    [
+     18360,
+     18360
+    ],
+    [
+     18480,
+     18480
+    ],
+    [
+     18540,
+     18540
+    ],
+    [
+     18600,
+     18600
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0527",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     19620,
+     19620
+    ],
+    [
+     19740,
+     19740
+    ],
+    [
+     19800,
+     19800
+    ],
+    [
+     19860,
+     19860
+    ],
+    [
+     19980,
+     19980
+    ],
+    [
+     20040,
+     20040
+    ],
+    [
+     20100,
+     20100
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0602",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     21720,
+     21720
+    ],
+    [
+     21840,
+     21840
+    ],
+    [
+     21900,
+     21900
+    ],
+    [
+     21960,
+     21960
+    ],
+    [
+     22080,
+     22080
+    ],
+    [
+     22140,
+     22140
+    ],
+    [
+     22200,
+     22200
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0615",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     22500,
+     22500
+    ],
+    [
+     22620,
+     22620
+    ],
+    [
+     22680,
+     22680
+    ],
+    [
+     22740,
+     22740
+    ],
+    [
+     22860,
+     22860
+    ],
+    [
+     22920,
+     22920
+    ],
+    [
+     22980,
+     22980
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0627",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     23220,
+     23220
+    ],
+    [
+     23340,
+     23340
+    ],
+    [
+     23400,
+     23400
+    ],
+    [
+     23460,
+     23460
+    ],
+    [
+     23580,
+     23580
+    ],
+    [
+     23640,
+     23640
+    ],
+    [
+     23700,
+     23700
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0643",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     24180,
+     24180
+    ],
+    [
+     24300,
+     24300
+    ],
+    [
+     24360,
+     24360
+    ],
+    [
+     24420,
+     24420
+    ],
+    [
+     24540,
+     24540
+    ],
+    [
+     24660,
+     24660
+    ],
+    [
+     24720,
+     24720
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0703",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     25380,
+     25380
+    ],
+    [
+     25500,
+     25500
+    ],
+    [
+     25560,
+     25560
+    ],
+    [
+     25620,
+     25620
+    ],
+    [
+     25740,
+     25740
+    ],
+    [
+     25800,
+     25800
+    ],
+    [
+     25860,
+     25860
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0715",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     26100,
+     26100
+    ],
+    [
+     26220,
+     26220
+    ],
+    [
+     26280,
+     26280
+    ],
+    [
+     26340,
+     26340
+    ],
+    [
+     26460,
+     26460
+    ],
+    [
+     26520,
+     26520
+    ],
+    [
+     26580,
+     26580
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0727",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     26820,
+     26820
+    ],
+    [
+     26940,
+     26940
+    ],
+    [
+     27000,
+     27000
+    ],
+    [
+     27060,
+     27060
+    ],
+    [
+     27180,
+     27180
+    ],
+    [
+     27240,
+     27240
+    ],
+    [
+     27300,
+     27300
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0743",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     27780,
+     27780
+    ],
+    [
+     27900,
+     27900
+    ],
+    [
+     27960,
+     27960
+    ],
+    [
+     28020,
+     28020
+    ],
+    [
+     28140,
+     28140
+    ],
+    [
+     28260,
+     28260
+    ],
+    [
+     28320,
+     28320
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0802",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     28920,
+     28920
+    ],
+    [
+     29040,
+     29040
+    ],
+    [
+     29100,
+     29100
+    ],
+    [
+     29160,
+     29160
+    ],
+    [
+     29280,
+     29280
+    ],
+    [
+     29340,
+     29340
+    ],
+    [
+     29400,
+     29400
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0815",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     29700,
+     29700
+    ],
+    [
+     29820,
+     29820
+    ],
+    [
+     29880,
+     29880
+    ],
+    [
+     29940,
+     29940
+    ],
+    [
+     30060,
+     30060
+    ],
+    [
+     30120,
+     30120
+    ],
+    [
+     30180,
+     30180
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0827",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     30420,
+     30420
+    ],
+    [
+     30540,
+     30540
+    ],
+    [
+     30600,
+     30600
+    ],
+    [
+     30660,
+     30660
+    ],
+    [
+     30780,
+     30780
+    ],
+    [
+     30840,
+     30840
+    ],
+    [
+     30900,
+     30900
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0843",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     31380,
+     31380
+    ],
+    [
+     31500,
+     31500
+    ],
+    [
+     31560,
+     31560
+    ],
+    [
+     31620,
+     31620
+    ],
+    [
+     31740,
+     31740
+    ],
+    [
+     31860,
+     31860
+    ],
+    [
+     31920,
+     31920
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0902",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     32520,
+     32520
+    ],
+    [
+     32640,
+     32640
+    ],
+    [
+     32700,
+     32700
+    ],
+    [
+     32760,
+     32760
+    ],
+    [
+     32880,
+     32880
+    ],
+    [
+     32940,
+     32940
+    ],
+    [
+     33000,
+     33000
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0915",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     33300,
+     33300
+    ],
+    [
+     33420,
+     33420
+    ],
+    [
+     33480,
+     33480
+    ],
+    [
+     33540,
+     33540
+    ],
+    [
+     33660,
+     33660
+    ],
+    [
+     33720,
+     33720
+    ],
+    [
+     33780,
+     33780
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0927",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     34020,
+     34020
+    ],
+    [
+     34140,
+     34140
+    ],
+    [
+     34200,
+     34200
+    ],
+    [
+     34260,
+     34260
+    ],
+    [
+     34380,
+     34380
+    ],
+    [
+     34440,
+     34440
+    ],
+    [
+     34500,
+     34500
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-0943",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     34980,
+     34980
+    ],
+    [
+     35100,
+     35100
+    ],
+    [
+     35160,
+     35160
+    ],
+    [
+     35220,
+     35220
+    ],
+    [
+     35340,
+     35340
+    ],
+    [
+     35460,
+     35460
+    ],
+    [
+     35520,
+     35520
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1002",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     36120,
+     36120
+    ],
+    [
+     36240,
+     36240
+    ],
+    [
+     36300,
+     36300
+    ],
+    [
+     36360,
+     36360
+    ],
+    [
+     36480,
+     36480
+    ],
+    [
+     36540,
+     36540
+    ],
+    [
+     36600,
+     36600
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1015",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     36900,
+     36900
+    ],
+    [
+     37020,
+     37020
+    ],
+    [
+     37080,
+     37080
+    ],
+    [
+     37140,
+     37140
+    ],
+    [
+     37260,
+     37260
+    ],
+    [
+     37320,
+     37320
+    ],
+    [
+     37380,
+     37380
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1027",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     37620,
+     37620
+    ],
+    [
+     37740,
+     37740
+    ],
+    [
+     37800,
+     37800
+    ],
+    [
+     37860,
+     37860
+    ],
+    [
+     37980,
+     37980
+    ],
+    [
+     38040,
+     38040
+    ],
+    [
+     38100,
+     38100
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1043",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     38580,
+     38580
+    ],
+    [
+     38700,
+     38700
+    ],
+    [
+     38760,
+     38760
+    ],
+    [
+     38820,
+     38820
+    ],
+    [
+     38940,
+     38940
+    ],
+    [
+     39060,
+     39060
+    ],
+    [
+     39120,
+     39120
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1102",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     39720,
+     39720
+    ],
+    [
+     39840,
+     39840
+    ],
+    [
+     39900,
+     39900
+    ],
+    [
+     39960,
+     39960
+    ],
+    [
+     40080,
+     40080
+    ],
+    [
+     40140,
+     40140
+    ],
+    [
+     40200,
+     40200
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1115",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     40500,
+     40500
+    ],
+    [
+     40620,
+     40620
+    ],
+    [
+     40680,
+     40680
+    ],
+    [
+     40740,
+     40740
+    ],
+    [
+     40860,
+     40860
+    ],
+    [
+     40920,
+     40920
+    ],
+    [
+     40980,
+     40980
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1127",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     41220,
+     41220
+    ],
+    [
+     41340,
+     41340
+    ],
+    [
+     41400,
+     41400
+    ],
+    [
+     41460,
+     41460
+    ],
+    [
+     41580,
+     41580
+    ],
+    [
+     41640,
+     41640
+    ],
+    [
+     41700,
+     41700
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1143",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     42180,
+     42180
+    ],
+    [
+     42300,
+     42300
+    ],
+    [
+     42360,
+     42360
+    ],
+    [
+     42420,
+     42420
+    ],
+    [
+     42540,
+     42540
+    ],
+    [
+     42660,
+     42660
+    ],
+    [
+     42720,
+     42720
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1202",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     43320,
+     43320
+    ],
+    [
+     43440,
+     43440
+    ],
+    [
+     43500,
+     43500
+    ],
+    [
+     43560,
+     43560
+    ],
+    [
+     43680,
+     43680
+    ],
+    [
+     43740,
+     43740
+    ],
+    [
+     43800,
+     43800
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1215",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     44100,
+     44100
+    ],
+    [
+     44220,
+     44220
+    ],
+    [
+     44280,
+     44280
+    ],
+    [
+     44340,
+     44340
+    ],
+    [
+     44460,
+     44460
+    ],
+    [
+     44520,
+     44520
+    ],
+    [
+     44580,
+     44580
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1227",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     44820,
+     44820
+    ],
+    [
+     44940,
+     44940
+    ],
+    [
+     45000,
+     45000
+    ],
+    [
+     45060,
+     45060
+    ],
+    [
+     45180,
+     45180
+    ],
+    [
+     45240,
+     45240
+    ],
+    [
+     45300,
+     45300
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1243",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     45780,
+     45780
+    ],
+    [
+     45900,
+     45900
+    ],
+    [
+     45960,
+     45960
+    ],
+    [
+     46020,
+     46020
+    ],
+    [
+     46140,
+     46140
+    ],
+    [
+     46260,
+     46260
+    ],
+    [
+     46320,
+     46320
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1302",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     46920,
+     46920
+    ],
+    [
+     47040,
+     47040
+    ],
+    [
+     47100,
+     47100
+    ],
+    [
+     47160,
+     47160
+    ],
+    [
+     47280,
+     47280
+    ],
+    [
+     47340,
+     47340
+    ],
+    [
+     47400,
+     47400
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1315",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     47700,
+     47700
+    ],
+    [
+     47820,
+     47820
+    ],
+    [
+     47880,
+     47880
+    ],
+    [
+     47940,
+     47940
+    ],
+    [
+     48060,
+     48060
+    ],
+    [
+     48120,
+     48120
+    ],
+    [
+     48180,
+     48180
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1327",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     48420,
+     48420
+    ],
+    [
+     48540,
+     48540
+    ],
+    [
+     48600,
+     48600
+    ],
+    [
+     48660,
+     48660
+    ],
+    [
+     48780,
+     48780
+    ],
+    [
+     48840,
+     48840
+    ],
+    [
+     48900,
+     48900
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1343",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     49380,
+     49380
+    ],
+    [
+     49500,
+     49500
+    ],
+    [
+     49560,
+     49560
+    ],
+    [
+     49620,
+     49620
+    ],
+    [
+     49740,
+     49740
+    ],
+    [
+     49860,
+     49860
+    ],
+    [
+     49920,
+     49920
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1402",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     50520,
+     50520
+    ],
+    [
+     50640,
+     50640
+    ],
+    [
+     50700,
+     50700
+    ],
+    [
+     50760,
+     50760
+    ],
+    [
+     50880,
+     50880
+    ],
+    [
+     50940,
+     50940
+    ],
+    [
+     51000,
+     51000
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1415",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     51300,
+     51300
+    ],
+    [
+     51420,
+     51420
+    ],
+    [
+     51480,
+     51480
+    ],
+    [
+     51540,
+     51540
+    ],
+    [
+     51660,
+     51660
+    ],
+    [
+     51720,
+     51720
+    ],
+    [
+     51780,
+     51780
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1427",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     52020,
+     52020
+    ],
+    [
+     52140,
+     52140
+    ],
+    [
+     52200,
+     52200
+    ],
+    [
+     52260,
+     52260
+    ],
+    [
+     52380,
+     52380
+    ],
+    [
+     52440,
+     52440
+    ],
+    [
+     52500,
+     52500
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1443",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     52980,
+     52980
+    ],
+    [
+     53100,
+     53100
+    ],
+    [
+     53160,
+     53160
+    ],
+    [
+     53220,
+     53220
+    ],
+    [
+     53340,
+     53340
+    ],
+    [
+     53460,
+     53460
+    ],
+    [
+     53520,
+     53520
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1502",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     54120,
+     54120
+    ],
+    [
+     54240,
+     54240
+    ],
+    [
+     54300,
+     54300
+    ],
+    [
+     54360,
+     54360
+    ],
+    [
+     54480,
+     54480
+    ],
+    [
+     54540,
+     54540
+    ],
+    [
+     54600,
+     54600
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1515",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     54900,
+     54900
+    ],
+    [
+     55020,
+     55020
+    ],
+    [
+     55080,
+     55080
+    ],
+    [
+     55140,
+     55140
+    ],
+    [
+     55260,
+     55260
+    ],
+    [
+     55320,
+     55320
+    ],
+    [
+     55380,
+     55380
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1527",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     55620,
+     55620
+    ],
+    [
+     55740,
+     55740
+    ],
+    [
+     55800,
+     55800
+    ],
+    [
+     55860,
+     55860
+    ],
+    [
+     55980,
+     55980
+    ],
+    [
+     56040,
+     56040
+    ],
+    [
+     56100,
+     56100
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1543",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     56580,
+     56580
+    ],
+    [
+     56700,
+     56700
+    ],
+    [
+     56760,
+     56760
+    ],
+    [
+     56820,
+     56820
+    ],
+    [
+     56940,
+     56940
+    ],
+    [
+     57060,
+     57060
+    ],
+    [
+     57120,
+     57120
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1602",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     57720,
+     57720
+    ],
+    [
+     57840,
+     57840
+    ],
+    [
+     57900,
+     57900
+    ],
+    [
+     57960,
+     57960
+    ],
+    [
+     58080,
+     58080
+    ],
+    [
+     58140,
+     58140
+    ],
+    [
+     58200,
+     58200
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1615",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     58500,
+     58500
+    ],
+    [
+     58620,
+     58620
+    ],
+    [
+     58680,
+     58680
+    ],
+    [
+     58740,
+     58740
+    ],
+    [
+     58860,
+     58860
+    ],
+    [
+     58920,
+     58920
+    ],
+    [
+     58980,
+     58980
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1627",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     59220,
+     59220
+    ],
+    [
+     59340,
+     59340
+    ],
+    [
+     59400,
+     59400
+    ],
+    [
+     59460,
+     59460
+    ],
+    [
+     59580,
+     59580
+    ],
+    [
+     59640,
+     59640
+    ],
+    [
+     59700,
+     59700
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1643",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     60180,
+     60180
+    ],
+    [
+     60300,
+     60300
+    ],
+    [
+     60360,
+     60360
+    ],
+    [
+     60420,
+     60420
+    ],
+    [
+     60540,
+     60540
+    ],
+    [
+     60660,
+     60660
+    ],
+    [
+     60720,
+     60720
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1702",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     61320,
+     61320
+    ],
+    [
+     61440,
+     61440
+    ],
+    [
+     61500,
+     61500
+    ],
+    [
+     61560,
+     61560
+    ],
+    [
+     61680,
+     61680
+    ],
+    [
+     61740,
+     61740
+    ],
+    [
+     61800,
+     61800
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1715",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     62100,
+     62100
+    ],
+    [
+     62220,
+     62220
+    ],
+    [
+     62280,
+     62280
+    ],
+    [
+     62340,
+     62340
+    ],
+    [
+     62460,
+     62460
+    ],
+    [
+     62520,
+     62520
+    ],
+    [
+     62580,
+     62580
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1727",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     62820,
+     62820
+    ],
+    [
+     62940,
+     62940
+    ],
+    [
+     63000,
+     63000
+    ],
+    [
+     63060,
+     63060
+    ],
+    [
+     63180,
+     63180
+    ],
+    [
+     63240,
+     63240
+    ],
+    [
+     63300,
+     63300
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1743",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     63780,
+     63780
+    ],
+    [
+     63900,
+     63900
+    ],
+    [
+     63960,
+     63960
+    ],
+    [
+     64020,
+     64020
+    ],
+    [
+     64140,
+     64140
+    ],
+    [
+     64260,
+     64260
+    ],
+    [
+     64320,
+     64320
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1802",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     64920,
+     64920
+    ],
+    [
+     65040,
+     65040
+    ],
+    [
+     65100,
+     65100
+    ],
+    [
+     65160,
+     65160
+    ],
+    [
+     65280,
+     65280
+    ],
+    [
+     65340,
+     65340
+    ],
+    [
+     65400,
+     65400
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1815",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     65700,
+     65700
+    ],
+    [
+     65820,
+     65820
+    ],
+    [
+     65880,
+     65880
+    ],
+    [
+     65940,
+     65940
+    ],
+    [
+     66060,
+     66060
+    ],
+    [
+     66120,
+     66120
+    ],
+    [
+     66180,
+     66180
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1827",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     66420,
+     66420
+    ],
+    [
+     66540,
+     66540
+    ],
+    [
+     66600,
+     66600
+    ],
+    [
+     66660,
+     66660
+    ],
+    [
+     66780,
+     66780
+    ],
+    [
+     66840,
+     66840
+    ],
+    [
+     66900,
+     66900
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1843",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     67380,
+     67380
+    ],
+    [
+     67500,
+     67500
+    ],
+    [
+     67560,
+     67560
+    ],
+    [
+     67620,
+     67620
+    ],
+    [
+     67740,
+     67740
+    ],
+    [
+     67860,
+     67860
+    ],
+    [
+     67920,
+     67920
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1902",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     68520,
+     68520
+    ],
+    [
+     68640,
+     68640
+    ],
+    [
+     68700,
+     68700
+    ],
+    [
+     68760,
+     68760
+    ],
+    [
+     68880,
+     68880
+    ],
+    [
+     68940,
+     68940
+    ],
+    [
+     69000,
+     69000
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1927",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     70020,
+     70020
+    ],
+    [
+     70140,
+     70140
+    ],
+    [
+     70200,
+     70200
+    ],
+    [
+     70260,
+     70260
+    ],
+    [
+     70380,
+     70380
+    ],
+    [
+     70440,
+     70440
+    ],
+    [
+     70500,
+     70500
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-1943",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     70980,
+     70980
+    ],
+    [
+     71100,
+     71100
+    ],
+    [
+     71160,
+     71160
+    ],
+    [
+     71220,
+     71220
+    ],
+    [
+     71340,
+     71340
+    ],
+    [
+     71460,
+     71460
+    ],
+    [
+     71520,
+     71520
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-2002",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     72120,
+     72120
+    ],
+    [
+     72240,
+     72240
+    ],
+    [
+     72300,
+     72300
+    ],
+    [
+     72360,
+     72360
+    ],
+    [
+     72480,
+     72480
+    ],
+    [
+     72540,
+     72540
+    ],
+    [
+     72600,
+     72600
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-bauhof-hbf-2027",
+   "pattern_id": "pt-1-bauhof-hbf",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     73620,
+     73620
+    ],
+    [
+     73740,
+     73740
+    ],
+    [
+     73800,
+     73800
+    ],
+    [
+     73860,
+     73860
+    ],
+    [
+     73980,
+     73980
+    ],
+    [
+     74040,
+     74040
+    ],
+    [
+     74100,
+     74100
+    ]
+   ],
+   "meta": "mt-fahrplan-1-bauhof-hbf"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0516",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     18960,
+     18960
+    ],
+    [
+     19020,
+     19020
+    ],
+    [
+     19080,
+     19080
+    ],
+    [
+     19200,
+     19200
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0547",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     20820,
+     20820
+    ],
+    [
+     20880,
+     20880
+    ],
+    [
+     20940,
+     20940
+    ],
+    [
+     21060,
+     21060
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0615",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     22500,
+     22500
+    ],
+    [
+     22560,
+     22560
+    ],
+    [
+     22620,
+     22620
+    ],
+    [
+     22740,
+     22740
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0627",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     23220,
+     23220
+    ],
+    [
+     23280,
+     23280
+    ],
+    [
+     23340,
+     23340
+    ],
+    [
+     23460,
+     23460
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0646",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     24360,
+     24360
+    ],
+    [
+     24420,
+     24420
+    ],
+    [
+     24480,
+     24480
+    ],
+    [
+     24600,
+     24600
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0705",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     25500,
+     25500
+    ],
+    [
+     25560,
+     25560
+    ],
+    [
+     25620,
+     25620
+    ],
+    [
+     25740,
+     25740
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0714",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     26040,
+     26040
+    ],
+    [
+     26100,
+     26100
+    ],
+    [
+     26160,
+     26160
+    ],
+    [
+     26280,
+     26280
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0727",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     26820,
+     26820
+    ],
+    [
+     26880,
+     26880
+    ],
+    [
+     26940,
+     26940
+    ],
+    [
+     27060,
+     27060
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0746",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     27960,
+     27960
+    ],
+    [
+     28020,
+     28020
+    ],
+    [
+     28080,
+     28080
+    ],
+    [
+     28200,
+     28200
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0805",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     29100,
+     29100
+    ],
+    [
+     29160,
+     29160
+    ],
+    [
+     29220,
+     29220
+    ],
+    [
+     29340,
+     29340
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0814",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     29640,
+     29640
+    ],
+    [
+     29700,
+     29700
+    ],
+    [
+     29760,
+     29760
+    ],
+    [
+     29880,
+     29880
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0827",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     30420,
+     30420
+    ],
+    [
+     30480,
+     30480
+    ],
+    [
+     30540,
+     30540
+    ],
+    [
+     30660,
+     30660
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0846",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     31560,
+     31560
+    ],
+    [
+     31620,
+     31620
+    ],
+    [
+     31680,
+     31680
+    ],
+    [
+     31800,
+     31800
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0905",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     32700,
+     32700
+    ],
+    [
+     32760,
+     32760
+    ],
+    [
+     32820,
+     32820
+    ],
+    [
+     32940,
+     32940
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0914",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     33240,
+     33240
+    ],
+    [
+     33300,
+     33300
+    ],
+    [
+     33360,
+     33360
+    ],
+    [
+     33480,
+     33480
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0927",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     34020,
+     34020
+    ],
+    [
+     34080,
+     34080
+    ],
+    [
+     34140,
+     34140
+    ],
+    [
+     34260,
+     34260
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-0946",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     35160,
+     35160
+    ],
+    [
+     35220,
+     35220
+    ],
+    [
+     35280,
+     35280
+    ],
+    [
+     35400,
+     35400
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1005",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     36300,
+     36300
+    ],
+    [
+     36360,
+     36360
+    ],
+    [
+     36420,
+     36420
+    ],
+    [
+     36540,
+     36540
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1014",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     36840,
+     36840
+    ],
+    [
+     36900,
+     36900
+    ],
+    [
+     36960,
+     36960
+    ],
+    [
+     37080,
+     37080
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1027",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     37620,
+     37620
+    ],
+    [
+     37680,
+     37680
+    ],
+    [
+     37740,
+     37740
+    ],
+    [
+     37860,
+     37860
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1046",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     38760,
+     38760
+    ],
+    [
+     38820,
+     38820
+    ],
+    [
+     38880,
+     38880
+    ],
+    [
+     39000,
+     39000
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1105",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     39900,
+     39900
+    ],
+    [
+     39960,
+     39960
+    ],
+    [
+     40020,
+     40020
+    ],
+    [
+     40140,
+     40140
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1114",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     40440,
+     40440
+    ],
+    [
+     40500,
+     40500
+    ],
+    [
+     40560,
+     40560
+    ],
+    [
+     40680,
+     40680
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1127",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     41220,
+     41220
+    ],
+    [
+     41280,
+     41280
+    ],
+    [
+     41340,
+     41340
+    ],
+    [
+     41460,
+     41460
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1146",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     42360,
+     42360
+    ],
+    [
+     42420,
+     42420
+    ],
+    [
+     42480,
+     42480
+    ],
+    [
+     42600,
+     42600
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1205",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     43500,
+     43500
+    ],
+    [
+     43560,
+     43560
+    ],
+    [
+     43620,
+     43620
+    ],
+    [
+     43740,
+     43740
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1214",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     44040,
+     44040
+    ],
+    [
+     44100,
+     44100
+    ],
+    [
+     44160,
+     44160
+    ],
+    [
+     44280,
+     44280
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1227",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     44820,
+     44820
+    ],
+    [
+     44880,
+     44880
+    ],
+    [
+     44940,
+     44940
+    ],
+    [
+     45060,
+     45060
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1246",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     45960,
+     45960
+    ],
+    [
+     46020,
+     46020
+    ],
+    [
+     46080,
+     46080
+    ],
+    [
+     46200,
+     46200
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1305",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     47100,
+     47100
+    ],
+    [
+     47160,
+     47160
+    ],
+    [
+     47220,
+     47220
+    ],
+    [
+     47340,
+     47340
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1314",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     47640,
+     47640
+    ],
+    [
+     47700,
+     47700
+    ],
+    [
+     47760,
+     47760
+    ],
+    [
+     47880,
+     47880
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1327",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     48420,
+     48420
+    ],
+    [
+     48480,
+     48480
+    ],
+    [
+     48540,
+     48540
+    ],
+    [
+     48660,
+     48660
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1346",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     49560,
+     49560
+    ],
+    [
+     49620,
+     49620
+    ],
+    [
+     49680,
+     49680
+    ],
+    [
+     49800,
+     49800
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1405",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     50700,
+     50700
+    ],
+    [
+     50760,
+     50760
+    ],
+    [
+     50820,
+     50820
+    ],
+    [
+     50940,
+     50940
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1414",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     51240,
+     51240
+    ],
+    [
+     51300,
+     51300
+    ],
+    [
+     51360,
+     51360
+    ],
+    [
+     51480,
+     51480
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1427",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     52020,
+     52020
+    ],
+    [
+     52080,
+     52080
+    ],
+    [
+     52140,
+     52140
+    ],
+    [
+     52260,
+     52260
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1446",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     53160,
+     53160
+    ],
+    [
+     53220,
+     53220
+    ],
+    [
+     53280,
+     53280
+    ],
+    [
+     53400,
+     53400
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1505",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     54300,
+     54300
+    ],
+    [
+     54360,
+     54360
+    ],
+    [
+     54420,
+     54420
+    ],
+    [
+     54540,
+     54540
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1514",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     54840,
+     54840
+    ],
+    [
+     54900,
+     54900
+    ],
+    [
+     54960,
+     54960
+    ],
+    [
+     55080,
+     55080
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1527",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     55620,
+     55620
+    ],
+    [
+     55680,
+     55680
+    ],
+    [
+     55740,
+     55740
+    ],
+    [
+     55860,
+     55860
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1546",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     56760,
+     56760
+    ],
+    [
+     56820,
+     56820
+    ],
+    [
+     56880,
+     56880
+    ],
+    [
+     57000,
+     57000
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1605",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     57900,
+     57900
+    ],
+    [
+     57960,
+     57960
+    ],
+    [
+     58020,
+     58020
+    ],
+    [
+     58140,
+     58140
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1614",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     58440,
+     58440
+    ],
+    [
+     58500,
+     58500
+    ],
+    [
+     58560,
+     58560
+    ],
+    [
+     58680,
+     58680
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1627",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     59220,
+     59220
+    ],
+    [
+     59280,
+     59280
+    ],
+    [
+     59340,
+     59340
+    ],
+    [
+     59460,
+     59460
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1646",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     60360,
+     60360
+    ],
+    [
+     60420,
+     60420
+    ],
+    [
+     60480,
+     60480
+    ],
+    [
+     60600,
+     60600
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1705",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     61500,
+     61500
+    ],
+    [
+     61560,
+     61560
+    ],
+    [
+     61620,
+     61620
+    ],
+    [
+     61740,
+     61740
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1714",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     62040,
+     62040
+    ],
+    [
+     62100,
+     62100
+    ],
+    [
+     62160,
+     62160
+    ],
+    [
+     62280,
+     62280
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1727",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     62820,
+     62820
+    ],
+    [
+     62880,
+     62880
+    ],
+    [
+     62940,
+     62940
+    ],
+    [
+     63060,
+     63060
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1746",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     63960,
+     63960
+    ],
+    [
+     64020,
+     64020
+    ],
+    [
+     64080,
+     64080
+    ],
+    [
+     64200,
+     64200
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1805",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     65100,
+     65100
+    ],
+    [
+     65160,
+     65160
+    ],
+    [
+     65220,
+     65220
+    ],
+    [
+     65340,
+     65340
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1814",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     65640,
+     65640
+    ],
+    [
+     65700,
+     65700
+    ],
+    [
+     65760,
+     65760
+    ],
+    [
+     65880,
+     65880
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1827",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     66420,
+     66420
+    ],
+    [
+     66480,
+     66480
+    ],
+    [
+     66540,
+     66540
+    ],
+    [
+     66660,
+     66660
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1846",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     67560,
+     67560
+    ],
+    [
+     67620,
+     67620
+    ],
+    [
+     67680,
+     67680
+    ],
+    [
+     67800,
+     67800
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1905",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     68700,
+     68700
+    ],
+    [
+     68760,
+     68760
+    ],
+    [
+     68820,
+     68820
+    ],
+    [
+     68940,
+     68940
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1927",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     70020,
+     70020
+    ],
+    [
+     70080,
+     70080
+    ],
+    [
+     70140,
+     70140
+    ],
+    [
+     70260,
+     70260
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-1946",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     71160,
+     71160
+    ],
+    [
+     71220,
+     71220
+    ],
+    [
+     71280,
+     71280
+    ],
+    [
+     71400,
+     71400
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-2005",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     72300,
+     72300
+    ],
+    [
+     72360,
+     72360
+    ],
+    [
+     72420,
+     72420
+    ],
+    [
+     72540,
+     72540
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-2027",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     73620,
+     73620
+    ],
+    [
+     73680,
+     73680
+    ],
+    [
+     73740,
+     73740
+    ],
+    [
+     73860,
+     73860
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-1-hbf-bauhof-2046",
+   "pattern_id": "pt-1-hbf-bauhof",
+   "service_id": "sv-mofr",
+   "calls": [
+    [
+     74760,
+     74760
+    ],
+    [
+     74820,
+     74820
+    ],
+    [
+     74880,
+     74880
+    ],
+    [
+     75000,
+     75000
+    ]
+   ],
+   "meta": "mt-fahrplan-1-hbf-bauhof"
+  },
+  {
+   "id": "tr-6-hbf-haupt-0417",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -368,11 +4027,11 @@
      15720
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0504",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0504",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -396,11 +4055,11 @@
      18540
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0514",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0514",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -424,11 +4083,11 @@
      19200
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0545",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0545",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -452,11 +4111,11 @@
      21000
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0603",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0603",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -480,11 +4139,11 @@
      22080
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0613",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0613",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -508,11 +4167,11 @@
      22740
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0625",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0625",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -536,11 +4195,11 @@
      23460
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0644",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0644",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -564,11 +4223,11 @@
      24600
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0703",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0703",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -592,11 +4251,11 @@
      25740
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0712",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0712",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -620,11 +4279,11 @@
      26280
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0725",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0725",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -648,11 +4307,11 @@
      27060
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0744",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0744",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -676,11 +4335,11 @@
      28200
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0803",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0803",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -704,11 +4363,11 @@
      29340
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0812",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0812",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -732,11 +4391,11 @@
      29880
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0825",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0825",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -760,11 +4419,11 @@
      30660
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0844",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0844",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -788,11 +4447,11 @@
      31800
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0903",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0903",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -816,11 +4475,11 @@
      32940
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0912",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0912",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -844,11 +4503,11 @@
      33480
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0925",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0925",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -872,11 +4531,11 @@
      34260
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-0944",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-0944",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -900,11 +4559,11 @@
      35400
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1003",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1003",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -928,11 +4587,11 @@
      36540
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1012",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1012",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -956,11 +4615,11 @@
      37080
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1025",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1025",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -984,11 +4643,11 @@
      37860
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1044",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1044",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1012,11 +4671,11 @@
      39000
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1103",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1103",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1040,11 +4699,11 @@
      40140
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1112",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1112",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1068,11 +4727,11 @@
      40680
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1125",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1125",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1096,11 +4755,11 @@
      41460
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1144",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1144",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1124,11 +4783,11 @@
      42600
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1203",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1203",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1152,11 +4811,11 @@
      43740
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1212",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1212",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1180,11 +4839,11 @@
      44280
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1225",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1225",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1208,11 +4867,11 @@
      45060
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1244",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1244",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1236,11 +4895,11 @@
      46200
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1303",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1303",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1264,11 +4923,11 @@
      47340
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1312",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1312",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1292,11 +4951,11 @@
      47880
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1325",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1325",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1320,11 +4979,11 @@
      48660
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1344",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1344",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1348,11 +5007,11 @@
      49800
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1403",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1403",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1376,11 +5035,11 @@
      50940
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1412",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1412",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1404,11 +5063,11 @@
      51480
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1425",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1425",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1432,11 +5091,11 @@
      52260
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1444",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1444",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1460,11 +5119,11 @@
      53400
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1503",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1503",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1488,11 +5147,11 @@
      54540
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1512",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1512",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1516,11 +5175,11 @@
      55080
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1525",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1525",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1544,11 +5203,11 @@
      55860
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1544",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1544",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1572,11 +5231,11 @@
      57000
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1603",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1603",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1600,11 +5259,11 @@
      58140
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1612",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1612",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1628,11 +5287,11 @@
      58680
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1625",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1625",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1656,11 +5315,11 @@
      59460
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1644",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1644",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1684,11 +5343,11 @@
      60600
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1703",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1703",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1712,11 +5371,11 @@
      61740
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1712",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1712",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1740,11 +5399,11 @@
      62280
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1725",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1725",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1768,11 +5427,11 @@
      63060
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1744",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1744",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1796,11 +5455,11 @@
      64200
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1803",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1803",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1824,11 +5483,11 @@
      65340
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1812",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1812",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1852,11 +5511,11 @@
      65880
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1825",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1825",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1880,11 +5539,11 @@
      66660
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1844",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1844",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1908,11 +5567,11 @@
      67800
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1903",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1903",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1936,11 +5595,11 @@
      68940
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1925",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1925",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1964,11 +5623,11 @@
      70260
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-1944",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-1944",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -1992,11 +5651,11 @@
      71400
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-2003",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-2003",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2020,11 +5679,11 @@
      72480
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-2025",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-2025",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2048,11 +5707,11 @@
      73800
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hohenstuecken-2044",
-   "pattern_id": "pt-6-hohenstuecken",
+   "id": "tr-6-hbf-haupt-2044",
+   "pattern_id": "pt-6-hbf-haupt",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2076,11 +5735,11 @@
      74940
     ]
    ],
-   "meta": "mt-fahrplan-6-hohenstuecken"
+   "meta": "mt-fahrplan-6-hbf-haupt"
   },
   {
-   "id": "tr-6-hauptbahnhof-0404",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0404",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2112,11 +5771,11 @@
      15060
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0444",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0444",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2148,11 +5807,11 @@
      17400
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0503",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0503",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2184,11 +5843,11 @@
      18540
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0528",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0528",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2220,11 +5879,11 @@
      20040
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0544",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0544",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2256,11 +5915,11 @@
      21060
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0603",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0603",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2292,11 +5951,11 @@
      22140
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0616",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0616",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2328,11 +5987,11 @@
      22980
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0628",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0628",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2364,11 +6023,11 @@
      23700
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0644",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0644",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2400,11 +6059,11 @@
      24660
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0704",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0704",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2436,11 +6095,11 @@
      25860
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0716",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0716",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2472,11 +6131,11 @@
      26580
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0728",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0728",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2508,11 +6167,11 @@
      27300
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0744",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0744",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2544,11 +6203,11 @@
      28260
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0803",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0803",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2580,11 +6239,11 @@
      29400
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0816",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0816",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2616,11 +6275,11 @@
      30180
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0828",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0828",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2652,11 +6311,11 @@
      30900
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0844",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0844",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2688,11 +6347,11 @@
      31860
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0903",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0903",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2724,11 +6383,11 @@
      33000
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0916",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0916",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2760,11 +6419,11 @@
      33780
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0928",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0928",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2796,11 +6455,11 @@
      34500
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-0944",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-0944",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2832,11 +6491,11 @@
      35460
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1003",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1003",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2868,11 +6527,11 @@
      36600
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1016",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1016",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2904,11 +6563,11 @@
      37380
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1028",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1028",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2940,11 +6599,11 @@
      38100
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1044",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1044",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -2976,11 +6635,11 @@
      39060
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1103",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1103",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3012,11 +6671,11 @@
      40200
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1116",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1116",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3048,11 +6707,11 @@
      40980
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1128",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1128",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3084,11 +6743,11 @@
      41700
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1144",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1144",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3120,11 +6779,11 @@
      42660
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1203",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1203",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3156,11 +6815,11 @@
      43800
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1216",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1216",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3192,11 +6851,11 @@
      44580
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1228",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1228",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3228,11 +6887,11 @@
      45300
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1244",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1244",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3264,11 +6923,11 @@
      46260
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1303",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1303",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3300,11 +6959,11 @@
      47400
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1316",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1316",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3336,11 +6995,11 @@
      48180
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1328",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1328",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3372,11 +7031,11 @@
      48900
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1344",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1344",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3408,11 +7067,11 @@
      49860
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1403",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1403",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3444,11 +7103,11 @@
      51000
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1416",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1416",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3480,11 +7139,11 @@
      51780
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1428",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1428",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3516,11 +7175,11 @@
      52500
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1444",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1444",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3552,11 +7211,11 @@
      53460
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1503",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1503",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3588,11 +7247,11 @@
      54600
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1516",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1516",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3624,11 +7283,11 @@
      55380
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1528",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1528",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3660,11 +7319,11 @@
      56100
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1544",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1544",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3696,11 +7355,11 @@
      57060
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1603",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1603",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3732,11 +7391,11 @@
      58200
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1616",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1616",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3768,11 +7427,11 @@
      58980
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1628",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1628",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3804,11 +7463,11 @@
      59700
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1644",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1644",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3840,11 +7499,11 @@
      60660
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1703",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1703",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3876,11 +7535,11 @@
      61800
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1716",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1716",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3912,11 +7571,11 @@
      62580
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1728",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1728",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3948,11 +7607,11 @@
      63300
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1744",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1744",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -3984,11 +7643,11 @@
      64260
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1803",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1803",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -4020,11 +7679,11 @@
      65400
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1816",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1816",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -4056,11 +7715,11 @@
      66180
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1828",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1828",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -4092,11 +7751,11 @@
      66900
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1844",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1844",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -4128,11 +7787,11 @@
      67860
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1903",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1903",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -4164,11 +7823,11 @@
      69000
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1928",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1928",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -4200,11 +7859,11 @@
      70500
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-1944",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-1944",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -4236,11 +7895,11 @@
      71460
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-2003",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-2003",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -4272,11 +7931,11 @@
      72600
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   },
   {
-   "id": "tr-6-hauptbahnhof-2028",
-   "pattern_id": "pt-6-hauptbahnhof",
+   "id": "tr-6-haupt-hbf-2028",
+   "pattern_id": "pt-6-haupt-hbf",
    "service_id": "sv-mofr",
    "calls": [
     [
@@ -4308,17 +7967,843 @@
      74040
     ]
    ],
-   "meta": "mt-fahrplan-6-hauptbahnhof"
+   "meta": "mt-fahrplan-6-haupt-hbf"
   }
  ],
  "courses": [
+  {
+   "id": "co-1-01",
+   "number": "1/01",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0502",
+    "tr-1-hbf-bauhof-0516"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-02",
+   "number": "1/02",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0527",
+    "tr-1-hbf-bauhof-0547"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-03",
+   "number": "1/03",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0602",
+    "tr-1-hbf-bauhof-0615"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-04",
+   "number": "1/04",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0615",
+    "tr-1-hbf-bauhof-0627"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-05",
+   "number": "1/05",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0627",
+    "tr-1-hbf-bauhof-0646"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-06",
+   "number": "1/06",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0643",
+    "tr-1-hbf-bauhof-0705"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-07",
+   "number": "1/07",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0703",
+    "tr-1-hbf-bauhof-0714"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-08",
+   "number": "1/08",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0715",
+    "tr-1-hbf-bauhof-0727"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-09",
+   "number": "1/09",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0727",
+    "tr-1-hbf-bauhof-0746"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-10",
+   "number": "1/10",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0743",
+    "tr-1-hbf-bauhof-0805"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-11",
+   "number": "1/11",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0802",
+    "tr-1-hbf-bauhof-0814"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-12",
+   "number": "1/12",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0815",
+    "tr-1-hbf-bauhof-0827"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-13",
+   "number": "1/13",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0827",
+    "tr-1-hbf-bauhof-0846"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-14",
+   "number": "1/14",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0843",
+    "tr-1-hbf-bauhof-0905"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-15",
+   "number": "1/15",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0902",
+    "tr-1-hbf-bauhof-0914"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-16",
+   "number": "1/16",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0915",
+    "tr-1-hbf-bauhof-0927"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-17",
+   "number": "1/17",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0927",
+    "tr-1-hbf-bauhof-0946"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-18",
+   "number": "1/18",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-0943",
+    "tr-1-hbf-bauhof-1005"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-19",
+   "number": "1/19",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1002",
+    "tr-1-hbf-bauhof-1014"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-20",
+   "number": "1/20",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1015",
+    "tr-1-hbf-bauhof-1027"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-21",
+   "number": "1/21",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1027",
+    "tr-1-hbf-bauhof-1046"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-22",
+   "number": "1/22",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1043",
+    "tr-1-hbf-bauhof-1105"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-23",
+   "number": "1/23",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1102",
+    "tr-1-hbf-bauhof-1114"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-24",
+   "number": "1/24",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1115",
+    "tr-1-hbf-bauhof-1127"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-25",
+   "number": "1/25",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1127",
+    "tr-1-hbf-bauhof-1146"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-26",
+   "number": "1/26",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1143",
+    "tr-1-hbf-bauhof-1205"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-27",
+   "number": "1/27",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1202",
+    "tr-1-hbf-bauhof-1214"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-28",
+   "number": "1/28",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1215",
+    "tr-1-hbf-bauhof-1227"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-29",
+   "number": "1/29",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1227",
+    "tr-1-hbf-bauhof-1246"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-30",
+   "number": "1/30",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1243",
+    "tr-1-hbf-bauhof-1305"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-31",
+   "number": "1/31",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1302",
+    "tr-1-hbf-bauhof-1314"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-32",
+   "number": "1/32",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1315",
+    "tr-1-hbf-bauhof-1327"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-33",
+   "number": "1/33",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1327",
+    "tr-1-hbf-bauhof-1346"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-34",
+   "number": "1/34",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1343",
+    "tr-1-hbf-bauhof-1405"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-35",
+   "number": "1/35",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1402",
+    "tr-1-hbf-bauhof-1414"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-36",
+   "number": "1/36",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1415",
+    "tr-1-hbf-bauhof-1427"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-37",
+   "number": "1/37",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1427",
+    "tr-1-hbf-bauhof-1446"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-38",
+   "number": "1/38",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1443",
+    "tr-1-hbf-bauhof-1505"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-39",
+   "number": "1/39",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1502",
+    "tr-1-hbf-bauhof-1514"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-40",
+   "number": "1/40",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1515",
+    "tr-1-hbf-bauhof-1527"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-41",
+   "number": "1/41",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1527",
+    "tr-1-hbf-bauhof-1546"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-42",
+   "number": "1/42",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1543",
+    "tr-1-hbf-bauhof-1605"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-43",
+   "number": "1/43",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1602",
+    "tr-1-hbf-bauhof-1614"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-44",
+   "number": "1/44",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1615",
+    "tr-1-hbf-bauhof-1627"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-45",
+   "number": "1/45",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1627",
+    "tr-1-hbf-bauhof-1646"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-46",
+   "number": "1/46",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1643",
+    "tr-1-hbf-bauhof-1705"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-47",
+   "number": "1/47",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1702",
+    "tr-1-hbf-bauhof-1714"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-48",
+   "number": "1/48",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1715",
+    "tr-1-hbf-bauhof-1727"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-49",
+   "number": "1/49",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1727",
+    "tr-1-hbf-bauhof-1746"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-50",
+   "number": "1/50",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1743",
+    "tr-1-hbf-bauhof-1805"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-51",
+   "number": "1/51",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1802",
+    "tr-1-hbf-bauhof-1814"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-52",
+   "number": "1/52",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1815",
+    "tr-1-hbf-bauhof-1827"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-53",
+   "number": "1/53",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1827",
+    "tr-1-hbf-bauhof-1846"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-54",
+   "number": "1/54",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1843",
+    "tr-1-hbf-bauhof-1905"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-55",
+   "number": "1/55",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1902",
+    "tr-1-hbf-bauhof-1927"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-56",
+   "number": "1/56",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1927",
+    "tr-1-hbf-bauhof-1946"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-57",
+   "number": "1/57",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-1943",
+    "tr-1-hbf-bauhof-2005"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-58",
+   "number": "1/58",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-2002",
+    "tr-1-hbf-bauhof-2027"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-59",
+   "number": "1/59",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bauhof-hbf-2027",
+    "tr-1-hbf-bauhof-2046"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
   {
    "id": "co-6-01",
    "number": "6/01",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0404",
-    "tr-6-hohenstuecken-0417"
+    "tr-6-haupt-hbf-0404",
+    "tr-6-hbf-haupt-0417"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4331,8 +8816,8 @@
    "number": "6/02",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0444",
-    "tr-6-hohenstuecken-0504"
+    "tr-6-haupt-hbf-0444",
+    "tr-6-hbf-haupt-0504"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4345,8 +8830,8 @@
    "number": "6/03",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0503",
-    "tr-6-hohenstuecken-0514"
+    "tr-6-haupt-hbf-0503",
+    "tr-6-hbf-haupt-0514"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4359,8 +8844,8 @@
    "number": "6/04",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0528",
-    "tr-6-hohenstuecken-0545"
+    "tr-6-haupt-hbf-0528",
+    "tr-6-hbf-haupt-0545"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4373,8 +8858,8 @@
    "number": "6/05",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0544",
-    "tr-6-hohenstuecken-0603"
+    "tr-6-haupt-hbf-0544",
+    "tr-6-hbf-haupt-0603"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4387,8 +8872,8 @@
    "number": "6/06",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0603",
-    "tr-6-hohenstuecken-0613"
+    "tr-6-haupt-hbf-0603",
+    "tr-6-hbf-haupt-0613"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4401,8 +8886,8 @@
    "number": "6/07",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0616",
-    "tr-6-hohenstuecken-0625"
+    "tr-6-haupt-hbf-0616",
+    "tr-6-hbf-haupt-0625"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4415,8 +8900,8 @@
    "number": "6/08",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0628",
-    "tr-6-hohenstuecken-0644"
+    "tr-6-haupt-hbf-0628",
+    "tr-6-hbf-haupt-0644"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4429,8 +8914,8 @@
    "number": "6/09",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0644",
-    "tr-6-hohenstuecken-0703"
+    "tr-6-haupt-hbf-0644",
+    "tr-6-hbf-haupt-0703"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4443,8 +8928,8 @@
    "number": "6/10",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0704",
-    "tr-6-hohenstuecken-0725"
+    "tr-6-haupt-hbf-0704",
+    "tr-6-hbf-haupt-0725"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4457,7 +8942,7 @@
    "number": "6/11",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hohenstuecken-0712"
+    "tr-6-hbf-haupt-0712"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4470,8 +8955,8 @@
    "number": "6/12",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0716",
-    "tr-6-hohenstuecken-0744"
+    "tr-6-haupt-hbf-0716",
+    "tr-6-hbf-haupt-0744"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4484,8 +8969,8 @@
    "number": "6/13",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0728",
-    "tr-6-hohenstuecken-0803"
+    "tr-6-haupt-hbf-0728",
+    "tr-6-hbf-haupt-0803"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4498,8 +8983,8 @@
    "number": "6/14",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0744",
-    "tr-6-hohenstuecken-0812"
+    "tr-6-haupt-hbf-0744",
+    "tr-6-hbf-haupt-0812"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4512,8 +8997,8 @@
    "number": "6/15",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0803",
-    "tr-6-hohenstuecken-0825"
+    "tr-6-haupt-hbf-0803",
+    "tr-6-hbf-haupt-0825"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4526,8 +9011,8 @@
    "number": "6/16",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0816",
-    "tr-6-hohenstuecken-0844"
+    "tr-6-haupt-hbf-0816",
+    "tr-6-hbf-haupt-0844"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4540,8 +9025,8 @@
    "number": "6/17",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0828",
-    "tr-6-hohenstuecken-0903"
+    "tr-6-haupt-hbf-0828",
+    "tr-6-hbf-haupt-0903"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4554,8 +9039,8 @@
    "number": "6/18",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0844",
-    "tr-6-hohenstuecken-0912"
+    "tr-6-haupt-hbf-0844",
+    "tr-6-hbf-haupt-0912"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4568,8 +9053,8 @@
    "number": "6/19",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0903",
-    "tr-6-hohenstuecken-0925"
+    "tr-6-haupt-hbf-0903",
+    "tr-6-hbf-haupt-0925"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4582,8 +9067,8 @@
    "number": "6/20",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0916",
-    "tr-6-hohenstuecken-0944"
+    "tr-6-haupt-hbf-0916",
+    "tr-6-hbf-haupt-0944"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4596,8 +9081,8 @@
    "number": "6/21",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0928",
-    "tr-6-hohenstuecken-1003"
+    "tr-6-haupt-hbf-0928",
+    "tr-6-hbf-haupt-1003"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4610,8 +9095,8 @@
    "number": "6/22",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-0944",
-    "tr-6-hohenstuecken-1012"
+    "tr-6-haupt-hbf-0944",
+    "tr-6-hbf-haupt-1012"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4624,8 +9109,8 @@
    "number": "6/23",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1003",
-    "tr-6-hohenstuecken-1025"
+    "tr-6-haupt-hbf-1003",
+    "tr-6-hbf-haupt-1025"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4638,8 +9123,8 @@
    "number": "6/24",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1016",
-    "tr-6-hohenstuecken-1044"
+    "tr-6-haupt-hbf-1016",
+    "tr-6-hbf-haupt-1044"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4652,8 +9137,8 @@
    "number": "6/25",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1028",
-    "tr-6-hohenstuecken-1103"
+    "tr-6-haupt-hbf-1028",
+    "tr-6-hbf-haupt-1103"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4666,8 +9151,8 @@
    "number": "6/26",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1044",
-    "tr-6-hohenstuecken-1112"
+    "tr-6-haupt-hbf-1044",
+    "tr-6-hbf-haupt-1112"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4680,8 +9165,8 @@
    "number": "6/27",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1103",
-    "tr-6-hohenstuecken-1125"
+    "tr-6-haupt-hbf-1103",
+    "tr-6-hbf-haupt-1125"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4694,8 +9179,8 @@
    "number": "6/28",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1116",
-    "tr-6-hohenstuecken-1144"
+    "tr-6-haupt-hbf-1116",
+    "tr-6-hbf-haupt-1144"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4708,8 +9193,8 @@
    "number": "6/29",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1128",
-    "tr-6-hohenstuecken-1203"
+    "tr-6-haupt-hbf-1128",
+    "tr-6-hbf-haupt-1203"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4722,8 +9207,8 @@
    "number": "6/30",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1144",
-    "tr-6-hohenstuecken-1212"
+    "tr-6-haupt-hbf-1144",
+    "tr-6-hbf-haupt-1212"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4736,8 +9221,8 @@
    "number": "6/31",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1203",
-    "tr-6-hohenstuecken-1225"
+    "tr-6-haupt-hbf-1203",
+    "tr-6-hbf-haupt-1225"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4750,8 +9235,8 @@
    "number": "6/32",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1216",
-    "tr-6-hohenstuecken-1244"
+    "tr-6-haupt-hbf-1216",
+    "tr-6-hbf-haupt-1244"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4764,8 +9249,8 @@
    "number": "6/33",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1228",
-    "tr-6-hohenstuecken-1303"
+    "tr-6-haupt-hbf-1228",
+    "tr-6-hbf-haupt-1303"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4778,8 +9263,8 @@
    "number": "6/34",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1244",
-    "tr-6-hohenstuecken-1312"
+    "tr-6-haupt-hbf-1244",
+    "tr-6-hbf-haupt-1312"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4792,8 +9277,8 @@
    "number": "6/35",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1303",
-    "tr-6-hohenstuecken-1325"
+    "tr-6-haupt-hbf-1303",
+    "tr-6-hbf-haupt-1325"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4806,8 +9291,8 @@
    "number": "6/36",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1316",
-    "tr-6-hohenstuecken-1344"
+    "tr-6-haupt-hbf-1316",
+    "tr-6-hbf-haupt-1344"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4820,8 +9305,8 @@
    "number": "6/37",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1328",
-    "tr-6-hohenstuecken-1403"
+    "tr-6-haupt-hbf-1328",
+    "tr-6-hbf-haupt-1403"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4834,8 +9319,8 @@
    "number": "6/38",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1344",
-    "tr-6-hohenstuecken-1412"
+    "tr-6-haupt-hbf-1344",
+    "tr-6-hbf-haupt-1412"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4848,8 +9333,8 @@
    "number": "6/39",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1403",
-    "tr-6-hohenstuecken-1425"
+    "tr-6-haupt-hbf-1403",
+    "tr-6-hbf-haupt-1425"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4862,8 +9347,8 @@
    "number": "6/40",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1416",
-    "tr-6-hohenstuecken-1444"
+    "tr-6-haupt-hbf-1416",
+    "tr-6-hbf-haupt-1444"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4876,8 +9361,8 @@
    "number": "6/41",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1428",
-    "tr-6-hohenstuecken-1503"
+    "tr-6-haupt-hbf-1428",
+    "tr-6-hbf-haupt-1503"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4890,8 +9375,8 @@
    "number": "6/42",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1444",
-    "tr-6-hohenstuecken-1512"
+    "tr-6-haupt-hbf-1444",
+    "tr-6-hbf-haupt-1512"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4904,8 +9389,8 @@
    "number": "6/43",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1503",
-    "tr-6-hohenstuecken-1525"
+    "tr-6-haupt-hbf-1503",
+    "tr-6-hbf-haupt-1525"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4918,8 +9403,8 @@
    "number": "6/44",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1516",
-    "tr-6-hohenstuecken-1544"
+    "tr-6-haupt-hbf-1516",
+    "tr-6-hbf-haupt-1544"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4932,8 +9417,8 @@
    "number": "6/45",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1528",
-    "tr-6-hohenstuecken-1603"
+    "tr-6-haupt-hbf-1528",
+    "tr-6-hbf-haupt-1603"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4946,8 +9431,8 @@
    "number": "6/46",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1544",
-    "tr-6-hohenstuecken-1612"
+    "tr-6-haupt-hbf-1544",
+    "tr-6-hbf-haupt-1612"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4960,8 +9445,8 @@
    "number": "6/47",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1603",
-    "tr-6-hohenstuecken-1625"
+    "tr-6-haupt-hbf-1603",
+    "tr-6-hbf-haupt-1625"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4974,8 +9459,8 @@
    "number": "6/48",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1616",
-    "tr-6-hohenstuecken-1644"
+    "tr-6-haupt-hbf-1616",
+    "tr-6-hbf-haupt-1644"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -4988,8 +9473,8 @@
    "number": "6/49",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1628",
-    "tr-6-hohenstuecken-1703"
+    "tr-6-haupt-hbf-1628",
+    "tr-6-hbf-haupt-1703"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5002,8 +9487,8 @@
    "number": "6/50",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1644",
-    "tr-6-hohenstuecken-1712"
+    "tr-6-haupt-hbf-1644",
+    "tr-6-hbf-haupt-1712"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5016,8 +9501,8 @@
    "number": "6/51",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1703",
-    "tr-6-hohenstuecken-1725"
+    "tr-6-haupt-hbf-1703",
+    "tr-6-hbf-haupt-1725"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5030,8 +9515,8 @@
    "number": "6/52",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1716",
-    "tr-6-hohenstuecken-1744"
+    "tr-6-haupt-hbf-1716",
+    "tr-6-hbf-haupt-1744"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5044,8 +9529,8 @@
    "number": "6/53",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1728",
-    "tr-6-hohenstuecken-1803"
+    "tr-6-haupt-hbf-1728",
+    "tr-6-hbf-haupt-1803"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5058,8 +9543,8 @@
    "number": "6/54",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1744",
-    "tr-6-hohenstuecken-1812"
+    "tr-6-haupt-hbf-1744",
+    "tr-6-hbf-haupt-1812"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5072,8 +9557,8 @@
    "number": "6/55",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1803",
-    "tr-6-hohenstuecken-1825"
+    "tr-6-haupt-hbf-1803",
+    "tr-6-hbf-haupt-1825"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5086,8 +9571,8 @@
    "number": "6/56",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1816",
-    "tr-6-hohenstuecken-1844"
+    "tr-6-haupt-hbf-1816",
+    "tr-6-hbf-haupt-1844"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5100,8 +9585,8 @@
    "number": "6/57",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1828",
-    "tr-6-hohenstuecken-1903"
+    "tr-6-haupt-hbf-1828",
+    "tr-6-hbf-haupt-1903"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5114,7 +9599,7 @@
    "number": "6/58",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1844"
+    "tr-6-haupt-hbf-1844"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5127,8 +9612,8 @@
    "number": "6/59",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1903",
-    "tr-6-hohenstuecken-1925"
+    "tr-6-haupt-hbf-1903",
+    "tr-6-hbf-haupt-1925"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5141,8 +9626,8 @@
    "number": "6/60",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1928",
-    "tr-6-hohenstuecken-1944"
+    "tr-6-haupt-hbf-1928",
+    "tr-6-hbf-haupt-1944"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5155,8 +9640,8 @@
    "number": "6/61",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-1944",
-    "tr-6-hohenstuecken-2003"
+    "tr-6-haupt-hbf-1944",
+    "tr-6-hbf-haupt-2003"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5169,8 +9654,8 @@
    "number": "6/62",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-2003",
-    "tr-6-hohenstuecken-2025"
+    "tr-6-haupt-hbf-2003",
+    "tr-6-hbf-haupt-2025"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -5183,8 +9668,8 @@
    "number": "6/63",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-6-hauptbahnhof-2028",
-    "tr-6-hohenstuecken-2044"
+    "tr-6-haupt-hbf-2028",
+    "tr-6-hbf-haupt-2044"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"

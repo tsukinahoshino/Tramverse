@@ -1,0 +1,308 @@
+{
+ "package": {
+  "title": "Frankfurt (Oder) – Innenstadt",
+  "version": "0.1.0"
+ },
+ "city": {
+  "slug": "frankfurt-oder",
+  "name": "Frankfurt (Oder)",
+  "country": "DE",
+  "state": "DE-BB",
+  "fictional": false
+ },
+ "epoch": {
+  "slug": "current",
+  "label": "heute",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-11",
+  "reference_date": "2026-12-28",
+  "rulebook_id": "de-bostrab-1987"
+ },
+ "crs": {
+  "horizontal": "EPSG:25833",
+  "vertical": "EPSG:7837"
+ },
+ "origin": {
+  "easting_m": 469000,
+  "northing_m": 5799000,
+  "height_m": 30.0
+ },
+ "bbox": [
+  14.5375,
+  52.336,
+  14.5585,
+  52.3505
+ ],
+ "default_speed_kmh": 30,
+ "gauge_mm": 1000,
+ "inputs": [
+  {
+   "type": "osm",
+   "files": [
+    "osm/netz.osm.json"
+   ],
+   "preset": "osm",
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "dgm",
+   "files": [
+    "gelaende/*.zip"
+   ],
+   "preset": "lgb-dgm",
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "buildings",
+   "files": [
+    "gebaeude/*.zip"
+   ],
+   "preset": "lgb-lod2",
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "ortho",
+   "files": [
+    "luftbild/*.jpg"
+   ],
+   "preset": "lgb-dop",
+   "retrieved_on": "2026-12-26"
+  }
+ ],
+ "routes": [
+  {
+   "id": "linie-4",
+   "label": "Dresdener Platz – Bahnhof – Zentrum – Topfmarkt",
+   "via": [
+    "Frankfurt (Oder), Dresdener Platz",
+    "Frankfurt (Oder), Bahnhof",
+    "Frankfurt (Oder), Zentrum",
+    "Frankfurt (Oder), Brunnenplatz",
+    "Frankfurt (Oder), Magistrale",
+    "Frankfurt (Oder), Topfmarkt/Konzerthalle"
+   ]
+  },
+  {
+   "id": "linie-2",
+   "label": "Kleistpark – Zentrum – Europa-Universität",
+   "via": [
+    "Frankfurt (Oder), Kleistpark",
+    "Frankfurt (Oder), Kleist Forum",
+    "Frankfurt (Oder), Zentrum",
+    "Frankfurt (Oder), Oderturm",
+    "Frankfurt (Oder), Gartenstraße",
+    "Frankfurt (Oder), Europa-Universität"
+   ]
+  }
+ ],
+ "track_to_edge": true,
+ "smooth_track": {
+  "min_radius_m": 20,
+  "tolerance_m": 0.4
+ },
+ "vehicles": [
+  "skoda-46t-frankfurt",
+  "atw-frankfurt-2",
+  "atw-frankfurt-501"
+ ],
+ "timetable": {
+  "source": {
+   "preset": "vbb-gtfs",
+   "retrieved_on": "2026-12-26",
+   "source_date": "2026-12-23"
+  },
+  "stop_names": {
+   "Anger": "Frankfurt (Oder), Anger",
+   "Bahnhof": "Frankfurt (Oder), Bahnhof",
+   "Brunnenplatz": "Frankfurt (Oder), Brunnenplatz",
+   "Dresdener Platz": "Frankfurt (Oder), Dresdener Platz",
+   "Europa-Universität": "Frankfurt (Oder), Europa-Universität",
+   "Gartenstr.": "Frankfurt (Oder), Gartenstraße",
+   "Gertraudenkirche": "Frankfurt (Oder), Gertraudenkirche",
+   "Kleist Forum": "Frankfurt (Oder), Kleist Forum",
+   "Kleistpark": "Frankfurt (Oder), Kleistpark",
+   "Magistrale": "Frankfurt (Oder), Magistrale",
+   "Oderturm": "Frankfurt (Oder), Oderturm",
+   "Topfmarkt/Konzerthalle": "Frankfurt (Oder), Topfmarkt/Konzerthalle",
+   "Zentrum": "Frankfurt (Oder), Zentrum"
+  },
+  "published": {
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11"
+  },
+  "service": {
+   "id": "mofr",
+   "label": "Montag bis Freitag",
+   "weekdays": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "valid_from": "2027-01-04",
+   "valid_to": "2027-12-10",
+   "removed": [
+    "2027-03-26",
+    "2027-03-29",
+    "2027-05-06",
+    "2027-05-07",
+    "2027-05-17",
+    "2027-07-01",
+    "2027-07-02",
+    "2027-07-05",
+    "2027-07-06",
+    "2027-07-07",
+    "2027-07-08",
+    "2027-07-09",
+    "2027-07-12",
+    "2027-07-13",
+    "2027-07-14",
+    "2027-07-15",
+    "2027-07-16",
+    "2027-07-19",
+    "2027-07-20",
+    "2027-07-21",
+    "2027-07-22",
+    "2027-07-23",
+    "2027-07-26",
+    "2027-07-27",
+    "2027-07-28",
+    "2027-07-29",
+    "2027-07-30",
+    "2027-08-02",
+    "2027-08-03",
+    "2027-08-04",
+    "2027-08-05",
+    "2027-08-06",
+    "2027-08-09",
+    "2027-08-10",
+    "2027-08-11",
+    "2027-08-12",
+    "2027-08-13"
+   ],
+   "note": "Alle Tage, an denen der Datensatz im Ausschnitt genau denselben Fahrplan zeigt wie am 12.01.2027. Andere Tage sind ausgelassen."
+  },
+  "lines": [
+   {
+    "number": "1",
+    "directions": [
+     {
+      "id": "anger-dresdener-plat",
+      "file": "fahrplan/linie1-anger-dresdener-plat.csv",
+      "destination": "Neuberesinchen",
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Neuberesinchen (49), Betriebshof SVF (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "dresdener-plat-anger",
+      "file": "fahrplan/linie1-dresdener-plat-anger.csv",
+      "destination": "Stadion",
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Stadion (51). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "2",
+    "directions": [
+     {
+      "id": "europa-univers-kleistpark",
+      "file": "fahrplan/linie2-europa-univers-kleistpark.csv",
+      "destination": "Messegelände",
+      "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Messegelände (63). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "kleistpark-europa-univers",
+      "file": "fahrplan/linie2-kleistpark-europa-univers.csv",
+      "destination": "Europa-Universität",
+      "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Europa-Universität (63). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "3",
+    "directions": [
+     {
+      "id": "dresdener-plat-europa-univers",
+      "file": "fahrplan/linie3-dresdener-plat-europa-univers.csv",
+      "destination": "Europa-Universität",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Europa-Universität (36). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "europa-univers-dresdener-plat",
+      "file": "fahrplan/linie3-europa-univers-dresdener-plat.csv",
+      "destination": "Kopernikusstr.",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Kopernikusstr. (19), Markendorf Ort (15), Betriebshof SVF (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "4",
+    "directions": [
+     {
+      "id": "dresdener-plat-topfmarkt-konz",
+      "file": "fahrplan/linie4-dresdener-plat-topfmarkt-konz.csv",
+      "destination": "Lebuser Vorstadt",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Lebuser Vorstadt (52). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "topfmarkt-konz-dresdener-plat",
+      "file": "fahrplan/linie4-topfmarkt-konz-dresdener-plat.csv",
+      "destination": "Markendorf Ort",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Markendorf Ort (49), Betriebshof SVF (2), Kopernikusstr. (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "5",
+    "directions": [
+     {
+      "id": "dresdener-plat-kleistpark",
+      "file": "fahrplan/linie5-dresdener-plat-kleistpark.csv",
+      "destination": "Messegelände",
+      "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Messegelände (24). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "kleistpark-dresdener-plat",
+      "file": "fahrplan/linie5-kleistpark-dresdener-plat.csv",
+      "destination": "Neuberesinchen",
+      "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Neuberesinchen (22), Betriebshof SVF (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   }
+  ],
+  "courses": {
+   "turn_at": [
+    "Frankfurt (Oder), Europa-Universität"
+   ],
+   "turnaround_min_s": 60,
+   "turnaround_max_s": 1800,
+   "vehicle": "vh-skoda-46t-frankfurt",
+   "note": "Umläufe aus Ankunft und nächster Abfahrt an den Endpunkten im Ausschnitt abgeleitet, tatsächliche Umläufe und eingesetzte Fahrzeuge sind unbekannt."
+  }
+ },
+ "roads": {
+  "files": [
+   "osm/strassen.osm.json"
+  ],
+  "retrieved_on": "2026-12-26",
+  "reach_m": 35,
+  "note": "Straßen sind nicht erfasst. An belegten Querungen ist ein kurzes Stück quer zum Gleis angenommen, an Gebäuden gekürzt."
+ },
+ "corridor_m": 100,
+ "crossings_from_roads": true,
+ "bridges_from_osm": true,
+ "underpasses": [
+  {
+   "name": "Bahnanlagen am Bahnhof",
+   "bbox": [
+    14.54432,
+    52.337197,
+    14.545924,
+    52.338255
+   ],
+   "note": "Das Geländemodell zeigt hier den Bahndamm. Im Luftbild liegt das Gleis darunter."
+  }
+ ]
+}

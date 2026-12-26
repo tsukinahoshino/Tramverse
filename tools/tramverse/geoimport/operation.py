@@ -17,7 +17,8 @@ def _cross(a, b):
 
 
 def _twin_ways(b):
-    """Wege in Gleispaaren zwischen denselben zwei Weichen. Das sind Ausweichen (Gegenrichtung) oder Aufstellgleise (gleiche Richtung)."""
+    """(Wege in Gleispaaren zwischen denselben zwei Weichen, Wege in Wendeschleifen). Paare sind Ausweichen (Gegenrichtung) oder Aufstellgleise
+    (gleiche Richtung). In einer Schleife sagt das Nachbargleis nichts über die Richtung: Sie kann rechts- oder linksherum befahren werden."""
     def follow(v, n):
         members, before, at = [b.adj[v][n]], v, n
         while len(b.adj[at]) == 2 and at != v:
@@ -25,12 +26,13 @@ def _twin_ways(b):
             members.append(b.adj[before][at])
         return at, before, members
 
-    out = set()
+    out, loops = set(), set()
     for v, tip in b.switch_tip.items():
         legs = [follow(v, n) for n in b.neighbours(v) if n != tip]
+        loops.update(e["way"] for end, _, members in legs if end == v for e in members)
         if len(legs) == 2 and legs[0][0] == legs[1][0] != v and all(b.switch_tip.get(end) not in (None, before) for end, before, _ in legs):
             out.update(e["way"] for _, _, members in legs for e in members)
-    return out
+    return out, loops
 
 
 def infer_directions(b):
@@ -69,7 +71,7 @@ def infer_directions(b):
                 sign = aside[(at >= 0) & (at <= 1) & (np.abs(aside) >= 1.9) & (np.abs(aside) <= 7.0)][np.argmin(near)]
                 (left if sign > 0 else right)[e["way"]] += length[i] / count
     checked = agreed = 0
-    twins = _twin_ways(b)
+    twins, loops = _twin_ways(b)
 
     def into(e, v):
         return (e["direction"] == "backward") == (e["from"] == v)
@@ -77,7 +79,7 @@ def infer_directions(b):
     # Bei Gleispaaren zwischen zwei Weichen zählt zuerst, was die Strecke davor vorgibt. Erst dann gilt der Schluss vom Nachbargleis.
     for late in (False, True):
         for way, members in sorted(by_way.items()):
-            if (way in twins) != late or members[0]["known"] == "derived":
+            if (way in twins) != late or members[0]["known"] == "derived" or way in loops:
                 continue
             votes = left[way] + right[way]
             if votes < 0.3 * total[way] or max(left[way], right[way]) < 0.8 * votes:
@@ -90,9 +92,11 @@ def infer_directions(b):
             elif members[0]["tags"].get("service") not in SERVICE:
                 for e in members:
                     e["direction"], e["known"] = direction, "derived"
-        changed = True
-        while changed:   # Lücken schließen: Wer in einen Knoten hineinfährt, fährt auf der anderen Seite heraus
-            changed = False
+        # Lücken schließen: Wer in einen Knoten hineinfährt, fährt auf der anderen Seite heraus. Die Spitze einer Weiche wartet erst, bis beide
+        # Zweige bekannt sind. Führt einer hinein und der andere heraus, zum Beispiel vor einer Wendeschleife, bleibt sie für beide Richtungen offen.
+        patient, changed = True, True
+        while changed or patient:
+            patient, changed = patient and changed, False
             for v in sorted(b.adj, key=repr):
                 near = b.neighbours(v)
                 tip = b.switch_tip.get(v)
@@ -102,6 +106,10 @@ def infer_directions(b):
                     if e["direction"] == "both" or f["direction"] != "both" or f["known"] or {e["tags"].get("service"), f["tags"].get("service")} & SERVICE:
                         continue
                     away = into(e, v)
+                    if tip is not None and y == tip and len(near) > 2:
+                        others = [b.adj[v][n] for n in near if n not in (tip, x) and b.adj[v][n]["tags"].get("service") not in SERVICE]
+                        if any(o["direction"] != "both" and into(o, v) != away for o in others) or patient and any(o["direction"] == "both" for o in others):
+                            continue
                     direction = "forward" if (f["from"] == v) == away else "backward"
                     for g in by_way[f["way"]]:
                         g["direction"], g["known"] = direction, "derived"
@@ -262,25 +270,24 @@ def named_route(track, paths, names, report):
         if not spots[name]:
             report.warn(f"Fahrweg: Haltestelle {name} gibt es im Ausschnitt nicht")
             return None
+    # An jedem Halt zählt der Bahnsteig, mit dem der ganze Weg am kürzesten wird, nicht der nächste: Ab dort muss es richtig weitergehen.
+    # Ein Ring soll an dem Bahnsteig enden, an dem er beginnt.
+    ring = names[0] == names[-1]
     best = (math.inf, None, None)
-    for start in spots[names[0]]:
-        here, route, platforms, total = start, [start[:2]], [start[3]], 0.0
+    for starts in [[s] for s in spots[names[0]]] if ring else [spots[names[0]]]:
+        ways = [(0.0, [s[:2]], [s[3]], s) for s in starts]
         for number, name in enumerate(names[1:], 1):
-            # Ein Ring soll an dem Bahnsteig enden, an dem er beginnt.
-            closing = number == len(names) - 1 and name == names[0]
-            distance, part = paths.shortest(here[:3], [start[:3]] if closing else [s[:3] for s in spots[name]])
-            if part is None:
-                break
-            state = part[-1]
-            ahead = [s for s in spots[name] if s[:2] == state and (len(part) > 1 or s[2] > here[2] + 1.0)]
-            reached = start if closing and start in ahead else min(ahead, key=lambda s: s[2])
-            route += part[1:]
-            platforms.append(reached[3])
-            total += distance
-            here = reached
-        else:
-            if total < best[0]:
-                best = (total, route, platforms)
+            onward = []
+            for goal in starts if ring and number == len(names) - 1 else spots[name]:
+                found = []
+                for total, route, platforms, here in ways:
+                    distance, part = paths.shortest(here[:3], [goal[:3]])
+                    if part is not None:
+                        found.append((total + distance, route + part[1:], [*platforms, goal[3]], goal))
+                if found:
+                    onward.append(min(found, key=lambda w: w[0]))
+            ways = onward
+        best = min([best, *(w[:3] for w in ways)], key=lambda w: w[0])
     if best[1] is None:
         report.warn(f"Fahrweg {names[0]} – {names[-1]}: keine Verbindung in zugelassener Richtung")
         return None

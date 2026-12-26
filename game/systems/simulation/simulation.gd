@@ -5,6 +5,7 @@ extends TvSimulationApi
 ## Vorschau, Reservierung von Weichen und Abschnitten, Halt an Signalen und Abstand zum Fahrzeug voraus.
 
 const Run := preload("res://systems/simulation/run.gd")
+const ThreeWay := preload("res://systems/simulation/three_way.gd")
 const Driver := preload("res://systems/simulation/driver.gd")
 const Passengers := preload("res://systems/simulation/passengers.gd")
 const Road := preload("res://systems/simulation/road_traffic.gd")
@@ -58,6 +59,7 @@ var _load := 0.0
 var _auto := false
 var _platforms := {}
 var _switch_rows: Array = []
+var _three_way := ThreeWay.new()
 var _trams := false
 var _passengers := Passengers.new()
 var _road := Road.new()
@@ -99,6 +101,7 @@ func setup(city: TvCityPackage, track: TvTrackApi, signals: TvSignalApi, vehicle
 	for row in city.rows("SELECT p.id, s.name, p.stop_segment, p.stop_at_m, p.travel FROM platform p JOIN stop s ON s.id = p.stop_id ORDER BY p.id"):
 		_platforms[StringName(row.id)] = row
 	_switch_rows = city.rows("SELECT w.id, w.tip_segment, b.side, b.segment_id FROM switch w JOIN switch_branch b ON b.switch_id = w.id ORDER BY w.id, b.side")
+	_three_way.setup(_switch_rows, track)
 	_road.setup(city, track)
 	_signals.switch_trailed.connect(_on_trailed)
 	return OK
@@ -737,6 +740,7 @@ func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: boo
 		return null
 	_vehicles.set_rail(_rail)
 	var run := Run.new()
+	run.three_way = _three_way
 	run.course = course_id
 	run.handle = handle
 	run.ai = ai
@@ -1070,11 +1074,11 @@ func _request_switches(run: Run) -> void:
 			reason = &"none"
 		elif not next.sides.has(asked):
 			reason = &"side"
-		elif not _signals.request_switch(next.switch_id, asked, _player_course):
+		elif not _three_way.request(next.switch_id, asked, _signals, _player_course):
 			reason = next.reason if next.reason != &"" else &"occupied"
 		message.emit(&"switch_set" if reason == &"" else &"switch_refused", {"side": asked, "reason": reason})
 	elif _auto and next != null and next.wanted != &"" and next.side != next.wanted and next.settable and next.distance_m < AUTO_M:
-		if _signals.request_switch(next.switch_id, next.wanted, _player_course):
+		if _three_way.request(next.switch_id, next.wanted, _signals, _player_course):
 			message.emit(&"switch_set", {"side": next.wanted, "reason": &"auto"})
 
 
@@ -1125,6 +1129,7 @@ func load_state(state: Dictionary) -> Error:
 	_player_course = StringName(state.player)
 	for course: String in state.runs:
 		var run := Run.new()
+		run.three_way = _three_way
 		run.course = StringName(course)
 		run.restore(state.runs[course])
 		var job := _timetable.duty(run.course, floori(_second))

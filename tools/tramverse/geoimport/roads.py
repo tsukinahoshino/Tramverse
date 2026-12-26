@@ -9,6 +9,7 @@ import math
 import numpy as np
 
 from .. import geometry
+from . import corridor
 
 REACH_M = 35.0
 MIN_HALF_M = 8.0
@@ -235,8 +236,8 @@ def _beside(p, way, a, b):
     return math.dist(p, (a[0] + dx * t, a[1] + dy * t)) < 3.0
 
 
-def network(extract, projector, origin, terrain, area, track, meta, report):
-    """Straßen nach roads.schema.json aus OSM-Wegen. area: Rechteck in Koordinaten relativ zum Ursprung."""
+def network(extract, projector, origin, terrain, area, track, meta, report, keep=None):
+    """Straßen nach roads.schema.json aus OSM-Wegen. area: Rechteck in Koordinaten relativ zum Ursprung. keep: nur diese 250-m-Kacheln."""
     where, signal_nodes = {}, []
     for key, (lon, lat, tags) in extract.nodes.items():
         x, y = projector.wgs84([lon], [lat])
@@ -263,7 +264,10 @@ def network(extract, projector, origin, terrain, area, track, meta, report):
         for i in range(1, len(nodes)):
             if i == len(nodes) - 1 or uses[nodes[i]] > 1:
                 line = [where[n] for n in nodes[start:i + 1]]
-                for number, part in enumerate(_clip(line, area)):
+                parts = _clip(line, area)
+                if keep is not None:
+                    parts = [p for part in parts for p in corridor.clip(part, keep, (origin["easting_m"], origin["northing_m"]))]
+                for number, part in enumerate(parts):
                     a = nodes[start] if part[0] == line[0] else f"rand-{key}-{start}-{number}-a"
                     b = nodes[i] if part[-1] == line[-1] else f"rand-{key}-{start}-{number}-b"
                     edges.append([a, b, part, tags])

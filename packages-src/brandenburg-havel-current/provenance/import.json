@@ -36,6 +36,1558 @@
  ],
  "sources": [
   {
+   "id": "src-327250-5810750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "9c3eecac2c2b39ac2fdee96f7ca02c583685392208da2bf54f82d2c0e6ff25a0",
+   "note": "Datei 327250_5810750.jpg"
+  },
+  {
+   "id": "src-327250-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "93aa12b59a7644d74e4e7f0ff52ec7cfda6ae9a7f9975e2875f783bdb2c5261b",
+   "note": "Datei 327250_5811000.jpg"
+  },
+  {
+   "id": "src-327500-5810750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "19ad139404ddd4a8f1ab8323163e71a33b91afc450e7853a98ed5efde4c9d310",
+   "note": "Datei 327500_5810750.jpg"
+  },
+  {
+   "id": "src-327500-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "6cbd03baf4b9cb6419e3e974b6fd08548f276a5011f9dbe7ac23e796a2317fbb",
+   "note": "Datei 327500_5811000.jpg"
+  },
+  {
+   "id": "src-327500-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "73092aa9694ab432becd9dafa929f8c3ef257334360ecad5a2cf2e35fe0b8e59",
+   "note": "Datei 327500_5811250.jpg"
+  },
+  {
+   "id": "src-327750-5810750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "644b4f3bd024d73d08f668492b6a16b404d0dc283b03fc708716995107a11e94",
+   "note": "Datei 327750_5810750.jpg"
+  },
+  {
+   "id": "src-327750-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "6b35fd45928b70b193b7f7a0bdf14cd6b4808e23d265d6cb672cdf855b4c87c5",
+   "note": "Datei 327750_5811000.jpg"
+  },
+  {
+   "id": "src-327750-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "c8b149c6b3ca8ef0985f011c165e926995162c3ad9cbf43b6807f2c445b06a0a",
+   "note": "Datei 327750_5811250.jpg"
+  },
+  {
+   "id": "src-328000-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "7c0831e11062bd6b6ea311c74a37b41c2662a39cba70bf4ba71c3f7a209d89b3",
+   "note": "Datei 328000_5811000.jpg"
+  },
+  {
+   "id": "src-328000-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "15edf747eea8fe8a36307a7b806372dadb34cd55119ac58624be4b1413ff8e1e",
+   "note": "Datei 328000_5811250.jpg"
+  },
+  {
+   "id": "src-328250-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "7b3a0ccdac4f794b307fa64bdd47f24d546b3e430b4b425a3a66011189addd54",
+   "note": "Datei 328250_5811000.jpg"
+  },
+  {
+   "id": "src-328250-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "f65856004a13783d7d1b4b3b3e4cfc2914e1add565e157f9e8e8bcdb722c3421",
+   "note": "Datei 328250_5811250.jpg"
+  },
+  {
+   "id": "src-328250-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "c806f10064367690046b42eb33c59503b68bbf7e2cafcdcf878bc3b145481e27",
+   "note": "Datei 328250_5811500.jpg"
+  },
+  {
+   "id": "src-328500-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "523b2a95316c2b32bc3733339f03ccb17b6317124612002cc455f5fe8b7b72b7",
+   "note": "Datei 328500_5811250.jpg"
+  },
+  {
+   "id": "src-328500-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "9270a5661096ec0f2ba21ab8cf9b4a3874690830bd30e562873483095a7a5f54",
+   "note": "Datei 328500_5811500.jpg"
+  },
+  {
+   "id": "src-328750-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "ae748479f6087ec40fca75f378ddbc772feed970f9b20792662969e246f60cef",
+   "note": "Datei 328750_5811250.jpg"
+  },
+  {
+   "id": "src-328750-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "fc775bee407ed0b3a3ed59ceb26095357c82c4aa7b793b82d3f5a306c7deae65",
+   "note": "Datei 328750_5811500.jpg"
+  },
+  {
+   "id": "src-328750-5811750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "ce18162d4a64027a8ab902805e05de246e272c8ab273e4cc2e445d2b1097775f",
+   "note": "Datei 328750_5811750.jpg"
+  },
+  {
+   "id": "src-329000-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "dd0b3469ed362dbb6d0c8272145d78ac7243f2faebfcac01431d37ad08218ca2",
+   "note": "Datei 329000_5811500.jpg"
+  },
+  {
+   "id": "src-329000-5811750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "a8ae5dbeae3e372674ff55deda3f1be1323c64fa91e2d3b2fdb0b1930349e8f1",
+   "note": "Datei 329000_5811750.jpg"
+  },
+  {
+   "id": "src-329250-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e223f1bc6fd643395e0c1c18380017c9f0c62bdeb17b79f8c98bd3a07db518aa",
+   "note": "Datei 329250_5811500.jpg"
+  },
+  {
+   "id": "src-329250-5811750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "59af19940f3cd62dfaa28517b85a5c26e146619d536657990771540f3d7bd041",
+   "note": "Datei 329250_5811750.jpg"
+  },
+  {
+   "id": "src-329500-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "bb42a75a7d5299f07ac32a6ec6b6be2aecdcb72b2450f67d21d8e44c32677799",
+   "note": "Datei 329500_5811250.jpg"
+  },
+  {
+   "id": "src-329500-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "7f707f5e9c89e1e1caf1ea1acd865b4bcd2255b5ac17da3446031e5401a794ba",
+   "note": "Datei 329500_5811500.jpg"
+  },
+  {
+   "id": "src-329500-5811750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "5f7275f9918146c6dabb0135af1319e7e27a14ffe2afdf49f7fc73fdd7a9b2c6",
+   "note": "Datei 329500_5811750.jpg"
+  },
+  {
+   "id": "src-329750-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "fe31faf9b5eaa88f2db9e911ba7e8148b0ddfd34fad7d91c7c8048cf6c9b598b",
+   "note": "Datei 329750_5811250.jpg"
+  },
+  {
+   "id": "src-329750-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "8b5e3d47a3e28e8dc8fec3369f09945cf7fead6b4c85577a48520cb6441674fe",
+   "note": "Datei 329750_5811500.jpg"
+  },
+  {
+   "id": "src-330000-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "b443c5b3a3bcbd288c8b52bcbcb0a048b47bd737e450688740a954f1a23f3d12",
+   "note": "Datei 330000_5811250.jpg"
+  },
+  {
+   "id": "src-330000-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "fe88d93db8250a6ab57182ecb5cb625ff2e4732953021cd7b1264461f323c52d",
+   "note": "Datei 330000_5811500.jpg"
+  },
+  {
+   "id": "src-330250-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "8fdaafcbfd43ec81cf2084ac056325a1060c338a9e4746ddf072d15009b5794e",
+   "note": "Datei 330250_5811250.jpg"
+  },
+  {
+   "id": "src-330250-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "7cce3f248501d085f2ee3367e2625ee260013103b1a293189c4c2226ec5966ad",
+   "note": "Datei 330250_5811500.jpg"
+  },
+  {
+   "id": "src-330500-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "8258ab9bb852ea1824de21c265e27aad8a5aed1d9f43069196d91f6781de2df3",
+   "note": "Datei 330500_5811000.jpg"
+  },
+  {
+   "id": "src-330500-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "4eec5409fdbce30d60c78b0e91cc23d05f21c4222bd94df2778f2303fe7b7617",
+   "note": "Datei 330500_5811250.jpg"
+  },
+  {
+   "id": "src-330500-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "89957225d0b1d6c120ab6a5c96c884691e089d4a76be55fa0fb3422865918629",
+   "note": "Datei 330500_5811500.jpg"
+  },
+  {
+   "id": "src-330750-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "bca0b11e374cf5bbd5f867c637dfe6b02a23ad85d5a67906493d87ead9ef037e",
+   "note": "Datei 330750_5811000.jpg"
+  },
+  {
+   "id": "src-330750-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "a31e4510e27fa87af0e79de253e1f7c0ee03a16d7f2d5d9189b62ab750e9bb61",
+   "note": "Datei 330750_5811250.jpg"
+  },
+  {
+   "id": "src-331000-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e04a5aeb7c8508c7a6175a9b6f7796e6a30e63df70bc259d1b1920339160a18c",
+   "note": "Datei 331000_5811000.jpg"
+  },
+  {
+   "id": "src-331000-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "b3a98740b0eebff1e4be15c07880f0bf959e0e18c6a9e93a1938acbe16d5848f",
+   "note": "Datei 331000_5811250.jpg"
+  },
+  {
+   "id": "src-331000-5812250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "f0d298b82b45524af1e324641fc07d554cf16a60d715ffa9e7157d8741ae9a5e",
+   "note": "Datei 331000_5812250.jpg"
+  },
+  {
+   "id": "src-331000-5812500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "0dd00fc28f64c2289ce80978d69ab827ada640d252632fb0d6d94deab109aa43",
+   "note": "Datei 331000_5812500.jpg"
+  },
+  {
+   "id": "src-331000-5812750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "17f103d218520623b3de88c924bac83f4652756060ba73ffe384932919f4e801",
+   "note": "Datei 331000_5812750.jpg"
+  },
+  {
+   "id": "src-331250-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "5f363e34d4d6cbd075cf7783a23fd8e00871cda9f81ab770681a703caab146b7",
+   "note": "Datei 331250_5811000.jpg"
+  },
+  {
+   "id": "src-331250-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "3c3dc3362545a64455cb829f4adfb4601fcc57dad7a7a5aacd36d482db623d66",
+   "note": "Datei 331250_5811250.jpg"
+  },
+  {
+   "id": "src-331250-5811750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "ec642b27e3b4d2aeee5ef1c2ab5a54f4babe3f805f653aebe0bc37c38d06d161",
+   "note": "Datei 331250_5811750.jpg"
+  },
+  {
+   "id": "src-331250-5812000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "b14f5198ad25f7e81c8447c1baa236528c21632a3a94830ba4614e55dc83ec58",
+   "note": "Datei 331250_5812000.jpg"
+  },
+  {
+   "id": "src-331250-5812250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e975c0cf7ec5dd8f2de008992a2fb27c1df17d5d70a1bbfb9143617bfb60c83a",
+   "note": "Datei 331250_5812250.jpg"
+  },
+  {
+   "id": "src-331250-5812500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "f825074de0d9dc7e5800cbe54126059289548be8b618eccf9dc864bfcebb56ed",
+   "note": "Datei 331250_5812500.jpg"
+  },
+  {
+   "id": "src-331250-5812750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "f4fadd4fde793507b3ffd6ca03828c7b1e593b0dadfe4db83c623bb58cd80dbb",
+   "note": "Datei 331250_5812750.jpg"
+  },
+  {
+   "id": "src-331500-5810750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "01f5bd68932d099f02d171d570bdc5c5d9e6485a73e7169a6d4a9d3861e783d1",
+   "note": "Datei 331500_5810750.jpg"
+  },
+  {
+   "id": "src-331500-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "79b88a46c4a0f40a853304a1f998fb4219329ecbfd81b3ff5bd0db5a4900e825",
+   "note": "Datei 331500_5811000.jpg"
+  },
+  {
+   "id": "src-331500-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "c4801210baae13f4f3e7c7b933641ec7a0e4efa04c77fcc0ad61b19652c17823",
+   "note": "Datei 331500_5811250.jpg"
+  },
+  {
+   "id": "src-331500-5811750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "2b59e4189d1e0a629003befcf5c6e76aecdf58a909583ed7e75c87192e092478",
+   "note": "Datei 331500_5811750.jpg"
+  },
+  {
+   "id": "src-331500-5812000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "1ac58fa56d437ff369e4391849228c60b39c034265d129bff38a39c1a3e760ce",
+   "note": "Datei 331500_5812000.jpg"
+  },
+  {
+   "id": "src-331500-5812250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "4e058b64437d8de43039440102d1b1e5702e22d3f20c5ae4519e91e641834b35",
+   "note": "Datei 331500_5812250.jpg"
+  },
+  {
+   "id": "src-331500-5812500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "45a49788d5698a29ffd2144a776bc909cf0644fc9045fc4279eea63b6ca89843",
+   "note": "Datei 331500_5812500.jpg"
+  },
+  {
+   "id": "src-331750-5810750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "abf48a92d1dea7d303ed0e6c578b19bc1b990fed5f5dd0573f02a86b6c4852f2",
+   "note": "Datei 331750_5810750.jpg"
+  },
+  {
+   "id": "src-331750-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e64000e321a5474073defd62e0af56ed1f454585dc14bd029ebc06b1f3f97b6d",
+   "note": "Datei 331750_5811000.jpg"
+  },
+  {
+   "id": "src-331750-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "c86f1d26cf804cd883f394fad8cd0db79c6b60ddac28bab5664d0a6d580615ce",
+   "note": "Datei 331750_5811250.jpg"
+  },
+  {
+   "id": "src-331750-5811750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "032ca0212a6f5fefba6088c8f43b8ef9c10ca60a64794a5d791b3b2d7e938a5a",
+   "note": "Datei 331750_5811750.jpg"
+  },
+  {
+   "id": "src-331750-5812000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "f19c83534e8904821f1f1c00dc7f4a139f4ba0f902381f20abbfa59f939e764f",
+   "note": "Datei 331750_5812000.jpg"
+  },
+  {
+   "id": "src-332000-5810250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "455750a8e3b2bfca8a07e663673f41fbb1895b408f845f97fbada25e09792692",
+   "note": "Datei 332000_5810250.jpg"
+  },
+  {
+   "id": "src-332000-5810500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "ae5b60002bbe873fac040ab05f8d0125459792df7c0d0d5dd37bb1b4638a4710",
+   "note": "Datei 332000_5810500.jpg"
+  },
+  {
+   "id": "src-332000-5810750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "dd0a1b313c9dd03eb88eb6b99ddb86d9b8e1a09fe94c7b9f8e28096d51cac78a",
+   "note": "Datei 332000_5810750.jpg"
+  },
+  {
+   "id": "src-332000-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "822497335834b6792b5db4fd8f9e0bb608ec608f44f968a2749c8cbfba1dd0d2",
+   "note": "Datei 332000_5811000.jpg"
+  },
+  {
+   "id": "src-332000-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e3da85a32fa67057825f7a7096889522def34d4eb991b082cdf83c6e5653a071",
+   "note": "Datei 332000_5811250.jpg"
+  },
+  {
+   "id": "src-332000-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "7763353637f17fb0b458da31a06899feea40d5d27544da3b35fe0c9927c9d992",
+   "note": "Datei 332000_5811500.jpg"
+  },
+  {
+   "id": "src-332000-5811750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "35f88f6167985cb53ed24774a2f601c3d4f2b9beca0bf709cdb427230a53baed",
+   "note": "Datei 332000_5811750.jpg"
+  },
+  {
+   "id": "src-332000-5812000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e9f5a907f129be7ed750856063e3ca3cfaadc915dc08e2335b525c566834cc41",
+   "note": "Datei 332000_5812000.jpg"
+  },
+  {
+   "id": "src-332250-5809500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "8bd3af12f5c2a2dc4372916ef0946b887ebbf32bdfa10c99b0304a30a3bc22cd",
+   "note": "Datei 332250_5809500.jpg"
+  },
+  {
+   "id": "src-332250-5809750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e3b5e482edc321d0664e99229af28d7400a02fd986f5b63f351bec484e781e51",
+   "note": "Datei 332250_5809750.jpg"
+  },
+  {
+   "id": "src-332250-5810000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "208dbb5f8fa3b59098fdc4f50a8c6b1628eac47bd3f6975ef6946a31dc8a5afd",
+   "note": "Datei 332250_5810000.jpg"
+  },
+  {
+   "id": "src-332250-5810250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "c3e9dd53042adf9e0d5d19e9cacfb6454b86512d9755950d39026855c7ef6605",
+   "note": "Datei 332250_5810250.jpg"
+  },
+  {
+   "id": "src-332250-5810500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "f044531cd51ae54e405487f8cc162294274557ca4b29c1a0a64746bd0f8d9824",
+   "note": "Datei 332250_5810500.jpg"
+  },
+  {
+   "id": "src-332250-5810750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "91f72e99a64443516a5acf05893f3048e0ea25c266cdf62f04ea5280df71bb95",
+   "note": "Datei 332250_5810750.jpg"
+  },
+  {
+   "id": "src-332250-5811000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "282ef25bc2dd5c84cdc78d1ef5a0d2806ac2ab10a0f4b9e2c656c35a68b0e7c8",
+   "note": "Datei 332250_5811000.jpg"
+  },
+  {
+   "id": "src-332250-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "ba5045421b8fb0a69dc70fb40fc3a287c96161a3d4e965df368396c569a5571b",
+   "note": "Datei 332250_5811250.jpg"
+  },
+  {
+   "id": "src-332250-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "216d0dc3708c4eb85e9c21546ba49d7fc7929fb886ec70a18e601b9220d58ebf",
+   "note": "Datei 332250_5811500.jpg"
+  },
+  {
+   "id": "src-332250-5811750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "37ad3dc2e0de01c1ec028c2c49660b1445f7375ca6f01d7f4c19c8eb7f143a00",
+   "note": "Datei 332250_5811750.jpg"
+  },
+  {
+   "id": "src-332500-5809500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e88754bd9b097aa6f0762751fdd97df0451a8c7ad50c1c7c007200aa509f2a5a",
+   "note": "Datei 332500_5809500.jpg"
+  },
+  {
+   "id": "src-332500-5809750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "c93ca55a70da07f17f42ab56d0b7a343062f4a8eab384a9f214bf02e0845ca85",
+   "note": "Datei 332500_5809750.jpg"
+  },
+  {
+   "id": "src-332500-5810000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "daf1bfc6c78836176895b8f7685610b1b1ad09c343f0e36a83d8091e6c398094",
+   "note": "Datei 332500_5810000.jpg"
+  },
+  {
+   "id": "src-332500-5810250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "7009c7d23d6d419082f6b92a69f6ba5397831fd174d6b81972b38f25b05d5766",
+   "note": "Datei 332500_5810250.jpg"
+  },
+  {
+   "id": "src-332500-5810500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "d1b2430972f9fb3113395ad5d9831416fa52a2d8d056d0db76ed29bf947022ff",
+   "note": "Datei 332500_5810500.jpg"
+  },
+  {
+   "id": "src-332500-5811250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "840b8c51de0b874f116c2cb81fc829043a96316528c8106c51d7b9501e8ead6e",
+   "note": "Datei 332500_5811250.jpg"
+  },
+  {
+   "id": "src-332500-5811500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "c47d0f4139dd806675bfdd954b06fe88c9815ef3b1b233daa5e530a36b84474e",
+   "note": "Datei 332500_5811500.jpg"
+  },
+  {
+   "id": "src-332500-5811750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "414d6f5fcfbe6f1d9769f9349968c22d03c37d363990e163d7528aab2df72c86",
+   "note": "Datei 332500_5811750.jpg"
+  },
+  {
+   "id": "src-332750-5809500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "4a46c7a2f98a3d281842bdd2583aca4dea69470f2d3b4150b2b2d5144499d7e5",
+   "note": "Datei 332750_5809500.jpg"
+  },
+  {
+   "id": "src-332750-5809750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "932adcac1eabdbc9585cd88c1ad1c82482a5947b79124dd8b3175ec29441f174",
+   "note": "Datei 332750_5809750.jpg"
+  },
+  {
+   "id": "src-333000-5809000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "23f21e954309b4be8be540702667ebe3f6b0132fa23d9208491b29769d10953e",
+   "note": "Datei 333000_5809000.jpg"
+  },
+  {
+   "id": "src-333000-5809250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "991651481488251a1e6d0513a6d07784207bc0acb040a73151e2b3bd1f8cf6d4",
+   "note": "Datei 333000_5809250.jpg"
+  },
+  {
+   "id": "src-333000-5809500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e8dc1fbe55abdf51b84f7c0de5dba70bd0b92524d36bdd65fdbcde6fe142c109",
+   "note": "Datei 333000_5809500.jpg"
+  },
+  {
+   "id": "src-333000-5809750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "6421d6e7c79f84f3db6dadca7d60c1826de106142d3836ab5be319da0d65e1fd",
+   "note": "Datei 333000_5809750.jpg"
+  },
+  {
+   "id": "src-333250-5808750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "febcd9b6c5158142ccc633cb7fa0c7e880665b893e7a8f89b0e84465e6a371d5",
+   "note": "Datei 333250_5808750.jpg"
+  },
+  {
+   "id": "src-333250-5809000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "11c5277a09254cb00ce3915b310a4d73a609bacb1e1e68b6c032ba437c5cb3bb",
+   "note": "Datei 333250_5809000.jpg"
+  },
+  {
+   "id": "src-333250-5809250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "81e908d91fd76b598167e9367cbd671c51afab950fb77ca519adbc168a49125d",
+   "note": "Datei 333250_5809250.jpg"
+  },
+  {
+   "id": "src-333250-5809500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "86c5bc1b6e6002f38c7caa3d20d798150c6ecb179af9123933016adfebca631c",
+   "note": "Datei 333250_5809500.jpg"
+  },
+  {
+   "id": "src-333250-5809750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "a6a588d6226c8e0a12397fc7b209321c5aeaaf585f76ba8e2fc6b63818e7d127",
+   "note": "Datei 333250_5809750.jpg"
+  },
+  {
    "id": "src-333500-5808500",
    "kind": "official_geodata",
    "title": "Digitale Orthophotos DOP20 Brandenburg",
@@ -43,7 +1595,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -59,13 +1611,61 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
    },
    "file_sha256": "11b9a516e912bc370e5e713255fbef7899179cdf30982547b0ac55435120ad1b",
    "note": "Datei 333500_5808750.jpg"
+  },
+  {
+   "id": "src-333500-5809000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "35cf7f48dca506ef09adde45475328e8a8a3a8ad7390d68094379d5537c5f375",
+   "note": "Datei 333500_5809000.jpg"
+  },
+  {
+   "id": "src-333500-5809500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "420717f59b99cfc84291b79079760526432b7dd830499db25c05a280bcd5ad7a",
+   "note": "Datei 333500_5809500.jpg"
+  },
+  {
+   "id": "src-333500-5809750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "ea765edae34f3da84c7a59031f9c561df1a107f8ef6fa99a18301c6c68c923b6",
+   "note": "Datei 333500_5809750.jpg"
   },
   {
    "id": "src-333750-5808500",
@@ -75,7 +1675,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -91,7 +1691,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -107,7 +1707,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -123,13 +1723,45 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
    },
    "file_sha256": "2de86aec9936d5fbc9db05f0c5dd05096e8c26681d25eccb66a24cc4542020bc",
    "note": "Datei 333750_5809250.jpg"
+  },
+  {
+   "id": "src-333750-5809500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "02189c4c1bf8f5d28f23cd09f5d453f67cd657a7452ac7e878a35bcdc0e536c9",
+   "note": "Datei 333750_5809500.jpg"
+  },
+  {
+   "id": "src-333750-5809750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "bd89a6363f8bcd3e9bd5648285e4399737521fac1e04a0010a1d508ecbb3f387",
+   "note": "Datei 333750_5809750.jpg"
   },
   {
    "id": "src-334000-5808250",
@@ -139,7 +1771,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -155,7 +1787,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -171,7 +1803,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -187,7 +1819,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -203,13 +1835,29 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
    },
    "file_sha256": "3fe9455b1d0f3977df439a2c7f2f65b708952b282e8e75390db58347acde4075",
    "note": "Datei 334000_5809250.jpg"
+  },
+  {
+   "id": "src-334000-5809500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "3ba17f3fcd3aef622b33fa1677605aceeec5b7720e602610d09013fd0143538f",
+   "note": "Datei 334000_5809500.jpg"
   },
   {
    "id": "src-334250-5808250",
@@ -219,7 +1867,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -235,7 +1883,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -251,7 +1899,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -267,7 +1915,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -283,7 +1931,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -299,7 +1947,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -315,7 +1963,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -331,7 +1979,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -347,7 +1995,7 @@
    "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
@@ -356,20 +2004,276 @@
    "note": "Datei 334500_5809000.jpg"
   },
   {
-   "id": "src-gebaeude-city",
+   "id": "src-334500-5809250",
    "kind": "official_geodata",
-   "title": "Gebäudekarte aus ALKIS (WMS-Bild), nachgezeichnet",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
    "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
-   "reference": "https://isk.geobasis-bb.de/ows/alkis_wms",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
    "license_id": "lic-dl-de-by-lgb",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:25833",
     "vertical": null
    },
-   "file_sha256": "122bcf0073d6cb72d340aad9b29a4cbd7f5cd4b007948705a37f3beb113a83d5",
-   "note": "Datei gebaeude.city.json"
+   "file_sha256": "9d30b19cda06e4732c61809f5c4878509b7dbeb700c2d318be16fde4ce187e36",
+   "note": "Datei 334500_5809250.jpg"
+  },
+  {
+   "id": "src-dgm1-327-5810-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "6d6ea31df50b01a8d7e0b9314905e43b2321c5a66d27867c0d834c70baa9bb41",
+   "note": "Datei dgm1_327-5810-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-327-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "b699f05d0152d34f0a0c85fe2fcf6dac623eebfe14d89ee33a731d722ca3b946",
+   "note": "Datei dgm1_327-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-328-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "198e261115bf7b0a324ebefb20fd2bace6f1b3c9936ba16019baf160349d6688",
+   "note": "Datei dgm1_328-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-329-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "9a3b208ed93ab4a6465363556beadd943c77362b9b8504419d5ba4cc8ddc8e5a",
+   "note": "Datei dgm1_329-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-330-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "ad3dc426b3e38f0d7dd489ad463e6c3d4ef12aa77dede16ce6debf306b0ecf26",
+   "note": "Datei dgm1_330-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-331-5810-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "9529aa1552aa2c325e7b4d660f7076997a0f65c76c347246556dc686c04950ec",
+   "note": "Datei dgm1_331-5810-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-331-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "31edbc6272e49d85e8734e01f17e683744530ad07e94d9e3433eef98ba6fd5eb",
+   "note": "Datei dgm1_331-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-331-5812-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "f99387967a6a7c387c32cecf8bdc1e94d8eccfa975e3c07a45c4bc09243497d2",
+   "note": "Datei dgm1_331-5812-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-332-5809-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "f7380cdd40d0d8254cb4af21ce5238eb1c0eeb0cd100e49d6f2eb32b3df17c85",
+   "note": "Datei dgm1_332-5809-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-332-5810-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "74b7fed71e69409c96f5a441c58d214f9b2a9fa5e70ae8f04d4adb4569e8cb2a",
+   "note": "Datei dgm1_332-5810-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-332-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "b26e1ab223fb6fe5565ed618fc9ca6f9813c65d45cd9c6043eba6e6239062569",
+   "note": "Datei dgm1_332-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-332-5812-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "21b309f9c8fb17b2ca033fad34237cf9ea088ef2b48f619ea43c018d4342dbb4",
+   "note": "Datei dgm1_332-5812-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-333-5808-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "dfaf24db0d6fe686897039c5c25dddd89dd1a3c5bbc033811b87e976c51a3f30",
+   "note": "Datei dgm1_333-5808-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-333-5809-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "f5452461a91c746f2bb8468388546fa9def4263ce2b0da88cc2472f6b97c5fb3",
+   "note": "Datei dgm1_333-5809-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-334-5808-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "159e38873eea9707d358465dd101838cf555ea3928e6e6b14478612b7f346ef8",
+   "note": "Datei dgm1_334-5808-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-334-5809-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "8e1565f468ed1ef4fd971186a7db3b8c78c2c46e5b0a8f1161fcffd140935443",
+   "note": "Datei dgm1_334-5809-ausschnitt.zip"
   },
   {
    "id": "src-gleise-osm",
@@ -379,7 +2283,7 @@
    "reference": "https://www.openstreetmap.org/",
    "license_id": "lic-odbl-osm",
    "source_date": null,
-   "retrieved_on": "2026-12-25",
+   "retrieved_on": "2026-12-26",
    "crs": {
     "horizontal": "EPSG:4326",
     "vertical": null
@@ -388,7 +2292,7 @@
    "note": "Datei gleise.osm.json"
   },
   {
-   "id": "src-linie1-bauhof-hbf",
+   "id": "src-linie1-anton-saefkow-betriebshof-ho",
    "kind": "timetable",
    "title": "Fahrplandaten VBB (GTFS), Auszug",
    "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
@@ -397,11 +2301,11 @@
    "source_date": "2026-12-23",
    "retrieved_on": "2026-12-26",
    "crs": null,
-   "file_sha256": "74a795f5877a026e61177c6a5084207830892cad83b1366005da0a7f4f9c6b95",
-   "note": "Datei linie1-bauhof-hbf.csv"
+   "file_sha256": "6a3ba9270b9cfefb342cbd84dcdd5e454b7d369aad4597c85ea6eccd457298fc",
+   "note": "Datei linie1-anton-saefkow-betriebshof-ho.csv"
   },
   {
-   "id": "src-linie1-hbf-bauhof",
+   "id": "src-linie1-anton-saefkow-hauptbahnhof",
    "kind": "timetable",
    "title": "Fahrplandaten VBB (GTFS), Auszug",
    "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
@@ -410,11 +2314,11 @@
    "source_date": "2026-12-23",
    "retrieved_on": "2026-12-26",
    "crs": null,
-   "file_sha256": "63674754ed2133c89a513c9626bace3a94d02fd77b24a160e1210a37c604e08e",
-   "note": "Datei linie1-hbf-bauhof.csv"
+   "file_sha256": "e6a6232a4f2b2641892d6b0d00260328cee945322d4c0f0cb5a42aa5e16d752f",
+   "note": "Datei linie1-anton-saefkow-hauptbahnhof.csv"
   },
   {
-   "id": "src-linie6-haupt-hbf",
+   "id": "src-linie1-betriebshof-ho-anton-saefkow",
    "kind": "timetable",
    "title": "Fahrplandaten VBB (GTFS), Auszug",
    "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
@@ -423,11 +2327,11 @@
    "source_date": "2026-12-23",
    "retrieved_on": "2026-12-26",
    "crs": null,
-   "file_sha256": "b085735c71964aeadc291396e1669aa6d1bb21e015dd9198923faa2adf39f24f",
-   "note": "Datei linie6-haupt-hbf.csv"
+   "file_sha256": "7b6e650fffa7872be0a17ec10517a800bf9fd12a88adc0914b7f0773c90d4fd3",
+   "note": "Datei linie1-betriebshof-ho-anton-saefkow.csv"
   },
   {
-   "id": "src-linie6-hbf-haupt",
+   "id": "src-linie1-hauptbahnhof-anton-saefkow",
    "kind": "timetable",
    "title": "Fahrplandaten VBB (GTFS), Auszug",
    "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
@@ -436,8 +2340,306 @@
    "source_date": "2026-12-23",
    "retrieved_on": "2026-12-26",
    "crs": null,
-   "file_sha256": "f58bd5024bd6c189490094c37bf0f508297531b189b21c9f7c8dfa7d8168586f",
-   "note": "Datei linie6-hbf-haupt.csv"
+   "file_sha256": "3e810985a9d798379bd2ebc72160c41728d9a4905b4c77d51baa0896eb9566ab",
+   "note": "Datei linie1-hauptbahnhof-anton-saefkow.csv"
+  },
+  {
+   "id": "src-linie6-hauptbahnhof-hohenstuecken",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "f90f240b937764c28c8242c4a986c8dd0d6a40f12c855152e3144bce233d65b2",
+   "note": "Datei linie6-hauptbahnhof-hohenstuecken.csv"
+  },
+  {
+   "id": "src-linie6-hohenstuecken-hauptbahnhof",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "d5b55345a4301f7489da6018c8dd4a2afbac74c8db61eda0793d59feb012bd2a",
+   "note": "Datei linie6-hohenstuecken-hauptbahnhof.csv"
+  },
+  {
+   "id": "src-lod2-327-5810-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "ae8b2ae2bf917b31090d53f5a5fda6c84a40eaa120fd22463bd2fafc1798eea1",
+   "note": "Datei lod2_327-5810-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-327-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "c6a003d222728c5015a356aef782c7e3cbd12ad5e6ad125ec3029dfae905bd1e",
+   "note": "Datei lod2_327-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-328-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "1afa91b7512ee18153358a8cfdf82803f168c428721497aae64ad0d373b317b2",
+   "note": "Datei lod2_328-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-329-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "e049cca77f9921492b4d9e15798dcc925783ecdfc9cf4031e16031716307fbd8",
+   "note": "Datei lod2_329-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-330-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "fa3bc8143400f06eac49c2a5df94e3cc8fcecb5a9dd7d3a64eff70ddc84656b2",
+   "note": "Datei lod2_330-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-331-5810-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "5b8e403b5d574970bbbec828e1ec3206669b9c46cad742e47e9e87856efbd6f9",
+   "note": "Datei lod2_331-5810-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-331-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "943d7030466be4cdfb4aaca3a47acd26a63d91d05a7b818f7a6c1a10effdb00e",
+   "note": "Datei lod2_331-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-331-5812-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "5693391c64bcfbe76deffa04f240741a5d0844fae75e76ef41840084be7b9426",
+   "note": "Datei lod2_331-5812-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-332-5809-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "5b01ef254a78d58b5a58e07c74e4a7c63f08117065cd880491c8063d9b9466f1",
+   "note": "Datei lod2_332-5809-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-332-5810-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "3fec4b38ecd25c565cafdc539cac4af74fcde9c00051bf55cc4e39f64c80c68f",
+   "note": "Datei lod2_332-5810-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-332-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "fa6f0ea59f162f5906a032948f5d52b64581c61a8b8bdcf1f89e24feb3168e49",
+   "note": "Datei lod2_332-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-332-5812-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "8146f44bf10027df0f64ffb29b1e7ba883f57da379fabb461110d1fc6c38a5ef",
+   "note": "Datei lod2_332-5812-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-333-5808-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "e0718b80a3365a78369a0952c0cdb8618899a7f4e00675829b464b776902af68",
+   "note": "Datei lod2_333-5808-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-333-5809-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "4a36568f2942c8086f46eba565395da5cbfe83706047a366501b3bb466156b59",
+   "note": "Datei lod2_333-5809-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-334-5808-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "12ac02435d8291f5bedb2032feb8c2a4f454970605251c054b454420b3e95e91",
+   "note": "Datei lod2_334-5808-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-334-5809-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "40bb5c4e0657a05da3223554fa917d2dc96693026fb9b7bc7dbb10d922c1e64c",
+   "note": "Datei lod2_334-5809-ausschnitt.zip"
+  },
+  {
+   "id": "src-netz-osm",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "3f4e681669cc34eb986784e6054e3e661acceba3341060dfa39ad26e1722882c",
+   "note": "Datei netz.osm.json"
   },
   {
    "id": "src-strassen-osm",
@@ -452,7 +2654,7 @@
     "horizontal": "EPSG:4326",
     "vertical": null
    },
-   "file_sha256": "cd1f0158dfbe6b000859d11f2b90877f16a47ece4e7ebcb059ea8368d4f53887",
+   "file_sha256": "1f5717b1db4efccc031cfb047cad929d3fa8d1ebe2a5362b26821f2dea3b859c",
    "note": "Datei strassen.osm.json"
   }
  ],
@@ -460,7 +2662,8 @@
   {
    "id": "mt-bahnsteig-angenommen",
    "source_ids": [
-    "src-gleise-osm"
+    "src-gleise-osm",
+    "src-netz-osm"
    ],
    "evidence": "assumed",
    "captured_on": "2026-12-25",
@@ -473,7 +2676,8 @@
   {
    "id": "mt-bahnsteig-darstellung",
    "source_ids": [
-    "src-gleise-osm"
+    "src-gleise-osm",
+    "src-netz-osm"
    ],
    "evidence": "assumed",
    "captured_on": null,
@@ -486,7 +2690,8 @@
   {
    "id": "mt-bahnsteig-osm",
    "source_ids": [
-    "src-gleise-osm"
+    "src-gleise-osm",
+    "src-netz-osm"
    ],
    "evidence": "derived",
    "captured_on": "2026-12-25",
@@ -499,10 +2704,12 @@
   {
    "id": "mt-betriebstage",
    "source_ids": [
-    "src-linie1-bauhof-hbf",
-    "src-linie1-hbf-bauhof",
-    "src-linie6-haupt-hbf",
-    "src-linie6-hbf-haupt"
+    "src-linie1-anton-saefkow-betriebshof-ho",
+    "src-linie1-anton-saefkow-hauptbahnhof",
+    "src-linie1-betriebshof-ho-anton-saefkow",
+    "src-linie1-hauptbahnhof-anton-saefkow",
+    "src-linie6-hauptbahnhof-hohenstuecken",
+    "src-linie6-hohenstuecken-hauptbahnhof"
    ],
    "evidence": "single_source",
    "captured_on": "2026-12-26",
@@ -513,9 +2720,161 @@
    "note": "Alle Tage, an denen der Datensatz im Ausschnitt genau denselben Fahrplan zeigt wie am 12.01.2027. Wochenenden und Feiertage sind ausgelassen."
   },
   {
-   "id": "mt-fahrplan-1-bauhof-hbf",
+   "id": "mt-bruecken",
    "source_ids": [
-    "src-linie1-bauhof-hbf"
+    "src-327250-5810750",
+    "src-327250-5811000",
+    "src-327500-5810750",
+    "src-327500-5811000",
+    "src-327500-5811250",
+    "src-327750-5810750",
+    "src-327750-5811000",
+    "src-327750-5811250",
+    "src-328000-5811000",
+    "src-328000-5811250",
+    "src-328250-5811000",
+    "src-328250-5811250",
+    "src-328250-5811500",
+    "src-328500-5811250",
+    "src-328500-5811500",
+    "src-328750-5811250",
+    "src-328750-5811500",
+    "src-328750-5811750",
+    "src-329000-5811500",
+    "src-329000-5811750",
+    "src-329250-5811500",
+    "src-329250-5811750",
+    "src-329500-5811250",
+    "src-329500-5811500",
+    "src-329500-5811750",
+    "src-329750-5811250",
+    "src-329750-5811500",
+    "src-330000-5811250",
+    "src-330000-5811500",
+    "src-330250-5811250",
+    "src-330250-5811500",
+    "src-330500-5811000",
+    "src-330500-5811250",
+    "src-330500-5811500",
+    "src-330750-5811000",
+    "src-330750-5811250",
+    "src-331000-5811000",
+    "src-331000-5811250",
+    "src-331000-5812250",
+    "src-331000-5812500",
+    "src-331000-5812750",
+    "src-331250-5811000",
+    "src-331250-5811250",
+    "src-331250-5811750",
+    "src-331250-5812000",
+    "src-331250-5812250",
+    "src-331250-5812500",
+    "src-331250-5812750",
+    "src-331500-5810750",
+    "src-331500-5811000",
+    "src-331500-5811250",
+    "src-331500-5811750",
+    "src-331500-5812000",
+    "src-331500-5812250",
+    "src-331500-5812500",
+    "src-331750-5810750",
+    "src-331750-5811000",
+    "src-331750-5811250",
+    "src-331750-5811750",
+    "src-331750-5812000",
+    "src-332000-5810250",
+    "src-332000-5810500",
+    "src-332000-5810750",
+    "src-332000-5811000",
+    "src-332000-5811250",
+    "src-332000-5811500",
+    "src-332000-5811750",
+    "src-332000-5812000",
+    "src-332250-5809500",
+    "src-332250-5809750",
+    "src-332250-5810000",
+    "src-332250-5810250",
+    "src-332250-5810500",
+    "src-332250-5810750",
+    "src-332250-5811000",
+    "src-332250-5811250",
+    "src-332250-5811500",
+    "src-332250-5811750",
+    "src-332500-5809500",
+    "src-332500-5809750",
+    "src-332500-5810000",
+    "src-332500-5810250",
+    "src-332500-5810500",
+    "src-332500-5811250",
+    "src-332500-5811500",
+    "src-332500-5811750",
+    "src-332750-5809500",
+    "src-332750-5809750",
+    "src-333000-5809000",
+    "src-333000-5809250",
+    "src-333000-5809500",
+    "src-333000-5809750",
+    "src-333250-5808750",
+    "src-333250-5809000",
+    "src-333250-5809250",
+    "src-333250-5809500",
+    "src-333250-5809750",
+    "src-333500-5808500",
+    "src-333500-5808750",
+    "src-333500-5809000",
+    "src-333500-5809500",
+    "src-333500-5809750",
+    "src-333750-5808500",
+    "src-333750-5808750",
+    "src-333750-5809000",
+    "src-333750-5809250",
+    "src-333750-5809500",
+    "src-333750-5809750",
+    "src-334000-5808250",
+    "src-334000-5808500",
+    "src-334000-5808750",
+    "src-334000-5809000",
+    "src-334000-5809250",
+    "src-334000-5809500",
+    "src-334250-5808250",
+    "src-334250-5808500",
+    "src-334250-5808750",
+    "src-334250-5809000",
+    "src-334250-5809250",
+    "src-334500-5808250",
+    "src-334500-5808500",
+    "src-334500-5808750",
+    "src-334500-5809000",
+    "src-334500-5809250",
+    "src-dgm1-327-5810-ausschnitt",
+    "src-dgm1-327-5811-ausschnitt",
+    "src-dgm1-328-5811-ausschnitt",
+    "src-dgm1-329-5811-ausschnitt",
+    "src-dgm1-330-5811-ausschnitt",
+    "src-dgm1-331-5810-ausschnitt",
+    "src-dgm1-331-5811-ausschnitt",
+    "src-dgm1-331-5812-ausschnitt",
+    "src-dgm1-332-5809-ausschnitt",
+    "src-dgm1-332-5810-ausschnitt",
+    "src-dgm1-332-5811-ausschnitt",
+    "src-dgm1-332-5812-ausschnitt",
+    "src-dgm1-333-5808-ausschnitt",
+    "src-dgm1-333-5809-ausschnitt",
+    "src-dgm1-334-5808-ausschnitt",
+    "src-dgm1-334-5809-ausschnitt"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Brückendeck: Umriss aus dem Luftbild abgelesen, Höhe zwischen den Widerlagern gerade verbunden, Dicke und Übergang zum Gelände angenommen. Pfeiler und Geländer fehlen."
+  },
+  {
+   "id": "mt-fahrplan-1-anton-saefkow-betriebshof-ho",
+   "source_ids": [
+    "src-linie1-anton-saefkow-betriebshof-ho"
    ],
    "evidence": "single_source",
    "captured_on": "2026-12-26",
@@ -523,12 +2882,38 @@
    "valid_to": "2027-04-30",
    "quality": 3,
    "workflow": "raw",
-   "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Brandenburg an der Havel, Hauptbahnhof (59). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+   "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Betriebshof Hohenstücken (6). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
   },
   {
-   "id": "mt-fahrplan-1-hbf-bauhof",
+   "id": "mt-fahrplan-1-anton-saefkow-hauptbahnhof",
    "source_ids": [
-    "src-linie1-hbf-bauhof"
+    "src-linie1-anton-saefkow-hauptbahnhof"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-04-30",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Hauptbahnhof (59). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-1-betriebshof-ho-anton-saefkow",
+   "source_ids": [
+    "src-linie1-betriebshof-ho-anton-saefkow"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-04-30",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Anton-Saefkow-Allee (6). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-1-hauptbahnhof-anton-saefkow",
+   "source_ids": [
+    "src-linie1-hauptbahnhof-anton-saefkow"
    ],
    "evidence": "single_source",
    "captured_on": "2026-12-26",
@@ -539,22 +2924,9 @@
    "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Anton-Saefkow-Allee (59). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
   },
   {
-   "id": "mt-fahrplan-6-haupt-hbf",
+   "id": "mt-fahrplan-6-hauptbahnhof-hohenstuecken",
    "source_ids": [
-    "src-linie6-haupt-hbf"
-   ],
-   "evidence": "single_source",
-   "captured_on": "2026-12-26",
-   "valid_from": "2026-12-23",
-   "valid_to": "2027-04-30",
-   "quality": 3,
-   "workflow": "raw",
-   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Brandenburg an der Havel, Hauptbahnhof (62). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
-  },
-  {
-   "id": "mt-fahrplan-6-hbf-haupt",
-   "source_ids": [
-    "src-linie6-hbf-haupt"
+    "src-linie6-hauptbahnhof-hohenstuecken"
    ],
    "evidence": "single_source",
    "captured_on": "2026-12-26",
@@ -565,33 +2937,275 @@
    "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Hohenstücken Nord (62). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
   },
   {
-   "id": "mt-gebaeude-gebaeude-city",
+   "id": "mt-fahrplan-6-hohenstuecken-hauptbahnhof",
    "source_ids": [
-    "src-gebaeude-city"
+    "src-linie6-hohenstuecken-hauptbahnhof"
    ],
-   "evidence": "assumed",
-   "captured_on": null,
-   "valid_from": null,
-   "valid_to": null,
-   "quality": 5,
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-04-30",
+   "quality": 3,
    "workflow": "raw",
-   "note": "Platzhaltergebäude: Grundriss aus der amtlichen Gebäudekarte nachgezeichnet (0,38 m je Bildpunkt), Höhe pauschal angenommen, Fassade erfunden."
+   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Hauptbahnhof (62). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
   },
   {
-   "id": "mt-gelaende-fehlt",
-   "source_ids": [],
-   "evidence": "assumed",
+   "id": "mt-gebaeude-lod2-327-5810-ausschnitt",
+   "source_ids": [
+    "src-lod2-327-5810-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2013-10-06",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-327-5811-ausschnitt",
+   "source_ids": [
+    "src-lod2-327-5811-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2023-03-22",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-328-5811-ausschnitt",
+   "source_ids": [
+    "src-lod2-328-5811-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2023-03-21",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-329-5811-ausschnitt",
+   "source_ids": [
+    "src-lod2-329-5811-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-01-14",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-330-5811-ausschnitt",
+   "source_ids": [
+    "src-lod2-330-5811-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-09-07",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-331-5810-ausschnitt",
+   "source_ids": [
+    "src-lod2-331-5810-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2023-03-19",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-331-5811-ausschnitt",
+   "source_ids": [
+    "src-lod2-331-5811-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-01-14",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-331-5812-ausschnitt",
+   "source_ids": [
+    "src-lod2-331-5812-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-01-14",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-332-5809-ausschnitt",
+   "source_ids": [
+    "src-lod2-332-5809-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-01-13",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-332-5810-ausschnitt",
+   "source_ids": [
+    "src-lod2-332-5810-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-11-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-332-5811-ausschnitt",
+   "source_ids": [
+    "src-lod2-332-5811-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2023-03-20",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-332-5812-ausschnitt",
+   "source_ids": [
+    "src-lod2-332-5812-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2023-10-06",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-333-5808-ausschnitt",
+   "source_ids": [
+    "src-lod2-333-5808-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-01-14",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-333-5809-ausschnitt",
+   "source_ids": [
+    "src-lod2-333-5809-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-01-14",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-334-5808-ausschnitt",
+   "source_ids": [
+    "src-lod2-334-5808-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-01-14",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-334-5809-ausschnitt",
+   "source_ids": [
+    "src-lod2-334-5809-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2026-03-08",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gelaende",
+   "source_ids": [
+    "src-dgm1-327-5810-ausschnitt",
+    "src-dgm1-327-5811-ausschnitt",
+    "src-dgm1-328-5811-ausschnitt",
+    "src-dgm1-329-5811-ausschnitt",
+    "src-dgm1-330-5811-ausschnitt",
+    "src-dgm1-331-5810-ausschnitt",
+    "src-dgm1-331-5811-ausschnitt",
+    "src-dgm1-331-5812-ausschnitt",
+    "src-dgm1-332-5809-ausschnitt",
+    "src-dgm1-332-5810-ausschnitt",
+    "src-dgm1-332-5811-ausschnitt",
+    "src-dgm1-332-5812-ausschnitt",
+    "src-dgm1-333-5808-ausschnitt",
+    "src-dgm1-333-5809-ausschnitt",
+    "src-dgm1-334-5808-ausschnitt",
+    "src-dgm1-334-5809-ausschnitt"
+   ],
+   "evidence": "confirmed",
    "captured_on": null,
    "valid_from": null,
    "valid_to": null,
-   "quality": 5,
+   "quality": 1,
    "workflow": "raw",
-   "note": "Kein Geländemodell für diese Kachel, ebene Ersatzfläche."
+   "note": "Geländemodell aus der genannten Quelle, auf ein gröberes Raster abgetastet."
   },
   {
    "id": "mt-gleis-osm",
    "source_ids": [
-    "src-gleise-osm"
+    "src-dgm1-327-5810-ausschnitt",
+    "src-dgm1-327-5811-ausschnitt",
+    "src-dgm1-328-5811-ausschnitt",
+    "src-dgm1-329-5811-ausschnitt",
+    "src-dgm1-330-5811-ausschnitt",
+    "src-dgm1-331-5810-ausschnitt",
+    "src-dgm1-331-5811-ausschnitt",
+    "src-dgm1-331-5812-ausschnitt",
+    "src-dgm1-332-5809-ausschnitt",
+    "src-dgm1-332-5810-ausschnitt",
+    "src-dgm1-332-5811-ausschnitt",
+    "src-dgm1-332-5812-ausschnitt",
+    "src-dgm1-333-5808-ausschnitt",
+    "src-dgm1-333-5809-ausschnitt",
+    "src-dgm1-334-5808-ausschnitt",
+    "src-dgm1-334-5809-ausschnitt",
+    "src-gleise-osm",
+    "src-netz-osm"
    ],
    "evidence": "single_source",
    "captured_on": "2026-12-25",
@@ -604,7 +3218,24 @@
   {
    "id": "mt-gleis-osm-richtung",
    "source_ids": [
-    "src-gleise-osm"
+    "src-dgm1-327-5810-ausschnitt",
+    "src-dgm1-327-5811-ausschnitt",
+    "src-dgm1-328-5811-ausschnitt",
+    "src-dgm1-329-5811-ausschnitt",
+    "src-dgm1-330-5811-ausschnitt",
+    "src-dgm1-331-5810-ausschnitt",
+    "src-dgm1-331-5811-ausschnitt",
+    "src-dgm1-331-5812-ausschnitt",
+    "src-dgm1-332-5809-ausschnitt",
+    "src-dgm1-332-5810-ausschnitt",
+    "src-dgm1-332-5811-ausschnitt",
+    "src-dgm1-332-5812-ausschnitt",
+    "src-dgm1-333-5808-ausschnitt",
+    "src-dgm1-333-5809-ausschnitt",
+    "src-dgm1-334-5808-ausschnitt",
+    "src-dgm1-334-5809-ausschnitt",
+    "src-gleise-osm",
+    "src-netz-osm"
    ],
    "evidence": "derived",
    "captured_on": "2026-12-25",
@@ -617,8 +3248,10 @@
   {
    "id": "mt-linie-1",
    "source_ids": [
-    "src-linie1-bauhof-hbf",
-    "src-linie1-hbf-bauhof"
+    "src-linie1-anton-saefkow-betriebshof-ho",
+    "src-linie1-anton-saefkow-hauptbahnhof",
+    "src-linie1-betriebshof-ho-anton-saefkow",
+    "src-linie1-hauptbahnhof-anton-saefkow"
    ],
    "evidence": "single_source",
    "captured_on": "2026-12-26",
@@ -631,8 +3264,8 @@
   {
    "id": "mt-linie-6",
    "source_ids": [
-    "src-linie6-haupt-hbf",
-    "src-linie6-hbf-haupt"
+    "src-linie6-hauptbahnhof-hohenstuecken",
+    "src-linie6-hohenstuecken-hauptbahnhof"
    ],
    "evidence": "single_source",
    "captured_on": "2026-12-26",
@@ -645,17 +3278,120 @@
   {
    "id": "mt-luftbild",
    "source_ids": [
+    "src-327250-5810750",
+    "src-327250-5811000",
+    "src-327500-5810750",
+    "src-327500-5811000",
+    "src-327500-5811250",
+    "src-327750-5810750",
+    "src-327750-5811000",
+    "src-327750-5811250",
+    "src-328000-5811000",
+    "src-328000-5811250",
+    "src-328250-5811000",
+    "src-328250-5811250",
+    "src-328250-5811500",
+    "src-328500-5811250",
+    "src-328500-5811500",
+    "src-328750-5811250",
+    "src-328750-5811500",
+    "src-328750-5811750",
+    "src-329000-5811500",
+    "src-329000-5811750",
+    "src-329250-5811500",
+    "src-329250-5811750",
+    "src-329500-5811250",
+    "src-329500-5811500",
+    "src-329500-5811750",
+    "src-329750-5811250",
+    "src-329750-5811500",
+    "src-330000-5811250",
+    "src-330000-5811500",
+    "src-330250-5811250",
+    "src-330250-5811500",
+    "src-330500-5811000",
+    "src-330500-5811250",
+    "src-330500-5811500",
+    "src-330750-5811000",
+    "src-330750-5811250",
+    "src-331000-5811000",
+    "src-331000-5811250",
+    "src-331000-5812250",
+    "src-331000-5812500",
+    "src-331000-5812750",
+    "src-331250-5811000",
+    "src-331250-5811250",
+    "src-331250-5811750",
+    "src-331250-5812000",
+    "src-331250-5812250",
+    "src-331250-5812500",
+    "src-331250-5812750",
+    "src-331500-5810750",
+    "src-331500-5811000",
+    "src-331500-5811250",
+    "src-331500-5811750",
+    "src-331500-5812000",
+    "src-331500-5812250",
+    "src-331500-5812500",
+    "src-331750-5810750",
+    "src-331750-5811000",
+    "src-331750-5811250",
+    "src-331750-5811750",
+    "src-331750-5812000",
+    "src-332000-5810250",
+    "src-332000-5810500",
+    "src-332000-5810750",
+    "src-332000-5811000",
+    "src-332000-5811250",
+    "src-332000-5811500",
+    "src-332000-5811750",
+    "src-332000-5812000",
+    "src-332250-5809500",
+    "src-332250-5809750",
+    "src-332250-5810000",
+    "src-332250-5810250",
+    "src-332250-5810500",
+    "src-332250-5810750",
+    "src-332250-5811000",
+    "src-332250-5811250",
+    "src-332250-5811500",
+    "src-332250-5811750",
+    "src-332500-5809500",
+    "src-332500-5809750",
+    "src-332500-5810000",
+    "src-332500-5810250",
+    "src-332500-5810500",
+    "src-332500-5811250",
+    "src-332500-5811500",
+    "src-332500-5811750",
+    "src-332750-5809500",
+    "src-332750-5809750",
+    "src-333000-5809000",
+    "src-333000-5809250",
+    "src-333000-5809500",
+    "src-333000-5809750",
+    "src-333250-5808750",
+    "src-333250-5809000",
+    "src-333250-5809250",
+    "src-333250-5809500",
+    "src-333250-5809750",
     "src-333500-5808500",
     "src-333500-5808750",
+    "src-333500-5809000",
+    "src-333500-5809500",
+    "src-333500-5809750",
     "src-333750-5808500",
     "src-333750-5808750",
     "src-333750-5809000",
     "src-333750-5809250",
+    "src-333750-5809500",
+    "src-333750-5809750",
     "src-334000-5808250",
     "src-334000-5808500",
     "src-334000-5808750",
     "src-334000-5809000",
     "src-334000-5809250",
+    "src-334000-5809500",
     "src-334250-5808250",
     "src-334250-5808500",
     "src-334250-5808750",
@@ -664,7 +3400,8 @@
     "src-334500-5808250",
     "src-334500-5808500",
     "src-334500-5808750",
-    "src-334500-5809000"
+    "src-334500-5809000",
+    "src-334500-5809250"
    ],
    "evidence": "confirmed",
    "captured_on": null,
@@ -688,7 +3425,24 @@
   {
    "id": "mt-querungen",
    "source_ids": [
-    "src-gleise-osm"
+    "src-dgm1-327-5810-ausschnitt",
+    "src-dgm1-327-5811-ausschnitt",
+    "src-dgm1-328-5811-ausschnitt",
+    "src-dgm1-329-5811-ausschnitt",
+    "src-dgm1-330-5811-ausschnitt",
+    "src-dgm1-331-5810-ausschnitt",
+    "src-dgm1-331-5811-ausschnitt",
+    "src-dgm1-331-5812-ausschnitt",
+    "src-dgm1-332-5809-ausschnitt",
+    "src-dgm1-332-5810-ausschnitt",
+    "src-dgm1-332-5811-ausschnitt",
+    "src-dgm1-332-5812-ausschnitt",
+    "src-dgm1-333-5808-ausschnitt",
+    "src-dgm1-333-5809-ausschnitt",
+    "src-dgm1-334-5808-ausschnitt",
+    "src-dgm1-334-5809-ausschnitt",
+    "src-gleise-osm",
+    "src-netz-osm"
    ],
    "evidence": "assumed",
    "captured_on": null,
@@ -712,7 +3466,8 @@
   {
    "id": "mt-signal-steuerung-angenommen",
    "source_ids": [
-    "src-gleise-osm"
+    "src-gleise-osm",
+    "src-netz-osm"
    ],
    "evidence": "assumed",
    "captured_on": "2026-12-25",
@@ -760,10 +3515,12 @@
   {
    "id": "mt-umlaeufe",
    "source_ids": [
-    "src-linie1-bauhof-hbf",
-    "src-linie1-hbf-bauhof",
-    "src-linie6-haupt-hbf",
-    "src-linie6-hbf-haupt"
+    "src-linie1-anton-saefkow-betriebshof-ho",
+    "src-linie1-anton-saefkow-hauptbahnhof",
+    "src-linie1-betriebshof-ho-anton-saefkow",
+    "src-linie1-hauptbahnhof-anton-saefkow",
+    "src-linie6-hauptbahnhof-hohenstuecken",
+    "src-linie6-hohenstuecken-hauptbahnhof"
    ],
    "evidence": "assumed",
    "captured_on": null,
@@ -771,7 +3528,7 @@
    "valid_to": null,
    "quality": 5,
    "workflow": "raw",
-   "note": "Umläufe aus Ankunft und nächster Abfahrt am Hauptbahnhof abgeleitet, tatsächliche Umläufe und eingesetzte Fahrzeuge sind unbekannt."
+   "note": "Umläufe aus Ankunft und nächster Abfahrt an den Endhalten abgeleitet, tatsächliche Umläufe und eingesetzte Fahrzeuge sind unbekannt."
   },
   {
    "id": "mt-unbekannt",
@@ -787,7 +3544,8 @@
   {
    "id": "mt-weiche-angenommen",
    "source_ids": [
-    "src-gleise-osm"
+    "src-gleise-osm",
+    "src-netz-osm"
    ],
    "evidence": "assumed",
    "captured_on": "2026-12-25",

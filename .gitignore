@@ -9,3 +9,8 @@ __pycache__/
 .sconsign.dblite
 *.pem
 /game/addons/gut/
+# Fertige Stadtpakete sind zu groß, sie entstehen mit tools/tv.py build … --bundle. Nur Potsdam liegt bei.
+/game/packages/brandenburg-havel-current/
+/game/packages/frankfurt-oder-current/
+/game/packages/cottbus-current/
+/game/packages/erfurt-current/

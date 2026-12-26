@@ -18,7 +18,9 @@ from tramverse.geoimport import run as importer  # noqa: E402
 
 LIBRARY = ROOT / "vehicles-src"
 CITIES = {"brandenburg-havel-current": ["skoda-48t", "mgt6d-brandenburg", "ktnf6-brandenburg"],
-          "potsdam-current": ["tramlink-potsdam", "combino-potsdam", "variobahn-potsdam", "kt4dm-potsdam"]}
+          "potsdam-current": ["tramlink-potsdam", "combino-potsdam", "variobahn-potsdam", "kt4dm-potsdam"],
+          "frankfurt-oder-current": ["skoda-46t-frankfurt"], "cottbus-current": ["skoda-47t-cottbus", "ktnf6-cottbus"],
+          "erfurt-current": ["tramlink-erfurt", "combino-advanced-erfurt", "combino-classic-erfurt"]}
 VEHICLES = {name: f"vh-{name}" for names in CITIES.values() for name in names}
 both = pytest.mark.parametrize("name", VEHICLES)
 needs_godot = pytest.mark.skipif(not os.environ.get("GODOT"), reason="GODOT nicht gesetzt")

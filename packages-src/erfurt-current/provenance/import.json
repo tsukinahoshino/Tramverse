@@ -1,0 +1,3476 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.5.0",
+ "package_id": "erfurt-current",
+ "licenses": [
+  {
+   "id": "lic-cc-by-gdi-th",
+   "spdx": "CC-BY-4.0",
+   "name": "Creative Commons Namensnennung 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© GDI-Th 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://www.geoportal-th.de (Daten geändert)"
+  },
+  {
+   "id": "lic-cc-by-vmt",
+   "spdx": "CC-BY-4.0",
+   "name": "Creative Commons Namensnennung 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "Fahrplandaten: VMT GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet"
+  },
+  {
+   "id": "lic-odbl-osm",
+   "spdx": "ODbL-1.0",
+   "name": "Open Database License 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "share_alike": true,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-641250-5648500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "da0e292686c6e07088c91974d0bac1f3265f6ba98395964b9b59f3c01695f2bb",
+   "note": "Datei 641250_5648500.jpg"
+  },
+  {
+   "id": "src-641250-5648750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "f58e4455dcd40622db1368c0e16cf893f3e5c05e4e00226acfa420f5dd1eaaba",
+   "note": "Datei 641250_5648750.jpg"
+  },
+  {
+   "id": "src-641500-5648500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "f15f749c8f0d2aba2c60c6aeb760657884cdbfff3e348fc5733b4ddb02e26d39",
+   "note": "Datei 641500_5648500.jpg"
+  },
+  {
+   "id": "src-641500-5648750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "0c4e056c4a209ffa61b889201cf69eb6d1da5a8f975e6de958af96bdea808ca9",
+   "note": "Datei 641500_5648750.jpg"
+  },
+  {
+   "id": "src-641500-5649000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "6acda81fde298f4c81333cd8d8071d9b754f9234a62269bbb20a5174167b8c28",
+   "note": "Datei 641500_5649000.jpg"
+  },
+  {
+   "id": "src-641500-5649500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "b1c2e5390f27aae0b84c80f1706b5daad74c46aac2111d2f3766de6ce7839246",
+   "note": "Datei 641500_5649500.jpg"
+  },
+  {
+   "id": "src-641500-5649750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "408b50394c61169fafecdb8297d10fc17bf69e2a156e54727e19c66a7e1463ef",
+   "note": "Datei 641500_5649750.jpg"
+  },
+  {
+   "id": "src-641500-5650000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "d80279bfc10163b52872f3fd8adc00edd774f0f56514a3349739571313490ae4",
+   "note": "Datei 641500_5650000.jpg"
+  },
+  {
+   "id": "src-641750-5648500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "2375e1ec9b7890fe267892a5a8f145b135d1f4186c9abc1dca8c3a1a87f17b03",
+   "note": "Datei 641750_5648500.jpg"
+  },
+  {
+   "id": "src-641750-5648750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "92d65c12de8e9d963b4422b752cae2eb78ce3246ac098347aa9a9f9adc8986d2",
+   "note": "Datei 641750_5648750.jpg"
+  },
+  {
+   "id": "src-641750-5649000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "ed067b04cb891c35309977ab32c760a1c6b8b24cfbe71579b3e9938c774d0421",
+   "note": "Datei 641750_5649000.jpg"
+  },
+  {
+   "id": "src-641750-5649250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "6db8cc2dbbd9dd60eff1af1eb75a27a0a2756e8ac1f5b3f51e2ebf7257fad3f8",
+   "note": "Datei 641750_5649250.jpg"
+  },
+  {
+   "id": "src-641750-5649500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "0328c054d5a026220d9da35b53135f44f809a4fcee677d2df68443bf0ed4d559",
+   "note": "Datei 641750_5649500.jpg"
+  },
+  {
+   "id": "src-641750-5649750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "afa12078c7a6fc778ab227517c51a8738d7bc65e4a99ea159ba335f0b90d44e5",
+   "note": "Datei 641750_5649750.jpg"
+  },
+  {
+   "id": "src-641750-5650000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "62d7f4e51f01b4af584f9c657d9d06a66094cfe585a52172cbe3145f0dd88a2f",
+   "note": "Datei 641750_5650000.jpg"
+  },
+  {
+   "id": "src-642000-5648500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "61c5928f00d00de31b4d8d47bf6e90769d751766dfeb09491d06e9bac9972fde",
+   "note": "Datei 642000_5648500.jpg"
+  },
+  {
+   "id": "src-642000-5648750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "800c401d98e785835c9ba21b3dba68dae1e7aebc6e64ae3274987cb25bff5a75",
+   "note": "Datei 642000_5648750.jpg"
+  },
+  {
+   "id": "src-642000-5649000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "b0680c5fcdf8e70509f2be39c8d5e7b8b3b14e5dbdb33454a36db21bddf69526",
+   "note": "Datei 642000_5649000.jpg"
+  },
+  {
+   "id": "src-642000-5649250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "08089e177987e245bc24386cc716edaeb8d7d84857d09c8cfc85e50311899205",
+   "note": "Datei 642000_5649250.jpg"
+  },
+  {
+   "id": "src-642000-5649500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "40ec95681cd5f1542eff19af1039f30766bff0fd7e7a75626c4f6505df8ab026",
+   "note": "Datei 642000_5649500.jpg"
+  },
+  {
+   "id": "src-642000-5649750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "d2b62f4e8cf069d253cdcae4c5149246421edddcdd087eef621ead8c82d96f03",
+   "note": "Datei 642000_5649750.jpg"
+  },
+  {
+   "id": "src-642000-5650000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "a192f7fd35f0e5ff817dcb923908e8e7b4be15de191fa18fb76f2024d54d8a33",
+   "note": "Datei 642000_5650000.jpg"
+  },
+  {
+   "id": "src-642250-5648000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "bbacaae060cf878d68b1312c2f9e342b946f5db597b94095b5601e21906dc9cc",
+   "note": "Datei 642250_5648000.jpg"
+  },
+  {
+   "id": "src-642250-5648250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "ed037677bdd7946fbd1b2a6c5671443318db0ffc9de1dba7a072fa58fe079a3a",
+   "note": "Datei 642250_5648250.jpg"
+  },
+  {
+   "id": "src-642250-5648500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "220558b32920cb5e6be93b0c72880a2c4dfe87998a30b7893ef14047dc9c1a38",
+   "note": "Datei 642250_5648500.jpg"
+  },
+  {
+   "id": "src-642250-5648750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "db7ffd8c620db9e5114659ad1e913bab16b7c70fb13f7aa5162a428821b0f240",
+   "note": "Datei 642250_5648750.jpg"
+  },
+  {
+   "id": "src-642250-5649000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "7dcb7bf7a637cd670570ac00b93a7bd91c7751697eee9499a7b54125c06b81ef",
+   "note": "Datei 642250_5649000.jpg"
+  },
+  {
+   "id": "src-642250-5649250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "a6a648932dcd8baaa9bd999c76559b161ae671e3244bc1bf421c6aed7698e390",
+   "note": "Datei 642250_5649250.jpg"
+  },
+  {
+   "id": "src-642250-5649500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "d0b0188d77817b43ea2dbdb59a94bce84015bf678260600460b9651dc77aad50",
+   "note": "Datei 642250_5649500.jpg"
+  },
+  {
+   "id": "src-642250-5649750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "45b3592ff42f200b9167bf20a87677e46dc8fb52a96216ae6be1d2c6f9b8c44e",
+   "note": "Datei 642250_5649750.jpg"
+  },
+  {
+   "id": "src-642250-5650000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "54cc3c385cc67b1aedd572296093e24d797c97473f1289c35e5b51ecae385f95",
+   "note": "Datei 642250_5650000.jpg"
+  },
+  {
+   "id": "src-642500-5648000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "89c708c89bfe302f3ec7c39fb6b7609e3ad7bc21504a3ee8408281f1c1315861",
+   "note": "Datei 642500_5648000.jpg"
+  },
+  {
+   "id": "src-642500-5648250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "eac7eba4e2b78dea1f04ebef490e3519734b2a5ec70f486f1363986a6093515b",
+   "note": "Datei 642500_5648250.jpg"
+  },
+  {
+   "id": "src-642500-5648500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "eb9b213d962b0593c658791cf22deb466a3b2fdc41d1e59b1dc1d7c55dceedae",
+   "note": "Datei 642500_5648500.jpg"
+  },
+  {
+   "id": "src-642500-5648750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "b393de550614abe5f415f10ee5e75f3c258095e49af4b4a60701f7f70301b536",
+   "note": "Datei 642500_5648750.jpg"
+  },
+  {
+   "id": "src-642500-5649000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "67b824912dc103ac6f8dcee2142f105d363a5dab1789f1d782b07748d5c66068",
+   "note": "Datei 642500_5649000.jpg"
+  },
+  {
+   "id": "src-642500-5649250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "d3c8b4a21ce55f203a01d783c5d0537084d6c6d42de6d76d4964059c707a5834",
+   "note": "Datei 642500_5649250.jpg"
+  },
+  {
+   "id": "src-642500-5649500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "9d9eff327f81e01342cb364be9d60ee0bab8748d6d84df706317d2f1de6647e8",
+   "note": "Datei 642500_5649500.jpg"
+  },
+  {
+   "id": "src-642500-5649750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "31e89be705d7f0351112416d08acacb379d392f1fe2643a3ff36875db8e636cb",
+   "note": "Datei 642500_5649750.jpg"
+  },
+  {
+   "id": "src-642500-5650000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "9455252c0c7750b32177ac53391ec18f441964d77ad4bfd37cd927b4b5b0b593",
+   "note": "Datei 642500_5650000.jpg"
+  },
+  {
+   "id": "src-642750-5648000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "0518b28f32d73a44ba2881a912df2281358c3e386d6deb1f08b63c45b60f3900",
+   "note": "Datei 642750_5648000.jpg"
+  },
+  {
+   "id": "src-642750-5648250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "4d704c0d573d34a8e0cf3c04d733575e3af257783ea2e2b987b7adb47e00c747",
+   "note": "Datei 642750_5648250.jpg"
+  },
+  {
+   "id": "src-642750-5648500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "d0f29a544cd53ab7c7533e7a789707dab717a61d67d253d8fa599ae9b1ef86f2",
+   "note": "Datei 642750_5648500.jpg"
+  },
+  {
+   "id": "src-642750-5648750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "39306a56a69780712357b5ebb6475fcf546446918b9c4b924506d6901b681821",
+   "note": "Datei 642750_5648750.jpg"
+  },
+  {
+   "id": "src-642750-5649000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "0cb1e3982a013ed554802fba80bad3e2597abf2d278641469e36a3f7babcd3cc",
+   "note": "Datei 642750_5649000.jpg"
+  },
+  {
+   "id": "src-642750-5649250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "ca8653810d741d1000ce29fb046e42b1e8b457b6fbd389266e6ced88da7f3590",
+   "note": "Datei 642750_5649250.jpg"
+  },
+  {
+   "id": "src-642750-5649500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "1ca47bf5d247b09054f75f8f44bbba9f0ef60aced6c765e6295fc6015047ff6c",
+   "note": "Datei 642750_5649500.jpg"
+  },
+  {
+   "id": "src-642750-5649750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "d82c522762b5236bd8d8d39b05d160e245e531102b93089c2e6adf1594749dd6",
+   "note": "Datei 642750_5649750.jpg"
+  },
+  {
+   "id": "src-643000-5648000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "82be8344e3859cba6e2d88d8f158753e5f953a6549591fa2e726a1466e4b99a5",
+   "note": "Datei 643000_5648000.jpg"
+  },
+  {
+   "id": "src-643000-5648250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "f56a37e1d02877a27ae6a7408617facc51649020e18e2433d6656c01ddc296c8",
+   "note": "Datei 643000_5648250.jpg"
+  },
+  {
+   "id": "src-643000-5648500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "fd98b87247a88b46a39a8cc09d3eeb2b7a4481271d71139622a5990a3cf3f792",
+   "note": "Datei 643000_5648500.jpg"
+  },
+  {
+   "id": "src-643000-5648750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "7d5217d13f53c7f5cc1f40fbc2f4804656df2818c68aca2f0e3872718eb5e3f8",
+   "note": "Datei 643000_5648750.jpg"
+  },
+  {
+   "id": "src-643000-5649000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "662c9ff464eb4a90357e0d65e6add33c6dc0bf2b864c5dedd46d6b0a72cc90f0",
+   "note": "Datei 643000_5649000.jpg"
+  },
+  {
+   "id": "src-643000-5649250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "57e74ea157c590c6dafafd73a96026098d6678bee12ad26bd5f2dd6dc07f302c",
+   "note": "Datei 643000_5649250.jpg"
+  },
+  {
+   "id": "src-643000-5649500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "2c7fc93082053b6257fcd97d960c99ef9575cb9e601fccb75159212fa06b0942",
+   "note": "Datei 643000_5649500.jpg"
+  },
+  {
+   "id": "src-643000-5649750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "77184e0f8edb90cc2aacfd92e5e7221e76777c23ab5d0300ca2c53efbd996853",
+   "note": "Datei 643000_5649750.jpg"
+  },
+  {
+   "id": "src-643250-5648000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "0310b18dcd0cd37a6958cc76d452ef976d266552bf2287eae0b5821c8057cf19",
+   "note": "Datei 643250_5648000.jpg"
+  },
+  {
+   "id": "src-643250-5648250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "2001dfb3a7d878beacc2e6e94f895248f696c087a7025c4780633f595f2d6571",
+   "note": "Datei 643250_5648250.jpg"
+  },
+  {
+   "id": "src-643250-5648500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "df015b6327d0abbb0832e4aa27f3a74d11939cb226023f36eb0fb6ccb61325c0",
+   "note": "Datei 643250_5648500.jpg"
+  },
+  {
+   "id": "src-643250-5649500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "94ba3ba42b04d2cc1c3a58253f56b198218e079541ec3f774b0d37fea0c70b3b",
+   "note": "Datei 643250_5649500.jpg"
+  },
+  {
+   "id": "src-643250-5649750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   },
+   "file_sha256": "56f7574c41637e9112e435c188370ef632866eb000c1b29622c0d5112fbc302e",
+   "note": "Datei 643250_5649750.jpg"
+  },
+  {
+   "id": "src-dgm1-641-5648-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "8e62f39a0e1077f8c52f97d9e69afbc05c0059d2d67119319f2a82c6995f4cbd",
+   "note": "Datei dgm1_641-5648-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-641-5649-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "dc30bb5186319c999d74b2b9e9a99e120f35f73e01636fb4296b112e8813e56e",
+   "note": "Datei dgm1_641-5649-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-641-5650-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "042bbc2cb0f3c4bad1cc57ca3d5a091098565b00ffb03598887cf312b73ee486",
+   "note": "Datei dgm1_641-5650-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-642-5648-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "3f99e547e496456f3e437958e920d4124be384380a9a1bb10547c9427cd2adc7",
+   "note": "Datei dgm1_642-5648-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-642-5649-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "382427295aac23e4e773bb02442a13b2c2c2dcdd60874d5a2972892f544d06f9",
+   "note": "Datei dgm1_642-5649-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-642-5650-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "f32437e381019430747bef622c96216848f68a7377eebefa020cde30e1ba7388",
+   "note": "Datei dgm1_642-5650-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-643-5648-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "ac493b4bb4cee87ce2c0e2ed2eb27890cb0e2b40d20936330da47c6dfd65c819",
+   "note": "Datei dgm1_643-5648-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-643-5649-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "093b8e3170b456842e36f5be3e8de5f66d4b5f881476e5d9c1d36b7fde0d5f46",
+   "note": "Datei dgm1_643-5649-ausschnitt.zip"
+  },
+  {
+   "id": "src-linie1-anger-augustinerklos",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "5183ee55c8c022cd595956cc60e7a83b016182c14dda898df67087e17532204b",
+   "note": "Datei linie1-anger-augustinerklos.csv"
+  },
+  {
+   "id": "src-linie1-augustinerklos-kaffeetrichter",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "190a1f236a0cc53947514fd85b1cb33ddb1ed868315d881ed578dce02f5a2ee4",
+   "note": "Datei linie1-augustinerklos-kaffeetrichter.csv"
+  },
+  {
+   "id": "src-linie1-kaffeetrichter-augustinerklos",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "60fa67cf408ce1c1e8985858f2e35beb95b9c77c96014d53c28af235697a7945",
+   "note": "Datei linie1-kaffeetrichter-augustinerklos.csv"
+  },
+  {
+   "id": "src-linie1-robert-koch-kaffeetrichter",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "5b164278d056d66169e6fb8293e0a7c7069fc16ed4e868f9c07c21bd39e40c57",
+   "note": "Datei linie1-robert-koch-kaffeetrichter.csv"
+  },
+  {
+   "id": "src-linie2-berg-theater",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "51bffc434491718a337a1c07d16e626d9893abbd6a13bb6661f85c30a159b47a",
+   "note": "Datei linie2-berg-theater.csv"
+  },
+  {
+   "id": "src-linie2-gorki-anger",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "a57167df66db5262deac92083e5b21e8e81a276d01505dff98e32ebe3bb4a573",
+   "note": "Datei linie2-gorki-anger.csv"
+  },
+  {
+   "id": "src-linie2-robert-koch-theater",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "a6aa877e7ff416f2dce991af4b07c208975fc91115cb5daccd3375f0048e3a51",
+   "note": "Datei linie2-robert-koch-theater.csv"
+  },
+  {
+   "id": "src-linie2-theater-robert-koch",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "b64e33a820cc7277184fd4a5395737f4554f1edaa8911af10b66f5b1ff52b33a",
+   "note": "Datei linie2-theater-robert-koch.csv"
+  },
+  {
+   "id": "src-linie3-anger-robert-koch",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "3e487b122dd4b434080f78ce6c6064df61149656e86305bdd5d37dfe261e54ab",
+   "note": "Datei linie3-anger-robert-koch.csv"
+  },
+  {
+   "id": "src-linie3-berg-domplatz-nord",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "1b28a8e4cbcf0876138635849e7ca94ae2df2f0b0f868fdeabae21a4f53066c1",
+   "note": "Datei linie3-berg-domplatz-nord.csv"
+  },
+  {
+   "id": "src-linie3-berg-hauptbahnhof",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "807a2fe826307ce8d76a69d76cbf91a2f54619115f90e455a571191711ab4574",
+   "note": "Datei linie3-berg-hauptbahnhof.csv"
+  },
+  {
+   "id": "src-linie3-berg-robert-koch",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "824efb00b0cbb203b0e57ce9a7f81c8bb8f2738f442b0de53111df8174e7fddd",
+   "note": "Datei linie3-berg-robert-koch.csv"
+  },
+  {
+   "id": "src-linie3-kaffeetrichter-robert-koch",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "3b6679a0e01a29b24c22cd626c540be707beb738372bd16d5ee77fc44cc32758",
+   "note": "Datei linie3-kaffeetrichter-robert-koch.csv"
+  },
+  {
+   "id": "src-linie3-loeberwallgrab-berg",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "cf39d781913b3cf0b6c6baa7817ed223bc47c7d53c469a575886f18aa379b4b0",
+   "note": "Datei linie3-loeberwallgrab-berg.csv"
+  },
+  {
+   "id": "src-linie3-robert-koch-anger",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "d4fd5b8880fdb241b89480942e7383852207fb07a5052f7e6767b325ab1db601",
+   "note": "Datei linie3-robert-koch-anger.csv"
+  },
+  {
+   "id": "src-linie3-robert-koch-berg",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "43a46a11e779544fa84dc2e3787ee475f322c41e3164280b412fcf8254f96ca3",
+   "note": "Datei linie3-robert-koch-berg.csv"
+  },
+  {
+   "id": "src-linie3-theater-robert-koch",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "dde67eb0139aef61ba85f845ee63a047440440b8e85c260545eadced3f5d252d",
+   "note": "Datei linie3-theater-robert-koch.csv"
+  },
+  {
+   "id": "src-linie4-anger-gorki",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "ca39e88356f97e5db60acd3d0fe6247653c6360160b9e19c5738e5ce8c14352b",
+   "note": "Datei linie4-anger-gorki.csv"
+  },
+  {
+   "id": "src-linie4-anger-leipziger-plat",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "4ff221cceb2d2d6ce586512a03aede13b60f357674d99b5f39bc77607a07ed6d",
+   "note": "Datei linie4-anger-leipziger-plat.csv"
+  },
+  {
+   "id": "src-linie4-anger-theater",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "2aef5bec35f8dcea9c724b235c97f8d2b7f1cfcb31ce366ee494ea7340ca957f",
+   "note": "Datei linie4-anger-theater.csv"
+  },
+  {
+   "id": "src-linie4-augustinerklos-gorki",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "3048bd353908543a601333e9d6f30b8d25b28221e87ce1b35aee76d61725b524",
+   "note": "Datei linie4-augustinerklos-gorki.csv"
+  },
+  {
+   "id": "src-linie4-augustinerklos-leipziger-plat",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "b035aa8e0bc9b55e369de847cf38aadfe0374a62a8b33ff8a0eb5043b5f28560",
+   "note": "Datei linie4-augustinerklos-leipziger-plat.csv"
+  },
+  {
+   "id": "src-linie4-berg-theater",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "360e7e15a0902adfa2de9a9398daf50cb88895411422f70acd14a00619bb0329",
+   "note": "Datei linie4-berg-theater.csv"
+  },
+  {
+   "id": "src-linie4-bruehler-garte-leipziger-plat",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "a15924d74813b8c589675aae5fb8b51f28d366b6c357ef72a2142ff20d4b8cf2",
+   "note": "Datei linie4-bruehler-garte-leipziger-plat.csv"
+  },
+  {
+   "id": "src-linie4-domplatz-nord-theater",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "af4b62a9d45f94888e9f7e08707005bc99648da985d3e00bad429fd87496dcf5",
+   "note": "Datei linie4-domplatz-nord-theater.csv"
+  },
+  {
+   "id": "src-linie4-gorki-anger",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "3024ecc190dfa0581d781c0cef87ef270eeae57e205602671a8db1b7066a7d1c",
+   "note": "Datei linie4-gorki-anger.csv"
+  },
+  {
+   "id": "src-linie4-gorki-leipziger-plat",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "2aa474636e82261807bc98a46d4036f3b3d6b5f0a09dbd411f9d12a285432137",
+   "note": "Datei linie4-gorki-leipziger-plat.csv"
+  },
+  {
+   "id": "src-linie4-kaffeetrichter-anger",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "c3caf853d5fef563b3c19b72875ef1c75d4d127a532cdd324e980cf2dcf7c9b7",
+   "note": "Datei linie4-kaffeetrichter-anger.csv"
+  },
+  {
+   "id": "src-linie4-leipziger-plat-anger",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "23c433644a30fe95d459e1f2b46b8c0b3a3e116baf9dffd0af73387862a8b348",
+   "note": "Datei linie4-leipziger-plat-anger.csv"
+  },
+  {
+   "id": "src-linie4-leipziger-plat-bruehler-garte",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "5760379db7ec1e2e528e3de977aa58ef76f13146abc5106969e58907de1139ab",
+   "note": "Datei linie4-leipziger-plat-bruehler-garte.csv"
+  },
+  {
+   "id": "src-linie4-leipziger-plat-gorki",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "bc8b54ac4e6b2389b58946b9ed9d865f2a2c6158d25a747d4ad105652aeff6b3",
+   "note": "Datei linie4-leipziger-plat-gorki.csv"
+  },
+  {
+   "id": "src-linie4-leipziger-plat-hauptbahnhof",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "f2d84288f839fa62d014fbeba9f44940a30da3ef7293ab969e7251c43eec1784",
+   "note": "Datei linie4-leipziger-plat-hauptbahnhof.csv"
+  },
+  {
+   "id": "src-linie4-loeberwallgrab-theater",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "d5a2aeb75270228bb694740a9621f79d5fc1575b0970952df98582befe4f0a55",
+   "note": "Datei linie4-loeberwallgrab-theater.csv"
+  },
+  {
+   "id": "src-linie4-theater-anger",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "b309cee46562fe5fa75723dfa4fbb63783485fc4611f05c6ca8d2dac23ea4ec6",
+   "note": "Datei linie4-theater-anger.csv"
+  },
+  {
+   "id": "src-linie4-theater-hauptbahnhof",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "723456ff1945d2f2be2edb76d76e569e886e49e07964db696b3095792c83283a",
+   "note": "Datei linie4-theater-hauptbahnhof.csv"
+  },
+  {
+   "id": "src-linie5-anger-augustinerklos",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "ff8f2402bb399446cc56cddcdb0e1456167fcb8a93c225069bae75de584edcea",
+   "note": "Datei linie5-anger-augustinerklos.csv"
+  },
+  {
+   "id": "src-linie5-augustinerklos-anger",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "3cfce0120896c6035a227933cb1bcf0e2d800e57ca0a0d1fa4d1f2f2cc3dafbe",
+   "note": "Datei linie5-augustinerklos-anger.csv"
+  },
+  {
+   "id": "src-linie5-augustinerklos-bruehler-garte",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "b40a4edcc3e2670c5a8e77edfc23f8f00ef43bf8c4a29cf79227bd5b370eef68",
+   "note": "Datei linie5-augustinerklos-bruehler-garte.csv"
+  },
+  {
+   "id": "src-linie5-augustinerklos-hauptbahnhof",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "1fb765e44b592a534dcb99dd50aff1ba535b329d18e0ec9362c34dac30227d6a",
+   "note": "Datei linie5-augustinerklos-hauptbahnhof.csv"
+  },
+  {
+   "id": "src-linie5-bruehler-garte-augustinerklos",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "6934f51fe98eb71e994ffc367a3bff74555c22225c4bba7debd80ded95a2d3d5",
+   "note": "Datei linie5-bruehler-garte-augustinerklos.csv"
+  },
+  {
+   "id": "src-linie5-kaffeetrichter-augustinerklos",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "2b80acec55e7d58f95cd9184ef35d3240405306763a6ad10b8096fdc130dea63",
+   "note": "Datei linie5-kaffeetrichter-augustinerklos.csv"
+  },
+  {
+   "id": "src-linie5-loeberwallgrab-augustinerklos",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "6bed66457f2179a4070824d9624cd12ad05022995d90c7fd57ba2be4b6965c1a",
+   "note": "Datei linie5-loeberwallgrab-augustinerklos.csv"
+  },
+  {
+   "id": "src-linie6-anger-berg",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "d5c6751b710cd4a7d61b59b4e8fd6b4fd100d94563b22259902dc4cb534421c1",
+   "note": "Datei linie6-anger-berg.csv"
+  },
+  {
+   "id": "src-linie6-augustinerklos-kaffeetrichter",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "7550e520da7af86a100a5e05b4e35a38638f8f72b96266f50f71c93ef5b51127",
+   "note": "Datei linie6-augustinerklos-kaffeetrichter.csv"
+  },
+  {
+   "id": "src-linie6-berg-bruehler-garte",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "c33b76c5dd4bc6a5761b9abc6256f06e5b6737c2ef02a2e88638291f5f594080",
+   "note": "Datei linie6-berg-bruehler-garte.csv"
+  },
+  {
+   "id": "src-linie6-berg-hauptbahnhof",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "3c43c9a70ccf9760f0ebbc8e479c84ee07ffeb702d6f671e5663707a5e571923",
+   "note": "Datei linie6-berg-hauptbahnhof.csv"
+  },
+  {
+   "id": "src-linie6-berg-kaffeetrichter",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "d7dfe1cf655657a50428ab7db781bd625f2fd3770cbf1d4d40501cadfc4c3cba",
+   "note": "Datei linie6-berg-kaffeetrichter.csv"
+  },
+  {
+   "id": "src-linie6-bruehler-garte-berg",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "7909f9a3ea3a013aa8ec3de0b5f8384f1f2e117fa7e0a639a51596aff60a807f",
+   "note": "Datei linie6-bruehler-garte-berg.csv"
+  },
+  {
+   "id": "src-linie6-kaffeetrichter-anger",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "afd162aa7c423dd736087a90581cb7170cfc4b44964fc39b5612ba7b0c331b3c",
+   "note": "Datei linie6-kaffeetrichter-anger.csv"
+  },
+  {
+   "id": "src-linie6-kaffeetrichter-berg",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "4b2e46cbe79358bbefda2cd702e505213276330f845b449e14e6d0e33180084b",
+   "note": "Datei linie6-kaffeetrichter-berg.csv"
+  },
+  {
+   "id": "src-linie6-theater-berg",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "587518fd7011a143db29ee64c4dc186a7d7235f99e1646fb0abc75469933e888",
+   "note": "Datei linie6-theater-berg.csv"
+  },
+  {
+   "id": "src-linien1-anger-augustinerklos",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "3ada1a826e713a83c3fb35719b0b43153a161543152e6794ba187bd5ef93177a",
+   "note": "Datei linieN1-anger-augustinerklos.csv"
+  },
+  {
+   "id": "src-linien1-augustinerklos-anger",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "5194940dd07dfc4ce128a3a0003b262aa524c37aa59489e8cc446ab0eef05fb4",
+   "note": "Datei linieN1-augustinerklos-anger.csv"
+  },
+  {
+   "id": "src-linien3-anger-robert-koch",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "ff03c7b3cb478f11daca91ac7b7044010f2c00714e83f9781a6d44370411df06",
+   "note": "Datei linieN3-anger-robert-koch.csv"
+  },
+  {
+   "id": "src-linien3-berg-robert-koch",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "0e10a4c93a2c27f38c88b44930804a044e77c1988afccb685d284b3fb5b5c737",
+   "note": "Datei linieN3-berg-robert-koch.csv"
+  },
+  {
+   "id": "src-linien3-robert-koch-anger",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "e5cab199a0b6688333178bd2744d9436083c97015879cd8d3bc04a9726f834d2",
+   "note": "Datei linieN3-robert-koch-anger.csv"
+  },
+  {
+   "id": "src-linien3-robert-koch-berg",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "20e7437cb4971b10de6d98c5dc808d7b3822480488f96e97cf2117a6a59eec3d",
+   "note": "Datei linieN3-robert-koch-berg.csv"
+  },
+  {
+   "id": "src-linien3-theater-robert-koch",
+   "kind": "timetable",
+   "title": "Fahrplandaten VMT (GTFS), Auszug",
+   "publisher": "VMT GmbH",
+   "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip",
+   "license_id": "lic-cc-by-vmt",
+   "source_date": "2026-12-22",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "ba4eb00cc30267874a0e206c294d34d89870756fad73c90dd2684c9a00548b0e",
+   "note": "Datei linieN3-theater-robert-koch.csv"
+  },
+  {
+   "id": "src-lod2-640-5648-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://geoportal.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "6b59d76cb2c38551c3560f675fa98fa381a37dbc69140240916cc8edad000907",
+   "note": "Datei lod2_640-5648-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-640-5650-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://geoportal.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "6c3788adde9ae1185c732aec5bc6f9e7b4afd9b97e4bd38a0ab504e5e224d325",
+   "note": "Datei lod2_640-5650-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-642-5648-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://geoportal.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "ec9c3166f2d801635cbbb2bca12f0cb4bcbbe7668f342d79fc2d7bdcf918907a",
+   "note": "Datei lod2_642-5648-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-642-5650-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://geoportal.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "dd7eac87bd8a4d6f5c1337009b61edf3cfa1d87d9dba34a90c975808016ce107",
+   "note": "Datei lod2_642-5650-ausschnitt.zip"
+  },
+  {
+   "id": "src-netz-osm",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "e8284b7b34b7589f0a194f0ba4cbf06d029fec55eeb05411124bc02a81eadaa9",
+   "note": "Datei netz.osm.json"
+  },
+  {
+   "id": "src-strassen-osm",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "436b1a665a10939b667e4298318fab4fa3757620dba7ec369a7fa8a08ff0ef4a",
+   "note": "Datei strassen.osm.json"
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-bahnsteig-angenommen",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Halteplatz aus OSM. Lage und Länge der Bahnsteigspanne sowie die Seite sind angenommen."
+  },
+  {
+   "id": "mt-bahnsteig-darstellung",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Platzhalter: Bahnsteigplatte mit angenommener Höhe und angenommenem Kantenabstand."
+  },
+  {
+   "id": "mt-betriebstage",
+   "source_ids": [
+    "src-linie1-anger-augustinerklos",
+    "src-linie1-augustinerklos-kaffeetrichter",
+    "src-linie1-kaffeetrichter-augustinerklos",
+    "src-linie1-robert-koch-kaffeetrichter",
+    "src-linie2-berg-theater",
+    "src-linie2-gorki-anger",
+    "src-linie2-robert-koch-theater",
+    "src-linie2-theater-robert-koch",
+    "src-linie3-anger-robert-koch",
+    "src-linie3-berg-domplatz-nord",
+    "src-linie3-berg-hauptbahnhof",
+    "src-linie3-berg-robert-koch",
+    "src-linie3-kaffeetrichter-robert-koch",
+    "src-linie3-loeberwallgrab-berg",
+    "src-linie3-robert-koch-anger",
+    "src-linie3-robert-koch-berg",
+    "src-linie3-theater-robert-koch",
+    "src-linie4-anger-gorki",
+    "src-linie4-anger-leipziger-plat",
+    "src-linie4-anger-theater",
+    "src-linie4-augustinerklos-gorki",
+    "src-linie4-augustinerklos-leipziger-plat",
+    "src-linie4-berg-theater",
+    "src-linie4-bruehler-garte-leipziger-plat",
+    "src-linie4-domplatz-nord-theater",
+    "src-linie4-gorki-anger",
+    "src-linie4-gorki-leipziger-plat",
+    "src-linie4-kaffeetrichter-anger",
+    "src-linie4-leipziger-plat-anger",
+    "src-linie4-leipziger-plat-bruehler-garte",
+    "src-linie4-leipziger-plat-gorki",
+    "src-linie4-leipziger-plat-hauptbahnhof",
+    "src-linie4-loeberwallgrab-theater",
+    "src-linie4-theater-anger",
+    "src-linie4-theater-hauptbahnhof",
+    "src-linie5-anger-augustinerklos",
+    "src-linie5-augustinerklos-anger",
+    "src-linie5-augustinerklos-bruehler-garte",
+    "src-linie5-augustinerklos-hauptbahnhof",
+    "src-linie5-bruehler-garte-augustinerklos",
+    "src-linie5-kaffeetrichter-augustinerklos",
+    "src-linie5-loeberwallgrab-augustinerklos",
+    "src-linie6-anger-berg",
+    "src-linie6-augustinerklos-kaffeetrichter",
+    "src-linie6-berg-bruehler-garte",
+    "src-linie6-berg-hauptbahnhof",
+    "src-linie6-berg-kaffeetrichter",
+    "src-linie6-bruehler-garte-berg",
+    "src-linie6-kaffeetrichter-anger",
+    "src-linie6-kaffeetrichter-berg",
+    "src-linie6-theater-berg",
+    "src-linien1-anger-augustinerklos",
+    "src-linien1-augustinerklos-anger",
+    "src-linien3-anger-robert-koch",
+    "src-linien3-berg-robert-koch",
+    "src-linien3-robert-koch-anger",
+    "src-linien3-robert-koch-berg",
+    "src-linien3-theater-robert-koch"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Alle Tage, an denen der Datensatz im Ausschnitt genau denselben Fahrplan zeigt wie am 12.01.2027. Andere Tage sind ausgelassen."
+  },
+  {
+   "id": "mt-bruecken",
+   "source_ids": [
+    "src-641250-5648500",
+    "src-641250-5648750",
+    "src-641500-5648500",
+    "src-641500-5648750",
+    "src-641500-5649000",
+    "src-641500-5649500",
+    "src-641500-5649750",
+    "src-641500-5650000",
+    "src-641750-5648500",
+    "src-641750-5648750",
+    "src-641750-5649000",
+    "src-641750-5649250",
+    "src-641750-5649500",
+    "src-641750-5649750",
+    "src-641750-5650000",
+    "src-642000-5648500",
+    "src-642000-5648750",
+    "src-642000-5649000",
+    "src-642000-5649250",
+    "src-642000-5649500",
+    "src-642000-5649750",
+    "src-642000-5650000",
+    "src-642250-5648000",
+    "src-642250-5648250",
+    "src-642250-5648500",
+    "src-642250-5648750",
+    "src-642250-5649000",
+    "src-642250-5649250",
+    "src-642250-5649500",
+    "src-642250-5649750",
+    "src-642250-5650000",
+    "src-642500-5648000",
+    "src-642500-5648250",
+    "src-642500-5648500",
+    "src-642500-5648750",
+    "src-642500-5649000",
+    "src-642500-5649250",
+    "src-642500-5649500",
+    "src-642500-5649750",
+    "src-642500-5650000",
+    "src-642750-5648000",
+    "src-642750-5648250",
+    "src-642750-5648500",
+    "src-642750-5648750",
+    "src-642750-5649000",
+    "src-642750-5649250",
+    "src-642750-5649500",
+    "src-642750-5649750",
+    "src-643000-5648000",
+    "src-643000-5648250",
+    "src-643000-5648500",
+    "src-643000-5648750",
+    "src-643000-5649000",
+    "src-643000-5649250",
+    "src-643000-5649500",
+    "src-643000-5649750",
+    "src-643250-5648000",
+    "src-643250-5648250",
+    "src-643250-5648500",
+    "src-643250-5649500",
+    "src-643250-5649750",
+    "src-dgm1-641-5648-ausschnitt",
+    "src-dgm1-641-5649-ausschnitt",
+    "src-dgm1-641-5650-ausschnitt",
+    "src-dgm1-642-5648-ausschnitt",
+    "src-dgm1-642-5649-ausschnitt",
+    "src-dgm1-642-5650-ausschnitt",
+    "src-dgm1-643-5648-ausschnitt",
+    "src-dgm1-643-5649-ausschnitt"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Brückendeck: Umriss aus dem Luftbild abgelesen, Höhe zwischen den Widerlagern gerade verbunden, Dicke und Übergang zum Gelände angenommen. Pfeiler und Geländer fehlen."
+  },
+  {
+   "id": "mt-fahrplan-1-anger-augustinerklos",
+   "source_ids": [
+    "src-linie1-anger-augustinerklos"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Rieth (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-1-augustinerklos-kaffeetrichter",
+   "source_ids": [
+    "src-linie1-augustinerklos-kaffeetrichter"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Thüringenhalle (98). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-1-kaffeetrichter-augustinerklos",
+   "source_ids": [
+    "src-linie1-kaffeetrichter-augustinerklos"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Europaplatz (84), Rieth (11), Lutherkirche/SWE (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-1-robert-koch-kaffeetrichter",
+   "source_ids": [
+    "src-linie1-robert-koch-kaffeetrichter"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Thüringenhalle (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-2-berg-theater",
+   "source_ids": [
+    "src-linie2-berg-theater"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: P+R-Platz Messe (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-2-gorki-anger",
+   "source_ids": [
+    "src-linie2-gorki-anger"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Anger (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-2-robert-koch-theater",
+   "source_ids": [
+    "src-linie2-robert-koch-theater"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: P+R-Platz Messe (96). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-2-theater-robert-koch",
+   "source_ids": [
+    "src-linie2-theater-robert-koch"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Wiesenhügel (94). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-anger-robert-koch",
+   "source_ids": [
+    "src-linie3-anger-robert-koch"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Urbicher Kreuz (7). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-berg-domplatz-nord",
+   "source_ids": [
+    "src-linie3-berg-domplatz-nord"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Domplatz Nord (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-berg-hauptbahnhof",
+   "source_ids": [
+    "src-linie3-berg-hauptbahnhof"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Hauptbahnhof (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-berg-robert-koch",
+   "source_ids": [
+    "src-linie3-berg-robert-koch"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Urbicher Kreuz (95). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-kaffeetrichter-robert-koch",
+   "source_ids": [
+    "src-linie3-kaffeetrichter-robert-koch"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Urbicher Kreuz (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-loeberwallgrab-berg",
+   "source_ids": [
+    "src-linie3-loeberwallgrab-berg"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Europaplatz (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-robert-koch-anger",
+   "source_ids": [
+    "src-linie3-robert-koch-anger"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Anger (6). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-robert-koch-berg",
+   "source_ids": [
+    "src-linie3-robert-koch-berg"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Europaplatz (97). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-theater-robert-koch",
+   "source_ids": [
+    "src-linie3-theater-robert-koch"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Urbicher Kreuz (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-anger-gorki",
+   "source_ids": [
+    "src-linie4-anger-gorki"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Bindersleben (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-anger-leipziger-plat",
+   "source_ids": [
+    "src-linie4-anger-leipziger-plat"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Ringelberg (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-anger-theater",
+   "source_ids": [
+    "src-linie4-anger-theater"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Bindersleben (1), Hauptfriedhof (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-augustinerklos-gorki",
+   "source_ids": [
+    "src-linie4-augustinerklos-gorki"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Bindersleben (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-augustinerklos-leipziger-plat",
+   "source_ids": [
+    "src-linie4-augustinerklos-leipziger-plat"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Ringelberg (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-berg-theater",
+   "source_ids": [
+    "src-linie4-berg-theater"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Hauptfriedhof (2), Bindersleben (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-bruehler-garte-leipziger-plat",
+   "source_ids": [
+    "src-linie4-bruehler-garte-leipziger-plat"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Ringelberg (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-domplatz-nord-theater",
+   "source_ids": [
+    "src-linie4-domplatz-nord-theater"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Bindersleben (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-gorki-anger",
+   "source_ids": [
+    "src-linie4-gorki-anger"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Anger (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-gorki-leipziger-plat",
+   "source_ids": [
+    "src-linie4-gorki-leipziger-plat"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Ringelberg (96). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-kaffeetrichter-anger",
+   "source_ids": [
+    "src-linie4-kaffeetrichter-anger"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Anger (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-leipziger-plat-anger",
+   "source_ids": [
+    "src-linie4-leipziger-plat-anger"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Anger (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-leipziger-plat-bruehler-garte",
+   "source_ids": [
+    "src-linie4-leipziger-plat-bruehler-garte"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Brühler Garten/Lutherstraße (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-leipziger-plat-gorki",
+   "source_ids": [
+    "src-linie4-leipziger-plat-gorki"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Bindersleben (71), Hauptfriedhof (26). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-leipziger-plat-hauptbahnhof",
+   "source_ids": [
+    "src-linie4-leipziger-plat-hauptbahnhof"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Hauptbahnhof (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-loeberwallgrab-theater",
+   "source_ids": [
+    "src-linie4-loeberwallgrab-theater"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Hauptfriedhof (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-theater-anger",
+   "source_ids": [
+    "src-linie4-theater-anger"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Anger (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-theater-hauptbahnhof",
+   "source_ids": [
+    "src-linie4-theater-hauptbahnhof"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Hauptbahnhof (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-5-anger-augustinerklos",
+   "source_ids": [
+    "src-linie5-anger-augustinerklos"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Zoopark (4), Lutherkirche/SWE (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-5-augustinerklos-anger",
+   "source_ids": [
+    "src-linie5-augustinerklos-anger"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Anger (4). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-5-augustinerklos-bruehler-garte",
+   "source_ids": [
+    "src-linie5-augustinerklos-bruehler-garte"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Brühler Garten/Lutherstraße (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-5-augustinerklos-hauptbahnhof",
+   "source_ids": [
+    "src-linie5-augustinerklos-hauptbahnhof"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Hauptbahnhof (94). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-5-bruehler-garte-augustinerklos",
+   "source_ids": [
+    "src-linie5-bruehler-garte-augustinerklos"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Zoopark (2), Grubenstraße (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-5-kaffeetrichter-augustinerklos",
+   "source_ids": [
+    "src-linie5-kaffeetrichter-augustinerklos"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Zoopark (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-5-loeberwallgrab-augustinerklos",
+   "source_ids": [
+    "src-linie5-loeberwallgrab-augustinerklos"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Zoopark (93), Lutherkirche/SWE (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-6-anger-berg",
+   "source_ids": [
+    "src-linie6-anger-berg"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Rieth (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-6-augustinerklos-kaffeetrichter",
+   "source_ids": [
+    "src-linie6-augustinerklos-kaffeetrichter"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Steigerstraße (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-6-berg-bruehler-garte",
+   "source_ids": [
+    "src-linie6-berg-bruehler-garte"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Brühler Garten/Lutherstraße (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-6-berg-hauptbahnhof",
+   "source_ids": [
+    "src-linie6-berg-hauptbahnhof"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Hauptbahnhof (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-6-berg-kaffeetrichter",
+   "source_ids": [
+    "src-linie6-berg-kaffeetrichter"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Steigerstraße (97). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-6-bruehler-garte-berg",
+   "source_ids": [
+    "src-linie6-bruehler-garte-berg"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Universität (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-6-kaffeetrichter-anger",
+   "source_ids": [
+    "src-linie6-kaffeetrichter-anger"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Anger (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-6-kaffeetrichter-berg",
+   "source_ids": [
+    "src-linie6-kaffeetrichter-berg"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Rieth (95). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-6-theater-berg",
+   "source_ids": [
+    "src-linie6-theater-berg"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Universität (6). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-n1-anger-augustinerklos",
+   "source_ids": [
+    "src-linien1-anger-augustinerklos"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie N1, Ziele laut Datensatz: Europaplatz (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-n1-augustinerklos-anger",
+   "source_ids": [
+    "src-linien1-augustinerklos-anger"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie N1, Ziele laut Datensatz: Anger (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-n3-anger-robert-koch",
+   "source_ids": [
+    "src-linien3-anger-robert-koch"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie N3, Ziele laut Datensatz: Urbicher Kreuz (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-n3-berg-robert-koch",
+   "source_ids": [
+    "src-linien3-berg-robert-koch"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie N3, Ziele laut Datensatz: Urbicher Kreuz (4). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-n3-robert-koch-anger",
+   "source_ids": [
+    "src-linien3-robert-koch-anger"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie N3, Ziele laut Datensatz: Anger (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-n3-robert-koch-berg",
+   "source_ids": [
+    "src-linien3-robert-koch-berg"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie N3, Ziele laut Datensatz: Europaplatz (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-n3-theater-robert-koch",
+   "source_ids": [
+    "src-linien3-theater-robert-koch"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie N3, Ziele laut Datensatz: Urbicher Kreuz (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-gebaeude-lod2-640-5648-ausschnitt",
+   "source_ids": [
+    "src-lod2-640-5648-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2024-08-18",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-640-5650-ausschnitt",
+   "source_ids": [
+    "src-lod2-640-5650-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2026-02-18",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-642-5648-ausschnitt",
+   "source_ids": [
+    "src-lod2-642-5648-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2026-02-17",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-642-5650-ausschnitt",
+   "source_ids": [
+    "src-lod2-642-5650-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2026-02-17",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gelaende",
+   "source_ids": [
+    "src-dgm1-641-5648-ausschnitt",
+    "src-dgm1-641-5649-ausschnitt",
+    "src-dgm1-641-5650-ausschnitt",
+    "src-dgm1-642-5648-ausschnitt",
+    "src-dgm1-642-5649-ausschnitt",
+    "src-dgm1-642-5650-ausschnitt",
+    "src-dgm1-643-5648-ausschnitt",
+    "src-dgm1-643-5649-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Geländemodell aus der genannten Quelle, auf ein gröberes Raster abgetastet."
+  },
+  {
+   "id": "mt-gleis-osm",
+   "source_ids": [
+    "src-dgm1-641-5648-ausschnitt",
+    "src-dgm1-641-5649-ausschnitt",
+    "src-dgm1-641-5650-ausschnitt",
+    "src-dgm1-642-5648-ausschnitt",
+    "src-dgm1-642-5649-ausschnitt",
+    "src-dgm1-642-5650-ausschnitt",
+    "src-dgm1-643-5648-ausschnitt",
+    "src-dgm1-643-5649-ausschnitt",
+    "src-netz-osm"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Lage aus OpenStreetMap, Radien rekonstruiert, Höhe aus dem Geländemodell. Bahnkörper nicht belegt."
+  },
+  {
+   "id": "mt-gleis-osm-richtung",
+   "source_ids": [
+    "src-dgm1-641-5648-ausschnitt",
+    "src-dgm1-641-5649-ausschnitt",
+    "src-dgm1-641-5650-ausschnitt",
+    "src-dgm1-642-5648-ausschnitt",
+    "src-dgm1-642-5649-ausschnitt",
+    "src-dgm1-642-5650-ausschnitt",
+    "src-dgm1-643-5648-ausschnitt",
+    "src-dgm1-643-5649-ausschnitt",
+    "src-netz-osm"
+   ],
+   "evidence": "derived",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Wie gleis-osm. Die Fahrtrichtung steht nicht in OSM, sie ist aus der Lage zum Gegengleis abgeleitet (Rechtsverkehr)."
+  },
+  {
+   "id": "mt-linie-1",
+   "source_ids": [
+    "src-linie1-anger-augustinerklos",
+    "src-linie1-augustinerklos-kaffeetrichter",
+    "src-linie1-kaffeetrichter-augustinerklos",
+    "src-linie1-robert-koch-kaffeetrichter"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 1 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-2",
+   "source_ids": [
+    "src-linie2-berg-theater",
+    "src-linie2-gorki-anger",
+    "src-linie2-robert-koch-theater",
+    "src-linie2-theater-robert-koch"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 2 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-3",
+   "source_ids": [
+    "src-linie3-anger-robert-koch",
+    "src-linie3-berg-domplatz-nord",
+    "src-linie3-berg-hauptbahnhof",
+    "src-linie3-berg-robert-koch",
+    "src-linie3-kaffeetrichter-robert-koch",
+    "src-linie3-loeberwallgrab-berg",
+    "src-linie3-robert-koch-anger",
+    "src-linie3-robert-koch-berg",
+    "src-linie3-theater-robert-koch"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 3 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-4",
+   "source_ids": [
+    "src-linie4-anger-gorki",
+    "src-linie4-anger-leipziger-plat",
+    "src-linie4-anger-theater",
+    "src-linie4-augustinerklos-gorki",
+    "src-linie4-augustinerklos-leipziger-plat",
+    "src-linie4-berg-theater",
+    "src-linie4-bruehler-garte-leipziger-plat",
+    "src-linie4-domplatz-nord-theater",
+    "src-linie4-gorki-anger",
+    "src-linie4-gorki-leipziger-plat",
+    "src-linie4-kaffeetrichter-anger",
+    "src-linie4-leipziger-plat-anger",
+    "src-linie4-leipziger-plat-bruehler-garte",
+    "src-linie4-leipziger-plat-gorki",
+    "src-linie4-leipziger-plat-hauptbahnhof",
+    "src-linie4-loeberwallgrab-theater",
+    "src-linie4-theater-anger",
+    "src-linie4-theater-hauptbahnhof"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 4 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-5",
+   "source_ids": [
+    "src-linie5-anger-augustinerklos",
+    "src-linie5-augustinerklos-anger",
+    "src-linie5-augustinerklos-bruehler-garte",
+    "src-linie5-augustinerklos-hauptbahnhof",
+    "src-linie5-bruehler-garte-augustinerklos",
+    "src-linie5-kaffeetrichter-augustinerklos",
+    "src-linie5-loeberwallgrab-augustinerklos"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 5 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-6",
+   "source_ids": [
+    "src-linie6-anger-berg",
+    "src-linie6-augustinerklos-kaffeetrichter",
+    "src-linie6-berg-bruehler-garte",
+    "src-linie6-berg-hauptbahnhof",
+    "src-linie6-berg-kaffeetrichter",
+    "src-linie6-bruehler-garte-berg",
+    "src-linie6-kaffeetrichter-anger",
+    "src-linie6-kaffeetrichter-berg",
+    "src-linie6-theater-berg"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 6 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-n1",
+   "source_ids": [
+    "src-linien1-anger-augustinerklos",
+    "src-linien1-augustinerklos-anger"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie N1 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-n3",
+   "source_ids": [
+    "src-linien3-anger-robert-koch",
+    "src-linien3-berg-robert-koch",
+    "src-linien3-robert-koch-anger",
+    "src-linien3-robert-koch-berg",
+    "src-linien3-theater-robert-koch"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie N3 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-luftbild",
+   "source_ids": [
+    "src-641250-5648500",
+    "src-641250-5648750",
+    "src-641500-5648500",
+    "src-641500-5648750",
+    "src-641500-5649000",
+    "src-641500-5649500",
+    "src-641500-5649750",
+    "src-641500-5650000",
+    "src-641750-5648500",
+    "src-641750-5648750",
+    "src-641750-5649000",
+    "src-641750-5649250",
+    "src-641750-5649500",
+    "src-641750-5649750",
+    "src-641750-5650000",
+    "src-642000-5648500",
+    "src-642000-5648750",
+    "src-642000-5649000",
+    "src-642000-5649250",
+    "src-642000-5649500",
+    "src-642000-5649750",
+    "src-642000-5650000",
+    "src-642250-5648000",
+    "src-642250-5648250",
+    "src-642250-5648500",
+    "src-642250-5648750",
+    "src-642250-5649000",
+    "src-642250-5649250",
+    "src-642250-5649500",
+    "src-642250-5649750",
+    "src-642250-5650000",
+    "src-642500-5648000",
+    "src-642500-5648250",
+    "src-642500-5648500",
+    "src-642500-5648750",
+    "src-642500-5649000",
+    "src-642500-5649250",
+    "src-642500-5649500",
+    "src-642500-5649750",
+    "src-642500-5650000",
+    "src-642750-5648000",
+    "src-642750-5648250",
+    "src-642750-5648500",
+    "src-642750-5648750",
+    "src-642750-5649000",
+    "src-642750-5649250",
+    "src-642750-5649500",
+    "src-642750-5649750",
+    "src-643000-5648000",
+    "src-643000-5648250",
+    "src-643000-5648500",
+    "src-643000-5648750",
+    "src-643000-5649000",
+    "src-643000-5649250",
+    "src-643000-5649500",
+    "src-643000-5649750",
+    "src-643250-5648000",
+    "src-643250-5648250",
+    "src-643250-5648500",
+    "src-643250-5649500",
+    "src-643250-5649750"
+   ],
+   "evidence": "confirmed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Amtliches Luftbild als Bodentextur, umgerechnet auf 0,28 m je Bildpunkt."
+  },
+  {
+   "id": "mt-prueffahrweg",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Prüffahrweg aus dem Importwerkzeug. Keine Linie, kein Fahrplan."
+  },
+  {
+   "id": "mt-querungen",
+   "source_ids": [
+    "src-dgm1-641-5648-ausschnitt",
+    "src-dgm1-641-5649-ausschnitt",
+    "src-dgm1-641-5650-ausschnitt",
+    "src-dgm1-642-5648-ausschnitt",
+    "src-dgm1-642-5649-ausschnitt",
+    "src-dgm1-642-5650-ausschnitt",
+    "src-dgm1-643-5648-ausschnitt",
+    "src-dgm1-643-5649-ausschnitt",
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Straßen sind nicht erfasst. An belegten Querungen ist ein kurzes Stück quer zum Gleis angenommen, an Gebäuden gekürzt."
+  },
+  {
+   "id": "mt-richtung-offen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Fahrtrichtung nicht in der Quelle, als zweirichtig übernommen."
+  },
+  {
+   "id": "mt-signal-mast-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Abstand, Höhe, Seite und Bauform angenommen, OSM nennt sie nicht."
+  },
+  {
+   "id": "mt-signal-osm",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Standort und Signalbilder laut OpenStreetMap, vor Ort nicht geprüft. Kein Standortnachweis."
+  },
+  {
+   "id": "mt-signal-steuerung-angenommen",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Dass es eine Ampel oder ein Signal gibt, steht in OSM. Zuordnung, Anmeldung und Schaltzeiten sind angenommen."
+  },
+  {
+   "id": "mt-speiseabschnitt-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Speiseabschnitte unbekannt, alles in einem."
+  },
+  {
+   "id": "mt-strassen",
+   "source_ids": [
+    "src-strassen-osm"
+   ],
+   "evidence": "single_source",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Straßenachsen, Einbahnstraßen, Tempo und Ampelstandorte aus OSM. Vorfahrt nach Straßenart, Ampelplan und Verkehrsmenge sind angenommen. Kurze Stücke zwischen Knoten sind zusammengefasst."
+  },
+  {
+   "id": "mt-tempo-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Geschwindigkeit angenommen, kein Nachweis."
+  },
+  {
+   "id": "mt-umlaeufe",
+   "source_ids": [
+    "src-linie1-anger-augustinerklos",
+    "src-linie1-augustinerklos-kaffeetrichter",
+    "src-linie1-kaffeetrichter-augustinerklos",
+    "src-linie1-robert-koch-kaffeetrichter",
+    "src-linie2-berg-theater",
+    "src-linie2-gorki-anger",
+    "src-linie2-robert-koch-theater",
+    "src-linie2-theater-robert-koch",
+    "src-linie3-anger-robert-koch",
+    "src-linie3-berg-domplatz-nord",
+    "src-linie3-berg-hauptbahnhof",
+    "src-linie3-berg-robert-koch",
+    "src-linie3-kaffeetrichter-robert-koch",
+    "src-linie3-loeberwallgrab-berg",
+    "src-linie3-robert-koch-anger",
+    "src-linie3-robert-koch-berg",
+    "src-linie3-theater-robert-koch",
+    "src-linie4-anger-gorki",
+    "src-linie4-anger-leipziger-plat",
+    "src-linie4-anger-theater",
+    "src-linie4-augustinerklos-gorki",
+    "src-linie4-augustinerklos-leipziger-plat",
+    "src-linie4-berg-theater",
+    "src-linie4-bruehler-garte-leipziger-plat",
+    "src-linie4-domplatz-nord-theater",
+    "src-linie4-gorki-anger",
+    "src-linie4-gorki-leipziger-plat",
+    "src-linie4-kaffeetrichter-anger",
+    "src-linie4-leipziger-plat-anger",
+    "src-linie4-leipziger-plat-bruehler-garte",
+    "src-linie4-leipziger-plat-gorki",
+    "src-linie4-leipziger-plat-hauptbahnhof",
+    "src-linie4-loeberwallgrab-theater",
+    "src-linie4-theater-anger",
+    "src-linie4-theater-hauptbahnhof",
+    "src-linie5-anger-augustinerklos",
+    "src-linie5-augustinerklos-anger",
+    "src-linie5-augustinerklos-bruehler-garte",
+    "src-linie5-augustinerklos-hauptbahnhof",
+    "src-linie5-bruehler-garte-augustinerklos",
+    "src-linie5-kaffeetrichter-augustinerklos",
+    "src-linie5-loeberwallgrab-augustinerklos",
+    "src-linie6-anger-berg",
+    "src-linie6-augustinerklos-kaffeetrichter",
+    "src-linie6-berg-bruehler-garte",
+    "src-linie6-berg-hauptbahnhof",
+    "src-linie6-berg-kaffeetrichter",
+    "src-linie6-bruehler-garte-berg",
+    "src-linie6-kaffeetrichter-anger",
+    "src-linie6-kaffeetrichter-berg",
+    "src-linie6-theater-berg",
+    "src-linien1-anger-augustinerklos",
+    "src-linien1-augustinerklos-anger",
+    "src-linien3-anger-robert-koch",
+    "src-linien3-berg-robert-koch",
+    "src-linien3-robert-koch-anger",
+    "src-linien3-robert-koch-berg",
+    "src-linien3-theater-robert-koch"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Jede Fahrt ist ein eigener Umlauf: Im Ausschnitt wendet keine Linie so, dass sich die Umläufe ableiten ließen. Eingesetzte Fahrzeuge sind unbekannt."
+  },
+  {
+   "id": "mt-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht belegt."
+  },
+  {
+   "id": "mt-weiche-angenommen",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Weichenlage aus OSM, Antrieb, Verschluss und Weichentempo nicht belegt."
+  }
+ ]
+}

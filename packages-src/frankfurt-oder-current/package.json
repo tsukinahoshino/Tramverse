@@ -1,0 +1,46 @@
+{
+ "format": "tramverse.package-source",
+ "format_version": "1.5.0",
+ "package_id": "frankfurt-oder-current",
+ "version": "0.1.0",
+ "channel": "dev",
+ "title": "Frankfurt (Oder) – Innenstadt",
+ "city": {
+  "slug": "frankfurt-oder",
+  "name": "Frankfurt (Oder)",
+  "country": "DE",
+  "state": "DE-BB",
+  "fictional": false
+ },
+ "epoch": {
+  "slug": "current",
+  "label": "heute",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-11",
+  "reference_date": "2026-12-28",
+  "rulebook_id": "de-bostrab-1987"
+ },
+ "spatial": {
+  "crs_horizontal": "EPSG:25833",
+  "crs_vertical": "EPSG:7837",
+  "origin": {
+   "easting_m": 469000,
+   "northing_m": 5799000,
+   "height_m": 30.0
+  },
+  "extent": {
+   "min_e": -750,
+   "min_n": -750,
+   "min_h": -14,
+   "max_e": 1000,
+   "max_n": 1250,
+   "max_h": 87
+  }
+ },
+ "compatibility": {
+  "contract": "1.5.0",
+  "app_min": "0.1.0",
+  "app_max_exclusive": null,
+  "godot": "4.8"
+ }
+}

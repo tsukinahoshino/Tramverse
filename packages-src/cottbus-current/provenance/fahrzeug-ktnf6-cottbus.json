@@ -1,0 +1,101 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "cottbus-current",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-traminfo-cottbus",
+   "kind": "web",
+   "title": "Wagenpark Cottbus",
+   "publisher": "tram-info.de",
+   "reference": "http://traminfo.de/wagenp/cottbus.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-kt4d",
+   "kind": "web",
+   "title": "Tatra KT4",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Tatra_KT4",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-ktnf6cottbus-wagenpark",
+   "source_ids": [
+    "src-traminfo-cottbus"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Tatra KTNF6, Cottbus: 19 Wagen im Linienverkehr, davon 147 abgestellt, Stand 9. Dezember 2026. Das Modell trägt immer die Nummer 148, seine Farben sind angenommen."
+  },
+  {
+   "id": "mt-ktnf6cottbus-bauart",
+   "source_ids": [
+    "src-wiki-kt4d"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Umbau des KT4D mit niederflurigem Mittelteil: rund 8 m länger und etwa 10 t schwerer als der KT4D (18,11 m, 20,3 t), Motoren mit 50 bis 54 kW statt 45 kW, 17 Sitzplätze im Mittelteil."
+  },
+  {
+   "id": "mt-ktnf6cottbus-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Dazu Leermasse aus KT4D plus 10 t, Leistung aus vier Motoren mit 50 kW, Höhe und Höchstgeschwindigkeit wie beim KT4D, die übrigen Plätze und die Lage der Fahrwerke. Pedale statt Fahrhebel sind von der Grundbauart Tatra übernommen."
+  },
+  {
+   "id": "mt-ktnf6cottbus-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

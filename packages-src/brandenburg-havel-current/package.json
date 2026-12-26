@@ -2,9 +2,9 @@
  "format": "tramverse.package-source",
  "format_version": "1.5.0",
  "package_id": "brandenburg-havel-current",
- "version": "0.3.0",
+ "version": "0.4.0",
  "channel": "dev",
- "title": "Brandenburg an der Havel – Linien 1 und 6 (Prototyp)",
+ "title": "Brandenburg an der Havel – Linien 1 und 6",
  "city": {
   "slug": "brandenburg-havel",
   "name": "Brandenburg an der Havel",
@@ -29,12 +29,12 @@
    "height_m": 30.0
   },
   "extent": {
-   "min_e": -500,
-   "min_n": -1000,
-   "min_h": 0,
+   "min_e": -6500,
+   "min_n": -750,
+   "min_h": -8,
    "max_e": 750,
-   "max_n": 750,
-   "max_h": 12
+   "max_n": 4000,
+   "max_h": 47
   }
  },
  "compatibility": {

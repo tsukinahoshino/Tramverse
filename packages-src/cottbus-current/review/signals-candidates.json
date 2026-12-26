@@ -1,0 +1,1103 @@
+[
+ {
+  "osm_node": 1313612571,
+  "lon": 14.327196,
+  "lat": 51.7494646,
+  "tags": {
+   "check_date": "2025-01-25",
+   "operator": "Cottbusverkehr GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "closed",
+   "railway:electricity:ref": "301 8/9",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 1323851307,
+  "lon": 14.3280975,
+  "lat": 51.7493839,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "20"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 1325316765,
+  "lon": 14.3309569,
+  "lat": 51.7614054,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "backward",
+   "railway:signal:position": "overhead",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "sign",
+   "railway:signal:switch:states": "DE-BOStrab:w14"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 1405728238,
+  "lon": 14.3322389,
+  "lat": 51.7483418,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "right",
+   "railway:signal:speed_limit": "DE-BOStrab:g3",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "none"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3201759580,
+  "lon": 14.3278621,
+  "lat": 51.7493682,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f2;DE-BOStrab:f4",
+   "railway:signal:position": "right"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3201865762,
+  "lon": 14.3293842,
+  "lat": 51.7492275,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g3",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "none"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3201866561,
+  "lon": 14.3280942,
+  "lat": 51.7493592,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "20"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3202147663,
+  "lon": 14.3292389,
+  "lat": 51.7492778,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f2;DE-BOStrab:f3;DE-BOStrab:f4",
+   "railway:signal:position": "right"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3202160464,
+  "lon": 14.3317741,
+  "lat": 51.7490113,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "backward",
+   "railway:signal:position": "overhead",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "sign",
+   "railway:signal:switch:states": "DE-BOStrab:w14"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3202206561,
+  "lon": 14.3327369,
+  "lat": 51.749717,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f2;DE-BOStrab:f4",
+   "railway:signal:position": "right"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3202206662,
+  "lon": 14.3329206,
+  "lat": 51.7502845,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:switch": "DE-BOStrab:st2",
+   "railway:signal:switch:form": "sign"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3202206761,
+  "lon": 14.3329598,
+  "lat": 51.7502814,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:PT_priority": "requested;off",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3202232068,
+  "lon": 14.3321403,
+  "lat": 51.758121,
+  "tags": {
+   "check_date": "2025-01-25",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "none",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3202317762,
+  "lon": 14.3309363,
+  "lat": 51.760769,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "backward",
+   "railway:signal:position": "overhead",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "sign",
+   "railway:signal:switch:states": "DE-BOStrab:w14"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3202317768,
+  "lon": 14.3314938,
+  "lat": 51.7609934,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "backward",
+   "railway:signal:position": "overhead",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "sign",
+   "railway:signal:switch:states": "DE-BOStrab:w14"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3202318775,
+  "lon": 14.3309338,
+  "lat": 51.7613331,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "15"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3202319361,
+  "lon": 14.3309599,
+  "lat": 51.761331,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "15"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3213270309,
+  "lon": 14.3328977,
+  "lat": 51.7653855,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:height": "normal",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4",
+   "railway:signal:position": "right"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3213270753,
+  "lon": 14.331092,
+  "lat": 51.762174,
+  "tags": {
+   "operator": "Cottbusverkehr GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "303-9/10",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3213270843,
+  "lon": 14.3347205,
+  "lat": 51.767869,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "sign",
+   "railway:signal:switch:states": "DE-BOStrab:w14"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3213272008,
+  "lon": 14.3311383,
+  "lat": 51.7625409,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g3",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "none"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3213272010,
+  "lon": 14.3310876,
+  "lat": 51.7625483,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "20"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3213272362,
+  "lon": 14.3310369,
+  "lat": 51.7621757,
+  "tags": {
+   "operator": "Cottbusverkehr GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "303-9/10",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3213272383,
+  "lon": 14.3344917,
+  "lat": 51.767457,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:switch": "DE-BOStrab:st2",
+   "railway:signal:switch:form": "sign"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 5764019430,
+  "lon": 14.3280632,
+  "lat": 51.7497825,
+  "tags": {
+   "check_date": "2025-01-25",
+   "operator": "Cottbusverkehr GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "closed",
+   "railway:electricity:ref": "301 26/27",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 5764019440,
+  "lon": 14.3281116,
+  "lat": 51.7497923,
+  "tags": {
+   "check_date": "2025-01-25",
+   "operator": "Cottbusverkehr GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "closed",
+   "railway:electricity:ref": "301 26/27",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 5820769582,
+  "lon": 14.3259552,
+  "lat": 51.7498038,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "15"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 5820769584,
+  "lon": 14.3261372,
+  "lat": 51.7495915,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "15"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 5820769595,
+  "lon": 14.3259652,
+  "lat": 51.7497095,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:PT_priority": "requested;off",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4",
+   "railway:signal:position": "right"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 5820769596,
+  "lon": 14.3260151,
+  "lat": 51.749799,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "20"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 10629600603,
+  "lon": 14.3332563,
+  "lat": 51.7570971,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:PT_priority": "requested;off",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4",
+   "railway:signal:position": "bridge"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12021054190,
+  "lon": 14.3344451,
+  "lat": 51.7674681,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g3",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "none"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12021054191,
+  "lon": 14.3346949,
+  "lat": 51.7677506,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "right",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "light",
+   "railway:signal:switch:height": "normal",
+   "railway:signal:switch:states": "DE-BOStrab:w11;DE-BOStrab:w12",
+   "ref": "901"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011394,
+  "lon": 14.3327591,
+  "lat": 51.7497775,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "right",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "light",
+   "railway:signal:switch:states": "DE-BOStrab:w11;DE-BOStrab:w12",
+   "ref": "105"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011397,
+  "lon": 14.3299879,
+  "lat": 51.749211,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "right",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "sign",
+   "railway:signal:switch:states": "DE-BOStrab:w14"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011398,
+  "lon": 14.3299979,
+  "lat": 51.7492102,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "left",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "light",
+   "railway:signal:switch:states": "DE-BOStrab:w11;DE-BOStrab:w12;DE-BOStrab:w13",
+   "ref": "405"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011399,
+  "lon": 14.3290607,
+  "lat": 51.7492941,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "20"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011400,
+  "lon": 14.327653,
+  "lat": 51.7493864,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "right",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "light",
+   "railway:signal:switch:states": "DE-BOStrab:w11;DE-BOStrab:w12",
+   "ref": "407"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011401,
+  "lon": 14.3271869,
+  "lat": 51.74943,
+  "tags": {
+   "check_date": "2025-01-25",
+   "operator": "Cottbusverkehr GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "closed",
+   "railway:electricity:ref": "301 8/9",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011402,
+  "lon": 14.3268965,
+  "lat": 51.7494928,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:speed_limit": "DE-BOStrab:g3",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "none",
+   "railway:signal:switch": "DE-BOStrab:st2",
+   "railway:signal:switch:form": "sign"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011403,
+  "lon": 14.3266239,
+  "lat": 51.749518,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:PT_priority": "requested;off",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4",
+   "railway:signal:position": "right"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011405,
+  "lon": 14.3281223,
+  "lat": 51.750144,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "20"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011406,
+  "lon": 14.3305067,
+  "lat": 51.7491648,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:switch": "DE-BOStrab:st2",
+   "railway:signal:switch:form": "sign"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011407,
+  "lon": 14.330924,
+  "lat": 51.7490885,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:switch": "DE-BOStrab:st2",
+   "railway:signal:switch:form": "sign"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011408,
+  "lon": 14.3313184,
+  "lat": 51.7490527,
+  "tags": {
+   "check_date": "2025-01-25",
+   "operator": "Cottbusverkehr GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "301-3/4",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011409,
+  "lon": 14.331328,
+  "lat": 51.7490921,
+  "tags": {
+   "check_date": "2025-01-25",
+   "operator": "Cottbusverkehr GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "301-3/4",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011410,
+  "lon": 14.3315141,
+  "lat": 51.7490349,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "right",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "light",
+   "railway:signal:switch:states": "DE-BOStrab:w11;DE-BOStrab:w12",
+   "ref": "401"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011411,
+  "lon": 14.3317555,
+  "lat": 51.749013,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f2;DE-BOStrab:f3;DE-BOStrab:f4",
+   "railway:signal:position": "right"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011413,
+  "lon": 14.3331105,
+  "lat": 51.7509794,
+  "tags": {
+   "check_date": "2025-01-25",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "none",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011414,
+  "lon": 14.33307,
+  "lat": 51.750982,
+  "tags": {
+   "check_date": "2025-01-25",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "none",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011415,
+  "lon": 14.3332261,
+  "lat": 51.7518907,
+  "tags": {
+   "check_date": "2025-01-25",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "closed",
+   "railway:electricity:ref": "none",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011416,
+  "lon": 14.3331836,
+  "lat": 51.7518927,
+  "tags": {
+   "check_date": "2025-01-25",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "closed",
+   "railway:electricity:ref": "none",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead",
+   "source": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011423,
+  "lon": 14.3327777,
+  "lat": 51.7574758,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:PT_priority": "requested;off",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4",
+   "railway:signal:position": "right"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011424,
+  "lon": 14.3323461,
+  "lat": 51.7578501,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:departure": "DE-BOStrab:a1",
+   "railway:signal:departure:form": "light",
+   "railway:signal:departure:states": "DE-BOStrab:a2;off",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "right"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011425,
+  "lon": 14.332199,
+  "lat": 51.7581388,
+  "tags": {
+   "check_date": "2025-01-25",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "none",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011428,
+  "lon": 14.3309032,
+  "lat": 51.760469,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "20",
+   "railway:signal:switch": "DE-BOStrab:st2",
+   "railway:signal:switch:form": "sign"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011429,
+  "lon": 14.3308543,
+  "lat": 51.7604716,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g3",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "none"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011430,
+  "lon": 14.3309222,
+  "lat": 51.7606457,
+  "tags": {
+   "operator": "Cottbusverkehr GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "302-19/20",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011431,
+  "lon": 14.3308709,
+  "lat": 51.7606475,
+  "tags": {
+   "operator": "Cottbusverkehr GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "302-19/20",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011432,
+  "lon": 14.3309607,
+  "lat": 51.7614676,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "right",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "light",
+   "railway:signal:switch:states": "DE-BOStrab:w11;DE-BOStrab:w12;DE-BOStrab:w13",
+   "ref": "801"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011433,
+  "lon": 14.3310121,
+  "lat": 51.761944,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:switch": "DE-BOStrab:st2",
+   "railway:signal:switch:form": "sign"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12023011434,
+  "lon": 14.3326389,
+  "lat": 51.7650499,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:PT_priority": "requested;off",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:height": "normal",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f1;DE-BOStrab:f4",
+   "railway:signal:position": "right"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12520408138,
+  "lon": 14.328524,
+  "lat": 51.7513739,
+  "tags": {
+   "check_date": "2025-01-25",
+   "operator": "Cottbusverkehr GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "301 12/13",
+   "railway:signal:direction": "forward",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12520408139,
+  "lon": 14.3284717,
+  "lat": 51.7513749,
+  "tags": {
+   "check_date": "2025-01-25",
+   "operator": "Cottbusverkehr GmbH",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "301 12/13",
+   "railway:signal:direction": "forward",
+   "railway:signal:electricity": "DE-BOStrab:st7",
+   "railway:signal:electricity:form": "sign",
+   "railway:signal:electricity:type": "power_off_shortly",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12527558095,
+  "lon": 14.3274976,
+  "lat": 51.7500533,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "backward",
+   "railway:signal:position": "overhead",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "sign",
+   "railway:signal:switch:states": "DE-BOStrab:w14"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12527558097,
+  "lon": 14.3326528,
+  "lat": 51.749305,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "backward",
+   "railway:signal:position": "overhead",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "sign",
+   "railway:signal:switch:states": "DE-BOStrab:w14"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12630714965,
+  "lon": 14.3323591,
+  "lat": 51.7484972,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "backward",
+   "railway:signal:position": "overhead",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "sign",
+   "railway:signal:switch:states": "DE-BOStrab:w14"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 13571352136,
+  "lon": 14.3303907,
+  "lat": 51.7611255,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:minor:form": "sign",
+   "railway:signal:minor:type": "give_way",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 13571352137,
+  "lon": 14.3302386,
+  "lat": 51.7611413,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "right",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "light",
+   "railway:signal:switch:height": "normal",
+   "railway:signal:switch:states": "DE-BOStrab:w11;DE-BOStrab:w12;DE-BOStrab:w13"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 14020273595,
+  "lon": 14.3285021,
+  "lat": 51.7508343,
+  "tags": {
+   "check_date": "2024-10-05",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "15"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 14020273596,
+  "lon": 14.328487,
+  "lat": 51.7511032,
+  "tags": {
+   "check_date": "2024-10-05",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:minor": "DE-BOStrab:st25",
+   "railway:signal:minor:form": "sign",
+   "railway:signal:minor:type": "brake",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 14020314839,
+  "lon": 14.3284987,
+  "lat": 51.7518223,
+  "tags": {
+   "check_date": "2024-10-07",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:minor": "DE-BOStrab:st25",
+   "railway:signal:minor:form": "sign",
+   "railway:signal:minor:type": "brake",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 14020314840,
+  "lon": 14.3283981,
+  "lat": 51.7537906,
+  "tags": {
+   "check_date": "2024-10-07",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:minor": "DE-BOStrab:st24a",
+   "railway:signal:minor:form": "sign",
+   "railway:signal:minor:type": "has_priority",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ }
+]

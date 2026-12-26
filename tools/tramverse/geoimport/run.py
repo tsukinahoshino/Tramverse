@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from .. import contracts
-from . import buildings as buildings_mod, operation, osm, roads as roads_mod, scene, signals as signals_mod, timetable as timetable_mod
+from . import bridges as bridges_mod, buildings as buildings_mod, corridor, grades, operation, osm, roads as roads_mod, scene, signals as signals_mod, timetable as timetable_mod
 from .common import GeoImportError, Report, expand
 from .crs import Projector
 from .dgm import Bridge, Terrain, read_tiles
@@ -37,24 +37,47 @@ def load_config(path):
     return config
 
 
-def _roads(config, data_dir, projector, origin, terrain, area, track, prov, report):
-    """Straßennetz aus roads.files, leer ohne Datei. Die Datei ist freiwillig: Ohne sie bleiben die angenommenen Stücke."""
-    spec = config["roads"]
+def _read_roads(config, data_dir, prov, report):
+    """(Auszug, Quellen) aus roads.files, None ohne Datei. Die Datei ist freiwillig: Ohne sie bleiben die angenommenen Stücke."""
+    spec = config.get("roads") or {}
     files = [f for f in spec.get("files", []) if glob.glob(str(pathlib.Path(data_dir) / f))]
     if not files:
         if spec.get("files"):
             report.note(f"Straßennetz fehlt ({', '.join(spec['files'])}), Verkehr fährt nur auf angenommenen Stücken an Querungen")
-        return []
+        return None
     extract, sources = osm.Extract(), []
     for path in expand(files, data_dir):
         source_id, _ = prov.source({"preset": "osm", "retrieved_on": spec.get("retrieved_on")}, path)
         sources.append(source_id)
         for part in osm.read_osm(path):
             extract.merge(part, source_id)
+    return extract, sources
+
+
+def _mark_crossings(extract, streets, report):
+    """Punkte, die Gleis und Straße in OSM gemeinsam haben, sind Übergänge, auch wenn der Export die Kennzeichnung nicht enthält."""
+    shared = {n for nodes, tags in streets.ways.values() if tags.get("highway", "").removesuffix("_link") in roads_mod.RANK for n in nodes}
+    count = 0
+    for nodes, tags in extract.ways.values():
+        if tags.get("railway") != "tram":
+            continue
+        for before, n, after in zip([None, *nodes], nodes, [*nodes[1:], None]):
+            if n in shared and before not in shared and after not in shared and not extract.nodes[n][2].get("railway"):
+                extract.add_node(n, *extract.nodes[n][:2], {"railway": "level_crossing"})
+                count += 1
+    if count:
+        report.stats["Übergänge aus gemeinsamen Punkten von Gleis und Straße"] = count
+
+
+def _roads(streets, projector, origin, terrain, area, track, prov, report, keep=None):
+    """Straßennetz aus dem Auszug."""
+    if not streets:
+        return []
+    extract, sources = streets
     meta = prov.meta("strassen", sources, *prov.grade(sources), "Straßenachsen, Einbahnstraßen, Tempo und Ampelstandorte aus OSM. Vorfahrt nach Straßenart, Ampelplan "
                      "und Verkehrsmenge sind angenommen. Kurze Stücke zwischen Knoten sind zusammengefasst.")
     local = (area[0] - origin["easting_m"], area[1] - origin["northing_m"], area[2] - origin["easting_m"], area[3] - origin["northing_m"])
-    return roads_mod.network(extract, projector, origin, terrain, local, track, meta, report)
+    return roads_mod.network(extract, projector, origin, terrain, local, track, meta, report, keep)
 
 
 def _dump(path, data):
@@ -102,17 +125,35 @@ def run(config_path, data_dir, out_dir):
                 photos.append((path, source_id))
             else:
                 building_inputs.append((path, source_id, profile))
+    streets = _read_roads(config, data_dir, prov, report)
+    if streets and config.get("crossings_from_roads"):
+        _mark_crossings(extract, streets[0], report)
     terrain = Terrain(tiles, projector) if tiles else None
     if terrain:
         terrain.source_ids = dgm_sources
         terrain.bridges = [Bridge(b["name"], b["corners"], terrain, b.get("levels_m")) for b in config.get("bridges", [])]
-        for bridge in terrain.bridges:
+        named = len(terrain.bridges)
+        if config.get("bridges_from_osm"):
+            terrain.bridges += bridges_mod.from_osm([extract] + ([streets[0]] if streets else []), projector, terrain, report)
+        for bridge in terrain.bridges[:named]:
             report.stats[f"Brücke {bridge.name}, Höhe an den Widerlagern m"] = " und ".join(f"{h:.1f}" for h in bridge.levels)
 
     builder = TrackBuilder(extract, projector, config["bbox"], terrain, prov, origin,
-                           {"dgm_sources": dgm_sources, "default_speed_kmh": config.get("default_speed_kmh", 30), "gauge_mm": config.get("gauge_mm"),
+                           {"dgm_sources": dgm_sources, "default_speed_kmh": config.get("default_speed_kmh", 30), "speed_zones": config.get("speed_zones", []), "opposite_stops": config.get("opposite_stops", []), "gauge_mm": config.get("gauge_mm"),
                             "infer_directions": config.get("infer_directions", True), "track_to_edge": config.get("track_to_edge", False), "smooth": config.get("smooth_track")}, report)
     track = builder.build()
+    if terrain:
+        below = []
+        for place in config.get("underpasses", []):
+            w, s, e, n = place["bbox"]
+            xs, ys = projector.wgs84([w, e, e, w], [s, s, n, n])
+            below.append((min(xs), min(ys), max(xs), max(ys)))
+            report.note(f"Unterführung {place['name']}: Gleishöhe gerade verbunden, das Bauwerk darüber fehlt")
+        grades.level(track, builder.structures, below, lambda s, m: builder.point(s, m)[:2], report)
+    keep = None
+    if config.get("corridor_m"):
+        keep = corridor.cells((builder.point(s, float(m))[:2] for s, length in builder.length.items() for m in np.linspace(0.0, length, max(2, int(length / 10) + 1))),
+                              config["corridor_m"])
 
     def found():
         for path, source_id, profile in building_inputs:
@@ -121,14 +162,14 @@ def run(config_path, data_dir, out_dir):
 
     out = _prepare(out_dir)
     head = lambda name: {"format": f"tramverse.{name}", "format_version": FORMAT, "package_id": package_id}
-    city = scene.build(package_id, track, found(), terrain, origin, area, prov, out, report, FORMAT, Ortho(photos) if photos else None, builder.platform_width)
+    city = scene.build(package_id, track, found(), terrain, origin, area, prov, out, report, FORMAT, Ortho(photos) if photos else None, builder.platform_width, keep)
 
     stubs = []
     if config.get("roads"):
         sources = {s for c in track["crossings"] for s in prov.metas.get(c["meta"], {}).get("source_ids", [])}
         meta = prov.meta("querungen", sources, "assumed", 5, config["roads"]["note"])
         stubs = roads_mod.build(track, [b["footprint"] for b in city["buildings"]], meta, config["roads"].get("reach_m", roads_mod.REACH_M))
-        network = _roads(config, data_dir, projector, origin, terrain, area, track, prov, report)
+        network = _roads(streets, projector, origin, terrain, area, track, prov, report, keep)
         if network:                # Fußwege und Querungen abseits des Netzes bleiben angenommen.
             walks = [s for s in stubs if s["kind"] == "foot"] + roads_mod.uncovered(stubs, network)
             for number, walk in enumerate(walks, len(network) + 1):

@@ -1,0 +1,299 @@
+{
+ "package": {
+  "title": "Cottbus – Innenstadt",
+  "version": "0.1.0"
+ },
+ "city": {
+  "slug": "cottbus",
+  "name": "Cottbus",
+  "country": "DE",
+  "state": "DE-BB",
+  "fictional": false
+ },
+ "epoch": {
+  "slug": "current",
+  "label": "heute",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-11",
+  "reference_date": "2026-12-28",
+  "rulebook_id": "de-bostrab-1987"
+ },
+ "crs": {
+  "horizontal": "EPSG:25833",
+  "vertical": "EPSG:7837"
+ },
+ "origin": {
+  "easting_m": 454000,
+  "northing_m": 5734000,
+  "height_m": 70.0
+ },
+ "bbox": [
+  14.3235,
+  51.7478,
+  14.3415,
+  51.7682
+ ],
+ "default_speed_kmh": 30,
+ "gauge_mm": 1000,
+ "inputs": [
+  {
+   "type": "osm",
+   "files": [
+    "osm/netz.osm.json"
+   ],
+   "preset": "osm",
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "dgm",
+   "files": [
+    "gelaende/*.zip"
+   ],
+   "preset": "lgb-dgm",
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "buildings",
+   "files": [
+    "gebaeude/*.zip"
+   ],
+   "preset": "lgb-lod2",
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "ortho",
+   "files": [
+    "luftbild/*.jpg"
+   ],
+   "preset": "lgb-dop",
+   "retrieved_on": "2026-12-26"
+  }
+ ],
+ "routes": [
+  {
+   "id": "linie-4",
+   "label": "Hauptbahnhof – Stadtpromenade – Bonnaskenplatz",
+   "via": [
+    "Cottbus, Hauptbahnhof",
+    "Görlitzer Straße",
+    "Cottbus, Marienstraße/Glad House",
+    "Cottbus, Stadtpromenade",
+    "Cottbus, Stadthalle/Puschkinpromenade",
+    "Cottbus, Zimmerstraße",
+    "Cottbus, Bonnaskenplatz"
+   ]
+  },
+  {
+   "id": "linie-3",
+   "label": "Goethestraße – Altmarkt – Hauptbahnhof",
+   "via": [
+    "Cottbus, Goethestraße",
+    "Cottbus, Altmarkt",
+    "Stadthalle/Post",
+    "August-Bebel-Straße",
+    "Cottbus, Stadtmuseum",
+    "Cottbus, Hauptbahnhof"
+   ]
+  }
+ ],
+ "track_to_edge": true,
+ "smooth_track": {
+  "min_radius_m": 20,
+  "tolerance_m": 0.4
+ },
+ "vehicles": [
+  "skoda-47t-cottbus",
+  "ktnf6-cottbus",
+  "atw-cottbus-65",
+  "atw-cottbus-92",
+  "atw-cottbus-901"
+ ],
+ "timetable": {
+  "source": {
+   "preset": "vbb-gtfs",
+   "retrieved_on": "2026-12-26",
+   "source_date": "2026-12-23"
+  },
+  "stop_names": {
+   "Altmarkt": "Cottbus, Altmarkt",
+   "August-Bebel-Str.": "August-Bebel-Straße",
+   "Bonnaskenplatz": "Cottbus, Bonnaskenplatz",
+   "Goethestr.": "Cottbus, Goethestraße",
+   "Görlitzer Str.": "Görlitzer Straße",
+   "Hauptbahnhof": "Cottbus, Hauptbahnhof",
+   "Marienstraße/Glad House": "Cottbus, Marienstraße/Glad House",
+   "Schillerstr.": "Schillerstraße",
+   "Stadthalle Post": "Stadthalle/Post",
+   "Stadthalle Puschkinpromenade": "Cottbus, Stadthalle/Puschkinpromenade",
+   "Stadtmuseum": "Cottbus, Stadtmuseum",
+   "Stadtpromenade": "Cottbus, Stadtpromenade",
+   "Stadtring": "Cottbus, Stadtring",
+   "Weinbergstr.": "Cottbus, Weinbergstraße",
+   "Zimmerstr.": "Cottbus, Zimmerstraße"
+  },
+  "published": {
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11"
+  },
+  "service": {
+   "id": "mofr",
+   "label": "Montag bis Freitag",
+   "weekdays": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-02-26",
+   "removed": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "note": "Alle Tage, an denen der Datensatz im Ausschnitt genau denselben Fahrplan zeigt wie am 12.01.2027. Andere Tage sind ausgelassen."
+  },
+  "lines": [
+   {
+    "number": "1",
+    "directions": [
+     {
+      "id": "bonnaskenplatz-hauptbahnhof",
+      "file": "fahrplan/linie1-bonnaskenplatz-hauptbahnhof.csv",
+      "destination": "Hauptbahnhof",
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Hauptbahnhof (49). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "hauptbahnhof-bonnaskenplatz",
+      "file": "fahrplan/linie1-hauptbahnhof-bonnaskenplatz.csv",
+      "destination": "Schmellwitz Anger",
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Schmellwitz Anger (47), Betriebshof Schmellwitz (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "2",
+    "directions": [
+     {
+      "id": "bonnaskenplatz-schillerstr",
+      "file": "fahrplan/linie2-bonnaskenplatz-schillerstr.csv",
+      "destination": "Ströbitz",
+      "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Ströbitz (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "bonnaskenplatz-hauptbahnhof",
+      "file": "fahrplan/linie2-bonnaskenplatz-hauptbahnhof.csv",
+      "destination": "Jessener Str.",
+      "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Jessener Str. (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "hauptbahnhof-schillerstr",
+      "file": "fahrplan/linie2-hauptbahnhof-schillerstr.csv",
+      "destination": "Ströbitz",
+      "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Ströbitz (60). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "hauptbahnhof-bonnaskenplatz",
+      "file": "fahrplan/linie2-hauptbahnhof-bonnaskenplatz.csv",
+      "destination": "Betriebshof Schmellwitz",
+      "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Betriebshof Schmellwitz (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "schillerstr-bonnaskenplatz",
+      "file": "fahrplan/linie2-schillerstr-bonnaskenplatz.csv",
+      "destination": "Betriebshof Schmellwitz",
+      "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Betriebshof Schmellwitz (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "schillerstr-hauptbahnhof",
+      "file": "fahrplan/linie2-schillerstr-hauptbahnhof.csv",
+      "destination": "Jessener Str.",
+      "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Jessener Str. (61). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "3",
+    "directions": [
+     {
+      "id": "bonnaskenplatz-goethestr",
+      "file": "fahrplan/linie3-bonnaskenplatz-goethestr.csv",
+      "destination": "Sandow",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Sandow (5). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "bonnaskenplatz-weinbergstr",
+      "file": "fahrplan/linie3-bonnaskenplatz-weinbergstr.csv",
+      "destination": "Madlow",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Madlow (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "goethestr-weinbergstr",
+      "file": "fahrplan/linie3-goethestr-weinbergstr.csv",
+      "destination": "Madlow",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Madlow (72). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "goethestr-bonnaskenplatz",
+      "file": "fahrplan/linie3-goethestr-bonnaskenplatz.csv",
+      "destination": "Betriebshof Schmellwitz",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Betriebshof Schmellwitz (5). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "stadtring-goethestr",
+      "file": "fahrplan/linie3-stadtring-goethestr.csv",
+      "destination": "Sandow",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Sandow (72). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "stadtring-bonnaskenplatz",
+      "file": "fahrplan/linie3-stadtring-bonnaskenplatz.csv",
+      "destination": "Betriebshof Schmellwitz",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Betriebshof Schmellwitz (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "4",
+    "directions": [
+     {
+      "id": "bonnaskenplatz-hauptbahnhof",
+      "file": "fahrplan/linie4-bonnaskenplatz-hauptbahnhof.csv",
+      "destination": "Sachsendorf",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Sachsendorf (88). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "hauptbahnhof-bonnaskenplatz",
+      "file": "fahrplan/linie4-hauptbahnhof-bonnaskenplatz.csv",
+      "destination": "Neu Schmellwitz",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Neu Schmellwitz (50), Betriebshof Schmellwitz (38). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   }
+  ],
+  "courses": {
+   "turn_at": [
+    "Cottbus, Hauptbahnhof"
+   ],
+   "turnaround_min_s": 60,
+   "turnaround_max_s": 1800,
+   "vehicle": "vh-skoda-47t-cottbus",
+   "note": "Umläufe aus Ankunft und nächster Abfahrt an den Endpunkten im Ausschnitt abgeleitet, tatsächliche Umläufe und eingesetzte Fahrzeuge sind unbekannt."
+  }
+ },
+ "roads": {
+  "files": [
+   "osm/strassen.osm.json"
+  ],
+  "retrieved_on": "2026-12-26",
+  "reach_m": 35,
+  "note": "Straßen sind nicht erfasst. An belegten Querungen ist ein kurzes Stück quer zum Gleis angenommen, an Gebäuden gekürzt."
+ },
+ "corridor_m": 100,
+ "crossings_from_roads": true,
+ "bridges_from_osm": true
+}

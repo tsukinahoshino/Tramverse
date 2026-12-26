@@ -1,0 +1,102 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "fahrzeugvorlage",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-traminfo-erfurt",
+   "kind": "web",
+   "title": "Wagenpark Erfurt",
+   "publisher": "tram-info.de",
+   "reference": "https://www.tram-info.de/wagenp/erfurt.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-combino",
+   "kind": "web",
+   "title": "Siemens Combino",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Siemens_Combino",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-combinoadvancederfurt-wagenpark",
+   "source_ids": [
+    "src-traminfo-erfurt",
+    "src-wiki-combino"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Siemens Combino Advanced, Erfurt: fünfteilig, Nummern 628 bis 656, davon 636 abgestellt, Stand Dezember 2026."
+  },
+  {
+   "id": "mt-combinoadvancederfurt-bauart",
+   "source_ids": [
+    "src-wiki-combino"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Combino Advanced in Erfurt: 29 fünfteilige Einrichtungswagen, gebaut 2002 bis 2005."
+  },
+  {
+   "id": "mt-combinoadvancederfurt-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Dazu Leermasse, Leistung, Höchstgeschwindigkeit, Plätze, Höhe, Breite und die Länge von 31,48 m."
+  },
+  {
+   "id": "mt-combinoadvancederfurt-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

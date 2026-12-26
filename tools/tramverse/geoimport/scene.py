@@ -511,7 +511,7 @@ def chunk_name(key):
     return f"ch-{key[0]}-{key[1]}"
 
 
-def build(package_id, track, found, terrain, origin, area, prov, out, report, format_version, ortho=None, platform_width=None):
+def build(package_id, track, found, terrain, origin, area, prov, out, report, format_version, ortho=None, platform_width=None, keep=None):
     """Schreibt die Netze nach <out>/geometry und gibt city.json sowie die benutzten Kacheln zurück."""
     budgets = contracts.read_json(contracts.CONTRACTS / "budgets.android.json")["per_chunk"]
     node_heights = [n["position"][2] for n in track["nodes"]]
@@ -548,6 +548,8 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
             skipped += 1
             continue
         key = (int((cx + origin["easting_m"]) // CHUNK), int((cy + origin["northing_m"]) // CHUNK))
+        if keep is not None and key not in keep:
+            continue
         meta = prov.meta(f"gebaeude-{slug(source_id[4:])}", [source_id], *prov.grade([source_id]),
                          prov.remark(source_id) or "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft.",
                          building.created[:10] if building.created and len(building.created) >= 10 else None)
@@ -569,7 +571,8 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
 
     first = (int(area[0] // CHUNK), int(area[1] // CHUNK))
     last = (int((area[2] - 0.001) // CHUNK), int((area[3] - 0.001) // CHUNK))
-    wanted = {(x, y) for x in range(first[0], last[0] + 1) for y in range(first[1], last[1] + 1)} | set(rails) | set(prepared)
+    whole = {(x, y) for x in range(first[0], last[0] + 1) for y in range(first[1], last[1] + 1)}
+    wanted = (whole if keep is None else keep) | set(rails) | set(prepared)
     terrain_meta = prov.meta("gelaende", terrain.source_ids, *prov.grade(terrain.source_ids), "Geländemodell aus der genannten Quelle, auf ein gröberes Raster abgetastet.") if terrain else None
     flat_meta = None
     track_meta = track["segments"][0]["meta"]

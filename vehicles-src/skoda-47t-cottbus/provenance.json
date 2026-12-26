@@ -1,0 +1,114 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "fahrzeugvorlage",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-traminfo-cottbus",
+   "kind": "web",
+   "title": "Wagenpark Cottbus",
+   "publisher": "tram-info.de",
+   "reference": "http://traminfo.de/wagenp/cottbus.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-cottbus",
+   "kind": "web",
+   "title": "Straßenbahn Cottbus",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Straßenbahn_Cottbus",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-forcity",
+   "kind": "web",
+   "title": "Škoda ForCity",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Škoda_ForCity",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-skoda47tcottbus-wagenpark",
+   "source_ids": [
+    "src-traminfo-cottbus",
+    "src-wiki-cottbus"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Škoda ForCity Plus 47T, Cottbus: 22 Wagen, Nummern 1 bis 22, davon 21 und 22 noch ohne Einsatz, zwei weitere ohne Nummernangabe abgestellt, Stand 9. Dezember 2026."
+  },
+  {
+   "id": "mt-skoda47tcottbus-bauart",
+   "source_ids": [
+    "src-wiki-cottbus",
+    "src-wiki-forcity"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Škoda 47T: dreiteilig, Länge 28,96 m, Breite 2,40 m, 61 feste Sitzplätze und 158 Fahrgäste, angetriebene Drehgestelle in den beiden Endwagen."
+  },
+  {
+   "id": "mt-skoda47tcottbus-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Dazu Leermasse, Leistung, Höchstgeschwindigkeit und Höhe, abgeleitet vom Schwesterfahrzeug 48T."
+  },
+  {
+   "id": "mt-skoda47tcottbus-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

@@ -1,6 +1,8 @@
 extends RefCounted
 ## Ein Kurs auf der Strecke, gefahren vom Spieler oder von der KI: Vorschau, Halte, Reservierungen und Haltepunkte.
 
+const ThreeWay := preload("res://systems/simulation/three_way.gd")
+
 const SIGHT_M := 900.0
 ## Fenster um den Halteplatz, in dem ein Halt zählt: so weit davor und so weit darüber hinaus.
 const STOP_EARLY_M := 12.0
@@ -50,6 +52,8 @@ var job: TvDuty
 var serves := {}
 ## Weiche -> gewünschte Seite nach dem Fahrweg.
 var wanted: Dictionary[StringName, StringName] = {}
+## Dreiwegeweichen des Netzes, für alle Kurse dieselben.
+var three_way: ThreeWay
 
 var limit := 0.0
 var limit_rise_at := INF
@@ -117,6 +121,8 @@ func look(track: TvTrackApi, signals: TvSignalApi, now: TvVehicleState) -> void:
 			out.switch_ahead = signals.switch_view(item.id)
 			out.switch_ahead.distance_m = item.distance_m
 			out.switch_ahead.wanted = wanted.get(item.id, &"")
+			if three_way:
+				three_way.merge(out.switch_ahead, signals, wanted)
 			break
 
 

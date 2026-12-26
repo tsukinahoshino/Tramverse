@@ -44,7 +44,7 @@ Das Skript baut 24 Fahrzeuge, mit `TRAMVERSE_NUR=<Namensanfang>` nur einen Teil.
 
 ## Stand
 
-Eingebaut sind sieben Fahrzeuge für Fahrgäste und zehn Arbeitstriebwagen (`atw-*`, siehe `docs/prototyp.md`). Alle bleiben bei Rekonstruktionsstufe 5 und tragen die Aufschrift „PLATZHALTERMODELL · kein Original“, weil Kopfform, Innenraum und Pult Annahmen sind.
+Eingebaut sind 13 Fahrzeuge für Fahrgäste und zehn Arbeitstriebwagen (`atw-*`, siehe `docs/prototyp.md`). Alle bleiben bei Rekonstruktionsstufe 5 und tragen die Aufschrift „PLATZHALTERMODELL · kein Original“, weil Kopfform, Innenraum und Pult Annahmen sind.
 
 | Fahrzeug | Paket | Belegt | Angenommen |
 | --- | --- | --- | --- |
@@ -55,9 +55,11 @@ Eingebaut sind sieben Fahrzeuge für Fahrgäste und zehn Arbeitstriebwagen (`atw
 | Siemens Combino | `potsdam-current` | Bestand (401–408), fünf Wagenteile, 30,5 m | Leermasse, Leistung, Tempo, Plätze, Höhe, Pult |
 | Stadler Variobahn | `potsdam-current` | Bestand (421–438), Breite 2,30 m, Fußboden 350 mm. Die Quelle nennt 29,62 m Länge, das Modell hat 29,97 m | Leermasse, Leistung, Tempo, Plätze, Höhe, Pult |
 | Tatra KT4DM | `potsdam-current` | Bestand, Maße, Leermasse und Leistung der Bauart KT4D | Plätze, Pedale, Kennlinien |
+| Škoda 46T | `frankfurt-oder-current` | Bestand (311–323), Länge 28,96 m, Breite 2,30 m, 80 km/h | Leermasse, Leistung und Plätze vom 48T, Höhe, Türen, Pult |
+| Škoda 47T | `cottbus-current` | Bestand (1–22, davon 21 und 22 ohne Einsatz), Länge 28,96 m, Breite 2,40 m, 61 Sitzplätze, 158 Fahrgäste | Leermasse, Leistung, Tempo und Höhe vom 48T, Türen, Pult |
+| Tatra KTNF6 Cottbus | `cottbus-current` | Bestand (19 Wagen), Umbau aus dem KT4D | wie beim Brandenburger KTNF6, dazu die Farben |
+| Stadler Tramlink Erfurt | `erfurt-current` | Bestand (801–814), siebenteilig, rund 42 m, Breite 2,30 m, 248 Fahrgäste | Leermasse, Leistung und Tempo vom Potsdamer Tramlink, Aufteilung der Plätze, Pult |
+| Siemens Combino Advanced | `erfurt-current` | Bestand (628–656), fünfteilig, Baujahre | Leermasse, Leistung, Tempo, Plätze, Maße |
+| Siemens Combino Classic | `erfurt-current` | Bestand (713–724), dreiteilig, 20 m, 2,30 m breit, 70 km/h, 37 Sitz- und 68 Stehplätze | Leermasse, Leistung, Höhe |
 
 Der Zieltext steckt fest im Modell: Der 48T zeigt immer „6 Hauptbahnhof“, die Tramlink „Potsdam“, der KT4DM „92 Kirschallee“. Der Schritt „Linie und Ziel einstellen“ im Schichtdienst ändert deshalb nur die Aufgabe, nicht die Anzeige außen am Wagen.
-
-| Modell | Fehlt für den Einbau |
-| --- | --- |
-| 46T, 47T, Combino, Tramlink (Frankfurt, Cottbus, Erfurt) | Profil mit Massen, Kennlinien und Nachweisen, Fahrerstand, dazu ein Stadtpaket |

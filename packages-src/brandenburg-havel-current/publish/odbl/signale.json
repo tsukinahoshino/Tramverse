@@ -4,12 +4,47 @@
  "detectors": [],
  "controllers": [
   {
+   "id": "ct-o11543687184",
+   "kind": "road_intersection",
+   "target_id": "cx-o11543687184",
+   "crossing_ids": [
+    "cx-o12186787351",
+    "cx-o12186787352",
+    "cx-o12186787353"
+   ],
+   "signal_ids": [],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
    "id": "ct-o12556134700",
    "kind": "level_crossing",
    "target_id": "cx-o12556134700",
    "crossing_ids": [
     "cx-o12556136401"
    ],
+   "signal_ids": [],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o3659420952",
+   "kind": "level_crossing",
+   "target_id": "cx-o3659420952",
    "signal_ids": [],
    "detector_ids": [],
    "program_claim": "generic",

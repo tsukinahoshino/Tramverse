@@ -14,6 +14,9 @@ LICENSES = {
     "cc-by-vbb": {"id": "lic-cc-by-vbb", "spdx": "CC-BY-4.0", "name": "Creative Commons Namensnennung 4.0",
                   "url": "https://creativecommons.org/licenses/by/4.0/", "share_alike": False, "redistribution": "allowed", "commercial_use": "allowed",
                   "attribution": "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH {year}, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet"},
+    "cc-by-vmt": {"id": "lic-cc-by-vmt", "spdx": "CC-BY-4.0", "name": "Creative Commons Namensnennung 4.0",
+                  "url": "https://creativecommons.org/licenses/by/4.0/", "share_alike": False, "redistribution": "allowed", "commercial_use": "allowed",
+                  "attribution": "Fahrplandaten: VMT GmbH {year}, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet"},
     "projekt": {"id": "lic-projekt", "spdx": None, "name": "Eigene Projektdaten", "url": None, "share_alike": False,
                 "redistribution": "allowed", "commercial_use": "allowed", "attribution": ""},
 }
@@ -29,6 +32,8 @@ PRESETS = {
     "th-dgm": {"kind": "official_geodata", "title": "Digitales Geländemodell Thüringen", "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
                "reference": "https://www.geoportal-th.de/", "license": "cc-by-gdi-th", "crs": "EPSG:25832", "vertical": "EPSG:7837", "quality": 1,
                "check": "Thüringen: Lizenzangabe beim Download prüfen. Das Download-Portal nannte noch dl-de/by-2-0, der ATOM-Feed CC BY 4.0."},
+    "th-dop": {"kind": "official_geodata", "title": "Digitale Orthophotos DOP20 Thüringen", "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+               "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20", "license": "cc-by-gdi-th", "crs": "EPSG:25832", "vertical": None, "quality": 1},
     "osm": {"kind": "community_map", "title": "OpenStreetMap-Auszug", "publisher": "OpenStreetMap-Mitwirkende",
             "reference": "https://www.openstreetmap.org/", "license": "odbl-osm", "crs": "EPSG:4326", "vertical": None, "quality": 4},
     "lgb-dop": {"kind": "official_geodata", "title": "Digitale Orthophotos DOP20 Brandenburg", "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
@@ -38,6 +43,8 @@ PRESETS = {
                         "evidence": "assumed", "remark": "Platzhaltergebäude: Grundriss aus der amtlichen Gebäudekarte nachgezeichnet (0,38 m je Bildpunkt), Höhe pauschal angenommen, Fassade erfunden."},
     "vbb-gtfs": {"kind": "timetable", "title": "Fahrplandaten VBB (GTFS), Auszug", "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
                  "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/", "license": "cc-by-vbb", "crs": None, "vertical": None, "quality": 2},
+    "vmt-gtfs": {"kind": "timetable", "title": "Fahrplandaten VMT (GTFS), Auszug", "publisher": "VMT GmbH",
+                 "reference": "https://www.vmt-thueringen.de/fileadmin/VMT_Redaktion/OPEN_DATA/VMT_GTFS.zip", "license": "cc-by-vmt", "crs": None, "vertical": None, "quality": 2},
     "synthetic": {"kind": "synthetic", "title": "Erfundene Testdaten", "publisher": "Tramverse", "reference": "tests/geofixtures.py",
                   "license": "projekt", "crs": "EPSG:25833", "vertical": "EPSG:7837", "quality": 5},
 }

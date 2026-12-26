@@ -33,7 +33,7 @@ Herkunftsangaben stehen je Rolle in einer eigenen Datei unter `packages-src/*/pr
 2. Andere Systeme erreichst du nur über `game/contracts`. Direkte Verweise bricht ein Test ab. Feste Daten liest du selbst mit `TvCityPackage.rows()`, die Tabellen stehen in `contracts/sql/network.sql`.
 3. Nach C++ wandert nur, was nach einer Messung auf dem Referenzgerät sein Zeitbudget reißt.
 4. Vor jeder Übergabe läuft `GODOT=<godot> python -m pytest tests`. Wer nur Fahrzeug oder Gleis ändert, prüft vorab mit `game/tests/drive_tests.gd`, wer Oberfläche oder Ablauf ändert, mit `game/tests/app_tests.gd`.
-5. `packages-src/brandenburg-havel-current` und `game/packages` sind Ergebnisse. Änderungen gehören in `configs/import`, `data` oder `vehicles-src`, danach neu importieren und mit `--bundle` bauen.
+5. `packages-src/*-current` und `game/packages` sind Ergebnisse. Änderungen gehören in `configs/import`, `data` oder `vehicles-src`, danach neu importieren und mit `--bundle` bauen. Im Repository liegt nur das fertige Paket für Potsdam, die anderen stehen in `.gitignore`.
 
 ## Verträge ändern
 

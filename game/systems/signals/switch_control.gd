@@ -121,7 +121,7 @@ func _load_elements(city: TvCityPackage) -> void:
 		var intervals := []
 		for span in city.rows("SELECT segment_id, from_m, to_m FROM crossing_track WHERE crossing_id = ? ORDER BY seq", [row.id]):
 			intervals.append([_track.segment_index(span.segment_id), span.from_m, span.to_m])
-		_add_element(StringName(row.id), &"crossing", intervals)
+		_add_element(StringName(row.id), &"crossing", _crossing_reach(intervals))
 	# Straßen und Fußwege gehören keinem Kurs, aber die Ampel muss wissen, wann die Bahn sie räumt.
 	for row in city.rows("SELECT id FROM crossing WHERE kind != 'tram' ORDER BY id"):
 		var intervals := []
@@ -170,6 +170,46 @@ func _fouling(id: StringName, side: StringName) -> float:
 			break
 		distance += 1.0
 	return maxf(distance, LOCK_M)
+
+
+## Kreuzende Gleise liegen bei flachem Winkel weit vor und hinter der Kreuzung noch zu dicht beieinander. Jeder Abschnitt wächst,
+## bis der Abstand zu allen anderen Gleisen der Kreuzung für zwei Wagen reicht, höchstens bis zum Ende seines Segments.
+func _crossing_reach(intervals: Array) -> Array:
+	var lines: Array[PackedVector2Array] = []
+	for part: Array in intervals:
+		var places := PackedFloat64Array()
+		var total := _track.segment_length_m(part[0])
+		var from := maxf(part[1] - MAX_FOUL_M - 5.0, 0.0)
+		var steps := ceili((minf(part[2] + MAX_FOUL_M + 5.0, total) - from))
+		for i in steps + 1:
+			places.append_array([part[0], minf(from + i, total)])
+		var row := _track.sample(places)
+		var width := row.size() / (steps + 1)
+		var line := PackedVector2Array()
+		for i in steps + 1:
+			line.append(Vector2(row[i * width], row[i * width + 1]))
+		lines.append(line)
+	var out: Array = []
+	for i in intervals.size():
+		var part: Array = intervals[i]
+		var total := _track.segment_length_m(part[0])
+		var reach := [part[1], part[2]]
+		for way in 2:
+			var step := 1.0 if way == 1 else -1.0
+			while absf(reach[way] - part[1 + way]) < MAX_FOUL_M and reach[way] > 0.0 and reach[way] < total:
+				var row := _track.sample(PackedFloat64Array([part[0], reach[way]]))
+				var here := Vector2(row[0], row[1])
+				var clear := true
+				for k in lines.size():
+					for m in lines[k].size() - 1 if k != i else 0:
+						if here.distance_to(Geometry2D.get_closest_point_to_segment(here, lines[k][m], lines[k][m + 1])) < CLEARANCE_M:
+							clear = false
+							break
+				if clear:
+					break
+				reach[way] = clampf(reach[way] + step, 0.0, total)
+		out.append([part[0], reach[0], reach[1]])
+	return out
 
 
 func _point(end: int, distance: float) -> Vector2:

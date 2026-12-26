@@ -1,0 +1,46 @@
+{
+ "format": "tramverse.package-source",
+ "format_version": "1.5.0",
+ "package_id": "erfurt-current",
+ "version": "0.1.0",
+ "channel": "dev",
+ "title": "Erfurt – Innenstadt",
+ "city": {
+  "slug": "erfurt",
+  "name": "Erfurt",
+  "country": "DE",
+  "state": "DE-TH",
+  "fictional": false
+ },
+ "epoch": {
+  "slug": "current",
+  "label": "heute",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-05-31",
+  "reference_date": "2026-12-28",
+  "rulebook_id": "de-bostrab-1987"
+ },
+ "spatial": {
+  "crs_horizontal": "EPSG:25832",
+  "crs_vertical": "EPSG:7837",
+  "origin": {
+   "easting_m": 642000,
+   "northing_m": 5649000,
+   "height_m": 190.0
+  },
+  "extent": {
+   "min_e": -500,
+   "min_n": -1000,
+   "min_h": -9,
+   "max_e": 1500,
+   "max_n": 1250,
+   "max_h": 93
+  }
+ },
+ "compatibility": {
+  "contract": "1.5.0",
+  "app_min": "0.1.0",
+  "app_max_exclusive": null,
+  "godot": "4.8"
+ }
+}

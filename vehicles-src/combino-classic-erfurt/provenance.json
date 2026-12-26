@@ -1,0 +1,114 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "fahrzeugvorlage",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-traminfo-erfurt",
+   "kind": "web",
+   "title": "Wagenpark Erfurt",
+   "publisher": "tram-info.de",
+   "reference": "https://www.tram-info.de/wagenp/erfurt.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-combino",
+   "kind": "web",
+   "title": "Siemens Combino",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Siemens_Combino",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-sporvognsrejser",
+   "kind": "web",
+   "title": "Erfurt low-floor articulated tram 721",
+   "publisher": "sporvognsrejser.dk",
+   "reference": "https://en.sporvognsrejser.dk/tram/erfurt-low-floor-articulated-tram-721",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-combinoclassicerfurt-wagenpark",
+   "source_ids": [
+    "src-traminfo-erfurt",
+    "src-wiki-combino"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Siemens Combino Classic, Erfurt: dreiteilig, Nummern 713 bis 724, Stand Dezember 2026."
+  },
+  {
+   "id": "mt-combinoclassicerfurt-bauart",
+   "source_ids": [
+    "src-sporvognsrejser",
+    "src-wiki-combino"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Combino Classic in Erfurt: dreiteiliger Einrichtungswagen, 20,0 m lang, 2,30 m breit, 70 km/h, 37 Sitz- und 68 Stehplätze, gebaut 2011 bis 2012."
+  },
+  {
+   "id": "mt-combinoclassicerfurt-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Dazu Leermasse, Leistung, Höhe und die Länge von 20,04 m im Modell. Im Spiel fährt der Wagen allein."
+  },
+  {
+   "id": "mt-combinoclassicerfurt-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

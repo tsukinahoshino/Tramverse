@@ -1,2 +1,5 @@
 brandenburg-havel-current
+cottbus-current
+erfurt-current
+frankfurt-oder-current
 potsdam-current

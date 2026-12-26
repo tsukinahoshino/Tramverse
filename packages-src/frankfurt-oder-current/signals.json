@@ -1,0 +1,9 @@
+{
+ "format": "tramverse.signals",
+ "format_version": "1.5.0",
+ "package_id": "frankfurt-oder-current",
+ "rulebook_id": "de-bostrab-1987",
+ "placements": [],
+ "detectors": [],
+ "controllers": []
+}

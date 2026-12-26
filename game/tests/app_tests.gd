@@ -6,12 +6,15 @@ extends SceneTree
 
 ## Je Stadtpaket: Kurs der freien Fahrt, Zahl der Fahrwege, erster Betriebstag, Linie der Karriere.
 const CITIES := {
-	"brandenburg-havel-current": ["frei/pt-ring-uhrzeigersinn", 6, "2026-12-23", "6"],
+	"brandenburg-havel-current": ["frei/pt-ring-uhrzeigersinn", 9, "2026-12-23", "1"],
 	"potsdam-current": ["frei/pt-runde", 24, "2027-01-04", "96"],
+	"frankfurt-oder-current": ["frei/pt-linie-2", 12, "2027-01-04", "2"],
+	"cottbus-current": ["frei/pt-linie-4", 18, "2026-12-23", "4"],
+	"erfurt-current": ["frei/pt-linie-3", 60, "2026-11-03", "4"],
 }
 
 ## Arbeitswagen je Stadtpaket, Gäste eingeschlossen.
-const WORKS := {"brandenburg-havel-current": 8, "potsdam-current": 2}
+const WORKS := {"brandenburg-havel-current": 3, "potsdam-current": 2, "frankfurt-oder-current": 2, "cottbus-current": 3, "erfurt-current": 0}
 
 var _checks := 0
 var _failures := 0
@@ -58,6 +61,24 @@ func _drag(index: int, from: Vector2, to: Vector2) -> void:
 	event.position = to
 	event.relative = to - from
 	root.push_input(event)
+
+
+## In jeder Ansicht nach oben und nach unten wischen: Der Blick geht mit dem Finger.
+func _swipes() -> void:
+	var camera: Camera3D = _app.systems.rendering._cameras.camera
+	var at := Vector2(root.size) * Vector2(0.5, 0.35)
+	for i in 4:
+		for up: bool in [true, false]:
+			await process_frame
+			var before := -camera.global_basis.z.y
+			var to := at + Vector2(0, -90 if up else 90)
+			_touch(5, at, true)
+			_drag(5, at, to)
+			_touch(5, to, false)
+			_check(await _wait(func() -> bool: return absf(-camera.global_basis.z.y - before) > 0.03, 2.0), "Wischen bewegt den Blick (%s)" % _app.view)
+			_check((-camera.global_basis.z.y > before) == up, "Nach %s wischen heißt nach %s schauen (%s)" % (["oben", "oben", _app.view] if up else ["unten", "unten", _app.view]))
+		_app.next_view()
+		await process_frame
 
 
 func _middle(id: String) -> Vector2:
@@ -148,12 +169,16 @@ func _run() -> void:
 		var at := panel.global_position + cell.get_center()
 		_touch(2, at, true)
 		_touch(2, at, false)
-		_check(await _wait(func() -> bool: return _app._current.switch_sides[view.switch_id] == other, 2.0), "Antippen stellt die Weiche um")
-		await create_timer(0.3).timeout
-		at = panel.global_position + (panel._cells()[panel.ALL.find(before)] as Rect2).get_center()
-		_touch(2, at, true)
-		_touch(2, at, false)
-		_check(await _wait(func() -> bool: return _app._current.switch_sides[view.switch_id] == before, 2.0), "und wieder zurück")
+		if view.distance_m > 200.0:      # außer Reichweite: Der Wunsch wird abgelehnt
+			await create_timer(0.5).timeout
+			_check(_app._current.switch_sides[view.switch_id] == before, "Eine Weiche in %d m lässt sich noch nicht stellen" % view.distance_m)
+		else:
+			_check(await _wait(func() -> bool: return _app._current.switch_sides[view.switch_id] == other, 2.0), "Antippen stellt die Weiche um")
+			await create_timer(0.3).timeout
+			at = panel.global_position + (panel._cells()[panel.ALL.find(before)] as Rect2).get_center()
+			_touch(2, at, true)
+			_touch(2, at, false)
+			_check(await _wait(func() -> bool: return _app._current.switch_sides[view.switch_id] == before, 2.0), "und wieder zurück")
 
 	# Hebel nach unten oder Bremspedal bis zum Stand.
 	if pedals:
@@ -173,6 +198,7 @@ func _run() -> void:
 		await process_frame
 		_check(_app.systems.rendering._cameras.view == _app.view, "Kamera %s" % _app.view)
 	_check(_app.view == &"cab", "Vier Kameras im Kreis")
+	await _swipes()
 
 	_app.pause()
 	var tick: int = _app._current.tick
@@ -229,6 +255,9 @@ func _works() -> void:
 	# Pakete vor Vertrag 1.4.0 kennen keine Arbeitswagen.
 	if int(_app._city.rows("PRAGMA user_version")[0].user_version) < 10400:
 		_check(cars.is_empty() and _texts(_app.menu).contains("keinen Arbeitswagen"), "Ein älteres Paket sagt, dass es keinen Arbeitswagen hat")
+		return
+	if WORKS[_city] == 0:
+		_check(cars.is_empty() and _texts(_app.menu).contains("keinen Arbeitswagen"), "Eine Stadt ohne Arbeitswagen sagt das")
 		return
 	_check(_texts(_app.menu).contains("eine Spielregel") and _texts(_app.menu).contains("Losfahren"), "Die Seite nennt Wagen und Auftrag")
 	_check(cars.size() == WORKS[_city], "%d Arbeitswagen im Paket" % WORKS[_city])

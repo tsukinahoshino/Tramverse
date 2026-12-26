@@ -2,9 +2,9 @@
 
 Originalgetreuer Straßenbahn-Simulator in Godot 4.8, zuerst für Android, später für Windows. Eine Stadt in einer Epoche ist ein herunterladbares Paket. Der Simulatorkern ändert sich dafür nicht.
 
-Dieser Stand ist Teil 4 und 5: fahren nach Fahrplan oder frei auf echten Gleisplänen rund um die Hauptbahnhöfe von Brandenburg an der Havel (Linien 1 und 6) und Potsdam, mit KI-Bahnen, Fahrgästen, Wetter, Tageszeiten und Paket-Manager. Fahrzeugmodell, Gebäudehöhen, Fassaden, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Auf einem echten Gerät lief dieser Stand noch nicht.
+Dieser Stand fährt nach Fahrplan oder frei in fünf Städten, mit KI-Bahnen, Fahrgästen, Wetter, Tageszeiten, Schichtdienst und Paket-Manager: Brandenburg an der Havel mit den ganzen Linien 1 und 6, dazu Innenstadt-Ausschnitte von Potsdam, Frankfurt (Oder), Cottbus und Erfurt. Fahrzeugmodelle, Fassaden, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Auf einem echten Gerät lief dieser Stand noch nicht.
 
-`game/project.godot` in Godot 4.8 öffnen und F5 drücken. Bibliotheken und beide Stadtpakete liegen bei. Sie sind mit einem Testschlüssel signiert. Wer eigene Pakete baut, erzeugt ein eigenes Schlüsselpaar, siehe unten.
+`game/project.godot` in Godot 4.8 öffnen und F5 drücken. Bibliotheken und das fertige Paket für Potsdam liegen bei, signiert mit einem Testschlüssel. Brandenburg, Frankfurt (Oder), Cottbus und Erfurt liegen als Quellpaket in `packages-src` und werden mit `tools/tv.py build … --bundle` gebaut, zusammen wären sie über 450 MB groß. EXE und APK enthalten alle fünf. Wer eigene Pakete baut, erzeugt ein eigenes Schlüsselpaar, siehe unten.
 
 - `docs/prototyp.md`: Starten, Spielmodi, Bedienen, Grafik, Pakete, was belegt ist, Prüfergebnisse, Grenzen
 - `docs/geoimport.md`: Geodaten einlesen
@@ -12,11 +12,12 @@ Dieser Stand ist Teil 4 und 5: fahren nach Fahrplan oder frei auf echten Gleispl
 - `docs/architektur.md`: Entscheidungen, Formate, Phasenplan
 - `AGENTS.md`: Rollen A bis H und Arbeitsregeln
 - `contracts/`: Schemas, SQL, Kataloge, Budgets
-- `packages-src/brandenburg-havel-current/`, `packages-src/potsdam-current/`: Stadtpakete aus dem Import, nicht von Hand ändern
+- `packages-src/<stadt>-current/`: Stadtpakete aus dem Import, nicht von Hand ändern
 - `packages-src/testfeld-synthetic/`: frei erfundenes Testgelände, erzeugt von `generate.py`
 - `QUELLEN.md`: Herkunft und Lizenzen der Daten, Bilder und Bibliotheken
 - `vehicles-src/`: Fahrzeuge mit Fahrerstand und Nachweisen, unabhängig von der Stadt
-- `data/brandenburg-havel/`: Rohdaten mit Herkunft und Messung der Gleislage
+- `data/<stadt>/`: zugeschnittene Rohdaten, Herkunft in `docs/geoimport.md`
+- `tools/installer/`: baut aus dem Windows-Export ein Setup (`.exe`) und ein `.msi`
 
 ## Werkzeuge
 

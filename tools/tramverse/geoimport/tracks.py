@@ -13,6 +13,7 @@ from .. import geometry as geo
 from . import fit, operation
 from .common import GeoImportError, slug, unique
 
+THREE_WAY_DEG, THREE_WAY_M = 35.0, 2.0      # Öffnung und angenommener Abstand der beiden Zungen einer Dreiwegeweiche
 LONG_M = 25.0                    # ab dieser Länge kann eine OSM-Kante als Gerade gelten
 STRAIGHT_DEG = 8.0               # … wenn auch an ihren Enden kaum geknickt wird
 PLATFORM_M = 30.0                # angenommene Bahnsteiglänge, nur für die Lage der Spanne
@@ -105,6 +106,36 @@ def _number(text):
 EDGE_MIN_M = 2.0
 
 
+def single_track_groups(segments):
+    """Eingleisige Gleise, die ohne Weiche aneinanderstoßen, bilden einen Abschnitt, sonst stünden sich zwei Bahnen darin gegenüber.
+
+    Je Abschnitt (Segmente, Einfahrtsknoten). Ein Abschnitt hat laut Vertrag zwei Einfahrten, an Weichen beginnt deshalb ein neuer."""
+    both = {s["id"]: s for s in segments if s["status"] == "in_service" and s["direction"] == "both"}
+    at = {}
+    for s in segments:
+        for node in (s["from_node"], s["to_node"]):
+            at.setdefault(node, []).append(s["id"])
+    joint = {node for node, ids in at.items() if len(ids) == 2 and ids[0] != ids[1] and all(sid in both for sid in ids)}
+    out, seen = [], set()
+    for first in both:
+        if first in seen:
+            continue
+        group, waiting = [], [first]
+        seen.add(first)
+        while waiting:
+            sid = waiting.pop(0)
+            group.append(sid)
+            for node in (both[sid]["from_node"], both[sid]["to_node"]):
+                for other in at[node] if node in joint else ():
+                    if other not in seen:
+                        seen.add(other)
+                        waiting.append(other)
+        nodes = dict.fromkeys(n for sid in group for n in (both[sid]["from_node"], both[sid]["to_node"]))
+        ends = [n for n in nodes if n not in joint]
+        out.append((group, ends or list(nodes)[:2]))          # ein Ring ohne Weiche hat kein Ende
+    return out
+
+
 class TrackBuilder:
     def __init__(self, extract, projector, bbox, terrain, prov, origin, config, report):
         self.x, self.prov, self.report, self.terrain = extract, prov, report, terrain
@@ -118,6 +149,10 @@ class TrackBuilder:
             self.world = {i: (float(e), float(n)) for i, e, n in zip(ids, east, north)}
         else:
             self.world = {}
+        self.speed_zones = []
+        for zone in config.get("speed_zones", []):
+            (w, e), (s, n) = projector.wgs84([zone["bbox"][0], zone["bbox"][2]], [zone["bbox"][1], zone["bbox"][3]])
+            self.speed_zones.append((float(w), float(s), float(e), float(n), zone["speed_kmh"]))
         self.segments_out = []
         self.chains = []
         self.smoothed_from = {}
@@ -188,6 +223,34 @@ class TrackBuilder:
         for node in sorted(n for n in self.adj if len(self.adj[n]) >= 4):
             self._split(node)
 
+    def _three_way(self, node, near):
+        """Dreiwegeweiche in zwei einfache Weichen zerlegen: Der äußere Zweig geht kurz vor den beiden anderen ab."""
+        d = {n: _unit(_sub(self.xy[n], self.xy[node])) for n in near}
+        fits = [n for n in near if all(abs(_angle(d[n], d[m])) > math.radians(180 - THREE_WAY_DEG) for m in near if m != n)]
+        if len(fits) != 1:
+            return False
+        tip, = fits
+        ahead = (-d[tip][0], -d[tip][1])
+        legs = sorted((n for n in near if n != tip), key=lambda n: _angle(ahead, d[n]))
+        if _angle(d[legs[0]], d[legs[2]]) > math.radians(THREE_WAY_DEG):
+            return False
+        first = legs[0] if _angle(d[legs[0]], d[legs[1]]) > _angle(d[legs[1]], d[legs[2]]) else legs[2]
+        back = min(THREE_WAY_M, math.dist(self.xy[node], self.xy[tip]) / 2)
+        key = (node, 1)
+        self.xy[key], self.tags_of[key] = (self.xy[node][0] + d[tip][0] * back, self.xy[node][1] + d[tip][1] * back), {}
+        for n in (tip, first):                    # hängen jetzt am vorgezogenen Punkt
+            edge = self.adj[node].pop(n)
+            del self.adj[n][node]
+            if n == tip:
+                link = dict(edge)
+                link["from"] = node if edge["from"] == node else key
+                self.adj[node][key] = self.adj[key][node] = link
+            if edge["from"] == node:
+                edge["from"] = key
+            self.adj[key][n] = self.adj[n][key] = edge
+        self.report.count("Dreiwegeweichen, angenommen als zwei Weichen hintereinander")
+        return True
+
     def _split(self, node):
         near = self.neighbours(node)
         pairs = None
@@ -198,6 +261,8 @@ class TrackBuilder:
             rest = [n for n in near if n not in (first, partner)]
             if min(abs(_angle(d[first], d[partner])), abs(_angle(d[rest[0]], d[rest[1]]))) > math.radians(150):
                 pairs = [(first, partner), tuple(rest)]
+        if pairs is None and len(near) == 4 and self._three_way(node, near):
+            return
         if pairs is None:
             self.report.warn(f"Knoten {node}: {len(near)} Gleisenden lassen sich nicht zuordnen, Gleise dort getrennt – von Hand nacharbeiten")
             pairs = [(n,) for n in near]
@@ -430,7 +495,7 @@ class TrackBuilder:
                           "position": [round(e - self.origin["easting_m"], 4), round(n - self.origin["northing_m"], 4), heights[v]]})
         position = {n["id"]: n["position"] for n in nodes}
 
-        segments, self.place, self.segment_end, seg_used = [], defaultdict(list), {}, set()
+        segments, self.place, self.segment_end, seg_used, self.structures = [], defaultdict(list), {}, set(), set()
         deviations, radii, speeds = [], [], {}
         for chain in self.chains:
             direction, status, maxspeed, bridge, tunnel, electrified, voltage, surface, embedded, highway, _, known = self.signature(chain[0], chain[1])
@@ -462,7 +527,12 @@ class TrackBuilder:
             deviations.append((self._deviation(start_world, azimuth, alignment, length, raw_line), sid))
             radii += [(e["radius_m"], sid) for e in alignment if e["kind"] == "arc"]
             limit = _number(maxspeed) if maxspeed else None
-            speed_meta, limit = (m_track, limit) if limit and limit <= 120 else (m_speed, float(self.config["default_speed_kmh"]))
+            if not limit or limit > 120:
+                east, north, _, _ = geo.sample(start_world, azimuth, alignment, length / 2)
+                limit = next((kmh for w, s, e, n, kmh in self.speed_zones if w <= east <= e and s <= north <= n), self.config["default_speed_kmh"])
+                speed_meta, limit = m_speed, float(limit)
+            else:
+                speed_meta = m_track
             sections = operation.speed_sections(alignment, limit)
             electric = electrified != "no"
             surfaces = {"asphalt": "asphalt", "concrete": "concrete", "paving_stones": "paving", "sett": "paving", "concrete:plates": "concrete", "grass": "grass", "gravel": "ballast"}
@@ -478,6 +548,7 @@ class TrackBuilder:
                 "meta": m_derived if known == "derived" else m_track})
             speeds[sid] = (sections, speed_meta if len(sections) == 1 else m_speed, travel, length)
             if bridge or tunnel:
+                self.structures.add(sid)
                 self.report.note(f"{sid}: {'Brücke' if bridge else 'Tunnel'} – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell")
             if not known and status == "in_service":
                 self.report.count("Segmente ohne Richtungsangabe")
@@ -510,7 +581,7 @@ class TrackBuilder:
                 sides = {left: "left", right: "straight"}
             else:
                 sides = {left: "straight", right: "right"}
-            switches.append({"id": f"sw-{self.label(v)}", "node_id": node_id[v], "tip": {"segment_id": tip_end[0], "end": tip_end[1]},
+            switches.append({"id": f"sw-{node_id[v][3:]}", "node_id": node_id[v], "tip": {"segment_id": tip_end[0], "end": tip_end[1]},
                              "drive": "unknown", "locked": None, "default_side": None, "meta": m_switch,
                              "branches": [{"segment_id": self.segment_end[v, n][0], "end": self.segment_end[v, n][1], "side": sides[n],
                                            "max_speed_kmh": SWITCH_SPEED_KMH} for n in (left, right)]})
@@ -553,11 +624,8 @@ class TrackBuilder:
 
         paths = operation.Paths({"nodes": nodes, "segments": segments, "switches": switches}, self.length)
         stops, platforms = self._stops(m_track, m_unknown, captured, osm_sources, paths)
-        sections = []
-        for s in segments:
-            if s["status"] == "in_service" and s["direction"] == "both":
-                entries = [{"node_id": n, "signal_id": None} for n in dict.fromkeys((s["from_node"], s["to_node"]))]
-                sections.append({"id": "ss-" + s["id"][3:], "segment_ids": [s["id"]], "protection": "unknown", "entries": entries, "meta": m_single})
+        sections = [{"id": "ss-" + group[0][3:], "segment_ids": group, "protection": "unknown", "entries": [{"node_id": n, "signal_id": None} for n in entries], "meta": m_single}
+                    for group, entries in single_track_groups(segments)]
 
         gauges = {g for e in (e for near in self.adj.values() for e in near.values()) if (g := _number(e["tags"].get("gauge", ""))) is not None}
         if len(gauges) == 1:
@@ -612,6 +680,20 @@ class TrackBuilder:
                     best = (d, sid, float(at))
         return best
 
+    def _opposite(self, sid, at):
+        """Stelle auf dem Nachbargleis querab, (Segment, Meter) oder None."""
+        x, y = self.point(sid, at)[:2]
+        best = (7.0, None)
+        for other, segment in self.by_id.items():
+            if other == sid or segment["status"] != "in_service":
+                continue
+            for metre in np.linspace(0.0, self.length[other], max(2, int(self.length[other]) + 1)):
+                there = self.point(other, float(metre))
+                away = math.hypot(there[0] - x, there[1] - y)
+                if 1.9 < away < best[0]:
+                    best = (away, (other, float(metre)))
+        return best[1]
+
     def _stops(self, m_track, m_unknown, captured, osm_sources, paths):
         marks = []
         for node in sorted(self.x.nodes):
@@ -628,6 +710,12 @@ class TrackBuilder:
             if any(m[0] == sid and abs(m[1] - at) < 5.0 for m in marks):
                 continue
             marks.append((sid, at, node, tags))
+        for name in self.config.get("opposite_stops", []):       # OSM nennt den Halt nur an einem der beiden Gleise
+            for sid, at, node, tags in [m for m in marks if m[3].get("name") == name]:
+                other = self._opposite(sid, at)
+                if other:
+                    marks.append((*other, node, {k: v for k, v in tags.items() if k in ("name", "railway")}))
+                    self.report.note(f"{name}: Halt am Gegengleis angenommen, OSM nennt nur eine Richtung")
         if not marks:
             return [], []
         assumed = lambda: self.prov.meta("bahnsteig-angenommen", osm_sources, "assumed", 4,

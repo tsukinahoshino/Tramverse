@@ -212,6 +212,9 @@ class Builder:
 
     def points_signal(self, node, tags, spot, mount, placed, controllers):
         aspects = self.aspects(node, "switch", tags)
+        if aspects and all(self.types[a]["form"] == "board" for a in aspects):      # feste Tafel, zum Beispiel W 14
+            placed += [self.placement(node, f"-w{i}" if i else "-w", spot, mount, [{"id": "weiche", "aspects": [a], "initial": a}]) for i, a in enumerate(aspects)]
+            return
         gap, key = next(((gap, key) for gap, kind, key in self.ahead(*spot, SWITCH_REACH_M) if kind == "switch"), (None, None))
         name = f"sl-{self.t.label(node)}-w"
         shown = {re.sub(r"^switch_|_locked$", "", self.types[a]["effect"]) for a in aspects}

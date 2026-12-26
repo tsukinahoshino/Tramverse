@@ -1,0 +1,6 @@
+Gleisgraph und Signale sind aus OpenStreetMap-Daten abgeleitet und stehen unter der Open Database License 1.0.
+© OpenStreetMap-Mitwirkende, https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Höhen stammen zusätzlich aus den im Paket genannten Geländedaten:
+- © GDI-Th 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://www.geoportal-th.de (Daten geändert)
+- Fahrplandaten: VMT GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet

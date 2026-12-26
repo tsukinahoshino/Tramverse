@@ -27,13 +27,27 @@ def read(path):
             if not found:
                 raise GeoImportError(f"{path.name}, Zeile {number}: {cell!r} ist keine Uhrzeit")
             seconds = int(found.group(1)) * 3600 + int(found.group(2)) * 60
-            times.append(seconds + 86400 if seconds < NIGHT_END_S else seconds)
+            night = seconds < NIGHT_END_S or times and times[0] >= 86400       # wer nachts losfährt, kommt auch nachts an
+            times.append(seconds + 86400 if night else seconds)
         if len(times) != len(names):
             raise GeoImportError(f"{path.name}, Zeile {number}: {len(times)} Zeiten für {len(names)} Haltestellen")
         if any(b < a for a, b in zip(times, times[1:])):
             raise GeoImportError(f"{path.name}, Zeile {number}: Zeiten laufen rückwärts")
-        rows.append(times)
+        rows.append(spread(times))
     return names, rows
+
+
+def spread(times):
+    """Der Fahrplan kennt nur ganze Minuten. Halte mit derselben Minute verteilen sich gleichmäßig auf sie."""
+    out, i = list(times), 0
+    while i < len(times):
+        end = i
+        while end + 1 < len(times) and times[end + 1] == times[i]:
+            end += 1
+        for k in range(i, end + 1):
+            out[k] = times[i] + 60 * (k - i) // (end - i + 1)
+        i = end + 1
+    return out
 
 
 def courses(trips, turn_at, turnaround_s, longest_s):

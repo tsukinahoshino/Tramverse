@@ -1,0 +1,260 @@
+[
+ {
+  "osm_node": 1223091054,
+  "lon": 11.0364059,
+  "lat": 50.9706271,
+  "tags": {
+   "description": "Geschwindigkeitssignal für 30 km/h in nordöstlicher Richtung",
+   "operator": "DB Netz AG",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:speed_limit": "DE-BOStrab:g4",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "30"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 2416049466,
+  "lon": 11.0356349,
+  "lat": 50.9744488,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:stop": "DE-ESO:ne5",
+   "railway:signal:stop:form": "sign"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3077328677,
+  "lon": 11.0359959,
+  "lat": 50.9739487,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:stop": "DE-ESO:ne5",
+   "railway:signal:stop:form": "sign"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3077328678,
+  "lon": 11.0356946,
+  "lat": 50.9743576,
+  "tags": {
+   "operator": "SWE Erfurter Verkehrsbetriebe AG",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "040710",
+   "railway:signal:direction": "forward",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "30",
+   "source:railway:electricity": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3077328679,
+  "lon": 11.0357346,
+  "lat": 50.9743716,
+  "tags": {
+   "operator": "SWE Erfurter Verkehrsbetriebe AG",
+   "railway": "signal",
+   "railway:electricity": "joint",
+   "railway:electricity:jumpering": "possible",
+   "railway:electricity:ref": "040710",
+   "railway:signal:direction": "forward",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "20",
+   "source:railway:electricity": "survey"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3077328680,
+  "lon": 11.0344626,
+  "lat": 50.9759483,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:speed_limit": "DE-ESO:lf7",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "20"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3992083960,
+  "lon": 11.036366,
+  "lat": 50.9706346,
+  "tags": {
+   "description": "Geschwindigkeitssignal für 30 km/h in nordöstlicher Richtung",
+   "operator": "DB Netz AG",
+   "railway": "signal",
+   "railway:signal:direction": "backward",
+   "railway:signal:speed_limit": "DE-BOStrab:g4",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "30"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 9470880235,
+  "lon": 11.0357374,
+  "lat": 50.9742867,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:tram": "st7"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 9470880236,
+  "lon": 11.0357787,
+  "lat": 50.9742992,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:tram": "st7"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 12246159500,
+  "lon": 11.0368367,
+  "lat": 50.9725958,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "20"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 13602978933,
+  "lon": 11.0377058,
+  "lat": 50.9713748,
+  "tags": {
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:form": "light",
+   "railway:signal:position": "right"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 13602978934,
+  "lon": 11.0376803,
+  "lat": 50.9715081,
+  "tags": {
+   "check_date": "2026-02-11",
+   "railway": "signal",
+   "railway:signal:direction": "forward",
+   "railway:signal:minor": "DE-BOStrab:st23",
+   "railway:signal:minor:form": "sign",
+   "railway:signal:minor:type": "give_way",
+   "railway:signal:position": "overhead"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 13645762708,
+  "lon": 11.0390296,
+  "lat": 50.9714504,
+  "tags": {
+   "check_date": "2026-03-13",
+   "railway": "signal",
+   "railway:signal:catenary_mast": "no",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g4",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "20"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 13645762709,
+  "lon": 11.038254,
+  "lat": 50.9713826,
+  "tags": {
+   "check_date": "2026-03-13",
+   "note": "gemeinsames Signal für beide Gleise",
+   "railway": "signal",
+   "railway:signal:catenary_mast": "no",
+   "railway:signal:direction": "forward",
+   "railway:signal:minor": "DE-BOStrab:st24a",
+   "railway:signal:minor:form": "sign",
+   "railway:signal:minor:type": "has_priority",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "15"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 13645762710,
+  "lon": 11.0382874,
+  "lat": 50.9713874,
+  "tags": {
+   "check_date": "2026-03-13",
+   "note": "je ein Signalgeber pro Abbiegerichtung",
+   "railway": "signal",
+   "railway:signal:catenary_mast": "no",
+   "railway:signal:direction": "forward",
+   "railway:signal:main": "DE-BOStrab:f",
+   "railway:signal:main:PT_priority": "requested;off",
+   "railway:signal:main:form": "light",
+   "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f4;DE-BOStrab:f2;?",
+   "railway:signal:position": "bridge",
+   "railway:signal:switch": "DE-BOStrab:w",
+   "railway:signal:switch:form": "light",
+   "railway:signal:switch:shape": "yellow",
+   "railway:signal:switch:states": "DE-BOStrab:w0;DE-BOStrab:w2;?"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 13645762711,
+  "lon": 11.0387237,
+  "lat": 50.9714404,
+  "tags": {
+   "check_date": "2026-03-13",
+   "railway": "signal",
+   "railway:signal:catenary_mast": "no",
+   "railway:signal:direction": "forward",
+   "railway:signal:position": "overhead",
+   "railway:signal:switch": "DE-BOStrab:st2",
+   "railway:signal:switch:form": "sign"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 13645762712,
+  "lon": 11.0382525,
+  "lat": 50.9713849,
+  "tags": {
+   "check_date": "2026-03-13",
+   "note": "gemeinsames Signal für beide Gleise",
+   "railway": "signal",
+   "railway:signal:catenary_mast": "no",
+   "railway:signal:direction": "forward",
+   "railway:signal:minor": "DE-BOStrab:st24a",
+   "railway:signal:minor:form": "sign",
+   "railway:signal:minor:type": "has_priority",
+   "railway:signal:position": "overhead",
+   "railway:signal:speed_limit": "DE-BOStrab:g2a",
+   "railway:signal:speed_limit:form": "sign",
+   "railway:signal:speed_limit:speed": "15"
+  },
+  "status": "unbestätigt"
+ }
+]

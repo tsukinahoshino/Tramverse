@@ -238,3 +238,26 @@ func test_state_survives_saving() -> void:
 		other.tick(0.1)
 	assert_eq(other.aspects()[&"sl-vor-w/h1"], "F 1", "Die Anmeldung am Signal bleibt")
 	assert_false(other.reserve(&"k4", [&"ss-mitte"] as Array[StringName], {&"ss-mitte": &"nd-sw-w"}), "Die Warteschlange bleibt")
+
+
+class SkewTrack extends "res://systems/track/track_stub.gd":
+	## Zwei Gleise, die sich nach 100 m im Winkel von 12 Grad kreuzen.
+	func segment_length_m(_index: int) -> float:
+		return 200.0
+	func sample(places: PackedFloat64Array) -> PackedFloat64Array:
+		var out := PackedFloat64Array()
+		for i in range(0, places.size(), 2):
+			var along := places[i + 1] - 100.0
+			var angle := deg_to_rad(12.0) if places[i] == 1.0 else 0.0
+			out.append_array([sin(angle) * along, cos(angle) * along, 0.0, rad_to_deg(angle), 0.0, 0.0])
+		return out
+
+
+func test_skew_crossing_keeps_cars_apart() -> void:
+	var control := preload("res://systems/signals/switch_control.gd").new()
+	control._track = SkewTrack.new()
+	var reach: Array = control._crossing_reach([[0, 98.0, 102.0], [1, 98.0, 102.0]])
+	# 2,8 m seitlicher Abstand sind bei 12 Grad nach 13,5 m erreicht, sechs Meter weiter als eingetragen.
+	for part: Array in reach:
+		assert_between(part[1], 85.0, 87.0, "Anfang")
+		assert_between(part[2], 113.0, 115.0, "Ende")

@@ -6,22 +6,51 @@ Das Werkzeug liest vorhandene Dateien und schreibt eine Paketquelle nach dem Ver
 
 Mit echten Daten gelaufen, dargestellt mit einem Software-Renderer:
 
-- Ring in Brandenburg an der Havel (`data/brandenburg-havel/`): OSM-Gleise, Luftbild DOP20, Grundrisse aus der ALKIS-Karte
-- Hauptbahnhof bis Platz der Einheit in Potsdam (`data/potsdam/`): OSM-Gleise, Luftbild DOP20, Geländemodell DGM1, LoD2-Gebäude, Fahrplan aus dem VBB-GTFS
+| Stadt | Umfang | Gleis | Weichen | Haltestellen | Fahrten am Tag |
+| --- | --- | --- | --- | --- | --- |
+| Brandenburg an der Havel | Linien 1 und 6 ganz | 32,3 km | 93 | 34 | 254 |
+| Potsdam | Hauptbahnhof bis Platz der Einheit | 6,2 km | 22 | 9 | 815 |
+| Frankfurt (Oder) | Innenstadt | 8,5 km | 17 | 13 | 452 |
+| Cottbus | Innenstadt | 13,2 km | 42 | 15 | 563 |
+| Erfurt | Innenstadt | 16,5 km | 38 | 24 | 1243 |
 
-## Datensatz Brandenburg an der Havel
+Alle fünf mit OSM-Gleisen und -Straßen, Luftbild DOP20, Geländemodell DGM1, LoD2-Gebäuden und Fahrplan. Paketkoordinaten in Erfurt: EPSG:25832, sonst EPSG:25833.
 
-    python tools/tv_import.py run configs/import/brandenburg-havel-current.json --data data/brandenburg-havel --out packages-src/brandenburg-havel-current
+## Datensätze Brandenburg an der Havel, Frankfurt (Oder), Cottbus, Erfurt
+
+    python tools/osm_gleise.py <export.json> data/<stadt>/osm/netz.osm.json
+    python tools/osm_strassen.py <export.json> configs/import/<stadt>-current.json data/<stadt>/osm/strassen.osm.json
+    python tools/geodaten.py <stadt> <zwischenspeicher>
+    python tools/gtfs_ausschnitt.py <stadt> <gtfs.zip> <datum>
+    python tools/tv_import.py run configs/import/<stadt>-current.json --data data/<stadt> --out packages-src/<stadt>-current
 
 | Eingabe | Herkunft | Lizenz |
 |---|---|---|
-| `osm/gleise.osm.json` | OpenStreetMap über Overpass, Datenstand 25.12.2026; abgeschrieben und an allen 56 Weglängen geprüft (`osm/abschrift/`) | ODbL 1.0 |
-| `osm/strassen.osm.json` | OpenStreetMap über Overpass, Datenstand 26.12.2026, zugeschnitten mit `tools/osm_strassen.py`, siehe „Straßen“ | ODbL 1.0 |
-| `luftbild/*.jpg` | DOP20 der LGB, 20 Kacheln je 250 m | dl-de/by-2-0 |
-| `fahrplan/linie*.csv` | GTFS des VBB, Linien 1 und 6, umgerechnet mit `tools/gtfs_ausschnitt.py` | CC BY 4.0 |
-| `gebaeude/gebaeude.city.json` | aus der ALKIS-Gebäudekarte der LGB nachgezeichnet (`nachzeichnen.py`), Höhen pauschal | dl-de/by-2-0 |
+| `osm/netz.osm.json`, `osm/strassen.osm.json` | OpenStreetMap, Exporte aus overpass-turbo.eu, Datenstand 26.12.2026 | ODbL 1.0 |
+| `luftbild/*.jpg`, `gelaende/*.zip`, `gebaeude/*.zip` | DOP20, DGM1 und LoD2 der LGB, in Erfurt der GDI-Th. `tools/geodaten.py` lädt die amtlichen Kacheln und schneidet sie auf den Streifen am Gleis zu | dl-de/by-2-0, Erfurt CC BY 4.0 |
+| `fahrplan/linie*.csv` | GTFS des VBB, in Erfurt des VMT, umgerechnet mit `tools/gtfs_ausschnitt.py` | CC BY 4.0 |
 
-Höhen fehlen noch. Eingaben `dgm` und `buildings` wie unten ergänzen, dann rechnet das Werkzeug Neigungen und ersetzt die Platzhaltergebäude. In Potsdam ist das so gemacht.
+### Schalter für ganze Netze
+
+| Schalter in `configs/import` | Wirkung |
+| --- | --- |
+| `corridor_m` | Nur Kacheln bis zu diesem Abstand vom Gleis kommen ins Paket |
+| `bridges_from_osm` | Brückendecks aus OSM-Wegen mit `bridge`, Höhe gerade zwischen den Widerlagern |
+| `crossings_from_roads` | Übergänge dort, wo Gleis und Straße in OSM denselben Punkt haben |
+| `underpasses` | Rechtecke, in denen das Gleis unter einem Bauwerk liegt, das Geländemodell aber nur den Damm zeigt |
+| `speed_zones` | Tempo nach Gebiet, sonst gilt `default_speed_kmh` |
+| `opposite_stops` | Halte, die OSM nur an einem der beiden Gleise nennt |
+| `timetable.skip` | Fahrwege, die im Ausschnitt nicht aufgehen, mit Grund |
+
+Annahmen, die im Paket als solche gekennzeichnet sind:
+
+- **Höhe:** Ein Gleis ist nirgends steiler als 60 Promille. Steilere Stellen entstehen im Geländemodell an Brückenenden und Dämmen und werden gestreckt (`grades.py`). Der Wert ist angenommen.
+- **Frankfurt (Oder), Bahnhof:** Das Gleis unterquert die Bahnanlagen. Das Bauwerk darüber fehlt, das Gleis liegt dort im offenen Einschnitt.
+- **Cottbus:** Neun Dreiwegeweichen stehen als je zwei Weichen im Abstand von 2 m im Netz. Sieben Signale gelten laut OSM gegen die angenommene Fahrtrichtung, das ist offen.
+- **Erfurt:** Der stadtauswärtige Halt Bergstraße ist am Gegengleis angenommen. Eine Fahrt über den Bogen am Krämpfertor ist ausgelassen, der Fahrweg geht im Ausschnitt nicht auf.
+- **Tempo:** 50 km/h in Brandenburg außerhalb der Innenstadt, sonst 30 km/h.
+- **Umläufe** sind aus dem Fahrplan abgeleitet. Endet eine Linie im Ausschnitt nicht, ist jede Fahrt ein eigener Umlauf.
+- **Straßenbrücken über dem Gleis** fehlen, in Brandenburg sind es zwei.
 
 ## Datensatz Potsdam
 
@@ -111,9 +140,9 @@ Aus OSM stammen Lage, Fahrtrichtung und Begriffe. Angenommen sind Mastseite, Abs
 | Fahrsignale | 16, davon 4 ohne erkennbare Aufgabe | – |
 | Weichensignale | 4 | – |
 | Tafeln St 7 | 16 | – |
-| Gesteuerte Übergänge | 43 | 4 |
+| Gesteuerte Übergänge | 43 | 9 |
 
-Für Brandenburg kennt OSM kein Straßenbahnsignal (Stand 26.12.2026). Eingleisige Abschnitte und Weichen sichert dort die Simulation wie bisher.
+Für Brandenburg und Frankfurt (Oder) kennt OSM kein Straßenbahnsignal, für Erfurt zwei, für Cottbus 45 (Stand 26.12.2026). Eingleisige Abschnitte und Weichen sichert dort die Simulation wie bisher.
 
 ### Was ein Foto für ein belegtes Signal zeigen muss
 
@@ -141,7 +170,10 @@ Bitte vom Gehweg oder Bahnsteig fotografieren, nie aus dem Gleis. Ein Foto beleg
 | | Straßen | Knoten | Länge | angenommene Stücke |
 | --- | --- | --- | --- | --- |
 | Potsdam | 34 | 12 | 7,3 km | 40 |
-| Brandenburg | 24 | 6 | 6,0 km | 19 |
+| Brandenburg | 70 | 22 | 17,5 km | 23 |
+| Frankfurt (Oder) | 36 | 8 | 7,1 km | 19 |
+| Cottbus | 49 | 18 | 9,8 km | 0 |
+| Erfurt | 63 | 19 | 12,9 km | 16 |
 
 - **Aus OSM:** Lage, Einbahnregel, Tempo, Brücken, Sperrungen für Kraftfahrzeuge, Ampeln, Zusammenhang der Straßen.
 - **Höhe:** aus dem Geländemodell. Auf ein Brückendeck kommen nur Wege, die in OSM als Brücke eingetragen sind, alle anderen laufen darunter durch.

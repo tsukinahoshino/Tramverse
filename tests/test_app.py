@@ -5,11 +5,12 @@ import subprocess
 
 import pytest
 
+CITIES = ["brandenburg-havel-current", "potsdam-current", "frankfurt-oder-current", "cottbus-current", "erfurt-current"]
 GAME = pathlib.Path(__file__).resolve().parents[1] / "game"
 
 
 @pytest.mark.skipif(not os.environ.get("GODOT"), reason="GODOT nicht gesetzt")
-@pytest.mark.parametrize("city", ["brandenburg-havel-current", "potsdam-current"])
+@pytest.mark.parametrize("city", CITIES)
 def test_app_drives_and_pauses(city):
     if not (GAME / "packages" / city).is_dir():
         pytest.skip(f"Paket {city} ist nicht gebaut")
@@ -22,13 +23,13 @@ def test_app_drives_and_pauses(city):
 
 
 @pytest.mark.skipif(not os.environ.get("GODOT"), reason="GODOT nicht gesetzt")
-@pytest.mark.parametrize("city", ["brandenburg-havel-current", "potsdam-current"])
+@pytest.mark.parametrize("city", CITIES)
 def test_whole_shift(city):
     """Ein ganzer Dienst vom Dienstplan bis zur Abrechnung, Ablauf in game/tests/shift_tests.gd."""
     if not (GAME / "packages" / city).is_dir():
         pytest.skip(f"Paket {city} ist nicht gebaut")
     subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--import"], capture_output=True, text=True, timeout=300)
-    run = subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--script", "res://tests/shift_tests.gd", "--", city], capture_output=True, text=True, timeout=300)
+    run = subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--script", "res://tests/shift_tests.gd", "--", city], capture_output=True, text=True, timeout=500)
     output = run.stdout + run.stderr
     assert run.returncode == 0, output[-3000:]
     assert "SCRIPT ERROR" not in output, output[-3000:]

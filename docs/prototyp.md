@@ -1,6 +1,6 @@
-# Prototyp Teil 4 und 5: Brandenburg an der Havel, Linien 1 und 6 und Ring
+# Prototyp: Brandenburg an der Havel, Potsdam, Frankfurt (Oder), Cottbus, Erfurt
 
-Stand 26. Dezember 2026, App 0.1.0-rc2, Vertrag 1.5.0. Fahrbar sind der Ring um den Hauptbahnhof in beide Richtungen, die Linien 1 und 6 in beide Richtungen, soweit sie im Kartenausschnitt liegen, und die Abzweige bis zum Kartenrand.
+Stand 26. Dezember 2026, App 0.1.0-rc3, Vertrag 1.5.0. In Brandenburg fahren die Linien 1 und 6 auf ganzer Länge, dazu der Ring um den Hauptbahnhof. Potsdam, Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
@@ -8,8 +8,8 @@ Stand 26. Dezember 2026, App 0.1.0-rc2, Vertrag 1.5.0. Fahrbar sind der Ring um 
 
 | Weg | Was zu tun ist |
 | --- | --- |
-| Godot 4.8 | `game/project.godot` öffnen und F5 drücken. Die C++-Bibliotheken und das Stadtpaket liegen bei. |
-| Android, Windows | APK und EXE selbst exportieren, siehe „Selbst bauen“. Gebaut am 26. Dezember 2026 mit Godot 4.8, beiden Städten und einem Testschlüssel: Die EXE fährt unter Wine 12, das APK ist signiert, lief aber noch auf keinem Gerät. |
+| Godot 4.8 | `game/project.godot` öffnen und F5 drücken. Die C++-Bibliotheken und das fertige Paket für Potsdam liegen bei. Die anderen vier Städte sind zu groß für das Repository und werden aus `packages-src` gebaut, siehe „Selbst bauen“. |
+| Android, Windows | APK und EXE selbst exportieren, siehe „Selbst bauen“. Gebaut am 26. Dezember 2026 mit Godot 4.8, allen fünf Städten und einem Testschlüssel: Die EXE fährt unter Wine 12, das APK ist signiert, lief aber noch auf keinem Gerät. |
 
 Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Signatur und Prüfsummen. Danach läuft alles ohne Netz und ohne Konto.
 
@@ -18,16 +18,16 @@ Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Sign
 | Modus | Inhalt |
 | --- | --- |
 | Freie Fahrt | Ohne Zeiten. Fahrweg, Tageszeit, Wetter, Verkehr, Fahrgäste und Weichenautomatik sind wählbar. |
-| Fahrplan | In Brandenburg die Linien 1 und 6, in Potsdam sieben Linien, nach den offenen Fahrplandaten des VBB: Fahrt wählen, Halte abfertigen, Fahrgastwechsel, Verspätung, Punkte, Abschlussbericht. |
+| Fahrplan | In Brandenburg die Linien 1 und 6, in Potsdam sieben Linien, in Frankfurt (Oder) fünf, in Cottbus vier, in Erfurt sechs und zwei Nachtlinien, nach den offenen Fahrplandaten von VBB und VMT: Fahrt wählen, Halte abfertigen, Fahrgastwechsel, Verspätung, Punkte, Abschlussbericht. |
 | Karriere | Fünf Dienste, ab 60 Punkten ist der nächste offen. |
 | Historisch | Es gibt noch kein historisches Paket. Die Seite erklärt, was dafür belegt sein muss. |
 | Schichtdienst | Dienst antreten, zugeteilten Wagen prüfen und aufrüsten, nach Fahrplan fahren, abgelöst werden. Ersetzt den Betriebshof, die Abfahrtkontrolle gibt es dort auch einzeln. Siehe unten. |
-| Arbeitswagen | Zehn Arbeitstriebwagen, acht in Brandenburg und zwei in Potsdam. Wagen, Auftrag und Fahrweg wählen, Gerät einschalten und die Strecke im Tempobereich abfahren. Siehe unten. |
+| Arbeitswagen | Zehn Arbeitstriebwagen: drei in Brandenburg, drei in Cottbus, zwei in Frankfurt (Oder), zwei in Potsdam. Für Erfurt ist keiner eingebaut. Wagen, Auftrag und Fahrweg wählen, Gerät einschalten und die Strecke im Tempobereich abfahren. Siehe unten. |
 | Abfahrtstafeln | Abfahrten offline für Brandenburg, Potsdam, Cottbus, Frankfurt (Oder) und Erfurt. |
 | Erkundung | Freie Kamera über der Stadt, Bahnen und Straßenverkehr laufen. |
 | Stadtpakete | Pakete laden, prüfen und entfernen. |
 
-Der Brandenburger Fahrplan gilt montags bis freitags vom 23. Dezember 2026 bis 30. April 2027, ohne Feiertage. An anderen Tagen nimmt die App den letzten Betriebstag davor, sonst den ersten im Paket. Quelle beider Städte ist der GTFS-Datensatz des VBB, CC BY 4.0. Die Linie 1 fährt im Ausschnitt vom Hauptbahnhof über Blumenstraße bis Bauhofstraße und zurück über Neustädtischer Markt.
+Jeder Fahrplan gilt nur an den Tagen, die das Paket nennt, in Brandenburg montags bis freitags vom 23. Dezember 2026 bis 30. April 2027, ohne Feiertage. An anderen Tagen nimmt die App den letzten Betriebstag davor, sonst den ersten im Paket. Quelle ist der GTFS-Datensatz des VBB, in Erfurt der des VMT, beide CC BY 4.0.
 
 ## Bedienen
 
@@ -40,7 +40,7 @@ Der Brandenburger Fahrplan gilt montags bis freitags vom 23. Dezember 2026 bis 3
 | Fahrtrichtung | R, 0, V, nur im Stand | F, R |
 | Weiche | Weg auf der Tafel oben antippen, ab 150 m davor | Pfeile links, hoch, rechts |
 | Feststellbremse, Stromabnehmer, Licht, Blinker, Warnblinker, Wischer | Leiste unten | P, U, L, Komma, Punkt, H, I |
-| Blick | ziehen; zwei Finger zoomen | Maus ziehen, Mausrad |
+| Blick | ziehen, nach oben wischen schaut nach oben; zwei Finger zoomen | Maus ziehen, Mausrad |
 | Gerät am Arbeitswagen | Tafel links antippen | E |
 | Totmann | Hebel, Pedal oder Taste gedrückt halten; einstellbar: alle 20 Sekunden antippen | Q |
 | Batterie, Fahrerstand, vordere Tür, Innenlicht (Schichtdienst) | Leiste unten | B, J, V, O |
@@ -100,6 +100,12 @@ Störungen, Pannen und Krankmeldungen stehen auf „Keine“, „Normal“ oder 
 | Siemens Combino, kurz | Potsdam | Fahr-Brems-Hebel | 401–408 |
 | Stadler Variobahn | Potsdam | Fahr-Brems-Hebel | 421–438 |
 | Tatra KT4DM, Solowagen | Potsdam | Pedale | 14 Wagen zwischen 148 und 256 |
+| Škoda 46T | Frankfurt (Oder) | Fahr-Brems-Hebel | 311–323 |
+| Škoda 47T | Cottbus | Fahr-Brems-Hebel | 1–20 |
+| Tatra KTNF6 | Cottbus | Pedale | 19 Wagen, das Modell zeigt 148 |
+| Stadler Tramlink, siebenteilig | Erfurt | Fahr-Brems-Hebel | 801–814 |
+| Siemens Combino Advanced | Erfurt | Fahr-Brems-Hebel | 628–656 ohne 636 |
+| Siemens Combino Classic, dreiteilig | Erfurt | Fahr-Brems-Hebel | 713–724 |
 
 Bestand nach tram-info.de ([Brandenburg](https://www.tram-info.de/wagenp/brandenburg.php), [Potsdam](https://www.tram-info.de/wagenp/potsdam.php)). Die Pedale sind von der [Grundbauart Tatra](https://en.wikipedia.org/wiki/Tatra_KT4) übernommen, für die umgebauten Wagen aber nicht belegt. Welcher Wagen auf welcher Linie fuhr, ist nicht belegt. Einzelheiten stehen in `docs/fahrzeugmodelle.md`.
 
@@ -112,13 +118,13 @@ Je Bahnsteig stehen ein Mast mit Zeichen 224, Namensschild, Linien und beleuchte
 | Wagen | Bauart | Aufträge im Spiel | Fährt im Paket |
 | --- | --- | --- | --- |
 | Brandenburg 154, 174, 306 | KT4D, KT4DMC, T57 | enteisen, räumen, Dienstfahrt | Brandenburg |
-| Cottbus 65, 92, 901 | KT4D, T57, T57 | enteisen, schleifen, schmieren, räumen, Dienstfahrt | Brandenburg, als Gast |
-| Frankfurt (Oder) 2, 501 | T57, T6A2M | räumen, schleifen, schmieren, Fahrleitung beobachten, enteisen | Brandenburg, als Gast |
+| Cottbus 65, 92, 901 | KT4D, T57, T57 | enteisen, schleifen, schmieren, räumen, Dienstfahrt | Cottbus |
+| Frankfurt (Oder) 2, 501 | T57, T6A2M | räumen, schleifen, schmieren, Fahrleitung beobachten, enteisen | Frankfurt (Oder) |
 | Potsdam 303, 400 | Windhoff SPF60, Combino-Prototyp | schleifen, Fahrschule, Fahrleitung beobachten | Potsdam |
 
 - **Belegt:** Nummer, Bauart, Baujahr und Verwendung nach Wagenparklisten, dazu Hauptmaße der Bauart. Quellen stehen in `vehicles-src/atw-*/provenance.json`.
 - **Angenommen:** Aussehen, Zubehör wie Pflug und Schleifgerät, Türen, Kennlinien. Beim Windhoff SPF60 stammen Maße und Masse vom ähnlichen SF60 der BVG, beim Combino-Prototyp ist die Länge nicht belegt.
-- **Gäste:** Für Cottbus und Frankfurt (Oder) gibt es noch kein Gleisnetz im Spiel. Ihre Wagen passen zur Spurweite 1000 mm und fahren deshalb in Brandenburg. Menü und Fahrt sagen, dass sie dort nie fuhren. In stabilen Paketen verbietet Regel V7 Gäste.
+- **Gäste:** Das Paketformat kann Wagen aus anderen Städten als Gast kennzeichnen. Seit alle Arbeitswagen ein eigenes Netz haben, nutzt das kein Paket mehr.
 - **Spielregel:** Tempobereiche, Länge der Aufträge und Wirkung der Geräte. Betriebliche Vorgaben sind nicht belegt.
 
 Neu erzeugen: Modelle mit `vehicles-src/blender/build_tramverse_fleet.py` (`TRAMVERSE_NUR=ATW` baut nur diese), danach `python tools/vehicle_profiles.py <Exportordner>` und den Import beider Städte.
@@ -248,6 +254,24 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | Windows-Export unter Wine, ohne Grafikkarte | Dienst antreten, Halle und freie Fahrt in Potsdam laufen, kein Skriptfehler |
 | Android-Export | gebaut, Signatur gültig, auf keinem Gerät gestartet |
 
+### Fünf Städte (rc3), 26. Dezember 2026
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Import der fünf Städte | Vertragsprüfung ohne Fehler. Warnungen: Brandenburg 128, Potsdam 136, Frankfurt (Oder) 68, Cottbus 132, Erfurt 130 |
+| Vertrag, Fahrdynamik, Fahrzeugmodelle, Import, Fahrplanwerkzeug, Paket-Manager | alle Python-Tests bestanden |
+| GUT-Tests, neu für Dreiwegeweichen und schräge Gleiskreuzungen | 71 von 71 bestanden |
+| Jede freie Fahrt aller Linien von einem einfachen Regler gefahren | alle kommen am letzten Halt an, keine Entgleisung |
+| `app_tests.gd` | Brandenburg 120, Potsdam 116, Frankfurt (Oder) 115, Cottbus 120, Erfurt 103 Prüfungen, kein Fehler |
+| `shift_tests.gd` | je Stadt 59 Prüfungen, kein Fehler |
+| KI-Bahnen an allen Gleiskreuzungen, je 8 bis 12 Minuten | kein Stoß, keine Bahn steht länger als 150 s |
+| Dauerlauf mit Straßenverkehr in den vier neuen Netzen, je 12 Minuten | kein Unfall, längster Halt 110 s, je Lauf bis zu vier kurze optische Überschneidungen von Autos an engen Kreuzungen |
+| Paket nach Vertrag 1.2.0 | öffnet und fährt |
+| Windows: Setup und MSI unter Wine 12, ohne Grafikkarte | installieren, starten und entfernen sich sauber, Fahrt in Potsdam beginnt, kein Skriptfehler |
+| Android-Export | gebaut, Signatur gültig, auf keinem Gerät gestartet |
+
+Dabei behoben: Blick beim senkrechten Wischen verkehrt herum, Bahnen streiften sich an spitzwinkligen Gleiskreuzungen, zwei Bahnen standen sich zwischen zwei eingleisigen Abschnitten in Brandenburg gegenüber.
+
 Bekannt ist: Einsatzfahrzeuge und Busse in engen Kurven können sich mit anderen Fahrzeugen kurz optisch überschneiden. Auf einem künstlichen Straßengitter, das nur zum Testen dient, gab es in einem von drei Läufen einen Unfall mit Stau.
 
 Die Städte laufen im Test mit einer vereinfachten Karte und Darstellung. `test_app` scheitert im Projektordner weiter an einem Knotennamen der Abfahrtstafel, der Test sucht ihn in der Testkopie anders.
@@ -259,13 +283,14 @@ Beim Stand von Teil 3 liefen noch ein Linux- und ein Windows-Export (unter Wine)
 ## Grenzen
 
 - Ohne Vulkan (OpenGL) gibt es keine Schatten, weil Godot die Szene mit Schatten dort deutlich zu hell zeichnet.
-- Steigungen rechnet und prüft das Testfeld (20 Promille). In Brandenburg fehlen die Höhen.
+- Gleise sind höchstens 60 Promille steil, der Wert ist angenommen. Unter Bahnanlagen und großen Brücken fehlt das Bauwerk über dem Gleis.
 - Das Umsetzen in den hinteren Fahrerstand entfällt, der 48T hat nur einen. Rückwärts fahren geht.
-- Kein Signalstandort ist belegt. Potsdam zeigt die aus OpenStreetMap, Brandenburg keine. Erfundene Signale gibt es nur im Testfeld, das der App nicht beiliegt.
+- Kein Signalstandort ist belegt. Potsdam, Cottbus und Erfurt zeigen die aus OpenStreetMap, Brandenburg und Frankfurt (Oder) keine. Erfundene Signale gibt es nur im Testfeld, das der App nicht beiliegt.
 - Der Fahrstrom fällt am Streckentrenner nicht wirklich aus.
 - Wohnstraßen fehlen, der Straßenexport enthält nur die größeren Straßen.
-- Potsdam hat im Paket nicht an jedem Tag Fahrten. Ohne Fahrplan am gewählten Tag gibt es keinen Dienst.
-- Die Potsdamer Tatras fahren im Spiel allein, üblich sind Züge aus zwei Wagen.
+- Außer in Brandenburg gibt es nur Innenstadt-Ausschnitte. Nicht jede Stadt hat an jedem Tag Fahrten. Ohne Fahrplan am gewählten Tag gibt es keinen Dienst.
+- Die Potsdamer Tatras und der Erfurter Combino Classic fahren im Spiel allein, üblich sind Züge aus zwei Wagen.
+- Dreiwegeweichen (Cottbus) sind zwei Weichen kurz hintereinander. Das Pult zeigt sie als eine und stellt beide zusammen.
 
 ## Selbst bauen
 

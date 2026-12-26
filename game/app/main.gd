@@ -557,7 +557,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_fingers.erase(event.index)
 	elif event is InputEventScreenDrag and _fingers.has(event.index):
 		if _fingers.size() == 1:
-			systems.rendering.steer_view(Vector2(event.relative.x, -event.relative.y) * LOOK_DEG_PER_PX * (-1.0 if view != &"chase" else -1.4), 1.0, Vector3.ZERO)
+			# Nach oben wischen heißt nach oben schauen. In der Verfolgeransicht sinkt dafür die Kamera, deshalb das andere Vorzeichen.
+			var turn := Vector2(-event.relative.x, -event.relative.y) if view != &"chase" else Vector2(-event.relative.x, event.relative.y) * 1.4
+			systems.rendering.steer_view(turn * LOOK_DEG_PER_PX, 1.0, Vector3.ZERO)
 		elif _fingers.size() == 2:
 			var other: Vector2 = _fingers.values()[0] if _fingers.keys()[1] == event.index else _fingers.values()[1]
 			var before: float = (_fingers[event.index] as Vector2).distance_to(other)

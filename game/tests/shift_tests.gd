@@ -69,6 +69,12 @@ func _put(function: StringName, value: float) -> void:
 	item.widget.value_changed.emit(value)
 
 
+## Fahren mit Hebel oder Fahrpedal, je nach Pult.
+func _pull(value: float) -> void:
+	var lever: bool = _app._cab._items.any(func(i: Object) -> bool: return i.function == &"drive-brake")
+	_put(&"drive-brake" if lever else &"drive", value)
+
+
 func _ticks(seconds: float) -> void:
 	for i in roundi(seconds * 60.0):
 		_app._physics_process(1.0 / 60.0)
@@ -239,10 +245,10 @@ func _hall() -> void:
 				_put(&"deadman", 1.0)
 				_app._cab._hold_deadman()
 				_step(hall, 1.0)
-				_put(&"drive-brake", 1.0)
+				_pull(1.0)
 				_step(hall, 2.0)
 				_check(_state().travelled_m == from, "Das Hallentor ist zu, der Wagen bleibt stehen")
-				_put(&"drive-brake", 0.0)
+				_pull(0.0)
 				_put(&"deadman", 0.0)
 				_app._cab._hold_deadman()
 				_step(hall, 4.0)
@@ -281,10 +287,12 @@ func _step(hall: TvHallPanel, seconds: float) -> void:
 		hall.show_state(_state(), 1.0 / 60.0)
 
 
-## Fährt den Spielerwagen mit den Regeln der KI bis zum Ende der Fahrt, als hielte jemand den Totmann.
-func _drive(limit_s: float) -> bool:
+## Fährt den Spielerwagen mit den Regeln der KI bis zum Ende der Fahrt, als hielte jemand den Totmann. Höchstens zehn Minuten Verspätung.
+func _drive() -> bool:
 	var simulation: Object = _app.systems.simulation
-	var end := Time.get_ticks_msec() + 100000
+	var end := Time.get_ticks_msec() + 180000
+	var trip: TvTrip = _app.systems.timetable.trip(simulation._runs[simulation._player_course].trip_id)
+	var limit_s := trip.end_s - trip.start_s + 660.0
 	for i in roundi(limit_s * 60.0):
 		var run: Object = simulation._runs[simulation._player_course]
 		var now := _state()
@@ -311,7 +319,7 @@ func _trips() -> void:
 		_ticks(0.1)
 		_check(_state().vehicle_id == shift.vehicle and _state().faults.size() == shift.faults.size(), "Fahrt %d: richtiger Wagen mit seinen Mängeln" % (number + 1))
 		_check(_app.systems.simulation._rules.single_doors and _app.systems.simulation._rules.deadman == &"hold", "Strenge Regeln gelten")
-		_check(await _drive(1500.0), "Fahrt %d kommt an" % (number + 1))
+		_check(await _drive(), "Fahrt %d kommt an" % (number + 1))
 		if _app._arrived.is_empty():
 			return
 		var last := number == 1
@@ -328,7 +336,8 @@ func _trips() -> void:
 				break
 		_app.hud.show_frame(_app._current, true)
 		_check(_app._current.guidance.on_board == 0, "Am Endhalt sind alle ausgestiegen")
-		_check(_press(_app.hud, "1  Wagen übergeben" if last else "1  Zur nächsten Fahrt"), "Handlung am Endhalt (%s)" % [_app.hud.actions.extra])
+		var wanted := "Wagen übergeben" if last else "Zur nächsten Fahrt"      # davor kann noch „Rampe anlegen“ stehen
+		_check(_press(_app.hud, "1  " + wanted) or _press(_app.hud, "2  " + wanted), "Handlung am Endhalt (%s)" % [_app.hud.actions.extra])
 		await process_frame
 		if not last:
 			_check(_texts(_app.menu).contains("Endhalt") and shift.index == 1, "Bericht am Endhalt")

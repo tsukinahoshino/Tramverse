@@ -1,0 +1,96 @@
+{
+ "format": "tramverse.signals",
+ "format_version": "1.5.0",
+ "package_id": "erfurt-current",
+ "rulebook_id": "de-bostrab-1987",
+ "placements": [
+  {
+   "id": "sl-o13645762710",
+   "segment_id": "sg-o1224123067-o1224117624",
+   "at_m": 68.8066,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 4",
+      "F 2"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-o1223091059",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o13645762710-w",
+   "segment_id": "sg-o1224123067-o1224117624",
+   "at_m": 68.8066,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.86,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "weiche",
+     "aspects": [
+      "dunkel",
+      "W 2"
+     ],
+     "initial": "dunkel"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  }
+ ],
+ "detectors": [],
+ "controllers": [
+  {
+   "id": "ct-o1223091059",
+   "kind": "road_intersection",
+   "target_id": "cx-o1223091059",
+   "crossing_ids": [
+    "cx-o1224123074",
+    "cx-o1224123087",
+    "cx-o1224123121",
+    "cx-o1430931601",
+    "cx-o2501213223"
+   ],
+   "signal_ids": [
+    "sl-o13645762710"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  }
+ ]
+}

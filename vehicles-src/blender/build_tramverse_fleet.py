@@ -1427,6 +1427,8 @@ FUHRPARK = {
     "Erfurt_Stadler_Tramlink": TRAMLINK,
     "Potsdam_Stadler_Tramlink": TRAMLINK_POTSDAM,
     "BRB_Tatra_KTNF6": KTNF6,
+    "CB_Tatra_KTNF6": dict(KTNF6, nummern=("148",), ziel="4 Sachsendorf", tuerfarbe='rot', tuerfarbe_unten='rot', schnitte=[],
+                           farben=FARBEN_ROT_WEISS + [('stirn', 1.36, 2.68, 'schwarz')]),      # Farben angenommen
     "Potsdam_Tatra_KT4DM_Solo": dict(KT4DM, nummern=("161",)),
     "Potsdam_Tatra_KT4DM_Doppeltraktion": dict(KT4DM, wagen=2),
     **ATW,

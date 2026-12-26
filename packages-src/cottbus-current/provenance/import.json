@@ -1,0 +1,1920 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.5.0",
+ "package_id": "cottbus-current",
+ "licenses": [
+  {
+   "id": "lic-cc-by-vbb",
+   "spdx": "CC-BY-4.0",
+   "name": "Creative Commons Namensnennung 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet"
+  },
+  {
+   "id": "lic-dl-de-by-lgb",
+   "spdx": "DL-DE-BY-2.0",
+   "name": "Datenlizenz Deutschland Namensnennung 2.0",
+   "url": "https://www.govdata.de/dl-de/by-2-0",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© GeoBasis-DE/LGB 2026, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)"
+  },
+  {
+   "id": "lic-odbl-osm",
+   "spdx": "ODbL-1.0",
+   "name": "Open Database License 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "share_alike": true,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-453000-5733250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "47ab16e272ebcbfd8aa28f60689f3754eb0fbfcd8c3d3501bbd585fc5c1e634c",
+   "note": "Datei 453000_5733250.jpg"
+  },
+  {
+   "id": "src-453000-5733500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "1b413f3ca6f7c8083143a5672473d8942d0669139c4011c7faa5c0a961606f89",
+   "note": "Datei 453000_5733500.jpg"
+  },
+  {
+   "id": "src-453000-5734500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "50726e8ce7b03b27850929908ffe06ecd0b60feed463e991218a1b4193c429e3",
+   "note": "Datei 453000_5734500.jpg"
+  },
+  {
+   "id": "src-453000-5734750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "a85d56b9f03a47eb4296ffdf63124fbcd82abb34feb57fe5fc28fb3ce0bd78d5",
+   "note": "Datei 453000_5734750.jpg"
+  },
+  {
+   "id": "src-453250-5733250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "dd3d32b3c08f4cc7f67428e992ed6322052fa2a929b28de8bd308b6ad04d18ae",
+   "note": "Datei 453250_5733250.jpg"
+  },
+  {
+   "id": "src-453250-5733500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "770977f200a9b3562db9eba0c146b8f594e8d00a749f3bf695fb08a40a4dc335",
+   "note": "Datei 453250_5733500.jpg"
+  },
+  {
+   "id": "src-453250-5734000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "6c31946249c8f2b8d46d0a33d72940b9a5ef2aba6946a6b4a071778dd4c389fd",
+   "note": "Datei 453250_5734000.jpg"
+  },
+  {
+   "id": "src-453250-5734250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "4cd31e8178e3ab8d2980913b3c5745487871eb203a0413101b878113b6714ca7",
+   "note": "Datei 453250_5734250.jpg"
+  },
+  {
+   "id": "src-453250-5734500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "dbb70d8eea6ade26f78c6ef874239f04417dbdf228e2c21b39a1820bcace12d6",
+   "note": "Datei 453250_5734500.jpg"
+  },
+  {
+   "id": "src-453250-5734750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "7182050a4ffc5c741cd6146a8be0fdb09f42780f54cbdaf6c4f36059976e6b59",
+   "note": "Datei 453250_5734750.jpg"
+  },
+  {
+   "id": "src-453500-5733000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "a122571a18f7bba50e92ed758ad38c6e11c16108132fe2b64ec92ff8d1af58d7",
+   "note": "Datei 453500_5733000.jpg"
+  },
+  {
+   "id": "src-453500-5733250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "d3843617c180ec48c38931483accb8c81e2a0ff88e22d2d128aaeb1b7634bf01",
+   "note": "Datei 453500_5733250.jpg"
+  },
+  {
+   "id": "src-453500-5733500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "bbb7751a383f8c96eac6a5adddc13773002cef7dc102a334fbab68e8ed222340",
+   "note": "Datei 453500_5733500.jpg"
+  },
+  {
+   "id": "src-453500-5733750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "4f47fc9dc855477c6e702a5c709a2255e2b3c68e34dbab6df9c3c28a991d097f",
+   "note": "Datei 453500_5733750.jpg"
+  },
+  {
+   "id": "src-453500-5734000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "261c831391dd8a92d5735d61c433a26998f2244bf57ed14253ae5f2cd6440b68",
+   "note": "Datei 453500_5734000.jpg"
+  },
+  {
+   "id": "src-453500-5734250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "62fac95c55d34d06facb4d0768618552894298d5d20f4e2a30c303371f749254",
+   "note": "Datei 453500_5734250.jpg"
+  },
+  {
+   "id": "src-453500-5734500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "50e66f318ce3c2a51c73a0c9396822302ffd9414bfe0eed2a5e415a5c7622ae6",
+   "note": "Datei 453500_5734500.jpg"
+  },
+  {
+   "id": "src-453500-5734750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "676c887670e0a13c624fc44a8ca49e272f47031706b99a8948a5e6a83cfd8c1f",
+   "note": "Datei 453500_5734750.jpg"
+  },
+  {
+   "id": "src-453750-5733000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "3e1b594d1d9eec005756355ccfff82aa03998a858dfb607685d7b11b6124c53e",
+   "note": "Datei 453750_5733000.jpg"
+  },
+  {
+   "id": "src-453750-5733250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "77362656b7c6ac50123408674cac0f539c09df7fef8978dd9d2f00abf22e6e3d",
+   "note": "Datei 453750_5733250.jpg"
+  },
+  {
+   "id": "src-453750-5733500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e736168d4c9a859320bf7a132885bde4f2f51a0d28b9f388176448428be90fe6",
+   "note": "Datei 453750_5733500.jpg"
+  },
+  {
+   "id": "src-453750-5733750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "1acc9fc4f322bcbe0edfc7b6d9b6da008cc5fb375d933e75e8f4d9b4f1395b9a",
+   "note": "Datei 453750_5733750.jpg"
+  },
+  {
+   "id": "src-453750-5734000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "534b047e90fe1c05ba94fd52e30b488bceb327a77131e22546c3a5324291568c",
+   "note": "Datei 453750_5734000.jpg"
+  },
+  {
+   "id": "src-453750-5734250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "9340f79d0b2c7e55ccc2cca9826b8f80924e182a8ee9822d23aa6d7e7a01b084",
+   "note": "Datei 453750_5734250.jpg"
+  },
+  {
+   "id": "src-453750-5734500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "c747a096365a25458c73edb67602f2b33bb04ba7f0b586859ab8f7ae636c50c9",
+   "note": "Datei 453750_5734500.jpg"
+  },
+  {
+   "id": "src-453750-5734750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "2f26551fa6c220c2fee45376f239843102b9c8e7bdb000c9f649a6b6fd1d366a",
+   "note": "Datei 453750_5734750.jpg"
+  },
+  {
+   "id": "src-453750-5735000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "5d561b34a84eca001a398c3a7268b52fc8e494f0d54b1b0cbc9392f72e04a4ff",
+   "note": "Datei 453750_5735000.jpg"
+  },
+  {
+   "id": "src-453750-5735250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "14978cdddf4ddde3d8c8ef33d80e10022c45627820aad579be11b1a274b30f45",
+   "note": "Datei 453750_5735250.jpg"
+  },
+  {
+   "id": "src-453750-5735500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "015c2ebf82ce81cb24fc796ba1ebbccd8b971d1d32aac707ab5902162e026513",
+   "note": "Datei 453750_5735500.jpg"
+  },
+  {
+   "id": "src-454000-5733000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "925eacabab014e41fe8707de50f2cea4eb7c7a1ef0b3699dac1c2c7113657543",
+   "note": "Datei 454000_5733000.jpg"
+  },
+  {
+   "id": "src-454000-5733250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "181d6606c74829e18f6b7158df69ce630e6a271f3652a5218633eb1801c27211",
+   "note": "Datei 454000_5733250.jpg"
+  },
+  {
+   "id": "src-454000-5733500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "fcfafde909e3e03d034dccbffbd6403c0332434be95ec31bd16bc52168bff665",
+   "note": "Datei 454000_5733500.jpg"
+  },
+  {
+   "id": "src-454000-5733750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "38b181f4a72f0063f0ade196854e6800fbf18279908b27c18f2fd7e0931bb7c5",
+   "note": "Datei 454000_5733750.jpg"
+  },
+  {
+   "id": "src-454000-5734000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "44d4e80868d0a50d987fb64e7167daa133324d7f5c32aa36b76b882f99ba1edf",
+   "note": "Datei 454000_5734000.jpg"
+  },
+  {
+   "id": "src-454000-5734250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "f2566524bad88b573bc6dac2029e052f3960a71e455d23f787d6c7e38ebe4535",
+   "note": "Datei 454000_5734250.jpg"
+  },
+  {
+   "id": "src-454000-5734500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "ba9cf44a7cb9c676602b6fb1af1ee9cd6de18c54e9bab195753b47789721d36c",
+   "note": "Datei 454000_5734500.jpg"
+  },
+  {
+   "id": "src-454000-5734750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "64155aa23a87ab1b49c3f2f67cc0c23fc611cc6fc58d11c66ecf3e31d9240298",
+   "note": "Datei 454000_5734750.jpg"
+  },
+  {
+   "id": "src-454000-5735000",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e839fa9d065e7a18889cd063b1197591961a76fca05161d0089c10c7f508284c",
+   "note": "Datei 454000_5735000.jpg"
+  },
+  {
+   "id": "src-454000-5735250",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "06b1da2d53e5f29a8862e25aa4cdb30a51b7050c4f80679e7971ce3b0406c116",
+   "note": "Datei 454000_5735250.jpg"
+  },
+  {
+   "id": "src-454000-5735500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "7a6a748b113fca9396553ec28fcfd291f7814b13aea0edc56cefdc688157c621",
+   "note": "Datei 454000_5735500.jpg"
+  },
+  {
+   "id": "src-454250-5734500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "f2612e1e3f463905cf6f1001573c2658bf97dbfef4830a6acc4f43a71d8fb98b",
+   "note": "Datei 454250_5734500.jpg"
+  },
+  {
+   "id": "src-454250-5734750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "e2aa56457da1850030e5a37431a0d365f0826601403eaae96f4cbec56f841710",
+   "note": "Datei 454250_5734750.jpg"
+  },
+  {
+   "id": "src-454500-5734500",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "7c331b82b2822b07acdde21d062f713ef79977509a42ac17391140a895424593",
+   "note": "Datei 454500_5734500.jpg"
+  },
+  {
+   "id": "src-454500-5734750",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   },
+   "file_sha256": "f15d2f450dff444cd0b117e3879e65b20052fbe714fe41370893a9f9d277fece",
+   "note": "Datei 454500_5734750.jpg"
+  },
+  {
+   "id": "src-dgm1-453-5733-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "d82c0d39e9363a691622e9c7a56762a065d56bca95bc976441f85b192fc96496",
+   "note": "Datei dgm1_453-5733-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-453-5734-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "d912e1d7b95256a4be85b909678d04eaf84782172329d92e1602e8c8f293b4ee",
+   "note": "Datei dgm1_453-5734-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-453-5735-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "c39d992edbadd68bb27deae5f2b7a3b4d4caae62eb22d90ab004753e0725a2c9",
+   "note": "Datei dgm1_453-5735-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-454-5733-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "cef117cfd382c0cee283a76d21a6581f83bc7ca33c10a3cb0376221d59b388e7",
+   "note": "Datei dgm1_454-5733-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-454-5734-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "da5c26ffab427931de73efda1cca1f77630e8076d392a8f4259b9542938b2904",
+   "note": "Datei dgm1_454-5734-ausschnitt.zip"
+  },
+  {
+   "id": "src-dgm1-454-5735-ausschnitt",
+   "kind": "official_geodata",
+   "title": "Digitales Geländemodell Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/dgm/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "606e57f649ae59d123fdd6148aff2b5725355b06b91d5a0144a899b955a6fecf",
+   "note": "Datei dgm1_454-5735-ausschnitt.zip"
+  },
+  {
+   "id": "src-linie1-bonnaskenplatz-hauptbahnhof",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "effeab14dd149f25749d658b3aee0ef486bb9b70273ff44561fa4bd858ecd3c1",
+   "note": "Datei linie1-bonnaskenplatz-hauptbahnhof.csv"
+  },
+  {
+   "id": "src-linie1-hauptbahnhof-bonnaskenplatz",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "47eebef843ac5f7303669ef4c3845ae02e524e60f3ffbeefc964b473f2520335",
+   "note": "Datei linie1-hauptbahnhof-bonnaskenplatz.csv"
+  },
+  {
+   "id": "src-linie2-bonnaskenplatz-hauptbahnhof",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "dce74b2601478703655a61a2a23398a1accb867dfb3cdb0036b3fdd08a6aaea8",
+   "note": "Datei linie2-bonnaskenplatz-hauptbahnhof.csv"
+  },
+  {
+   "id": "src-linie2-bonnaskenplatz-schillerstr",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "a8355d920d6e541a110efaf3483188be8ec677a4fa707d6f86c9a7a5bfd86403",
+   "note": "Datei linie2-bonnaskenplatz-schillerstr.csv"
+  },
+  {
+   "id": "src-linie2-hauptbahnhof-bonnaskenplatz",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "05e9da8e9a0a55d1404961e9cce1656e8a63b75e312869c2a5194c266554fe6f",
+   "note": "Datei linie2-hauptbahnhof-bonnaskenplatz.csv"
+  },
+  {
+   "id": "src-linie2-hauptbahnhof-schillerstr",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "3a217e354dfa714f9dac9dea640cb03d6e775a10c2a453d2b933d44f9fbb52e1",
+   "note": "Datei linie2-hauptbahnhof-schillerstr.csv"
+  },
+  {
+   "id": "src-linie2-schillerstr-bonnaskenplatz",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "e4a70bad6ce14f6809e3b974e9c49ff798871b35adec4a50d5ef3b4564e4d6a9",
+   "note": "Datei linie2-schillerstr-bonnaskenplatz.csv"
+  },
+  {
+   "id": "src-linie2-schillerstr-hauptbahnhof",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "9ba3aa152905fa60309491376261681103741dd5b6396979888b229df2ae90b1",
+   "note": "Datei linie2-schillerstr-hauptbahnhof.csv"
+  },
+  {
+   "id": "src-linie3-bonnaskenplatz-goethestr",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "9410e1e120f94bcf20d1f5613b98c0e184d48106b2f6e8d0481c8d6c12d3ea75",
+   "note": "Datei linie3-bonnaskenplatz-goethestr.csv"
+  },
+  {
+   "id": "src-linie3-bonnaskenplatz-weinbergstr",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "5687c48c849a0828eeebfe2c06f303d3eebbfebad456c6b30d5b0603257efd33",
+   "note": "Datei linie3-bonnaskenplatz-weinbergstr.csv"
+  },
+  {
+   "id": "src-linie3-goethestr-bonnaskenplatz",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "b6452d75685ed30cc96b85f60f3c001571770150390cbfeea4dce7bff7c489d8",
+   "note": "Datei linie3-goethestr-bonnaskenplatz.csv"
+  },
+  {
+   "id": "src-linie3-goethestr-weinbergstr",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "b0c57c7a2875239ed4edc3ed76fce791fb59a232e3376d04d0ae9a5a4ed27cbe",
+   "note": "Datei linie3-goethestr-weinbergstr.csv"
+  },
+  {
+   "id": "src-linie3-stadtring-bonnaskenplatz",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "3852636fe9877bba616aaa95f865ed3a1c27b3217df75fb42d2a2d1f644a818f",
+   "note": "Datei linie3-stadtring-bonnaskenplatz.csv"
+  },
+  {
+   "id": "src-linie3-stadtring-goethestr",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "c20c6416bd679af2ac8de6c6778fa5ae51cd7df45a400f19a1d3201dc218b0e6",
+   "note": "Datei linie3-stadtring-goethestr.csv"
+  },
+  {
+   "id": "src-linie4-bonnaskenplatz-hauptbahnhof",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "8e843a6f4a04d41b3d82552d8b08908b7b8ff03db976e9f927403ce56ebf5bc5",
+   "note": "Datei linie4-bonnaskenplatz-hauptbahnhof.csv"
+  },
+  {
+   "id": "src-linie4-hauptbahnhof-bonnaskenplatz",
+   "kind": "timetable",
+   "title": "Fahrplandaten VBB (GTFS), Auszug",
+   "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+   "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/",
+   "license_id": "lic-cc-by-vbb",
+   "source_date": "2026-12-23",
+   "retrieved_on": "2026-12-26",
+   "crs": null,
+   "file_sha256": "4a36dc7c7b79abaff7b19d7ef4eeb83ddbefc42ba6d731cf387f4455c31f206f",
+   "note": "Datei linie4-hauptbahnhof-bonnaskenplatz.csv"
+  },
+  {
+   "id": "src-lod2-453-5733-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "303ca74ba28abb9ef2697bc0d0dacbeb4fe137a847d31b68e9b1ea5e73fd1e07",
+   "note": "Datei lod2_453-5733-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-453-5734-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "e078854467b6250511fc757d7473755c870a4a66518a46d5cf50e5014fc8bd01",
+   "note": "Datei lod2_453-5734-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-453-5735-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "446d9984f9a6c9179a822c1b8d2c7c0d5d1836fe643b3bb1f9d4bd7d8fb20eaf",
+   "note": "Datei lod2_453-5735-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-454-5733-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "931222f222de9b2dbebf949d1ad0b65a805e561675240d1538de6ddb2f5a325d",
+   "note": "Datei lod2_454-5733-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-454-5734-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "e4dc752a38dd7a4eeedad7d082bd60c0426c27c553507539c19cc745d011eb1b",
+   "note": "Datei lod2_454-5734-ausschnitt.zip"
+  },
+  {
+   "id": "src-lod2-454-5735-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "41a495ffea89f7fadb86368ddce412226550e97e2e634101feef79226557b4d6",
+   "note": "Datei lod2_454-5735-ausschnitt.zip"
+  },
+  {
+   "id": "src-netz-osm",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "58619f46043ca247196674d811c0576a63ae2f65d77b7c83a9065f99aa5c8f26",
+   "note": "Datei netz.osm.json"
+  },
+  {
+   "id": "src-strassen-osm",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "285cb2038c02dccb4adb9277ad287dfc0126c4eceff58865530cf98394e099be",
+   "note": "Datei strassen.osm.json"
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-bahnsteig-angenommen",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Halteplatz aus OSM. Lage und Länge der Bahnsteigspanne sowie die Seite sind angenommen."
+  },
+  {
+   "id": "mt-bahnsteig-darstellung",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Platzhalter: Bahnsteigplatte mit angenommener Höhe und angenommenem Kantenabstand."
+  },
+  {
+   "id": "mt-betriebstage",
+   "source_ids": [
+    "src-linie1-bonnaskenplatz-hauptbahnhof",
+    "src-linie1-hauptbahnhof-bonnaskenplatz",
+    "src-linie2-bonnaskenplatz-hauptbahnhof",
+    "src-linie2-bonnaskenplatz-schillerstr",
+    "src-linie2-hauptbahnhof-bonnaskenplatz",
+    "src-linie2-hauptbahnhof-schillerstr",
+    "src-linie2-schillerstr-bonnaskenplatz",
+    "src-linie2-schillerstr-hauptbahnhof",
+    "src-linie3-bonnaskenplatz-goethestr",
+    "src-linie3-bonnaskenplatz-weinbergstr",
+    "src-linie3-goethestr-bonnaskenplatz",
+    "src-linie3-goethestr-weinbergstr",
+    "src-linie3-stadtring-bonnaskenplatz",
+    "src-linie3-stadtring-goethestr",
+    "src-linie4-bonnaskenplatz-hauptbahnhof",
+    "src-linie4-hauptbahnhof-bonnaskenplatz"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Alle Tage, an denen der Datensatz im Ausschnitt genau denselben Fahrplan zeigt wie am 12.01.2027. Andere Tage sind ausgelassen."
+  },
+  {
+   "id": "mt-bruecken",
+   "source_ids": [
+    "src-453000-5733250",
+    "src-453000-5733500",
+    "src-453000-5734500",
+    "src-453000-5734750",
+    "src-453250-5733250",
+    "src-453250-5733500",
+    "src-453250-5734000",
+    "src-453250-5734250",
+    "src-453250-5734500",
+    "src-453250-5734750",
+    "src-453500-5733000",
+    "src-453500-5733250",
+    "src-453500-5733500",
+    "src-453500-5733750",
+    "src-453500-5734000",
+    "src-453500-5734250",
+    "src-453500-5734500",
+    "src-453500-5734750",
+    "src-453750-5733000",
+    "src-453750-5733250",
+    "src-453750-5733500",
+    "src-453750-5733750",
+    "src-453750-5734000",
+    "src-453750-5734250",
+    "src-453750-5734500",
+    "src-453750-5734750",
+    "src-453750-5735000",
+    "src-453750-5735250",
+    "src-453750-5735500",
+    "src-454000-5733000",
+    "src-454000-5733250",
+    "src-454000-5733500",
+    "src-454000-5733750",
+    "src-454000-5734000",
+    "src-454000-5734250",
+    "src-454000-5734500",
+    "src-454000-5734750",
+    "src-454000-5735000",
+    "src-454000-5735250",
+    "src-454000-5735500",
+    "src-454250-5734500",
+    "src-454250-5734750",
+    "src-454500-5734500",
+    "src-454500-5734750",
+    "src-dgm1-453-5733-ausschnitt",
+    "src-dgm1-453-5734-ausschnitt",
+    "src-dgm1-453-5735-ausschnitt",
+    "src-dgm1-454-5733-ausschnitt",
+    "src-dgm1-454-5734-ausschnitt",
+    "src-dgm1-454-5735-ausschnitt"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Brückendeck: Umriss aus dem Luftbild abgelesen, Höhe zwischen den Widerlagern gerade verbunden, Dicke und Übergang zum Gelände angenommen. Pfeiler und Geländer fehlen."
+  },
+  {
+   "id": "mt-fahrplan-1-bonnaskenplatz-hauptbahnhof",
+   "source_ids": [
+    "src-linie1-bonnaskenplatz-hauptbahnhof"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Hauptbahnhof (49). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-1-hauptbahnhof-bonnaskenplatz",
+   "source_ids": [
+    "src-linie1-hauptbahnhof-bonnaskenplatz"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Schmellwitz Anger (47), Betriebshof Schmellwitz (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-2-bonnaskenplatz-hauptbahnhof",
+   "source_ids": [
+    "src-linie2-bonnaskenplatz-hauptbahnhof"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Jessener Str. (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-2-bonnaskenplatz-schillerstr",
+   "source_ids": [
+    "src-linie2-bonnaskenplatz-schillerstr"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Ströbitz (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-2-hauptbahnhof-bonnaskenplatz",
+   "source_ids": [
+    "src-linie2-hauptbahnhof-bonnaskenplatz"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Betriebshof Schmellwitz (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-2-hauptbahnhof-schillerstr",
+   "source_ids": [
+    "src-linie2-hauptbahnhof-schillerstr"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Ströbitz (60). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-2-schillerstr-bonnaskenplatz",
+   "source_ids": [
+    "src-linie2-schillerstr-bonnaskenplatz"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Betriebshof Schmellwitz (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-2-schillerstr-hauptbahnhof",
+   "source_ids": [
+    "src-linie2-schillerstr-hauptbahnhof"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Jessener Str. (61). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-bonnaskenplatz-goethestr",
+   "source_ids": [
+    "src-linie3-bonnaskenplatz-goethestr"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Sandow (5). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-bonnaskenplatz-weinbergstr",
+   "source_ids": [
+    "src-linie3-bonnaskenplatz-weinbergstr"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Madlow (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-goethestr-bonnaskenplatz",
+   "source_ids": [
+    "src-linie3-goethestr-bonnaskenplatz"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Betriebshof Schmellwitz (5). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-goethestr-weinbergstr",
+   "source_ids": [
+    "src-linie3-goethestr-weinbergstr"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Madlow (72). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-stadtring-bonnaskenplatz",
+   "source_ids": [
+    "src-linie3-stadtring-bonnaskenplatz"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Betriebshof Schmellwitz (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-3-stadtring-goethestr",
+   "source_ids": [
+    "src-linie3-stadtring-goethestr"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Sandow (72). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-bonnaskenplatz-hauptbahnhof",
+   "source_ids": [
+    "src-linie4-bonnaskenplatz-hauptbahnhof"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Sachsendorf (88). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-fahrplan-4-hauptbahnhof-bonnaskenplatz",
+   "source_ids": [
+    "src-linie4-hauptbahnhof-bonnaskenplatz"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11",
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Neu Schmellwitz (50), Betriebshof Schmellwitz (38). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+  },
+  {
+   "id": "mt-gebaeude-lod2-453-5733-ausschnitt",
+   "source_ids": [
+    "src-lod2-453-5733-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-01-15",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-453-5734-ausschnitt",
+   "source_ids": [
+    "src-lod2-453-5734-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-01-15",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-453-5735-ausschnitt",
+   "source_ids": [
+    "src-lod2-453-5735-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-12-04",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-454-5733-ausschnitt",
+   "source_ids": [
+    "src-lod2-454-5733-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-01-15",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-454-5734-ausschnitt",
+   "source_ids": [
+    "src-lod2-454-5734-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-01-15",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gebaeude-lod2-454-5735-ausschnitt",
+   "source_ids": [
+    "src-lod2-454-5735-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2022-09-11",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft."
+  },
+  {
+   "id": "mt-gelaende",
+   "source_ids": [
+    "src-dgm1-453-5733-ausschnitt",
+    "src-dgm1-453-5734-ausschnitt",
+    "src-dgm1-453-5735-ausschnitt",
+    "src-dgm1-454-5733-ausschnitt",
+    "src-dgm1-454-5734-ausschnitt",
+    "src-dgm1-454-5735-ausschnitt"
+   ],
+   "evidence": "confirmed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Geländemodell aus der genannten Quelle, auf ein gröberes Raster abgetastet."
+  },
+  {
+   "id": "mt-gleis-osm",
+   "source_ids": [
+    "src-dgm1-453-5733-ausschnitt",
+    "src-dgm1-453-5734-ausschnitt",
+    "src-dgm1-453-5735-ausschnitt",
+    "src-dgm1-454-5733-ausschnitt",
+    "src-dgm1-454-5734-ausschnitt",
+    "src-dgm1-454-5735-ausschnitt",
+    "src-netz-osm"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Lage aus OpenStreetMap, Radien rekonstruiert, Höhe aus dem Geländemodell. Bahnkörper nicht belegt."
+  },
+  {
+   "id": "mt-gleis-osm-richtung",
+   "source_ids": [
+    "src-dgm1-453-5733-ausschnitt",
+    "src-dgm1-453-5734-ausschnitt",
+    "src-dgm1-453-5735-ausschnitt",
+    "src-dgm1-454-5733-ausschnitt",
+    "src-dgm1-454-5734-ausschnitt",
+    "src-dgm1-454-5735-ausschnitt",
+    "src-netz-osm"
+   ],
+   "evidence": "derived",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Wie gleis-osm. Die Fahrtrichtung steht nicht in OSM, sie ist aus der Lage zum Gegengleis abgeleitet (Rechtsverkehr)."
+  },
+  {
+   "id": "mt-linie-1",
+   "source_ids": [
+    "src-linie1-bonnaskenplatz-hauptbahnhof",
+    "src-linie1-hauptbahnhof-bonnaskenplatz"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 1 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-2",
+   "source_ids": [
+    "src-linie2-bonnaskenplatz-hauptbahnhof",
+    "src-linie2-bonnaskenplatz-schillerstr",
+    "src-linie2-hauptbahnhof-bonnaskenplatz",
+    "src-linie2-hauptbahnhof-schillerstr",
+    "src-linie2-schillerstr-bonnaskenplatz",
+    "src-linie2-schillerstr-hauptbahnhof"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 2 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-3",
+   "source_ids": [
+    "src-linie3-bonnaskenplatz-goethestr",
+    "src-linie3-bonnaskenplatz-weinbergstr",
+    "src-linie3-goethestr-bonnaskenplatz",
+    "src-linie3-goethestr-weinbergstr",
+    "src-linie3-stadtring-bonnaskenplatz",
+    "src-linie3-stadtring-goethestr"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 3 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-linie-4",
+   "source_ids": [
+    "src-linie4-bonnaskenplatz-hauptbahnhof",
+    "src-linie4-hauptbahnhof-bonnaskenplatz"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Linie 4 laut Fahrplantabelle."
+  },
+  {
+   "id": "mt-luftbild",
+   "source_ids": [
+    "src-453000-5733250",
+    "src-453000-5733500",
+    "src-453000-5734500",
+    "src-453000-5734750",
+    "src-453250-5733250",
+    "src-453250-5733500",
+    "src-453250-5734000",
+    "src-453250-5734250",
+    "src-453250-5734500",
+    "src-453250-5734750",
+    "src-453500-5733000",
+    "src-453500-5733250",
+    "src-453500-5733500",
+    "src-453500-5733750",
+    "src-453500-5734000",
+    "src-453500-5734250",
+    "src-453500-5734500",
+    "src-453500-5734750",
+    "src-453750-5733000",
+    "src-453750-5733250",
+    "src-453750-5733500",
+    "src-453750-5733750",
+    "src-453750-5734000",
+    "src-453750-5734250",
+    "src-453750-5734500",
+    "src-453750-5734750",
+    "src-453750-5735000",
+    "src-453750-5735250",
+    "src-453750-5735500",
+    "src-454000-5733000",
+    "src-454000-5733250",
+    "src-454000-5733500",
+    "src-454000-5733750",
+    "src-454000-5734000",
+    "src-454000-5734250",
+    "src-454000-5734500",
+    "src-454000-5734750",
+    "src-454000-5735000",
+    "src-454000-5735250",
+    "src-454000-5735500",
+    "src-454250-5734500",
+    "src-454250-5734750",
+    "src-454500-5734500",
+    "src-454500-5734750"
+   ],
+   "evidence": "confirmed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 1,
+   "workflow": "raw",
+   "note": "Amtliches Luftbild als Bodentextur, umgerechnet auf 0,28 m je Bildpunkt."
+  },
+  {
+   "id": "mt-prueffahrweg",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Prüffahrweg aus dem Importwerkzeug. Keine Linie, kein Fahrplan."
+  },
+  {
+   "id": "mt-querungen",
+   "source_ids": [
+    "src-dgm1-453-5733-ausschnitt",
+    "src-dgm1-453-5734-ausschnitt",
+    "src-dgm1-453-5735-ausschnitt",
+    "src-dgm1-454-5733-ausschnitt",
+    "src-dgm1-454-5734-ausschnitt",
+    "src-dgm1-454-5735-ausschnitt",
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Straßen sind nicht erfasst. An belegten Querungen ist ein kurzes Stück quer zum Gleis angenommen, an Gebäuden gekürzt."
+  },
+  {
+   "id": "mt-richtung-offen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Fahrtrichtung nicht in der Quelle, als zweirichtig übernommen."
+  },
+  {
+   "id": "mt-signal-mast-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Abstand, Höhe, Seite und Bauform angenommen, OSM nennt sie nicht."
+  },
+  {
+   "id": "mt-signal-osm",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Standort und Signalbilder laut OpenStreetMap, vor Ort nicht geprüft. Kein Standortnachweis."
+  },
+  {
+   "id": "mt-signal-steuerung-angenommen",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Dass es eine Ampel oder ein Signal gibt, steht in OSM. Zuordnung, Anmeldung und Schaltzeiten sind angenommen."
+  },
+  {
+   "id": "mt-speiseabschnitt-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Speiseabschnitte unbekannt, alles in einem."
+  },
+  {
+   "id": "mt-strassen",
+   "source_ids": [
+    "src-strassen-osm"
+   ],
+   "evidence": "single_source",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Straßenachsen, Einbahnstraßen, Tempo und Ampelstandorte aus OSM. Vorfahrt nach Straßenart, Ampelplan und Verkehrsmenge sind angenommen. Kurze Stücke zwischen Knoten sind zusammengefasst."
+  },
+  {
+   "id": "mt-tempo-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Geschwindigkeit angenommen, kein Nachweis."
+  },
+  {
+   "id": "mt-umlaeufe",
+   "source_ids": [
+    "src-linie1-bonnaskenplatz-hauptbahnhof",
+    "src-linie1-hauptbahnhof-bonnaskenplatz",
+    "src-linie2-bonnaskenplatz-hauptbahnhof",
+    "src-linie2-bonnaskenplatz-schillerstr",
+    "src-linie2-hauptbahnhof-bonnaskenplatz",
+    "src-linie2-hauptbahnhof-schillerstr",
+    "src-linie2-schillerstr-bonnaskenplatz",
+    "src-linie2-schillerstr-hauptbahnhof",
+    "src-linie3-bonnaskenplatz-goethestr",
+    "src-linie3-bonnaskenplatz-weinbergstr",
+    "src-linie3-goethestr-bonnaskenplatz",
+    "src-linie3-goethestr-weinbergstr",
+    "src-linie3-stadtring-bonnaskenplatz",
+    "src-linie3-stadtring-goethestr",
+    "src-linie4-bonnaskenplatz-hauptbahnhof",
+    "src-linie4-hauptbahnhof-bonnaskenplatz"
+   ],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Umläufe aus Ankunft und nächster Abfahrt an den Endpunkten im Ausschnitt abgeleitet, tatsächliche Umläufe und eingesetzte Fahrzeuge sind unbekannt."
+  },
+  {
+   "id": "mt-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht belegt."
+  },
+  {
+   "id": "mt-weiche-angenommen",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Weichenlage aus OSM, Antrieb, Verschluss und Weichentempo nicht belegt."
+  }
+ ]
+}

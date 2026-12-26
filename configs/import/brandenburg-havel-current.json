@@ -1,7 +1,7 @@
 {
  "package": {
-  "title": "Brandenburg an der Havel – Linien 1 und 6 (Prototyp)",
-  "version": "0.3.0"
+  "title": "Brandenburg an der Havel – Linien 1 und 6",
+  "version": "0.4.0"
  },
  "city": {
   "slug": "brandenburg-havel",
@@ -28,29 +28,38 @@
   "height_m": 30.0
  },
  "bbox": [
-  12.5527,
+  12.45,
   52.399,
-  12.57,
-  52.41055
+  12.572,
+  52.44
  ],
- "default_speed_kmh": 30,
+ "default_speed_kmh": 50,
  "gauge_mm": 1000,
  "inputs": [
   {
    "type": "osm",
    "files": [
+    "osm/netz.osm.json",
     "osm/gleise.osm.json"
    ],
    "preset": "osm",
-   "retrieved_on": "2026-12-25"
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "dgm",
+   "files": [
+    "gelaende/*.zip"
+   ],
+   "preset": "lgb-dgm",
+   "retrieved_on": "2026-12-26"
   },
   {
    "type": "buildings",
    "files": [
-    "gebaeude/gebaeude.city.json"
+    "gebaeude/*.zip"
    ],
-   "preset": "lgb-alkis-karte",
-   "retrieved_on": "2026-12-25"
+   "preset": "lgb-lod2",
+   "retrieved_on": "2026-12-26"
   },
   {
    "type": "ortho",
@@ -58,7 +67,7 @@
     "luftbild/*.jpg"
    ],
    "preset": "lgb-dop",
-   "retrieved_on": "2026-12-25"
+   "retrieved_on": "2026-12-26"
   }
  ],
  "routes": [
@@ -91,6 +100,21 @@
     "Blumenstraße",
     "Hauptbahnhof"
    ]
+  },
+  {
+   "id": "linie-1",
+   "label": "Linie 1, ganze Strecke",
+   "via": [
+    "Hauptbahnhof",
+    "Blumenstraße",
+    "Große Gartenstraße",
+    "Bauhofstraße",
+    "Nicolaiplatz",
+    "Karl-Marx-Straße",
+    "Am Silokanal",
+    "Gördenallee",
+    "Anton-Saefkow-Allee"
+   ]
   }
  ],
  "track_to_edge": true,
@@ -104,12 +128,7 @@
   "ktnf6-brandenburg",
   "atw-brandenburg-154",
   "atw-brandenburg-174",
-  "atw-brandenburg-306",
-  "atw-cottbus-65",
-  "atw-cottbus-92",
-  "atw-cottbus-901",
-  "atw-frankfurt-2",
-  "atw-frankfurt-501"
+  "atw-brandenburg-306"
  ],
  "timetable": {
   "source": {
@@ -118,15 +137,25 @@
    "source_date": "2026-12-23"
   },
   "stop_names": {
-   "Brandenburg an der Havel, Hauptbahnhof": "Hauptbahnhof",
-   "Blumenstr.": "Blumenstraße",
-   "Große Gartenstr.": "Große Gartenstraße",
+   "August-Bebel-Str.": "August-Bebel-Straße",
    "Bauhofstr.": "Bauhofstraße",
-   "Jacobstr.": "Jacobstraße",
-   "Steinstr.": "Steinstraße/Kino",
-   "Sankt-Annen-Str.": "Sankt-Annen-Straße",
+   "Betriebshof Hohenstücken": "Hohenstücken Betriebshof",
+   "Blumenstr.": "Blumenstraße",
+   "Fontanestr.": "Fontanestraße",
    "Geschwister-Scholl-Str.": "Geschwister-Scholl-Straße",
-   "Hauptstr.": "Hauptstraße"
+   "Große Gartenstr.": "Große Gartenstraße",
+   "Görden Bhf": "Bahnhof Görden",
+   "Hauptstr.": "Hauptstraße",
+   "Jacobstr.": "Jacobstraße",
+   "Kanalstr. / Zahnklinik MHB": "Kanalstraße / Zahnklinik MHB",
+   "Karl-Marx-Str.": "Karl-Marx-Straße",
+   "Luckenberger Str.": "Luckenberger Straße",
+   "Magdeburger Str./OLG": "Magdeburger Straße/OLG",
+   "Ritterstr./Museum": "Ritterstraße/Museum",
+   "Sankt-Annen-Str.": "Sankt-Annen-Straße",
+   "Steinstr.": "Steinstraße/Kino",
+   "Technische Hochschule / THB": "Technische Hochschule/THB",
+   "Willibald-Alexis-Str.": "Willibald-Alexis-Straße"
   },
   "published": {
    "valid_from": "2026-12-23",
@@ -161,14 +190,26 @@
     "number": "1",
     "directions": [
      {
-      "id": "bauhof-hbf",
-      "file": "fahrplan/linie1-bauhof-hbf.csv",
+      "id": "anton-saefkow-hauptbahnhof",
+      "file": "fahrplan/linie1-anton-saefkow-hauptbahnhof.csv",
       "destination": "Hauptbahnhof",
-      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Brandenburg an der Havel, Hauptbahnhof (59). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Hauptbahnhof (59). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
-      "id": "hbf-bauhof",
-      "file": "fahrplan/linie1-hbf-bauhof.csv",
+      "id": "anton-saefkow-betriebshof-ho",
+      "file": "fahrplan/linie1-anton-saefkow-betriebshof-ho.csv",
+      "destination": "Betriebshof Hohenstücken",
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Betriebshof Hohenstücken (6). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "betriebshof-ho-anton-saefkow",
+      "file": "fahrplan/linie1-betriebshof-ho-anton-saefkow.csv",
+      "destination": "Anton-Saefkow-Allee",
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Anton-Saefkow-Allee (6). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "hauptbahnhof-anton-saefkow",
+      "file": "fahrplan/linie1-hauptbahnhof-anton-saefkow.csv",
       "destination": "Anton-Saefkow-Allee",
       "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Anton-Saefkow-Allee (59). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      }
@@ -178,28 +219,31 @@
     "number": "6",
     "directions": [
      {
-      "id": "hbf-haupt",
-      "file": "fahrplan/linie6-hbf-haupt.csv",
+      "id": "hauptbahnhof-hohenstuecken",
+      "file": "fahrplan/linie6-hauptbahnhof-hohenstuecken.csv",
       "destination": "Hohenstücken Nord",
       "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Hohenstücken Nord (62). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      },
      {
-      "id": "haupt-hbf",
-      "file": "fahrplan/linie6-haupt-hbf.csv",
+      "id": "hohenstuecken-hauptbahnhof",
+      "file": "fahrplan/linie6-hohenstuecken-hauptbahnhof.csv",
       "destination": "Hauptbahnhof",
-      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Brandenburg an der Havel, Hauptbahnhof (62). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Hauptbahnhof (62). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
      }
     ]
    }
   ],
   "courses": {
    "turn_at": [
-    "Hauptbahnhof"
+    "Hauptbahnhof",
+    "Anton-Saefkow-Allee",
+    "Hohenstücken Nord",
+    "Hohenstücken Betriebshof"
    ],
    "turnaround_min_s": 120,
    "turnaround_max_s": 1800,
    "vehicle": "vh-skoda-48t",
-   "note": "Umläufe aus Ankunft und nächster Abfahrt am Hauptbahnhof abgeleitet, tatsächliche Umläufe und eingesetzte Fahrzeuge sind unbekannt."
+   "note": "Umläufe aus Ankunft und nächster Abfahrt an den Endhalten abgeleitet, tatsächliche Umläufe und eingesetzte Fahrzeuge sind unbekannt."
   }
  },
  "roads": {
@@ -209,5 +253,20 @@
   "retrieved_on": "2026-12-26",
   "reach_m": 35,
   "note": "Straßen sind nicht erfasst. An belegten Querungen ist ein kurzes Stück quer zum Gleis angenommen, an Gebäuden gekürzt."
- }
+ },
+ "corridor_m": 100,
+ "crossings_from_roads": true,
+ "bridges_from_osm": true,
+ "speed_zones": [
+  {
+   "bbox": [
+    12.5527,
+    52.399,
+    12.57,
+    52.41055
+   ],
+   "speed_kmh": 30,
+   "note": "Innenstadt, angenommen. Außerhalb sind 50 km/h angenommen: Mit 30 km/h wären die Fahrzeiten des Fahrplans nicht zu schaffen."
+  }
+ ]
 }

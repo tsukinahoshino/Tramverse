@@ -1,0 +1,580 @@
+{
+ "package": {
+  "title": "Erfurt – Innenstadt",
+  "version": "0.1.0"
+ },
+ "city": {
+  "slug": "erfurt",
+  "name": "Erfurt",
+  "country": "DE",
+  "state": "DE-TH",
+  "fictional": false
+ },
+ "epoch": {
+  "slug": "current",
+  "label": "heute",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-05-31",
+  "reference_date": "2026-12-28",
+  "rulebook_id": "de-bostrab-1987"
+ },
+ "crs": {
+  "horizontal": "EPSG:25832",
+  "vertical": "EPSG:7837"
+ },
+ "origin": {
+  "easting_m": 642000,
+  "northing_m": 5649000,
+  "height_m": 190.0
+ },
+ "bbox": [
+  11.017,
+  50.968,
+  11.042,
+  50.9845
+ ],
+ "default_speed_kmh": 30,
+ "gauge_mm": 1000,
+ "inputs": [
+  {
+   "type": "osm",
+   "files": [
+    "osm/netz.osm.json"
+   ],
+   "preset": "osm",
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "dgm",
+   "files": [
+    "gelaende/*.zip"
+   ],
+   "preset": "th-dgm",
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "buildings",
+   "files": [
+    "gebaeude/*.zip"
+   ],
+   "preset": "th-lod2",
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "ortho",
+   "files": [
+    "luftbild/*.jpg"
+   ],
+   "preset": "th-dop",
+   "retrieved_on": "2026-12-26"
+  }
+ ],
+ "routes": [
+  {
+   "id": "linie-3",
+   "label": "Robert-Koch-Straße – Anger – Domplatz – Bergstraße",
+   "via": [
+    "Robert-Koch-Straße",
+    "Hauptbahnhof",
+    "Anger",
+    "Fischmarkt/Rathaus",
+    "Domplatz Nord",
+    "Webergasse/Andreaskirche",
+    "Bergstraße"
+   ]
+  },
+  {
+   "id": "linie-4",
+   "label": "Gorkistraße – Anger – Leipziger Platz",
+   "via": [
+    "Gorkistraße",
+    "Brühler Garten",
+    "Karl-Marx-Platz",
+    "Hirschgarten",
+    "Anger",
+    "Krämpfertor",
+    "Leipziger Platz"
+   ]
+  }
+ ],
+ "track_to_edge": true,
+ "smooth_track": {
+  "min_radius_m": 20,
+  "tolerance_m": 0.4
+ },
+ "vehicles": [
+  "tramlink-erfurt",
+  "combino-advanced-erfurt",
+  "combino-classic-erfurt"
+ ],
+ "timetable": {
+  "source": {
+   "preset": "vmt-gtfs",
+   "retrieved_on": "2026-12-26",
+   "source_date": "2026-12-22"
+  },
+  "stop_names": {},
+  "published": {
+   "valid_from": "2026-11-01",
+   "valid_to": "2027-05-31"
+  },
+  "service": {
+   "id": "dido",
+   "label": "Dienstag bis Donnerstag",
+   "weekdays": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false
+   ],
+   "valid_from": "2026-11-03",
+   "valid_to": "2027-05-27",
+   "removed": [
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-02-02",
+    "2027-02-03",
+    "2027-02-04",
+    "2027-03-23",
+    "2027-03-24",
+    "2027-03-25",
+    "2027-03-30",
+    "2027-03-31",
+    "2027-04-01",
+    "2027-05-05",
+    "2027-05-06",
+    "2027-05-18"
+   ],
+   "note": "Alle Tage, an denen der Datensatz im Ausschnitt genau denselben Fahrplan zeigt wie am 12.01.2027. Andere Tage sind ausgelassen."
+  },
+  "lines": [
+   {
+    "number": "1",
+    "directions": [
+     {
+      "id": "anger-augustinerklos",
+      "file": "fahrplan/linie1-anger-augustinerklos.csv",
+      "destination": "Rieth",
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Rieth (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "augustinerklos-kaffeetrichter",
+      "file": "fahrplan/linie1-augustinerklos-kaffeetrichter.csv",
+      "destination": "Thüringenhalle",
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Thüringenhalle (98). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "kaffeetrichter-augustinerklos",
+      "file": "fahrplan/linie1-kaffeetrichter-augustinerklos.csv",
+      "destination": "Europaplatz",
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Europaplatz (84), Rieth (11), Lutherkirche/SWE (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "robert-koch-kaffeetrichter",
+      "file": "fahrplan/linie1-robert-koch-kaffeetrichter.csv",
+      "destination": "Thüringenhalle",
+      "note": "Ausschnitt der Fahrten von Linie 1, Ziele laut Datensatz: Thüringenhalle (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "2",
+    "directions": [
+     {
+      "id": "berg-theater",
+      "file": "fahrplan/linie2-berg-theater.csv",
+      "destination": "P+R-Platz Messe",
+      "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: P+R-Platz Messe (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "gorki-anger",
+      "file": "fahrplan/linie2-gorki-anger.csv",
+      "destination": "Anger",
+      "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Anger (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "robert-koch-theater",
+      "file": "fahrplan/linie2-robert-koch-theater.csv",
+      "destination": "P+R-Platz Messe",
+      "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: P+R-Platz Messe (96). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "theater-robert-koch",
+      "file": "fahrplan/linie2-theater-robert-koch.csv",
+      "destination": "Wiesenhügel",
+      "note": "Ausschnitt der Fahrten von Linie 2, Ziele laut Datensatz: Wiesenhügel (94). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "3",
+    "directions": [
+     {
+      "id": "anger-robert-koch",
+      "file": "fahrplan/linie3-anger-robert-koch.csv",
+      "destination": "Urbicher Kreuz",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Urbicher Kreuz (7). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "berg-domplatz-nord",
+      "file": "fahrplan/linie3-berg-domplatz-nord.csv",
+      "destination": "Domplatz Nord",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Domplatz Nord (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "berg-hauptbahnhof",
+      "file": "fahrplan/linie3-berg-hauptbahnhof.csv",
+      "destination": "Hauptbahnhof",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Hauptbahnhof (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "berg-robert-koch",
+      "file": "fahrplan/linie3-berg-robert-koch.csv",
+      "destination": "Urbicher Kreuz",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Urbicher Kreuz (95). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "kaffeetrichter-robert-koch",
+      "file": "fahrplan/linie3-kaffeetrichter-robert-koch.csv",
+      "destination": "Urbicher Kreuz",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Urbicher Kreuz (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "loeberwallgrab-berg",
+      "file": "fahrplan/linie3-loeberwallgrab-berg.csv",
+      "destination": "Europaplatz",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Europaplatz (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "robert-koch-anger",
+      "file": "fahrplan/linie3-robert-koch-anger.csv",
+      "destination": "Anger",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Anger (6). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "robert-koch-berg",
+      "file": "fahrplan/linie3-robert-koch-berg.csv",
+      "destination": "Europaplatz",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Europaplatz (97). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "theater-robert-koch",
+      "file": "fahrplan/linie3-theater-robert-koch.csv",
+      "destination": "Urbicher Kreuz",
+      "note": "Ausschnitt der Fahrten von Linie 3, Ziele laut Datensatz: Urbicher Kreuz (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "4",
+    "directions": [
+     {
+      "id": "anger-gorki",
+      "file": "fahrplan/linie4-anger-gorki.csv",
+      "destination": "Bindersleben",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Bindersleben (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "anger-theater",
+      "file": "fahrplan/linie4-anger-theater.csv",
+      "destination": "Bindersleben",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Bindersleben (1), Hauptfriedhof (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "anger-leipziger-plat",
+      "file": "fahrplan/linie4-anger-leipziger-plat.csv",
+      "destination": "Ringelberg",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Ringelberg (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "augustinerklos-gorki",
+      "file": "fahrplan/linie4-augustinerklos-gorki.csv",
+      "destination": "Bindersleben",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Bindersleben (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "augustinerklos-leipziger-plat",
+      "file": "fahrplan/linie4-augustinerklos-leipziger-plat.csv",
+      "destination": "Ringelberg",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Ringelberg (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "berg-theater",
+      "file": "fahrplan/linie4-berg-theater.csv",
+      "destination": "Hauptfriedhof",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Hauptfriedhof (2), Bindersleben (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "bruehler-garte-leipziger-plat",
+      "file": "fahrplan/linie4-bruehler-garte-leipziger-plat.csv",
+      "destination": "Ringelberg",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Ringelberg (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "domplatz-nord-theater",
+      "file": "fahrplan/linie4-domplatz-nord-theater.csv",
+      "destination": "Bindersleben",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Bindersleben (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "gorki-anger",
+      "file": "fahrplan/linie4-gorki-anger.csv",
+      "destination": "Anger",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Anger (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "gorki-leipziger-plat",
+      "file": "fahrplan/linie4-gorki-leipziger-plat.csv",
+      "destination": "Ringelberg",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Ringelberg (96). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "kaffeetrichter-anger",
+      "file": "fahrplan/linie4-kaffeetrichter-anger.csv",
+      "destination": "Anger",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Anger (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "leipziger-plat-anger",
+      "file": "fahrplan/linie4-leipziger-plat-anger.csv",
+      "destination": "Anger",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Anger (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "leipziger-plat-gorki",
+      "file": "fahrplan/linie4-leipziger-plat-gorki.csv",
+      "destination": "Bindersleben",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Bindersleben (71), Hauptfriedhof (26). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "leipziger-plat-bruehler-garte",
+      "file": "fahrplan/linie4-leipziger-plat-bruehler-garte.csv",
+      "destination": "Brühler Garten/Lutherstraße",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Brühler Garten/Lutherstraße (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "leipziger-plat-hauptbahnhof",
+      "file": "fahrplan/linie4-leipziger-plat-hauptbahnhof.csv",
+      "destination": "Hauptbahnhof",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Hauptbahnhof (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "loeberwallgrab-theater",
+      "file": "fahrplan/linie4-loeberwallgrab-theater.csv",
+      "destination": "Hauptfriedhof",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Hauptfriedhof (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "theater-anger",
+      "file": "fahrplan/linie4-theater-anger.csv",
+      "destination": "Anger",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Anger (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "theater-hauptbahnhof",
+      "file": "fahrplan/linie4-theater-hauptbahnhof.csv",
+      "destination": "Hauptbahnhof",
+      "note": "Ausschnitt der Fahrten von Linie 4, Ziele laut Datensatz: Hauptbahnhof (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "5",
+    "directions": [
+     {
+      "id": "anger-augustinerklos",
+      "file": "fahrplan/linie5-anger-augustinerklos.csv",
+      "destination": "Zoopark",
+      "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Zoopark (4), Lutherkirche/SWE (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "augustinerklos-anger",
+      "file": "fahrplan/linie5-augustinerklos-anger.csv",
+      "destination": "Anger",
+      "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Anger (4). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "augustinerklos-bruehler-garte",
+      "file": "fahrplan/linie5-augustinerklos-bruehler-garte.csv",
+      "destination": "Brühler Garten/Lutherstraße",
+      "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Brühler Garten/Lutherstraße (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "augustinerklos-hauptbahnhof",
+      "file": "fahrplan/linie5-augustinerklos-hauptbahnhof.csv",
+      "destination": "Hauptbahnhof",
+      "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Hauptbahnhof (94). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "bruehler-garte-augustinerklos",
+      "file": "fahrplan/linie5-bruehler-garte-augustinerklos.csv",
+      "destination": "Zoopark",
+      "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Zoopark (2), Grubenstraße (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "kaffeetrichter-augustinerklos",
+      "file": "fahrplan/linie5-kaffeetrichter-augustinerklos.csv",
+      "destination": "Zoopark",
+      "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Zoopark (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "loeberwallgrab-augustinerklos",
+      "file": "fahrplan/linie5-loeberwallgrab-augustinerklos.csv",
+      "destination": "Zoopark",
+      "note": "Ausschnitt der Fahrten von Linie 5, Ziele laut Datensatz: Zoopark (93), Lutherkirche/SWE (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "6",
+    "directions": [
+     {
+      "id": "anger-berg",
+      "file": "fahrplan/linie6-anger-berg.csv",
+      "destination": "Rieth",
+      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Rieth (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "augustinerklos-kaffeetrichter",
+      "file": "fahrplan/linie6-augustinerklos-kaffeetrichter.csv",
+      "destination": "Steigerstraße",
+      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Steigerstraße (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "berg-bruehler-garte",
+      "file": "fahrplan/linie6-berg-bruehler-garte.csv",
+      "destination": "Brühler Garten/Lutherstraße",
+      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Brühler Garten/Lutherstraße (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "berg-hauptbahnhof",
+      "file": "fahrplan/linie6-berg-hauptbahnhof.csv",
+      "destination": "Hauptbahnhof",
+      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Hauptbahnhof (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "berg-kaffeetrichter",
+      "file": "fahrplan/linie6-berg-kaffeetrichter.csv",
+      "destination": "Steigerstraße",
+      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Steigerstraße (97). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "bruehler-garte-berg",
+      "file": "fahrplan/linie6-bruehler-garte-berg.csv",
+      "destination": "Universität",
+      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Universität (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "kaffeetrichter-anger",
+      "file": "fahrplan/linie6-kaffeetrichter-anger.csv",
+      "destination": "Anger",
+      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Anger (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "kaffeetrichter-berg",
+      "file": "fahrplan/linie6-kaffeetrichter-berg.csv",
+      "destination": "Rieth",
+      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Rieth (95). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "theater-berg",
+      "file": "fahrplan/linie6-theater-berg.csv",
+      "destination": "Universität",
+      "note": "Ausschnitt der Fahrten von Linie 6, Ziele laut Datensatz: Universität (6). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "N1",
+    "directions": [
+     {
+      "id": "anger-augustinerklos",
+      "file": "fahrplan/linieN1-anger-augustinerklos.csv",
+      "destination": "Europaplatz",
+      "note": "Ausschnitt der Fahrten von Linie N1, Ziele laut Datensatz: Europaplatz (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "augustinerklos-anger",
+      "file": "fahrplan/linieN1-augustinerklos-anger.csv",
+      "destination": "Anger",
+      "note": "Ausschnitt der Fahrten von Linie N1, Ziele laut Datensatz: Anger (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   },
+   {
+    "number": "N3",
+    "directions": [
+     {
+      "id": "anger-robert-koch",
+      "file": "fahrplan/linieN3-anger-robert-koch.csv",
+      "destination": "Urbicher Kreuz",
+      "note": "Ausschnitt der Fahrten von Linie N3, Ziele laut Datensatz: Urbicher Kreuz (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "berg-robert-koch",
+      "file": "fahrplan/linieN3-berg-robert-koch.csv",
+      "destination": "Urbicher Kreuz",
+      "note": "Ausschnitt der Fahrten von Linie N3, Ziele laut Datensatz: Urbicher Kreuz (4). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "robert-koch-anger",
+      "file": "fahrplan/linieN3-robert-koch-anger.csv",
+      "destination": "Anger",
+      "note": "Ausschnitt der Fahrten von Linie N3, Ziele laut Datensatz: Anger (2). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "robert-koch-berg",
+      "file": "fahrplan/linieN3-robert-koch-berg.csv",
+      "destination": "Europaplatz",
+      "note": "Ausschnitt der Fahrten von Linie N3, Ziele laut Datensatz: Europaplatz (3). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     },
+     {
+      "id": "theater-robert-koch",
+      "file": "fahrplan/linieN3-theater-robert-koch.csv",
+      "destination": "Urbicher Kreuz",
+      "note": "Ausschnitt der Fahrten von Linie N3, Ziele laut Datensatz: Urbicher Kreuz (1). Maschinell aus GTFS übernommen (tools/gtfs_ausschnitt.py)."
+     }
+    ]
+   }
+  ],
+  "courses": {
+   "turn_at": [],
+   "turnaround_min_s": 60,
+   "turnaround_max_s": 1800,
+   "vehicle": "vh-tramlink-erfurt",
+   "note": "Jede Fahrt ist ein eigener Umlauf: Im Ausschnitt wendet keine Linie so, dass sich die Umläufe ableiten ließen. Eingesetzte Fahrzeuge sind unbekannt."
+  },
+  "skip": {
+   "linie4-leipziger-plat-augustinerklos": "Der Gleisbogen am Krämpfertor ist in OpenStreetMap nur in Gegenrichtung zugelassen."
+  }
+ },
+ "roads": {
+  "files": [
+   "osm/strassen.osm.json"
+  ],
+  "retrieved_on": "2026-12-26",
+  "reach_m": 35,
+  "note": "Straßen sind nicht erfasst. An belegten Querungen ist ein kurzes Stück quer zum Gleis angenommen, an Gebäuden gekürzt."
+ },
+ "corridor_m": 100,
+ "crossings_from_roads": true,
+ "bridges_from_osm": true,
+ "opposite_stops": [
+  "Bergstraße"
+ ]
+}

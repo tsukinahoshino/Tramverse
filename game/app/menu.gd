@@ -278,7 +278,7 @@ func show_free() -> void:
 		if seen.has(way):
 			continue
 		seen[way] = true
-		var made := TvLook.button("%s → %s" % [trip.names[0], trip.destination] if trip and trip.names.size() > 1 else timetable.course_title(courses[i]), func() -> void: _free_course = i)
+		var made := TvLook.button("%s › %s" % [trip.names[0], trip.destination] if trip and trip.names.size() > 1 else timetable.course_title(courses[i]), func() -> void: _free_course = i)
 		made.toggle_mode = true
 		made.button_group = group
 		made.button_pressed = i == _free_course
@@ -352,7 +352,7 @@ func show_timetable() -> void:
 			button.custom_minimum_size = Vector2(56, 48)
 			button.disabled = at + step[1] < 0 or at + step[1] >= days.size()
 			steps.add_child(button)
-	var choice := TvLook.choice(Array(ways).map(func(w: String) -> String: return "→ " + w), ways.find(_tt_way), func(i: int) -> void:
+	var choice := TvLook.choice(Array(ways).map(func(w: String) -> String: return "› " + w), ways.find(_tt_way), func(i: int) -> void:
 		_tt_way = ways[i]
 		_tt_trip = &""
 		show_timetable(), 2 if ways.size() > 2 else 0)
@@ -404,7 +404,7 @@ func show_timetable() -> void:
 			pressed = made
 		list.add_child(made)
 
-	var stops: Array = [_heading("Fahrplan: %s → %s" % [chosen.names[0], chosen.destination])]
+	var stops: Array = [_heading("Fahrplan: %s › %s" % [chosen.names[0], chosen.destination])]
 	for i in chosen.names.size():
 		var time := chosen.departures[i] if i < chosen.names.size() - 1 else chosen.arrivals[i]
 		stops.append(TvLook.label("%s  %s" % [_clock(time), chosen.names[i]], 17))
@@ -463,7 +463,7 @@ func show_career() -> void:
 		details.append(_note("Am Bezugstag fährt dafür keine passende Fahrt."))
 	else:
 		var trip := timetable.trip(session.trip)
-		details.append(_note("%s, Linie %s um %s: %s → %s\nWetter: %s · Fahrgäste: %s · Verkehr: %s" % [_date(day), trip.line, _clock(trip.start_s), trip.names[0], trip.destination,
+		details.append(_note("%s, Linie %s um %s: %s › %s\nWetter: %s · Fahrgäste: %s · Verkehr: %s" % [_date(day), trip.line, _clock(trip.start_s), trip.names[0], trip.destination,
 			WEATHER_NAMES[TvSettings.WEATHERS.find(level.weather)], PASSENGER_NAMES[level.passengers], "an" if level.traffic else "aus"]))
 		details.append(TvLook.button("Dienst beginnen", func() -> void: start_pressed.emit(session), true))
 	details.append(_note("Ab %d Punkten ist der nächste Dienst offen. Punkte und Bedingungen sind Spielregeln, keine Dienstvorschrift." % CAREER_PASS))
@@ -588,7 +588,7 @@ func show_report(report: Dictionary, can_continue: bool, mode: StringName, derai
 			quit_pressed.emit()
 			show_career()))
 	buttons.append(TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()))
-	_page("Fahrzeug entgleist" if derailed else "Fahrtabschluss – Linie %s → %s" % [report.line, report.destination], "", [_column(result), _column(buttons)])
+	_page("Fahrzeug entgleist" if derailed else "Fahrtabschluss – Linie %s › %s" % [report.line, report.destination], "", [_column(result), _column(buttons)])
 
 
 func _back() -> void:

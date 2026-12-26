@@ -9,7 +9,7 @@ Stand 25. Dezember 2026, App 0.1.0, Vertrag 1.2.0, Stadtpaket 0.2.0. Fahrbar sin
 | Weg | Was zu tun ist |
 | --- | --- |
 | Godot 4.8 | `game/project.godot` öffnen und F5 drücken. Die C++-Bibliotheken und das Stadtpaket liegen bei. |
-| Android, Windows | APK und EXE selbst exportieren, siehe „Selbst bauen“. Für diesen Stand wurde noch kein Export gebaut. |
+| Android, Windows | APK und EXE selbst exportieren, siehe „Selbst bauen“. Gebaut am 26. Dezember 2026 mit Godot 4.8 und einem Testschlüssel: Die EXE fährt unter Wine 12, das APK ist signiert, lief aber noch auf keinem Gerät. |
 
 Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Signatur und Prüfsummen. Danach läuft alles ohne Netz und ohne Konto.
 
@@ -164,7 +164,7 @@ GODOT=<godot> python -m pytest tests
 <godot> --headless --path game --export-release Windows Tramverse.exe
 ```
 
-`--bundle` legt das Paket nach `game/packages` und tauscht den Prüfschlüssel der App gegen den zu deinem privaten Schlüssel. Der private Schlüssel bleibt außerhalb des Projekts. Für Android braucht Godot in den Editor-Einstellungen das Android-SDK und ein Java-SDK, sonst nichts: Die native Bibliothek liegt bei.
+`--bundle` legt das Paket nach `game/packages` und tauscht den Prüfschlüssel der App gegen den zu deinem privaten Schlüssel. Der private Schlüssel bleibt außerhalb des Projekts. Für Android braucht Godot in den Editor-Einstellungen das Android-SDK und ein Java-SDK, sonst nichts: Die native Bibliothek liegt bei. Godot 4.8 verlangt im SDK `platform-tools`, `build-tools;36.1.0` und die Kommandozeilenwerkzeuge unter `cmdline-tools/latest`. Für `--export-release Android` gehört der Signaturschlüssel in `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `_USER` und `_PASSWORD`. Neben `Tramverse.exe` müssen `Tramverse.pck` und die DLL liegen bleiben.
 
 Bilder aufnehmen: `game/tests/app_bilder.gd`.
 

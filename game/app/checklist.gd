@@ -58,4 +58,4 @@ func _draw() -> void:
 		@warning_ignore("integer_division")
 		var at := Vector2(row * 0.5 + (i / 4) * size.x / 2.0, row * (i % 4 + 1.7))
 		var ok: bool = done.has(ITEMS[i][0])
-		fitted(at, ("✓ " if ok else "○ ") + ITEMS[i][1], row * 0.55, size.x / 2.0 - row * 0.8, GREEN if ok else MUTED)
+		fitted(at, ("[x] " if ok else "[  ] ") + ITEMS[i][1], row * 0.55, size.x / 2.0 - row * 0.8, GREEN if ok else MUTED)

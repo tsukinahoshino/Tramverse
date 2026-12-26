@@ -150,7 +150,7 @@ func _draw_page() -> void:
 			clock = clock.left(5)
 		if int(row[0]) / DAY > _start / DAY:
 			clock += " (+1)"
-		var text := "%s%s    %s  →  %s" % ["ca. " if row[2] else "", clock, dest[0], dest[1]]
+		var text := "%s%s    %s  ›  %s" % ["ca. " if row[2] else "", clock, dest[0], dest[1]]
 		if dest[2]:
 			text += " · Steig " + str(dest[2])
 		if dest[3] != "0":

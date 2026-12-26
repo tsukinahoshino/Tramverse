@@ -178,7 +178,7 @@ func _run() -> void:
 	var tick: int = _app._current.tick
 	_app.menu._show_board()
 	await process_frame
-	var board: Variant = _app.menu._center.find_child("DepartureBoard", true, false)
+	var board: Variant = _app.menu._center.find_children("*", "VBoxContainer", true, false).filter(func(n: Node) -> bool: return n.get_script() == load("res://app/board.gd"))[0]
 	for index in 5:
 		board._load_city(index)
 		board._start = Time.get_unix_time_from_datetime_string("2026-12-28T08:00:00")
@@ -211,6 +211,8 @@ func _run() -> void:
 	await _derail()
 	_app.queue_free()
 	await process_frame
+	# Gestoppte Töne gibt der Tonserver erst beim nächsten Mischen frei. Ohne Pause meldet Godot sie beim Beenden als nicht freigegeben.
+	await create_timer(0.5).timeout
 	saved.load_file()
 	saved.package = before_test
 	saved.save_file()

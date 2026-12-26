@@ -1,4 +1,5 @@
 """Ablauf eines Imports: Konfiguration lesen, Daten einlesen, Paketquelle schreiben, Prüfunterlagen ablegen."""
+import glob
 import json
 import math
 import pathlib
@@ -34,6 +35,26 @@ def load_config(path):
     if set(kinds) - {"osm", "dgm", "buildings", "ortho"}:
         raise GeoImportError("inputs.type ist osm, dgm, buildings oder ortho")
     return config
+
+
+def _roads(config, data_dir, projector, origin, terrain, area, track, prov, report):
+    """Straßennetz aus roads.files, leer ohne Datei. Die Datei ist freiwillig: Ohne sie bleiben die angenommenen Stücke."""
+    spec = config["roads"]
+    files = [f for f in spec.get("files", []) if glob.glob(str(pathlib.Path(data_dir) / f))]
+    if not files:
+        if spec.get("files"):
+            report.note(f"Straßennetz fehlt ({', '.join(spec['files'])}), Verkehr fährt nur auf angenommenen Stücken an Querungen")
+        return []
+    extract, sources = osm.Extract(), []
+    for path in expand(files, data_dir):
+        source_id, _ = prov.source({"preset": "osm", "retrieved_on": spec.get("retrieved_on")}, path)
+        sources.append(source_id)
+        for part in osm.read_osm(path):
+            extract.merge(part, source_id)
+    meta = prov.meta("strassen", sources, *prov.grade(sources), "Straßenachsen, Einbahnstraßen, Tempo und Ampelstandorte aus OSM. Vorfahrt nach Straßenart, Ampelplan "
+                     "und Verkehrsmenge sind angenommen. Kurze Stücke zwischen Knoten sind zusammengefasst.")
+    local = (area[0] - origin["easting_m"], area[1] - origin["northing_m"], area[2] - origin["easting_m"], area[3] - origin["northing_m"])
+    return roads_mod.network(extract, projector, origin, terrain, local, track, meta, report)
 
 
 def _dump(path, data):
@@ -84,7 +105,7 @@ def run(config_path, data_dir, out_dir):
     terrain = Terrain(tiles, projector) if tiles else None
     if terrain:
         terrain.source_ids = dgm_sources
-        terrain.bridges = [Bridge(b["name"], b["corners"], terrain) for b in config.get("bridges", [])]
+        terrain.bridges = [Bridge(b["name"], b["corners"], terrain, b.get("levels_m")) for b in config.get("bridges", [])]
         for bridge in terrain.bridges:
             report.stats[f"Brücke {bridge.name}, Höhe an den Widerlagern m"] = " und ".join(f"{h:.1f}" for h in bridge.levels)
 
@@ -107,7 +128,13 @@ def run(config_path, data_dir, out_dir):
         sources = {s for c in track["crossings"] for s in prov.metas.get(c["meta"], {}).get("source_ids", [])}
         meta = prov.meta("querungen", sources, "assumed", 5, config["roads"]["note"])
         stubs = roads_mod.build(track, [b["footprint"] for b in city["buildings"]], meta, config["roads"].get("reach_m", roads_mod.REACH_M))
-        report.stats["Straßen- und Wegstücke an Querungen (angenommen)"] = len(stubs)
+        network = _roads(config, data_dir, projector, origin, terrain, area, track, prov, report)
+        if network:                # Fußwege und Querungen abseits des Netzes bleiben angenommen.
+            walks = [s for s in stubs if s["kind"] == "foot"] + roads_mod.uncovered(stubs, network)
+            for number, walk in enumerate(walks, len(network) + 1):
+                walk["id"] = f"rd-{number:03d}"
+            stubs = network + walks
+        report.stats["Straßen- und Wegstücke an Querungen (angenommen)"] = len(stubs) - len(network)
     routes = []
     paths = operation.Paths(track, builder.length)
     signals = signals_mod.build(builder, track, paths, config["epoch"]["rulebook_id"], stubs, prov, report)

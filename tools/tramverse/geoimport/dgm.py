@@ -80,10 +80,11 @@ def read_tiles(path, crs, report):
 class Bridge:
     """Brückendeck als Viereck. Ecke 1 und 2 liegen am einen Widerlager, 3 und 4 am anderen, dort gilt das Gelände.
 
-    Geländemodelle enden am Widerlager, die Höhe dazwischen ist gerade verbunden.
+    Geländemodelle enden am Widerlager, die Höhe dazwischen ist gerade verbunden. Für Teile gebogener Brücken, die nicht am Widerlager
+    enden, stehen die Höhen beider Enden in levels_m.
     """
 
-    def __init__(self, name, corners, terrain):
+    def __init__(self, name, corners, terrain, levels_m=None):
         self.name = name
         self.corners = np.array(corners, dtype=float)
         if self.corners.shape != (4, 2):
@@ -93,6 +94,9 @@ class Bridge:
         turns = np.array([np.cross(np.append(ring[(i + 1) % 4] - ring[i], 0), np.append(ring[(i + 2) % 4] - ring[(i + 1) % 4], 0))[2] for i in range(4)])
         if not ((turns > 0).all() or (turns < 0).all()):
             raise GeoImportError(f"Brücke {name}: die Ecken bilden kein konvexes Viereck")
+        self.levels = [float(v) for v in levels_m or []]
+        if len(self.levels) == 2:
+            return
         self.levels = []
         for p, q in ((a, b), (d, c)):
             line = p + (q - p) * np.linspace(0.1, 0.9, 9)[:, None]

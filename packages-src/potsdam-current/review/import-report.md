@@ -9,6 +9,10 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Brücke Lange Brücke, Gleis, Neue Fahrt, Höhe an den Widerlagern m: 36.6 und 38.2
 - Brücke Lange Brücke, Straße, Neue Fahrt, Höhe an den Widerlagern m: 36.3 und 38.1
 - Brücke über die Bahnstrecke, Höhe an den Widerlagern m: 39.1 und 39.3
+- Brücke Rampe Friedrich-List-Straße, Teil 1, Höhe an den Widerlagern m: 38.1 und 37.5
+- Brücke Rampe Friedrich-List-Straße, Teil 2, Höhe an den Widerlagern m: 37.5 und 37.0
+- Brücke Rampe Friedrich-List-Straße, Teil 3, Höhe an den Widerlagern m: 37.0 und 36.5
+- Brücke Rampe Friedrich-List-Straße, Teil 4, Höhe an den Widerlagern m: 36.5 und 36.0
 - Glättung: größte Verschiebung eines OSM-Punkts m: 0.39
 - Glättung: mittlere Verschiebung m: 0.03
 - Bahnsteige mit Kante aus OSM: 0
@@ -24,9 +28,12 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Kacheln: 30
 - Gebäude: 1599
 - Gebäude mit LoD2: 1577
-- Straßen- und Wegstücke an Querungen (angenommen): 58
+- Straßen aus OSM: 34
+- Straßenknoten: 12
+- Straßennetz km: 7.3
+- Straßen- und Wegstücke an Querungen (angenommen): 40
 - Signale aus OSM (Standort unbestätigt): 36
-- Übergänge mit Ampelsteuerung: 43
+- Übergänge mit Ampelsteuerung: 47
 - Fahrweg Runde Hauptbahnhof – Platz der Einheit m: 2805
 - Linie 91 nach Platz der Einheit/Nord m: 1271
 - Linie 91 nach Pirschheide Bhf m: 1106
@@ -81,17 +88,17 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Weichensignal 6046980448: gehört nach der Lage zu sw-o30566547, 119 m voraus
 - Fahrsignal 6046980449: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
 - Ampel ct-o10278130461: cx-o10278130461, cx-o10278130462, Signale sl-o3816936432
-- Ampel ct-o1196699909: cx-o1196699909, cx-o13049923262, cx-o13049923263, cx-o2182380486, cx-o5418279060, cx-o7616570815, cx-o7616570819, cx-o9503423430, cx-o9503423431, cx-o9503423435, Signale sl-o6046980446
+- Ampel ct-o1196673140: cx-o1196673140, cx-o1196699909, cx-o13049923262, cx-o13049923263, cx-o2182380486, cx-o5418279060, cx-o7616570815, cx-o7616570817, cx-o7616570819, cx-o7616570821, cx-o9503423430, cx-o9503423431, cx-o9503423435, Signale sl-o6046980446
 - Ampel ct-o13674804235: cx-o13674804235, cx-o13674804236, Signale sl-o3816936582
 - Ampel ct-o2043686737: cx-o2043686737, cx-o3816936440, cx-o9374560242, cx-o9374585806, cx-o9374585807, cx-o9374585809, Signale sl-o6046980451
 - Ampel ct-o2261350048: cx-o2261350048, cx-o3816936616, Signale sl-o2261350047, sl-o6046980450
-- Ampel ct-o3816936394: cx-o3816936394, cx-o3816936395, cx-o3816936397, cx-o473081443, cx-o473081480, cx-o5811573037, cx-o5811573038, cx-o881958610, cx-o9374585814, cx-o9374585815, Signale sl-o3816936390, sl-o3816936401
+- Ampel ct-o3816936394: cx-o3816936394, cx-o3816936395, cx-o3816936397, cx-o473081443, cx-o473081480, cx-o5811573037, cx-o5811573038, cx-o881958610, cx-o9374585814, Signale sl-o3816936390, sl-o3816936401
 - Ampel ct-o4097580761: cx-o4097580761, cx-o7616570816, cx-o7616570820, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
 - Ampel ct-o6046980442: cx-o6046980442, cx-o7616570831, Signale sl-o6046980441, sl-o7673783358
 - Ampel ct-o7359915395: cx-o7359915395, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
 - Ampel ct-o7616570795: cx-o7616570795, cx-o7616570809, Signale sl-o6047036212
 - Ampel ct-o7616570823: cx-o7616570823, cx-o7616570827, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
-- Ampel ct-o7616570830: cx-o7616570830, Signale sl-o6046980445
+- Ampel ct-o7616570828: cx-o7616570828, cx-o7616570829, cx-o7616570830, Signale sl-o6046980445
 - Ampel an Knoten 30566553: OSM trägt dort keinen Übergang ein, sondern switch. Nicht gesteuert
 - Ampel an Knoten 1456277752: OSM trägt dort keinen Übergang ein, sondern switch. Nicht gesteuert
 
@@ -156,6 +163,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - src-lod2-33367-5807-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 39d9878f6c71e169…
 - src-lod2-33368-5806-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 a3d9462676a53e00…
 - src-lod2-33368-5807-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 c47faa1a45f3b215…
+- src-strassen-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 0777c0d26aebef42…
 
 ## Namensnennung für die App
 

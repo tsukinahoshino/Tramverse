@@ -364,6 +364,10 @@
   }
  },
  "roads": {
+  "files": [
+   "osm/strassen.osm.json"
+  ],
+  "retrieved_on": "2026-12-26",
   "reach_m": 35,
   "note": "Straßen sind nicht erfasst. An belegten Querungen ist ein kurzes Stück quer zum Gleis angenommen, an Gebäuden gekürzt."
  },
@@ -412,6 +416,46 @@
     [368267, 5806328],
     [368228, 5806332]
    ]
+  },
+  {
+   "name": "Rampe Friedrich-List-Straße, Teil 1",
+   "corners": [
+    [368181.9, 5806446.7],
+    [368187.6, 5806438.5],
+    [368177.9, 5806431.9],
+    [368171.7, 5806439.7]
+   ],
+   "levels_m": [38.09, 37.46]
+  },
+  {
+   "name": "Rampe Friedrich-List-Straße, Teil 2",
+   "corners": [
+    [368171.7, 5806439.7],
+    [368177.9, 5806431.9],
+    [368173.5, 5806426.8],
+    [368164.6, 5806431.3]
+   ],
+   "levels_m": [37.46, 36.98]
+  },
+  {
+   "name": "Rampe Friedrich-List-Straße, Teil 3",
+   "corners": [
+    [368164.6, 5806431.3],
+    [368173.5, 5806426.8],
+    [368171.9, 5806420.5],
+    [368161.9, 5806420.4]
+   ],
+   "levels_m": [36.98, 36.5]
+  },
+  {
+   "name": "Rampe Friedrich-List-Straße, Teil 4",
+   "corners": [
+    [368161.9, 5806420.4],
+    [368171.9, 5806420.5],
+    [368173.5, 5806414.1],
+    [368164.6, 5806409.5]
+   ],
+   "levels_m": [36.5, 36.03]
   }
  ]
 }

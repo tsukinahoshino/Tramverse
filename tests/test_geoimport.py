@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 import geofixtures as fx  # noqa: E402
 from tramverse import contracts, geometry as geo, package, rules  # noqa: E402
-from tramverse.geoimport import buildings, dgm, mesh, operation, ortho, osm, run as importer, scene, tracks  # noqa: E402
+from tramverse.geoimport import buildings, dgm, mesh, operation, ortho, osm, roads, run as importer, scene, tracks  # noqa: E402
 from tramverse.geoimport.common import GeoImportError, Report  # noqa: E402
 from tramverse.geoimport.crs import Projector, parse_srs  # noqa: E402
 
@@ -326,6 +326,52 @@ def run_plan(imported, tmp_path, nodes, ways, **changes):
     return data, report
 
 
+def _streets(tmp_path, nodes, ways):
+    """Erfundenes Straßennetz als GeoJSON, wie overpass-turbo es ausgibt."""
+    at = {key: [round(v, 7) for v in fx.TO_WGS.transform(fx.E0 + x, fx.N0 + y)] for key, (x, y, *_) in nodes.items()}
+    features = [{"type": "Feature", "id": f"way/{i}", "properties": tags, "geometry": {"type": "LineString", "coordinates": [at[n] for n in refs]}} for i, (refs, tags) in enumerate(ways, 1)]
+    features += [{"type": "Feature", "id": f"node/{key}", "properties": tags[0], "geometry": {"type": "Point", "coordinates": at[key]}} for key, (_, _, *tags) in nodes.items() if tags]
+    (tmp_path / "strassen.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": features}))
+
+
+def test_road_network_from_osm(imported, tmp_path):
+    """Hauptstraße über das Gleis mit Nebenstraße, Ampelknoten, Einbahnstraße, geteilter Fahrbahn und einem Weg, der die Karte verlässt."""
+    rails = {1: (100, 500), 101: (110, 500, HALT("A")), 2: (200, 500, {"railway": "tram_level_crossing"}), 3: (300, 500), 102: (330, 500, HALT("B")), 4: (400, 500)}
+    main, side = {"highway": "secondary", "maxspeed": "50"}, {"highway": "residential"}
+    _streets(tmp_path, {1: (200, 400), 2: (200, 450), 3: (200, 540), 4: (200, 640, {"highway": "traffic_signals"}), 5: (200, 720), 6: (300, 640), 7: (120, 640), 8: (120, 540),
+                        9: (300, 540), 10: (310, 540), 11: (310, 640), 12: (305, 760), 13: (205, 580.02), 14: (200, 5000)},
+             [([1, 2, 3], main), ([3, 4], main), ([4, 5], main), ([5, 14], main), ([7, 4, 6], main), ([8, 7], side), ([8, 3], {**side, "oneway": "yes"}), ([3, 9], side),
+              ([9, 6], {**side, "oneway": "yes"}), ([11, 10], {**side, "oneway": "yes"}), ([9, 10], side), ([6, 11], main), ([11, 12], {**side, "maxspeed": "walk"}),
+              ([1, 13], {"highway": "footway"}), ([1, 12], {**main, "tunnel": "yes"})])
+    data, report = run_plan(imported, tmp_path, rails, [([1, 101, 2, 3, 102, 4], {})], roads={"note": "angenommen", "files": [str(tmp_path / "strassen.geojson")], "retrieved_on": "2026-01-01"})
+    roads = {r["id"]: r for r in data["roads"]["roads"] if r["kind"] == "car"}
+    assert not [e for e in errors(data) if e.split()[1].startswith("R")]
+    find = lambda a, b: next(r for r in roads.values() if {tuple(round(v / 25) for v in r["points"][k][:2]) for k in (0, -1)} == {tuple(round(v / 25) for v in p) for p in (a, b)})
+    origin = data["package"]["spatial"]["origin"]
+    shift = (fx.E0 - origin["easting_m"], fx.N0 - origin["northing_m"])
+    place = lambda x, y: (x + shift[0], y + shift[1])
+    south = find(place(200, 400), place(200, 540))         # über den Zwischenknoten 2 zusammengefasst
+    assert south["both_ways"] and south["speed_kmh"] == 50 and [c["crossing_id"] for c in south["crossings"]] == ["cx-o2"]
+    assert abs(sum(south["crossings"][0][k] for k in ("from_m", "to_m")) / 2 - (100 if south["points"][0][1] < south["points"][-1][1] else 40)) < 1.0
+    assert {l["control"] for l in south["links"]} == {"free"}
+    oneway = find(place(120, 540), place(200, 540))
+    assert not oneway["both_ways"] and {l["leaves_at"] for l in oneway["links"]} == {"end"} and {l["control"] for l in oneway["links"]} == {"yield"}
+    lights = {l["control"] for r in roads.values() for l in r.get("links", []) if r in (find(place(200, 540), place(200, 640)),) and l["junction"] not in {x["junction"] for x in south["links"]}}
+    assert lights == {"signals"}
+    # Die Knoten 6/11 und 9/10 liegen zehn Meter auseinander und werden je einer.
+    assert all(sum(math.dist(a[:2], b[:2]) for a, b in zip(r["points"], r["points"][1:])) > 12 for r in roads.values())
+    assert max(p[1] for r in roads.values() for p in r["points"]) <= data["package"]["spatial"]["extent"]["max_n"]
+    assert any(r["speed_kmh"] == 7 for r in roads.values())
+    assert report.stats["Straßen aus OSM"] == len(roads)
+
+
+def test_missing_street_file_keeps_assumed_pieces(imported, tmp_path):
+    nodes = {1: (100, 500), 101: (110, 500, HALT("A")), 2: (200, 500, {"railway": "tram_level_crossing"}), 3: (300, 500), 102: (330, 500, HALT("B")), 4: (400, 500)}
+    data, report = run_plan(imported, tmp_path, nodes, [([1, 101, 2, 3, 102, 4], {})], roads={"note": "angenommen", "files": ["osm/fehlt.geojson"]})
+    assert [r["claim"] for r in data["roads"]["roads"]] == ["assumed"]
+    assert any("Straßennetz fehlt" in n for n in report.notes)
+
+
 def test_neighbouring_crossings(imported, tmp_path):
     """Zwei zweigleisige Strecken kreuzen sich: vier Kreuzungen, die direkt aneinander grenzen."""
     nodes = {1: (100, 500), 101: (110, 500, HALT("A")), 2: (150, 500), 3: (153, 500), 102: (190, 500, HALT("B")), 4: (200, 500), 5: (100, 503), 6: (150, 503), 7: (153, 503), 8: (200, 503),
@@ -507,3 +553,22 @@ def test_command_line(tmp_path):
     tiles = subprocess.run([*tool, "tiles", str(config)], capture_output=True, text=True, check=True).stdout.split()
     assert "33499-5800" in tiles and "33500-5800" in tiles
     assert 'way["railway"="tram"]' in subprocess.run([*tool, "overpass", str(config)], capture_output=True, text=True, check=True).stdout
+
+
+def test_street_below_a_bridge_stays_on_the_ground():
+    """Das Deck gilt für den Brückenweg und nicht für die Straße, die darunter kreuzt."""
+    class Land:
+        sample = staticmethod(lambda x, y: np.full(np.shape(x), 32.0))
+        deck = staticmethod(lambda x, y: np.where(np.abs(x) < 20, 38.0, np.nan))
+    origin = {"easting_m": 0.0, "northing_m": 0.0, "height_m": 30.0}
+    decks = [((-20.0, 0.0), (20.0, 0.0))]
+    assert roads._heights([(-30.0, 0.0), (-10.0, 0.0), (10.0, 0.0), (30.0, 0.0)], decks, Land, origin) == [2.0, 8.0, 8.0, 2.0]
+    assert roads._heights([(0.0, -15.0), (0.0, 0.0), (0.0, 15.0)], decks, Land, origin) == [2.0, 2.0, 2.0]
+
+
+def test_closed_streets_and_uncovered_crossings():
+    assert roads._closed({"access": "yes", "motor_vehicle": "no"}) and not roads._closed({"access": "no", "motor_vehicle": "destination"})
+    net = [{"points": [[0, 0, 0], [100, 0, 0]], "crossings": [{"crossing_id": "cx-a"}]}]
+    piece = lambda name, y, kind="car": {"kind": kind, "points": [[50, y, 0], [80, y, 0]], "crossings": [{"crossing_id": name}]}
+    left = roads.uncovered([piece("cx-a", 50), piece("cx-b", 4), piece("cx-c", 50), piece("cx-d", 50, "foot")], net)
+    assert [s["crossings"][0]["crossing_id"] for s in left] == ["cx-c"]

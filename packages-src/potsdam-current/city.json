@@ -1334,7 +1334,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1472-23225/terrain0.res",
-     "triangles": 7406,
+     "triangles": 7790,
      "surfaces": 2,
      "texture_bytes": 699064,
      "metas": [
@@ -1347,7 +1347,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1472-23225/terrain1.res",
-     "triangles": 2864,
+     "triangles": 3248,
      "surfaces": 2,
      "texture_bytes": 699064,
      "metas": [
@@ -1360,7 +1360,7 @@
      "kind": "terrain",
      "lod": 2,
      "path": "chunks/ch-1472-23225/terrain2.res",
-     "triangles": 936,
+     "triangles": 1062,
      "surfaces": 1,
      "texture_bytes": 43704,
      "metas": [

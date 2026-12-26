@@ -412,6 +412,22 @@
    "crs": null,
    "file_sha256": "8725830ec46aa63e1d2c37ce32734fbba98a9f052c2890df94bd04ac84de404c",
    "note": "Datei linie6-mofr-richtung-hohenstuecken.csv"
+  },
+  {
+   "id": "src-strassen-osm",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "cd1f0158dfbe6b000859d11f2b90877f16a47ece4e7ebcb059ea8368d4f53887",
+   "note": "Datei strassen.osm.json"
   }
  ],
  "metas": [
@@ -648,6 +664,19 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Speiseabschnitte unbekannt, alles in einem."
+  },
+  {
+   "id": "mt-strassen",
+   "source_ids": [
+    "src-strassen-osm"
+   ],
+   "evidence": "single_source",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Straßenachsen, Einbahnstraßen, Tempo und Ampelstandorte aus OSM. Vorfahrt nach Straßenart, Ampelplan und Verkehrsmenge sind angenommen. Kurze Stücke zwischen Knoten sind zusammengefasst."
   },
   {
    "id": "mt-tempo-angenommen",

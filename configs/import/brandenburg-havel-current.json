@@ -168,6 +168,10 @@
   }
  },
  "roads": {
+  "files": [
+   "osm/strassen.osm.json"
+  ],
+  "retrieved_on": "2026-12-26",
   "reach_m": 35,
   "note": "Straßen sind nicht erfasst. An belegten Querungen ist ein kurzes Stück quer zum Gleis angenommen, an Gebäuden gekürzt."
  }

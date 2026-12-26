@@ -630,7 +630,7 @@
     }
    ],
    "value_kmh": null,
-   "controller_id": "ct-o7616570830",
+   "controller_id": "ct-o7616570828",
    "position_claim": "unconfirmed",
    "meta": "mt-signal-osm"
   },
@@ -661,7 +661,7 @@
     }
    ],
    "value_kmh": null,
-   "controller_id": "ct-o1196699909",
+   "controller_id": "ct-o1196673140",
    "position_claim": "unconfirmed",
    "meta": "mt-signal-osm"
   },
@@ -1109,16 +1109,19 @@
    "meta": "mt-signal-steuerung-angenommen"
   },
   {
-   "id": "ct-o1196699909",
+   "id": "ct-o1196673140",
    "kind": "road_intersection",
-   "target_id": "cx-o1196699909",
+   "target_id": "cx-o1196673140",
    "crossing_ids": [
+    "cx-o1196699909",
     "cx-o13049923262",
     "cx-o13049923263",
     "cx-o2182380486",
     "cx-o5418279060",
     "cx-o7616570815",
+    "cx-o7616570817",
     "cx-o7616570819",
+    "cx-o7616570821",
     "cx-o9503423430",
     "cx-o9503423431",
     "cx-o9503423435"
@@ -1213,8 +1216,7 @@
     "cx-o5811573037",
     "cx-o5811573038",
     "cx-o881958610",
-    "cx-o9374585814",
-    "cx-o9374585815"
+    "cx-o9374585814"
    ],
    "signal_ids": [
     "sl-o3816936390",
@@ -1324,9 +1326,13 @@
    "meta": "mt-signal-steuerung-angenommen"
   },
   {
-   "id": "ct-o7616570830",
+   "id": "ct-o7616570828",
    "kind": "road_intersection",
-   "target_id": "cx-o7616570830",
+   "target_id": "cx-o7616570828",
+   "crossing_ids": [
+    "cx-o7616570829",
+    "cx-o7616570830"
+   ],
    "signal_ids": [
     "sl-o6046980445"
    ],

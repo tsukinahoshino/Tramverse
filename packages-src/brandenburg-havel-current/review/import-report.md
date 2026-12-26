@@ -21,7 +21,10 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Kacheln: 35
 - Gebäude: 2394
 - Gebäude mit LoD2: 0
-- Straßen- und Wegstücke an Querungen (angenommen): 30
+- Straßen aus OSM: 24
+- Straßenknoten: 6
+- Straßennetz km: 6.0
+- Straßen- und Wegstücke an Querungen (angenommen): 19
 - Signale aus OSM (Standort unbestätigt): 0
 - Übergänge mit Ampelsteuerung: 4
 - Fahrweg Ring im Uhrzeigersinn m: 2352
@@ -77,6 +80,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - src-gleise-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-25, Lizenz lic-odbl-osm, SHA-256 f396801a7ad1efaf…
 - src-linie6-mofr-richtung-hauptbahnhof: Fahrplantabelle VBBr (Verkehrsbetriebe Brandenburg an der Havel GmbH), abgerufen 2026-12-25, Lizenz lic-vbbr-fahrplan, SHA-256 89b72756d6d6aa78…
 - src-linie6-mofr-richtung-hohenstuecken: Fahrplantabelle VBBr (Verkehrsbetriebe Brandenburg an der Havel GmbH), abgerufen 2026-12-25, Lizenz lic-vbbr-fahrplan, SHA-256 8725830ec46aa63e…
+- src-strassen-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 cd1f0158dfbe6b00…
 
 ## Namensnennung für die App
 

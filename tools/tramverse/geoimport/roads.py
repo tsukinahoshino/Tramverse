@@ -1,9 +1,12 @@
-"""Kurze Straßen- und Wegstücke an belegten Querungen, wenn keine Straßendaten vorliegen.
+"""Straßen für den Verkehr im Spiel.
 
-Belegt ist nur, dass dort jemand das Gleis quert. Richtung (quer zum Gleis), Länge und Verkehr sind Annahmen. Die
-Stücke enden vor Gebäuden, damit niemand durch Wände fährt.
+network() baut aus OSM ein zusammenhängendes Netz mit Knoten, Einbahnstraßen, Vorfahrt und Ampeln. build() setzt dort, wo keine
+Straßendaten vorliegen, kurze Stücke an belegte Querungen. Belegt ist dann nur, dass dort jemand das Gleis quert. Richtung (quer zum Gleis),
+Länge und Verkehr sind Annahmen. Die Stücke enden vor Gebäuden, damit niemand durch Wände fährt.
 """
 import math
+
+import numpy as np
 
 from .. import geometry
 
@@ -97,3 +100,312 @@ def build(track, footprints, meta, reach_m=REACH_M):
                     "points": [[round(start[0], 2), round(start[1], 2), round(h, 2)], [round(end[0], 2), round(end[1], 2), round(h, 2)]],
                     "speed_kmh": None, "both_ways": True, "crossings": sorted(crossings, key=lambda c: c["from_m"]), "claim": "assumed", "meta": meta})
     return out
+
+
+# --- Netz aus OSM -----------------------------------------------------------------------------------------------------------
+
+RANK = {"motorway": 0, "trunk": 1, "primary": 2, "secondary": 3, "tertiary": 4, "unclassified": 5, "residential": 5, "living_street": 6}
+SPEED_KMH = {"primary": 50, "secondary": 50, "tertiary": 50, "unclassified": 50, "residential": 30, "living_street": 10}
+## Kürzere Stücke zwischen zwei Knoten gehören zum selben Knoten, sonst ist im Bogen kein Platz.
+MIN_ROAD_M = 18.0
+SIGNAL_REACH_M = 30.0
+## Gleisquerungen gehören zu einer Straße, die so nah vorbeiführt.
+CROSSING_M = 6.0
+## So viel Abstand braucht ein angenommenes Stück zum Netz.
+STUB_GAP_M = 8.0
+## Wer so viel höher liegt, kreuzt nicht, sondern führt darüber hinweg.
+LEVEL_M = 2.5
+UTURN_DEG = 150.0
+
+
+def _closed(tags):
+    """Für Autos gesperrt. Die genauere Angabe gilt: motor_vehicle vor vehicle vor access."""
+    value = next((tags[k] for k in ("motorcar", "motor_vehicle", "vehicle", "access") if k in tags), "yes")
+    return value not in ("yes", "permissive", "designated", "destination", "customers")
+
+
+def _rank(tags):
+    return RANK.get(tags["highway"].removesuffix("_link"), 9)
+
+
+def _speed(tags, report):
+    """(km/h, belegt)"""
+    value = tags.get("maxspeed", "").removesuffix("km/h").strip()
+    if value.isdigit() and 0 < int(value) <= 130:
+        return int(value), True
+    if value in ("walk", "DE:living_street"):
+        return 7, True
+    if value == "DE:urban":
+        return 50, True
+    if value:
+        report.note(f"Tempoangabe {value} an einer Straße nicht verstanden, Annahme nach Straßenart")
+    return SPEED_KMH.get(tags["highway"].removesuffix("_link"), 50), False
+
+
+def _clip(points, area):
+    """Zusammenhängende Teile eines Linienzugs im Rechteck, an der Grenze abgeschnitten."""
+    west, south, east, north = area
+    parts, open_part = [], []
+    for a, b in zip(points, points[1:]):
+        low, high = 0.0, 1.0
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        for step, room_low, room_high in ((dx, west - a[0], east - a[0]), (dy, south - a[1], north - a[1])):
+            if abs(step) < 1e-12:
+                if room_low > 0 or room_high < 0:
+                    low, high = 1.0, 0.0
+                continue
+            t0, t1 = sorted((room_low / step, room_high / step))
+            low, high = max(low, t0), min(high, t1)
+        if low >= high:
+            if open_part:
+                parts.append(open_part)
+            open_part = []
+            continue
+        start = a if low == 0.0 else (a[0] + dx * low, a[1] + dy * low)
+        end = b if high == 1.0 else (a[0] + dx * high, a[1] + dy * high)
+        if not open_part or low > 0.0:
+            if open_part:
+                parts.append(open_part)
+            open_part = [start]
+        open_part.append(end)
+        if high < 1.0:
+            parts.append(open_part)
+            open_part = []
+    if open_part:
+        parts.append(open_part)
+    return parts
+
+
+def _length(points):
+    return sum(math.dist(a, b) for a, b in zip(points, points[1:]))
+
+
+def _thin(points, tolerance=0.25):
+    """Douglas-Peucker, Enden bleiben."""
+    if len(points) < 3:
+        return points
+    (ax, ay), (bx, by) = points[0], points[-1]
+    span = math.hypot(bx - ax, by - ay)
+    far, where = 0.0, 0
+    for i, (x, y) in enumerate(points[1:-1], 1):
+        away = abs((bx - ax) * (ay - y) - (ax - x) * (by - ay)) / span if span > 1e-9 else math.hypot(x - ax, y - ay)
+        if away > far:
+            far, where = away, i
+    if far <= tolerance:
+        return [points[0], points[-1]]
+    return _thin(points[:where + 1], tolerance)[:-1] + _thin(points[where:], tolerance)
+
+
+def uncovered(stubs, roads):
+    """Angenommene Straßenstücke an Querungen, die das Netz nicht erfasst (Straßenarten außerhalb des Exports)."""
+    known = {c["crossing_id"] for r in roads for c in r["crossings"]}
+    spots = [p for r in roads for a, b in zip(r["points"], r["points"][1:]) for p in _steps(a[:2], b[:2], 5.0)]
+    return [s for s in stubs if s["kind"] == "car" and not known & {c["crossing_id"] for c in s["crossings"]}
+            and min(math.dist(p, q) for p in _steps(s["points"][0][:2], s["points"][1][:2], 5.0) for q in spots) > STUB_GAP_M]
+
+
+def _steps(a, b, step_m):
+    count = max(1, math.ceil(math.dist(a, b) / step_m))
+    return [(a[0] + (b[0] - a[0]) * k / count, a[1] + (b[1] - a[1]) * k / count) for k in range(count + 1)]
+
+
+def _heights(line, decks, terrain, origin):
+    """Straßenhöhe je Punkt. Ein Deck zählt nur für Wege, die OSM als Brücke führt, und nicht für die Straße darunter."""
+    if not terrain:
+        return [0.0] * len(line)
+    x, y = np.array(line).T
+    ground = terrain.sample(x + origin["easting_m"], y + origin["northing_m"])
+    deck = terrain.deck(x + origin["easting_m"], y + origin["northing_m"])
+    out = []
+    for i, p in enumerate(line):
+        a, b = line[max(i - 1, 0)], line[min(i + 1, len(line) - 1)]
+        way = (b[0] - a[0], b[1] - a[1])
+        above = any(_beside(p, way, c, d) for c, d in decks)
+        out.append(deck[i] if above and not math.isnan(deck[i]) else ground[i])
+    return [float(h) - origin["height_m"] for h in out]
+
+
+def _beside(p, way, a, b):
+    """Liegt p auf der Strecke a-b und läuft way mit ihr?"""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    span = math.hypot(dx, dy)
+    if span < 1e-6 or abs(way[0] * dx + way[1] * dy) < 0.8 * span * math.hypot(*way):
+        return False
+    t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / span ** 2))
+    return math.dist(p, (a[0] + dx * t, a[1] + dy * t)) < 3.0
+
+
+def network(extract, projector, origin, terrain, area, track, meta, report):
+    """Straßen nach roads.schema.json aus OSM-Wegen. area: Rechteck in Koordinaten relativ zum Ursprung."""
+    where, signal_nodes = {}, []
+    for key, (lon, lat, tags) in extract.nodes.items():
+        x, y = projector.wgs84([lon], [lat])
+        where[key] = (float(x[0]) - origin["easting_m"], float(y[0]) - origin["northing_m"])
+        if tags.get("highway") == "traffic_signals":
+            signal_nodes.append(where[key])
+    ways = []
+    for key, (nodes, tags) in sorted(extract.ways.items()):
+        kind = tags.get("highway", "")
+        if kind.removesuffix("_link") not in RANK or tags.get("tunnel") in ("yes", "building_passage") or tags.get("area") == "yes" or _closed(tags):
+            continue
+        nodes = [n for i, n in enumerate(nodes) if n in where and (i == 0 or n != nodes[i - 1])]
+        if len(nodes) >= 2:
+            ways.append((key, nodes, tags))
+    decks = [(where[a], where[b]) for _, nodes, tags in ways if tags.get("bridge", "no") != "no" for a, b in zip(nodes, nodes[1:])]
+    uses = {}
+    for _, nodes, _ in ways:
+        for i, n in enumerate(nodes):
+            uses[n] = uses.get(n, 0) + (2 if i in (0, len(nodes) - 1) else 1)
+    # Kanten zwischen Knoten: [Anfang, Ende, Punkte, Tags]. Am Rand abgeschnittene Enden bekommen eigene Namen.
+    edges = []
+    for key, nodes, tags in ways:
+        start = 0
+        for i in range(1, len(nodes)):
+            if i == len(nodes) - 1 or uses[nodes[i]] > 1:
+                line = [where[n] for n in nodes[start:i + 1]]
+                for number, part in enumerate(_clip(line, area)):
+                    a = nodes[start] if part[0] == line[0] else f"rand-{key}-{start}-{number}-a"
+                    b = nodes[i] if part[-1] == line[-1] else f"rand-{key}-{start}-{number}-b"
+                    edges.append([a, b, part, tags])
+                start = i
+    # Durchgehende Straßen: Knoten mit genau zwei gleichartigen Kanten verschwinden.
+    alike = lambda a, b: all(a.get(k) == b.get(k) for k in ("highway", "oneway", "maxspeed", "junction"))
+    merged = True
+    while merged:
+        merged = False
+        at = {}
+        for edge in edges:
+            for end in {edge[0], edge[1]}:
+                at.setdefault(end, []).append(edge)
+        for node, list_ in at.items():
+            if len(list_) != 2 or any(e[0] == e[1] for e in list_) or not alike(list_[0][3], list_[1][3]):
+                continue
+            one, two = list_
+            directed = one[3].get("oneway", "no") != "no" or one[3].get("junction") == "roundabout"
+            if one[1] != node:
+                if two[1] == node:
+                    one, two = two, one
+                elif directed:
+                    continue
+                else:
+                    one[:] = [one[1], one[0], one[2][::-1], one[3]]
+            if two[0] != node:
+                if directed:
+                    continue
+                two[:] = [two[1], two[0], two[2][::-1], two[3]]
+            if one[0] == two[1]:
+                continue
+            one[:] = [one[0], two[1], one[2] + two[2][1:], one[3]]
+            edges.remove(two)
+            merged = True
+            break
+    # Dicht liegende Knoten zusammenfassen.
+    leader = {}
+
+    def head(node):
+        while leader.get(node, node) != node:
+            node = leader[node]
+        return node
+
+    degree = {}
+    for a, b, _, _ in edges:
+        degree[a] = degree.get(a, 0) + 1
+        degree[b] = degree.get(b, 0) + 1
+    kept = []
+    for edge in edges:
+        if _length(edge[2]) >= MIN_ROAD_M:
+            kept.append(edge)
+        elif degree[edge[0]] > 1 and degree[edge[1]] > 1 and head(edge[0]) != head(edge[1]):
+            leader[head(edge[1])] = head(edge[0])
+    groups, spots = {}, {}
+    for a, b, points, _ in kept:
+        for node, spot in ((a, points[0]), (b, points[-1])):
+            groups.setdefault(head(node), set()).add(node)
+            spots[node] = spot
+    centre = {key: (sum(spots[n][0] for n in nodes) / len(nodes), sum(spots[n][1] for n in nodes) / len(nodes)) for key, nodes in groups.items()}
+    roads, ends = [], {}
+    for a, b, points, tags in kept:
+        a, b = head(a), head(b)
+        points = _thin([centre[a], *points[1:-1], centre[b]])
+        oneway = tags.get("oneway", "yes" if tags.get("junction") == "roundabout" else "no")
+        if oneway == "-1":
+            a, b, points = b, a, points[::-1]
+        if _length(points) < MIN_ROAD_M * 0.7:
+            continue
+        dense = [points[0]]
+        for p, q in zip(points, points[1:]):         # Das Gelände braucht Stützpunkte.
+            count = max(1, math.ceil(math.dist(p, q) / 15.0))
+            dense += [(p[0] + (q[0] - p[0]) * k / count, p[1] + (q[1] - p[1]) * k / count) for k in range(1, count + 1)]
+        heights = _heights(dense, decks, terrain, origin)
+        good = [h for h in heights if not math.isnan(h)]
+        if not good:
+            continue
+        heights = [h if not math.isnan(h) else min(((abs(i - k), g) for k, g in enumerate(heights) if not math.isnan(g)))[1] for i, h in enumerate(heights)]
+        speed, _ = _speed(tags, report)
+        road = {"id": f"rd-{len(roads) + 1:03d}", "kind": "car", "points": [[round(x, 2), round(y, 2), round(h, 2)] for (x, y), h in zip(dense, heights)],
+                "speed_kmh": speed, "both_ways": oneway in ("no", "0", "false", "reversible", "alternating"), "crossings": [], "claim": "derived", "meta": meta}
+        roads.append(road)
+        ends.setdefault(a, []).append((road, "start", _rank(tags)))
+        ends.setdefault(b, []).append((road, "end", _rank(tags)))
+    _connect(ends, centre, signal_nodes)
+    _attach(roads, track)
+    report.stats["Straßen aus OSM"] = len(roads)
+    report.stats["Straßenknoten"] = sum(len(e) > 2 for e in ends.values())
+    report.stats["Straßennetz km"] = round(sum(_length([p[:2] for p in r["points"]]) for r in roads) / 1000, 1)
+    return roads
+
+
+def _outward(road, end):
+    """Richtung vom Knoten weg."""
+    points = road["points"] if end == "start" else road["points"][::-1]
+    far = next((p for p in points[1:] if math.dist(p[:2], points[0][:2]) > 8.0), points[-1])
+    return math.degrees(math.atan2(far[0] - points[0][0], far[1] - points[0][1]))
+
+
+def _connect(ends, centre, signal_nodes):
+    for number, key in enumerate(sorted(ends, key=str), 1):
+        here = ends[key]
+        signals = len(here) > 2 and any(math.dist(centre[key], s) < SIGNAL_REACH_M for s in signal_nodes)
+        best = min(rank for _, _, rank in here)
+        equal = all(rank == best for _, _, rank in here)
+        for road, end, rank in here:
+            if end == "start" and not road["both_ways"]:
+                continue           # hier kommt niemand an
+            control = "signals" if signals else "free" if len(here) == 2 else "yield" if equal or rank > best else "free"
+            options = [(other, there) for other, there, _ in here if other is not road and (there == "start" or other["both_ways"])]
+            turn = lambda item: abs((_outward(*item) - _outward(road, end) + 180) % 360 - 180)
+            onward = [item for item in options if turn(item) > 180 - UTURN_DEG] or options
+            links = [{"leaves_at": end, "to_road_id": other["id"], "enters_at": there, "junction": f"kn-{number}", "control": control} for other, there in onward]
+            if links:
+                road.setdefault("links", []).extend(links)
+
+
+def _attach(roads, track):
+    """Belegte Querungen des Gleisgraphen den Straßen zuordnen. Übrige Gleise findet das Spiel selbst."""
+    positions = {n["id"]: n["position"] for n in track["nodes"]}
+    segments = {s["id"]: s for s in track["segments"]}
+    for crossing in sorted(track["crossings"], key=lambda c: c["id"]):
+        if crossing["kind"] != "road":
+            continue
+        best = {}
+        for part in crossing["tracks"]:
+            s = segments[part["segment_id"]]
+            x, y = geometry.sample(tuple(positions[s["from_node"]][:2]), s["start_azimuth_deg"], s["alignment"], (part["from_m"] + part["to_m"]) / 2)[:2]
+            level = positions[s["from_node"]][2]
+            nearest = None
+            for road in roads:
+                along = 0.0
+                for a, b in zip(road["points"], road["points"][1:]):
+                    span = math.dist(a[:2], b[:2])
+                    t = max(0.0, min(1.0, ((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / max(span * span, 1e-9)))
+                    away = math.hypot(a[0] + (b[0] - a[0]) * t - x, a[1] + (b[1] - a[1]) * t - y)
+                    if away < CROSSING_M and abs(a[2] - level) < LEVEL_M and (nearest is None or away < nearest[0]):
+                        nearest = (away, road, along + span * t)
+                    along += span
+            if nearest:
+                best.setdefault(nearest[1]["id"], (nearest[1], []))[1].append(nearest[2])
+        for road, places in best.values():
+            length = _length([p[:2] for p in road["points"]])
+            road["crossings"].append({"crossing_id": crossing["id"], "from_m": round(max(0.0, min(places) - SPAN_M), 2), "to_m": round(min(length, max(places) + SPAN_M), 2)})
+    for road in roads:
+        road["crossings"].sort(key=lambda c: c["from_m"])

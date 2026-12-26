@@ -909,6 +909,22 @@
    },
    "file_sha256": "c47faa1a45f3b21532e5b94df9d5d18b4c405cdba357f0962229efd9b29ee001",
    "note": "Datei lod2_33368-5807-ausschnitt.zip"
+  },
+  {
+   "id": "src-strassen-osm",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "0777c0d26aebef42dbc5695df63b7a70f3e54f73dfcac886e1888289935985c8",
+   "note": "Datei strassen.osm.json"
   }
  ],
  "metas": [
@@ -1640,6 +1656,19 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Speiseabschnitte unbekannt, alles in einem."
+  },
+  {
+   "id": "mt-strassen",
+   "source_ids": [
+    "src-strassen-osm"
+   ],
+   "evidence": "single_source",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Straßenachsen, Einbahnstraßen, Tempo und Ampelstandorte aus OSM. Vorfahrt nach Straßenart, Ampelplan und Verkehrsmenge sind angenommen. Kurze Stücke zwischen Knoten sind zusammengefasst."
   },
   {
    "id": "mt-tempo-angenommen",

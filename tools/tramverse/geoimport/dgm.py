@@ -77,6 +77,49 @@ def read_tiles(path, crs, report):
             yield read_geotiff(stream, crs, name)
 
 
+class Bridge:
+    """Brückendeck als Viereck. Ecke 1 und 2 liegen am einen Widerlager, 3 und 4 am anderen, dort gilt das Gelände.
+
+    Geländemodelle enden am Widerlager, die Höhe dazwischen ist gerade verbunden.
+    """
+
+    def __init__(self, name, corners, terrain):
+        self.name = name
+        self.corners = np.array(corners, dtype=float)
+        if self.corners.shape != (4, 2):
+            raise GeoImportError(f"Brücke {name}: erwartet werden vier Ecken [Ost, Nord]")
+        a, b, c, d = self.corners
+        ring = np.array([a, b, c, d])
+        turns = np.array([np.cross(np.append(ring[(i + 1) % 4] - ring[i], 0), np.append(ring[(i + 2) % 4] - ring[(i + 1) % 4], 0))[2] for i in range(4)])
+        if not ((turns > 0).all() or (turns < 0).all()):
+            raise GeoImportError(f"Brücke {name}: die Ecken bilden kein konvexes Viereck")
+        self.levels = []
+        for p, q in ((a, b), (d, c)):
+            line = p + (q - p) * np.linspace(0.1, 0.9, 9)[:, None]
+            heights = terrain.sample(line[:, 0], line[:, 1])
+            if np.isnan(heights).any():
+                raise GeoImportError(f"Brücke {name}: am Widerlager fehlt das Gelände")
+            self.levels.append(float(np.median(heights)))
+
+    def place(self, along, across):
+        """Punkt im Deck, beide Anteile von 0 bis 1. (Ost, Nord, Höhe)"""
+        a, b, c, d = self.corners
+        point = (a + (b - a) * across) * (1 - along) + (d + (c - d) * across) * along
+        return point[0], point[1], self.levels[0] + (self.levels[1] - self.levels[0]) * along
+
+    def sample(self, east, north):
+        """Deckhöhe, NaN außerhalb."""
+        points = np.stack([np.asarray(east, dtype=float), np.asarray(north, dtype=float)], axis=-1)
+        a, b, c, d = self.corners
+        cross = lambda p, q: (q[0] - p[0]) * (points[..., 1] - p[1]) - (q[1] - p[1]) * (points[..., 0] - p[0])
+        sides = np.stack([cross(a, b), cross(b, c), cross(c, d), cross(d, a)])
+        inside = (sides >= -1e-9).all(axis=0) | (sides <= 1e-9).all(axis=0)
+        reach = lambda p, q: np.abs(cross(p, q)) / np.hypot(*(q - p))      # Abstände zu beiden Widerlagern
+        near, far = reach(a, b), reach(c, d)
+        share = near / np.maximum(near + far, 1e-9)
+        return np.where(inside, self.levels[0] + (self.levels[1] - self.levels[0]) * share, np.nan)
+
+
 class Terrain:
     """Mosaik aller Kacheln im Gitter der Quelle. Abgefragt wird in Koordinaten des Pakets."""
 
@@ -98,6 +141,7 @@ class Terrain:
         if rows * cols > self.MAX_CELLS:
             raise GeoImportError("Geländeausschnitt zu groß, bitte weniger Kacheln wählen")
         self.source_ids = []
+        self.bridges = []
         self.values = np.full((rows, cols), np.nan, dtype=np.float32)
         for t in tiles:
             col, row = (t.x0 - self.x0) / self.step, (self.y0 - t.y0) / self.step
@@ -106,6 +150,18 @@ class Terrain:
             col, row = int(round(col)), int(round(row))
             window = self.values[row:row + t.values.shape[0], col:col + t.values.shape[1]]
             window[:] = np.where(np.isnan(t.values), window, t.values)
+
+    def deck(self, east, north):
+        """Höhe des Brückendecks, NaN neben allen Brücken."""
+        out = np.full(np.shape(east), np.nan)
+        for bridge in self.bridges:
+            out = np.fmax(out, bridge.sample(east, north))
+        return out
+
+    def rail_level(self, east, north):
+        """Höhe, auf der ein Gleis liegt: auf Brücken das Deck, sonst das Gelände."""
+        deck = self.deck(east, north)
+        return np.where(np.isnan(deck), self.sample(east, north), deck)
 
     def sample(self, east, north):
         """Bilinear interpoliert. NaN, wo keine Daten sind. Am Rand zählt die äußerste Zelle bis zu eine halbe Zelle weit."""

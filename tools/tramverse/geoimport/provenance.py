@@ -14,6 +14,9 @@ LICENSES = {
     "vbbr-fahrplan": {"id": "lic-vbbr-fahrplan", "spdx": None, "name": "Fahrplantabellen VBBr, Nutzungsrechte nicht geklärt",
                       "url": None, "share_alike": False, "redistribution": "unclear", "commercial_use": "unclear",
                       "attribution": "Fahrzeiten: Verkehrsbetriebe Brandenburg an der Havel GmbH (VBBr), https://www.vbbr.de"},
+    "cc-by-vbb": {"id": "lic-cc-by-vbb", "spdx": "CC-BY-4.0", "name": "Creative Commons Namensnennung 4.0",
+                  "url": "https://creativecommons.org/licenses/by/4.0/", "share_alike": False, "redistribution": "allowed", "commercial_use": "allowed",
+                  "attribution": "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH {year}, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet"},
     "projekt": {"id": "lic-projekt", "spdx": None, "name": "Eigene Projektdaten", "url": None, "share_alike": False,
                 "redistribution": "allowed", "commercial_use": "allowed", "attribution": ""},
 }
@@ -38,6 +41,8 @@ PRESETS = {
                         "evidence": "assumed", "remark": "Platzhaltergebäude: Grundriss aus der amtlichen Gebäudekarte nachgezeichnet (0,38 m je Bildpunkt), Höhe pauschal angenommen, Fassade erfunden."},
     "vbbr-fahrplan": {"kind": "timetable", "title": "Fahrplantabelle VBBr", "publisher": "Verkehrsbetriebe Brandenburg an der Havel GmbH",
                       "reference": "https://www.vbbr.de/fahrplan/", "license": "vbbr-fahrplan", "crs": None, "vertical": None, "quality": 3},
+    "vbb-gtfs": {"kind": "timetable", "title": "Fahrplandaten VBB (GTFS), Auszug", "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+                 "reference": "https://www.vbb.de/vbb-services/api-open-data/datensaetze/", "license": "cc-by-vbb", "crs": None, "vertical": None, "quality": 2},
     "synthetic": {"kind": "synthetic", "title": "Erfundene Testdaten", "publisher": "Tramverse", "reference": "tests/geofixtures.py",
                   "license": "projekt", "crs": "EPSG:25833", "vertical": "EPSG:7837", "quality": 5},
 }

@@ -11,7 +11,7 @@ from .. import contracts
 from . import buildings as buildings_mod, operation, osm, roads as roads_mod, scene, timetable as timetable_mod
 from .common import GeoImportError, Report, expand
 from .crs import Projector
-from .dgm import Terrain, read_tiles
+from .dgm import Bridge, Terrain, read_tiles
 from .ortho import Ortho
 from .provenance import PRESETS, Provenance
 from .tracks import TrackBuilder, test_route
@@ -84,6 +84,9 @@ def run(config_path, data_dir, out_dir):
     terrain = Terrain(tiles, projector) if tiles else None
     if terrain:
         terrain.source_ids = dgm_sources
+        terrain.bridges = [Bridge(b["name"], b["corners"], terrain) for b in config.get("bridges", [])]
+        for bridge in terrain.bridges:
+            report.stats[f"Brücke {bridge.name}, Höhe an den Widerlagern m"] = " und ".join(f"{h:.1f}" for h in bridge.levels)
 
     builder = TrackBuilder(extract, projector, config["bbox"], terrain, prov, origin,
                            {"dgm_sources": dgm_sources, "default_speed_kmh": config.get("default_speed_kmh", 30), "gauge_mm": config.get("gauge_mm"),

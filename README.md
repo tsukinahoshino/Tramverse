@@ -2,9 +2,9 @@
 
 Originalgetreuer Straßenbahn-Simulator in Godot 4.8, zuerst für Android, später für Windows. Eine Stadt in einer Epoche ist ein herunterladbares Paket. Der Simulatorkern ändert sich dafür nicht.
 
-Dieser Stand ist Teil 4 und 5: fahren nach Fahrplan oder frei auf dem echten Gleisplan rund um den Hauptbahnhof von Brandenburg an der Havel, mit KI-Bahnen, Fahrgästen, Wetter, Tageszeiten und Paket-Manager. Fahrzeugmodell, Gebäudehöhen, Fassaden, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Auf einem echten Gerät lief dieser Stand noch nicht.
+Dieser Stand ist Teil 4 und 5: fahren nach Fahrplan oder frei auf echten Gleisplänen rund um die Hauptbahnhöfe von Brandenburg an der Havel (Škoda 48T) und Potsdam (Stadler Tramlink), mit KI-Bahnen, Fahrgästen, Wetter, Tageszeiten und Paket-Manager. Fahrzeugmodell, Gebäudehöhen, Fassaden, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Auf einem echten Gerät lief dieser Stand noch nicht.
 
-`game/project.godot` in Godot 4.8 öffnen und F5 drücken. Bibliotheken und Stadtpaket liegen bei.
+`game/project.godot` in Godot 4.8 öffnen und F5 drücken. Bibliotheken und das Brandenburger Stadtpaket liegen bei. Das Potsdamer Paket liegt als Quelle in `packages-src/potsdam-current` und wird mit eigenem Schlüssel gebündelt, siehe `docs/fahrzeugmodelle.md`.
 
 - `docs/prototyp.md`: Starten, Spielmodi, Bedienen, Grafik, Pakete, was belegt ist, Prüfergebnisse, Grenzen
 - `docs/geoimport.md`: Geodaten einlesen
@@ -12,7 +12,7 @@ Dieser Stand ist Teil 4 und 5: fahren nach Fahrplan oder frei auf dem echten Gle
 - `docs/architektur.md`: Entscheidungen, Formate, Phasenplan
 - `AGENTS.md`: Rollen A bis H und Arbeitsregeln
 - `contracts/`: Schemas, SQL, Kataloge, Budgets
-- `packages-src/brandenburg-havel-current/`: Stadtpaket aus dem Import, nicht von Hand ändern
+- `packages-src/brandenburg-havel-current/`, `packages-src/potsdam-current/`: Stadtpakete aus dem Import, nicht von Hand ändern
 - `packages-src/testfeld-synthetic/`: frei erfundenes Testgelände, erzeugt von `generate.py`
 - `vehicles-src/`: Fahrzeuge mit Fahrerstand und Nachweisen, unabhängig von der Stadt
 - `data/brandenburg-havel/`: Rohdaten mit Herkunft und Messung der Gleislage

@@ -1,0 +1,409 @@
+{
+ "package": {
+  "title": "Potsdam – Hauptbahnhof bis Platz der Einheit (Prototyp)",
+  "version": "0.1.0"
+ },
+ "city": {
+  "slug": "potsdam",
+  "name": "Potsdam",
+  "country": "DE",
+  "state": "DE-BB",
+  "fictional": false
+ },
+ "epoch": {
+  "slug": "current",
+  "label": "heute",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-11",
+  "reference_date": "2026-12-26",
+  "rulebook_id": "de-bostrab-1987"
+ },
+ "crs": {
+  "horizontal": "EPSG:25833",
+  "vertical": "EPSG:7837"
+ },
+ "origin": {
+  "easting_m": 368000,
+  "northing_m": 5807000,
+  "height_m": 30.0
+ },
+ "bbox": [
+  13.0535,
+  52.3895,
+  13.0705,
+  52.4005
+ ],
+ "default_speed_kmh": 30,
+ "gauge_mm": 1435,
+ "inputs": [
+  {
+   "type": "osm",
+   "files": [
+    "osm/gleise.osm.json"
+   ],
+   "preset": "osm",
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "dgm",
+   "files": [
+    "gelaende/dgm1-ausschnitt.zip"
+   ],
+   "preset": "lgb-dgm",
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "buildings",
+   "files": [
+    "gebaeude/*.zip"
+   ],
+   "preset": "lgb-lod2",
+   "retrieved_on": "2026-12-26"
+  },
+  {
+   "type": "ortho",
+   "files": [
+    "luftbild/*.jpg"
+   ],
+   "preset": "lgb-dop",
+   "retrieved_on": "2026-12-26"
+  }
+ ],
+ "routes": [
+  {
+   "id": "runde",
+   "label": "Runde Hauptbahnhof – Platz der Einheit",
+   "via": [
+    "S Potsdam Hauptbahnhof",
+    "Lange Brücke",
+    "Alter Markt/Landtag",
+    "Platz der Einheit/Bildungsforum",
+    "Platz der Einheit/Nord",
+    "Platz der Einheit/West",
+    "Alter Markt/Landtag",
+    "Lange Brücke",
+    "Hauptbahnhof/Friedrich-Engels-Str.",
+    "S Potsdam Hauptbahnhof"
+   ]
+  }
+ ],
+ "smooth_track": {
+  "min_radius_m": 20,
+  "tolerance_m": 0.4
+ },
+ "vehicles": [
+  "tramlink-potsdam"
+ ],
+ "timetable": {
+  "source": {
+   "preset": "vbb-gtfs",
+   "retrieved_on": "2026-12-26",
+   "source_date": "2026-12-23"
+  },
+  "published": {
+   "valid_from": "2026-12-23",
+   "valid_to": "2027-12-11"
+  },
+  "service": {
+   "id": "modo",
+   "label": "Montag bis Donnerstag, Schulzeit",
+   "weekdays": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false
+   ],
+   "valid_from": "2027-01-04",
+   "valid_to": "2027-12-09",
+   "removed": [
+    "2027-02-01",
+    "2027-02-02",
+    "2027-02-03",
+    "2027-02-04",
+    "2027-03-22",
+    "2027-03-23",
+    "2027-03-24",
+    "2027-03-25",
+    "2027-03-29",
+    "2027-03-30",
+    "2027-03-31",
+    "2027-04-01",
+    "2027-05-06",
+    "2027-05-17",
+    "2027-05-18",
+    "2027-07-01",
+    "2027-07-05",
+    "2027-07-06",
+    "2027-07-07",
+    "2027-07-08",
+    "2027-07-12",
+    "2027-07-13",
+    "2027-07-14",
+    "2027-07-15",
+    "2027-07-19",
+    "2027-07-20",
+    "2027-07-21",
+    "2027-07-22",
+    "2027-07-26",
+    "2027-07-27",
+    "2027-07-28",
+    "2027-07-29",
+    "2027-08-02",
+    "2027-08-03",
+    "2027-08-04",
+    "2027-08-05",
+    "2027-08-09",
+    "2027-08-10",
+    "2027-08-11",
+    "2027-08-12",
+    "2027-10-11",
+    "2027-10-12",
+    "2027-10-13",
+    "2027-10-14",
+    "2027-10-18",
+    "2027-10-19",
+    "2027-10-20",
+    "2027-10-21"
+   ],
+   "note": "Alle Tage, an denen der Datensatz im Ausschnitt genau denselben Fahrplan zeigt wie am 12.01.2027. Andere Wochentage, Ferien und Feiertage sind ausgelassen."
+  },
+  "lines": [
+   {
+    "number": "91",
+    "directions": [
+     {
+      "id": "hbf-nord",
+      "file": "fahrplan/linie91-hbf-nord.csv",
+      "destination": "Platz der Einheit/Nord",
+      "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Platz der Einheit/Nord (2). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "hbf-west",
+      "file": "fahrplan/linie91-hbf-west.csv",
+      "destination": "Pirschheide Bhf",
+      "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Pirschheide Bhf (63). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "nord-hbf",
+      "file": "fahrplan/linie91-nord-hbf.csv",
+      "destination": "Rehbrücke Bhf",
+      "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Rehbrücke Bhf (2). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "west-hbf",
+      "file": "fahrplan/linie91-west-hbf.csv",
+      "destination": "Rehbrücke Bhf",
+      "note": "Ausschnitt der Fahrten von Linie 91, Ziele laut Datensatz: Rehbrücke Bhf (61), Bisamkiez (3). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     }
+    ]
+   },
+   {
+    "number": "92",
+    "directions": [
+     {
+      "id": "hbf-west",
+      "file": "fahrplan/linie92-hbf-west.csv",
+      "destination": "Kirschallee",
+      "note": "Ausschnitt der Fahrten von Linie 92, Ziele laut Datensatz: Kirschallee (101). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "west-engels",
+      "file": "fahrplan/linie92-west-engels.csv",
+      "destination": "Hauptbahnhof/Friedrich-Engels-Str.",
+      "note": "Ausschnitt der Fahrten von Linie 92, Ziele laut Datensatz: Hauptbahnhof/Friedrich-Engels-Str. (50). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "west-hbf",
+      "file": "fahrplan/linie92-west-hbf.csv",
+      "destination": "Bisamkiez",
+      "note": "Ausschnitt der Fahrten von Linie 92, Ziele laut Datensatz: Bisamkiez (31), Gaußstr. (19), Marie-Juchacz-Str. (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     }
+    ]
+   },
+   {
+    "number": "93",
+    "directions": [
+     {
+      "id": "forum-hbf",
+      "file": "fahrplan/linie93-forum-hbf.csv",
+      "destination": "Rehbrücke Bhf",
+      "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Rehbrücke Bhf (48), Bisamkiez (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "hbf-forum",
+      "file": "fahrplan/linie93-hbf-forum.csv",
+      "destination": "Glienicker Brücke",
+      "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Glienicker Brücke (49). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "hbf-nord",
+      "file": "fahrplan/linie93-hbf-nord.csv",
+      "destination": "Platz der Einheit/Nord",
+      "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Platz der Einheit/Nord (2). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "nord-hbf",
+      "file": "fahrplan/linie93-nord-hbf.csv",
+      "destination": "Rehbrücke Bhf",
+      "note": "Ausschnitt der Fahrten von Linie 93, Ziele laut Datensatz: Rehbrücke Bhf (2). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     }
+    ]
+   },
+   {
+    "number": "94",
+    "directions": [
+     {
+      "id": "forum-west",
+      "file": "fahrplan/linie94-forum-west.csv",
+      "destination": "Schloss Charlottenhof",
+      "note": "Ausschnitt der Fahrten von Linie 94, Ziele laut Datensatz: Schloss Charlottenhof (26), Pirschheide Bhf (18). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "west-forum",
+      "file": "fahrplan/linie94-west-forum.csv",
+      "destination": "Fontanestr.",
+      "note": "Ausschnitt der Fahrten von Linie 94, Ziele laut Datensatz: Fontanestr. (43). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     }
+    ]
+   },
+   {
+    "number": "96",
+    "directions": [
+     {
+      "id": "hbf-nord",
+      "file": "fahrplan/linie96-hbf-nord.csv",
+      "destination": "Platz der Einheit/Nord",
+      "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Platz der Einheit/Nord (3). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "hbf-west",
+      "file": "fahrplan/linie96-hbf-west.csv",
+      "destination": "Campus Jungfernsee",
+      "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Campus Jungfernsee (106). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "nord-hbf",
+      "file": "fahrplan/linie96-nord-hbf.csv",
+      "destination": "Bisamkiez",
+      "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Bisamkiez (2), Marie-Juchacz-Str. (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "west-hbf",
+      "file": "fahrplan/linie96-west-hbf.csv",
+      "destination": "Marie-Juchacz-Str.",
+      "note": "Ausschnitt der Fahrten von Linie 96, Ziele laut Datensatz: Marie-Juchacz-Str. (105), Bisamkiez (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     }
+    ]
+   },
+   {
+    "number": "98",
+    "directions": [
+     {
+      "id": "hbf-nord",
+      "file": "fahrplan/linie98-hbf-nord.csv",
+      "destination": "Platz der Einheit/Nord",
+      "note": "Ausschnitt der Fahrten von Linie 98, Ziele laut Datensatz: Platz der Einheit/Nord (3). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "nord-hbf",
+      "file": "fahrplan/linie98-nord-hbf.csv",
+      "destination": "Rehbrücke Bhf",
+      "note": "Ausschnitt der Fahrten von Linie 98, Ziele laut Datensatz: Rehbrücke Bhf (2), Bisamkiez (1). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     }
+    ]
+   },
+   {
+    "number": "99",
+    "directions": [
+     {
+      "id": "forum-engels",
+      "file": "fahrplan/linie99-forum-engels.csv",
+      "destination": "Hauptbahnhof/Friedrich-Engels-Str.",
+      "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Hauptbahnhof/Friedrich-Engels-Str. (10). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "forum-hbf",
+      "file": "fahrplan/linie99-forum-hbf.csv",
+      "destination": "Bisamkiez",
+      "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Bisamkiez (5). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "hbf-forum",
+      "file": "fahrplan/linie99-hbf-forum.csv",
+      "destination": "Fontanestr.",
+      "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Fontanestr. (16). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     },
+     {
+      "id": "nord-forum",
+      "file": "fahrplan/linie99-nord-forum.csv",
+      "destination": "Fontanestr.",
+      "note": "Ausschnitt der Fahrten von Linie 99, Ziele laut Datensatz: Fontanestr. (38). Maschinell aus GTFS übernommen (aus_gtfs.py)."
+     }
+    ]
+   }
+  ],
+  "courses": {
+   "turn_at": [
+    "Platz der Einheit/Nord"
+   ],
+   "turnaround_min_s": 60,
+   "turnaround_max_s": 1800,
+   "vehicle": "vh-tramlink-potsdam",
+   "note": "Umläufe aus Ankunft und nächster Abfahrt am Platz der Einheit/Nord abgeleitet, tatsächliche Umläufe sind unbekannt. Alle Kurse fahren hier als Tramlink, weil es nur dieses Fahrzeugprofil gibt. Welche Fahrzeuge wirklich fahren, ist nicht erfasst."
+  }
+ },
+ "roads": {
+  "reach_m": 35,
+  "note": "Straßen sind nicht erfasst. An belegten Querungen ist ein kurzes Stück quer zum Gleis angenommen, an Gebäuden gekürzt."
+ },
+ "bridges": [
+  {
+   "name": "Lange Brücke, Gleis, Alte Fahrt",
+   "corners": [
+    [368082, 5806643],
+    [368091.5, 5806655],
+    [368158, 5806583],
+    [368139, 5806572]
+   ]
+  },
+  {
+   "name": "Lange Brücke, Straße, Alte Fahrt",
+   "corners": [
+    [368051, 5806633],
+    [368081, 5806643],
+    [368136, 5806571],
+    [368102, 5806560]
+   ]
+  },
+  {
+   "name": "Lange Brücke, Gleis, Neue Fahrt",
+   "corners": [
+    [368162, 5806548],
+    [368178, 5806551],
+    [368235, 5806482],
+    [368217, 5806478]
+   ]
+  },
+  {
+   "name": "Lange Brücke, Straße, Neue Fahrt",
+   "corners": [
+    [368137, 5806520],
+    [368155, 5806550],
+    [368216, 5806473],
+    [368184, 5806460]
+   ]
+  },
+  {
+   "name": "über die Bahnstrecke",
+   "corners": [
+    [368215, 5806416],
+    [368258, 5806416],
+    [368267, 5806328],
+    [368228, 5806332]
+   ]
+  }
+ ]
+}

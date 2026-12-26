@@ -21,6 +21,10 @@ STOREY_M = 3.0                          # Raster der Platzhalterfassade
 BED_HALF_M, BED_LIFT_M = 1.05, 0.012
 RAIL_HEAD_M, GROOVE_M, RAIL_LIFT_M = 0.060, 0.036, 0.024
 CLEAR_HALF_M = 1.6                      # so weit links und rechts der Achse darf kein Gebäude stehen
+# Mit Geländemodell liegt das Gleis auf einem schmalen Band in Gleishöhe. Das gröbere Geländeraster bleibt knapp darunter.
+FORMATION_HALF_M, FORMATION_DROP_M = 1.45, 0.30
+CLEARANCE_M = {0: 0.05, 1: 0.12, 2: 0.25}
+DECK_M, UNDER_DECK_M = 1.2, 0.5         # Dicke des Brückendecks (angenommen), Mindestabstand zum Gelände darunter
 WIRE_HEIGHT_M, WIRE_BAND_M = 5.5, 0.15  # Höhe angenommen, solange die Daten keine nennen. Band mit weichem Rand, der Draht selbst steckt in der Textur
 PLATFORM_EDGE_M, PLATFORM_HEIGHT_M = 1.25, 0.20
 BED = {"asphalt": (92, 92, 94), "concrete": (150, 149, 145), "paving": (126, 120, 114), "grass": (96, 116, 72), "ballast": (112, 106, 100), "unknown": (108, 107, 106)}
@@ -183,8 +187,29 @@ def add_solid(model, building, origin, corner, low, roof, color):
 class Ground:
     """Geländehöhen relativ zum Ursprung; Lücken werden mit dem Median gefüllt und gezählt."""
 
-    def __init__(self, terrain, origin, fallback, report):
-        self.terrain, self.origin, self.fallback, self.report = terrain, origin, fallback, report
+    def __init__(self, terrain, origin, fallback, report, axis=None):
+        """axis: Punkte der Gleisachsen (Ost, Nord, Höhe) relativ zum Ursprung, neben Brücken."""
+        self.terrain, self.origin, self.fallback, self.report, self.axis = terrain, origin, fallback, report, axis
+
+    def fit(self, corner, local, heights, clearance):
+        """Raster neben dem Gleis auf Gleishöhe ziehen und unter Brückendecks drücken."""
+        step = local[1] - local[0]
+        x, y = np.meshgrid(local + corner[0], local + corner[1])
+        deck = self.terrain.deck(x + self.origin["easting_m"], y + self.origin["northing_m"]) - self.origin["height_m"]
+        heights = np.where(np.isnan(deck), heights, np.minimum(heights, deck - UNDER_DECK_M))
+        reach = 3.0 * step
+        near = self.axis[((self.axis[:, :2] > corner - reach) & (self.axis[:, :2] < corner + local[-1] + reach)).all(axis=1)]
+        if not len(near):
+            return heights
+        flat = np.stack([x.ravel(), y.ravel()], axis=1)
+        distance, level = np.empty(len(flat)), np.empty(len(flat))
+        for i in range(0, len(flat), 512):
+            away = ((flat[i:i + 512, None] - near[None, :, :2]) ** 2).sum(axis=2)
+            nearest = away.argmin(axis=1)
+            distance[i:i + 512], level[i:i + 512] = np.sqrt(away[np.arange(len(nearest)), nearest]), near[nearest, 2]
+        free = np.isnan(level)      # Brückenpunkte tragen NaN: dort bleibt das Gelände, wie es ist
+        weight = np.where(free, 0.0, np.clip(2.0 - distance / (1.5 * step), 0.0, 1.0)).reshape(heights.shape)
+        return heights * (1 - weight) + np.where(free, 0.0, level - clearance).reshape(heights.shape) * weight
 
     def grid(self, corner, step, size=CHUNK):
         count = int(round(size / step)) + 1
@@ -195,6 +220,69 @@ class Ground:
         heights = self.terrain.sample(east, north) - self.origin["height_m"]
         missing = int(np.isnan(heights).sum())
         return local, np.where(np.isnan(heights), self.fallback, heights), missing
+
+
+def formation_pieces(track, origin):
+    """Gleisstücke je Detailstufe und Kachel: {Stufe: {Kachel: [(Anfang, Ende)]}}."""
+    at, out = _axis(track, origin), {0: defaultdict(list), 1: defaultdict(list)}
+    for s in track["segments"]:
+        for lod, sagitta in ((0, 0.02), (1, 0.08)):
+            rows = [at(s["id"], m) for m in track_stations(s, sagitta)]
+            for a, b in zip(rows, rows[1:]):
+                out[lod][_tile((a[0] + b[0]) / 2, origin)].append((a, b))
+    return out
+
+
+def add_formation(mesh, pieces, corner):
+    """Band in Gleishöhe mit abfallenden Rändern, eingefärbt mit dem Luftbild."""
+    edge, foot = FORMATION_HALF_M, FORMATION_HALF_M + 0.25
+    for a, b in pieces:
+        for inner, outer, low_in, low_out in ((-edge, edge, 0.0, 0.0), (edge, foot, 0.0, FORMATION_DROP_M), (-foot, -edge, FORMATION_DROP_M, 0.0)):
+            points = []
+            for (p, left, h), offset, low in ((a, inner, low_in), (b, inner, low_in), (b, outer, low_out), (a, outer, low_out)):
+                q = p + left * offset - corner
+                points.append((q[0], h - low, -q[1]))
+            mesh.face(points, [(0, 1, 2), (0, 2, 3)], (0.0, 1.0, 0.0), (255, 255, 255), _roof_uv(points))
+
+
+def add_bridges(models, looks, bridges, origin, corner, key):
+    """Brückendecks als Platten: oben das Luftbild, Rand und Unterseite schlicht. Pfeiler und Geländer fehlen."""
+    shift = np.array((origin["easting_m"], origin["northing_m"], origin["height_m"]))
+    found = False
+    for bridge in bridges:
+        length = float(np.hypot(*(bridge.corners[[0, 1]].mean(axis=0) - bridge.corners[[2, 3]].mean(axis=0))))
+        shares = np.linspace(0.0, 1.0, max(1, math.ceil(length / 5.0)) + 1)
+        for number, (s, t) in enumerate(zip(shares, shares[1:])):
+            quad = [np.array(bridge.place(*c)) - shift - (0.0, 0.0, CLEARANCE_M[0]) for c in ((s, 0.0), (s, 1.0), (t, 1.0), (t, 0.0))]
+            middle = sum(q[:2] for q in quad) / 4
+            if _tile(middle, origin) != key:
+                continue
+            found = True
+            if signed_area(np.array([q[:2] for q in quad])) < 0:
+                quad = quad[::-1]
+            top = [(q[0] - corner[0], q[2], corner[1] - q[1]) for q in quad]
+            bottom = [(x, y - DECK_M, z) for x, y, z in top]
+            centre = np.mean(top, axis=0)
+            for lod in models:
+                models[lod][looks[lod]].face(top, [(0, 1, 2), (0, 2, 3)], (0.0, 1.0, 0.0), (255, 255, 255), _roof_uv(top))
+                if lod == 2:
+                    continue
+                models[lod]["farbe"].face(bottom, [(0, 1, 2), (0, 2, 3)], (0.0, -1.0, 0.0), KERB)
+                for i in range(4):
+                    j = (i + 1) % 4
+                    edge = np.array(top[j]) - top[i]
+                    normal = np.array((-edge[2], 0.0, edge[0])) / (math.hypot(edge[0], edge[2]) or 1.0)
+                    normal *= np.sign(normal @ ((np.array(top[i]) + top[j]) / 2 - centre)) or 1.0
+                    inner_joint = abs(normal @ _bridge_axis(bridge)) > 0.7 and not (number in (0, len(shares) - 2))
+                    if not inner_joint:
+                        models[lod]["farbe"].face([top[i], top[j], bottom[j], bottom[i]], [(0, 1, 2), (0, 2, 3)], tuple(map(float, normal)), SLAB)
+    return found
+
+
+def _bridge_axis(bridge):
+    along = bridge.corners[[2, 3]].mean(axis=0) - bridge.corners[[0, 1]].mean(axis=0)
+    along = along / np.hypot(*along)
+    return np.array((along[0], 0.0, -along[1]))
 
 
 def add_terrain(mesh, local, heights, offset=(0.0, 0.0), skirt=True, color=(255, 255, 255)):
@@ -368,8 +456,15 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
     """Schreibt die Netze nach <out>/geometry und gibt city.json sowie die benutzten Kacheln zurück."""
     budgets = contracts.read_json(contracts.CONTRACTS / "budgets.android.json")["per_chunk"]
     node_heights = [n["position"][2] for n in track["nodes"]]
-    ground = Ground(terrain, origin, float(np.median(node_heights)), report)
     offset = np.array((origin["easting_m"], origin["northing_m"]))
+    levels = None
+    if terrain:
+        at = _axis(track, origin)
+        lengths = {s["id"]: geo.alignment_length(s["alignment"]) for s in track["segments"]}
+        rows = [at(sid, float(m)) for sid, length in lengths.items() for m in np.linspace(0.0, length, max(2, int(length) + 1))]
+        levels = np.array([(*p, h) for p, _, h in rows])
+        levels[~np.isnan(terrain.deck(*(levels[:, :2] + offset).T)), 2] = np.nan
+    ground = Ground(terrain, origin, float(np.median(node_heights)), report, levels)
     meta_ids = {}
 
     axis = np.array([p[:2] for p in _axis_points(track)])
@@ -409,6 +504,7 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
 
     rails, rails_far = (build_track(track, origin, (track["gauge_mm"]["value"] or 1435) / 1000, near) for near in (True, False))
     decks = build_platforms(track, origin, platform_width or {})
+    pieces = formation_pieces(track, origin) if terrain else {}
 
     first = (int(area[0] // CHUNK), int(area[1] // CHUNK))
     last = (int((area[2] - 0.001) // CHUNK), int((area[3] - 0.001) // CHUNK))
@@ -450,14 +546,24 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
             covered += heights.size - missing if terrain else 0
             gaps += missing if lod == 0 else 0
             models[lod] = Model()
+            if terrain:
+                heights = ground.fit(corner, local, heights, CLEARANCE_M[lod])
             add_terrain(models[lod][far_look if lod == 2 else near], local, heights, skirt=terrain is not None, color=ground_color)
         here = prepared.get(key, [])
         if terrain and not covered and not here and key not in rails:
             continue
         if not covered:
             flat_meta = flat_meta or prov.meta("gelaende-fehlt", [], "assumed", 5, "Kein Geländemodell für diese Kachel, ebene Ersatzfläche.")
+        bridged = []
+        if terrain:
+            looks = {0: near, 1: near, 2: far_look}
+            for lod in pieces:
+                add_formation(models[lod][looks[lod]], pieces[lod].get(key, []), corner)
+            if add_bridges(models, looks, terrain.bridges, origin, corner, key):
+                bridged = [prov.meta("bruecken", sorted({*terrain.source_ids, *ortho_sources}), "assumed", 5,
+                                     "Brückendeck: Umriss aus dem Luftbild abgelesen, Höhe zwischen den Widerlagern gerade verbunden, Dicke angenommen. Pfeiler und Geländer fehlen.")]
         for lod in STEPS:
-            asset("terrain", lod, f"terrain{lod}", models[lod], [terrain_meta if covered else flat_meta] + ([photo_meta] if picture else []),
+            asset("terrain", lod, f"terrain{lod}", models[lod], [terrain_meta if covered else flat_meta] + ([photo_meta] if picture else []) + bridged,
                   texture_bytes(PIXELS_FAR if lod == 2 else PIXELS) if picture else 0)
 
         fixed = [0, 0]        # Dreiecke, die in Detailstufe 0 und 1 immer dabei sind

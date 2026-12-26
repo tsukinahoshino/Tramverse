@@ -320,7 +320,7 @@ class TrackBuilder:
         if self.terrain is None:
             self.report.warn("Kein Geländemodell: alle Gleishöhen sind 0 und damit unbrauchbar")
             return {v: 0.0 for v in vertices}, set(vertices)
-        values = self.terrain.sample(east, north) - self.origin["height_m"]
+        values = self.terrain.rail_level(east, north) - self.origin["height_m"]
         missing = {v for v, h in zip(vertices, values) if np.isnan(h)}
         known = [float(h) for h in values if not np.isnan(h)]
         fallback = float(np.median(known)) if known else 0.0
@@ -329,12 +329,15 @@ class TrackBuilder:
         return {v: round(fallback if np.isnan(h) else float(h), 4) for v, h in zip(vertices, values)}, missing
 
     def gradient(self, start_xy, azimuth, alignment, length, h0, h1, linear):
+        if linear and self.terrain is not None and self.terrain.bridges:      # beschriebene Brücke: das Deck gibt die Höhe vor
+            x, y, _, _ = geo.sample(start_xy, azimuth, alignment, length / 2)
+            linear = bool(np.isnan(self.terrain.deck(x, y)))
         count = 1 if linear or self.terrain is None else max(1, math.ceil(length / GRADIENT_STEP_M))
         s = np.linspace(0.0, length, count + 1)
         heights = np.linspace(h0, h1, count + 1)
         if count > 1:
             points = [geo.sample(start_xy, azimuth, alignment, float(x)) for x in s]
-            raw = self.terrain.sample([p[0] for p in points], [p[1] for p in points]) - self.origin["height_m"]
+            raw = self.terrain.rail_level([p[0] for p in points], [p[1] for p in points]) - self.origin["height_m"]
             good = ~np.isnan(raw)
             if good.any():
                 raw = np.interp(s, s[good], raw[good])
@@ -441,7 +444,7 @@ class TrackBuilder:
                 "meta": m_derived if known == "derived" else m_track})
             speeds[sid] = (sections, speed_meta if len(sections) == 1 else m_speed, travel, length)
             if bridge or tunnel:
-                self.report.note(f"{sid}: {'Brücke' if bridge else 'Tunnel'} – Höhe zwischen den Enden gerade verbunden, nicht aus dem Geländemodell")
+                self.report.note(f"{sid}: {'Brücke' if bridge else 'Tunnel'} – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell")
             if not known and status == "in_service":
                 self.report.count("Segmente ohne Richtungsangabe")
             for v, s in zip(chain, marks):

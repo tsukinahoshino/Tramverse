@@ -86,7 +86,9 @@ def build(config, data_dir, track, paths, prov, report):
             legs, platforms, length = route
             key = f"{slug(line['number'])}-{direction['id']}"
             meta = prov.meta(f"fahrplan-{key}", [source_id], "single_source", 3, direction["note"], captured_on=spec["source"]["retrieved_on"])
-            prov.metas[meta].update(valid_from=service["valid_from"], valid_to=service["valid_to"])
+            # Der Fahrplan kann früher gelten als sein erster Betriebstag, zum Beispiel wenn erst nach den Ferien so gefahren wird.
+            span = spec.get("published", service)
+            prov.metas[meta].update(valid_from=span["valid_from"], valid_to=span["valid_to"])
             out["patterns"].append({"id": f"pt-{key}", "line_id": line_id, "destination": direction["destination"],
                                     "platform_ids": platforms, "route": legs, "meta": meta})
             report.stats[f"Linie {line['number']} nach {direction['destination']} m"] = round(length)

@@ -4,10 +4,12 @@ Das Werkzeug liest vorhandene Dateien und schreibt eine Paketquelle nach Vertrag
 
 ## Stand der Prüfung
 
-Mit echten Daten gelaufen: OSM-Gleise, Luftbild DOP20 und Grundrisse aus der ALKIS-Karte für den Ring in Brandenburg an der Havel (`data/brandenburg-havel/`), dargestellt mit einem Software-Renderer.
-Nur mit erfundenen Daten getestet (`tests/geofixtures.py`): Geländemodelle und CityGML-Gebäude.
+Mit echten Daten gelaufen, dargestellt mit einem Software-Renderer:
 
-## Der mitgelieferte Datensatz
+- Ring in Brandenburg an der Havel (`data/brandenburg-havel/`): OSM-Gleise, Luftbild DOP20, Grundrisse aus der ALKIS-Karte
+- Hauptbahnhof bis Platz der Einheit in Potsdam (`data/potsdam/`): OSM-Gleise, Luftbild DOP20, Geländemodell DGM1, LoD2-Gebäude, Fahrplan aus dem VBB-GTFS
+
+## Datensatz Brandenburg an der Havel
 
     python tools/tv_import.py run configs/import/brandenburg-havel-current.json --data data/brandenburg-havel --out packages-src/brandenburg-havel-current
 
@@ -17,7 +19,27 @@ Nur mit erfundenen Daten getestet (`tests/geofixtures.py`): Geländemodelle und 
 | `luftbild/*.jpg` | DOP20 der LGB, 20 Kacheln je 250 m | dl-de/by-2-0 |
 | `gebaeude/gebaeude.city.json` | aus der ALKIS-Gebäudekarte der LGB nachgezeichnet (`nachzeichnen.py`), Höhen pauschal | dl-de/by-2-0 |
 
-Höhen fehlen: Die Geländemodelle ließen sich in der Bauumgebung nicht laden. Sobald Kacheln vorliegen, Eingaben `dgm` und `buildings` wie unten ergänzen, dann rechnet das Werkzeug Neigungen und ersetzt die Platzhaltergebäude.
+Höhen fehlen noch. Eingaben `dgm` und `buildings` wie unten ergänzen, dann rechnet das Werkzeug Neigungen und ersetzt die Platzhaltergebäude. In Potsdam ist das so gemacht.
+
+## Datensatz Potsdam
+
+    python tools/tv_import.py run configs/import/potsdam-current.json --data data/potsdam --out packages-src/potsdam-current
+
+| Eingabe | Herkunft | Lizenz |
+|---|---|---|
+| `osm/gleise.osm.json` | OpenStreetMap über Overpass, Abfrage aus `tv_import.py overpass` | ODbL 1.0 |
+| `luftbild/*.jpg` | DOP20 der LGB, 30 Kacheln je 250 m | dl-de/by-2-0 |
+| `gelaende/dgm1-ausschnitt.zip` | DGM1 der LGB | dl-de/by-2-0 |
+| `gebaeude/lod2_*-ausschnitt.zip` | LoD2-Gebäude der LGB | dl-de/by-2-0 |
+| `fahrplan/linie*.csv` | GTFS des VBB, umgerechnet mit `fahrplan/aus_gtfs.py` | CC BY 4.0 |
+
+`data/potsdam/zuschneiden.py` schneidet die amtlichen Kacheln auf das Rechteck 367500–368750 Ost, 5806000–5807500 Nord zu. Die Rohdaten liegen nicht im Repository.
+
+Annahmen, die im Paket als solche gekennzeichnet sind:
+
+- Alle Kurse fahren mit der Tramlink, weil es für Potsdam nur dieses Fahrzeugprofil gibt. In Wirklichkeit fahren dort auch ältere Baureihen.
+- Die Fahrpläne der Linien sind veröffentlicht, die Umläufe daraus abgeleitet.
+- Lage und Dicke der Brückendecks sind aus Luftbild und Geländemodell geschätzt.
 
 ## Gelände und LoD2-Gebäude nachrüsten
 
@@ -45,6 +67,8 @@ Nach jedem Lauf `review/vorschau.png` und `review/import-report.md` ansehen.
 | `infer_directions` | Fahrtrichtung aus der Lage zum Gegengleis, wo OSM keine nennt (Vorgabe: ja) |
 | `routes` | benannte Prüffahrwege über Haltestellen, `via` in Fahrtreihenfolge |
 | `vehicles` | Ordner unter `vehicles-src/`, die ins Paket kommen |
+| `bridges` | Brücken als konvexe Vierecke `corners` (Ost, Nord in Metern, zwei Ecken je Widerlager). Das Gleis liegt dort auf der Verbindung der Widerlagerhöhen statt im Tal |
+| `timetable.published` | `valid_from`, `valid_to`: Zeitraum, für den der Fahrplan veröffentlicht ist, wenn er kürzer ist als die Epoche |
 | Eingabe `ortho` | Luftbilder `<Ost>_<Nord>.jpg` im 250-m-Raster |
 
 ## Was herauskommt
@@ -77,9 +101,9 @@ Alle Nachweise stehen auf `workflow: raw`; der Kanal `stable` lehnt sie ab.
 - Gebäude näher als 1,6 m an einer Gleisachse bleiben weg, der Bericht nennt die Zahl.
 - Fahrdraht: Höhe leer, ein einziger Speiseabschnitt.
 - Signale: keine im Paket.
-- Fahrplan: nur Prüffahrwege, keine Linie.
+- Fahrplan: Linien aus den Tabellen der Eingabe `timetable`, dazu Prüffahrwege.
 
 ## Nicht enthalten
 
 Straßenflächen, Vegetation, Fahrdrahtmasten, Schienenprofil (Schienen und Rillen sind flache Bänder), Verdeckungsrechnung für die Sichtbarkeit.
-Gehört das Gelände unter einem Gleis nicht exakt zur Gleishöhe, kann die Schiene im Raster versinken oder schweben.
+Mit Geländemodell formt der Import unter jedem Gleis ein Band auf Gleishöhe, damit die Schiene im 5-m-Raster weder versinkt noch schwebt. Böschungen daneben sind dadurch leicht geglättet.

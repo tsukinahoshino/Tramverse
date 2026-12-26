@@ -71,6 +71,71 @@ def test_heights_follow_terrain(imported):
         assert positions[s["from_node"]][2] + geo.height_change(s["gradient"]) == pytest.approx(positions[s["to_node"]][2], abs=0.01)
 
 
+def ground_faces(folder, lod=0):
+    """Alle Dreiecke der Geländenetze, Godot-Achsen, relativ zum Ursprung der Testdaten."""
+    out = []
+    for path in sorted((folder / "geometry" / "chunks").glob(f"ch-*/terrain{lod}.res.tvm")):
+        _, x, y = path.parent.name.split("-")
+        corner = np.array(((int(x) - 2000) * 250.0, 0.0, -(int(y) - 23200) * 250.0))
+        out += [points[index] + corner for _, points, _, index in mesh.read(path)]
+    return np.concatenate(out)
+
+
+def test_ground_never_covers_the_rails(imported):
+    """Das 5-m-Raster darf das Gleis nirgends überragen, das Band darunter liegt auf Gleishöhe."""
+    track = load(imported[0], "track.json")
+    at = scene._axis(track, {"easting_m": 500000, "northing_m": 5800000})
+    checked = 0
+    every = ground_faces(imported[0] / "source")
+    low, high = every[:, :, [0, 2]].min(axis=1), every[:, :, [0, 2]].max(axis=1)
+    for s in track["segments"]:
+        length = geo.alignment_length(s["alignment"])
+        for metre in np.arange(3.0, length - 3.0, 7.3):
+            point, _, level = at(s["id"], float(metre))
+            x, z = point[0], -point[1]
+            faces = every[((low <= (x, z)) & (high >= (x, z))).all(axis=1)]
+            a, b, c = faces[:, 0], faces[:, 1], faces[:, 2]
+            det = (b[:, 2] - c[:, 2]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 2] - c[:, 2])
+            flat = np.abs(det) > 1e-9
+            a, b, c, det = a[flat], b[flat], c[flat], det[flat]
+            u = ((b[:, 2] - c[:, 2]) * (x - c[:, 0]) + (c[:, 0] - b[:, 0]) * (z - c[:, 2])) / det
+            v = ((c[:, 2] - a[:, 2]) * (x - c[:, 0]) + (a[:, 0] - c[:, 0]) * (z - c[:, 2])) / det
+            hit = (u >= 0) & (v >= 0) & (u + v <= 1)
+            heights = u[hit] * a[hit, 1] + v[hit] * b[hit, 1] + (1 - u[hit] - v[hit]) * c[hit, 1]
+            assert level - 0.004 < heights.max() < level + scene.BED_LIFT_M, (s["id"], metre)      # die Bettung liegt um BED_LIFT_M darüber
+            checked += 1
+    assert checked > 50
+
+
+def test_bridge_carries_the_track(imported, tmp_path):
+    """Ein Graben quer zum Gleis: Mit beschriebener Brücke bleibt das Gleis oben, ohne sie fällt es hinein."""
+    ditch = dgm.Terrain([dgm.Tile(np.where(np.abs(np.arange(200) - 100) < 20, 20.0, 35.0)[None, :].repeat(200, axis=0).astype(np.float32), 500000.5, 5800199.5, 1.0, "EPSG:25833")],
+                        Projector("EPSG:25833"))
+    assert ditch.rail_level(500100.0, 5800100.0) == pytest.approx(20.0)
+    ditch.bridges = [dgm.Bridge("Test", [[500070, 5800090], [500070, 5800110], [500130, 5800110], [500130, 5800090]], ditch)]
+    assert ditch.bridges[0].levels == [35.0, 35.0]
+    assert ditch.rail_level(500100.0, 5800100.0) == pytest.approx(35.0)
+    assert ditch.rail_level(500100.0, 5800120.0) == pytest.approx(20.0)      # neben dem Deck
+    assert ditch.sample(500100.0, 5800100.0) == pytest.approx(20.0)          # das Gelände selbst bleibt unverändert
+    with pytest.raises(GeoImportError, match="konvex"):
+        dgm.Bridge("verdreht", [[500070, 5800090], [500130, 5800110], [500070, 5800110], [500130, 5800090]], ditch)
+    with pytest.raises(GeoImportError, match="fehlt das Gelände"):
+        dgm.Bridge("daneben", [[500900, 5800090], [500900, 5800110], [500960, 5800110], [500960, 5800090]], ditch)
+
+
+def test_bridge_in_the_package(imported, tmp_path):
+    folder, _, _ = imported
+    corners = [[500100, 5800490], [500100, 5800510], [500200, 5800510], [500200, 5800490]]
+    config = changed_config(folder, tmp_path, lambda c: c.update(bridges=[{"name": "Testbrücke", "corners": corners}]))
+    report = importer.run(config, folder / "data", tmp_path / "bridge")
+    data, _ = contracts.load_source(tmp_path / "bridge")
+    assert errors(data) == []
+    assert "Brücke Testbrücke, Höhe an den Widerlagern m" in report.stats
+    provenance = json.loads((tmp_path / "bridge" / "provenance" / "import.json").read_text(encoding="utf-8"))
+    meta = next(m for m in provenance["metas"] if m["id"] == "mt-bruecken")
+    assert meta["evidence"] == "assumed"
+
+
 def test_nothing_unconfirmed_is_claimed(imported):
     folder = imported[0]
     assert load(folder, "signals.json")["placements"] == []

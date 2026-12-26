@@ -10,6 +10,7 @@ const Vegetation := preload("res://systems/rendering/vegetation.gd")
 const Traffic := preload("res://systems/rendering/traffic_view.gd")
 const Signals := preload("res://systems/rendering/signal_view.gd")
 const Windshield := preload("res://systems/rendering/windshield.gd")
+const Work := preload("res://systems/rendering/work_view.gd")
 
 const ARROW_COLOR := Color("e58fae")
 const LABEL_FAR_M := 180.0
@@ -43,6 +44,7 @@ var _vegetation := Vegetation.new()
 var _traffic := Traffic.new()
 var _signals := Signals.new()
 var _windshield := Windshield.new()
+var _work := Work.new()
 var _headlight: SpotLight3D
 var _cab_lamp: OmniLight3D
 ## Obere vordere Pultkante im Fahrerstand, für die Spiegelung in der Scheibe. INF ohne Pult.
@@ -73,6 +75,9 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D)
 	_switches()
 	_details.build(city, track, map, world, _surfaces)
 	_vegetation.setup(_details, _surfaces)
+	_cameras.blocked = func(point: Vector3) -> bool:
+		var from: Vector3 = point - _map.to_world(0.0, 0.0, 0.0)
+		return _details.in_house(Vector2(from.x, -from.z), 0.5)
 	_traffic.setup(city, track, map, world, _surfaces)
 	_signals.setup(city, track, map, world, _surfaces)
 	map.chunk_ready.connect(_on_chunk)
@@ -217,7 +222,10 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 			_trams.erase(course)
 	var player := current.vehicles[current.player] if current.player >= 0 and current.player < current.vehicles.size() else null
 	_cameras.follow(_trams.get(player.course_id) if player else null, player)
-	_sounds.follow(player, _cameras.view)
+	_sounds.work = _work.task
+	_sounds.follow(player, _cameras.view, current.weather)
+	var own: Tram = _trams.get(player.course_id) if player else null
+	_work.follow(own.bodies if own else [], own.profile if own else {}, player)
 	_lights(player)
 	_atmosphere.follow(_cameras.camera, _cameras.view)
 	_windshield.update(current.weather, player != null and player.wiper, _cameras.view, _desk_line())
@@ -268,7 +276,7 @@ func _lights(player: TvVehicleState) -> void:
 	_headlight.light_energy = 0.8 + 5.0 * _atmosphere.night
 	if _cab_lamp and is_instance_valid(_cab_lamp):
 		_cab_lamp.visible = _atmosphere.night > 0.05 and _cameras.view == &"cab"
-		_cab_lamp.light_energy = 0.22 * _atmosphere.night
+		_cab_lamp.light_energy = 0.04 * _atmosphere.night
 
 
 func _tram(vehicle_id: StringName) -> Tram:
@@ -395,6 +403,10 @@ func set_quality(level: int) -> void:
 		view.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X, Viewport.MSAA_4X][_quality]
 		view.scaling_3d_scale = [0.67, 0.85 if OS.has_feature("mobile") else 1.0, 1.0, 1.0][_quality]
 		view.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if _quality >= 3 else Viewport.SCREEN_SPACE_AA_DISABLED
+
+
+func set_work(task: StringName) -> void:
+	_work.task = task
 
 
 func stats() -> Dictionary:

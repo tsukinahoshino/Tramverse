@@ -3,7 +3,8 @@ shader_type spatial;
 // Spiegelung des Pults. Glas wirft rund 8 % zurück: Am Tag fällt das kaum auf, nachts leuchten die Anzeigen darin.
 render_mode unshaded, cull_disabled, depth_draw_never, blend_mix, shadows_disabled, fog_disabled;
 
-uniform sampler2D screen : hint_screen_texture, filter_linear;
+uniform sampler2D screen : hint_screen_texture, filter_linear_mipmap;
+uniform sampler2D depth : hint_depth_texture, filter_nearest;
 uniform float amount = 1.0;
 uniform bool snow = false;
 // Läuft der Wischer, zählt wipe_time die Sekunden seit dem Einschalten, sonst rest_time die Sekunden seit dem Aus.
@@ -13,7 +14,7 @@ uniform float rest_time = 100.0;
 uniform float aspect = 2.0;
 // Pultkante im Bild (0 oben), darüber spiegelt die Scheibe, was darunter liegt. Kleiner 0: keine Spiegelung.
 uniform float mirror_line = -1.0;
-// Bei trockenem Wetter und ohne laufenden Wischer liegt das Blatt unter der Sichtkante.
+// Ohne laufenden Wischer liegt das Blatt still, das zeigt das Modell des Wagens.
 uniform bool blade_in_view = true;
 global uniform float tv_night;
 
@@ -21,6 +22,8 @@ const float SWEEP = 0.95;          // größter Winkel aus der Senkrechten in ra
 const float SPEED = 3.2;           // rad/s im Phasenraum
 const vec2 PIVOT = vec2(0.0, 1.22);
 const vec2 REACH = vec2(0.30, 1.12);
+// Was näher liegt, gehört zum Fahrerstand. Säulen und Pult bekommen keine Tropfen.
+const float CAB_M = 2.3;
 
 float tv_hash(vec2 p) {
 	vec3 q = fract(vec3(p.xyx) * 0.1031);
@@ -48,6 +51,10 @@ float tv_age(vec2 p) {
 }
 
 void fragment() {
+	vec4 behind_glass = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, textureLod(depth, SCREEN_UV, 0.0).r, 1.0);
+	if (length(behind_glass.xyz / behind_glass.w) < CAB_M) {
+		discard;
+	}
 	vec2 p = vec2((UV.x - 0.5) * aspect, UV.y);
 	float age = tv_age(p);
 	vec4 drop = vec4(0.0);
@@ -86,13 +93,15 @@ void fragment() {
 	vec2 v = p - PIVOT;
 	float along = dot(v, way);
 	float side = abs(v.x * way.y - v.y * way.x);
-	float arm = step(0.0, along) * step(along, REACH.y * 0.72) * step(side, 0.006);
-	float blade = step(REACH.x, along) * step(along, REACH.y) * step(side, 0.011);
+	float arm = step(0.0, along) * step(along, REACH.y * 0.72) * step(side, 0.004);
+	float blade = step(REACH.x, along) * step(along, REACH.y) * step(side, 0.007);
 	vec4 glass = vec4(0.0);
 	float above = mirror_line - SCREEN_UV.y;
 	if (above > 0.0 && mirror_line + above < 1.0) {
 		// Am Tag schwächer: Draußen ist es viel heller als auf dem Pult.
-		glass = vec4(textureLod(screen, vec2(SCREEN_UV.x, mirror_line + above), 0.0).rgb, mix(0.04, 0.09, tv_night));
+		// Das Auge stellt auf die Strecke scharf, die Spiegelung ist deshalb weich und nie heller als eine Lampe im Nebel.
+		vec3 desk = textureLod(screen, vec2(SCREEN_UV.x, mirror_line + above), 4.0).rgb;
+		glass = vec4(min(desk, vec3(0.6)), mix(0.04, 0.09, tv_night));
 	}
 	if (blade_in_view && max(arm, blade) > 0.0) {
 		ALBEDO = blade > 0.0 ? vec3(0.008) : vec3(0.025);

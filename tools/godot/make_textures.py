@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt die PBR-Texturen der App: kachelbar, gerechnet, keine Fotos.
+"""Erzeugt gerechnete, kachelbare PBR-Texturen der App: Gehweg, Klinker und Platte. Fotos: photo_textures.py.
 
 python3 tools/godot/make_textures.py [Zielordner]
 
@@ -74,30 +74,6 @@ def tint(value, rgb):
     return value[:, :, None] * np.array(rgb, np.float32)
 
 
-def asphalt(rng):
-    base = noise(rng, 1.6)
-    stones = blur(rng.random((SIZE, SIZE)).astype(np.float32), 0.8)
-    stones = (stones - stones.mean()) / stones.std()
-    colour = tint(0.9 + 0.2 * base, (80, 80, 83)) + tint(np.clip(stones - 1.1, 0, 2), (34, 33, 30)) - tint(np.clip(-stones - 1.3, 0, 2), (20, 20, 20))
-    height = 0.55 + 0.06 * stones + 0.10 * base
-    rough = 0.86 - 0.08 * np.clip(stones - 1.0, 0, 2) + 0.05 * (base - 0.5)
-    return colour, height, rough, 6.0
-
-
-def cobble(rng):
-    edge, number = voronoi(rng, 16, 0.22)
-    grain = noise(rng, 1.0)
-    shade = rng.uniform(0.80, 1.16, number.max() + 1).astype(np.float32)[number]
-    warm = rng.uniform(-1.0, 1.0, number.max() + 1).astype(np.float32)[number]
-    stone = np.clip((edge - 0.05) / 0.11, 0.0, 1.0)
-    colour = tint(shade * (0.86 + 0.28 * grain), (122, 115, 108)) + tint(warm, (9, 2, -6))
-    joint = tint(0.85 + 0.3 * grain, (62, 56, 49))
-    colour = colour * stone[:, :, None] + joint * (1.0 - stone[:, :, None])
-    height = np.where(stone > 0, 0.35 + 0.5 * np.sqrt(np.clip(edge * 2.6, 0, 1)) + 0.10 * grain, 0.18 + 0.08 * grain)
-    rough = np.where(stone > 0.5, 0.62 + 0.18 * grain, 0.95)
-    return colour, blur(height.astype(np.float32), 1.0), rough, 16.0
-
-
 def paving(rng):
     cells, step = 6, SIZE / 6
     y, x = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32)
@@ -113,49 +89,6 @@ def paving(rng):
     height = 0.2 + 0.6 * slab + 0.08 * grain
     rough = np.where(slab > 0.5, 0.78 + 0.1 * grain, 0.95)
     return colour, height.astype(np.float32), rough, 9.0
-
-
-def concrete(rng):
-    large, fine = noise(rng, 2.2), noise(rng, 0.6)
-    pores = (blur(rng.random((SIZE, SIZE)).astype(np.float32), 1.0) < 0.36).astype(np.float32)
-    colour = tint(0.90 + 0.18 * large + 0.06 * (fine - 0.5) - 0.18 * pores, (156, 154, 149))
-    height = 0.6 + 0.08 * fine - 0.25 * pores
-    rough = 0.80 + 0.12 * (large - 0.5)
-    return colour, height.astype(np.float32), rough, 4.0
-
-
-def ballast(rng):
-    edge, number = voronoi(rng, 30, 0.45)
-    edge2, number2 = voronoi(rng, 22, 0.48)
-    grain = noise(rng, 0.8)
-    top = edge2 > edge * 1.25
-    shade = np.where(top, rng.uniform(0.7, 1.25, number2.max() + 1)[number2], rng.uniform(0.55, 1.1, number.max() + 1)[number]).astype(np.float32)
-    warm = rng.uniform(-1.0, 1.0, number.max() + 1).astype(np.float32)[number]
-    lift = np.where(top, 0.35 + 0.65 * np.clip(edge2 * 2.2, 0, 1), 0.05 + 0.55 * np.clip(edge * 2.2, 0, 1)).astype(np.float32)
-    colour = tint(shade * (0.55 + 0.5 * lift) * (0.85 + 0.3 * grain), (128, 120, 110)) + tint(warm, (12, 4, -4))
-    return colour, lift + 0.08 * grain, np.full((SIZE, SIZE), 0.92, np.float32), 18.0
-
-
-def grass(rng):
-    large, mid = noise(rng, 2.0), noise(rng, 1.2)
-    colour = tint(0.75 + 0.5 * mid, (64, 86, 40)) * (1.0 - large[:, :, None]) + tint(0.75 + 0.5 * mid, (96, 112, 52)) * large[:, :, None]
-    colour = np.clip(colour, 0, 255).astype(np.uint8).copy()
-    height = (0.2 * mid).astype(np.float32).copy()
-    greens = ((58, 92, 36), (84, 124, 46), (112, 140, 62), (132, 138, 76), (70, 104, 40))
-    for i in range(9000):                                   # Halme, am Rand auf der Gegenseite fortgesetzt
-        x, y = rng.uniform(0, SIZE, 2)
-        angle, long = rng.uniform(0, 2 * np.pi), rng.uniform(5, 13)
-        x2, y2 = x + long * np.cos(angle), y + long * np.sin(angle)
-        shade = tuple(int(v * rng.uniform(0.85, 1.15)) for v in greens[i % len(greens)])
-        level = float(0.35 + 0.65 * i / 9000)
-        for ox in (-SIZE, 0, SIZE):
-            for oy in (-SIZE, 0, SIZE):
-                if min(x, x2) + ox < SIZE and max(x, x2) + ox > 0 and min(y, y2) + oy < SIZE and max(y, y2) + oy > 0:
-                    a, b = (int((x + ox) * 8), int((y + oy) * 8)), (int((x2 + ox) * 8), int((y2 + oy) * 8))
-                    cv2.line(colour, a, b, shade, 1, cv2.LINE_AA, 3)
-                    cv2.line(height, a, b, level, 1, cv2.LINE_8, 3)
-    rough = np.full((SIZE, SIZE), 0.95, np.float32)
-    return colour.astype(np.float32), blur(height, 0.7), rough, 7.0
 
 
 def brick(rng):
@@ -179,14 +112,6 @@ def brick(rng):
     return colour, height.astype(np.float32), rough, 10.0
 
 
-def plaster(rng):
-    large, fine = noise(rng, 2.0), noise(rng, 0.4)
-    colour = tint(0.93 + 0.07 * large + 0.05 * (fine - 0.5), (236, 236, 234))
-    height = 0.5 + 0.35 * fine + 0.1 * large
-    rough = 0.90 + 0.06 * (fine - 0.5)
-    return colour, height.astype(np.float32), rough, 3.5
-
-
 def panel(rng):
     """Waschbeton der Plattenbauten: helle Kiesel in Zement. Die Fugen zeichnet der Fassadenshader."""
     edge, number = voronoi(rng, 64, 0.45)
@@ -199,14 +124,14 @@ def panel(rng):
     return colour, blur(height.astype(np.float32), 0.6), rough, 4.0
 
 
-MATERIALS = {"asphalt": asphalt, "kopfstein": cobble, "gehweg": paving, "beton": concrete, "schotter": ballast, "rasen": grass,
-             "klinker": brick, "putz": plaster, "platte": panel}
+# Name -> Zufallskeim und Bauplan. Asphalt, Pflaster, Beton, Schotter, Rasen und Putz kommen aus photo_textures.py.
+MATERIALS = {"gehweg": (1002, paving), "klinker": (1006, brick), "platte": (1008, panel)}
 
 
 def main(target):
     target.mkdir(parents=True, exist_ok=True)
-    for seed, (name, make) in enumerate(MATERIALS.items()):
-        colour, height, rough, strength = make(np.random.default_rng(1000 + seed))
+    for name, (seed, make) in MATERIALS.items():
+        colour, height, rough, strength = make(np.random.default_rng(seed))
         write(target, name, colour, np.asarray(height, np.float32), np.broadcast_to(np.asarray(rough, np.float32), (SIZE, SIZE)), strength)
         print(name)
 

@@ -7,6 +7,7 @@ extends SceneTree
 ##   menu:<Seite>                      Menüseite, z. B. menu:show_start oder menu:show_timetable
 ##   frei:<Kurs oder Nummer>           freie Fahrt beginnen
 ##   fahrplan:<Sekunde>                erste Fahrt der Linie 6 ab dieser Sekunde
+##   arbeit:<Ende der Kennung>:<Aufgabe>:<Nummer>   Arbeitswagen, geraet schaltet sein Gerät
 ##   karriere:<Stufe>  depot  erkunden:<Sekunde>
 ##   bild:<Name>:<Weg>:<Ansicht>[:drehen:heben]   bis zur Wegmarke fahren und aufnehmen
 ##   befehl:<Funktion>:<Wert>          z. B. befehl:wiper:1, gilt ab dem nächsten bild
@@ -23,6 +24,8 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# Gezeichnet wird nur kurz vor einer Aufnahme. Beim Laden und Warten kostet das ohne Grafikkarte die meiste Zeit.
+	RenderingServer.render_loop_enabled = false
 	var args := OS.get_cmdline_user_args()
 	_out = args[0]
 	DirAccess.make_dir_recursive_absolute(_out)
@@ -62,6 +65,11 @@ func _run() -> void:
 				var session: Dictionary = _app.menu.free_session(_app.systems.timetable.free_courses()[0], &"depot")
 				session.merge({"traffic": false, "passengers": 0}, true)
 				await _begin(session)
+			"arbeit":
+				var car: Dictionary = _app.menu.facts.works.filter(func(entry: Dictionary) -> bool: return entry.id.ends_with(part[1]))[0]
+				await _begin(_app.menu.work_session(car, StringName(part[2]), _app.systems.timetable.free_courses()[part[3].to_int()]))
+			"geraet":
+				_app.toggle_tool()
 			"erkunden":
 				await _begin({"mode": &"explore", "course": "", "date": _app.menu.day, "second": part[1].to_int()})
 			"bild":
@@ -100,9 +108,12 @@ func _settle(frames: int) -> void:
 
 
 func _shot(name: String) -> void:
+	RenderingServer.render_loop_enabled = true
+	await _settle(4)
 	await RenderingServer.frame_post_draw
 	var path := _out.path_join(name + ".png")
 	root.get_texture().get_image().save_png(path)
+	RenderingServer.render_loop_enabled = false
 	print(path, " ", _app.systems.rendering.stats() if _app.driving else {})
 
 
@@ -114,6 +125,7 @@ func _begin(session: Dictionary) -> void:
 		await process_frame
 	_app.set_physics_process(false)
 	_command = TvDriveCommand.new()
+	_command.headlight = _app._poor_light()
 	if session.mode != &"explore":
 		_app.systems.simulation.set_auto_switches(true)
 		_app.systems.simulation.player_command(_command)
@@ -129,11 +141,18 @@ func _picture(part: PackedStringArray) -> void:
 		_app.systems.map.set_focus(_app._current.vehicles[_app._current.player].front, 0.0)
 	while _app.systems.map.update(50000) > 0:
 		await process_frame
+	while _app.systems.rendering._vegetation.busy():
+		await process_frame
 	if _app._current.player >= 0:
 		_app.set_view(StringName(part[3]))
 	if part.size() > 5:
 		_app.systems.rendering.steer_view(Vector2(part[4].to_float(), part[5].to_float()), 1.0, Vector3.ZERO)
-	await _settle(10)
+	if _app._order:      # Funken und Schnee brauchen etwas Anlauf
+		_app._work()
+		await _settle(2)
+		for emitter: CPUParticles3D in _app.systems.rendering._work._emitters:
+			emitter.speed_scale = 8.0
+	await _settle(7)
 	_app.hud._toast.visible = false
 	await _shot(part[1])
 
@@ -148,6 +167,9 @@ func _drive(simulation: TvSimulationApi, goal: float) -> void:
 		if now.travelled_m >= goal:
 			return
 		var allowed := view.limit_kmh / 3.6
+		if _app._order:
+			allowed = minf(allowed, (_app._order.high_kmh - 1.0) / 3.6)
+			_app._order.step(now)
 		if view.next_limit_kmh > 0.0:
 			allowed = minf(allowed, sqrt((view.next_limit_kmh / 3.6) ** 2 + 1.6 * maxf(view.next_limit_m - 3.0, 0.0)))
 		if view.hold_m >= 0.0:

@@ -66,7 +66,7 @@ func snapshot() -> TvSnapshot:
 	return picture
 
 
-func take_control(course_id: StringName) -> int:
+func take_control(course_id: StringName, _vehicle_id := &"") -> int:
 	_player = _courses.get(course_id, -1)
 	return _player
 

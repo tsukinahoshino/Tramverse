@@ -39,6 +39,7 @@ func _run() -> void:
 	_collisions()
 	if FileAccess.file_exists(TRAMLINK):
 		_seven_parts(JSON.parse_string(FileAccess.get_file_as_string(TRAMLINK)))
+	_work_cars()
 	if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(CITY)):
 		_ring(&"frei/pt-ring-uhrzeigersinn")
 		_ring(&"frei/pt-ring-gegen-uhrzeigersinn")
@@ -188,7 +189,9 @@ func _pose_error(profile: Dictionary, track: TvTrackApi, state: TvVehicleState) 
 		var bogie: Dictionary = profile.bogies[i]
 		var front: PackedFloat64Array = point.call(bodies + i, 0)
 		var rear: PackedFloat64Array = point.call(bodies + i, 3)
-		worst = maxf(worst, absf(gap.call(front, rear) - bogie.wheelbase_m.value))
+		# Ein einzelner Radsatz richtet sich nach einem kurzen Stück Gleis.
+		var wheelbase := maxf(bogie.wheelbase_m.value, 2.0 * Articulation.SINGLE_AXLE_M)
+		worst = maxf(worst, absf(gap.call(front, rear) - wheelbase))
 		var body: Array = begin[bogie.body_id]
 		var share: float = (bogie.offset_m.value - body[1]) / profile.bodies[body[0]].length_m.value
 		var a: PackedFloat64Array = point.call(body[0], 0)
@@ -199,7 +202,7 @@ func _pose_error(profile: Dictionary, track: TvTrackApi, state: TvVehicleState) 
 		# Drehzapfen laut bogies liegt im Bogen höchstens um den Pfeil neben der Achse.
 		var axis := track.sample(PackedFloat64Array([state.bogies[i * 2], state.bogies[i * 2 + 1]]))
 		var arrow := gap.call(middle, axis.slice(0, 3)) as float
-		_check(arrow < bogie.wheelbase_m.value ** 2 / 8.0 / 14.0, "Drehzapfen %s liegt am Gleis (%.4f m)" % [bogie.id, arrow])
+		_check(arrow < wheelbase ** 2 / 8.0 / 14.0, "Drehzapfen %s liegt am Gleis (%.4f m)" % [bogie.id, arrow])
 	return worst
 
 
@@ -269,6 +272,40 @@ func _seven_parts(profile: Dictionary) -> void:
 				continue
 			var way := _stop_distance(_without(profile, kind), kmh, &"dry")
 			_check(way <= ONE_FAILED_M[kmh], "Tramlink ohne %s aus %d km/h: %.1f m, erlaubt %.0f m" % [kind, kmh, way, ONE_FAILED_M[kmh]])
+
+
+## Alle Arbeitswagen aus vehicles-src: durch das Testfeld geschoben, Gelenke geschlossen, Bremswege wie bei den übrigen Fahrzeugen.
+func _work_cars() -> void:
+	var folder := ProjectSettings.globalize_path("res://").path_join("../vehicles-src")
+	var sides := {}
+	var seen := 0
+	for name in DirAccess.get_directories_at(folder) if DirAccess.dir_exists_absolute(folder) else PackedStringArray():
+		if not name.begins_with("atw-"):
+			continue
+		var profile: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join(name).path_join("vehicle.json")))
+		seen += 1
+		var systems := _open(FIELD)
+		sides = systems.signals.switch_sides()
+		var path := Path.new(systems.track, TvTrackPosition.new(systems.track.segment_index(&"sg-s-1"), 60.0, true))
+		var joints := Articulation.new(profile, systems.track)
+		var state := TvVehicleState.new()
+		var worst := 0.0
+		var front := 0.0
+		_check(path.reach_rear(-profile.length_m.value, sides), "%s passt auf das Startgleis" % name)
+		while front < 1200.0 and path.reach_front(front, sides):
+			state.frames = joints.solve(path, front)
+			var pivots := joints.pivots(front)
+			state.bogies.resize(pivots.size() * 2)
+			for i in pivots.size():
+				path.locate(pivots[i], state.bogies, i * 2)
+			worst = maxf(worst, _pose_error(profile, systems.track, state))
+			front += 0.5
+		_check(front > 900.0 and worst < 1e-6, "%s: %.0f m durch das Testfeld, Gelenke auf %s m geschlossen" % [name, front, String.num_scientific(worst)])
+		for kmh: int in EMERGENCY_M:
+			if kmh <= profile.max_speed_kmh.value:
+				var way := _stop_distance(profile, kmh, &"dry")
+				_check(way <= EMERGENCY_M[kmh], "%s: Gefahrbremsung aus %d km/h: %.1f m, erlaubt %.0f m" % [name, kmh, way, EMERGENCY_M[kmh]])
+	print("%d Arbeitswagen geprüft" % seen)
 
 
 # --- Fahrdynamik ----------------------------------------------------------------
@@ -664,6 +701,9 @@ func _ring(course: StringName) -> void:
 	_check(worst < 1e-6, "%s: Gelenke und Achsen auf %s m genau" % [course, String.num_scientific(worst)])
 	_check(over < 2.0, "%s: zulässige Geschwindigkeit eingehalten (%.1f km/h darüber)" % [course, over])
 	_check(lift < 0.4 and not systems.vehicles.state(handle).derailed, "%s: bei zulässiger Fahrt höchstens %.2f m/s² quer, %.0f %% der Kippgrenze" % [course, lateral, lift * 100.0])
+	var knocks := systems.vehicles.state(handle).knocks
+	_check(knocks > 0 and knocks % profile.bogies.size() == 0, "%s: %d Weichenschläge, jedes Fahrwerk an jeder Weiche einmal" % [course, knocks])
+	_measured["%s/weichenschlaege" % course] = knocks
 	_check(sway[0] > 0.2 and sway[0] < 5.0 and sway[1] < 0.03, "%s: Aufbau wankt höchstens %.1f Grad und federt %.0f mm" % [course, sway[0], sway[1] * 1000.0])
 	_measured[String(course)] = {"dauer_s": i / 60.0, "quer_mps2": lateral, "kippgrenze_anteil": lift, "wanken_grad": sway[0], "federn_mm": sway[1] * 1000.0, "gelenkfehler_m": worst, "ausdrehwinkel_grad": swing, "gelenkwinkel_grad": bend, "halte": arrivals.map(func(c: Array) -> Array: return [c[1], c[2]])}
 	# Spielstand: Zwei Fahrten aus demselben Stand mit denselben Befehlen bleiben gleich.

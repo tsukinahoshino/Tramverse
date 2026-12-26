@@ -22,7 +22,8 @@ Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Sign
 | Karriere | Fünf Dienste, ab 60 Punkten ist der nächste offen. |
 | Historisch | Es gibt noch kein historisches Paket. Die Seite erklärt, was dafür belegt sein muss. |
 | Betriebshof | Abfahrtkontrolle am Fahrzeug. Die Liste ist eine Spielregel. |
-| Arbeitswagen | Noch nicht spielbar, weil Fahrzeug und Einsatz nicht belegt sind. |
+| Arbeitswagen | Zehn Arbeitstriebwagen, acht in Brandenburg und zwei in Potsdam. Wagen, Auftrag und Fahrweg wählen, Gerät einschalten und die Strecke im Tempobereich abfahren. Siehe unten. |
+| Abfahrtstafeln | Abfahrten offline für Brandenburg, Potsdam, Cottbus, Frankfurt (Oder) und Erfurt. |
 | Erkundung | Freie Kamera über der Stadt, Bahnen und Straßenverkehr laufen. |
 | Stadtpakete | Pakete laden, prüfen und entfernen. |
 
@@ -40,6 +41,7 @@ Der Fahrplan gilt vom 13. bis 31. Dezember 2026. Außerhalb davon nimmt die App 
 | Weiche | Weg auf der Tafel oben antippen, ab 150 m davor | Pfeile links, hoch, rechts |
 | Feststellbremse, Stromabnehmer, Licht, Blinker, Warnblinker, Wischer | Leiste unten | P, U, L, Komma, Punkt, H, I |
 | Blick | ziehen; zwei Finger zoomen | Maus ziehen, Mausrad |
+| Gerät am Arbeitswagen | Tafel links antippen | E |
 | Kamera, Pause | oben rechts | C, Esc |
 
 Bei Dämmerung, Nacht, Regen, Schnee oder Nebel ist das Fahrlicht beim Übernehmen schon an, außer in der Abfahrtkontrolle. Unter Pause lassen sich Wetter (außer in der Karriere), Weichenautomatik, Größe der Bedienflächen, Hebelseite, Grafik und Ton ändern.
@@ -57,7 +59,29 @@ Bei Dämmerung, Nacht, Regen, Schnee oder Nebel ist das Fahrlicht beim Übernehm
 | Hoch (Vorgabe Windows) | dazu Kontaktschatten (SSAO), Kantenglättung 4×, volle Auflösung, Spiegelung des Pults in der Frontscheibe |
 | Ultra | dazu indirektes Licht (SSIL, nur Forward+), FXAA, größere Sichtweiten |
 
-Der Mobile-Renderer, den Android nimmt, kann weder SSAO noch SSIL. Texturen für Asphalt, Kopfsteinpflaster, Gehweg, Beton, Schotter, Rasen, Klinker, Putz und Platte rechnet `tools/godot/make_textures.py` (Farbe, Normale, Rauheit, Verschattung). Es sind keine Fotos.
+Der Mobile-Renderer, den Android nimmt, kann weder SSAO noch SSIL. Asphalt, Kopfsteinpflaster, Beton, Schotter, Rasen, Putz, Rinde und Laub stammen aus Fotos von [ambientCG](https://ambientcg.com) (CC0) und werden mit `tools/godot/photo_textures.py` umgerechnet. Gehweg, Klinker und Platte rechnet `tools/godot/make_textures.py`. Keins der Fotos zeigt Brandenburg oder Potsdam, dafür gibt es nur das Luftbild.
+
+- **Gleis:** Schienen mit Kopf, Steg und Fuß, Borde und Schotterbett als durchgehende Profile, Schwellen und Schotter mit Relief.
+- **Boden:** Das Luftbild bekommt aus der Nähe Asphalt-, Rasen- und Ziegelstruktur nach seiner Farbe. Diese Zuordnung ist geschätzt.
+- **Grün:** Bäume und Sträucher aus Stamm und Blattkarten, die sich im Wind bewegen, Grasbüschel ab der Stufe Hoch. Art und Standort sind frei gesetzt.
+- **Licht:** Das Umgebungslicht folgt dem Himmel, Fassaden haben Verwitterung und Schatten in den Laibungen. Nachts bleibt der Fahrerraum dunkel.
+- **Verfolgerkamera:** Steht ein Haus im Weg, schwenkt sie zur freien Seite und rückt sonst näher heran.
+
+## Arbeitswagen
+
+| Wagen | Bauart | Aufträge im Spiel | Fährt im Paket |
+| --- | --- | --- | --- |
+| Brandenburg 154, 174, 306 | KT4D, KT4DMC, T57 | enteisen, räumen, Dienstfahrt | Brandenburg |
+| Cottbus 65, 92, 901 | KT4D, T57, T57 | enteisen, schleifen, schmieren, räumen, Dienstfahrt | Brandenburg, als Gast |
+| Frankfurt (Oder) 2, 501 | T57, T6A2M | räumen, schleifen, schmieren, Fahrleitung beobachten, enteisen | Brandenburg, als Gast |
+| Potsdam 303, 400 | Windhoff SPF60, Combino-Prototyp | schleifen, Fahrschule, Fahrleitung beobachten | Potsdam |
+
+- **Belegt:** Nummer, Bauart, Baujahr und Verwendung nach Wagenparklisten, dazu Hauptmaße der Bauart. Quellen stehen in `vehicles-src/atw-*/provenance.json`.
+- **Angenommen:** Aussehen, Zubehör wie Pflug und Schleifgerät, Türen, Kennlinien. Beim Windhoff SPF60 stammen Maße und Masse vom ähnlichen SF60 der BVG, beim Combino-Prototyp ist die Länge nicht belegt.
+- **Gäste:** Für Cottbus und Frankfurt (Oder) gibt es noch kein Gleisnetz im Spiel. Ihre Wagen passen zur Spurweite 1000 mm und fahren deshalb in Brandenburg. Menü und Fahrt sagen, dass sie dort nie fuhren. In stabilen Paketen verbietet Regel V7 Gäste.
+- **Spielregel:** Tempobereiche, Länge der Aufträge und Wirkung der Geräte. Betriebliche Vorgaben sind nicht belegt.
+
+Neu erzeugen: Modelle mit `vehicles-src/blender/build_tramverse_fleet.py` (`TRAMVERSE_NUR=ATW` baut nur diese), danach `python tools/work_vehicles.py <Exportordner>` und den Import beider Städte.
 
 ## Stadtpakete
 
@@ -114,6 +138,8 @@ Die App nennt die Platzhalter dauerhaft oben rechts, am Fahrzeug und unter „Hi
 
 **Federung.** Jeder Aufbau federt, nickt und wankt über seinen Fahrwerken (`ride.gd`). Im Bogen lehnt er sich nach außen, beim Bremsen taucht die Front ein, kleine Gleislagefehler regen ihn an. Auf dem Brandenburger Ring sind es bei zulässiger Fahrt höchstens 1,2 Grad und 11 mm. Die Kamera im Fahrerstand sitzt im Aufbau und bewegt sich mit.
 
+**Fahrgefühl.** An jeder Weiche bekommt der Aufbau einen Stoß je Fahrwerk, hörbar als Doppelschlag der Achsen. Der Kopf des Fahrers hängt an einer Feder: Er geht beim Anfahren zurück, beim Bremsen vor und schaut bis 9 Grad in den Bogen. Rollen, Motor, Getriebe, Quietschen in engen Bögen, Fahrtwind und Bremse sind eigene Töne aus `tools/godot/make_sounds.py`. Stärke und Klang sind gewählt, keine Aufnahme und keine Messung.
+
 **Entgleisen.** Aus Tempo, Krümmung und Überhöhung folgt die Querkraft je Fahrwerk. Hebt das innere Rad länger als 0,25 s ab, entgleist das Fahrzeug, rutscht mit Reibung 0,35 aus und die Fahrt ist zu Ende. Bei 1000 mm Spur und 25 m Radius liegt die Grenze bei rund 35 km/h. Auf dem Ring werden bei zulässiger Fahrt höchstens 17 % der Kippgrenze erreicht. Umkippen wird als Entgleisen dargestellt.
 
 **Zusammenstoß.** Trifft ein Fahrzeugende auf eine andere Bahn, tauschen beide Impuls aus, die getroffene Bahn wird angeschoben. Ab 7 m/s Aufprall entgleisen beide. Das Gleisende wirkt wie ein fester Prellbock. An Kreuzungen und beim Einfahren aus einem Weichenzweig gibt es noch keinen Aufprall, ebenso nicht mit Autos. Schwerpunkt, Federraten, Dämpfung, Stoßzahl und Grenzwerte sind Annahmen, kein Hersteller nennt sie.
@@ -155,6 +181,15 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | KI-Betrieb in Brandenburg, vier Zeitfenster von 1 bis 2 Stunden | dasselbe |
 | Fahrt von Hand mit einfachem Regler, Auswahl der freien Kurse, mit und ohne bediente Halte | höchstens 16 s Stillstand, das ist der Fahrgastwechsel |
 
+### Grafik, Fahrgefühl, Arbeitswagen, 26. Dezember 2026
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Vertrag 1.4.0 mit Gegenbeispielen, Paket-Manager, Fahrzeugmodelle, Import, Fahrplanwerkzeug, Fahrdynamik, GUT | alle Python-Tests bestanden |
+| `drive_tests.gd` mit allen zehn Arbeitswagen | 87.334 Prüfungen, kein Fehler. Gelenke und Radsätze sitzen auf 1 µm, Gefahrbremswege unter BOStrab Anlage 2 |
+| Weichenschläge auf beiden Ringen | je Fahrwerk und Weiche genau einer (18 und 24) |
+| `app_tests.gd` | Potsdam 100, Brandenburg 124, beiliegendes Paket nach Vertrag 1.2.0 88 Prüfungen, kein Fehler |
+
 Die Städte laufen im Test mit einer vereinfachten Karte und Darstellung. `test_app` scheitert im Projektordner weiter an einem Knotennamen der Abfahrtstafel, der Test sucht ihn in der Testkopie anders.
 
 **Nicht geprüft:** ein echtes Android-Gerät, ein echter Windows-PC, eine echte Grafikkarte, Exporte dieses Standes, Bildrate, Speicherbedarf und Wärme auf einem Gerät, Ton. Alle Bilder stammen von einem Software-Renderer.
@@ -187,6 +222,8 @@ GODOT=<godot> python -m pytest tests
 Bilder aufnehmen: `game/tests/app_bilder.gd`.
 
 ## Änderungen am Vertrag
+
+**1.4.0** (Arbeitswagen): Das Fahrzeugprofil kennt `work` mit Nummer, Heimatstadt, Verwendung und Aufgaben. Arbeitswagen fahren keinen Fahrgastkurs (F8) und brauchen die Spurweite des Netzes (V7). `take_control` nimmt ein Fahrzeug an, neu sind `TvRenderApi.set_work` und `TvVehicleState.knocks`. Ein Achsstand von 0 steht für einen einzelnen Radsatz. Pakete nach 1.3.0 bleiben lesbar.
 
 **1.3.0** (Signaltechnik): Eine Steuerung kann mit `crossing_ids` mehrere Übergänge schalten, dazu die Tabelle `controller_crossing`. Lichtsignale ohne Steuerung sind erlaubt, wenn sie dunkel stehen. Pakete nach 1.2.0 bleiben lesbar.
 

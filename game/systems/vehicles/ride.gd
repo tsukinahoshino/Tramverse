@@ -29,6 +29,10 @@ const OFF_S := 0.6
 ## Gleislagefehler: Wellenlänge und Höhe in m.
 const WAVES := [[3.1, 0.0006], [7.3, 0.0012], [12.7, 0.0018]]
 const JOLT_S := 0.12
+## Stoß beim Überfahren einer Weiche: senkrechte Geschwindigkeit je m/s Fahrt und Wanken in Grad/s je m/s, beides höchstens bis KNOCK_MPS.
+const KNOCK_HEAVE := 0.0022
+const KNOCK_ROLL := 0.055
+const KNOCK_MPS := 12.0
 
 var derailed := false
 ## Größte unausgeglichene Querbeschleunigung aller Fahrwerke, nach rechts positiv.
@@ -37,6 +41,8 @@ var lateral_mps2 := 0.0
 var unloading := 0.0
 ## Wie TvVehicleState.sway.
 var sway := PackedFloat64Array()
+## Zahl der Fahrwerke, die seit dem Einsetzen über ein Weichenherz gerollt sind.
+var knocks := 0
 
 var _pivot := PackedFloat64Array()
 var _ends := PackedFloat64Array()
@@ -50,6 +56,7 @@ var _roll_v := PackedFloat64Array()
 var _lifted := 0.0
 var _side := 1.0
 var _off := 0.0
+var _segment := PackedInt32Array()
 var _jolt := 0.0
 var _jolt_s := 0.0
 
@@ -80,8 +87,9 @@ func hit(change: float, impact: float) -> void:
 		derailed = true
 
 
-## at: Segment und Meter je Fahrwerk. curvature: Krümmung in Blickrichtung je Fahrwerk, links positiv. lean_deg: Querneigung des Gleises.
-func step(speed: float, acceleration: float, at: PackedFloat64Array, curvature: PackedFloat64Array, lean_deg: PackedFloat64Array, delta: float) -> void:
+## switches: Segmentpaar (kleinerer Index zuerst) -> 1 bei Fahrt über eine Weiche. at: Segment und Meter je Fahrwerk. curvature: Krümmung in Blickrichtung je Fahrwerk, links positiv. lean_deg: Querneigung des Gleises.
+func step(speed: float, acceleration: float, at: PackedFloat64Array, curvature: PackedFloat64Array, lean_deg: PackedFloat64Array, delta: float, switches := {}) -> void:
+	_knock(at, absf(speed), switches)
 	if _jolt_s > 0.0:
 		_jolt_s -= delta
 		acceleration += _jolt
@@ -109,6 +117,21 @@ func step(speed: float, acceleration: float, at: PackedFloat64Array, curvature: 
 	if derailed:
 		_off = move_toward(_off, 1.0, delta / OFF_S)
 	_write()
+
+
+## Ein Fahrwerk, das an einer Weiche das Segment wechselt, bekommt einen Schlag von unten und einen zur Seite.
+func _knock(at: PackedFloat64Array, speed: float, switches: Dictionary) -> void:
+	var known := _segment.size() == _pivot.size()
+	_segment.resize(_pivot.size())
+	for i in _pivot.size():
+		var now := int(at[i * 2])
+		var before := _segment[i]
+		_segment[i] = now
+		if known and now != before and speed > 0.3 and switches.has(Vector2i(mini(now, before), maxi(now, before))):
+			knocks += 1
+			var hard := minf(speed, KNOCK_MPS)
+			_heave_v[i] += KNOCK_HEAVE * hard
+			_roll_v[i] += KNOCK_ROLL * hard * (1.0 if knocks % 2 == 0 else -1.0)
 
 
 static func _unevenness(segment: float, at_m: float) -> float:

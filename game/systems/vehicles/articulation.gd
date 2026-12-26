@@ -11,6 +11,7 @@ extends RefCounted
 
 const ITERATIONS := 12
 const TOLERANCE_M := 1e-9
+const SINGLE_AXLE_M := 0.25
 
 ## Je Kasten: Länge und Stelle seines Anfangs ab Fahrzeugspitze.
 var _length := PackedFloat64Array()
@@ -45,7 +46,8 @@ func _init(profile: Dictionary, track: TvTrackApi) -> void:
 	for bogie: Dictionary in profile.bogies:
 		var i := _pivot.size()
 		_pivot.append(bogie.offset_m.value)
-		_reach.append(bogie.wheelbase_m.value / 2.0)
+		# Ein einzelner Radsatz hat keinen Achsstand. Seine Richtung gibt ein kurzes Stück Gleis vor.
+		_reach.append(maxf(bogie.wheelbase_m.value / 2.0, SINGLE_AXLE_M))
 		_behind.append(bogie.offset_m.value)
 		_axles.append(PackedFloat64Array())
 		var body: int = number[bogie.body_id]
@@ -164,7 +166,7 @@ func _slide(path: RefCounted, front_m: float, i: int, fixed: PackedFloat64Array,
 func _place(path: RefCounted, i: int, way_m: float) -> void:
 	var half := _reach[i]
 	var a := PackedFloat64Array()
-	for k in 2:
+	for k in 3:   # reicht auch für den langen Achsstand zweiachsiger Wagen
 		path.locate(way_m + half, _query, 0)
 		path.locate(way_m - half, _query, 2)
 		a = _track.sample(_query)

@@ -45,9 +45,10 @@ func setup(world: Node3D, origin_east_m: float, origin_north_m: float) -> void:
 	sky.radiance_size = Sky.RADIANCE_SIZE_64
 	_environment.background_mode = Environment.BG_SKY
 	_environment.sky = sky
-	_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	_environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	_environment.ambient_light_sky_contribution = 0.3
 	_environment.tonemap_mode = Environment.TONE_MAPPER_ACES
-	_environment.tonemap_white = 4.0
+	_environment.tonemap_white = 6.0
 	_environment.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
 	_environment.glow_intensity = 0.5
 	_environment.glow_bloom = 0.0
@@ -76,12 +77,12 @@ func update(date: String, second: float, weather: StringName, force := false) ->
 	var sun := TvSun.position(date, second, _lat, _lon)
 	sun_elevation = sun.x
 	var day := smoothstep(-3.0, 9.0, sun.x)
-	var dusk := (1.0 - smoothstep(3.0, 14.0, sun.x)) * smoothstep(-8.0, -1.0, sun.x)
+	var dusk := (1.0 - smoothstep(1.0, 9.0, sun.x)) * smoothstep(-8.0, -1.0, sun.x)
 	night = 1.0 - smoothstep(-5.0, 2.5, sun.x)
 	var to_sun := _direction(sun.y, sun.x)
 
 	# Sonne am Tag, Mond in der Nacht; dazwischen ist es kurz ohne gerichtetes Licht.
-	var sun_energy: float = 1.45 * smoothstep(-1.0, 12.0, sun.x) * look[1]
+	var sun_energy: float = 2.1 * smoothstep(-1.0, 11.0, sun.x) * look[1]
 	var moon := smoothstep(-4.0, -8.0, sun.x) * (1.0 - grey * 0.75)
 	if moon > 0.0:
 		_point(_direction(MOON_AZIMUTH, MOON_ELEVATION))
@@ -89,7 +90,7 @@ func update(date: String, second: float, weather: StringName, force := false) ->
 		_sun.light_energy = 0.14 * moon
 	else:
 		_point(to_sun)
-		_sun.light_color = Color(1.0, 0.56, 0.30).lerp(Color(1.0, 0.95, 0.87), smoothstep(0.0, 22.0, sun.x))
+		_sun.light_color = Color(1.0, 0.56, 0.30).lerp(Color(1.0, 0.95, 0.88), smoothstep(-2.0, 13.0, sun.x))
 		_sun.light_energy = sun_energy
 	_shadows()
 
@@ -113,15 +114,15 @@ func update(date: String, second: float, weather: StringName, force := false) ->
 	_sky.set_shader_parameter("stars", night * (1.0 - look[0]) * (1.0 - grey))
 	_sky.set_shader_parameter("drift", fmod(second / 900.0, 100.0))
 
-	var ambient := Color(0.23, 0.27, 0.38).lerp(Color(0.80, 0.82, 0.88), day).lerp(Color(0.72, 0.62, 0.66), dusk * 0.6)
+	var ambient := Color(0.23, 0.27, 0.38).lerp(Color(0.86, 0.85, 0.85), day).lerp(Color(0.72, 0.62, 0.66), dusk * 0.6)
 	_environment.ambient_light_color = ambient.lerp(Color(0.78, 0.80, 0.84) * lerpf(0.25, 1.0, day), grey)
-	_environment.ambient_light_energy = lerpf(0.85, 0.84, day) * look[2]
+	_environment.ambient_light_energy = lerpf(0.85, 0.62, day) * lerpf(1.0, 1.45, grey * day) * look[2]
 	_environment.fog_light_color = horizon
 	_environment.fog_light_energy = 1.0
 	_environment.fog_density = look[4]
 	_environment.fog_aerial_perspective = 0.0 if grey > 0.5 else 0.25
 	_environment.fog_sky_affect = 0.95 if weather == &"fog" else (0.35 if grey > 0.6 else 0.0)
-	_environment.tonemap_exposure = lerpf(1.45, 1.12, day)
+	_environment.tonemap_exposure = lerpf(1.45, 1.0, day)
 
 	RenderingServer.global_shader_parameter_set(&"tv_night", night)
 	RenderingServer.global_shader_parameter_set(&"tv_wetness", look[5])

@@ -10,6 +10,9 @@ const CITIES := {
 	"potsdam-current": ["frei/pt-runde", 24, "2027-01-04", "96"],
 }
 
+## Arbeitswagen je Stadtpaket, Gäste eingeschlossen.
+const WORKS := {"brandenburg-havel-current": 8, "potsdam-current": 2}
+
 var _checks := 0
 var _failures := 0
 var _app: Node3D
@@ -107,7 +110,7 @@ func _run() -> void:
 
 	# Jede Seite öffnet sich, mit Zurück oder Start.
 	for page: Array in [["show_free", "Losfahren"], ["show_timetable", "Dienst beginnen"], ["show_career", "Einweisung"], ["show_historic", "historisches Paket"],
-			["show_depot", "Kontrolle beginnen"], ["show_works", "keine belegten Daten"], ["show_explore", "Erkunden"], ["show_packages", "Paketverzeichnis"],
+			["show_depot", "Kontrolle beginnen"], ["show_explore", "Erkunden"], ["show_packages", "Paketverzeichnis"],
 			["_show_settings", "Ultra"], ["_show_info", "OpenStreetMap"], ["show_start", "Erkundung"]]:
 		_app.menu.call(page[0])
 		await process_frame
@@ -169,10 +172,10 @@ func _run() -> void:
 	_app.menu._show_board()
 	await process_frame
 	var board: Variant = _app.menu._center.find_child("DepartureBoard", true, false)
-	for index in 4:
+	for index in 5:
 		board._load_city(index)
 		board._start = Time.get_unix_time_from_datetime_string("2026-12-28T08:00:00")
-		board._filter("Hauptbahnhof" if index == 0 or index == 3 else "Hbf")
+		board._filter("Hauptbahnhof" if index == 0 or index == 4 else "Hbf")
 		_check(board._rows.size() > 8, "Offline-Abfahrten für Stadt %d" % index)
 		board._turn(1)
 		_check(board._page == 1, "Nächste Abfahrten")
@@ -196,6 +199,7 @@ func _run() -> void:
 
 	await _timetable()
 	await _career_depot_explore()
+	await _works()
 	await _lights()
 	await _derail()
 	_app.queue_free()
@@ -205,6 +209,45 @@ func _run() -> void:
 	saved.save_file()
 	print("%d Prüfungen, %d Fehler" % [_checks, _failures])
 	quit(1 if _failures else 0)
+
+
+## Jeder Arbeitswagen des Pakets fährt los. Mit einem davon ein ganzer Auftrag bis zum Bericht.
+func _works() -> void:
+	_app.settings.traffic = false
+	var cars: Array = _app.menu.facts.works
+	_app.menu.show_works()
+	await process_frame
+	# Pakete vor Vertrag 1.4.0 kennen keine Arbeitswagen.
+	if int(_app._city.rows("PRAGMA user_version")[0].user_version) < 10400:
+		_check(cars.is_empty() and _texts(_app.menu).contains("keinen Arbeitswagen"), "Ein älteres Paket sagt, dass es keinen Arbeitswagen hat")
+		return
+	_check(_texts(_app.menu).contains("eine Spielregel") and _texts(_app.menu).contains("Losfahren"), "Die Seite nennt Wagen und Auftrag")
+	_check(cars.size() == WORKS[_city], "%d Arbeitswagen im Paket" % WORKS[_city])
+	for car: Dictionary in cars:
+		_check(await _start(_app.menu.work_session(car, car.tasks[0], _want[0])), "%s lässt sich übernehmen" % car.name)
+		_check(_state().vehicle_id == StringName(car.id) and _app.hud.work != null and (_app.hud.guest != "") == car.guest, "%s steht im Gleis, ein Gast ist gekennzeichnet" % car.name)
+		var from: float = _state().travelled_m
+		_app._cab.command_changed.emit(_go(1.0))
+		_check(await _wait(func() -> bool: return _state().travelled_m > from + 3.0, 15.0), "%s fährt an" % car.name)
+		_check(not _state().derailed, "%s bleibt im Gleis" % car.name)
+	var order: TvWorkOrder = _app._order
+	_check(not order.working(_state()) and order.covered_m() == 0.0, "Ohne eingeschaltetes Gerät zählt nichts")
+	_app.toggle_tool()
+	order.target_m = 40.0
+	_check(await _wait(func() -> bool:
+		var kmh := absf(_state().speed_mps) * 3.6
+		_app._cab.command_changed.emit(_go(1.0 if kmh < order.low_kmh + 3.0 else 0.0))
+		return order.finished(), 40.0), "Der Auftrag wird im Tempobereich fertig")
+	_app._cab.command_changed.emit(_go(-1.0))
+	_check(await _wait(func() -> bool: return paused and _texts(_app.menu).contains("Auftrag erledigt"), 15.0), "Nach dem Anhalten kommt der Bericht")
+	_app._to_start()
+	await process_frame
+
+
+func _go(lever: float) -> TvDriveCommand:
+	var command := TvDriveCommand.new()
+	command.apply(&"drive-brake", lever)
+	return command
 
 
 ## Fahrlicht beim Übernehmen: nachts schon an, in der Abfahrtkontrolle nicht.

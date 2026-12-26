@@ -1,8 +1,8 @@
 extends VBoxContainer
 ## Offline-Sollzeiten. Die freie Fahrt verwendet weiterhin nur geprüfte Gleiswege.
 
-const CITIES := ["Brandenburg an der Havel", "Potsdam", "Frankfurt (Oder)", "Erfurt"]
-const IDS := ["brandenburg-havel", "potsdam", "frankfurt-oder", "erfurt"]
+const CITIES := ["Brandenburg an der Havel", "Potsdam", "Cottbus", "Frankfurt (Oder)", "Erfurt"]
+const IDS := ["brandenburg-havel", "potsdam", "cottbus", "frankfurt-oder", "erfurt"]
 const DAY := 86400
 const PAGE := 8
 

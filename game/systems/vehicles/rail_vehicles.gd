@@ -33,6 +33,8 @@ var _rail := &"dry"
 var _nominal_v := 0.0
 var _query := PackedFloat64Array()
 var _spot := PackedFloat64Array([0.0, 0.0])
+## Segmentpaare, zwischen denen eine Weiche liegt, kleinerer Index zuerst.
+var _switches := {}
 
 ## Stoßzahl eines Aufpralls. Unter SOFT_MPS federn die Fahrzeuge nicht zurück. Annahmen.
 const RESTITUTION := 0.1
@@ -45,6 +47,8 @@ func setup(city: TvCityPackage, track: TvTrackApi, signals: TvSignalApi) -> Erro
 	_signals = signals
 	for row in city.rows("SELECT nominal_voltage_v FROM feeding_section WHERE nominal_voltage_v IS NOT NULL ORDER BY id LIMIT 1"):
 		_nominal_v = row.nominal_voltage_v
+	for row in city.rows("SELECT a.idx AS a, b.idx AS b FROM switch s JOIN segment a ON s.node_id IN (a.from_node, a.to_node) JOIN segment b ON s.node_id IN (b.from_node, b.to_node) WHERE a.idx < b.idx"):
+		_switches[Vector2i(row.a, row.b)] = 1
 	return OK
 
 
@@ -124,7 +128,7 @@ func _move(car: Car, delta: float) -> void:
 		bend.append(absf(here[i * TvTrackApi.SAMPLE_STRIDE + 5]))
 	var wanted := car.front_m + car.dynamics.step(car.command, grade, bend, delta)
 	if car.tier == 0:
-		car.ride.step(car.dynamics.speed, car.dynamics.acceleration, _query, turn, car.joints.leans(), delta)
+		car.ride.step(car.dynamics.speed, car.dynamics.acceleration, _query, turn, car.joints.leans(), delta, _switches)
 		car.dynamics.derailed = car.ride.derailed
 	var sides := _signals.switch_sides()
 	var free := car.path.reach_front(wanted, sides) if wanted >= car.front_m else car.path.reach_rear(wanted - car.length_m, sides)
@@ -197,6 +201,7 @@ func _settle(car: Car) -> void:
 	state.occupied = car.path.spans(car.front_m - car.length_m, car.front_m)
 	state.sway = car.ride.sway
 	state.lateral_mps2 = car.ride.lateral_mps2
+	state.knocks = car.ride.knocks
 	state.unloading = car.ride.unloading
 	state.derailed = car.ride.derailed
 	state.speed_mps = d.speed

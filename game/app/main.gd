@@ -20,6 +20,8 @@ var session := {}
 var _city: TvCityPackage
 var _world: Node3D
 var _cab: TvCab
+## Auftrag im Modus „Arbeitswagen“, sonst null.
+var _order: TvWorkOrder
 ## Breite und Länge des Pakets, für den Sonnenstand.
 var _place := Vector2.ZERO
 var _previous: TvSnapshot
@@ -79,7 +81,21 @@ func _facts() -> Dictionary:
 		"assumed_buildings": first.call("SELECT count(*) AS value FROM building b JOIN meta m ON m.id = b.meta_id WHERE m.evidence = 'assumed'") > 0,
 		"unconfirmed_signals": first.call("SELECT count(*) AS value FROM signal WHERE position_claim = 'unconfirmed'"),
 		"signals": first.call("SELECT count(*) AS value FROM signal"),
+		"works": _works(),
 	}
+
+
+## Arbeitswagen des Pakets, eigene vor Gästen aus anderen Städten.
+func _works() -> Array:
+	var city: String = JSON.parse_string(_city.rows("SELECT value FROM package WHERE key = 'city'")[0].value).name
+	var out := []
+	for id in _city.vehicle_ids():
+		var profile := _city.vehicle(StringName(id))
+		if profile.has("work"):
+			out.append({"id": id, "name": profile.type_name.trim_suffix(" (Platzhalter)"), "home": profile.work.home, "guest": profile.work.home != city,
+				"designation": profile.work.designation, "tasks": profile.work.tasks.map(func(task: String) -> StringName: return StringName(task)), "from": profile.build_years.from if profile.build_years else ""})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return [int(a.guest), a.home, a.name] < [int(b.guest), b.home, b.name])
+	return out
 
 
 func _licenses(attribution: Array) -> String:
@@ -87,7 +103,7 @@ func _licenses(attribution: Array) -> String:
 	for line: String in attribution:
 		out += "• %s\n" % line
 	out += "\nDas Stadtpaket enthält eine aus OpenStreetMap abgeleitete Datenbank (Gleisgraph). Sie steht unter der ODbL 1.0 und liegt dem Quellpaket bei.\n"
-	out += "\nProgramm\n• Godot Engine\n%s\n• SQLite, gemeinfrei\n" % Engine.get_license_text()
+	out += "\nProgramm\n• Godot Engine\n%s\n• SQLite, gemeinfrei\n• Fotos für Oberflächen und Laub: ambientCG.com, CC0\n" % Engine.get_license_text()
 	return out
 
 
@@ -174,7 +190,7 @@ func start(next: Dictionary) -> void:
 		if session.has("trip") and not systems.timetable.select(StringName(session.course), session.trip):
 			menu.show_error("Diese Fahrt fährt an dem Tag nicht.")
 			return
-		handle = simulation.take_control(StringName(session.course))
+		handle = simulation.take_control(StringName(session.course), StringName(session.get("vehicle", "")))
 		if handle < 0:
 			menu.show_error("Dieser Fahrweg lässt sich nicht beginnen.")
 			return
@@ -209,16 +225,38 @@ func start(next: Dictionary) -> void:
 	add_child(hud)
 	hud.pause_pressed.connect(pause)
 	hud.view_pressed.connect(next_view)
+	hud.tool_pressed.connect(toggle_tool)
 	hud.checked.connect(func() -> void: hud.toast("Abfahrtkontrolle abgeschlossen. Der Wagen ist einsatzbereit.", 6.0))
 	simulation.message.connect(_on_message)
 	_apply_settings()
 	hud.set_mode(session.mode)
+	_order = TvWorkOrder.new(StringName(session.task)) if session.has("task") else null
+	if _order:
+		hud.set_work(_order)
+		hud.guest = session.get("guest", "")
 	menu.visible = false
 	driving = true
 	set_physics_process(true)
 	set_process(true)
 	if not exploring:
-		hud.toast("Hebel nach oben: fahren. Nach unten: bremsen. Ziehen dreht den Blick.", 6.0)
+		hud.toast("Hebel nach oben: fahren. Nach unten: bremsen. Ziehen dreht den Blick." if _order == null else "%s Gerät mit Taste E oder Tipp auf die Tafel." % TvWorkOrder.TASKS[_order.task][5], 6.0)
+
+
+## Schaltet das Gerät des Arbeitswagens.
+func toggle_tool() -> void:
+	if _order and driving:
+		_order.active = not _order.active
+		hud.toast("%s %s" % [_order.tool_name, "ein" if _order.active else "aus"], 1.6)
+
+
+## Auftrag mitschreiben. Ist er fertig und der Wagen steht, folgt der Bericht.
+func _work() -> void:
+	var state := _current.vehicles[_current.player]
+	if _order.step(state):
+		hud.toast("%s: Auftrag erledigt. Anhalten beendet ihn." % _order.title, 5.0)
+	systems.rendering.set_work(_order.task if _order.working(state) else &"")
+	if _order.finished() and absf(state.speed_mps) < 0.05:
+		_finish_trip(systems.simulation.trip_report())
 
 
 ## Freie Kamera schräg über der ersten Haltestelle.
@@ -231,6 +269,9 @@ func _place_camera() -> void:
 
 
 func _on_message(kind: StringName, data: Dictionary) -> void:
+	# Ein Arbeitswagen bedient keine Haltestellen.
+	if _order and (kind == &"stop_missed" or kind == &"stop_arrival" or data.get("code", &"") in [&"missed", &"early", &"doors"]):
+		return
 	if kind == &"trip_end":
 		_finish_trip(data.report)
 	elif kind == &"derailed":
@@ -248,6 +289,9 @@ func _finish_trip(report: Dictionary) -> void:
 		_save_scores()
 	var more: bool = session.mode != &"career" and systems.timetable.duty(StringName(session.course), floori(_current.service_second)) != null
 	get_tree().paused = true
+	if _order:
+		menu.show_work_report(_order.report(), report, more and not _order.finished())
+		return
 	menu.show_report(report, more, session.mode)
 
 
@@ -310,6 +354,8 @@ func _physics_process(_delta: float) -> void:
 	if _current.player >= 0:
 		var player := _current.vehicles[_current.player]
 		systems.map.set_focus(player.front, player.speed_mps)
+		if _order:
+			_work()
 	elif _current.tick % 15 == 0:
 		var at := systems.rendering.camera_point()
 		systems.simulation.set_focus(at.x, at.y)
@@ -365,5 +411,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo:
 		if event.physical_keycode == KEY_C:
 			next_view()
+		elif event.physical_keycode == KEY_E:
+			toggle_tool()
 		elif event.physical_keycode == KEY_ESCAPE:
 			pause()

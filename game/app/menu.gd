@@ -46,6 +46,8 @@ var _center := MarginContainer.new()
 var _paused := false
 var _inner := false
 var _free_course := 0
+var _work_car := 0
+var _work_task := &""
 var _tt_day := ""
 var _tt_line := ""
 var _tt_way := ""
@@ -145,12 +147,17 @@ func show_start() -> void:
 			button.custom_minimum_size = Vector2(0, 66)
 			made.add_child(button)
 		return made
-	var first: VBoxContainer = modes.call([["Freie Fahrt", "Ohne Zeiten, wann und wie du willst", show_free, true], ["Abfahrtstafeln", "Vier Städte offline", _show_board], ["Fahrplan", "Linie und Kurs nach Zeit", show_timetable],
+	var first: VBoxContainer = modes.call([["Freie Fahrt", "Ohne Zeiten, wann und wie du willst", show_free, true], ["Abfahrtstafeln", "Fünf Städte offline", _show_board], ["Fahrplan", "Linie und Kurs nach Zeit", show_timetable],
 		["Karriere", "Dienste mit Punkten", show_career], ["Historisch", "Frühere Netze", show_historic]])
-	var second: VBoxContainer = modes.call([["Betriebshof", "Abfahrtkontrolle am Fahrzeug", show_depot], ["Arbeitswagen", "Noch nicht spielbar", show_works],
+	var second: VBoxContainer = modes.call([["Betriebshof", "Abfahrtkontrolle am Fahrzeug", show_depot], ["Arbeitswagen", _works_hint(), show_works],
 		["Erkundung", "Freie Kamera über der Stadt", show_explore], ["Stadtpakete", "Laden, prüfen, entfernen", show_packages]])
 	var third := _column([TvLook.button("Einstellungen", _show_settings), TvLook.button("Hinweise und Lizenzen", _show_info), _note(_notice())])
 	_page("Tramverse", package.get("title", ""), [first, second, third])
+
+
+func _works_hint() -> String:
+	var count: int = facts.get("works", []).size()
+	return "%d Wagen: schleifen, räumen, enteisen" % count if count > 0 else "In diesem Paket keine"
 
 
 ## „Linie 6“ oder „Linien 91, 92 und 96“, leer ohne Fahrplan.
@@ -273,15 +280,9 @@ func show_free() -> void:
 	var group := ButtonGroup.new()
 	_free_course = clampi(_free_course, 0, maxi(courses.size() - 1, 0))
 	timetable.open_day(day)
-	var seen := {}
-	for i in courses.size():
-		var trip := timetable.trip(StringName(courses[i]))
-		# Mehrere Linien können denselben Weg zum selben Ziel haben.
-		var way := "%s>%s" % [trip.platform_ids, trip.destination] if trip else courses[i]
-		if seen.has(way):
-			continue
-		seen[way] = true
-		var made := TvLook.button("%s › %s" % [trip.names[0], trip.destination] if trip and trip.names.size() > 1 else timetable.course_title(courses[i]), func() -> void: _free_course = i)
+	for entry in _ways():
+		var i: int = entry[0]
+		var made := TvLook.button(entry[1], func() -> void: _free_course = i)
 		made.toggle_mode = true
 		made.button_group = group
 		made.button_pressed = i == _free_course
@@ -513,9 +514,88 @@ func show_depot() -> void:
 
 
 func show_works() -> void:
-	_mode_page("Arbeitswagen", "Noch nicht spielbar",
-		[[TvLook.label("Für Schienenschleif-, Turm- und Schneefahrzeuge in %s liegen keine belegten Daten vor." % facts.get("city", "dieser Stadt"), 19),
-			_note("Ein erfundener Arbeitswagen würde als Original erscheinen. Er kommt erst, wenn Fahrzeug und Einsatz belegt sind oder ein eigenes, als erfunden gekennzeichnetes Testpaket ihn enthält.")]])
+	var works: Array = facts.get("works", [])
+	if works.is_empty():
+		_mode_page("Arbeitswagen", "", [[TvLook.label("Dieses Stadtpaket enthält keinen Arbeitswagen.", 19)]])
+		return
+	_work_car = clampi(_work_car, 0, works.size() - 1)
+	var car: Dictionary = works[_work_car]
+	var tasks: Array = car.tasks
+	if not tasks.has(_work_task):
+		_work_task = tasks[0]
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var group := ButtonGroup.new()
+	var pressed: Button = null
+	for i in works.size():
+		var made := TvLook.button("%s\n%s" % [works[i].name, ("Gast aus " if works[i].guest else "") + works[i].home], func() -> void:
+			_work_car = i
+			show_works())
+		made.toggle_mode = true
+		made.button_group = group
+		made.button_pressed = i == _work_car
+		made.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		made.add_theme_font_size_override("font_size", 17)
+		made.custom_minimum_size = Vector2(0, 58)
+		if i == _work_car:
+			pressed = made
+		list.add_child(made)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	var cars := _column([_heading("Wagen"), scroll])
+	cars.set_meta(OWN_SCROLL, true)
+
+	var ways := _ways()
+	var way := OptionButton.new()
+	for entry: Array in ways:
+		way.add_item(entry[1])
+		if entry[0] == _free_course:
+			way.selected = way.item_count - 1
+	if way.selected < 0:
+		way.selected = 0
+	way.custom_minimum_size = Vector2(0, 48)
+	way.clip_text = true
+	way.item_selected.connect(func(i: int) -> void: _free_course = ways[i][0])
+	var row: Array = TvWorkOrder.TASKS[_work_task]
+	var job := [_heading("Auftrag"),
+		TvLook.choice(tasks.map(func(t: StringName) -> String: return TvWorkOrder.TASKS[t][0]), tasks.find(_work_task), func(i: int) -> void:
+			_work_task = tasks[i]
+			show_works(), 1 if tasks.size() > 2 else 0),
+		TvLook.label("%d m mit %d bis %d km/h. %s" % [roundi(row[4]), roundi(row[2]), roundi(row[3]), row[5]], 17), _heading("Fahrweg"), way,
+		TvLook.button("Losfahren", func() -> void: start_pressed.emit(work_session(car, _work_task, timetable.free_courses()[ways[way.selected][0]])), true)]
+	var info := [TvLook.label("%s%s. %s." % [car.name, ", Baujahr " + str(car.from) if car.from else "", car.designation], 18)]
+	if car.guest:
+		info.append(TvLook.label("Dieser Wagen gehört nach %s und fuhr hier nie. Er ist als Gast dabei, weil es für seine Stadt noch kein Gleisnetz im Spiel gibt." % car.home, 17, TvLook.SOFT))
+	info.append(_note("Wagen, Nummer und Verwendung sind belegt. Aussehen, Geräte und Kennlinien sind Platzhalter, Aufträge und Tempobereiche eine Spielregel."))
+	_mode_page("Arbeitswagen", "", [cars, _column(job), _column(info + (_conditions(true, false, true, _work_task != &"snow_clearing")))])
+	if pressed:
+		_reveal(scroll, pressed)
+
+
+## Fahrwege der freien Fahrt ohne Doppelte, als [Nummer in free_courses(), Beschriftung].
+func _ways() -> Array:
+	var courses := timetable.free_courses()
+	timetable.open_day(day)
+	var seen := {}
+	var out := []
+	for i in courses.size():
+		var trip := timetable.trip(StringName(courses[i]))
+		# Mehrere Linien können denselben Weg zum selben Ziel haben.
+		var way := "%s>%s" % [trip.platform_ids, trip.destination] if trip else courses[i]
+		if not seen.has(way):
+			seen[way] = true
+			out.append([i, "%s › %s" % [trip.names[0], trip.destination] if trip and trip.names.size() > 1 else timetable.course_title(courses[i])])
+	return out
+
+
+func work_session(car: Dictionary, task: StringName, course: String) -> Dictionary:
+	var session := free_session(course, &"works")
+	session.merge({"vehicle": car.id, "task": task, "guest": car.home if car.guest else "", "passengers": 0}, true)
+	if task == &"snow_clearing":
+		session.weather = &"snow"
+	return session
 
 
 func show_explore() -> void:
@@ -602,6 +682,23 @@ func show_report(report: Dictionary, can_continue: bool, mode: StringName, derai
 	_page("Fahrzeug entgleist" if derailed else "Fahrtabschluss – Linie %s › %s" % [report.line, report.destination], "", [_column(result), _column(buttons)])
 
 
+## Abschluss eines Arbeitsauftrags. work aus TvWorkOrder.report(), report aus der Simulation.
+func show_work_report(work: Dictionary, report: Dictionary, can_continue: bool) -> void:
+	_paused = true
+	_shade.color.a = 0.75
+	var broken: int = report.get("violations", []).filter(func(code: StringName) -> bool: return code != &"missed").size()
+	var result: Array = [TvLook.label("Auftrag erledigt" if work.finished else "Auftrag nicht fertig", 34),
+		TvLook.label("%d von %d m bearbeitet" % [roundi(work.covered_m), roundi(work.target_m)], 19),
+		TvLook.label("%s wegen zu hohem Tempo unterbrochen: %d-mal" % [work.tool, work.lifted], 19), TvLook.label("Verstöße: %d" % broken, 19),
+		_note("Aufträge und Tempobereiche sind eine Spielregel, keine Dienstvorschrift.")]
+	var buttons: Array = []
+	if can_continue:
+		buttons.append(TvLook.button("Weiterarbeiten", func() -> void: resume_pressed.emit(), true))
+	buttons.append(TvLook.button("Auftrag wiederholen", func() -> void: restart_pressed.emit(), not can_continue))
+	buttons.append(TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()))
+	_page(work.title, "", [_column(result), _column(buttons)])
+
+
 func _back() -> void:
 	if _paused:
 		show_pause()
@@ -615,7 +712,7 @@ func _show_settings() -> void:
 
 
 func _show_info() -> void:
-	var keys := "Tastatur: W/S Fahrhebel, Rücktaste Gefahrbremse, Leertaste Klingel, X Sand, T/G Türen, R/F Fahrtrichtung, P Feststellbremse, Pfeile Weiche, C Kamera, Esc Pause. Blick: ziehen, zoomen mit zwei Fingern oder Mausrad."
+	var keys := "Tastatur: W/S Fahrhebel, Rücktaste Gefahrbremse, Leertaste Klingel, X Sand, T/G Türen, R/F Fahrtrichtung, P Feststellbremse, Pfeile Weiche, C Kamera, E Gerät am Arbeitswagen, Esc Pause. Blick: ziehen, zoomen mit zwei Fingern oder Mausrad."
 	_page("Hinweise und Lizenzen", "", [_column([TvLook.label(_notice(), 18), TvLook.label(keys, 18, TvLook.SOFT), TvLook.button("Zurück", _back, true)]), _column([TvLook.label(licenses, 16, TvLook.SOFT)])])
 	_inner = true
 

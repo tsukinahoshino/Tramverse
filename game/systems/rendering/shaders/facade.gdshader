@@ -71,15 +71,18 @@ void fragment() {
 	vec3 albedo;
 	vec4 relief;
 	if (style < 0.5) {
-		albedo = texture(putz_farbe, wall_uv / 2.0).rgb * tint * 1.2;
+		albedo = texture(putz_farbe, wall_uv / 2.0).rgb * tint * 1.02;
 		relief = texture(putz_relief, wall_uv / 2.0);
 	} else if (style < 1.5) {
 		albedo = texture(klinker_farbe, wall_uv / 1.5).rgb * mix(vec3(1.0), tint / vec3(0.305, 0.0844, 0.0513), 0.6);
 		relief = texture(klinker_relief, wall_uv / 1.5);
 	} else {
-		albedo = texture(platte_farbe, wall_uv / 3.0).rgb * tint * 2.1;
+		albedo = texture(platte_farbe, wall_uv / 3.0).rgb * tint * 1.65;
 		relief = texture(platte_relief, wall_uv / 3.0);
 	}
+	// Verwitterung: große Flecken, Laufspuren von oben, Schmutz und Sockel am Boden
+	float stain = tv_noise(wall_uv * vec2(0.35, 0.22)) * 0.6 + tv_noise(wall_uv * vec2(2.6, 0.18)) * 0.4;
+	albedo *= mix(vec3(0.74, 0.72, 0.68), vec3(1.06), smoothstep(0.15, 0.8, stain));
 	float rough = relief.b;
 	vec2 slope = relief.rg * 2.0 - 1.0;
 	float spec = 0.15;
@@ -100,6 +103,10 @@ void fragment() {
 		mullion = max(mullion, 1.0 - smoothstep(0.008, 0.008 + soft.y, abs(cell.y - mix(opening_low.y, opening_high.y, 0.66))));
 	}
 	glass *= 1.0 - mullion * (1.0 - far_away);
+	// Laibung: Das Fenster sitzt zurück, oben und an einer Seite liegt Schatten.
+	vec2 inset = (opening_high - cell) / vec2(0.055, 0.075);
+	float reveal = window * (1.0 - far_away) * (1.0 - smoothstep(0.35, 1.0, min(inset.y, min(inset.x, (cell.x - opening_low.x) / 0.03))));
+	float under = tv_rect(cell, vec2(opening_low.x - 0.02, opening_low.y - 0.13), vec2(opening_high.x + 0.02, opening_low.y - 0.04), soft * 3.0) * (1.0 - far_away);
 	float sill = tv_rect(cell, vec2(opening_low.x - 0.03, opening_low.y - 0.045), vec2(opening_high.x + 0.03, opening_low.y), soft);
 	float lintel = style > 0.5 && style < 1.5 ? tv_rect(cell, vec2(opening_low.x - 0.02, opening_high.y), vec2(opening_high.x + 0.02, opening_high.y + 0.07), soft) : 0.0;
 	float seam = style > 1.5 ? (1.0 - tv_rect(cell, vec2(0.008), vec2(0.992), soft)) * step(0.5, UV.x + UV.y) : 0.0;
@@ -114,7 +121,12 @@ void fragment() {
 	albedo = mix(albedo, albedo * 0.55, seam);
 	float frame = clamp(window - glass, 0.0, 1.0);
 	albedo = mix(albedo, style > 1.5 ? vec3(0.42, 0.42, 0.40) : vec3(0.72, 0.71, 0.68), frame);
-	albedo = mix(albedo, vec3(0.55, 0.53, 0.49), sill);
+	albedo *= 1.0 - 0.32 * under;
+	albedo = mix(albedo, vec3(0.44, 0.42, 0.39), sill);
+	// Traufgesims mit Schattenkante, UV.y zählt von der Traufe nach unten.
+	float eave = (1.0 - smoothstep(0.10, 0.10 + soft.y * 2.0, UV.y)) * (1.0 - far_away);
+	albedo *= 1.0 - 0.30 * eave;
+	albedo *= 1.0 - 0.35 * smoothstep(0.17, 0.10, UV.y) * (1.0 - eave) * (1.0 - far_away);
 	rough = mix(rough, 0.55, frame);
 	slope *= 1.0 - window;
 
@@ -148,6 +160,8 @@ void fragment() {
 		albedo = mix(albedo, inside * 0.06, glass);
 		rough = mix(rough, 0.03, glass);
 		spec = mix(spec, 0.95, glass);
+		albedo *= 1.0 - 0.75 * reveal;
+		emission *= 1.0 - 0.75 * reveal;
 		// Jede Scheibe steht ein wenig anders und spiegelt anders.
 		slope = mix(slope, vec2(tv_hash(vec2(seed, 12.0)) - 0.5, tv_hash(vec2(seed, 13.0)) - 0.5) * 0.04, glass);
 	}
@@ -163,7 +177,7 @@ void fragment() {
 	ALBEDO = albedo * mix(1.0, ground, 1.0 - glass);
 	ROUGHNESS = rough;
 	SPECULAR = spec;
-	AO = mix(relief.a, 1.0, window) * ground;
+	AO = mix(relief.a, 1.0, window) * ground * (1.0 - 0.6 * reveal);
 	AO_LIGHT_AFFECT = 0.3;
 	EMISSION = emission;
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);

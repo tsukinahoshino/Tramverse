@@ -20,8 +20,28 @@ func shader(name: String) -> ShaderMaterial:
 	return _made[name]
 
 
+## Fotos liegen als .webp vor (photo_textures.py), Gerechnetes als .png (make_textures.py).
 static func texture(name: String) -> Texture2D:
-	return load(TEXTURES + name + ".png")
+	var path := TEXTURES + name
+	return load(path + (".webp" if ResourceLoader.exists(path + ".webp") else ".png"))
+
+
+## Schotterbett mit Schwellen für track_details.gd.
+func trackbed() -> ShaderMaterial:
+	return _with_textures("trackbed", ["schotter", "beton"])
+
+
+## Bäume, Sträucher und Gras. picture: Blattwerk mit Deckkraft.
+func foliage(picture: String, sway_m: float) -> ShaderMaterial:
+	var made := ShaderMaterial.new()
+	made.shader = load(SHADERS + "foliage.gdshader")
+	made.set_shader_parameter("picture", texture(picture))
+	made.set_shader_parameter("sway_m", sway_m)
+	return made
+
+
+func bark() -> ShaderMaterial:
+	return _with_textures("bark", ["rinde"])
 
 
 func _with_textures(name: String, materials: Array) -> ShaderMaterial:
@@ -70,10 +90,9 @@ func _city(original: Material) -> Material:
 	var made := ShaderMaterial.new()
 	made.shader = load(SHADERS + "photo.gdshader")
 	made.set_shader_parameter("photo", photo.albedo_texture)
-	if photo.detail_enabled and photo.detail_albedo:
-		made.set_shader_parameter("grain", photo.detail_albedo)
-	made.set_shader_parameter("asphalt_relief", texture("asphalt_relief"))
-	made.set_shader_parameter("rasen_relief", texture("rasen_relief"))
+	for name_of: String in ["asphalt", "rasen"]:
+		made.set_shader_parameter(name_of + "_farbe", texture(name_of + "_farbe"))
+		made.set_shader_parameter(name_of + "_relief", texture(name_of + "_relief"))
 	return made
 
 

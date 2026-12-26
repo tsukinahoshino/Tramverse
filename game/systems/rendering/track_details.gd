@@ -11,6 +11,9 @@ const MAST_EVERY_M := 30.0
 const MAST_OUT_M := 2.7
 const KERB_OUT_M := 1.35
 const PLATFORM_EDGE_M := 1.25
+## Schotterbett auf besonderem Bahnkörper: halbe Breite und Höhe über der Achse. Die Oberfläche kennt OSM dort meist nicht.
+const BED_HALF_M := 1.42
+const BED_LIFT_M := 0.017
 const STEEL_BRIGHT := Color(0.74, 0.74, 0.76)
 const STEEL_WORN := Color(0.52, 0.50, 0.48)
 const RUST := Color(0.23, 0.17, 0.13)
@@ -28,7 +31,8 @@ var _platform_points := {}
 var _masts := {}
 var _crossed := {}          # Segment -> [von, bis] der Straßen- und Fußgängerquerungen
 var _instances := {}        # [Art, Feld] -> Array[Transform3D]
-var _groups := {}           # Art -> Array[MultiMeshInstance3D]
+var _kits := {}             # [Art, Feld] -> MeshTools, durchgehende Profile
+var _groups := {}           # Art -> Array[GeometryInstance3D]
 var _gauge := 1.435
 
 
@@ -55,6 +59,8 @@ func build(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 			_mast_row(index)
 		if row.track_body == "separate" or row.surface == "grass":
 			_kerb_row(index, row.id)
+		if row.track_body != "street" and row.surface in ["unknown", "ballast"]:
+			_bed_row(index, row.id)
 	_shelters(platforms)
 	_commit(surfaces)
 
@@ -66,6 +72,19 @@ func clear_of_track(at: Vector2, reach: float) -> bool:
 
 func track_within(at: Vector2, reach: float) -> bool:
 	return _near(_axes, at, reach)
+
+
+## Achspunkte (Ost, Nord) in diesem Rechteck, etwa einer je Meter Gleis.
+func axes_in(area: Rect2) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	var first := Vector2i((area.position / HASH_M).floor())
+	var last := Vector2i((area.end / HASH_M).floor())
+	for x in range(first.x, last.x + 1):
+		for y in range(first.y, last.y + 1):
+			for point: Vector2 in _axes.get(Vector2i(x, y), []):
+				if area.has_point(point):
+					out.append(point)
+	return out
 
 
 func clear_of_platforms(at: Vector2, reach: float) -> bool:
@@ -181,42 +200,63 @@ func _stations(segment: int) -> PackedFloat64Array:
 	return metres
 
 
-## Zwei Schienen je Segment, je Stück ein Prisma mit Rillenprofil, auf die Sehnenlänge gestreckt.
-func _rails() -> void:
-	for segment in _track.segment_count():
-		var metres := _stations(segment)
-		var rows := _sample(segment, metres)
-		for i in metres.size() - 1:
-			var k := i * TvTrackApi.SAMPLE_STRIDE
-			var next := k + TvTrackApi.SAMPLE_STRIDE
-			var a := _map.to_world(rows[k], rows[k + 1], rows[k + 2])
-			var b := _map.to_world(rows[next], rows[next + 1], rows[next + 2])
-			var forward := b - a
-			var length := forward.length()
-			if length < 0.01:
-				continue
-			var right := forward.cross(Vector3.UP).normalized()
-			var middle := (a + b) / 2.0
-			var basis := Basis(right, Vector3.UP, right.cross(Vector3.UP) * length)
-			_add("rail_right", middle, Transform3D(basis, middle + right * _gauge / 2.0))
-			_add("rail_left", middle, Transform3D(basis, middle - right * _gauge / 2.0))
+## Profil ab der Fahrkante (x = 0), nach außen positiv: Kopf, Rille und Leitlippe. [von, bis, Normale, Farbe]
+const RAIL := [[Vector2(-0.052, 0.012), Vector2(-0.052, 0.036), Vector2(-1, 0), RUST], [Vector2(-0.052, 0.036), Vector2(-0.036, 0.036), Vector2(0, 1), STEEL_WORN],
+	[Vector2(-0.036, 0.036), Vector2(-0.036, 0.024), Vector2(1, 0), RUST], [Vector2(-0.036, 0.024), Vector2(0.0, 0.024), Vector2(0, 1), GROOVE],
+	[Vector2(0.0, 0.024), Vector2(0.0, 0.040), Vector2(-1, 0), STEEL_WORN], [Vector2(0.0, 0.040), Vector2(0.056, 0.040), Vector2(0, 1), STEEL_BRIGHT],
+	[Vector2(0.056, 0.040), Vector2(0.056, 0.012), Vector2(1, 0), RUST]]
+const KERB_GREY := Color(0.47, 0.465, 0.45, 0.0)
+const KERB := [[Vector2(-0.075, 0.0), Vector2(-0.075, 0.10), Vector2(-1, 0), KERB_GREY], [Vector2(-0.075, 0.10), Vector2(0.075, 0.10), Vector2(0, 1), KERB_GREY],
+	[Vector2(0.075, 0.10), Vector2(0.075, 0.0), Vector2(1, 0), KERB_GREY]]
+const BED := [[Vector2(-BED_HALF_M, BED_LIFT_M), Vector2(BED_HALF_M, BED_LIFT_M), Vector2(0, 1), Color.WHITE]]
 
 
-## Profil ab der Fahrkante (x = 0), nach außen positiv: Kopf, Rille und Leitlippe. side -1 spiegelt für links.
-static func _rail_mesh(side: float, material: Material) -> ArrayMesh:
-	var kit := MeshTools.new()
-	var profile := [[Vector2(-0.052, 0.012), Vector2(-0.052, 0.036), Vector2(-1, 0), RUST], [Vector2(-0.052, 0.036), Vector2(-0.036, 0.036), Vector2(0, 1), STEEL_WORN],
-		[Vector2(-0.036, 0.036), Vector2(-0.036, 0.024), Vector2(1, 0), RUST], [Vector2(-0.036, 0.024), Vector2(0.0, 0.024), Vector2(0, 1), GROOVE],
-		[Vector2(0.0, 0.024), Vector2(0.0, 0.040), Vector2(-1, 0), STEEL_WORN], [Vector2(0.0, 0.040), Vector2(0.056, 0.040), Vector2(0, 1), STEEL_BRIGHT],
-		[Vector2(0.056, 0.040), Vector2(0.056, 0.012), Vector2(1, 0), RUST]]
+## Lage und Richtung nach rechts an jeder Stützstelle: [Punkt, rechts] in Weltkoordinaten.
+func _spine(rows: PackedFloat64Array, count: int) -> Array[Array]:
+	var out: Array[Array] = []
+	for i in count:
+		var k := i * TvTrackApi.SAMPLE_STRIDE
+		var right := -_left(rows[k + 3])
+		out.append([_map.to_world(rows[k], rows[k + 1], rows[k + 2]), Vector3(right.x, 0, -right.y)])
+	return out
+
+
+## Ein Stück Profil zwischen zwei Stützstellen. Nachbarstücke teilen sich die Kanten, deshalb bleibt es im Bogen geschlossen.
+## UV: quer in m ab der Profilmitte, längs in m ab Segmentanfang.
+func _sweep(kind: String, a: Array, b: Array, offset: float, mirror: float, profile: Array, from_m: float, to_m: float) -> void:
+	var cell := Vector2i((Vector2(a[0].x, a[0].z) / CELL_M).floor())
+	var centre := Vector3((cell.x + 0.5) * CELL_M, 0, (cell.y + 0.5) * CELL_M)
+	var kit: MeshTools = _kits.get_or_add([kind, cell], MeshTools.new())
 	for part: Array in profile:
 		var p: Vector2 = part[0]
 		var q: Vector2 = part[1]
-		var normal: Vector2 = part[2]
-		var from := Vector3(p.x * side, p.y, 0)
-		var to := Vector3(q.x * side, q.y, 0)
-		kit.quad(from + Vector3(0, 0, -0.5), to + Vector3(0, 0, -0.5), to + Vector3(0, 0, 0.5), from + Vector3(0, 0, 0.5), Vector3(normal.x * side, normal.y, 0), part[3])
-	return kit.build(material)
+		var points: Array[Vector3] = []
+		for corner: Array in [[a, p], [a, q], [b, q], [b, p]]:
+			points.append(corner[0][0] - centre + corner[0][1] * (offset + corner[1].x * mirror) + Vector3(0, corner[1].y, 0))
+		var normal: Vector3 = (a[1] * part[2].x * mirror + Vector3(0, part[2].y, 0)).normalized()
+		kit.triangle(points[0], points[1], points[2], normal, part[3], PackedVector2Array([Vector2(p.x, from_m), Vector2(q.x, from_m), Vector2(q.x, to_m)]))
+		kit.triangle(points[0], points[2], points[3], normal, part[3], PackedVector2Array([Vector2(p.x, from_m), Vector2(q.x, to_m), Vector2(p.x, to_m)]))
+
+
+## Zwei Schienen je Segment als durchgehendes Rillenprofil.
+func _rails() -> void:
+	for segment in _track.segment_count():
+		var metres := _stations(segment)
+		var spine := _spine(_sample(segment, metres), metres.size())
+		for i in metres.size() - 1:
+			for side: float in [1.0, -1.0]:
+				_sweep("rail", spine[i], spine[i + 1], side * _gauge / 2.0, side, RAIL, metres[i], metres[i + 1])
+
+
+## Schotter mit Schwellen, außer auf Querungen. Nur Darstellung, die Bauart ist nicht belegt.
+func _bed_row(segment: int, id: String) -> void:
+	var metres := _stations(segment)
+	var spine := _spine(_sample(segment, metres), metres.size())
+	for i in metres.size() - 1:
+		var from := metres[i]
+		var to := metres[i + 1]
+		if not _crossed.get(id, []).any(func(span: Array) -> bool: return to > span[0] - 0.3 and from < span[1] + 0.3):
+			_sweep("bed", spine[i], spine[i + 1], 0.0, 1.0, BED, from, to)
 
 
 ## Masten neben dem Gleis, möglichst rechts, nie zwischen zwei Gleisen, in einem Haus oder auf einem Bahnsteig.
@@ -260,6 +300,7 @@ static func _mast_mesh(material: Material) -> ArrayMesh:
 func _kerb_row(segment: int, id: String) -> void:
 	var metres := _stations(segment)
 	var rows := _sample(segment, metres)
+	var spine := _spine(rows, metres.size())
 	for i in metres.size() - 1:
 		var mid_m := (metres[i] + metres[i + 1]) / 2.0
 		if _crossed.get(id, []).any(func(span: Array) -> bool: return mid_m > span[0] - 0.5 and mid_m < span[1] + 0.5):
@@ -276,18 +317,7 @@ func _kerb_row(segment: int, id: String) -> void:
 			if track_within(middle, 1.2) or track_within(axis + across * side * (KERB_OUT_M + 0.9), 1.2) \
 					or not clear_of_platforms(middle, 1.2) or in_house(middle):
 				continue
-			var a := _world_point(a2 + across * side * KERB_OUT_M, rows[k + 2])
-			var b := _world_point(b2 + across * side * KERB_OUT_M, rows[next + 2])
-			var forward := b - a
-			var right := forward.cross(Vector3.UP).normalized()
-			var basis := Basis(right, Vector3.UP, right.cross(Vector3.UP) * forward.length())
-			_add("kerb", (a + b) / 2.0, Transform3D(basis, (a + b) / 2.0))
-
-
-static func _kerb_mesh(material: Material) -> ArrayMesh:
-	var kit := MeshTools.new()
-	kit.box(Vector3(0, 0.055, 0), Vector3(0.15, 0.09, 1.0), Color(0.60, 0.58, 0.55, 0.0))
-	return kit.build(material)
+			_sweep("kerb", spine[i], spine[i + 1], side * KERB_OUT_M, 1.0, KERB, metres[i], metres[i + 1])
 
 
 ## Ein Unterstand mit Haltestellenschild je Bahnsteig, hinter der Kante, offen zum Gleis.
@@ -360,8 +390,16 @@ func _commit(surfaces: Surfaces) -> void:
 	pool.size = Vector2(11.0, 11.0)
 	pool.orientation = PlaneMesh.FACE_Y
 	pool.material = surfaces.shader("pool")
-	var meshes := {"rail_right": _rail_mesh(1.0, steel), "rail_left": _rail_mesh(-1.0, steel), "mast": _mast_mesh(furniture),
-		"kerb": _kerb_mesh(furniture), "shelter": _shelter_mesh(furniture), "shelter_glass": _glass_mesh(glass), "pool": pool}
+	var strips := {"rail": steel, "kerb": furniture, "bed": surfaces.trackbed()}
+	for key: Array in _kits:
+		var strip := MeshInstance3D.new()
+		strip.mesh = _kits[key].build(strips[key[0]])
+		strip.position = Vector3((key[1].x + 0.5) * CELL_M, 0, (key[1].y + 0.5) * CELL_M)
+		strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_world.add_child(strip)
+		_groups.get_or_add(key[0], []).append(strip)
+	_kits.clear()
+	var meshes := {"mast": _mast_mesh(furniture), "shelter": _shelter_mesh(furniture), "shelter_glass": _glass_mesh(glass), "pool": pool}
 	for key: Array in _instances:
 		var kind: String = key[0]
 		var cell: Vector2i = key[1]
@@ -386,17 +424,10 @@ func _commit(surfaces: Surfaces) -> void:
 
 ## Sichtweiten je Grafikstufe. Die flachen Schienenstreifen der Kacheln bleiben dahinter stehen.
 func set_quality(level: int) -> void:
-	var ranges := {"rail_right": [0.0, 150.0, 220.0, 320.0], "rail_left": [0.0, 150.0, 220.0, 320.0], "mast": [220.0, 350.0, 500.0, 800.0],
+	var ranges := {"rail": [0.0, 200.0, 320.0, 500.0], "bed": [0.0, 200.0, 320.0, 500.0], "mast": [220.0, 350.0, 500.0, 800.0],
 		"kerb": [0.0, 160.0, 250.0, 400.0], "shelter": [220.0, 320.0, 450.0, 700.0], "shelter_glass": [120.0, 200.0, 300.0, 500.0], "pool": [120.0, 220.0, 320.0, 500.0]}
 	for kind: String in _groups:
 		var reach: float = ranges[kind][level]
-		for node: MultiMeshInstance3D in _groups[kind]:
+		for node: GeometryInstance3D in _groups[kind]:
 			node.visible = reach > 0.0
 			node.visibility_range_end = reach
-
-
-func counts() -> Dictionary:
-	var out := {}
-	for kind: String in _groups:
-		out[kind] = _groups[kind].reduce(func(total: int, node: MultiMeshInstance3D) -> int: return total + node.multimesh.instance_count, 0)
-	return out

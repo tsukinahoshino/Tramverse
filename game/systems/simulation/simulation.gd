@@ -377,7 +377,7 @@ func _schedule() -> void:
 
 
 ## Setzt ein Fahrzeug mit der Spitze an den Halteplatz, in Richtung des Fahrwegs.
-func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: bool) -> Run:
+func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: bool, vehicle := &"") -> Run:
 	if not _platforms.has(platform_id) or job.route.is_empty():
 		return null
 	var platform: Dictionary = _platforms[platform_id]
@@ -387,14 +387,17 @@ func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: boo
 		if job.route[i] == segment:
 			forward = job.route_forward[i] == 1
 			break
-	var vehicle := &""
-	for row in _city.rows("SELECT vehicle_id FROM course_vehicle WHERE course_id = ? ORDER BY seq LIMIT 1", [course_id]):
-		vehicle = row.vehicle_id
 	if vehicle == &"":
-		var known := _city.vehicle_ids()
-		if known.is_empty():
+		for row in _city.rows("SELECT vehicle_id FROM course_vehicle WHERE course_id = ? ORDER BY seq LIMIT 1", [course_id]):
+			vehicle = row.vehicle_id
+	if vehicle == &"":
+		# Ohne Angabe im Kurs das erste Fahrzeug für Fahrgäste. Arbeitswagen fährt nur, wer sie wählt.
+		for id in _city.vehicle_ids():
+			if not _city.vehicle(id).has("work"):
+				vehicle = id
+				break
+		if vehicle == &"":
 			return null
-		vehicle = known[0]
 	var handle := _vehicles.spawn(vehicle, course_id, TvTrackPosition.new(segment, platform.stop_at_m, forward))
 	if handle < 0:
 		return null
@@ -497,16 +500,19 @@ func snapshot() -> TvSnapshot:
 	return picture
 
 
-func take_control(course_id: StringName) -> int:
+func take_control(course_id: StringName, vehicle_id := &"") -> int:
 	var job := _timetable.duty(course_id, floori(_second))
 	if job == null:
 		return -1
 	var run: Run = _runs.get(course_id)
+	if run != null and vehicle_id != &"" and _vehicles.state(run.handle).vehicle_id != vehicle_id:
+		_remove(run)
+		run = null
 	if run == null:
 		for other in _blocking(job.next_platform_id):
 			if other.ai:
 				_remove(other)
-		run = _spawn(course_id, job.next_platform_id, job, false)
+		run = _spawn(course_id, job.next_platform_id, job, false, vehicle_id)
 		if run == null:
 			return -1
 	run.ai = false

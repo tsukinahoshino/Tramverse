@@ -36,5 +36,9 @@ func set_quality(_level: int) -> void:
 	pass
 
 
+func set_work(_task: StringName) -> void:
+	pass
+
+
 func stats() -> Dictionary:
 	return {"frame_ms": 0.0, "triangles": 0, "draw_calls": 0, "texture_bytes": 0}

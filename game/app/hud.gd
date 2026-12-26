@@ -5,10 +5,12 @@ extends CanvasLayer
 signal pause_pressed
 signal view_pressed
 signal checked
+signal tool_pressed
 
 const Push := preload("res://core/touch/push.gd")
 const Status := preload("res://app/hud_status.gd")
 const Checklist := preload("res://app/checklist.gd")
+const WorkPanel := preload("res://app/work_panel.gd")
 const VIEW_NAMES := {&"cab": "Fahrerstand", &"passenger": "Fahrgastraum", &"chase": "Außen", &"free": "Frei"}
 const SIDES := {&"left": "links", &"straight": "geradeaus", &"right": "rechts"}
 const REFUSED := {&"none": "Keine Weiche in Reichweite", &"side": "Diese Lage gibt es hier nicht", &"occupied": "Weiche ist belegt", &"locked": "Weiche ist verschlossen", &"damaged": "Weiche ist beschädigt"}
@@ -19,6 +21,7 @@ const HINTS := {&"explore": "Ziehen dreht den Blick · Mausrad oder zwei Finger 
 
 var status := Status.new()
 var checklist: Checklist
+var work: WorkPanel
 var _root := Control.new()
 var _pause := Push.new()
 var _view := Push.new()
@@ -28,6 +31,12 @@ var facts := {}:
 	set(value):
 		facts = value
 		_write_notice()
+## Heimatstadt eines Arbeitswagens, der nicht hierher gehört, sonst leer.
+var guest := "":
+	set(value):
+		guest = value
+		_write_notice()
+		_arrange()
 var _toast := Label.new()
 var _clock := Label.new()
 var _toast_until := 0.0
@@ -36,7 +45,7 @@ var _mode := &"free"
 
 
 func _write_notice() -> void:
-	_notice.text = "PLATZHALTER: Fahrzeug, %sFahrdraht · Tempo angenommen%s\nMasten, Borde, %sGrün, Fassadenart: frei gesetzt" % [
+	_notice.text = ("" if guest == "" else "GAST aus %s: fuhr in dieser Stadt nie\n" % guest) + "PLATZHALTER: Fahrzeug, %sFahrdraht · Tempo angenommen%s\nMasten, Borde, %sGrün, Fassadenart: frei gesetzt" % [
 		"Gebäude, " if facts.get("assumed_buildings", true) else "", " · Gelände eben" if facts.get("flat", true) else "", "Dächer, " if facts.get("assumed_buildings", true) else ""]
 
 
@@ -69,7 +78,16 @@ func _init() -> void:
 	_root.resized.connect(_arrange)
 
 
-## mode: free, timetable, career, depot oder explore.
+## Auftrag eines Arbeitswagens anzeigen.
+func set_work(order: TvWorkOrder) -> void:
+	work = WorkPanel.new()
+	work.order = order
+	work.toggled.connect(func() -> void: tool_pressed.emit())
+	_root.add_child(work)
+	_arrange()
+
+
+## mode: free, timetable, career, depot, works oder explore.
 func set_mode(mode: StringName) -> void:
 	_mode = mode
 	_clock.visible = mode == &"explore"
@@ -111,6 +129,11 @@ func _arrange() -> void:
 		checklist.size = Vector2(560.0, 150.0) * u
 		checklist.position = Vector2(area.get_center().x - checklist.size.x / 2.0, area.position.y)
 		checklist.queue_redraw()
+	if work:
+		# Unter „Nächster Halt“ und der Sicherung. Oben in der Mitte steht die Weichenanzeige.
+		work.size = Vector2(330.0, 116.0) * u
+		work.position = area.position + Vector2(0, 236.0 * u)
+		work.queue_redraw()
 	_toast.add_theme_font_size_override("font_size", roundi(20.0 * clampf(u, 0.75, 1.2)))
 	_place_toast()
 
@@ -125,6 +148,8 @@ func show_frame(picture: TvSnapshot, passengers: bool) -> void:
 	status.show_guidance(picture.guidance, passengers)
 	if checklist and picture.player >= 0:
 		checklist.show_state(picture.vehicles[picture.player])
+	if work and picture.player >= 0:
+		work.show_state(picture.vehicles[picture.player])
 	if _clock.visible:
 		var minutes := floori(picture.service_second / 60.0) % 1440
 		@warning_ignore("integer_division")

@@ -50,7 +50,7 @@ func update(weather: StringName, wiper: bool, view: StringName, desk_line := -1.
 	_mesh.size = Vector2(height * aspect, height)
 	_material.set_shader_parameter("aspect", aspect)
 	_material.set_shader_parameter("mirror_line", desk_line if mirror else -1.0)
-	_material.set_shader_parameter("blade_in_view", wet or wiper)
+	_material.set_shader_parameter("blade_in_view", wiper)
 	_material.set_shader_parameter("amount", 1.0 if wet else 0.0)
 	_material.set_shader_parameter("snow", weather == &"snow")
 	_material.set_shader_parameter("wiping", wiper)

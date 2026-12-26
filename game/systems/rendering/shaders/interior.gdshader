@@ -5,11 +5,14 @@ shader_type spatial;
 
 uniform float day_glow = 0.25;
 uniform float night_glow = 0.75;
+// Verkleidung im Fahrerraum (CAB_LINING in tools/godot/model_vehicle.gd). Dort brennt nachts kein Licht.
+const vec3 CAB_LINING = vec3(0.290, 0.275, 0.314);
 
 void fragment() {
 	vec3 colour = tv_linear(COLOR.rgb);
 	ALBEDO = colour;
 	ROUGHNESS = 0.95;
 	SPECULAR = 0.0;
-	EMISSION = colour * mix(day_glow, night_glow, tv_night) * vec3(1.0, 0.93, 0.80);
+	float cab = 1.0 - step(0.02, distance(COLOR.rgb, CAB_LINING));
+	EMISSION = colour * mix(day_glow, night_glow * (1.0 - cab), tv_night) * vec3(1.0, 0.93, 0.80);
 }

@@ -18,7 +18,7 @@ Front nach +z, y nach oben, Ursprung in Fahrzeugmitte auf Schienenoberkante, kei
 | `Bogie_01` … mit `Wheel_01` … | Fahrwerk und Einzelräder. Räder derselben Achse werden ein Radsatz |
 | `Bellows_01` … | Faltenbalg mit Ursprung im Gelenk. Er wird geteilt, jede Hälfte folgt ihrem Wagenkasten |
 | `Door_01` … | ein Türblatt je Knoten, als Kind des Wagenkastens. Die Zuordnung folgt aus Lage und Seite |
-| `Pantograph_Base`, `_LowerArm`, `_UpperArm`, `_Head` | Ursprünge in den Gelenken. Die gehobene und die abgesenkte Stellung werden daraus gerechnet |
+| `Pantograph_Base`, `_LowerArm`, `_UpperArm`, `_Head` | Ursprünge in den Gelenken. Mehrere Stromabnehmer auf einem Kasten bekommen je einen Knoten im Profil, von vorn nach hinten. Die gehobene und die abgesenkte Stellung werden daraus gerechnet |
 | `Light_Front`, `Light_Rear`, `Light_Brake`, `Light_Blinker_L`, `Light_Blinker_R` | Leuchten, vom Spiel geschaltet |
 | `Cockpit_Interior` | nur Boden, Sitz und Rückwand. Das Pult kommt aus `cab.scn` |
 | `Coupler_01` … | Kupplung, fest am Wagenkasten |
@@ -38,11 +38,13 @@ Der zweite Kopierschritt ersetzt den Import, solange sich nur das Modell ändert
 
 Für die Tramlink gilt dasselbe mit `Potsdam_Stadler_Tramlink.glb`, `vehicles-src/tramlink-potsdam` und `packages-src/potsdam-current/geometry/vehicles/vh-tramlink-potsdam`.
 
-Das Skript baut 14 Fahrzeuge. Neben jeder GLB-Datei liegt `<Name>_config.txt` mit allen Lagen ab Fahrzeugspitze, daraus lassen sich `bodies`, `bogies`, `doors` und `pantographs` eines neuen Profils füllen.
+Für die Arbeitstriebwagen schreibt `tools/work_vehicles.py <Exportordner>` Modell, Profil, Fahrerstand und Nachweise in einem Zug.
+
+Das Skript baut 24 Fahrzeuge, mit `TRAMVERSE_NUR=<Namensanfang>` nur einen Teil. Neben jeder GLB-Datei liegt `<Name>_config.txt` mit allen Lagen ab Fahrzeugspitze, daraus lassen sich `bodies`, `bogies`, `doors` und `pantographs` eines neuen Profils füllen.
 
 ## Stand
 
-Eingebaut sind zwei Fahrzeuge. Beide bleiben bei Rekonstruktionsstufe 5 und tragen die Aufschrift „PLATZHALTERMODELL · kein Original“, weil Kopfform, Innenraum und Pult Annahmen sind.
+Eingebaut sind zwei Fahrzeuge für Fahrgäste und zehn Arbeitstriebwagen (`atw-*`, siehe `docs/prototyp.md`). Alle bleiben bei Rekonstruktionsstufe 5 und tragen die Aufschrift „PLATZHALTERMODELL · kein Original“, weil Kopfform, Innenraum und Pult Annahmen sind.
 
 | Fahrzeug | Paket | Belegt | Angenommen |
 | --- | --- | --- | --- |
@@ -53,6 +55,6 @@ Der Zieltext steckt fest im Modell: Der 48T zeigt immer „6 Hauptbahnhof“, di
 
 | Modell | Fehlt für den Einbau |
 | --- | --- |
-| MGT6D, KTNF6 (Brandenburg) | Profil mit Massen, Kennlinien und Nachweisen, Fahrerstand. `articulation.gd` kann noch keine Einzelachs-Fahrwerke (Achsstand 0) |
+| MGT6D, KTNF6 (Brandenburg) | Profil mit Massen, Kennlinien und Nachweisen, Fahrerstand. |
 | Combino, Variobahn, KT4DM (Potsdam) | Profil und Fahrerstand. Das Stadtpaket gibt es |
 | 46T, 47T, Combino, Tramlink (Frankfurt, Cottbus, Erfurt) | dasselbe, dazu ein Stadtpaket |

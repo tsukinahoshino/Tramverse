@@ -179,6 +179,10 @@ def _vehicles(out, names, package_id):
         for kind, file in (("vehicles", "vehicle.json"), ("cabs", "cab.json")):
             data = json.loads((folder / file).read_text(encoding="utf-8"))
             _dump(out / kind / f"{data['id']}.json", data)
+            if kind == "vehicles" and (folder / "model.glb").is_file():
+                target = (out / "geometry" / data["visual"]["scene"]).with_suffix(".glb")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(folder / "model.glb", target)
         _dump(out / "provenance" / f"fahrzeug-{name}.json", {**json.loads((folder / "provenance.json").read_text(encoding="utf-8")), "package_id": package_id})
 
 

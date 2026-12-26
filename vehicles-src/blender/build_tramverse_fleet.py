@@ -1,0 +1,1383 @@
+# -*- coding: utf-8 -*-
+"""
+Tramverse-Fuhrpark: baut 13 Straßenbahnen nacheinander auf und exportiert jede als
+<Name>.fbx, <Name>.glb und <Name>_config.txt. Für Blender 4.x.
+
+Ausführen:  Blender > Scripting > Text öffnen > Run Script (Alt+P)
+            oder:  blender --background --python build_tramverse_fleet.py
+
+ACHTUNG: Löscht vor jedem Fahrzeug alle Objekte der aktuellen Szene.
+
+Koordinaten (1 Einheit = 1 m)
+    Front zeigt nach -Y, Z = 0 ist die Schienenoberkante, Y = 0 die Fahrzeugmitte.
+    In Fahrtrichtung rechts ist -X (Seite 'R'), links +X (Seite 'L').
+    s = Abstand von der Fahrzeugspitze, u = Abstand vom Kopf des Wagenteils.
+
+Hierarchie
+    <Name>_Root
+        Wagon_XX              Origin im Gelenkpunkt (Wagon_01: hinteres, sonst vorderes Gelenk)
+            Door_XX           ein Objekt je Türblatt, Origin unten an der äußeren Führungskante
+            Coupler_XX        Origin am Drehbolzen
+            Light_*           leuchtende Linsen, einzeln schaltbar
+            Cockpit_Interior  Origin unter dem Fahrersitz
+            Pantograph_Base > Pantograph_LowerArm > Pantograph_UpperArm > Pantograph_Head
+        Bellows_XX            Origin im Gelenkpunkt
+        Bogie_XX > Wheel_XX   Origin in der Fahrwerksmitte bzw. auf der Radachse
+    Ein zweiter Stromabnehmer oder Fahrerstand trägt die Endung _02.
+"""
+
+import math
+import os
+
+import bmesh
+import bpy
+from bpy_extras.io_utils import axis_conversion
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
+
+EXPORT_ORDNER = os.environ.get("TRAMVERSE_EXPORT", "C:/Temp/Tramverse_Export/")
+FAHRDRAHT_Z = 5.50             # Oberkante der Schleifleisten bei gehobenem Bügel
+BALG = 0.62                    # Länge der Faltenbälge zwischen zwei Wagenkästen
+GLATT_BIS = math.radians(28)   # Kanten mit größerem Winkel bleiben scharf
+
+# =============================================================================
+# 1. MATERIALIEN
+# =============================================================================
+# Schlüssel: (Blender-Name, lineare Farbe, Rauheit, Metallisch, Klarlack, Emission, Alpha)
+MATERIALIEN = {
+    'beige': ("Lack_Elfenbein", (0.83, 0.70, 0.38), 0.30, 0.0, 0.6, 0.0, 1.0),
+    'weiss': ("Lack_Reinweiss", (0.86, 0.87, 0.87), 0.30, 0.0, 0.6, 0.0, 1.0),
+    'verkehrsgruen': ("Lack_Verkehrsgruen", (0.09, 0.38, 0.045), 0.30, 0.0, 0.6, 0.0, 1.0),
+    'vipgruen': ("Lack_Potsdam_Gruen", (0.0, 0.20, 0.15), 0.30, 0.0, 0.6, 0.0, 1.0),
+    'hellgruen': ("Lack_Potsdam_Hellgruen", (0.22, 0.52, 0.05), 0.30, 0.0, 0.6, 0.0, 1.0),
+    'rot': ("Lack_Rot", (0.60, 0.010, 0.012), 0.30, 0.0, 0.6, 0.0, 1.0),
+    'karminrot': ("Lack_Karminrot", (0.42, 0.006, 0.016), 0.30, 0.0, 0.6, 0.0, 1.0),
+    'hellgrau': ("Lack_Hellgrau", (0.45, 0.47, 0.48), 0.32, 0.0, 0.5, 0.0, 1.0),
+    'dunkelgrau': ("Lack_Dunkelgrau", (0.055, 0.060, 0.066), 0.35, 0.0, 0.5, 0.0, 1.0),
+    'schwarz': ("Lack_Schwarz", (0.008, 0.008, 0.009), 0.30, 0.0, 0.6, 0.0, 1.0),
+    'glas': ("Glas_Getoent", (0.018, 0.028, 0.032), 0.05, 0.0, 1.0, 0.0, 0.62),
+    'gummi': ("Gummi_Schwarz", (0.012, 0.012, 0.012), 0.80, 0.0, 0.0, 0.0, 1.0),
+    'metall': ("Metall_Grau", (0.32, 0.33, 0.34), 0.40, 0.8, 0.0, 0.0, 1.0),
+    'dach': ("Dach_Grau", (0.21, 0.22, 0.23), 0.55, 0.0, 0.0, 0.0, 1.0),
+    'fahrwerk': ("Fahrwerk_Dunkel", (0.035, 0.032, 0.029), 0.60, 0.4, 0.0, 0.0, 1.0),
+    'innen': ("Innenraum_Boden", (0.10, 0.10, 0.11), 0.85, 0.0, 0.0, 0.0, 1.0),
+    'polster': ("Innenraum_Sitz", (0.035, 0.075, 0.16), 0.90, 0.0, 0.0, 0.0, 1.0),
+    'linse': ("Lampenglas_Aus", (0.30, 0.31, 0.32), 0.10, 0.0, 1.0, 0.0, 1.0),
+    'licht_weiss': ("Licht_Weiss", (1.0, 0.86, 0.66), 0.20, 0.0, 0.0, 3.0, 1.0),
+    'licht_rot': ("Licht_Rot", (0.80, 0.010, 0.006), 0.20, 0.0, 0.0, 3.0, 1.0),
+    'licht_orange': ("Licht_Orange", (1.0, 0.20, 0.005), 0.20, 0.0, 0.0, 1.8, 1.0),
+    'licht_innen': ("Licht_Innen", (1.0, 0.96, 0.88), 0.40, 0.0, 0.0, 1.5, 1.0),
+    'led': ("LED_Bernstein", (1.0, 0.30, 0.01), 0.40, 0.0, 0.0, 1.8, 1.0),
+}
+
+
+def material(schluessel):
+    """Principled-BSDF-Material holen oder anlegen."""
+    name, farbe, rauheit, metall, lack, emission, alpha = MATERIALIEN[schluessel]
+    mat = bpy.data.materials.get(name)
+    if mat:
+        return mat
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    bsdf = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    werte = {'Base Color': (*farbe, 1.0), 'Roughness': rauheit, 'Metallic': metall,
+             'Coat Weight': lack, 'Coat Roughness': 0.08, 'Alpha': alpha,
+             'Emission Color': (*farbe, 1.0), 'Emission Strength': emission}
+    for eingang, wert in werte.items():
+        bsdf.inputs[eingang].default_value = wert
+    if alpha < 1.0:
+        if hasattr(mat, 'surface_render_method'):      # ab Blender 4.2
+            mat.surface_render_method = 'BLENDED'
+        else:
+            mat.blend_method = 'BLEND'
+    mat.diffuse_color = (*farbe, alpha)
+    mat.roughness, mat.metallic = rauheit, metall
+    return mat
+
+
+# =============================================================================
+# 2. MESH-WERKZEUGE
+# =============================================================================
+def rechteck(breite, hoehe, radius, n=3):
+    """Abgerundetes Rechteck um (0, 0) als [(x, y), ...] gegen den Uhrzeigersinn."""
+    r = max(1e-4, min(radius, breite / 2 - 1e-4, hoehe / 2 - 1e-4))
+    return [(sx * (breite / 2 - r) + r * math.cos(math.radians(w0 + 90 * i / n)),
+             sy * (hoehe / 2 - r) + r * math.sin(math.radians(w0 + 90 * i / n)))
+            for sx, sy, w0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270))
+            for i in range(n + 1)]
+
+
+class Netz:
+    """Sammelt Geometrie in Fahrzeugkoordinaten und erzeugt daraus ein Objekt."""
+
+    def __init__(self):
+        self.bm = bmesh.new()
+        self.mats = []
+
+    def mi(self, schluessel):
+        if schluessel not in self.mats:
+            self.mats.append(schluessel)
+        return self.mats.index(schluessel)
+
+    def loft(self, ringe, mat, deckel=True, zyklisch=False):
+        """Verbindet Punktringe gleicher Länge (ein Ring darf ein Einzelpunkt sein)."""
+        vr = [[self.bm.verts.new(p) for p in ring] for ring in ringe]
+        n, flaechen = max(len(r) for r in vr), []
+        for a, b in zip(vr, vr[1:] + (vr[:1] if zyklisch else [])):
+            for i in range(n):
+                j = (i + 1) % n
+                flaechen.append(self.bm.faces.new(dict.fromkeys(
+                    (a[i % len(a)], a[j % len(a)], b[j % len(b)], b[i % len(b)]))))
+        if deckel and not zyklisch:
+            flaechen += [self.bm.faces.new(r) for r in (vr[0], vr[-1]) if len(r) > 2]
+        for f in flaechen:
+            f.material_index = self.mi(mat)
+        bmesh.ops.recalc_face_normals(self.bm, faces=flaechen)
+        return flaechen
+
+    def quader(self, mitte, groesse, mat):
+        x, y, z = (g / 2 for g in groesse)
+        m = Vector(mitte)
+        return self.loft([[m + Vector((px, py, pz)) for px, py in
+                           ((-x, -y), (x, -y), (x, y), (-x, y))] for pz in (-z, z)], mat)
+
+    def prisma(self, poly, a, b, achse, mat):
+        """Zieht ein Vieleck entlang 'x' (y, z), 'y' (x, z) oder 'z' (x, y) von a nach b."""
+        lage = {'x': lambda p, w: (w, p[0], p[1]), 'y': lambda p, w: (p[0], w, p[1]),
+                'z': lambda p, w: (p[0], p[1], w)}[achse]
+        return self.loft([[Vector(lage(p, w)) for p in poly] for w in (a, b)], mat)
+
+    def drehen(self, profil, mat, ort, achse, segmente=16):
+        """Rotationskörper aus [(radius, höhe), ...] um die Achse durch ort."""
+        m = Matrix.Translation(ort) @ Vector(achse).to_track_quat('Z', 'Y').to_matrix().to_4x4()
+        kreis = [2 * math.pi * i / segmente for i in range(segmente)]
+        return self.loft([[m @ Vector((r * math.cos(w), r * math.sin(w), h))
+                           for w in (kreis if r > 1e-6 else (0.0,))] for r, h in profil],
+                         mat, deckel=False)
+
+    def stab(self, p1, p2, radius, mat, radius2=None, segmente=8):
+        """Zylinder oder Kegelstumpf zwischen zwei Punkten."""
+        p1, p2 = Vector(p1), Vector(p2)
+        l = (p2 - p1).length
+        return self.drehen([(0, 0), (radius, 0), (radius2 or radius, l), (0, l)],
+                           mat, p1, p2 - p1, segmente)
+
+    def fenster(self, flaechen, rand=0.03, radius=0.07, tiefe=0.012, rahmen=None, mat='glas'):
+        """
+        Setzt in ein ebenes Feld ein abgerundetes Fenster mit Gummidichtung.
+        rahmen: optionales Material des Blechrands um die Dichtung.
+        """
+        bm = self.bm
+        f = bmesh.utils.face_join(flaechen) if len(flaechen) > 1 else flaechen[0]
+        blech = f.material_index if rahmen is None else self.mi(rahmen)
+        aussen = [l.vert for l in f.loops]
+        ecken = [i for i, l in enumerate(f.loops) if l.calc_angle() < math.radians(150)]
+        aussen = aussen[ecken[0]:] + aussen[:ecken[0]]
+        ecken = [i - ecken[0] for i in ecken] + [len(aussen)]
+        bm.faces.remove(f)
+        # Abgerundeter Innenring, je Ecke vier Punkte
+        n, innen = 3, []
+        for i in range(4):
+            p = aussen[ecken[i]].co
+            vor = (aussen[ecken[i - 1] if i else ecken[3]].co - p).normalized()
+            nach = (aussen[ecken[i + 1] % len(aussen)].co - p).normalized()
+            for k in range(n + 1):
+                w = math.pi / 2 * k / n
+                innen.append(bm.verts.new(p + (vor + nach) * (rand + radius) - radius
+                                          * (nach * math.cos(w) + vor * math.sin(w))))
+        for i in range(4):                             # vier Blechstreifen um das Fenster
+            streifen = [aussen[k % len(aussen)] for k in range(ecken[i], ecken[i + 1] + 1)]
+            bis, von = (i + 1) * (n + 1) + 1, i * (n + 1) + 1
+            streifen += [innen[k % len(innen)] for k in range(bis, von - 1, -1)]
+            bm.faces.new(streifen).material_index = blech
+        f = bm.faces.new(innen)
+        bm.normal_update()
+        for dicke, versatz in ((0.018, 0.005), (0.005, -tiefe - 0.005)):
+            for r in bmesh.ops.inset_region(bm, faces=[f], thickness=dicke, depth=versatz,
+                                            use_boundary=True, use_even_offset=True)['faces']:
+                r.material_index = self.mi('gummi')
+        f.material_index = self.mi(mat)
+
+    def einlassen(self, flaechen, mat, rand=0.03, tiefe=0.012, rahmen='schwarz'):
+        """Wie fenster(), aber für gewölbte Felder aus mehreren Flächen."""
+        for dicke, versatz in ((rand, 0.0), (0.004, -tiefe)):
+            for r in bmesh.ops.inset_region(self.bm, faces=flaechen, thickness=dicke,
+                                            depth=versatz, use_boundary=True,
+                                            use_even_offset=True)['faces']:
+                r.material_index = self.mi(rahmen)
+        for f in flaechen:
+            f.material_index = self.mi(mat)
+
+    def farbschnitt(self, punkt, normale, von, nach, bereich=lambda p: True):
+        """Färbt Lackflächen auf der Seite um, in die die Normale der Ebene zeigt."""
+        punkt, normale = Vector(punkt), Vector(normale).normalized()
+        alt = self.mi(von)
+        treffer = [f for f in self.bm.faces
+                   if f.material_index == alt and bereich(f.calc_center_median())]
+        geom = {*treffer, *(e for f in treffer for e in f.edges),
+                *(v for f in treffer for v in f.verts)}
+        neu = bmesh.ops.bisect_plane(self.bm, geom=list(geom), dist=1e-4,
+                                     plane_co=punkt, plane_no=normale)['geom']
+        for f in {*(g for g in neu if isinstance(g, bmesh.types.BMFace)),
+                  *(f for f in treffer if f.is_valid)}:
+            if f.material_index == alt and \
+                    max(((v.co - punkt).dot(normale) for v in f.verts), key=abs) > 0:
+                f.material_index = self.mi(nach)
+
+    def mesh(self, name, ursprung=(0, 0, 0), gewichtet=False):
+        """Fertiges Mesh relativ zum Ursprung, mit Schattierung und UV-Karte."""
+        bm = self.bm
+        bmesh.ops.translate(bm, verts=bm.verts, vec=-Vector(ursprung))
+        bmesh.ops.dissolve_degenerate(bm, dist=2e-5, edges=bm.edges)
+        for f in [f for f in bm.faces if f.calc_area() < 1e-8]:   # Splitter der Schriftzerlegung
+            bm.faces.remove(f)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+        bm.normal_update()
+        for f in bm.faces:
+            f.smooth = True
+        for e in bm.edges:
+            e.smooth = len(e.link_faces) == 2 and e.calc_face_angle(0.0) <= GLATT_BIS
+        uv = bm.loops.layers.uv.new("UVMap")          # Würfelprojektion, 1 Einheit = 1 m
+        for f in bm.faces:
+            n = [abs(k) for k in f.normal]
+            a, b = ((1, 2), (0, 2), (0, 1))[n.index(max(n))]
+            for l in f.loops:
+                l[uv].uv = (l.vert.co[a], l.vert.co[b])
+        mesh = bpy.data.meshes.new(name)
+        bm.to_mesh(mesh)
+        bm.free()
+        for schluessel in self.mats:
+            mesh.materials.append(material(schluessel))
+        if hasattr(mesh, 'use_auto_smooth'):           # nur Blender 4.0
+            mesh.use_auto_smooth = True
+            mesh.auto_smooth_angle = math.pi
+        return flaechennormalen(mesh) if gewichtet else mesh
+
+
+def flaechennormalen(mesh):
+    """Backt flächengewichtete Normalen ein, damit große Bleche eben schattiert werden."""
+    name = mesh.name
+    hilfs = bpy.data.objects.new(name + "_tmp", mesh)
+    bpy.context.scene.collection.objects.link(hilfs)
+    mod = hilfs.modifiers.new("Normalen", 'WEIGHTED_NORMAL')
+    mod.keep_sharp = True
+    dg = bpy.context.evaluated_depsgraph_get()
+    dg.update()
+    neu = bpy.data.meshes.new_from_object(hilfs.evaluated_get(dg), depsgraph=dg)
+    bpy.data.objects.remove(hilfs)
+    bpy.data.meshes.remove(mesh)
+    neu.name = name
+    return neu
+
+
+# =============================================================================
+# 3. FAHRZEUG: Objektverwaltung und Protokoll für die Konfigurationsdatei
+# =============================================================================
+class Fahrzeug:
+    """Hält Objekte, ihre Ursprünge in Fahrzeugkoordinaten und die Exportdaten."""
+
+    def __init__(self, name, daten):
+        self.name, self.d = name, daten
+        self.laenge = daten['laenge']
+        self.orte, self.objekte, self.zaehler = {}, {}, {}
+        self.protokoll = []                            # [(Abschnitt, {Feld: Wert}), ...]
+        self.vorlagen = {}                             # geteilte Meshes (Räder, Fahrwerke)
+        self.sammlung = bpy.data.collections.new(name)
+        bpy.context.scene.collection.children.link(self.sammlung)
+        self.wurzel = self.objekt(name + "_Root", None, (0, 0, 0), None)
+
+    def y(self, s):
+        """Y-Koordinate zum Abstand s von der Fahrzeugspitze."""
+        return s - self.laenge / 2
+
+    def nummer(self, art):
+        self.zaehler[art] = self.zaehler.get(art, 0) + 1
+        return f"{art}_{self.zaehler[art]:02d}"
+
+    def einmalig(self, name):
+        """Erstes Vorkommen ohne Endung, weitere mit _02, _03, ..."""
+        self.zaehler[name] = n = self.zaehler.get(name, 0) + 1
+        return name if n == 1 else f"{name}_{n:02d}"
+
+    def objekt(self, name, mesh, ursprung, eltern):
+        obj = bpy.data.objects.new(name, mesh)
+        ort = Vector(ursprung)
+        obj.location = ort - (self.orte[eltern.name] if eltern else Vector())
+        obj.parent = eltern
+        self.sammlung.objects.link(obj)
+        self.orte[name], self.objekte[name] = ort, obj
+        return obj
+
+    def aus_netz(self, name, netz, ursprung, eltern, gewichtet=False):
+        return self.objekt(name, netz.mesh(name, ursprung, gewichtet), ursprung, eltern)
+
+    def notiere(self, abschnitt, **felder):
+        self.protokoll.append((abschnitt, felder))
+
+
+# =============================================================================
+# 4. WAGENKASTEN
+# =============================================================================
+class Kopf:
+    """
+    Form eines Wagenkopfs.
+
+    tiefe     Länge des verjüngten Bereichs
+    p, q      Exponenten der Superellipse im Grundriss (groß = kantig)
+    profil    [(z, Rücksprung), ...] der Mittellinie von unten nach oben
+    scheibe   (z unten, z oben) der Frontscheibe
+    dach      zusätzlicher Rücksprung in der Dachrundung
+    ecken     statt p und q: feste Grundrisspunkte [(Breitenanteil, Tiefenanteil), ...]
+    s_front   Breitenanteil, bis zu dem Frontscheibe und Maske reichen
+    """
+
+    def __init__(self, tiefe, profil, scheibe, p=3.0, q=2.2, dach=0.6, ecken=None,
+                 s_front=0.74, lampen=(), anzeige=None, wischer=1):
+        self.tiefe, self.profil, self.scheibe, self.dach = tiefe, profil, scheibe, dach
+        self.s_front, self.lampen, self.anzeige = s_front, lampen, anzeige
+        self.wischer, self.eben = wischer, ecken is not None
+        if ecken:
+            self.punkte = list(ecken)
+        else:
+            self.punkte = [((1 - f ** q) ** (1 / p), f) for f in (0.12, 0.30, 0.48, 0.64, 0.72)]
+            spitze = (1 - 0.16 ** p) ** (1 / q)        # innerste Spalte liegt genau vorn
+            self.punkte += [(s, (1 - s ** p) ** (1 / q) / spitze)
+                            for s in (s_front, 0.62, 0.48, 0.32, 0.16)]
+
+    def ruecksprung(self, z):
+        p = self.profil
+        if z <= p[0][0]:
+            return p[0][1]
+        for (z1, r1), (z2, r2) in zip(p, p[1:]):
+            if z <= z2:
+                return r1 + (r2 - r1) * (z - z1) / (z2 - z1)
+        return p[-1][1]
+
+
+class Kasten(Netz):
+    """
+    Wagenkasten auf einem Raster aus Zeilen (Höhen) und Spalten (Längspositionen).
+    u läuft vom Kopf (bei Mittelteilen vom vorderen Gelenk) zum anderen Gelenk.
+    """
+
+    def __init__(self, fz, w):
+        super().__init__()
+        self.fz, self.w, self.kopf, self.h = fz, w, w['kopf'], w['hoehen']
+        self.richtung = 1 if w['art'] != 'heck' else -1          # Vorzeichen von dy/du
+        self.y0 = fz.y(w['s0'] if self.richtung > 0 else w['s0'] + w['laenge'])
+        h, kopf = self.h, self.kopf
+        self.halb = fz.d['breite'] / 2
+
+        zonen = [z for b, z1, z2, _ in fz.d['farben'] for z in (z1, z2)]
+        hoehen = {h['unten'], h['schwelle'], h['fenster_u'], h['fenster_o'], h['traufe'], *zonen}
+        if 'rahmen' in h:
+            hoehen |= {h['rahmen'], h['kopf_unten']}
+        if kopf:
+            hoehen |= {*kopf.scheibe, *(z for z, _ in kopf.profil)}
+        gerade = sorted(z for z in hoehen if h['unten'] <= z <= h['traufe'])
+        self.zeilen = [(z, self.breite(z), 0.0) for z in gerade]
+        for grad in (25, 50, 72, 90):                             # Dachrundung
+            c = 1 - math.cos(math.radians(grad))
+            self.zeilen.append((h['traufe'] + (h['dach'] - h['traufe'])
+                                * math.sin(math.radians(grad)),
+                                self.breite(h['traufe']) - h['einzug'] * c, c))
+
+        self.u_a = 0.0 if kopf else BALG / 2
+        self.u_b = w['laenge'] - BALG / 2
+        anfang = kopf.tiefe if kopf else self.u_a
+        self.tueren = w['tueren']
+        self.stationen = self._stationen(anfang)
+        us = {anfang, self.u_b, *(u for f in self.stationen for u in f[:2])}
+        radkasten = fz.d['radkasten'] / 2
+        self.kaesten = [(u - radkasten, u + radkasten) for u, _ in w['fahrwerke']]
+        us |= {u for k in self.kaesten for u in k}
+        us = sorted(round(u, 4) for u in us)
+        us = [u for i, u in enumerate(us) if i == 0 or u - us[i - 1] > 5e-4]
+        self.spalten = [(u, None, None) for u in reversed(us)]
+        self.n_gerade = len(self.spalten)
+        if kopf:
+            self.spalten += [(None, s, f) for s, f in kopf.punkte]
+        self._netz()
+
+    def breite(self, z):
+        """Halbe Breite: ebene Seitenwand mit leichter Neigung nach innen."""
+        h = self.h
+        return self.halb - 0.030 * (z - h['unten']) / (h['traufe'] - h['unten'])
+
+    def y(self, u):
+        return self.y0 + self.richtung * u
+
+    def _stationen(self, anfang):
+        """Teilt die Seitenwand in Türen und Fenster auf: [(u1, u2, Tür oder None), ...]."""
+        felder = [(u - b / 2, u + b / 2, (u, b, n)) for u, b, n in self.tueren]
+        grenzen = [anfang + 0.06] + [w for f in sorted(felder) for w in f[:2]] + [self.u_b - 0.12]
+        for a, b in zip(grenzen[::2], grenzen[1::2]):
+            a, b = a + 0.07, b - 0.07
+            if b - a < 0.35:
+                continue
+            n = max(1, round((b - a) / 1.45))
+            for i in range(n):
+                teil = (b - a + 0.10) / n
+                felder.append((a + i * teil, a + (i + 1) * teil - 0.10, None))
+        return sorted(felder, key=lambda f: f[0])
+
+    # --- Raster ---------------------------------------------------------------
+    def _punkt(self, seite, spalte, zeile):
+        u, s, f = spalte
+        z, hb, rund = zeile
+        if u is None:
+            sprung = self.kopf.ruecksprung(z) + self.kopf.dach * rund
+            u = self.kopf.tiefe - (self.kopf.tiefe - sprung) * f
+            hb *= s
+        return Vector((-hb if seite == 'R' else hb, self.y(u), z))
+
+    def farbe(self, teil, z):
+        """Letzte passende Farbzone aus den Fahrzeugdaten."""
+        art = self.w['art']
+        passend = [mat for bereich, z1, z2, mat in self.fz.d['farben'] if z1 <= z <= z2
+                   and bereich in ('alles', teil, art, f"{art}-{teil}")]
+        return passend[-1]
+
+    def _netz(self):
+        bm, ns, nz = self.bm, len(self.spalten), len(self.zeilen)
+        self.v, self.f = {}, {}
+
+        def ecke(*k):
+            if k not in self.v:
+                self.v[k] = bm.verts.new(self._punkt(k[0], self.spalten[k[1]], self.zeilen[k[2]]))
+            return self.v[k]
+
+        def neu(key, ecken, mat):
+            self.f[key] = f = bm.faces.new([ecke(*e) for e in ecken])
+            f.material_index = self.mi(mat)
+
+        hochflur = 'rahmen' in self.h
+        unten, offen = [], []
+        for c in range(ns - 1):
+            z, frei = self.h['unten'], False
+            if c >= self.n_gerade - 1:
+                z = self.h.get('kopf_unten', z)
+            else:
+                m = (self.spalten[c][0] + self.spalten[c + 1][0]) / 2
+                if any(a < m < b for a, b in self.kaesten):
+                    z, frei = self.h.get('rahmen', z), not hochflur
+            unten.append(self.zeile(z))
+            offen.append(frei)
+        for c in range(ns - 1):
+            if c < self.n_gerade - 1:
+                teil = 'seite'
+            else:
+                teil = 'stirn' if self.spalten[c][1] and \
+                    self.spalten[c][1] <= self.kopf.s_front + 1e-6 else 'kopf'
+            for r in range(unten[c], nz - 1):
+                zm = (self.zeilen[r][0] + self.zeilen[r + 1][0]) / 2
+                for s in 'RL':
+                    neu((s, c, r), [(s, c, r), (s, c + 1, r), (s, c + 1, r + 1), (s, c, r + 1)],
+                        self.farbe(teil, zm))
+            for key, r, mat in (('boden', unten[c], 'fahrwerk'), ('dach', nz - 1, 'dach')):
+                if key == 'dach' or not offen[c]:
+                    neu((key, c), [('R', c, r), ('R', c + 1, r), ('L', c + 1, r), ('L', c, r)],
+                        mat)
+            if c and unten[c] != unten[c - 1]:
+                for r in range(*sorted((unten[c], unten[c - 1]))):
+                    neu(('schott', c, r), [('R', c, r), ('R', c, r + 1), ('L', c, r + 1),
+                                           ('L', c, r)], 'fahrwerk')
+        for art, c, r0 in (('ende', 0, unten[0]), ('stirn', ns - 1, unten[-1])):
+            for r in range(r0, nz - 1):
+                zm = (self.zeilen[r][0] + self.zeilen[r + 1][0]) / 2
+                neu((art, r), [('R', c, r), ('R', c, r + 1), ('L', c, r + 1), ('L', c, r)],
+                    self.farbe('stirn', zm) if art == 'stirn' and self.kopf else 'schwarz')
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        if not hochflur:                              # Radkästen über den Losradfahrwerken
+            for a, b in self.kaesten:
+                x, z1, z2 = self.halb - 0.08, self.h['unten'], self.fz.d['rad'] * 2 + 0.09
+                y1, y2 = self.y(a), self.y(b)
+                kasten = self.loft([[Vector((px, py, pz)) for px, py in
+                                     ((-x, y1), (x, y1), (x, y2), (-x, y2))]
+                                    for pz in (z1, z2)], 'fahrwerk')
+                bm.faces.remove(min(kasten, key=lambda f: f.calc_center_median().z))
+
+    def zeile(self, z):
+        return next(i for i, zz in enumerate(self.zeilen) if abs(zz[0] - z) < 1e-4)
+
+    def zeilen_von(self, z1, z2):
+        return range(self.zeile(z1), self.zeile(z2))
+
+    def seitenfeld(self, seite, u1, u2, z1, z2):
+        sp = [c for c in range(self.n_gerade - 1) if self.spalten[c][0] <= u2 + 1e-3
+              and self.spalten[c + 1][0] >= u1 - 1e-3]
+        return [self.f[seite, c, r] for c in sp for r in self.zeilen_von(z1, z2)]
+
+    def kopfseite(self, seite, z1, z2):
+        """Seitenscheibe des Fahrerraums im verjüngten Bereich."""
+        n = self.n_gerade
+        sp = [n - 1] if self.kopf.eben else [n, n + 1, n + 2]
+        return [self.f[seite, c, r] for c in sp for r in self.zeilen_von(z1, z2)]
+
+    def stirnfeld(self, z1, z2):
+        sp = [c for c in range(self.n_gerade, len(self.spalten) - 1)
+              if self.spalten[c][1] <= self.kopf.s_front + 1e-6]
+        reihen = self.zeilen_von(z1, z2)
+        return [self.f[s, c, r] for s in 'RL' for c in sp for r in reihen] + \
+            [self.f['stirn', r] for r in reihen]
+
+    # --- Ausstattung ----------------------------------------------------------
+    def durchbruch(self, flaechen, richtung, tiefe, mat='schwarz'):
+        """Schneidet ein Feld aus und zieht seinen Rand als Laibung nach innen."""
+        rand = [e for e in {e for f in flaechen for e in f.edges}
+                if sum(f in flaechen for f in e.link_faces) == 1]
+        bmesh.ops.delete(self.bm, geom=flaechen, context='FACES')
+        geo = bmesh.ops.extrude_edge_only(self.bm, edges=rand)['geom']
+        for g in geo:
+            if isinstance(g, bmesh.types.BMVert):
+                g.co += Vector(richtung) * tiefe
+            elif isinstance(g, bmesh.types.BMFace):
+                g.material_index = self.mi(mat)
+
+    def ausbauen(self):
+        """Fenster, Türöffnungen, Frontscheibe und Wagenübergang."""
+        h, eben = self.h, self.kopf.eben if self.kopf else self.fz.d['kopf'].eben
+        radius, rahmen = (0.08, 'schwarz') if eben else (0.05, None)
+        seiten = self.fz.d.get('tuerseiten', 'R')
+        for a, b, tuer in self.stationen:
+            for s in 'RL':
+                if tuer and s in seiten:
+                    self.durchbruch(self.seitenfeld(s, a, b, h['schwelle'], h['fenster_o']),
+                                    (1 if s == 'R' else -1, 0, 0), 0.055)
+                else:
+                    self.fenster(self.seitenfeld(s, a, b, h['fenster_u'], h['fenster_o']),
+                                 rand=0.022, radius=radius, rahmen=rahmen)
+        for art in ('ende',) if self.kopf else ('ende', 'stirn'):
+            felder = [self.f[art, r] for r in self.zeilen_von(h['schwelle'], h['fenster_o'])]
+            ring = bmesh.ops.inset_region(self.bm, faces=felder, thickness=0.30,
+                                          use_boundary=True, use_even_offset=True)['faces']
+            for r in ring:
+                r.material_index = self.mi('schwarz')
+            bmesh.ops.delete(self.bm, geom=felder, context='FACES')
+        if not self.kopf:
+            return
+        for s in 'RL':
+            feld = self.kopfseite(s, h['fenster_u'], h['fenster_o'])
+            if eben:
+                self.fenster(feld, rand=0.03, radius=0.07, rahmen='schwarz')
+            else:
+                self.einlassen(feld, 'glas', rand=0.025)
+        feld = self.stirnfeld(*self.kopf.scheibe)
+        if eben:
+            self.fenster(feld, rand=0.035, radius=0.09, rahmen='schwarz')
+        else:
+            self.einlassen(feld, 'glas', rand=0.025)
+
+    def innenraum(self):
+        """Fußboden und Sitzreihen, durch die getönten Scheiben sichtbar."""
+        z, x = self.h['boden'], self.halb - 0.07
+        u1 = self.kopf.tiefe + 0.55 if self.kopf else self.u_a
+        ya, yb = sorted((self.y(u1), self.y(self.u_b)))
+        self.quader((0, (ya + yb) / 2, z - 0.01), (2 * x, yb - ya, 0.02), 'innen')
+        for s in (-1, 1):                              # Deckenleuchten
+            self.quader((s * 0.45, (ya + yb) / 2, self.h['dach'] - 0.03),
+                        (0.12, (yb - ya) * 0.86, 0.02), 'licht_innen')
+        u = u1 + 0.75
+        while u < self.u_b - 0.45:
+            for s in (-1, 1):
+                frei = 'RL'[s > 0] in self.fz.d.get('tuerseiten', 'R')
+                if frei and any(abs(u - t[0]) < t[1] / 2 + 0.42 for t in self.tueren):
+                    continue
+                zs = z
+                if any(a - 0.3 < u < b + 0.3 for a, b in self.kaesten):
+                    zs = max(z, self.fz.d['rad'] * 2 + 0.09)
+                self.quader((s * (x - 0.44), self.y(u), zs + 0.40), (0.84, 0.42, 0.10), 'polster')
+                self.quader((s * (x - 0.44), self.y(u + 0.23), zs + 0.68), (0.84, 0.07, 0.58),
+                            'polster')
+            u += 0.85
+
+    def dachaufbauten(self, u_buegel):
+        """Gerätekästen mit Lüftergittern; der Bereich des Stromabnehmers bleibt frei."""
+        z0, z1 = self.zeilen[-1][0], self.h['geraete']
+        a = self.kopf.tiefe + 0.75 if self.kopf else self.u_a + 0.25
+        b = self.u_b - 0.25
+        frei = [(a, b)] if u_buegel is None else [(a, u_buegel - 1.0), (u_buegel + 1.0, b)]
+        x = self.halb * 0.58
+        tief = 0.003 if x < self.zeilen[-1][1] else 0.018   # so tief, wie das Dach dort abfällt
+        for a, b in frei:
+            if b - a < 0.9:
+                continue
+            n = max(1, round((b - a) / 2.3))
+            for i in range(n):
+                y1, y2 = sorted((self.y(a + (b - a) * i / n + 0.08),
+                                 self.y(a + (b - a) * (i + 1) / n - 0.08)))
+                kasten = self.loft([[Vector((px, py, z)) for px, py in
+                            ((-x + e, y1 + e), (x - e, y1 + e), (x - e, y2 - e), (-x + e, y2 - e))]
+                           for z, e in ((z0 - tief, 0.0), (z1 - 0.10, 0.0), (z1 - 0.008, 0.09))],
+                          'dach')
+                self.bm.faces.remove(min(kasten, key=lambda f: f.calc_center_median().z))
+                for k in (0.27, 0.73):                # Lüfter
+                    self.quader((0, y1 + (y2 - y1) * k, z1 - 0.004),
+                                (x * 1.1, min(0.5, (y2 - y1) * 0.32), 0.008), 'fahrwerk')
+
+
+def strahl(bvh, ort, richtung):
+    """Trefferpunkt und Außennormale auf dem Wagenkasten."""
+    ziel, n, _, _ = bvh.ray_cast(Vector(ort), Vector(richtung))
+    if ziel is None:
+        raise RuntimeError(f"Kein Punkt auf der Außenhaut bei {tuple(ort)}")
+    return ziel, n if n.dot(Vector(richtung)) < 0 else -n
+
+
+def text_auf_flaeche(netz, bvh, text, ort, hoehe, blick, mat, breite=9.0):
+    """Schrift, die der Außenhaut folgt. blick: Richtung, in die der Betrachter schaut."""
+    kurve = bpy.data.curves.new("Text_tmp", 'FONT')
+    kurve.body, kurve.resolution_u = text, 1
+    hilfs = bpy.data.objects.new("Text_tmp", kurve)
+    bpy.context.scene.collection.objects.link(hilfs)
+    dg = bpy.context.evaluated_depsgraph_get()
+    dg.update()
+    mesh = bpy.data.meshes.new_from_object(hilfs.evaluated_get(dg))
+    bpy.data.objects.remove(hilfs)
+    bpy.data.curves.remove(kurve)
+    xs, ys = [v.co.x for v in mesh.vertices], [v.co.y for v in mesh.vertices]
+    faktor = min(hoehe / (max(ys) - min(ys)), breite / (max(xs) - min(xs)))
+    mx, my = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+    blick = Vector(blick)
+    rechts = blick.cross(Vector((0, 0, 1)))
+    verts = []
+    for v in mesh.vertices:
+        start = Vector(ort) + rechts * (v.co.x - mx) * faktor
+        start.z += (v.co.y - my) * faktor
+        verts.append(netz.bm.verts.new(strahl(bvh, start, blick)[0] - blick * 0.004))
+    for p in mesh.polygons:
+        f = netz.bm.faces.new([verts[i] for i in p.vertices])
+        f.normal_update()
+        if f.normal.dot(blick) > 0:
+            f.normal_flip()
+        f.material_index = netz.mi(mat)
+    bpy.data.meshes.remove(mesh)
+
+
+# =============================================================================
+# 5. BAUGRUPPEN
+# =============================================================================
+def baue_wagen(fz, w, zug):
+    """Wagon_XX samt Lampen, Türen, Fahrerstand und Kupplung."""
+    name = fz.nummer("Wagon")
+    k = Kasten(fz, w)
+    bvh = BVHTree.FromBMesh(k.bm)
+    k.ausbauen()
+    for art, punkt, normale, von, nach, bereich in fz.d.get('schnitte', ()):
+        if art == w['art']:                            # Angaben als (x, u, z)
+            k.farbschnitt((punkt[0], k.y(punkt[1]), punkt[2]),
+                          (normale[0], k.richtung * normale[1], normale[2]), von, nach,
+                          lambda p, b=bereich: b(p.x, (p.y - k.y0) * k.richtung, p.z))
+    k.innenraum()
+    k.dachaufbauten(w['buegel'])
+
+    gelenk = w['s0'] + (w['laenge'] if w['erster'] else 0.0)
+    ursprung = Vector((0, fz.y(gelenk), 0))
+    lichter = {}
+    if w['kopf']:
+        lichter = baue_stirn(fz, k, bvh, w, zug)
+    obj = fz.aus_netz(name, k, ursprung, fz.wurzel, gewichtet=True)
+    fz.notiere(name, art=w['art'], modul_laenge_m=w['laenge'], origin=ursprung,
+               vorderes_ende=Vector((0, fz.y(w['s0']), 0)),
+               hinteres_ende=Vector((0, fz.y(w['s0'] + w['laenge']), 0)))
+    for licht, netz in lichter.items():
+        lname = fz.nummer(licht)
+        orte = [v.co for v in netz.bm.verts]
+        mitte = sum(orte, Vector()) / len(orte)
+        # Grundzustand: vorn Weiß, hinten Rot; alles Übrige schaltet erst das Spiel ein
+        an = licht == ("Light_Front" if w['art'] == 'bug' else "Light_Rear")
+        leuchte = fz.aus_netz(lname, netz, mitte, obj)
+        leuchte.hide_render = not an
+        leuchte.hide_set(not an)
+        fz.notiere(lname, wagen=name, origin=mitte, grundzustand="an" if an else "aus")
+    baue_tueren(fz, k, obj)
+    if w['kopf'] and (w['art'] == 'bug' or fz.d.get('zweirichter')):
+        baue_fahrerstand(fz, k, obj)
+    if w['kupplung']:
+        baue_kupplung(fz, k, obj, w['kupplung'])
+    if w['buegel'] is not None:
+        baue_stromabnehmer(fz, k.y(w['buegel']), k.zeilen[-1][0], obj, w['buegel_oben'])
+    return obj
+
+
+def baue_stirn(fz, k, bvh, w, zug):
+    """Lampen, Zielanzeige, Wischer und Wagennummer. Liefert die schaltbaren Lichter."""
+    kopf, d = k.kopf, k.richtung
+    front = k.y0 - d * 1.0                             # Startebene der Suchstrahlen
+    blick = (0, d, 0)
+    bug, frei = w['art'] == 'bug', not w['gekuppelt']
+    lichter = {}
+
+    def linse(netz, ort, n, form, mat, dicke):
+        m = Matrix.Translation(ort) @ n.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+        if len(form) == 1:
+            netz.drehen([(0, -0.02), (form[0], -0.02), (form[0], dicke), (0, dicke + 0.006)],
+                        mat, ort, n, 20)
+        else:
+            netz.loft([[m @ Vector((x, y, z)) for x, y in rechteck(*form, 0.03)]
+                       for z in (-0.02, dicke)], mat)
+
+    # Rollen: vorn = Scheinwerfer, hinten = Schlusslicht, brems, blink = Fahrtrichtung
+    for rolle, x, z, form in kopf.lampen:
+        zeigt = {'vorn': bug or fz.d.get('zweirichter'),
+                 'hinten': not bug or fz.d.get('zweirichter'),
+                 'brems': not bug or fz.d.get('zweirichter'), 'blink': True}[rolle]
+        if not zeigt:
+            continue
+        licht, mat = {'vorn': ("Light_Front", 'licht_weiss'), 'hinten': ("Light_Rear", 'licht_rot'),
+                      'brems': ("Light_Brake", 'licht_rot'),
+                      'blink': ("Light_Blinker", 'licht_orange')}[rolle]
+        for s in (-1, 1):
+            ort, n = strahl(bvh, (s * x, front, z), blick)
+            linse(k, ort, n, tuple(g + 0.03 for g in form), 'schwarz', 0.006)
+            linse(k, ort, n, form, 'linse', 0.012)
+            # Gekuppelte Wagenenden bleiben dunkel, nur die Blinker sind überall aktiv
+            if frei or rolle == 'blink':
+                schluessel = licht + (("_R" if s < 0 else "_L") if rolle == 'blink' else "")
+                linse(lichter.setdefault(schluessel, Netz()), ort, n, form, mat, 0.016)
+    if kopf.anzeige:
+        ziel = fz.d['ziel'] if bug or fz.d.get('zweirichter') else fz.d['ziel'].split()[0]
+        text_auf_flaeche(k, bvh, ziel, (0, front, kopf.anzeige[0]), kopf.anzeige[1], blick,
+                         'led', breite=kopf.anzeige[2])
+    if bug or fz.d.get('zweirichter'):
+        z1, z2 = kopf.scheibe
+        for i in range(kopf.wischer):
+            x0 = 0.12 if kopf.wischer == 1 else (-0.42, 0.16)[i]
+            punkte = [strahl(bvh, (d * (x0 + dx), front, z1 + dz), blick)[0]
+                      - Vector(blick) * 0.022 for dx, dz in ((0, 0.05), (0.13, 0.40), (0.24, 0.74))]
+            for p, q in zip(punkte, punkte[1:]):
+                k.stab(p, q, 0.009, 'gummi', segmente=5)
+    if fz.d.get('nummern'):
+        nr = fz.d['nummern'][zug]
+        x, z, gross, mat = fz.d['nummer_stirn']
+        text_auf_flaeche(k, bvh, nr, (-d * x, front, z), gross, blick, mat)
+        u, z, gross, mat = fz.d['nummer_seite']
+        for s in (-1, 1):
+            text_auf_flaeche(k, bvh, nr, (s * 3.0, k.y(u), z), gross, (-s, 0, 0), mat)
+    if fz.d.get('kupplung') and not kopf.eben:         # Öffnung der Bugschürze
+        k.quader((0, k.y0 + d * 0.13, 0.52), (0.62, 0.30, 0.36), 'schwarz')
+    return lichter
+
+
+def baue_tueren(fz, k, wagen):
+    """Ein Objekt je Türblatt; Origin unten an der Führungskante am äußeren Türrand."""
+    h = k.h
+    z1, z2 = h['schwelle'] + 0.012, h['fenster_o'] - 0.012
+    for s in fz.d.get('tuerseiten', 'R'):
+        vz = -1 if s == 'R' else 1
+        for u, breite, blaetter in sorted(k.tueren, key=lambda t: k.y(t[0])):
+            y_mitte = k.y(u)
+            tuer = fz.nummer("Tuer")
+            for i in range(blaetter):
+                y1 = y_mitte - breite / 2 + breite * i / blaetter + 0.006
+                y2 = y_mitte - breite / 2 + breite * (i + 1) / blaetter - 0.006
+                # Führungskante: außen am Türrand, bei einflügeligen Türen hinten
+                kante = y1 if blaetter == 2 and i == 0 else y2
+                blatt = Netz()
+                vorn, hinten = ([Vector((vz * (k.breite(z) - t), y, z)) for y, z in
+                                 ((y1, z1), (y2, z1), (y2, z2), (y1, z2))] for t in (0.004, 0.044))
+                blatt.loft([hinten, vorn], fz.d['tuerfarbe'])
+                zg = h['fenster_u'] if 'rahmen' in h else h['schwelle'] + 0.42
+                for innen in (False, True):            # außen Fenster, innen offener Ausschnitt
+                    wand = max(blatt.bm.faces, key=lambda f: f.calc_center_median().x * vz
+                               * (-1 if innen else 1))
+                    schnitt = bmesh.ops.bisect_plane(
+                        blatt.bm, geom=[wand, *wand.edges, *wand.verts], dist=1e-5,
+                        plane_co=(0, 0, zg - 0.04), plane_no=(0, 0, 1))['geom']
+                    oben = max((g for g in schnitt if isinstance(g, bmesh.types.BMFace)),
+                               key=lambda f: f.calc_center_median().z)
+                    if innen:
+                        bmesh.ops.inset_region(blatt.bm, faces=[oben], thickness=0.075,
+                                               use_boundary=True, use_even_offset=True)
+                        blatt.bm.faces.remove(oben)
+                    else:
+                        blatt.fenster([oben], rand=0.075, radius=0.05, tiefe=0.008)
+                if 'tuerfarbe_unten' in fz.d:
+                    blatt.farbschnitt((0, 0, h['rahmen'] if 'rahmen' in h else 0.45), (0, 0, -1),
+                                      fz.d['tuerfarbe'], fz.d['tuerfarbe_unten'])
+                name = fz.nummer("Door")
+                ursprung = Vector((vz * k.breite(z1), kante, z1))
+                fz.aus_netz(name, blatt, ursprung, wagen)
+                fz.notiere(name, wagen=wagen.name, tuer=int(tuer[-2:]), blatt=i + 1,
+                           seite="rechts" if s == 'R' else "links", origin=ursprung,
+                           tuermitte=Vector((vz * k.breite(z1), y_mitte, z1)),
+                           blattbreite_m=y2 - y1, oeffnet_y=-1 if kante == y1 else 1)
+
+
+def baue_fahrerstand(fz, k, wagen):
+    """Pult, Sitz, Hebel, Anzeigen und Rückwand; Origin unter dem Fahrersitz."""
+    t, d = Netz(), k.richtung
+    z = k.h['boden'] if 'rahmen' in k.h else k.h['boden'] + 0.22
+    pult = max(0.42, k.kopf.ruecksprung(1.1) + (0.55 if k.kopf.eben else 0.80))
+    sitz = pult + 0.95
+    wand = max(sitz + 0.42, k.kopf.tiefe)
+
+    def q(x, u, zz, gx, gu, gz, mat):
+        t.quader((x, k.y(u), z + zz), (gx, gu, gz), mat)
+
+    q(0, (pult - 0.25 + wand) / 2, -0.03, 1.36, wand - pult + 0.25, 0.06, 'innen')
+    y1, y2 = k.y(pult - 0.22), k.y(pult + 0.24)
+    t.prisma([(y1, z), (y2 - d * 0.12, z), (y2 - d * 0.12, z + 0.62), (y2, z + 0.68),
+              (y2, z + 0.74), (y1, z + 0.86)], -0.60, 0.60, 'x', 'dunkelgrau')
+    q(-0.30, pult + 0.02, 0.90, 0.34, 0.05, 0.20, 'schwarz')         # Bildschirme
+    q(0.12, pult + 0.02, 0.90, 0.34, 0.05, 0.20, 'schwarz')
+    for i in range(5):                                              # Taster
+        q(-0.44 + i * 0.10, pult + 0.17, 0.765, 0.035, 0.035, 0.02,
+          ('licht_orange', 'metall', 'metall', 'licht_rot', 'metall')[i])
+    t.stab((0.40, k.y(pult + 0.12), z + 0.74), (0.40, k.y(pult + 0.08), z + 0.92), 0.014, 'metall')
+    t.stab((0.40, k.y(pult + 0.08), z + 0.91), (0.40, k.y(pult + 0.08), z + 0.97), 0.028,
+           'schwarz', segmente=10)                                  # Fahrhebel
+    t.stab((0, k.y(sitz), z), (0, k.y(sitz), z + 0.42), 0.05, 'metall')
+    q(0, sitz, 0.46, 0.48, 0.46, 0.10, 'polster')
+    q(0, sitz + 0.24, 0.83, 0.46, 0.09, 0.66, 'polster')
+    q(0, sitz + 0.25, 1.24, 0.26, 0.07, 0.16, 'polster')
+    q(0, wand, 0.52, 1.50, 0.04, 1.04, 'hellgrau')                  # Rückwand mit Glas
+    q(0, wand, 1.35, 1.50, 0.015, 0.62, 'glas')
+    name = fz.einmalig("Cockpit_Interior")
+    ursprung = Vector((0, k.y(sitz), 0))
+    fz.aus_netz(name, t, ursprung, wagen)
+    fz.notiere(name, wagen=wagen.name, origin=ursprung,
+               augpunkt=Vector((0, k.y(sitz - 0.05), z + 1.22)))
+
+
+def baue_kupplung(fz, k, wagen, ueberstand):
+    """Scharfenbergkupplung; ihre Kuppelebene liegt ueberstand vor der Stirn."""
+    t, d = Netz(), -k.richtung                         # d zeigt vom Fahrzeug weg
+    z, y_kopf = 0.52, k.y0 + d * ueberstand
+    y_bolzen = k.y0 - d * 0.46
+
+    def ring(y, b, h):
+        return [Vector((x, y, z + 0.03 + zz)) for x, zz in rechteck(b, h, 0.035)]
+
+    t.stab((0, y_bolzen, z - 0.10), (0, y_bolzen, z + 0.12), 0.07, 'fahrwerk', segmente=12)
+    t.stab((0, y_bolzen, z), (0, y_kopf - d * 0.14, z), 0.05, 'fahrwerk', segmente=12)
+    t.stab((0, y_bolzen + d * 0.14, z), (0, y_bolzen + d * 0.32, z), 0.085, 'fahrwerk',
+           segmente=12)
+    t.loft([ring(y_kopf - d * 0.16, 0.19, 0.17), ring(y_kopf - d * 0.09, 0.32, 0.23),
+            ring(y_kopf, 0.36, 0.26)], 'fahrwerk')
+    # Kegel und Trichter liegen drehsymmetrisch, zwei gleiche Köpfe greifen ineinander
+    t.drehen([(0, 0), (0.075, 0), (0.06, 0.02), (0.02, 0.07), (0, 0.07)], 'metall',
+             (d * 0.085, y_kopf, z + 0.05), (0, d, 0), 14)
+    t.drehen([(0.045, 0.001), (0.085, 0.001), (0.085, 0.012), (0.045, 0.004)], 'metall',
+             (-d * 0.085, y_kopf, z + 0.05), (0, d, 0), 14)
+    t.quader((0, y_kopf - d * 0.09, z - 0.15), (0.24, 0.16, 0.11), 'fahrwerk')
+    name = fz.nummer("Coupler")
+    ursprung = Vector((0, y_bolzen, z))
+    fz.aus_netz(name, t, ursprung, wagen)
+    fz.notiere(name, wagen=wagen.name, origin=ursprung, kuppelebene=Vector((0, y_kopf, z)))
+
+
+def rad_mesh(fz, vz):
+    """Rad mit Spurkranz; vz = -1 rechts, +1 links. Ursprung in der Radmitte."""
+    schluessel = ('rad', vz)
+    if schluessel not in fz.vorlagen:
+        r, t = fz.d['rad'], Netz()
+        x0 = vz * -0.027                               # Rückenfläche des Spurkranzes
+        t.drehen([(0, 0), (r + 0.010, 0), (r + 0.022, 0.012), (r + 0.010, 0.026), (r, 0.030),
+                  (r, 0.108), (r - 0.05, 0.112), (r - 0.07, 0.078), (0.11, 0.070),
+                  (0.10, 0.118), (0, 0.118)], 'fahrwerk', (x0, 0, 0), (vz, 0, 0), 28)
+        for f in t.bm.faces:                           # blanke Lauffläche
+            if abs(f.calc_center_median().yz.length - r) < 0.006:
+                f.material_index = t.mi('metall')
+        for i in range(5):
+            w = 2 * math.pi * i / 5
+            p = Vector((x0 + vz * 0.112, 0.075 * math.cos(w), 0.075 * math.sin(w)))
+            t.stab(p, p + Vector((vz * 0.014, 0, 0)), 0.012, 'metall', segmente=5)
+        fz.vorlagen[schluessel] = t.mesh("Rad_rechts" if vz < 0 else "Rad_links")
+    return fz.vorlagen[schluessel]
+
+
+def rahmen_mesh(fz, achsen, angetrieben):
+    """Drehgestellrahmen mit Federn, Motoren und Schienenbremsen; Ursprung mittig, Z = 0."""
+    schluessel = ('rahmen', achsen, angetrieben)
+    if schluessel in fz.vorlagen:
+        return fz.vorlagen[schluessel]
+    t, r = Netz(), fz.d['rad']
+    a = fz.d['achsstand'] / 2 if achsen == 2 else 0.0
+    halb, xr = fz.d['spur'] / 2, fz.d['spur'] / 2 + 0.165
+    hochflur = 'rahmen' in fz.d['hoehen']
+    for s in (-1, 1):
+        x1, x2 = s * (xr - 0.04), s * (xr + 0.04)
+        if achsen == 2:
+            t.prisma([(-a - 0.18, r + 0.22), (-a + 0.18, r + 0.22), (-0.46, r + 0.10),
+                      (0.46, r + 0.10), (a - 0.18, r + 0.22), (a + 0.18, r + 0.22),
+                      (a + 0.18, r + 0.14), (a - 0.20, r + 0.12), (0.40, r - 0.06),
+                      (-0.40, r - 0.06), (-a + 0.20, r + 0.12), (-a - 0.18, r + 0.14)],
+                     x1, x2, 'x', 'fahrwerk')
+            t.quader((s * (halb + 0.035), 0, 0.085), (0.07, 0.86, 0.09), 'fahrwerk')
+            for y in (-0.12, 0.12):                    # Sekundärfedern
+                t.stab((s * (xr + 0.01), y, r + 0.08), (s * (xr + 0.01), y, r + 0.28), 0.065,
+                       'metall', segmente=12)
+        else:
+            t.quader((s * xr, 0, r + 0.16), (0.08, 0.80, 0.10), 'fahrwerk')
+        for y in {-a, a}:                              # Achslager und Primärfedern
+            t.quader((s * xr, y, r), (0.13, 0.20, 0.17), 'fahrwerk')
+            t.stab((s * (xr + 0.06), y, r), (s * (xr + 0.095), y, r), 0.062, 'metall', segmente=12)
+            t.stab((s * xr, y, r + 0.07), (s * xr, y, r + 0.17), 0.05, 'metall', segmente=10)
+    for y in ((-0.34, 0.34) if achsen == 2 else (-0.30, 0.30)):
+        t.quader((0, y, r + 0.05), (2 * xr, 0.10, 0.12), 'fahrwerk')
+    if hochflur:                                       # durchgehende Achsen, Längsmotoren
+        t.quader((0, 0, r + 0.32), (2 * xr + 0.12, 0.32, 0.08), 'fahrwerk')
+        for y, s in ((-a, -1), (a, 1)):
+            t.stab((-xr, y, r), (xr, y, r), 0.05, 'metall', segmente=10)
+            t.stab((s * 0.16, y * 0.88, r), (s * 0.16, y * 0.16, r + 0.02), 0.15, 'fahrwerk',
+                   segmente=14)
+    elif angetrieben:                                  # Motoren längs außen am Rahmen
+        for s in (-1, 1):
+            t.stab((s * (xr + 0.02), -0.36, r - 0.02), (s * (xr + 0.02), 0.36, r - 0.02), 0.115,
+                   'fahrwerk', segmente=14)
+    fz.vorlagen[schluessel] = t.mesh(f"Fahrwerk_{achsen}achsig_{'T' if angetrieben else 'L'}")
+    return fz.vorlagen[schluessel]
+
+
+def baue_fahrwerk(fz, s, wagen, achsen, angetrieben):
+    """Bogie_XX mit einzeln drehbaren Rädern."""
+    name, y = fz.nummer("Bogie"), fz.y(s)
+    obj = fz.objekt(name, rahmen_mesh(fz, achsen, angetrieben), (0, y, 0), fz.wurzel)
+    a, r, halb = fz.d['achsstand'] / 2, fz.d['rad'], fz.d['spur'] / 2
+    raeder = []
+    for dy in ((-a, a) if achsen == 2 else (0.0,)):
+        for vz in (-1, 1):
+            rad = fz.nummer("Wheel")
+            fz.objekt(rad, rad_mesh(fz, vz), (vz * halb, y + dy, r), obj)
+            raeder.append(rad)
+    fz.notiere(name, wagen=wagen, origin=Vector((0, y, 0)), achsen=achsen,
+               achsstand_m=2 * a if achsen == 2 else 0.0, raddurchmesser_m=2 * r,
+               angetrieben=angetrieben, raeder=raeder)
+    for rad in raeder:
+        fz.notiere(rad, fahrwerk=name, origin=fz.orte[rad])
+
+
+def baue_faltenbalg(fz, s, vorn, hinten):
+    """Bellows_XX zwischen zwei Wagenkästen; Origin im Gelenkpunkt."""
+    t, y, h = Netz(), fz.y(s), fz.d['hoehen']
+    unten = min(h['schwelle'] + 0.04, 0.46)
+    oben, hb = h['traufe'] + 0.10, fz.d['breite'] / 2 - 0.09
+    falten = 7
+    l = BALG + 0.02
+
+    def ring(yy, einzug):
+        return [Vector((x, y + yy, (unten + oben) / 2 + z)) for x, z in
+                rechteck(2 * (hb - einzug), oben - unten - 2 * einzug, 0.22)]
+
+    ringe = [ring(-l / 2 + l * i / (2 * falten), 0.0 if i % 2 else 0.06)
+             for i in range(2 * falten + 1)]
+    flaechen = t.loft(ringe, 'gummi', deckel=False)
+    t.bm.normal_update()
+    if max(flaechen, key=lambda f: f.calc_center_median().x).normal.x < 0:
+        bmesh.ops.reverse_faces(t.bm, faces=flaechen)
+    x = 0.62                                           # Übergangsplatte
+    t.quader((0, y, h['boden'] - 0.015), (2 * x, l, 0.03), 'innen')
+    name = fz.nummer("Bellows")
+    fz.aus_netz(name, t, (0, y, 0), fz.wurzel)
+    fz.notiere(name, wagen_vorn=vorn, wagen_hinten=hinten, origin=Vector((0, y, 0)),
+               laenge_m=BALG)
+
+
+def baue_stromabnehmer(fz, y, z_dach, wagen, gehoben):
+    """Einholm-Stromabnehmer aus vier Teilen mit Origins in den Knickgelenken."""
+    l1, l2 = 1.28, 1.56
+    fuss = Vector((0, y - 0.25, z_dach + 0.27))
+    kopf = Vector((0, y - 0.05, FAHRDRAHT_Z - 0.10)) if gehoben else \
+        fuss + Vector((0, -0.42, 0.20))
+    sehne = kopf - fuss
+    a = (l1 ** 2 - l2 ** 2 + sehne.length ** 2) / (2 * sehne.length)
+    hoehe2 = l1 ** 2 - a ** 2
+    if hoehe2 <= 0:
+        raise ValueError("Stromabnehmer erreicht die Fahrdrahthöhe nicht")
+    e = sehne.normalized()
+    knie = fuss + e * a + Vector((0, e.z, -e.y)) * math.sqrt(hoehe2)
+
+    basis, unterarm, oberarm, wippe = Netz(), Netz(), Netz(), Netz()
+    for x in (-0.40, 0.40):
+        basis.quader((x, y, z_dach + 0.16), (0.06, 1.10, 0.05), 'fahrwerk')
+        for dy in (-0.46, 0.46):                       # Isolatoren
+            basis.stab((x, y + dy, z_dach - 0.05), (x, y + dy, z_dach + 0.14), 0.045, 'dach',
+                       segmente=10)
+    for dy in (-0.48, -0.25, 0.48):
+        basis.quader((0, y + dy, z_dach + 0.16), (0.86, 0.07, 0.045), 'fahrwerk')
+    for x in (-0.13, 0.13):
+        basis.quader((x, fuss.y, z_dach + 0.22), (0.03, 0.12, 0.14), 'fahrwerk')
+    basis.stab((0.22, y + 0.45, z_dach + 0.22), (0.22, y - 0.10, z_dach + 0.22), 0.045, 'metall')
+    quer = Vector((1, 0, 0))
+    unterarm.stab(fuss - quer * 0.15, fuss + quer * 0.15, 0.032, 'metall')
+    unterarm.stab(fuss, knie, 0.050, 'fahrwerk', radius2=0.036, segmente=12)
+    unterarm.stab(knie - quer * 0.09, knie + quer * 0.09, 0.034, 'metall')
+    for s in (-1, 1):
+        oberarm.stab(knie + quer * s * 0.06, kopf + quer * s * 0.30, 0.026, 'metall',
+                     radius2=0.020)
+    m = knie.lerp(kopf, 0.55)
+    oberarm.stab(m - quer * 0.19, m + quer * 0.19, 0.015, 'metall')
+    wippe.stab(kopf - quer * 0.36, kopf + quer * 0.36, 0.022, 'fahrwerk')
+    for dy in (-0.17, 0.17):
+        p = kopf + Vector((0, dy, 0.080))
+        wippe.quader(p, (1.04, 0.05, 0.04), 'fahrwerk')
+        for s in (-1, 1):                              # Auflaufhörner
+            wippe.stab(p + quer * s * 0.51, p + Vector((s * 0.68, 0, -0.03)), 0.015, 'metall')
+            wippe.stab(p + Vector((s * 0.68, 0, -0.03)), p + Vector((s * 0.78, 0, -0.15)), 0.015,
+                       'metall')
+            wippe.stab(kopf + quer * s * 0.30, p + quer * s * 0.30, 0.014, 'fahrwerk')
+    endung = fz.einmalig("Pantograph").replace("Pantograph", "")
+    eltern = wagen
+    for teil, netz, ort in (("Base", basis, Vector((0, y, z_dach))), ("LowerArm", unterarm, fuss),
+                            ("UpperArm", oberarm, knie), ("Head", wippe, kopf)):
+        name = f"Pantograph_{teil}{endung}"
+        obj = fz.aus_netz(name, netz, ort, eltern)
+        fz.notiere(name, wagen=wagen.name, eltern=eltern.name, origin=ort,
+                   zustand="gehoben" if gehoben else "abgesenkt")
+        eltern = obj
+
+
+# =============================================================================
+# 6. FAHRZEUGDATEN
+# =============================================================================
+# Maße in Metern. module: Längen von Gelenk zu Gelenk bzw. bis zur Fahrzeugspitze.
+# tueren: je Modul [(Mitte u, Breite, Blätter), ...], fahrwerke: je Modul [(Mitte u, Achsen), ...],
+# u zählt an beiden Enden vom Kopf aus, bei Mittelteilen vom vorderen Gelenk.
+# farben: [(Bereich, z von, z bis, Material), ...], der letzte Treffer gilt.
+#   Bereiche: alles | seite | kopf | stirn, auch als 'bug-stirn', 'heck-kopf' usw.
+NIEDERFLUR = dict(unten=0.22, schwelle=0.32, fenster_u=1.00, fenster_o=2.40, traufe=2.80,
+                  dach=3.12, einzug=0.42, geraete=3.50, boden=0.36)
+HOCHFLUR = dict(unten=0.42, kopf_unten=0.62, rahmen=0.80, schwelle=0.42, fenster_u=1.42,
+                fenster_o=2.46, traufe=2.68, dach=2.965, einzug=0.55, geraete=3.15, boden=0.90)
+TATRA_ECKEN = [(0.8045, 0.830), (0.790, 0.915), (0.752, 0.970), (0.700, 0.994), (0.6545, 1.0),
+               (0.273, 1.0)]
+
+
+def lampen(x, z, **teile):
+    """Lampenliste: rolle=(dx, dz, Form) relativ zur Grundposition."""
+    return [(rolle.rstrip('0123456789'), x + dx, z + dz, form)
+            for rolle, (dx, dz, form) in teile.items()]
+
+
+KOPF_FCB = Kopf(1.70, [(0.22, 0.10), (0.62, 0.0), (1.18, 0.0), (2.80, 0.34)], (1.30, 2.80),
+                dach=0.80, anzeige=(2.60, 0.15, 1.15), lampen=lampen(
+                    0.66, 0.86, vorn1=(0, 0, (0.068,)), vorn2=(0, 0.20, (0.068,)),
+                    hinten=(0, 0, (0.062,)), brems=(0, 0.20, (0.062,)),
+                    blink=(0.16, 0.10, (0.05, 0.16))))
+KOPF_CLASSIC = Kopf(1.45, [(0.22, 0.12), (0.58, 0.0), (0.98, 0.03), (2.80, 0.44)], (1.12, 2.80),
+                    p=2.8, q=2.4, dach=0.55, anzeige=(2.58, 0.15, 1.10), lampen=lampen(
+                        0.62, 0.80, vorn1=(0, 0, (0.075,)), vorn2=(-0.17, 0, (0.055,)),
+                        hinten=(0, 0, (0.070,)), brems=(-0.17, 0, (0.055,)),
+                        blink=(0.17, 0, (0.050,))))
+KOPF_ADVANCED = Kopf(1.68, [(0.22, 0.20), (0.60, 0.0), (0.90, 0.05), (2.80, 0.86)], (1.00, 2.80),
+                     p=2.7, q=2.2, dach=0.50, anzeige=(2.58, 0.15, 1.05), lampen=lampen(
+                         0.62, 0.78, vorn1=(0, 0, (0.24, 0.085)), hinten=(0, 0, (0.24, 0.085)),
+                         vorn2=(0, 0.11, (0.24, 0.030)), brems=(0, 0.11, (0.24, 0.045)),
+                         blink=(0.17, 0.05, (0.06, 0.19))))
+KOPF_VARIO = Kopf(1.25, [(0.22, 0.10), (0.66, 0.0), (1.06, 0.0), (2.80, 0.56)], (1.16, 2.80),
+                  p=5.0, q=2.8, dach=0.45, s_front=0.80, anzeige=(2.58, 0.16, 1.20), lampen=lampen(
+                      0.70, 0.84, vorn1=(0, 0, (0.26, 0.10)), hinten=(0, 0, (0.26, 0.10)),
+                      vorn2=(-0.26, 0, (0.16, 0.10)), brems=(-0.26, 0, (0.16, 0.10)),
+                      blink=(0, 0.11, (0.26, 0.045))))
+KOPF_TRAMLINK = Kopf(2.05, [(0.22, 0.28), (0.60, 0.0), (0.88, 0.05), (2.80, 1.06)], (1.00, 2.80),
+                     p=2.6, q=2.0, dach=0.55, anzeige=(2.56, 0.15, 1.00), lampen=lampen(
+                         0.62, 0.76, vorn1=(0, 0, (0.30, 0.060)), hinten=(0, 0, (0.30, 0.060)),
+                         vorn2=(-0.02, 0.10, (0.30, 0.028)), brems=(-0.02, 0.10, (0.30, 0.040)),
+                         blink=(0.02, -0.09, (0.26, 0.035))))
+KOPF_MGT6D = Kopf(1.05, [(0.22, 0.08), (0.60, 0.0), (1.10, 0.0), (2.80, 0.30)], (1.20, 2.80),
+                  p=4.2, q=2.8, dach=0.40, s_front=0.80, anzeige=(2.60, 0.16, 1.20), wischer=2,
+                  lampen=lampen(0.66, 0.86, vorn=(0, 0, (0.080,)), hinten=(-0.19, 0.03, (0.045,)),
+                                brems=(-0.19, -0.07, (0.045,)), blink=(0.17, 0, (0.050,))))
+KOPF_KTNF6 = Kopf(1.0, [(0.42, 0.02), (0.80, 0.02), (0.81, 0.0), (1.42, 0.0), (2.68, 0.03)],
+                  (1.42, 2.36), ecken=TATRA_ECKEN, s_front=0.6545, dach=0.55, wischer=2,
+                  anzeige=(2.52, 0.14, 1.10), lampen=lampen(
+                      0.52, 1.07, vorn=(-0.05, 0, (0.13, 0.17)), blink=(0.085, 0, (0.07, 0.17)),
+                      hinten=(-0.09, 0, (0.07, 0.17)), brems=(0.0, 0, (0.07, 0.17))))
+KOPF_KT4DM = Kopf(1.0, [(0.42, 0.10), (0.80, 0.10), (1.42, 0.0), (2.68, 0.24)], (1.42, 2.36),
+                  ecken=TATRA_ECKEN, s_front=0.6545, dach=0.50, anzeige=(2.52, 0.15, 1.15),
+                  lampen=lampen(0.51, 1.07, vorn1=(-0.075, 0, (0.062,)), vorn2=(0.075, 0, (0.062,)),
+                                hinten=(-0.075, 0, (0.062,)), blink=(0.205, 0, (0.045, 0.13)),
+                                brems=(0.075, 0, (0.062,))))
+
+# --- Gruppe 1: Škoda ForCity Plus (gemeinsame Plattform) ----------------------
+FCB = dict(laenge=28.96, breite=2.30, spur=1.000, rad=0.30, achsstand=1.80, radkasten=2.70,
+           hoehen=dict(NIEDERFLUR, geraete=3.60, dach=3.20), kopf=KOPF_FCB,
+           module=[11.48, 6.00, 11.48], fahrwerke=[[(4.515, 2)], [(3.00, 2)], [(4.515, 2)]],
+           laufwerke=(2,), buegel=(1, 3.00),
+           tueren=[[(2.75, 0.80, 1), (7.35, 1.30, 2), (10.00, 1.30, 2)], [],
+                   [(2.75, 0.80, 1), (7.35, 1.30, 2), (10.00, 1.30, 2)]])
+
+
+def farben_fcb(grund, schuerze, dachband):
+    """Farbschema der ForCity Plus: durchgehendes dunkles Fensterband, schwarze Maske."""
+    return [('alles', 0.0, 9.0, grund), ('alles', 0.0, 0.62, schuerze),
+            ('alles', 1.00, 2.40, 'schwarz'), ('alles', 2.80, 9.0, dachband),
+            ('stirn', 0.62, 9.0, 'schwarz'), ('heck-stirn', 2.80, 9.0, dachband)]
+
+
+# --- Gruppe 2: Siemens Combino -------------------------------------------------
+COMBINO = dict(breite=2.30, rad=0.30, achsstand=1.80, radkasten=2.60, hoehen=NIEDERFLUR,
+               kopf=KOPF_CLASSIC)
+COMBINO_TUER_KOPF = [(2.12, 0.80, 1)]
+COMBINO_TUER_MITTE = [(1.72, 1.30, 2), (5.32, 1.30, 2)]
+FARBEN_ERFURT = [('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 1.00, 'karminrot'),
+                 ('alles', 0.0, 0.40, 'dunkelgrau'), ('seite', 1.00, 2.40, 'schwarz'),
+                 ('kopf', 1.00, 2.40, 'schwarz'), ('alles', 2.80, 9.0, 'karminrot'),
+                 ('stirn', 1.00, 2.80, 'schwarz')]
+ERFURT_3 = dict(COMBINO, laenge=20.04, spur=1.000, module=[6.50, 7.04, 6.50],
+                fahrwerke=[[(4.25, 2)], [], [(4.25, 2)]], laufwerke=(), buegel=(1, 3.52),
+                tueren=[COMBINO_TUER_KOPF, COMBINO_TUER_MITTE, COMBINO_TUER_KOPF],
+                farben=FARBEN_ERFURT, tuerfarbe='karminrot', ziel="1 Thüringenhalle", kupplung=0.36)
+ERFURT_5 = dict(COMBINO, laenge=31.48, spur=1.000, module=[6.50, 7.04, 4.40, 7.04, 6.50],
+                fahrwerke=[[(4.25, 2)], [], [(2.20, 2)], [], [(4.25, 2)]], laufwerke=(2,),
+                buegel=(2, 2.20), farben=FARBEN_ERFURT, tuerfarbe='karminrot', ziel="5 Zoopark",
+                tueren=[COMBINO_TUER_KOPF, COMBINO_TUER_MITTE, [], COMBINO_TUER_MITTE,
+                        COMBINO_TUER_KOPF])
+POTSDAM_COMBINO = dict(
+    COMBINO, laenge=30.52, spur=1.435, module=[6.10, 7.05, 4.22, 7.05, 6.10],
+    fahrwerke=[[(3.92, 2)], [], [(2.11, 2)], [], [(3.92, 2)]], laufwerke=(2,), buegel=(2, 2.11),
+    tueren=[COMBINO_TUER_KOPF, COMBINO_TUER_MITTE, [], COMBINO_TUER_MITTE, COMBINO_TUER_KOPF],
+    tuerfarbe='vipgruen', ziel="99 Fontanestr.",
+    farben=[('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 0.62, 'hellgrau'),
+            ('seite', 1.00, 2.40, 'schwarz'), ('kopf', 1.00, 2.40, 'schwarz'),
+            ('kopf', 0.62, 1.00, 'vipgruen'), ('kopf', 2.40, 2.80, 'vipgruen'),
+            ('alles', 2.80, 9.0, 'weiss'), ('stirn', 1.00, 2.80, 'schwarz')],
+    schnitte=[(art, (0, 2.95, 1.00), (0, -1.0, 0.55), 'weiss', 'vipgruen',
+               lambda x, u, z: abs(x) > 0.95 and 1.4 < u < 4.2 and z < 2.81)
+              for art in ('bug', 'heck')])
+
+# --- Gruppe 3: weitere Niederflurbahnen ----------------------------------------
+MGT6D = dict(
+    laenge=28.62, breite=2.30, spur=1.000, rad=0.30, achsstand=1.80, radkasten=2.60,
+    hoehen=dict(NIEDERFLUR, geraete=3.45, dach=3.08), kopf=KOPF_MGT6D, module=[12.11, 4.40, 12.11],
+    fahrwerke=[[(4.05, 2)], [(2.20, 1)], [(4.05, 2)]], laufwerke=(1,), buegel=(0, 8.05),
+    tueren=[[(1.95, 0.80, 1), (6.45, 1.30, 2), (9.90, 1.30, 2)], [],
+            [(1.95, 0.80, 1), (6.45, 1.30, 2), (9.90, 1.30, 2)]],
+    tuerseiten='RL', zweirichter=True, tuerfarbe='verkehrsgruen', ziel="6 Hauptbahnhof",
+    farben=[('alles', 0.0, 9.0, 'beige'), ('alles', 0.0, 0.62, 'verkehrsgruen'),
+            ('seite', 1.00, 2.40, 'schwarz'), ('kopf', 1.00, 2.40, 'schwarz'),
+            ('alles', 2.80, 9.0, 'weiss'), ('alles', 2.62, 2.80, 'verkehrsgruen'),
+            ('stirn', 1.10, 2.80, 'schwarz')])
+VARIOBAHN = dict(
+    laenge=29.97, breite=2.30, spur=1.435, rad=0.30, achsstand=1.80, radkasten=2.60,
+    hoehen=NIEDERFLUR, kopf=KOPF_VARIO, module=[6.35, 6.50, 4.27, 6.50, 6.35],
+    fahrwerke=[[(4.10, 2)], [], [(2.135, 2)], [], [(4.10, 2)]], laufwerke=(2,), buegel=(2, 2.135),
+    tueren=[[(2.05, 0.80, 1)], [(1.60, 1.30, 2), (4.90, 1.30, 2)], [],
+            [(1.60, 1.30, 2), (4.90, 1.30, 2)], [(2.05, 0.80, 1)]],
+    tuerfarbe='hellgruen', ziel="92 Kirschallee",
+    farben=[('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 0.52, 'vipgruen'),
+            ('alles', 0.52, 0.66, 'hellgruen'), ('seite', 1.00, 2.40, 'schwarz'),
+            ('kopf', 1.00, 2.40, 'schwarz'), ('kopf', 0.66, 1.00, 'vipgruen'),
+            ('kopf', 2.40, 2.80, 'vipgruen'), ('stirn', 0.0, 0.66, 'vipgruen'),
+            ('stirn', 1.06, 9.0, 'schwarz')])
+TRAMLINK = dict(
+    laenge=42.49, breite=2.30, spur=1.000, rad=0.30, achsstand=1.80, radkasten=2.60,
+    hoehen=dict(NIEDERFLUR, geraete=3.60, dach=3.18), kopf=KOPF_TRAMLINK,
+    module=[6.90, 6.60, 4.30, 6.89, 4.30, 6.60, 6.90], laufwerke=(2, 3), buegel=(2, 2.15),
+    fahrwerke=[[(4.62, 2)], [], [(2.15, 2)], [], [(2.15, 2)], [], [(4.62, 2)]],
+    tueren=[[(2.72, 0.80, 1)], [(1.65, 1.30, 2), (4.95, 1.30, 2)], [],
+            [(1.75, 1.30, 2), (5.14, 1.30, 2)], [], [(1.65, 1.30, 2), (4.95, 1.30, 2)],
+            [(2.72, 0.80, 1)]],
+    tuerfarbe='rot', ziel="2 P+R Messe",
+    farben=[('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 0.46, 'schwarz'),
+            ('alles', 1.00, 2.40, 'schwarz'), ('alles', 2.80, 9.0, 'rot'),
+            ('kopf', 0.46, 1.00, 'rot'), ('kopf', 2.40, 2.80, 'rot'),
+            ('stirn', 0.46, 0.92, 'rot'), ('stirn', 0.92, 9.0, 'schwarz')],
+    schnitte=[(art, (0, 3.60, 0.46), (0, -1.0, -0.9), 'weiss', 'rot',
+               lambda x, u, z: abs(x) > 0.95 and u < 4.6 and z < 1.01) for art in ('bug', 'heck')])
+
+# --- Gruppe 4: ČKD Tatra -------------------------------------------------------
+KT4_TUEREN = [(2.55, 1.30, 2), (6.95, 1.30, 2)]
+TATRA = dict(breite=2.20, rad=0.35, achsstand=1.90, radkasten=2.70, hoehen=HOCHFLUR)
+KTNF6 = dict(
+    TATRA, laenge=26.00, spur=1.000, kopf=KOPF_KTNF6, module=[9.055, 7.89, 9.055],
+    fahrwerke=[[(4.60, 2)], [(1.62, 1), (6.27, 1)], [(4.60, 2)]], laufwerke=(1, 2),
+    buegel=(0, 4.60), tueren=[KT4_TUEREN, [(3.945, 1.30, 2)], KT4_TUEREN],
+    hoehen_mitte=dict(NIEDERFLUR, unten=0.20, schwelle=0.30, fenster_u=1.05, fenster_o=2.46,
+                      traufe=2.68, dach=2.965, einzug=0.55, geraete=3.15),
+    tuerfarbe='beige', tuerfarbe_unten='verkehrsgruen', ziel="6 Hauptbahnhof",
+    nummern=("183",), nummer_stirn=(0.0, 1.07, 0.15, 'schwarz'),
+    nummer_seite=(1.45, 1.20, 0.13, 'schwarz'), kupplung=0.4525,
+    farben=[('alles', 0.0, 9.0, 'beige'), ('alles', 0.0, 0.80, 'verkehrsgruen'),
+            ('mitte', 0.45, 0.80, 'beige'), ('alles', 2.68, 2.80, 'verkehrsgruen'),
+            ('alles', 2.80, 9.0, 'dach'), ('stirn', 1.36, 2.68, 'schwarz')],
+    schnitte=[('mitte', (0, u, 1.00), (0, n, -1.25), 'beige', 'verkehrsgruen',
+               lambda x, u, z, n=n: abs(x) > 0.9 and z < 1.06 and (u - 3.945) * n > 1.0)
+              for u, n in ((0.31, -0.55), (7.58, 0.55))])
+KT4DM = dict(
+    TATRA, laenge=18.11, spur=1.435, kopf=KOPF_KT4DM, module=[9.055, 9.055],
+    fahrwerke=[[(4.60, 2)], [(4.60, 2)]], laufwerke=(), buegel=(0, 4.60),
+    tueren=[KT4_TUEREN, KT4_TUEREN], tuerfarbe='weiss', ziel="92 Kirschallee",
+    nummern=("161", "261"), nummer_stirn=(-0.45, 1.29, 0.10, 'schwarz'),
+    nummer_seite=(1.45, 0.62, 0.15, 'schwarz'), kupplung=0.4525,
+    farben=[('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 0.80, 'hellgrau'),
+            ('alles', 2.80, 9.0, 'dach'), ('stirn', 2.36, 2.68, 'schwarz'),
+            ('bug-stirn', 2.68, 2.80, 'vipgruen'), ('bug-kopf', 2.68, 2.80, 'vipgruen')],
+    schnitte=[('bug', (0, 0.60, 0.80), (0, -1.90, 4.10), 'weiss', 'vipgruen',
+               lambda x, u, z: x < -0.71 and 0.80 < z < 2.69),
+              ('bug', (0, 0.20, 1.42), (0, -1.26, 2.40), 'weiss', 'vipgruen',
+               lambda x, u, z: x > 0.71 and 1.42 < z < 2.69),
+              ('bug', (0.20, 0, 1.42), (-0.62, 0, 0.25), 'weiss', 'vipgruen',
+               lambda x, u, z: abs(x) < 0.73 and u < 0.5 and 0.80 < z < 1.42)])
+
+FUHRPARK = {
+    "BRB_Skoda_48T": dict(FCB, farben=farben_fcb('beige', 'verkehrsgruen', 'verkehrsgruen'),
+                          tuerfarbe='verkehrsgruen', ziel="6 Hauptbahnhof"),
+    "FFO_Skoda_46T": dict(FCB, farben=farben_fcb('weiss', 'dunkelgrau', 'rot'), tuerfarbe='rot',
+                          ziel="4 Markendorf Ort"),
+    "CB_Skoda_47T": dict(FCB, breite=2.40, farben=farben_fcb('weiss', 'rot', 'schwarz'),
+                         tuerfarbe='rot', ziel="4 Sachsendorf"),
+    "Potsdam_Combino_5Teilig": POTSDAM_COMBINO,
+    "Erfurt_Combino_Classic_3Teilig": ERFURT_3,
+    "Erfurt_Combino_Classic_5Teilig": ERFURT_5,
+    "Erfurt_Combino_Advanced_5Teilig": dict(ERFURT_5, kopf=KOPF_ADVANCED),
+    "Erfurt_Combino_Classic_Doppeltraktion": dict(ERFURT_3, wagen=2),
+    "BRB_DUEWAG_MGT6D": MGT6D,
+    "Potsdam_Stadler_Variobahn": VARIOBAHN,
+    "Erfurt_Stadler_Tramlink": TRAMLINK,
+    "BRB_Tatra_KTNF6": KTNF6,
+    "Potsdam_Tatra_KT4DM_Doppeltraktion": dict(KT4DM, wagen=2),
+}
+
+
+# =============================================================================
+# 7. ABLAUF: bauen, exportieren, beschreiben
+# =============================================================================
+def szene_leeren():
+    """Entfernt alle Szenenobjekte samt den dadurch verwaisten Daten."""
+    aktiv = bpy.context.view_layer.objects.active
+    if aktiv and aktiv.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    objekte = list(bpy.context.scene.objects)
+    daten = {o.data for o in objekte if o.data}
+    mats = {m.material for o in objekte for m in o.material_slots if m.material}
+    bpy.data.batch_remove(objekte)
+    bpy.data.batch_remove([d for d in daten if d.users == 0])
+    bpy.data.batch_remove([m for m in mats if m.users == 0])
+    for name in FUHRPARK:
+        sammlung = bpy.data.collections.get(name)
+        if sammlung and not sammlung.all_objects:
+            bpy.data.collections.remove(sammlung)
+
+
+def baue_fahrzeug(name, d):
+    """Baut ein Fahrzeug oder einen gekuppelten Zug aus gleichen Fahrzeugen."""
+    zuege, abstand = d.get('wagen', 1), 2 * d.get('kupplung', 0.0)
+    einzeln = d['laenge']
+    if abs(sum(d['module']) - einzeln) > 1e-6:
+        raise ValueError(f"{name}: Module ergeben {sum(d['module']):.3f} statt {einzeln} m")
+    d = dict(d, laenge=zuege * einzeln + (zuege - 1) * abstand)
+    fz = Fahrzeug(name, d)
+    fahrwerke, n = [], len(d['module'])
+    for zug in range(zuege):
+        s, namen = zug * (einzeln + abstand), []
+        for i, l in enumerate(d['module']):
+            art = 'bug' if i == 0 else 'heck' if i == n - 1 else 'mitte'
+            innen = zug > 0 if art == 'bug' else zug < zuege - 1
+            wagen = dict(art=art, laenge=l, s0=s, tueren=d['tueren'][i], fahrwerke=d['fahrwerke'][i],
+                         kopf=d['kopf'] if art != 'mitte' else None, erster=i == 0 and zug == 0,
+                         hoehen=d.get('hoehen_mitte', d['hoehen']) if art == 'mitte' else d['hoehen'],
+                         buegel=d['buegel'][1] if d['buegel'][0] == i else None,
+                         buegel_oben=zug == 0, gekuppelt=art != 'mitte' and innen,
+                         kupplung=d.get('kupplung') if art != 'mitte' else None)
+            namen.append(baue_wagen(fz, wagen, zug).name)
+            for u, achsen in d['fahrwerke'][i]:
+                fahrwerke.append((s + (l - u if art == 'heck' else u), namen[-1], achsen))
+            if i:
+                baue_faltenbalg(fz, s, namen[-2], namen[-1])
+            s += l
+    je_zug = len(fahrwerke) // zuege
+    for i, (s, wagen, achsen) in enumerate(sorted(fahrwerke)):
+        baue_fahrwerk(fz, s, wagen, achsen, i % je_zug + 1 not in d['laufwerke'])
+    bpy.context.view_layer.update()
+    return fz
+
+
+def wert(v):
+    """Schreibweise, die Godots ConfigFile und Python (json) gleichermaßen lesen."""
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, str):
+        return f'"{v}"'
+    if isinstance(v, (list, tuple, Vector)):
+        return "[" + ", ".join(wert(k) for k in v) + "]"
+    return f"{round(v, 4) + 0.0:.4f}" if isinstance(v, float) else str(v)
+
+
+def schreibe_config(fz, pfad):
+    """Textdatei mit allen Gelenk-, Tür-, Fahrwerks- und Stromabnehmerkoordinaten."""
+    d = fz.d
+    kopf = [
+        f"; {fz.name}: erzeugt von build_tramverse_fleet.py",
+        "; Einheit Meter. *_blender: x, y, z in Blender (Front -Y, Z oben).",
+        "; *_godot: x, y, z in der GLB-Datei und in Godot (Front +Z, Y oben).",
+        "; offset_m: Abstand von der Fahrzeugspitze. Alle Lagen gelten ab <Name>_Root.",
+        "; Länge, Breite und Teilezahl sind Vorgaben, alle übrigen Lagen Annahmen für das Modell.",
+        ""]
+    abschnitte = [("Fahrzeug", dict(
+        name=fz.name, root=fz.name + "_Root", laenge_m=float(fz.laenge),
+        breite_m=float(d['breite']), hoehe_dachgeraete_m=float(d['hoehen']['geraete']),
+        fahrdrahthoehe_m=FAHRDRAHT_Z, spurweite_mm=int(d['spur'] * 1000),
+        zweirichter=bool(d.get('zweirichter')), gekuppelte_fahrzeuge=d.get('wagen', 1),
+        kuppelabstand_m=2 * d['kupplung'] if d.get('wagen', 1) > 1 else 0.0,
+        wagenteile=fz.zaehler["Wagon"], faltenbaelge=fz.zaehler["Bellows"],
+        fahrwerke=fz.zaehler["Bogie"], raeder=fz.zaehler["Wheel"], tueren=fz.zaehler["Tuer"],
+        tuerblaetter=fz.zaehler["Door"]))]
+    zeilen = list(kopf)
+    for abschnitt, felder in abschnitte + fz.protokoll:
+        zeilen.append(f"[{abschnitt}]")
+        for feld, v in felder.items():
+            if isinstance(v, Vector):
+                zeilen.append(f"{feld}_blender={wert(v)}")
+                zeilen.append(f"{feld}_godot={wert((v.x, v.z, -v.y))}")
+                if feld == 'origin':
+                    zeilen.append(f"offset_m={wert(v.y + fz.laenge / 2)}")
+            else:
+                zeilen.append(f"{feld}={wert(v)}")
+        zeilen.append("")
+    with open(pfad, "w", encoding="utf-8", newline="\n") as datei:
+        datei.write("\n".join(zeilen))
+
+
+def achsen_drehen(fz, m):
+    """Dreht alle Netze und Ursprünge um m und das Root zurück; die Lage im Raum bleibt gleich."""
+    for obj in fz.objekte.values():
+        if obj is fz.wurzel:
+            obj.matrix_local = m.inverted() @ obj.matrix_local
+        else:
+            obj.location = m @ obj.location
+            obj.data.transform(m)
+    bpy.context.view_layer.update()
+
+
+def exportiere(fz):
+    """Schreibt FBX, GLB und Konfigurationsdatei."""
+    ziel = os.path.join(EXPORT_ORDNER, fz.name)
+    bpy.ops.export_scene.gltf(filepath=ziel + ".glb", export_format='GLB', export_yup=True,
+                              export_animations=False)
+    # GLB teilt sich die Netze gleicher Räder, der FBX-Export verlangt eigene je Objekt
+    for obj in fz.objekte.values():
+        if obj.data and obj.data.users > 1:
+            obj.data = obj.data.copy()
+    # Der FBX-Export legt den Wechsel auf Y-oben sonst als -90° auf das Root. Vorab gedrehte
+    # Netze heben das auf: In der Engine haben dann alle Knoten Rotation 0.
+    y_oben = axis_conversion(to_forward='-Z', to_up='Y').to_4x4()
+    achsen_drehen(fz, y_oben)
+    bpy.ops.export_scene.fbx(
+        filepath=ziel + ".fbx", object_types={'EMPTY', 'MESH'}, use_selection=False,
+        apply_unit_scale=True, apply_scale_options='FBX_SCALE_ALL', axis_forward='-Z',
+        axis_up='Y', use_mesh_modifiers=True, mesh_smooth_type='FACE', add_leaf_bones=False,
+        bake_anim=False)
+    achsen_drehen(fz, y_oben.inverted())
+    fz.wurzel.matrix_local = Matrix.Identity(4)
+    schreibe_config(fz, ziel + "_config.txt")
+
+
+def main():
+    os.makedirs(EXPORT_ORDNER, exist_ok=True)
+    einheiten = bpy.context.scene.unit_settings
+    einheiten.system, einheiten.scale_length = 'METRIC', 1.0
+    for i, (name, daten) in enumerate(FUHRPARK.items(), 1):
+        szene_leeren()
+        fz = baue_fahrzeug(name, daten)
+        exportiere(fz)
+        dreiecke = sum(len(p.vertices) - 2 for o in fz.objekte.values() if o.data
+                       for p in o.data.polygons)
+        print(f"[{i:2d}/{len(FUHRPARK)}] {name}: {len(fz.objekte)} Objekte, "
+              f"{dreiecke} Dreiecke, {fz.laenge:.2f} m")
+    print(f"Fertig. Dateien liegen in {os.path.abspath(EXPORT_ORDNER)}")
+
+
+if __name__ == "__main__":
+    main()

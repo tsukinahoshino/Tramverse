@@ -1,6 +1,7 @@
 extends SceneTree
 ## Baut die Assets, die sich aus den Vertragsdaten allein ergeben, und packt sie in Godot-Packs:
 ## Gelände als Fläche, Gebäude als Blockmodell, Verdeckungskörper, Fernansicht, Platzhalter für Fahrzeuge, Fahrerstände und Signalbilder.
+## Liegt zu einem Fahrzeug ein Modell unter <Paketquelle>/geometry/, tritt es an die Stelle des Platzhalters.
 ## Dateien unter <Paketquelle>/assets/ kommen dazu oder ersetzen Gebautes mit gleichem Pfad.
 ##
 ## godot --headless --path <Kopie dieses Ordners> --script res://build_assets.gd -- <Paketquelle> <Ziel.pck> <android|windows>
@@ -389,7 +390,14 @@ func _blocks(buildings: Array, corner: Vector2) -> ArrayMesh:
 
 
 func _vehicle(vehicle: Dictionary, cabs: Dictionary) -> void:
-	_scene(PlaceholderVehicle.new().build(vehicle, _material, _attach), vehicle.visual.scene)
+	var model := _source.path_join("geometry").path_join(vehicle.visual.scene.get_basename() + ".glb")
+	var scene: Node3D
+	if FileAccess.file_exists(model):
+		scene = ModelVehicle.new().build(vehicle, model, _material, _attach, _fail)
+	else:
+		scene = PlaceholderVehicle.new().build(vehicle, _material, _attach)
+	if scene:
+		_scene(scene, vehicle.visual.scene)
 	for entry: Dictionary in vehicle.cabs:
 		var cab: Dictionary = cabs[entry.cab_id]
 		_scene(PlaceholderCab.new().build(cab, _material, _attach), cab.scene)

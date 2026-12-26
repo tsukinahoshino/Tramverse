@@ -61,4 +61,4 @@ Herkunftsangaben stehen je Rolle in einer eigenen Datei unter `packages-src/*/pr
 
 ## Geodaten-Import
 
-`tools/tramverse/geoimport/` und `tools/tv_import.py` gehören Agent G (Stadt und Karten). Anleitung und Prüfstand: `docs/geoimport.md`. Netze unter `<Paketquelle>/geometry/` übernimmt `tools/godot/build_assets.gd`.
+`tools/tramverse/geoimport/` und `tools/tv_import.py` gehören Agent G (Stadt und Karten). Anleitung und Prüfstand: `docs/geoimport.md`. Netze unter `<Paketquelle>/geometry/` übernimmt `tools/godot/build_assets.gd`. Fahrzeugmodelle: `docs/fahrzeugmodelle.md`.

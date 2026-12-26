@@ -1,0 +1,360 @@
+class_name ModelVehicle
+extends RefCounted
+## Baut aus einer GLB-Datei die Fahrzeugszene, die das Profil beschreibt. Aufbau und Knotennamen der Datei: docs/fahrzeugmodelle.md.
+##
+## In der Datei zeigt die Front nach +z und der Ursprung liegt in Fahrzeugmitte. Hier gilt wie im ganzen Spiel: x rechts, y über
+## Schienenoberkante, z ab Fahrzeugspitze nach hinten. Die halbe Drehung steckt danach in den Netzen, kein Knoten ist gedreht.
+## Farben wandern in die Eckpunkte. So teilen sich alle Fahrzeuge die Materialien des Pakets und kommen mit wenigen Zeichenaufrufen aus.
+## Lagen im Modell und im Profil müssen übereinstimmen, sonst bricht der Bau ab.
+
+const TOLERANCE_M := 0.02
+const LINING := Color("dcd9d6")
+const CAB_LINING := Color("4a4650")
+const CAB_M := 2.0
+## Überlappung der beiden Balghälften hinter der Gelenkmitte. Schließt den Spalt, der sich im Bogen außen öffnet.
+const BELLOWS_OVERLAP_M := 0.13
+## Name in der Datei -> Material des Pakets. Lichter leuchten in der Farbe des Pakets, alles andere behält seine Farbe.
+const MATERIALS := {"Lack_": "lack", "Glas_": "glas", "Innenraum_": "innen", "Gummi_": "farbe", "Metall_": "farbe", "Dach_": "farbe", "Fahrwerk_": "farbe",
+	"Lampenglas_": "farbe", "Licht_Weiss": "licht-weiss", "Licht_Rot": "licht-rot", "Licht_Orange": "licht-gelb", "Licht_Innen": "licht-innen", "LED_": "licht-gelb"}
+## Das Pult liefert die Fahrerstandsszene. Vom Fahrerplatz der Datei bleiben Boden, Sitz und Rückwand.
+const CAB_PARTS := ["Innenraum_", "Lack_Hellgrau", "Glas_"]
+
+var _profile: Dictionary
+var _material: Callable
+var _attach: Callable
+var _fail: Callable
+var _root: Node3D
+var _model: Node
+var _length: float
+var _nodes := {}
+
+
+## Sammelt Dreiecke je Material in den Achsen des Spiels.
+class Builder:
+	var surfaces := {}
+
+	func add(material: String, points: PackedVector3Array, normals: PackedVector3Array, indices: PackedInt32Array, color: Color) -> void:
+		var into: Dictionary = surfaces.get_or_add(material, {"v": PackedVector3Array(), "n": PackedVector3Array(), "c": PackedColorArray(), "i": PackedInt32Array()})
+		var number := {}
+		for index in indices:
+			if not number.has(index):
+				number[index] = into.v.size()
+				into.v.append(points[index])
+				into.n.append(normals[index])
+				into.c.append(color)
+			into.i.append(number[index])
+
+	## Mit vereinfachten Stufen für die Ferne, die Godot selbst auswählt.
+	func build(materials: Callable) -> ArrayMesh:
+		var mesh := ImporterMesh.new()
+		for material: String in surfaces:
+			var from: Dictionary = surfaces[material]
+			var arrays := []
+			arrays.resize(Mesh.ARRAY_MAX)
+			arrays[Mesh.ARRAY_VERTEX] = from.v
+			arrays[Mesh.ARRAY_NORMAL] = from.n
+			arrays[Mesh.ARRAY_COLOR] = from.c
+			arrays[Mesh.ARRAY_INDEX] = from.i
+			mesh.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, materials.call(material), material)
+		mesh.generate_lods(25.0, 60.0, [])
+		return mesh.get_mesh()
+
+
+## attach(root, path, node) hängt einen Knoten samt Zwischenknoten ein, fail(text) meldet einen Fehler. Gibt bei Fehlern null zurück.
+func build(profile: Dictionary, file_path: String, material: Callable, attach: Callable, fail: Callable) -> Node3D:
+	_profile = profile
+	_material = material
+	_attach = attach
+	_length = profile.length_m.value
+	var problems := [0]
+	_fail = func(text: String) -> void:
+		problems[0] += 1
+		fail.call("%s: Modell passt nicht zum Profil: %s" % [profile.id, text])
+	var document := GLTFDocument.new()
+	var state := GLTFState.new()
+	if document.append_from_file(file_path, state) != OK:
+		_fail.call("%s ist nicht lesbar" % file_path.get_file())
+		return null
+	_model = document.generate_scene(state)
+	_collect(_model, Transform3D(Basis(Vector3.UP, PI), Vector3(0, 0, _length / 2.0)))
+	_root = Node3D.new()
+	_root.name = "Vehicle"
+	var bodies: Array = profile.bodies
+	var bogies: Array = profile.bogies
+	if _named("Wagon_").size() != bodies.size() or _named("Bogie_").size() != bogies.size():
+		_fail.call("%d Wagenkästen und %d Fahrwerke statt %d und %d" % [_named("Wagon_").size(), _named("Bogie_").size(), bodies.size(), bogies.size()])
+	else:
+		var front := 0.0
+		for i in bodies.size():
+			_body(i, front)
+			front += bodies[i].length_m.value
+		for i in bogies.size():
+			_bogie(i)
+	_model.free()
+	if problems[0] > 0:
+		_root.free()
+		return null
+	return _root
+
+
+## Lage aller Knoten in den Achsen des Spiels, ab Fahrzeugspitze.
+func _collect(node: Node, to: Transform3D) -> void:
+	var here := to * (node as Node3D).transform if node is Node3D else to
+	_nodes[String(node.name)] = [node, here]
+	for child in node.get_children():
+		_collect(child, here)
+
+
+func _named(prefix: String) -> Array:
+	var out := _nodes.keys().filter(func(name: String) -> bool: return name.begins_with(prefix))
+	out.sort()
+	return out
+
+
+## Alle Knoten mit diesem Namensanfang, die am Wagenkasten hängen.
+func _parts(wagon: String, prefix: String) -> Array:
+	return _named(prefix).filter(func(name: String) -> bool: return (_nodes[wagon][0] as Node).is_ancestor_of(_nodes[name][0]))
+
+
+func _place(name: String) -> Vector3:
+	return _nodes[name][1].origin
+
+
+func _check(what: String, found: float, wanted: float) -> void:
+	if absf(found - wanted) > TOLERANCE_M:
+		_fail.call("%s liegt bei %.3f m statt %.3f m" % [what, found, wanted])
+
+
+## Übernimmt das Netz eines Knotens. Danach liegt origin im Nullpunkt. lining zieht die Außenhaut innen aus: "hell" wie im Fahrgastraum, "eigen" in der Farbe der Haut.
+## keep(Schwerpunkt) wählt Dreiecke aus, only Materialien nach Namensanfang.
+func _take(into: Builder, name: String, origin: Vector3, lining := "", only := [], keep := Callable(), pose := Transform3D.IDENTITY) -> void:
+	var node := _nodes[name][0] as MeshInstance3D
+	if node == null:
+		return
+	var to: Transform3D = Transform3D(Basis.IDENTITY, -origin) * pose * (_nodes[name][1] as Transform3D)
+	for i in node.mesh.get_surface_count():
+		var look := node.mesh.surface_get_material(i) as BaseMaterial3D
+		var label := look.resource_name if look else ""
+		if only and not only.any(func(prefix: String) -> bool: return label.begins_with(prefix)):
+			continue
+		var material := ""
+		for prefix: String in MATERIALS:
+			if label.begins_with(prefix):
+				material = MATERIALS[prefix]
+		if material == "":
+			_fail.call("%s nutzt das unbekannte Material „%s“" % [name, label])
+			continue
+		var arrays := node.mesh.surface_get_arrays(i)
+		var points: PackedVector3Array = to * (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array)
+		var normals: PackedVector3Array = Transform3D(to.basis, Vector3.ZERO) * (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array)
+		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		if keep.is_valid():
+			var kept := PackedInt32Array()
+			for t in range(0, indices.size(), 3):
+				if keep.call((points[indices[t]] + points[indices[t + 1]] + points[indices[t + 2]]) / 3.0):
+					kept.append_array(indices.slice(t, t + 3))
+			indices = kept
+		var plain := material in ["lack", "farbe", "innen"]
+		into.add(material, points, normals, indices, look.albedo_color if plain else Color.WHITE)
+		if lining and (material == "lack" or label.begins_with("Dach_")):
+			_line(into, points, normals, indices, origin.z, LINING if lining == "hell" else look.albedo_color)
+
+
+## Dieselben Flächen von innen, denn Rückseiten zeichnet Godot nicht. Der Fahrerraum bleibt dunkel, damit sich nichts in der Scheibe spiegelt.
+func _line(into: Builder, points: PackedVector3Array, normals: PackedVector3Array, indices: PackedInt32Array, front: float, color: Color) -> void:
+	var inward := normals.duplicate()
+	for i in inward.size():
+		inward[i] = -inward[i]
+	var light := PackedInt32Array()
+	var dark := PackedInt32Array()
+	for t in range(0, indices.size(), 3):
+		var z := front + (points[indices[t]].z + points[indices[t + 1]].z + points[indices[t + 2]].z) / 3.0
+		(dark if _in_cab(z) else light).append_array([indices[t], indices[t + 2], indices[t + 1]])
+	into.add("innen", points, inward, light, color)
+	into.add("innen", points, inward, dark, CAB_LINING)
+
+
+func _in_cab(z: float) -> bool:
+	return _profile.cabs.any(func(cab: Dictionary) -> bool: return z < CAB_M if cab.position == "front" else z > _length - CAB_M)
+
+
+func _mesh(kit: Builder) -> MeshInstance3D:
+	var part := MeshInstance3D.new()
+	part.mesh = kit.build(_material)
+	return part
+
+
+func _body(i: int, front: float) -> void:
+	var body: Dictionary = _profile.bodies[i]
+	var wagon := "Wagon_%02d" % (i + 1)
+	var path: String = _profile.visual.body_nodes[body.id]
+	var origin := Vector3(0, 0, front)
+	var length: float = body.length_m.value
+	_check("Gelenk von " + wagon, _place(wagon).z, front + (length if i == 0 else 0.0))
+	var node := Node3D.new()
+	node.position = origin
+	_attach.call(_root, path, node)
+	var kit := Builder.new()
+	_take(kit, wagon, origin, "hell")
+	for name: String in _parts(wagon, "Cockpit_"):
+		_take(kit, name, origin, "", CAB_PARTS)
+	for name: String in _parts(wagon, "Coupler_"):
+		_take(kit, name, origin)
+	for name in _named("Bellows_"):
+		var at := _place(name).z
+		if absf(at - front) < TOLERANCE_M:
+			_take(kit, name, origin, "", [], func(p: Vector3) -> bool: return p.z > -BELLOWS_OVERLAP_M)
+		elif absf(at - front - length) < TOLERANCE_M:
+			# Etwas schmaler, damit die Hälften in der Überlappung nicht flimmern
+			var slim := Transform3D(Basis.from_scale(Vector3(0.992, 0.996, 1.0)), Vector3.ZERO)
+			_take(kit, name, origin, "", [], func(p: Vector3) -> bool: return p.z < length + BELLOWS_OVERLAP_M, slim)
+	var shell := _mesh(kit)
+	_attach.call(_root, path + "/Kasten", shell)
+	var half: float = _profile.width_m.value / 2.0
+	var box := shell.mesh.get_aabb()
+	if box.position.x < -half - TOLERANCE_M or box.end.x > half + TOLERANCE_M:
+		_fail.call("%s ist breiter als %.2f m" % [wagon, half * 2.0])
+	_doors(wagon, body, origin)
+	_lights(wagon, path, origin)
+	_pantographs(wagon, body, origin)
+	if _profile.reconstruction.level == 5:
+		for side: float in [-1.0, 1.0]:
+			_attach.call(_root, path + ("/HinweisRechts" if side > 0.0 else "/HinweisLinks"), PlaceholderVehicle.hint(Vector3(side * (half + 0.012), 2.60, length / 2.0), side))
+
+
+## Türblätter nach Lage und Seite zuordnen, das vordere zuerst.
+func _doors(wagon: String, body: Dictionary, origin: Vector3) -> void:
+	var free := _parts(wagon, "Door_")
+	for door: Dictionary in _profile.doors:
+		if door.body_id != body.id:
+			continue
+		var side := 1.0 if door.side == "right" else -1.0
+		var leaves := []
+		for name: String in free:
+			var box: AABB = _nodes[name][1] * (_nodes[name][0] as MeshInstance3D).get_aabb()
+			if signf(box.get_center().x) == side and absf(box.get_center().z - door.offset_m.value) < door.width_m.value / 2.0:
+				leaves.append([box, name])
+		leaves.sort_custom(func(a: Array, b: Array) -> bool: return a[0].position.z < b[0].position.z)
+		var paths: Array = _profile.visual.get("part_nodes", {}).get("doors", {}).get(door.id, [])
+		if leaves.is_empty() or paths and paths.size() != leaves.size():
+			_fail.call("Tür %s hat %d Blätter statt %d" % [door.id, leaves.size(), maxi(1, paths.size())])
+			continue
+		_check("Mitte der Tür " + door.id, (leaves[0][0].position.z + leaves[-1][0].end.z) / 2.0, door.offset_m.value)
+		_check("Breite der Tür " + door.id, leaves[-1][0].end.z - leaves[0][0].position.z, door.width_m.value)
+		for i in leaves.size():
+			free.erase(leaves[i][1])
+			var kit := Builder.new()
+			var at := _place(leaves[i][1])
+			_take(kit, leaves[i][1], at, "eigen")
+			var part := _mesh(kit)
+			part.position = at - origin
+			_attach.call(_root, paths[i] if paths else "%s/Tuer_%s_%d" % [_profile.visual.body_nodes[body.id], door.id, i + 1], part)
+	if free:
+		_fail.call("Türblätter ohne Tür im Profil: %s" % ", ".join(free))
+
+
+## Leuchten sind anfangs aus, die Darstellung schaltet sie nach dem Zustand des Fahrzeugs.
+func _lights(wagon: String, path: String, origin: Vector3) -> void:
+	var parts: Dictionary = _profile.visual.get("part_nodes", {})
+	for pair: Array in [["headlights", "Light_Front"], ["taillights", "Light_Rear"], ["brakelights", "Light_Brake"], ["indicators_left", "Light_Blinker_L"],
+			["indicators_right", "Light_Blinker_R"]]:
+		for item: String in parts.get(pair[0], []):
+			if not item.begins_with(path + "/"):
+				continue
+			var found := _parts(wagon, pair[1])
+			if found.is_empty():
+				_fail.call("%s hat kein %s für %s" % [wagon, pair[1], item])
+				continue
+			var kit := Builder.new()
+			for name: String in found:
+				_take(kit, name, origin)
+			var part := _mesh(kit)
+			part.visible = false
+			_attach.call(_root, item, part)
+
+
+## Gehobene und abgesenkte Stellung als eigene Netze. Die Datei liefert eine Stellung, die andere folgt aus den Gelenken.
+func _pantographs(wagon: String, body: Dictionary, origin: Vector3) -> void:
+	var parts: Dictionary = _profile.visual.get("part_nodes", {})
+	var path: String = _profile.visual.body_nodes[body.id] + "/"
+	for item: String in parts.get("pantograph_raised", []) + parts.get("pantograph_lowered", []):
+		if item.begins_with(path) and _parts(wagon, "Pantograph_Base").is_empty():
+			_fail.call("%s hat kein Pantograph_Base für %s" % [wagon, item])
+	for base: String in _parts(wagon, "Pantograph_Base"):
+		var number := base.trim_prefix("Pantograph_Base")
+		if not _profile.pantographs.any(func(entry: Dictionary) -> bool: return absf(entry.offset_m.value - _place(base).z) < TOLERANCE_M):
+			_fail.call("Stromabnehmer bei %.3f m fehlt im Profil" % _place(base).z)
+		var foot := _place("Pantograph_LowerArm" + number)
+		var knee := _place("Pantograph_UpperArm" + number)
+		var head := _place("Pantograph_Head" + number)
+		for state: Array in [["pantograph_raised", Vector3(0, 5.40, foot.z + 0.20)], ["pantograph_lowered", foot + Vector3(0, 0.20, -0.42)]]:
+			var target: Vector3 = state[1]
+			var bend := _knee(foot, target, knee.distance_to(foot), head.distance_to(knee))
+			for item: String in parts.get(state[0], []):
+				if not item.begins_with(path):
+					continue
+				var kit := Builder.new()
+				_take(kit, base, origin)
+				_take(kit, "Pantograph_LowerArm" + number, origin, "", [], Callable(), _swing(foot, knee, foot, bend))
+				_take(kit, "Pantograph_UpperArm" + number, origin, "", [], Callable(), _swing(knee, head, bend, target))
+				_take(kit, "Pantograph_Head" + number, origin, "", [], Callable(), Transform3D(Basis.IDENTITY, target - head))
+				var part := _mesh(kit)
+				part.visible = state[0] == "pantograph_raised"
+				_attach.call(_root, item, part)
+
+
+## Knie eines Einholm-Stromabnehmers aus den Längen beider Arme. Es zeigt nach hinten.
+func _knee(foot: Vector3, head: Vector3, lower: float, upper: float) -> Vector3:
+	var chord := head - foot
+	var along := (lower * lower - upper * upper + chord.length_squared()) / (2.0 * chord.length())
+	var height := lower * lower - along * along
+	if height <= 0.0:
+		_fail.call("Stromabnehmer erreicht seine Stellung nicht")
+		return foot.lerp(head, 0.5)
+	var way := chord.normalized()
+	return foot + way * along + Vector3(0, -way.z, way.y) * sqrt(height)
+
+
+## Drehung um x und Verschiebung, die die Strecke from_a, from_b auf to_a, to_b legt.
+func _swing(from_a: Vector3, from_b: Vector3, to_a: Vector3, to_b: Vector3) -> Transform3D:
+	var was := from_b - from_a
+	var now := to_b - to_a
+	var turn := Basis(Vector3.RIGHT, atan2(was.z, was.y) * -1.0 + atan2(now.z, now.y))
+	return Transform3D(turn, to_a - turn * from_a)
+
+
+## Ursprung in Schienenhöhe mittig zwischen den Radsätzen. Die beiden Räder einer Achse werden ein Radsatz, der um seine x-Achse dreht.
+func _bogie(i: int) -> void:
+	var bogie: Dictionary = _profile.bogies[i]
+	var name := "Bogie_%02d" % (i + 1)
+	var path: String = _profile.visual.bogie_nodes[bogie.id]
+	var origin := Vector3(0, 0, _place(name).z)
+	_check(name, origin.z, bogie.offset_m.value)
+	var node := Node3D.new()
+	node.position = origin
+	_attach.call(_root, path, node)
+	var frame := Builder.new()
+	_take(frame, name, origin)
+	_attach.call(_root, path + "/Rahmen", _mesh(frame))
+	var axles := {}
+	for wheel: String in _parts(name, "Wheel_"):
+		axles.get_or_add(snappedf(_place(wheel).z, 0.001), []).append(wheel)
+	var order := axles.keys()
+	order.sort()
+	var paths: Array = _profile.visual.get("part_nodes", {}).get("wheelsets", {}).get(bogie.id, [])
+	if order.is_empty() or paths and paths.size() != order.size():
+		_fail.call("%s hat %d Achsen statt %d" % [name, order.size(), paths.size()])
+		return
+	_check("Achsstand von " + name, order[-1] - order[0], bogie.wheelbase_m.value)
+	for k in order.size():
+		var wheels: Array = axles[order[k]]
+		var at := Vector3(0, _place(wheels[0]).y, order[k])
+		_check("Radachse von " + name, at.y, bogie.wheel_diameter_mm.value / 2000.0)
+		if _profile.gauge_mm.value:
+			_check("Spurweite von " + name, absf(_place(wheels[0]).x - _place(wheels[-1]).x), _profile.gauge_mm.value / 1000.0)
+		var kit := Builder.new()
+		for wheel: String in wheels:
+			_take(kit, wheel, at)
+		var part := _mesh(kit)
+		part.position = at - origin
+		_attach.call(_root, paths[k] if paths else "%s/Achse%d" % [path, k + 1], part)

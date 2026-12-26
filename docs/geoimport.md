@@ -54,6 +54,7 @@ Nach jedem Lauf `review/vorschau.png` und `review/import-report.md` ansehen.
 | `package.json`, `track.json`, `city.json`, `signals.json`, `timetable.json` | Paketquelle nach Vertrag |
 | `provenance/import.json` | je Datei Quelle, Lizenz, Abrufdatum, SHA-256; je Objektgruppe Nachweis mit Qualitätsstufe |
 | `geometry/*.tvm`, `luftbild.jpg` | fertige Netze (Format TVM2, siehe `mesh.py`) und Bodentexturen; `tools/godot/build_assets.gd` übernimmt sie |
+| `geometry/vehicles/*/model.glb` | Fahrzeugmodelle aus `vehicles-src/`, siehe `docs/fahrzeugmodelle.md` |
 | `publish/odbl/` | abgeleiteter Gleisgraph zur Weitergabe unter ODbL |
 | `review/` | Importbericht, Lageplan, unbestätigte Signalpunkte |
 

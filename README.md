@@ -8,6 +8,7 @@ Dieser Stand ist Teil 4 und 5: fahren nach Fahrplan oder frei auf dem echten Gle
 
 - `docs/prototyp.md`: Starten, Spielmodi, Bedienen, Grafik, Pakete, was belegt ist, Prüfergebnisse, Grenzen
 - `docs/geoimport.md`: Geodaten einlesen
+- `docs/fahrzeugmodelle.md`: Fahrzeugmodelle aus Blender einbauen
 - `docs/architektur.md`: Entscheidungen, Formate, Phasenplan
 - `AGENTS.md`: Rollen A bis H und Arbeitsregeln
 - `contracts/`: Schemas, SQL, Kataloge, Budgets

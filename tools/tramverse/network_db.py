@@ -89,6 +89,7 @@ def _track(db, t, sig):
     _put(db, "single_track_entry", ((s["id"], e["node_id"], i, e["signal_id"]) for s in t["single_track_sections"] for i, e in enumerate(s["entries"])))
     _put(db, "detector", ((d["id"], d["segment_id"], d["at_m"], d["applies_to"], d["kind"], d["meta"]) for d in sig["detectors"]))
     _put(db, "controller_signal", ((c["id"], i, s) for c in sig["controllers"] for i, s in enumerate(c["signal_ids"])))
+    _put(db, "controller_crossing", ((c["id"], i, x) for c in sig["controllers"] for i, x in enumerate(c.get("crossing_ids", []))))
     _put(db, "controller_detector", ((c["id"], i, s) for c in sig["controllers"] for i, s in enumerate(c["detector_ids"])))
 
 

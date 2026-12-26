@@ -1,6 +1,6 @@
 {
  "format": "tramverse.signals",
- "format_version": "1.2.0",
+ "format_version": "1.3.0",
  "package_id": "testfeld-synthetic",
  "rulebook_id": "de-bostrab-1987",
  "placements": [
@@ -520,7 +520,7 @@
   {
    "id": "dt-vor-w-rel",
    "segment_id": "sg-n-1",
-   "at_m": 80,
+   "at_m": 110,
    "applies_to": "forward",
    "kind": "release",
    "meta": "mt-testfeld"
@@ -622,6 +622,9 @@
    "id": "ct-vorrang",
    "kind": "road_intersection",
    "target_id": "cx-nord",
+   "crossing_ids": [
+    "cx-steg"
+   ],
    "signal_ids": [
     "sl-vor-o",
     "sl-vor-w"

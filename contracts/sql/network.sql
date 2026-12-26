@@ -4,7 +4,7 @@
 -- Längen in Metern, Geschwindigkeiten in km/h, Neigungen in Promille, Zeiten in Sekunden seit Beginn des Betriebstags.
 
 PRAGMA application_id = 1414943315;  -- "TVRS"
-PRAGMA user_version = 10200;         -- Haupt*10000 + Neben*100 + Fehlerkorrektur
+PRAGMA user_version = 10300;         -- Haupt*10000 + Neben*100 + Fehlerkorrektur
 
 CREATE TABLE package (key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT, WITHOUT ROWID;
 
@@ -104,6 +104,8 @@ CREATE TABLE signal_aspect (signal_id TEXT NOT NULL REFERENCES signal (id), head
 CREATE TABLE single_track_entry (section_id TEXT NOT NULL REFERENCES single_track_section (id), node_id TEXT NOT NULL REFERENCES node (id), seq INTEGER NOT NULL, signal_id TEXT REFERENCES signal (id), PRIMARY KEY (section_id, node_id)) STRICT, WITHOUT ROWID;
 CREATE TABLE detector (id TEXT PRIMARY KEY, segment_id TEXT NOT NULL REFERENCES segment (id), at_m REAL NOT NULL, applies_to TEXT NOT NULL, kind TEXT NOT NULL CHECK (kind IN ('request', 'release', 'switch_request')), meta_id TEXT NOT NULL REFERENCES meta (id)) STRICT, WITHOUT ROWID;
 CREATE TABLE controller_signal (controller_id TEXT NOT NULL REFERENCES controller (id), seq INTEGER NOT NULL, signal_id TEXT NOT NULL REFERENCES signal (id), PRIMARY KEY (controller_id, seq)) STRICT, WITHOUT ROWID;
+-- Weitere Übergänge einer Kreuzung neben controller.target_id, ab 1.3.0. In älteren Paketen fehlt die Tabelle.
+CREATE TABLE controller_crossing (controller_id TEXT NOT NULL REFERENCES controller (id), seq INTEGER NOT NULL, crossing_id TEXT NOT NULL REFERENCES crossing (id), PRIMARY KEY (controller_id, seq)) STRICT, WITHOUT ROWID;
 CREATE TABLE controller_detector (controller_id TEXT NOT NULL REFERENCES controller (id), seq INTEGER NOT NULL, detector_id TEXT NOT NULL REFERENCES detector (id), PRIMARY KEY (controller_id, seq)) STRICT, WITHOUT ROWID;
 
 -- Straßen, ab 1.2.0 ------------------------------------------------------------

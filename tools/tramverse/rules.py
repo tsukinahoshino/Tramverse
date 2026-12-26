@@ -392,7 +392,8 @@ class Checker:
                             signs[(s["segment_id"], s["applies_to"])].append((s["at_m"], s["value_kmh"]))
                 if head["initial"] not in head["aspects"]:
                     self.error("S1", s["id"], "Grundstellung fehlt in den Begriffen")
-                if len(head["aspects"]) > 1 and s["controller_id"] is None:
+                # Ein Lichtsignal, dessen Aufgabe niemand kennt, darf stehen, bleibt aber dunkel.
+                if len(head["aspects"]) > 1 and s["controller_id"] is None and head["initial"] != DARK["code"]:
                     self.error("S6", s["id"], "wechselnder Begriff ohne Steuerung")
             if needs_value != (s["value_kmh"] is not None):
                 self.error("S4", s["id"], "value_kmh fehlt oder ist überflüssig")
@@ -400,8 +401,15 @@ class Checker:
                 self.error("S6", s["id"], "Steuerung kennt dieses Signal nicht")
         for det in sig["detectors"]:
             self.inside("S7", det["id"], det["segment_id"], det["at_m"])
+        guarded = {}
         for c in sig["controllers"]:
             prefix = CONTROLLER_TARGET.get(c["kind"])
+            if "crossing_ids" in c and prefix != "cx-":
+                self.error("S6", c["id"], f"weitere Übergänge gibt es bei {c['kind']} nicht")
+            elif prefix == "cx-":
+                for crossing in (c["target_id"], *c.get("crossing_ids", [])):
+                    if guarded.setdefault(crossing, c["id"]) != c["id"] or crossing in c.get("crossing_ids", []) and crossing == c["target_id"]:
+                        self.error("S6", c["id"], f"{crossing} ist schon gesteuert")
             if prefix and not (c["target_id"] or "").startswith(prefix):
                 self.error("S6", c["id"], f"{c['kind']} braucht ein Ziel mit {prefix}")
             if c["program_claim"] == "documented" and not {self.source[s]["kind"] for s in self.meta[c["meta"]]["source_ids"]} & {"operator_document", "archive"}:

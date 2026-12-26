@@ -76,7 +76,7 @@ def read_back(path):
                "detectors": [{**{k: r[k] for k in ("id", "segment_id", "at_m", "applies_to", "kind")}, "meta": r["meta_id"]} for r in q("SELECT * FROM detector")],
                "controllers": [{**{k: r[k] for k in ("id", "kind", "target_id", "program_claim")}, "program": json.loads(r["program"]), "meta": r["meta_id"],
                                 "signal_ids": [s["signal_id"] for s in q("SELECT * FROM controller_signal WHERE controller_id=? ORDER BY seq", r["id"])],
-                                "detector_ids": [s["detector_id"] for s in q("SELECT * FROM controller_detector WHERE controller_id=? ORDER BY seq", r["id"])]} for r in q("SELECT * FROM controller")]}
+                                "detector_ids": [s["detector_id"] for s in q("SELECT * FROM controller_detector WHERE controller_id=? ORDER BY seq", r["id"])], **({"crossing_ids": more} if (more := [s["crossing_id"] for s in q("SELECT * FROM controller_crossing WHERE controller_id=? ORDER BY seq", r["id"])]) else {})} for r in q("SELECT * FROM controller")]}
     days = lambda sid, runs: [r["date"] for r in q("SELECT date FROM service_exception WHERE service_id=? AND runs=? ORDER BY date", sid, runs)]
     timetable = {**head("timetable"), "timezone": info["timezone"],
                  "services": [{"id": r["id"], "label": r["label"], "weekdays": [c == "1" for c in r["weekdays"]], "valid_from": r["valid_from"], "valid_to": r["valid_to"], "added": days(r["id"], 1), "removed": days(r["id"], 0), "meta": r["meta_id"]} for r in q("SELECT * FROM service")],

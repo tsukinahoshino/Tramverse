@@ -206,7 +206,7 @@ signals = {
         detector("dt-sw-d", "sg-n-1", 260, "forward", "switch_request"),
         # Vorrang: Anmeldung beim Abfahren vom Halt Testplatz, Abmeldung hinter der Querung
         detector("dt-vor-o-req", "sg-s-1", 289, "forward", "request"), detector("dt-vor-o-rel", "sg-s-1", 330, "forward", "release"),
-        detector("dt-vor-w-req", "sg-n-0", 5, "forward", "request"), detector("dt-vor-w-rel", "sg-n-1", 80, "forward", "release")],
+        detector("dt-vor-w-req", "sg-n-0", 5, "forward", "request"), detector("dt-vor-w-rel", "sg-n-1", 110, "forward", "release")],
     "controllers": [
         {"id": "ct-ss", "kind": "single_track", "target_id": "ss-mitte", "signal_ids": ["sl-w-ein", "sl-o-ein"], "detector_ids": ["dt-w-req", "dt-w-rel", "dt-o-req", "dt-o-rel"],
          "program_claim": "generic", "program": {"mode": "on_request", "release_delay_s": 3}, "meta": META},
@@ -218,7 +218,7 @@ signals = {
          "program": {"mode": "fixed_cycle", "phases": [
              {"duration_s": 25, "aspects": {"sl-str-o": "F 0", "sl-str-w": "F 0"}}, {"duration_s": 30, "aspects": {"sl-str-o": "F 1", "sl-str-w": "F 1"}},
              {"duration_s": 5, "aspects": {"sl-str-o": "F 4", "sl-str-w": "F 4"}}]}, "meta": META},
-        {"id": "ct-vorrang", "kind": "road_intersection", "target_id": "cx-nord", "signal_ids": ["sl-vor-o", "sl-vor-w"],
+        {"id": "ct-vorrang", "kind": "road_intersection", "target_id": "cx-nord", "crossing_ids": ["cx-steg"], "signal_ids": ["sl-vor-o", "sl-vor-w"],
          "detector_ids": ["dt-vor-o-req", "dt-vor-o-rel", "dt-vor-w-req", "dt-vor-w-rel"], "program_claim": "generic",
          "program": {"mode": "priority", "min_green_s": 12, "amber_s": 3, "clearance_s": 2}, "meta": META}],
 }

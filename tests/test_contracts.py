@@ -163,6 +163,8 @@ MUTATIONS = [
     ("S5", E, "kein passendes", lambda d: sig(d, "sl-g2-west").update(at_m=90)),
     ("S6", E, "ohne Steuerung", lambda d: sig(d, "sl-w-ein").update(controller_id=None)),
     ("S6", E, "kennt dieses Signal nicht", lambda d: steer(d, "ct-sw-d").update(signal_ids=[])),
+    ("S6", E, "gibt es bei switch nicht", lambda d: steer(d, "ct-sw-d").update(crossing_ids=["cx-quer"])),
+    ("S6", E, "ist schon gesteuert", lambda d: steer(d, "ct-str").update(crossing_ids=["cx-nord"])),
     ("S6", E, "braucht ein Ziel", lambda d: steer(d, "ct-sw-d").update(target_id="cx-quer")),
     ("S6", E, "als belegt bezeichnet", lambda d: steer(d, "ct-str").update(program_claim="documented")),
     ("S6", E, "geht dort nicht", lambda d: steer(d, "ct-str")["program"]["phases"][0]["aspects"].update({"sl-str-o": "F 5"})),
@@ -310,6 +312,14 @@ class Contracts(unittest.TestCase):
             rows = {r[0]: r[1:] for r in db.execute("SELECT code, form, effect, image, meaning FROM signal_type")}
             db.close()
         self.assertEqual(rows, {a: tuple(types[a][k] for k in ("form", "effect", "image", "meaning")) for a in used})
+
+    def test_light_signal_without_known_purpose_stays_dark(self):
+        """Ein belegter Standort ohne bekannte Aufgabe ist kein Fehler, solange das Signal dunkel bleibt."""
+        data = copy.deepcopy(DATA)
+        lost = {**copy.deepcopy(sig(data, "sl-vor-o")), "id": "sl-ohne-zweck", "controller_id": None}
+        lost["heads"][0].update(aspects=["dunkel", "F 0", "F 1"], initial="dunkel")
+        data["signals"]["placements"].append(lost)
+        self.assertNotIn("S6", {f.code for f in rules.check(data, "dev")})
 
     def test_limits_come_from_the_rulebook(self):
         data = copy.deepcopy(DATA)

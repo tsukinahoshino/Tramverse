@@ -4,7 +4,7 @@ Originalgetreuer Straßenbahn-Simulator in Godot 4.8, zuerst für Android, spät
 
 Dieser Stand ist Teil 4 und 5: fahren nach Fahrplan oder frei auf echten Gleisplänen rund um die Hauptbahnhöfe von Brandenburg an der Havel (Linien 1 und 6) und Potsdam, mit KI-Bahnen, Fahrgästen, Wetter, Tageszeiten und Paket-Manager. Fahrzeugmodell, Gebäudehöhen, Fassaden, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Auf einem echten Gerät lief dieser Stand noch nicht.
 
-`game/project.godot` in Godot 4.8 öffnen und F5 drücken. Bibliotheken und das Brandenburger Stadtpaket liegen bei. Das Potsdamer Paket liegt als Quelle in `packages-src/potsdam-current` und wird mit eigenem Schlüssel gebündelt, siehe `docs/fahrzeugmodelle.md`.
+`game/project.godot` in Godot 4.8 öffnen und F5 drücken. Bibliotheken und beide Stadtpakete liegen bei. Sie sind mit einem Testschlüssel signiert. Wer eigene Pakete baut, erzeugt ein eigenes Schlüsselpaar, siehe unten.
 
 - `docs/prototyp.md`: Starten, Spielmodi, Bedienen, Grafik, Pakete, was belegt ist, Prüfergebnisse, Grenzen
 - `docs/geoimport.md`: Geodaten einlesen
@@ -14,6 +14,7 @@ Dieser Stand ist Teil 4 und 5: fahren nach Fahrplan oder frei auf echten Gleispl
 - `contracts/`: Schemas, SQL, Kataloge, Budgets
 - `packages-src/brandenburg-havel-current/`, `packages-src/potsdam-current/`: Stadtpakete aus dem Import, nicht von Hand ändern
 - `packages-src/testfeld-synthetic/`: frei erfundenes Testgelände, erzeugt von `generate.py`
+- `QUELLEN.md`: Herkunft und Lizenzen der Daten, Bilder und Bibliotheken
 - `vehicles-src/`: Fahrzeuge mit Fahrerstand und Nachweisen, unabhängig von der Stadt
 - `data/brandenburg-havel/`: Rohdaten mit Herkunft und Messung der Gleislage
 
@@ -58,3 +59,9 @@ Alle drei Befehle sind unter Linux erprobt. Gestartet wurden die Linux-Bibliothe
 ## Messen
 
 `game/tests/benchmark.tscn` vergleicht GDScript und C++ und misst die Prüfsummen. Für das Referenzgerät als Startszene exportieren, Exportfilter `*.json, *.sqlite`. Die Werte stehen im Bild und im Log.
+
+## Lizenz und Quellen
+
+Für den Quelltext, die Fahrzeugmodelle und die Töne ist noch keine Lizenz festgelegt, sie bleiben bis dahin urheberrechtlich geschützt. Die Daten haben eigene Lizenzen, die Nennungen stehen in `QUELLEN.md`.
+
+Tramverse ist ein privates Projekt. Es steht in keiner Verbindung zu den Verkehrsbetrieben, zum VBB oder zu den Fahrzeugherstellern.

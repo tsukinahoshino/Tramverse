@@ -1,6 +1,6 @@
 # Tramverse – Teil 1: Systemarchitektur, Datenformate & Agenten-Schnittstellen
 
-Stand: 25. Dezember 2026. Diese Datei ist der Export des [Claude-Dokuments](https://claude.ai/artifact/WdEEQSVH48nQkFXTmYC9Uy). Bei Widerspruch gelten die Dateien in `contracts/` und `game/contracts/`.
+Stand: 25. Dezember 2026. Bei Widerspruch gelten die Dateien in `contracts/` und `game/contracts/`.
 
 ## Kurzfassung
 

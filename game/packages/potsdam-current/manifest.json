@@ -1,0 +1,223 @@
+{
+ "format": "tramverse.package-manifest",
+ "format_version": "1.5.0",
+ "package_id": "potsdam-current",
+ "version": "0.1.0",
+ "channel": "dev",
+ "title": "Potsdam – Hauptbahnhof bis Platz der Einheit (Prototyp)",
+ "city": {
+  "slug": "potsdam",
+  "name": "Potsdam",
+  "country": "DE",
+  "state": "DE-BB",
+  "fictional": false
+ },
+ "epoch": {
+  "slug": "current",
+  "label": "heute",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-11",
+  "reference_date": "2026-12-26",
+  "rulebook_id": "de-bostrab-1987"
+ },
+ "spatial": {
+  "crs_horizontal": "EPSG:25833",
+  "crs_vertical": "EPSG:7837",
+  "origin": {
+   "easting_m": 368000,
+   "northing_m": 5807000,
+   "height_m": 30.0
+  },
+  "extent": {
+   "min_e": -500,
+   "min_n": -1000,
+   "min_h": -5,
+   "max_e": 750,
+   "max_n": 500,
+   "max_h": 74
+  }
+ },
+ "compatibility": {
+  "contract": "1.5.0",
+  "app_min": "0.1.0",
+  "app_max_exclusive": null,
+  "godot": "4.8"
+ },
+ "files": [
+  {
+   "path": "assets.android.cl-367-5806.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 6351580,
+   "sha256": "40470e3180436ba03bc0b85a4adbab59687b49f63f041b7972a7cbb29654d150"
+  },
+  {
+   "path": "assets.android.cl-367-5807.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 4292576,
+   "sha256": "53ab1c80abb7d8e966378985aeb9bfa6838da3f3107e1e5cf649f2cd2b419f18"
+  },
+  {
+   "path": "assets.android.cl-368-5806.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 10529472,
+   "sha256": "87773ee11c3f78c8b485963cc553612559702e0b2886c87865915caaa86ca8f5"
+  },
+  {
+   "path": "assets.android.cl-368-5807.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 5482852,
+   "sha256": "4c8737c4c9cf44069bad4a5d11d9fe6262d39a6d3e11883f9771248c7718abbb"
+  },
+  {
+   "path": "assets.android.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 2866068,
+   "sha256": "1abc6e04e600aa216e3d2ec04b63515ee64a454f0710faaefab39364a31f0892"
+  },
+  {
+   "path": "assets.windows.cl-367-5806.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 6397052,
+   "sha256": "7499a3f80728134bae52f6312d1878624def6768160b433d7129a22fa84a99a6"
+  },
+  {
+   "path": "assets.windows.cl-367-5807.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 4238368,
+   "sha256": "8b92a0af8e97afa0da50b26b7ad035a5df47525afb5b1ee88380525b3a0e3257"
+  },
+  {
+   "path": "assets.windows.cl-368-5806.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 10321024,
+   "sha256": "3ee91e9e07e5fad4bc2af08ce952bb3a21e0bf771b6ef48c452bd08d7ede1d4a"
+  },
+  {
+   "path": "assets.windows.cl-368-5807.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 5399108,
+   "sha256": "843d0ba00259e9096573a86be6bb386e2088b4e12d5bf0990ca7488d59a99f27"
+  },
+  {
+   "path": "assets.windows.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 2864404,
+   "sha256": "767b4fa4785281c93cb1593747e0cabc3404503b9a36fdbe3a8054c481bf2843"
+  },
+  {
+   "path": "cabs/cb-atw-potsdam-303-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 7955,
+   "sha256": "f8481676e632cc5d9440446f69a3370308a5fd31bea40fc0eb34bd736fb1a534"
+  },
+  {
+   "path": "cabs/cb-atw-potsdam-400-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 7955,
+   "sha256": "79c90c41971e435709ff13f3ffd289d077771d18df59057f735060f1e96eb55b"
+  },
+  {
+   "path": "cabs/cb-combino-potsdam-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 10073,
+   "sha256": "d24af92147c77a29b183dca0587605786d4004e95d894e2eecb2fb8f47e0fa36"
+  },
+  {
+   "path": "cabs/cb-kt4dm-potsdam-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 10111,
+   "sha256": "e3dfdd2cc509a4028b2cc191a508c3ecf98105a2cf3f871765fa0ab508d47f50"
+  },
+  {
+   "path": "cabs/cb-tramlink-potsdam-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 9637,
+   "sha256": "3dd20b36cced4beaae5d3b1d4fa8da04e9e87bf35f9ed238170ea67791ecefeb"
+  },
+  {
+   "path": "cabs/cb-variobahn-potsdam-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 10159,
+   "sha256": "26cc6fbe9e1bb1ee5651f9fc3e4ec15dda54f6ada17349f5a44b991cc2a39c66"
+  },
+  {
+   "path": "network.sqlite",
+   "role": "network",
+   "platform": "all",
+   "bytes": 1642496,
+   "sha256": "ada2b0aef05cc7b7b9078a48dbc58290eeb4a098a3a1ef7c0a8f87441aafabda"
+  },
+  {
+   "path": "vehicles/vh-atw-potsdam-303.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 5093,
+   "sha256": "a1f64362cb2824e2c7e08e28051698cb74a032c52604cae459b879229c606787"
+  },
+  {
+   "path": "vehicles/vh-atw-potsdam-400.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 7621,
+   "sha256": "bed5b39526b61da87982e99593d63186effa19c102717cace2deb7375df4c8c1"
+  },
+  {
+   "path": "vehicles/vh-combino-potsdam.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 7673,
+   "sha256": "a76bf5639e96f81b871389cf3a73a42ed1635cc9ba009e11a560cd28a0d37cf4"
+  },
+  {
+   "path": "vehicles/vh-kt4dm-potsdam.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 5834,
+   "sha256": "b69ffd586d5638865eccbb5f5159ff2b2fecb74ff1b92b062dd8aa59edbb6d83"
+  },
+  {
+   "path": "vehicles/vh-tramlink-potsdam.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 8036,
+   "sha256": "81524a74a51c8013bc19ccdee473f13c8505b92e6d63095a517d6640ad007520"
+  },
+  {
+   "path": "vehicles/vh-variobahn-potsdam.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 7869,
+   "sha256": "57e3925985f3ee02a05f6bb253004b0f945a0c95bab3695065aee403a6bcb9dc"
+  }
+ ],
+ "sizes": {
+  "android_bytes": 31263060,
+  "windows_bytes": 30960468
+ },
+ "attribution": [
+  "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet",
+  "© GeoBasis-DE/LGB 2026, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)",
+  "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+ ],
+ "build": {
+  "tool_version": "1.0.0",
+  "source_commit": "b9b6e64f935a79ec61e7730ad34725552da8ee07",
+  "built_at": "2026-12-26T20:19:19Z"
+ }
+}

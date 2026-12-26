@@ -1,10 +1,10 @@
 {
  "format": "tramverse.package-manifest",
- "format_version": "1.2.0",
+ "format_version": "1.5.0",
  "package_id": "brandenburg-havel-current",
- "version": "0.2.0",
+ "version": "0.3.0",
  "channel": "dev",
- "title": "Brandenburg an der Havel – Linie 6 und Ring (Prototyp)",
+ "title": "Brandenburg an der Havel – Linien 1 und 6 (Prototyp)",
  "city": {
   "slug": "brandenburg-havel",
   "name": "Brandenburg an der Havel",
@@ -16,8 +16,8 @@
   "slug": "current",
   "label": "heute",
   "valid_from": "2026-01-01",
-  "valid_to": "2026-12-31",
-  "reference_date": "2026-12-25",
+  "valid_to": "2027-04-30",
+  "reference_date": "2026-12-28",
   "rulebook_id": "de-bostrab-1987"
  },
  "spatial": {
@@ -38,7 +38,7 @@
   }
  },
  "compatibility": {
-  "contract": "1.2.0",
+  "contract": "1.5.0",
   "app_min": "0.1.0",
   "app_max_exclusive": null,
   "godot": "4.8"
@@ -48,106 +48,246 @@
    "path": "assets.android.cl-333-5808.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 3741592,
-   "sha256": "af9787291ca611a52d609656b22a23a3b1f118e67aaa5a4bfc1544762c484f6f"
+   "bytes": 3746616,
+   "sha256": "38d47c51d07727f6a7244f782c45ae6fa5ab7db34a29b93752b0847323282e2d"
   },
   {
    "path": "assets.android.cl-333-5809.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 1916340,
-   "sha256": "13530cad0f0b7d3430c1d72b87acea05e15b8055c9da329407699d44afb23c0c"
+   "bytes": 1924316,
+   "sha256": "71455d44cdad3946695221eef00c6e4a80b422f42a4b21f0e40f7ad7883b5664"
   },
   {
    "path": "assets.android.cl-334-5808.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 7281716,
-   "sha256": "73bb61772b40adce53683d6f8914cc02ebc6e414a1d5442579e2dc79fdc1f50e"
+   "bytes": 7281524,
+   "sha256": "5f48a1f9a4cffe1df398e63a200fd0e77645cf3f9c22819f6a97457a0d228cef"
   },
   {
    "path": "assets.android.cl-334-5809.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 4535284,
-   "sha256": "7865656357a114f5158a29243c245707ef4a15a5c9f396eadeaea82150e945b9"
+   "bytes": 4535028,
+   "sha256": "2e87baceaf88cc0e54a409fc0f3c92bf40a7563e9569b8654f40a2efc8ed6cf6"
   },
   {
    "path": "assets.android.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 127848,
-   "sha256": "70b23e80eed64689afb450f3ec4c72f0e8d91d9e4190067d7bd8350bca08c5e3"
+   "bytes": 4299964,
+   "sha256": "8ca1e950c69d60659d6b8a103c098044a409337aacb8a9fece04fb2865a06204"
   },
   {
    "path": "assets.windows.cl-333-5808.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 3690392,
-   "sha256": "02d067cb71a7baac9245b1f9d4c10b3cf35d1af92b90e1a15297f77724ba5e6f"
+   "bytes": 3695416,
+   "sha256": "93846c6dfc6b16dd9f1cd6f817e49aee9645ffd58806794326bef1588070c439"
   },
   {
    "path": "assets.windows.cl-333-5809.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 1894868,
-   "sha256": "e2ac05dfb83622eaaf5e4cb5eb6f90caee513cf56c938e1c402f92c52befd264"
+   "bytes": 1902844,
+   "sha256": "3807164b5e26fa12408308d3ebbe46f89b93676be0045d0d9b4686a5727a6530"
   },
   {
    "path": "assets.windows.cl-334-5808.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 7147060,
-   "sha256": "1dc8ae5c35bf116ba9ebb044f5fa13afa2fc07fadc2f4e3d23a2e43853c61ba5"
+   "bytes": 7146868,
+   "sha256": "a4e45f1adb91bced84fb7a64d893dd16061a4af28069594e20dd0f409bc4644e"
   },
   {
    "path": "assets.windows.cl-334-5809.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 4463092,
-   "sha256": "df9e85bebb3af451afae4265b6fb028b56bfd8cefe9b6d782af4f69de9c59425"
+   "bytes": 4462836,
+   "sha256": "6fedff4e8f38f3032fecb664ff12866f89a9819ea7477185ed5a9f5b097f677e"
   },
   {
    "path": "assets.windows.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 126184,
-   "sha256": "b7ce2a7584d8d53f286fdb3f04792142c0a42758809104bc523347b5791fc534"
+   "bytes": 4298300,
+   "sha256": "f9c886175f79945d2d5eb8804377353e442e7d8507ecccf57574cc9173d9f6f3"
+  },
+  {
+   "path": "cabs/cb-atw-brandenburg-154-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 8095,
+   "sha256": "50b3083e639555477b2b975f9d997ead53ab1c2bfae78e2996b76f29f18d64be"
+  },
+  {
+   "path": "cabs/cb-atw-brandenburg-174-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 8095,
+   "sha256": "5f48e412204aaadefba1ddfaaaeef8541789abdf47ed0880d0c01d4388b7fc66"
+  },
+  {
+   "path": "cabs/cb-atw-brandenburg-306-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 8095,
+   "sha256": "4e5a9d664b95c81e903f15bfdd337a9dbccf2c5f1933bf11bfc3821507951e77"
+  },
+  {
+   "path": "cabs/cb-atw-cottbus-65-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 7920,
+   "sha256": "8923ed29d3b44b9e01d08285261251e4641103459f0ca7d6f9fc0bd179bf5f60"
+  },
+  {
+   "path": "cabs/cb-atw-cottbus-901-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 7955,
+   "sha256": "b7b41199d4b155f31928b30daef3f6966fe154b0797fbbdd80a7d0cde5f0fcbb"
+  },
+  {
+   "path": "cabs/cb-atw-cottbus-92-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 7920,
+   "sha256": "230771a1a4b0832c359e112eb3f0350d06081682874829febf3127c1fd9ac4a4"
+  },
+  {
+   "path": "cabs/cb-atw-frankfurt-2-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 7955,
+   "sha256": "1a965b61c790e536d9058590b2fd372c36d78f07cb4b6c6e1789ca76b1823439"
+  },
+  {
+   "path": "cabs/cb-atw-frankfurt-501-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 8025,
+   "sha256": "88aa992937302ea41b938f5e15ba70c90f6d05c5a35c136724c371126d782d83"
+  },
+  {
+   "path": "cabs/cb-ktnf6-brandenburg-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 10287,
+   "sha256": "623b22597c68ae20cc2688b0e43f08ed9df6ed4d17a99fd1f407435aa8c2a5d8"
+  },
+  {
+   "path": "cabs/cb-mgt6d-brandenburg-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 10159,
+   "sha256": "d40a6ef0079e120f88cd1053a8a98c3d071431dbf7838c59d6c793d317be9da1"
   },
   {
    "path": "cabs/cb-skoda-48t-a.json",
    "role": "cab",
    "platform": "all",
-   "bytes": 7713,
-   "sha256": "cf32871eb96513d4f104395f096a5a308c977c4d3d9d3526f6a0f00ad658a9e4"
+   "bytes": 9615,
+   "sha256": "216fcf0b186280b2f928efbc5214378a97c152a984a103fa3f4c536b3009162f"
   },
   {
    "path": "network.sqlite",
    "role": "network",
    "platform": "all",
-   "bytes": 1318912,
-   "sha256": "acd912ab0f28e43b2b1bedda6857d329fd4daaa788a49bba4a9509fb4ed1eaf2"
+   "bytes": 1421312,
+   "sha256": "ba09bec3d53f967acf25cacd671b01f2beb9fd73598af668c0e0caf268c3c710"
+  },
+  {
+   "path": "vehicles/vh-atw-brandenburg-154.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 6038,
+   "sha256": "76ea61f9bfe8a9c7bd7c4982a9ccf3af6f98256ae8844c05fc3309bdad3a0239"
+  },
+  {
+   "path": "vehicles/vh-atw-brandenburg-174.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 5715,
+   "sha256": "53623116d10a82ccdef0a78bf42589617fad68475af696e08c89265f485c5e98"
+  },
+  {
+   "path": "vehicles/vh-atw-brandenburg-306.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 5020,
+   "sha256": "73d90acbf574f93da56c2d2041b2154a2c112a42fe0d0de9ffb2d4a2bea19d7c"
+  },
+  {
+   "path": "vehicles/vh-atw-cottbus-65.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 5726,
+   "sha256": "2cdaa780a29c73f0f1c666edad7f0b319b7798f2e9464ef3f0615f1fc965241f"
+  },
+  {
+   "path": "vehicles/vh-atw-cottbus-901.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 4855,
+   "sha256": "d609c061f65f5f4cc738a375377b4682770b74f12df0a61562bd3e0af99a8514"
+  },
+  {
+   "path": "vehicles/vh-atw-cottbus-92.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 4762,
+   "sha256": "7ebf378eb684ee0622854075b014db9154a8180eed824289f181fd0aee752f51"
+  },
+  {
+   "path": "vehicles/vh-atw-frankfurt-2.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 4845,
+   "sha256": "36b6f3fd10231db9c756bb2278bf4a90f6f316d9c69d7e1f8d3e398aeb02ca67"
+  },
+  {
+   "path": "vehicles/vh-atw-frankfurt-501.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 5411,
+   "sha256": "5ba5bba0d4f43f8ee0ca2c8e54f5c3a92c9707f9f4c7cd561bb25bb2e9d78030"
+  },
+  {
+   "path": "vehicles/vh-ktnf6-brandenburg.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 7269,
+   "sha256": "9424e9264f796e680eacf1ffe9ee3b1ac9e1b2cef8a7de7b2acf99d609b539f4"
+  },
+  {
+   "path": "vehicles/vh-mgt6d-brandenburg.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 8385,
+   "sha256": "3cb5f53d10d009e71fd9aabf192dabc8a663935d5e813557451ba1f3dad8f6ee"
   },
   {
    "path": "vehicles/vh-skoda-48t.json",
    "role": "vehicle",
    "platform": "all",
-   "bytes": 5823,
-   "sha256": "2fa6dae7349a1e6995c2fc79af3b08decdef590d51875cccbe651e195428cc3e"
+   "bytes": 6177,
+   "sha256": "e720acb2676b84dfc7143e1fb3c27a452fc79300af505cd4318bcd1c7c6f326a"
   }
  ],
  "sizes": {
-  "android_bytes": 18935228,
-  "windows_bytes": 18654044
+  "android_bytes": 23367084,
+  "windows_bytes": 23085900
  },
  "attribution": [
+  "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet",
   "© GeoBasis-DE/LGB 2026, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)",
-  "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
-  "Fahrzeiten: Verkehrsbetriebe Brandenburg an der Havel GmbH (VBBr), https://www.vbbr.de"
+  "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
  ],
  "build": {
   "tool_version": "1.0.0",
-  "source_commit": "18d4d06aed8f5786f2d6ad136e529f9d7a2e2dc5",
-  "built_at": "2026-12-25T20:31:37Z"
+  "source_commit": "b9b6e64f935a79ec61e7730ad34725552da8ee07",
+  "built_at": "2026-12-26T20:19:33Z"
  }
 }

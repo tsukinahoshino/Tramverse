@@ -1,11 +1,12 @@
 extends RefCounted
-## Signalmasten und Leuchtfelder. Gezeichnet wird nur, was am Standort belegt (original) oder offen erfunden
-## (fictional) ist; unbestätigte Signale bleiben unsichtbar, gesichert wird trotzdem.
+## Signalmasten und Leuchtfelder. Belegte Standorte (original) stehen ohne Zusatz. Unbestätigte (unconfirmed) und
+## erfundene (fictional) tragen aus der Nähe einen Hinweis. Ohne Angabe zum Standort gibt es keinen Mast, gesichert wird
+## trotzdem.
 
 const MeshTools := preload("res://systems/rendering/mesh_tools.gd")
 const Surfaces := preload("res://systems/rendering/surfaces.gd")
 
-const DRAWN: Array[String] = ["original", "fictional"]
+const NOTES := {"unconfirmed": "laut OSM, unbestätigt", "fictional": "frei erfunden"}
 const GLYPHS := {"bar_horizontal": 1, "bar_vertical": 2, "bar_right": 3, "bar_left": 4, "dot": 5, "triangle_down": 6, "letter_t": 7,
 	"lamp_white": 8, "ring": 9, "lamp_red": 10, "lamp_green": 11, "chevron_up": 12, "chevron_right": 13, "chevron_left": 14, "chevron_down": 15,
 	"lamps_green_over_yellow": 16, "lamps_yellow_rising": 16, "lamps_green_rising": 16, "lamps_green_yellow_rising": 16,
@@ -14,24 +15,24 @@ const GLYPHS := {"bar_horizontal": 1, "bar_vertical": 2, "bar_right": 3, "bar_le
 const HOUSING := Color(0.04, 0.04, 0.045, 0.0)
 const POLE := Color(0.33, 0.35, 0.37, 0.0)
 const HEAD_M := 0.34
+const SIGN_BLUE := Color(0.02, 0.14, 0.45, 0.0)
 
 var _faces := {}          # "Signal/Kopf" -> [Material, angezeigter Begriff]
-var _types := {}          # Begriff -> [glyph, form]
+var _types := {}          # Begriff -> [glyph, form, effect]
 var count := 0
 
 
 func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D, surfaces: Surfaces) -> void:
-	for row in city.rows("SELECT code, glyph, form FROM signal_type"):
-		_types[row.code] = [row.glyph if row.glyph != null else "", row.form]
+	for row in city.rows("SELECT code, glyph, form, effect FROM signal_type"):
+		_types[row.code] = [row.glyph if row.glyph != null else "", row.form, row.effect]
 	var heads := {}
 	for row in city.rows("SELECT signal_id, head_id, code, is_initial FROM signal_aspect ORDER BY signal_id, head_id, seq"):
 		var list: Dictionary = heads.get_or_add(row.signal_id, {})
 		if not list.has(row.head_id) or row.is_initial == 1:
 			list[row.head_id] = row.code
 	var housing := surfaces.shader("furniture")
-	for row in city.rows("SELECT id, segment_id, at_m, applies_to, mount, side, offset_m, height_m, value_kmh, position_claim FROM signal"):
-		if not row.position_claim in DRAWN:
-			continue
+	var noted: Array[Vector3] = []
+	for row in city.rows("SELECT id, segment_id, at_m, applies_to, mount, side, offset_m, height_m, value_kmh, position_claim FROM signal ORDER BY height_m DESC, id"):
 		var spot := track.sample(PackedFloat64Array([track.segment_index(row.segment_id), row.at_m]))
 		var a := deg_to_rad(spot[3]) + (0.0 if row.applies_to == "forward" else PI)
 		var travel := Vector2(sin(a), cos(a))
@@ -59,7 +60,7 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 		var y := height + HEAD_M * (names.size() - 0.5)
 		for head: String in names:
 			var code: String = codes[head]
-			var type: Array = _types.get(code, ["", "light"])
+			var type: Array = _types.get(code, ["", "light", ""])
 			var centre := Vector3(0, y, 0)
 			y -= HEAD_M
 			if type[1] == "board" or (type[0] as String).begins_with("number"):
@@ -83,9 +84,11 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 		part.mesh = kit.build(housing)
 		part.visibility_range_end = 450.0
 		node.add_child(part)
-		if row.position_claim == "fictional":
+		# Zwei Signale am selben Mast teilen sich den Hinweis über dem oberen.
+		if NOTES.has(row.position_claim) and not noted.any(func(p: Vector3) -> bool: return p.distance_to(foot) < 1.0):
+			noted.append(foot)
 			var note := Label3D.new()
-			note.text = "frei erfunden"
+			note.text = NOTES[row.position_claim]
 			note.font_size = 40
 			note.pixel_size = 0.0028
 			note.modulate = Color(1.0, 0.85, 0.9)
@@ -99,13 +102,15 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 ## Tafeln und Kennziffern: helle bzw. dunkle Platte mit Text.
 func _board(node: Node3D, kit: MeshTools, centre: Vector3, code: String, type: Array, value: Variant) -> void:
 	var lit := (type[0] as String).begins_with("number")
-	var colour := HOUSING if lit else Color(0.92, 0.92, 0.90, 0.0)
+	# Streckentrenner: quadratische blaue Tafel mit weißem T.
+	var insulator: bool = type[2] == "section_insulator"
+	var colour := HOUSING if lit else SIGN_BLUE if insulator else Color(0.92, 0.92, 0.90, 0.0)
 	kit.box(centre + Vector3(0, 0, -0.03), Vector3(0.32, 0.32, 0.05), colour)
 	var text := Label3D.new()
-	text.text = str(int(value)) if value != null else code
-	text.font_size = 64
+	text.text = "T" if insulator else str(int(value)) if value != null else code
+	text.font_size = 88 if insulator else 64
 	text.pixel_size = 0.0027
-	text.modulate = (Color(1.0, 0.78, 0.2) if type[0] == "number_yellow" else Color.WHITE) if lit else Color(0.05, 0.05, 0.05)
+	text.modulate = (Color(1.0, 0.78, 0.2) if type[0] == "number_yellow" else Color.WHITE) if lit else Color.WHITE if insulator else Color(0.05, 0.05, 0.05)
 	text.outline_size = 0
 	text.position = centre + Vector3(0, 0, 0.001)
 	text.visibility_range_end = 200.0
@@ -117,7 +122,7 @@ func _show(key: StringName, code: String) -> void:
 	if entry[1] == code:
 		return
 	entry[1] = code
-	var type: Array = _types.get(code, ["", "light"])
+	var type: Array = _types.get(code, ["", "light", ""])
 	var material: ShaderMaterial = entry[0]
 	material.set_shader_parameter("glyph", GLYPHS.get(type[0], 0))
 	material.set_shader_parameter("blink", (type[0] as String).ends_with("blinking"))

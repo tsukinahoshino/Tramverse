@@ -77,6 +77,8 @@ func _facts() -> Dictionary:
 		"timetable_by": first.call("SELECT publisher AS value FROM source WHERE kind = 'timetable' ORDER BY id LIMIT 1"),
 		"flat": first.call("SELECT max(height_m) - min(height_m) AS value FROM node") == 0.0,
 		"assumed_buildings": first.call("SELECT count(*) AS value FROM building b JOIN meta m ON m.id = b.meta_id WHERE m.evidence = 'assumed'") > 0,
+		"unconfirmed_signals": first.call("SELECT count(*) AS value FROM signal WHERE position_claim = 'unconfirmed'"),
+		"signals": first.call("SELECT count(*) AS value FROM signal"),
 	}
 
 

@@ -53,6 +53,10 @@ var hold_id := &""
 ## Fahrzeug voraus als Weg des Fahrzeugs, INF ohne.
 var gap_at := INF
 var signal_hold_at := INF
+## Signale an Kreuzungen, für die der Kurs angemeldet ist.
+var asked: Array[StringName] = []
+## Nächste Sicherung ohne Signal am Gleis: [Art, Weg des Fahrzeugs, frei]. Leer ohne.
+var guard := []
 
 ## Nur KI: dwell, leave oder run, mit Zeit im Zustand und Standzeit.
 var phase := &"dwell"
@@ -173,17 +177,33 @@ func reserve(signals: TvSignalApi, now: TvVehicleState, active: bool) -> void:
 	var elements: Array[TvRouteElement] = []
 	if distance > 0.0:
 		elements = signals.elements_ahead(now.front, distance + length_m + GAP_M + 40.0, path_sides)
+	var roads: Array[TvRouteElement] = []
 	var ids := {}
 	for item in elements:
-		ids[item.id] = true
+		if item.kind == &"road":
+			roads.append(item)
+		else:
+			ids[item.id] = true
+	elements = elements.filter(func(item: TvRouteElement) -> bool: return item.kind != &"road")
 	var gone: Array[StringName] = []
 	for id in held:
-		if not ids.has(id):
+		if not ids.has(id) and not roads.any(func(item: TvRouteElement) -> bool: return item.id == id):
 			gone.append(id)
-	if not gone.is_empty():
-		signals.release(course, gone)
-		for id in gone:
-			held.erase(id)
+	_give_back(signals, gone)
+	_reserve_rails(signals, now, elements, distance)
+	_reserve_roads(signals, now, roads, distance)
+
+
+func _give_back(signals: TvSignalApi, gone: Array[StringName]) -> void:
+	if gone.is_empty():
+		return
+	signals.release(course, gone)
+	for id in gone:
+		held.erase(id)
+
+
+func _reserve_rails(signals: TvSignalApi, now: TvVehicleState, elements: Array[TvRouteElement], distance: float) -> void:
+	guard = []
 	hold_at = INF
 	hold_reason = &""
 	hold_id = &""
@@ -215,30 +235,92 @@ func reserve(signals: TvSignalApi, now: TvVehicleState, active: bool) -> void:
 		for item in block:
 			if not held.has(item.id):
 				held.append(item.id)
+			if item.kind == &"section" and item.from_m > 0.0 and guard.is_empty():
+				guard = [&"section", now.travelled_m + item.from_m, true]
 			# Die KI stellt Weichen gegen die Spitze nach ihrem Fahrweg und elektrische Weichen stumpf in ihre Lage.
 			if ai and item.kind == &"switch" and item.side != &"":
 				signals.request_switch(item.id, item.side, course)
+
+
+## Übergänge mit Ampel: anmelden, sobald der Anhalteweg sie erreicht, aber nicht hinter dem nächsten Halt oder einem
+## Haltepunkt. Übergänge derselben Steuerung gehören zusammen. Ohne Fahrt hält der Kurs davor, auch wenn dort kein Signal
+## belegt ist. Das ist eine Hilfe des Spiels, deshalb bleibt hold_id leer und die Überwachung wertet es nicht.
+func _reserve_roads(signals: TvSignalApi, now: TvVehicleState, roads: Array[TvRouteElement], distance: float) -> void:
+	var last := &""
+	var wanted_roads := {}
+	var limit_at := minf(hold_at, _stop_ahead_at(now))
+	for item in roads:
+		var at := now.travelled_m + item.from_m
+		if distance <= 0.0:
+			break
+		if item.from_m > 0.0 and (at >= limit_at or item.from_m > distance and item.entry != last):
+			# Hinter dem nächsten Halt: noch keine Anmeldung, aber wer durchfährt, soll rechtzeitig bremsen.
+			if at >= limit_at and item.from_m <= distance and at < hold_at:
+				if not item.signalled and guard.is_empty():
+					guard = [&"road", at, false]
+				hold_at = at
+				hold_reason = &"road"
+				hold_id = &""
+			break
+		last = item.entry
+		wanted_roads[item.id] = true
+		if not held.has(item.id):
+			held.append(item.id)
+		var open := signals.reserve(course, [item.id] as Array[StringName], {})
+		if item.from_m < -0.5:
+			continue
+		if not item.signalled and (guard.is_empty() or guard[1] > at):
+			guard = [&"road", at, open]
+		if not open and at < hold_at:
+			hold_at = maxf(at, now.travelled_m)
+			hold_reason = &"road"
+			hold_id = &""
+	var gone: Array[StringName] = []
+	for item in roads:
+		if held.has(item.id) and not wanted_roads.has(item.id):
+			gone.append(item.id)
+	_give_back(signals, gone)
 
 
 ## Signale voraus: Anmeldung an Kreuzungen und Haltepunkt vor einem Halt zeigenden Signal.
 func read_signals(signals: TvSignalApi, now: TvVehicleState, waiting_at_stop: bool) -> void:
 	signal_hold_at = INF
 	view.signal_ahead = null
+	view.insulator_m = -1.0
+	var asks: Array[StringName] = []
+	# Hinter dem nächsten Halt oder einem Haltepunkt braucht der Kurs noch keine Fahrt.
+	var limit_at := minf(hold_at, _stop_ahead_at(now)) + 0.5
 	for item in signals.ahead(now.front, LOOK_MAX_M):
+		if item.effects.has("section_insulator") and view.insulator_m < 0.0:
+			view.insulator_m = item.distance_m
 		var relevant := false
 		for effect in item.effects:
 			relevant = relevant or effect == "stop" or effect == "expect_stop" or effect.begins_with("proceed")
-		if not relevant:
+		if not relevant or signal_hold_at < INF:
 			continue
 		if view.signal_ahead == null:
 			view.signal_ahead = item
-		var stop := item.effects.has("stop")
-		if stop and not waiting_at_stop and item.distance_m < REQUEST_M and (item.controller_kind == &"road_intersection" or item.controller_kind == &"level_crossing"):
+		if not waiting_at_stop and item.distance_m < REQUEST_M and now.travelled_m + item.distance_m < limit_at and (item.controller_kind == &"road_intersection" or item.controller_kind == &"level_crossing"):
 			signals.request_signal(item.signal_id, course)
+			asks.append(item.signal_id)
 		# "Halt erwarten": anhalten nur, wenn es noch ohne Gefahrbremsung geht.
-		if stop or item.effects.has("expect_stop") and item.distance_m > now.speed_mps * now.speed_mps / 2.0:
+		if item.effects.has("stop") or item.effects.has("expect_stop") and item.distance_m > now.speed_mps * now.speed_mps / 2.0:
 			signal_hold_at = now.travelled_m + maxf(item.distance_m - 1.0, 0.0)
-			return
+	var gone: Array[StringName] = []
+	for id in asked:
+		if not asks.has(id):
+			gone.append(id)
+	if not gone.is_empty():
+		signals.release(course, gone)
+	asked = asks
+
+
+## Weg bis zum Halt, der noch bevorsteht, sonst INF. Wer von Hand etwas zu weit gerollt ist, hat ihn hinter sich und muss
+## sich vor der Kreuzung trotzdem anmelden können. Die KI hält genau, sie steht innerhalb der Toleranz noch am Halt.
+func _stop_ahead_at(now: TvVehicleState) -> float:
+	if target == &"" or arrived or target_at - now.travelled_m < (-STOP_LATE_M if ai else -0.3):
+		return INF
+	return target_at
 
 
 ## Abstand zum nächsten Haltepunkt, INF ohne.
@@ -249,7 +331,7 @@ func hold_distance(now: TvVehicleState) -> float:
 func save() -> Dictionary:
 	return {"ai": ai, "handle": handle, "on_board": on_board, "last": last_stop, "trip": trip_id, "exchange": exchange, "alighting": alighting, "limit": limit,
 		"rise": limit_rise_at if limit_rise_at < INF else -1.0, "target": target, "at": target_at, "served": served, "arrived": arrived,
-		"held": held.duplicate(), "phase": phase, "dwell": dwell, "still": still, "length": length_m, "capacity": capacity, "doors": doors_per_s,
+		"held": held.duplicate(), "asked": asked.duplicate(), "phase": phase, "dwell": dwell, "still": still, "length": length_m, "capacity": capacity, "doors": doors_per_s,
 		"hold": hold_at if hold_at < INF else -1.0, "reason": hold_reason, "element": hold_id, "signal": signal_hold_at if signal_hold_at < INF else -1.0, "gap": gap_at if gap_at < INF else -1.0}
 
 
@@ -270,6 +352,9 @@ func restore(state: Dictionary) -> void:
 	held.clear()
 	for id: String in state.held:
 		held.append(StringName(id))
+	asked.clear()
+	for id: String in state.get("asked", []):
+		asked.append(StringName(id))
 	phase = StringName(state.phase)
 	dwell = state.dwell
 	still = state.still

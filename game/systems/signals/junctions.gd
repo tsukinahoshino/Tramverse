@@ -1,20 +1,44 @@
 extends RefCounted
 ## Kreuzungen mit Straßenverkehr: fester Takt oder Vorrang für die Bahn. Ergebnis je Kreuzung ist der Zustand für den
 ## Querverkehr (go, amber, stop) und für die Bahnsignale Fahrt, Halt oder die Begriffe des Taktes.
+##
+## Beim Vorrang meldet sich ein Kurs für Signale oder für einzelne Übergänge an. Alle Übergänge einer Steuerung öffnen
+## gemeinsam. Ein Signal zeigt nur Fahrt, wenn sich ein Kurs genau dafür angemeldet hat.
 
 ## Nach Bahnfahrt bleibt der Querverkehr so lange stehen, vor ihr bekommt er so lange Gelb. Annahme beim festen Takt.
 const CLEAR_S := 3.0
+## So lange zeigt ein Signal nach der Vorbeifahrt „Halt erwarten“, bevor es auf Halt fällt. Annahme.
+const FADE_S := 3.0
+## Hat ein Kurs das Signal passiert, aber nach dieser Zeit keinen Übergang erreicht, ist er abgebogen.
+const LOST_S := 60.0
 
 
 class Junction:
-	var crossing: StringName
+	var crossings: Array[StringName] = []
 	var signals: Array[StringName] = []
 	var program: Dictionary
 	## Beim Vorrang: road, amber, clear_in, tram oder clear_out.
 	var state := &"road"
 	var timer := 0.0
-	## Kurs -> true, sobald er die Kreuzung berührt hat.
+	## Kurs -> Request.
 	var requests := {}
+	## Kurse, die gerade auf einem der Übergänge stehen.
+	var busy := {}
+	## Signal -> restliche Zeit mit „Halt erwarten“.
+	var fading := {}
+
+
+class Request:
+	## Signale voraus, für die der Kurs Fahrt braucht.
+	var signals := {}
+	## Übergang -> true, sobald der Kurs ihn berührt hat.
+	var needs := {}
+	## Der Kurs hat einen Übergang berührt.
+	var on := false
+	## Sekunden seit der Vorbeifahrt am Signal, -1 vorher.
+	var passed := -1.0
+	## Über einen Meldepunkt angemeldet: gilt bis zur Durchfahrt oder zum Abmeldepunkt.
+	var fixed := false
 
 
 var junctions: Dictionary[StringName, Junction] = {}
@@ -28,41 +52,120 @@ func setup(effects: Dictionary) -> void:
 			_open_codes[code] = true
 
 
-func add(id: StringName, crossing: StringName, signals: Array[StringName], program: Dictionary) -> void:
+func add(id: StringName, crossings: Array[StringName], signals: Array[StringName], program: Dictionary) -> void:
 	var j := Junction.new()
-	j.crossing = crossing
+	j.crossings = crossings
 	j.signals = signals
 	j.program = program
 	junctions[id] = j
 
 
-func request(id: StringName, course: StringName) -> void:
+## Anmeldung für ein Signal, einen Übergang oder, ohne beides, über einen Meldepunkt. true, wenn die Bahn schon fahren darf.
+func request(id: StringName, course: StringName, signal_id := &"", crossing := &"") -> bool:
 	var j: Junction = junctions.get(id)
-	if j != null and j.program.mode == "priority" and not j.requests.has(course):
-		j.requests[course] = false
+	if j == null or j.program.mode != "priority":
+		return true
+	if not j.requests.has(course):
+		j.requests[course] = Request.new()
+	var r: Request = j.requests[course]
+	if signal_id != &"":
+		r.signals[signal_id] = true
+	elif crossing == &"":
+		r.fixed = true
+	elif not r.needs.has(crossing):
+		r.needs[crossing] = false
+	return j.state == &"tram"
+
+
+## Der Kurs braucht das Signal oder den Übergang doch nicht. Befahrene Übergänge bleiben, bis er sie geräumt hat.
+func withdraw(id: StringName, course: StringName, signal_id: StringName, crossing: StringName) -> void:
+	var j: Junction = junctions.get(id)
+	if j == null or not j.requests.has(course):
+		return
+	var r: Request = j.requests[course]
+	r.signals.erase(signal_id)
+	if not r.needs.get(crossing, true):
+		r.needs.erase(crossing)
+	_drop_empty(j, course)
+
+
+func _drop_empty(j: Junction, course: StringName) -> void:
+	var r: Request = j.requests[course]
+	if r.signals.is_empty() and r.needs.is_empty() and not r.on and not r.fixed and r.passed < 0.0:
+		j.requests.erase(course)
+
+
+## Signale, auf die der Kurs zufährt.
+func awaited(course: StringName) -> Array:
+	var out := []
+	for id in junctions:
+		var r: Request = junctions[id].requests.get(course)
+		if r != null:
+			for signal_id: StringName in r.signals:
+				out.append([id, signal_id])
+	return out
+
+
+## Die Spitze ist am Signal vorbei. Die Freigabe gilt weiter, bis die Übergänge geräumt sind.
+func pass_signal(id: StringName, course: StringName, signal_id: StringName) -> void:
+	var j := junctions[id]
+	var r: Request = j.requests[course]
+	r.signals.erase(signal_id)
+	r.passed = 0.0
+	if j.state == &"tram":
+		j.fading[signal_id] = FADE_S
 
 
 func forget(course: StringName) -> void:
 	for j: Junction in junctions.values():
 		j.requests.erase(course)
+		j.busy.erase(course)
 
 
 ## touching: Elemente, die der Kurs berührt. passed: Steuerungen, an deren Abmeldepunkt er gerade vorbeigefahren ist.
 func occupy(course: StringName, touching: Dictionary, passed: Array) -> void:
 	for id in junctions:
 		var j := junctions[id]
-		if not j.requests.has(course):
+		var on := j.crossings.any(func(crossing: StringName) -> bool: return touching.has(crossing))
+		if on:
+			j.busy[course] = true
+		else:
+			j.busy.erase(course)
+		var r: Request = j.requests.get(course)
+		if r == null:
 			continue
-		if touching.has(j.crossing):
-			j.requests[course] = true
-		elif j.requests[course] or passed.has(id):
-			j.requests.erase(course)
+		for crossing: StringName in r.needs.keys():
+			if touching.has(crossing):
+				r.needs[crossing] = true
+			elif r.needs[crossing]:
+				r.needs.erase(crossing)
+		if on:
+			r.on = true
+		elif (r.on or passed.has(id)) and r.needs.is_empty():
+			# Geräumt. Ein weiteres Signal derselben Steuerung voraus hält die Anmeldung.
+			r.on = false
+			r.fixed = false
+			r.passed = -1.0
+			if passed.has(id):
+				r.signals.clear()
+			_drop_empty(j, course)
 
 
 func tick(delta_s: float) -> void:
 	for j: Junction in junctions.values():
 		if j.program.mode != "priority":
 			continue
+		for signal_id: StringName in j.fading.keys():
+			j.fading[signal_id] -= delta_s
+			if j.fading[signal_id] <= 0.0:
+				j.fading.erase(signal_id)
+		for course: StringName in j.requests.keys():
+			var r: Request = j.requests[course]
+			if r.passed >= 0.0 and not r.on:
+				r.passed += delta_s
+				if r.passed > LOST_S:
+					r.passed = -1.0
+					_drop_empty(j, course)
 		j.timer += delta_s
 		var p := j.program
 		match j.state:
@@ -109,6 +212,9 @@ func _open(phase: Dictionary) -> bool:
 ## Zustand für den Querverkehr: go, amber oder stop.
 func road(id: StringName, clock: float) -> StringName:
 	var j := junctions[id]
+	# Vor eine Bahn, die schon auf einem Übergang steht, fährt niemand, egal was die Steuerung will.
+	if not j.busy.is_empty():
+		return &"stop"
 	if j.program.mode == "fixed_cycle":
 		var at := _phase(j.program, clock)
 		var phases: Array = j.program.phases
@@ -130,9 +236,18 @@ func phase_aspects(id: StringName, clock: float) -> Dictionary:
 	return j.program.phases[_phase(j.program, clock)[0]].aspects if j.program.mode == "fixed_cycle" else {}
 
 
-## Beim Vorrang: Darf die Bahn fahren?
-func tram_open(id: StringName) -> bool:
-	return junctions[id].state == &"tram"
+## Beim Vorrang: Darf dieser Kurs über die Übergänge fahren?
+func tram_open(id: StringName, course: StringName) -> bool:
+	var j := junctions[id]
+	return j.program.mode != "priority" or j.state == &"tram" and j.requests.has(course)
+
+
+## Beim Vorrang: proceed, expect_stop oder stop für ein Signal.
+func signal_state(id: StringName, signal_id: StringName) -> StringName:
+	var j := junctions[id]
+	if j.state == &"tram" and j.requests.values().any(func(r: Request) -> bool: return r.signals.has(signal_id)):
+		return &"proceed"
+	return &"expect_stop" if j.fading.has(signal_id) else &"stop"
 
 
 func reset() -> void:
@@ -140,13 +255,19 @@ func reset() -> void:
 		j.state = &"road"
 		j.timer = 0.0
 		j.requests.clear()
+		j.busy.clear()
+		j.fading.clear()
 
 
 func save() -> Dictionary:
 	var out := {}
 	for id in junctions:
 		var j := junctions[id]
-		out[String(id)] = {"state": String(j.state), "timer": j.timer, "requests": j.requests.duplicate()}
+		var requests := {}
+		for course: StringName in j.requests:
+			var r: Request = j.requests[course]
+			requests[course] = {"signals": r.signals.keys(), "needs": r.needs.duplicate(), "on": r.on, "passed": r.passed, "fixed": r.fixed}
+		out[String(id)] = {"state": String(j.state), "timer": j.timer, "requests": requests, "fading": j.fading.duplicate()}
 	return out
 
 
@@ -158,6 +279,17 @@ func restore(data: Dictionary) -> Error:
 		var j := junctions[StringName(key)]
 		j.state = StringName(data[key].state)
 		j.timer = data[key].timer
+		for signal_id: String in data[key].fading:
+			j.fading[StringName(signal_id)] = data[key].fading[signal_id]
 		for course: String in data[key].requests:
-			j.requests[StringName(course)] = bool(data[key].requests[course])
+			var saved: Dictionary = data[key].requests[course]
+			var r := Request.new()
+			for signal_id: String in saved.signals:
+				r.signals[StringName(signal_id)] = true
+			for crossing: String in saved.needs:
+				r.needs[StringName(crossing)] = bool(saved.needs[crossing])
+			r.on = saved.on
+			r.passed = saved.passed
+			r.fixed = saved.fixed
+			j.requests[StringName(course)] = r
 	return OK

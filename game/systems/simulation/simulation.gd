@@ -251,6 +251,11 @@ func _fill(run: Run, now: TvVehicleState) -> void:
 	elif hold < INF:
 		view.hold_m = hold
 		view.hold_reason = &"signal" if run.signal_hold_at < run.hold_at else run.hold_reason
+	view.guard_kind = &""
+	if not run.guard.is_empty() and run.guard[1] >= now.travelled_m - 0.5:
+		view.guard_kind = run.guard[0]
+		view.guard_m = maxf(run.guard[1] - now.travelled_m, 0.0)
+		view.guard_open = run.guard[2]
 	_emit(_supervision.check(run, now, _signals, gap, _second, TICK_S))
 	if now.impact_mps > 0.3:
 		message.emit(&"impact", {"speed_mps": now.impact_mps})
@@ -466,9 +471,7 @@ func _tram_view() -> Array:
 		return out
 	for run: Run in _runs.values():
 		var now := _vehicles.state(run.handle)
-		var row := _track.sample(PackedFloat64Array([now.front.segment, now.front.offset_m]))
-		var azimuth: float = row[3] + (0.0 if now.front.facing_forward else 180.0)
-		out.append([Vector2(row[0], row[1]), Vector2(sin(deg_to_rad(azimuth)), cos(deg_to_rad(azimuth))), absf(now.speed_mps), now.occupied])
+		out.append([now.front, absf(now.speed_mps), now.occupied, run.sides(_signals), now.doors_open])
 	return out
 
 

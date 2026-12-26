@@ -37,7 +37,7 @@ var dusk_s := 16 * 3600
 var package := {}
 var packages: TvPackageApi
 var licenses := ""
-## Angaben aus dem Paket für die Hinweise: city, lines, timetable_by, flat, assumed_buildings.
+## Angaben aus dem Paket für die Hinweise: city, lines, timetable_by, flat, assumed_buildings, signals, unconfirmed_signals.
 var facts := {}
 ## Dienst der Karriere -> bester Punktestand.
 var scores := {}
@@ -166,7 +166,10 @@ func _notice() -> String:
 	var out := "Prototyp. Gleislage, Weichen und Haltestellen folgen OpenStreetMap, %s. " % ("Boden und Grundrisse amtlichen Karten" if assumed else "Gebäude und Luftbild amtlichen Geodaten")
 	out += "Fahrzeug, Fahrerstand, Fassaden, %sFahrdraht, Straßenverlauf, Verkehr, Töne, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. " % ("Gebäudehöhen, " if assumed else "")
 	out += "Höhen fehlen, das Gelände ist eben. " if facts.get("flat", true) else "Das Gelände folgt dem amtlichen Höhenmodell, Brücken sind vereinfacht. "
-	out += "Signalstandorte sind nicht belegt, deshalb gibt es keine sichtbaren Signale; die Sicherung läuft unsichtbar mit."
+	if facts.get("unconfirmed_signals", 0) > 0:
+		out += "Signale stehen nach OpenStreetMap und sind vor Ort nicht bestätigt, Zuordnung und Schaltzeiten sind angenommen."
+	elif facts.get("signals", 0) == 0:
+		out += "Signalstandorte sind nicht belegt, deshalb gibt es keine sichtbaren Signale; die Sicherung läuft unsichtbar mit."
 	if _lines() != "":
 		out += " Fahrzeiten der %s: %s. Die Umläufe sind daraus abgeleitet, die eingesetzten Fahrzeuge nicht belegt." % [_lines(), facts.timetable_by]
 	return out

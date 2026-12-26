@@ -48,6 +48,10 @@ var _blocks := SingleTrack.new()
 var _junctions := Junctions.new()
 ## Steuerung -> {kind, target, signals, section, entry_of: {Signal: Knoten}, mode}
 var _controllers := {}
+## Übergang -> Steuerung, die ihn sichert.
+var _guarded := {}
+## Signal -> [Segment, Meter, gilt vorwärts].
+var _signal_at := {}
 ## Segment -> Meldepunkte.
 var _detectors := {}
 ## Kurs -> [Segment, Meter] der Spitze im letzten Tick.
@@ -100,7 +104,9 @@ func _load_signals(city: TvCityPackage) -> void:
 	for row in city.rows("SELECT code, effect FROM signal_type"):
 		_effects[row.code] = row.effect
 	for row in city.rows("SELECT id, segment_id, at_m, applies_to, value_kmh, position_claim, controller_id FROM signal"):
-		_signals_on.get_or_add(_track.segment_index(row.segment_id), []).append(row)
+		var segment := _track.segment_index(row.segment_id)
+		_signals_on.get_or_add(segment, []).append(row)
+		_signal_at[StringName(row.id)] = [segment, row.at_m, row.applies_to == "forward"]
 
 
 func _load_elements(city: TvCityPackage) -> void:
@@ -116,8 +122,8 @@ func _load_elements(city: TvCityPackage) -> void:
 		for span in city.rows("SELECT segment_id, from_m, to_m FROM crossing_track WHERE crossing_id = ? ORDER BY seq", [row.id]):
 			intervals.append([_track.segment_index(span.segment_id), span.from_m, span.to_m])
 		_add_element(StringName(row.id), &"crossing", intervals)
-	# Straßenkreuzungen reserviert niemand, aber die Ampel muss wissen, wann die Bahn sie räumt.
-	for row in city.rows("SELECT id FROM crossing WHERE kind = 'road' ORDER BY id"):
+	# Straßen und Fußwege gehören keinem Kurs, aber die Ampel muss wissen, wann die Bahn sie räumt.
+	for row in city.rows("SELECT id FROM crossing WHERE kind != 'tram' ORDER BY id"):
 		var intervals := []
 		for span in city.rows("SELECT segment_id, from_m, to_m FROM crossing_track WHERE crossing_id = ? ORDER BY seq", [row.id]):
 			intervals.append([_track.segment_index(span.segment_id), span.from_m, span.to_m])
@@ -176,6 +182,10 @@ func _point(end: int, distance: float) -> Vector2:
 
 func _load_controllers(city: TvCityPackage) -> void:
 	_junctions.setup(_effects)
+	var more := {}
+	if not city.rows("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'controller_crossing'").is_empty():
+		for row in city.rows("SELECT controller_id, crossing_id FROM controller_crossing ORDER BY controller_id, seq"):
+			more.get_or_add(row.controller_id, []).append(StringName(row.crossing_id))
 	for row in city.rows("SELECT id, kind, target_id, program FROM controller ORDER BY id"):
 		var id := StringName(row.id)
 		var signals: Array[StringName] = []
@@ -194,7 +204,11 @@ func _load_controllers(city: TvCityPackage) -> void:
 						if section.entries[node] != "":
 							c.entry_of[StringName(section.entries[node])] = node
 			&"road_intersection", &"level_crossing":
-				_junctions.add(id, c.target, signals, program)
+				var crossings: Array[StringName] = [c.target]
+				crossings.append_array(more.get(row.id, []))
+				for crossing in crossings:
+					_guarded[crossing] = id
+				_junctions.add(id, crossings, signals, program)
 	var graph := _node_graph()
 	for row in city.rows("SELECT d.id, d.segment_id, d.at_m, d.applies_to, d.kind, c.controller_id FROM detector d JOIN controller_detector c ON c.detector_id = d.id ORDER BY d.id"):
 		var segment := _track.segment_index(row.segment_id)
@@ -284,7 +298,9 @@ func _update() -> void:
 					if c.entry_of.has(signal_id):
 						_show(signal_id, PROCEED if _blocks.proceed(c.target, c.entry_of[signal_id]) else STOP)
 			&"road_intersection", &"level_crossing":
-				road[c.target] = _junctions.road(id, _clock)
+				var state := _junctions.road(id, _clock)
+				for crossing: StringName in _junctions.junctions[id].crossings:
+					road[crossing] = state
 				var phase := _junctions.phase_aspects(id, _clock)
 				for key: String in phase:
 					var parts := key.split("/")
@@ -293,7 +309,8 @@ func _update() -> void:
 							_set_aspect(StringName("%s/%s" % [parts[0], head]), phase[key])
 				if phase.is_empty():
 					for signal_id: StringName in c.signals:
-						_show(signal_id, PROCEED if _junctions.tram_open(id) else STOP)
+						var state_of := _junctions.signal_state(id, signal_id)
+						_show(signal_id, PROCEED if state_of == &"proceed" else ["expect_stop", "stop"] if state_of == &"expect_stop" else STOP)
 			&"switch":
 				if _switches.has(c.target):
 					var side: StringName = _sides[c.target]
@@ -389,7 +406,7 @@ func elements_ahead(from: TvTrackPosition, distance_m: float, sides: Dictionary[
 			var kind: StringName = _elements[id].kind
 			var near: float = part[0] - at.offset_m if forward else at.offset_m - part[1]
 			var far: float = part[1] - at.offset_m if forward else at.offset_m - part[0]
-			if kind == &"road" or far < 0.0:
+			if far < 0.0 or kind == &"road" and not _guarded.has(id):
 				continue
 			here[id] = true
 			if inside.has(id):
@@ -407,6 +424,9 @@ func elements_ahead(from: TvTrackPosition, distance_m: float, sides: Dictionary[
 				item.entry = _nodes[at.segment][0 if forward else 1]
 			elif kind == &"switch":
 				_orient(item, at.segment, forward, sides)
+			elif kind == &"road":
+				item.entry = _guarded[id]
+				item.signalled = not _controllers[_guarded[id]].signals.is_empty()
 			open[id] = item
 			out.append(item)
 		for id: StringName in inside.keys():
@@ -447,12 +467,15 @@ func reserve(course_id: StringName, ids: Array[StringName], entries: Dictionary)
 	for id in ids:
 		if not _elements.has(id):
 			continue
-		if _elements[id].kind == &"section":
+		if _elements[id].kind == &"road":
+			if _guarded.has(id):
+				free = _junctions.request(_guarded[id], course_id, &"", id) and free
+		elif _elements[id].kind == &"section":
 			free = free and _blocks.free_for(id, course_id, entries.get(id, &""))
 		else:
 			free = free and _holder.get(id, course_id) == course_id
 	for id in ids:
-		if not _elements.has(id):
+		if not _elements.has(id) or _elements[id].kind == &"road":
 			continue
 		var section: bool = _elements[id].kind == &"section"
 		if free and section:
@@ -469,7 +492,15 @@ func release(course_id: StringName, ids: Array[StringName]) -> void:
 	var claims: Dictionary = _claims.get(course_id, {})
 	var touching := _touching(_occupied.get(course_id, PackedFloat64Array()))
 	for id in ids:
+		if _signal_at.has(id):
+			for controller: StringName in _controllers:
+				if _controllers[controller].signals.has(id):
+					_junctions.withdraw(controller, course_id, id, &"")
+			continue
 		if touching.has(id) or not _elements.has(id):
+			continue
+		if _elements[id].kind == &"road":
+			_junctions.withdraw(_guarded.get(id, &""), course_id, &"", id)
 			continue
 		if _elements[id].kind == &"section":
 			_blocks.leave(id, course_id)
@@ -481,6 +512,8 @@ func release(course_id: StringName, ids: Array[StringName]) -> void:
 func holds(course_id: StringName, id: StringName) -> bool:
 	if _blocks.sections.has(id):
 		return _blocks.sections[id].members.has(course_id)
+	if _guarded.has(id):
+		return _junctions.tram_open(_guarded[id], course_id)
 	return _holder.get(id, &"") == course_id
 
 
@@ -502,7 +535,7 @@ func request_signal(signal_id: StringName, course_id: StringName) -> void:
 		if c.kind == &"single_track" and c.entry_of.has(signal_id):
 			reserve(course_id, [c.target] as Array[StringName], {c.target: c.entry_of[signal_id]})
 		elif c.kind == &"road_intersection" or c.kind == &"level_crossing":
-			_junctions.request(id, course_id)
+			_junctions.request(id, course_id, signal_id)
 
 
 func report_departure(platform_id: StringName, course_id: StringName) -> void:
@@ -599,6 +632,7 @@ func report_vehicle(course_id: StringName, front: TvTrackPosition, occupied: Pac
 	var passed := []
 	if front != null:
 		passed = _pass_detectors(course_id, front)
+		_pass_signals(course_id, front)
 		_fronts[course_id] = [front.segment, front.offset_m]
 		_departed(course_id, front)
 	_junctions.occupy(course_id, touching, passed)
@@ -627,6 +661,16 @@ func _pass_detectors(course_id: StringName, front: TvTrackPosition) -> Array:
 			else:
 				_junctions.request(detector.controller, course_id)
 	return released
+
+
+## Signale der Kreuzungen, die der Kurs erwartet hat und an denen seine Spitze jetzt vorbei ist.
+func _pass_signals(course_id: StringName, front: TvTrackPosition) -> void:
+	var last: Array = _fronts.get(course_id, [-1, 0.0])
+	for item: Array in _junctions.awaited(course_id):
+		var at: Array = _signal_at[item[1]]
+		var behind: bool = front.offset_m > at[1] if at[2] else front.offset_m < at[1]
+		if front.segment == at[0] and front.facing_forward == at[2] and behind or front.segment != at[0] and last[0] == at[0]:
+			_junctions.pass_signal(item[0], course_id, item[1])
 
 
 func _departed(course_id: StringName, front: TvTrackPosition) -> void:

@@ -36,10 +36,11 @@ func test_elements_ahead_in_travel_order() -> void:
 	var sides: Dictionary[StringName, StringName] = {&"sw-w": &"left"}
 	var ahead := signals.elements_ahead(_front(&"sg-s-1", 300.0), 700.0, sides)
 	var ids := ahead.map(func(e: TvRouteElement) -> StringName: return e.id)
-	assert_eq(ids, [&"sw-w", &"ss-mitte", &"sw-o"], "Straßenkreuzungen reserviert niemand")
+	assert_eq(ids, [&"cx-nord", &"sw-w", &"ss-mitte", &"sw-o"], "Übergänge zählen nur mit Ampel")
+	assert_eq([ahead[0].kind, ahead[0].entry, ahead[0].signalled], [&"road", &"ct-vorrang", true])
 	var section: TvRouteElement = ahead.filter(func(e: TvRouteElement) -> bool: return e.id == &"ss-mitte")[0]
 	assert_eq(section.entry, &"nd-sw-w")
-	var switch: TvRouteElement = ahead[0]
+	var switch: TvRouteElement = ahead[1]
 	assert_eq(switch.side, &"left", "Stumpf befahren braucht die Weiche den eigenen Zweig")
 	assert_false(switch.facing)
 	assert_gt(100.0 + track.segment_length_m(track.segment_index(&"sg-s-2")) - switch.from_m, 10.0, "Wartepunkt hält Abstand zum Nachbargleis")
@@ -115,14 +116,83 @@ func test_priority_for_the_tram_at_the_road() -> void:
 	_tick(5.5)
 	assert_eq(signals.road_states()[&"cx-nord"], &"stop")
 	assert_eq(signals.aspects()[&"sl-vor-o/h1"], "F 1")
-	signals.report_vehicle(&"k1", null, _on(&"sg-s-1", 300.0, 329.0))
+	signals.report_vehicle(&"k1", _front(&"sg-s-1", 311.0), _on(&"sg-s-1", 282.0, 311.0))
 	_tick(0.5)
-	assert_eq(signals.aspects()[&"sl-vor-o/h1"], "F 1", "Fahrt bleibt, solange die Bahn quert")
-	signals.report_vehicle(&"k1", null, _on(&"sg-s-1", 335.0, 364.0))
+	assert_eq(signals.aspects()[&"sl-vor-o/h1"], "F 1", "Fahrt bleibt, bis die Spitze vorbei ist")
+	signals.report_vehicle(&"k1", _front(&"sg-s-1", 329.0), _on(&"sg-s-1", 300.0, 329.0))
+	_tick(5.0)
+	assert_eq(signals.road_states()[&"cx-nord"], &"stop", "Der Querverkehr wartet, solange die Bahn quert")
+	signals.report_vehicle(&"k1", _front(&"sg-s-1", 364.0), _on(&"sg-s-1", 335.0, 364.0))
 	_tick(0.5)
 	assert_eq(signals.aspects()[&"sl-vor-o/h1"], "F 0")
 	_tick(3.0)
 	assert_eq(signals.road_states()[&"cx-nord"], &"go")
+
+
+## Zwei Übergänge an einer Steuerung: Der Steg liegt vor dem Signal, deshalb meldet sich der Kurs dort selbst an.
+func test_crossings_of_one_control_open_together() -> void:
+	assert_false(_reserve(&"k1", &"cx-steg"), "Noch hat der Querverkehr Grün")
+	_tick(18.0)
+	assert_true(_reserve(&"k1", &"cx-steg"))
+	assert_true(signals.holds(&"k1", &"cx-nord"), "Beide Übergänge öffnen gemeinsam")
+	assert_false(signals.holds(&"k2", &"cx-nord"), "Wer nicht angemeldet ist, darf nicht")
+	assert_eq([signals.road_states()[&"cx-steg"], signals.road_states()[&"cx-nord"]], [&"stop", &"stop"])
+	assert_eq(signals.aspects()[&"sl-vor-w/h1"], "F 0", "Die Gegenrichtung hat niemand angefordert")
+	_reserve(&"k1", &"cx-nord")
+	signals.report_vehicle(&"k1", _front(&"sg-s-1", 300.0), _on(&"sg-s-1", 271.0, 300.0))
+	signals.report_vehicle(&"k1", _front(&"sg-s-1", 328.0), _on(&"sg-s-1", 299.0, 328.0))
+	_tick(5.0)
+	assert_eq(signals.road_states()[&"cx-steg"], &"stop", "Zwischen den Übergängen bleibt die Freigabe")
+	signals.report_vehicle(&"k1", _front(&"sg-s-1", 365.0), _on(&"sg-s-1", 336.0, 365.0))
+	_tick(3.0)
+	assert_eq([signals.road_states()[&"cx-steg"], signals.road_states()[&"cx-nord"]], [&"go", &"go"])
+
+
+func test_signal_falls_back_over_expect_stop() -> void:
+	signals.report_vehicle(&"k1", _front(&"sg-s-1", 290.0), _on(&"sg-s-1", 261.0, 290.0))
+	signals.request_signal(&"sl-vor-o", &"k1")
+	_tick(18.0)
+	assert_eq(signals.aspects()[&"sl-vor-o/h1"], "F 1")
+	signals.report_vehicle(&"k1", _front(&"sg-s-1", 313.0), _on(&"sg-s-1", 284.0, 313.0))
+	_tick(0.2)
+	assert_eq(signals.aspects()[&"sl-vor-o/h1"], "F 4", "Hinter der Bahn erst Halt erwarten")
+	_tick(4.0)
+	assert_eq(signals.aspects()[&"sl-vor-o/h1"], "F 0")
+	assert_eq(signals.road_states()[&"cx-nord"], &"stop", "Die Freigabe gilt, bis die Bahn geräumt hat")
+	assert_true(_reserve(&"k1", &"cx-nord"))
+
+
+## Wer den Halt von Hand ein Stück überrollt, steht dicht vor dem Signal und muss trotzdem Fahrt bekommen.
+func test_tram_past_its_stop_can_still_ask_for_the_signal() -> void:
+	var run: Variant = load("res://systems/simulation/run.gd").new()
+	run.course = &"k1"
+	run.ai = false
+	run.target = &"halt"
+	var now := TvVehicleState.new()
+	now.front = _front(&"sg-s-1", 300.0)
+	now.travelled_m = 100.0
+	run.target_at = 101.0
+	run.read_signals(signals, now, false)
+	assert_eq(run.asked, [] as Array[StringName], "Vor dem Halt noch nicht")
+	run.target_at = 98.0
+	run.read_signals(signals, now, false)
+	assert_eq(run.asked, [&"sl-vor-o"] as Array[StringName])
+
+
+func test_withdrawn_request_gives_the_road_back() -> void:
+	signals.request_signal(&"sl-vor-o", &"k1")
+	_reserve(&"k1", &"cx-nord")
+	_tick(18.0)
+	assert_eq(signals.road_states()[&"cx-nord"], &"stop")
+	signals.release(&"k1", [&"sl-vor-o", &"cx-nord"] as Array[StringName])
+	_tick(3.0)
+	assert_eq(signals.road_states()[&"cx-nord"], &"go")
+
+
+func test_no_car_enters_while_a_tram_stands_on_the_crossing() -> void:
+	signals.report_vehicle(&"k1", _front(&"sg-s-1", 325.0), _on(&"sg-s-1", 296.0, 325.0))
+	_tick(0.1)
+	assert_eq(signals.road_states()[&"cx-nord"], &"stop", "Auch ohne Anmeldung")
 
 
 func test_fixed_cycle_road_waits_around_the_tram_phase() -> void:
@@ -164,4 +234,7 @@ func test_state_survives_saving() -> void:
 	assert_eq(other.load_state(saved), OK)
 	assert_true(other.holds(&"k1", &"ss-mitte"))
 	assert_true(other.holds(&"k1", &"sw-w"))
+	for i in 180:
+		other.tick(0.1)
+	assert_eq(other.aspects()[&"sl-vor-w/h1"], "F 1", "Die Anmeldung am Signal bleibt")
 	assert_false(other.reserve(&"k4", [&"ss-mitte"] as Array[StringName], {&"ss-mitte": &"nd-sw-w"}), "Die Warteschlange bleibt")

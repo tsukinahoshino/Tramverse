@@ -710,6 +710,8 @@ class Autopilot:
 					allowed = minf(allowed, sqrt((view.next_limit_kmh / 3.6) ** 2 + 1.6 * maxf(view.next_limit_m - 3.0, 0.0)))
 				if view.stop_name != "":
 					allowed = minf(allowed, sqrt(1.4 * maxf(view.stop_m, 0.0)))
+				if view.hold_m >= 0.0:
+					allowed = minf(allowed, sqrt(1.4 * maxf(view.hold_m - 2.0, 0.0)))
 				var gap := allowed - 0.3 - now.speed_mps
 				command.drive = clampf(gap * 0.8, 0.0, 1.0)
 				command.brake = clampf(-gap * 0.9, 0.0, 1.0)

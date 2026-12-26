@@ -15,11 +15,17 @@ var stop_m := 0.0
 var at_stop := false
 ## Nächste Weiche gegen die Spitze, null wenn keine in Reichweite ist.
 var switch_ahead: TvSwitchView
-## Abstand zum Haltepunkt der Sicherung, -1 ohne. hold_reason: signal, section, switch, crossing oder vehicle.
+## Abstand zum Haltepunkt der Sicherung, -1 ohne. hold_reason: signal, section, switch, crossing, road oder vehicle.
 var hold_m := -1.0
 var hold_reason: StringName
 ## Nächstes Signal mit Fahrt- oder Haltbegriff, null wenn keins in Reichweite ist.
 var signal_ahead: TvSignalView
+## Nächste Sicherung ohne Signal am Gleis: road (Ampel) oder section, leer ohne. guard_open: Der Weg ist frei.
+var guard_kind: StringName
+var guard_m := 0.0
+var guard_open := false
+## Abstand zum nächsten Streckentrenner, -1 ohne Tafel in Sicht.
+var insulator_m := -1.0
 ## Fahrt laut Fahrplan, line leer bei freier Fahrt. call_index ist der nächste Halt darin.
 var trip_id: StringName
 var line := ""

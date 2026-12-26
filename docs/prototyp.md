@@ -78,7 +78,7 @@ Einen öffentlichen Paketserver gibt es nicht. Je Programmstart wird ein Paket e
 | Halte | Name und Lage | Bahnsteigkante und nutzbare Länge an 16 von 22 Bahnsteigen | Haltepunkt 1,5 m vor dem Ende, Höhe 20 cm, übrige Bahnsteige |
 | Geschwindigkeit | – | – | alles: 30 km/h Grundwert, Bögen nach 0,65 m/s² Seitenbeschleunigung, 15 km/h gegen die Spitze |
 | Höhen | – | – | fehlen, das Gelände ist eben |
-| Signale | – | – | in Brandenburg keine sichtbar, die Standorte sind nicht belegt; die Sicherung läuft unsichtbar |
+| Signale | – | – | in Brandenburg keine sichtbar, die Standorte sind nicht belegt; zwei Ampelanlagen, Weichen und eingleisige Abschnitte arbeiten ohne Mast und erscheinen in der Anzeige als Simulationshilfe. In Potsdam stehen die Signale aus OSM mit dem Hinweis „laut OSM, unbestätigt“ |
 | Fahrplan | Fahrzeiten der Linie 6 (VBBr) | Kurse | Fahrzeug je Kurs, Umläufe, Fahrgastzahlen |
 | Straßenverkehr | Stellen, an denen Straßen und Wege das Gleis queren (OpenStreetMap) | – | kurze Straßenstücke quer zum Gleis, höchstens 35 m je Seite; Menge, Tempo, Busanteil, Spurlage |
 | 48T | Länge, Breite, Leermasse, Leistung, Sitzplätze, Höchstgeschwindigkeit (Hersteller), Gelenk- und Achsabstände (Wikipedia, ungeprüft) | Überhang, größte Masse, Achslasten | Kennlinien, Laufwiderstand, rotierende Masse, Türlage, Pult, Modell, Töne |
@@ -118,7 +118,9 @@ Die App nennt die Platzhalter dauerhaft oben rechts, am Fahrzeug und unter „Hi
 
 **Zusammenstoß.** Trifft ein Fahrzeugende auf eine andere Bahn, tauschen beide Impuls aus, die getroffene Bahn wird angeschoben. Ab 7 m/s Aufprall entgleisen beide. Das Gleisende wirkt wie ein fester Prellbock. An Kreuzungen und beim Einfahren aus einem Weichenzweig gibt es noch keinen Aufprall, ebenso nicht mit Autos. Schwerpunkt, Federraten, Dämpfung, Stoßzahl und Grenzwerte sind Annahmen, kein Hersteller nennt sie.
 
-**Verkehr.** Autos, Busse und Fußgänger halten an gesteuerten Kreuzungen bei Gelb und Rot, an den anderen, wenn eine Bahn kommt oder dort steht. Bahnen bremsen nicht für sie. Unter sich kennen die Autos keine Vorfahrt. Verkehr läuft nur im Umkreis von 300 m. In Brandenburg fährt er nur auf kurzen Stücken an den Querungen, ein Straßennetz gibt es noch nicht. Gesteuerte Kreuzungen hat nur das Testfeld, in Brandenburg sind weder Ampeln noch Signale belegt.
+**Verkehr.** Autos, Busse und Fußgänger halten an gesteuerten Kreuzungen bei Gelb und Rot, an den anderen, wenn eine Bahn den Übergang in 8 Sekunden erreicht oder dort steht. Kreuzt eine Straße ein Gleis ohne eingetragenen Übergang, gilt dasselbe. Bahnen bremsen nicht für sie. Unter sich kennen die Autos keine Vorfahrt. Verkehr läuft nur im Umkreis von 300 m. In Brandenburg fährt er nur auf kurzen Stücken an den Querungen, ein Straßennetz gibt es noch nicht. Gesteuert sind die Übergänge, an denen OSM eine Ampel nennt: 43 in Potsdam, 4 in Brandenburg. Die Schaltzeiten sind angenommen, die Bahn hat Vorrang.
+
+**Signale.** Die Bahn meldet sich vor der Kreuzung an, das Signal wechselt von Halt auf Fahrt, wenn die Straße geräumt ist. Hinter der Bahn zeigt es kurz „Halt erwarten“, dann Halt. Ein überfahrenes Haltsignal kostet Punkte. Wo kein Mast steht, zeigt die Anzeige das Signalbild mit dem Zusatz „Simulationshilfe“, das Überfahren kostet dort nichts. Vor einem Streckentrenner erinnert die Anzeige daran, den Fahrstrom kurz abzuschalten.
 
 ## Geprüft
 
@@ -140,6 +142,23 @@ Ausgeführt am 25. Dezember 2026 unter Linux mit Godot 4.8 stable: 61 Python-Tes
 
 Die Bremskennlinien sind so gewählt, dass sie die BOStrab einhalten. Die Tabelle belegt also die Rechnung, nicht das echte Fahrzeug.
 
+### Signaltechnik, 26. Dezember 2026
+
+Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel gebündelt sind:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Vertrag, Import, Fahrplanwerkzeug, Paket-Manager, Fahrzeugmodelle, Fahrdynamik | alle Python-Tests bestanden |
+| `drive_tests.gd` | 46.449 Prüfungen, kein Fehler |
+| `app_tests.gd` mit Potsdam, mit Brandenburg und mit dem beiliegenden Paket nach Vertrag 1.2.0 | je 84 Prüfungen, kein Fehler |
+| KI-Betrieb in Potsdam, acht Zeitfenster von 18 bis 20 Minuten zwischen 5 und 23 Uhr | keine Bahn steht länger als 150 s, keine Überlappung, kein überfahrenes Haltsignal, kein Auto in einer Bahn |
+| KI-Betrieb in Brandenburg, vier Zeitfenster von 1 bis 2 Stunden | dasselbe |
+| Fahrt von Hand mit einfachem Regler, Auswahl der freien Kurse, mit und ohne bediente Halte | höchstens 16 s Stillstand, das ist der Fahrgastwechsel |
+
+Die Städte laufen im Test mit einer vereinfachten Karte und Darstellung. `test_app` scheitert im Projektordner weiter an einem Knotennamen der Abfahrtstafel, der Test sucht ihn in der Testkopie anders.
+
+**Bekannt:** Zwischen Potsdam Hauptbahnhof und der Haltestelle Lange Brücke liegt an einer Stelle ein Streifen Gelände über den Gleisen. Das betrifft nur das Bild.
+
 **Nicht geprüft:** ein echtes Android-Gerät, ein echter Windows-PC, eine echte Grafikkarte, Exporte dieses Standes, Bildrate, Speicherbedarf und Wärme auf einem Gerät, Ton. Alle Bilder stammen von einem Software-Renderer.
 
 Beim Stand von Teil 3 liefen noch ein Linux- und ein Windows-Export (unter Wine) und ein x86-Bau in einem virtuellen Android-Gerät mit OpenGL. **Vulkan auf Android ist offen:** Mit dem Vulkan-Treiber des virtuellen Geräts stürzte die App damals ab, ohne Vulkan lief sie.
@@ -149,7 +168,8 @@ Beim Stand von Teil 3 liefen noch ein Linux- und ein Windows-Export (unter Wine)
 - Ohne Vulkan (OpenGL) gibt es keine Schatten, weil Godot die Szene mit Schatten dort deutlich zu hell zeichnet.
 - Steigungen rechnet und prüft das Testfeld (20 Promille). In Brandenburg fehlen die Höhen.
 - Das Umsetzen in den hinteren Fahrerstand entfällt, der 48T hat nur einen. Rückwärts fahren geht.
-- Sichtbare Signale gibt es nur im erfundenen Testfeld, dort mit der Aufschrift „frei erfunden“. Das Testfeld liegt der App nicht bei.
+- Kein Signalstandort ist belegt. Potsdam zeigt die aus OpenStreetMap, Brandenburg keine. Erfundene Signale gibt es nur im Testfeld, das der App nicht beiliegt.
+- Der Fahrstrom fällt am Streckentrenner nicht wirklich aus.
 
 ## Selbst bauen
 
@@ -169,6 +189,8 @@ GODOT=<godot> python -m pytest tests
 Bilder aufnehmen: `game/tests/app_bilder.gd`.
 
 ## Änderungen am Vertrag
+
+**1.3.0** (Signaltechnik): Eine Steuerung kann mit `crossing_ids` mehrere Übergänge schalten, dazu die Tabelle `controller_crossing`. Lichtsignale ohne Steuerung sind erlaubt, wenn sie dunkel stehen. Pakete nach 1.2.0 bleiben lesbar.
 
 **1.2.0** (Teil 4 und 5): Signale mit Wirkung, Sicherungstechnik (eingleisige Abschnitte, Vorrang an Kreuzungen), Straßen (`roads.json`), Fahrplan mit Kursen, neue Klassen `TvRouteElement` und `TvTrip`, Paket-Manager mit Download in `TvPackageApi`.
 

@@ -40,8 +40,8 @@ Ein echter Fall für `disputed`: Eine [ältere Fassung des Wikipedia-Artikels](h
 ### Regeln für Signale
 
 - Ein Signal heißt nur dann `original`, wenn sein Standort durch Betreiberplan, Vermessung, Foto oder Archivgut belegt ist.
-- Unbestätigte Standorte (`unconfirmed`) dürfen in Entwicklungspakete, nie in stabile Pakete.
-- Fehlt ein Standortnachweis, sichert die Simulation den eingleisigen Abschnitt oder die Weiche unsichtbar. Die Fahrfreigabe erscheint in der Oberfläche als Simulationshilfe. So entsteht kein erfundenes Signal.
+- Unbestätigte Standorte (`unconfirmed`, zum Beispiel nur aus OpenStreetMap) dürfen in Entwicklungspakete, nie in stabile Pakete. Die App zeichnet sie mit dem Hinweis „laut OSM, unbestätigt“.
+- Fehlt jede Angabe zum Standort, sichert die Simulation den eingleisigen Abschnitt, die Weiche oder den Übergang mit Ampel unsichtbar. Die Fahrfreigabe erscheint in der Oberfläche als Simulationshilfe. So entsteht kein erfundenes Signal.
 - Steuerprogramme von Ampelanlagen gelten als `generic`, solange keine Unterlage vorliegt.
 
 ## Technologieentscheidung
@@ -469,6 +469,8 @@ Ohne Katalog kann ein Paket keine Signale enthalten (S1) und nicht stabil ersche
 | Kontakt | Anforderung, Freimeldung oder Weichenanforderung |
 | Steuerung | eingleisiger Abschnitt, Weiche, Kreuzung, Bahnübergang, Block oder Abfahrt |
 
+Eine Kreuzung mit Ampel hat oft mehrere Übergänge. `target_id` nennt den ersten, `crossing_ids` (seit 1.3.0) die übrigen. Alle sperren und öffnen gemeinsam, jeder Übergang gehört zu höchstens einer Steuerung. Ein Lichtsignal ohne bekannten Zweck hat keine Steuerung und steht in Grundstellung `dunkel`.
+
 Zwei Regeln der Verordnung gelten fest: Einstellige Kennziffern der Signale G 1, G 2 und G 4 gelten mit dem zehnfachen Wert. In `value_kmh` steht immer die geltende Geschwindigkeit. Fahrsignale vor eingleisigen Abschnitten dürfen nach [§ 21](https://www.gesetze-im-internet.de/strabbo_1987/__21.html) nur eine Richtung freigeben, und das nur bei freiem Abschnitt.
 
 | Code | Regel |
@@ -477,7 +479,7 @@ Zwei Regeln der Verordnung gelten fest: Einstellige Kennziffern der Signale G 1,
 | S2 | `original` nur mit Standortnachweis |
 | S3 | unbestätigt oder erfunden nie in stabilen Paketen echter Städte |
 | S4, S5 | Geschwindigkeitssignale tragen einen Wert und passen zum Gleisgraphen |
-| S6 | wechselnde Signale haben eine Steuerung, belegte Programme eine Unterlage |
+| S6 | wechselnde Signale haben eine Steuerung oder bleiben dunkel, belegte Programme eine Unterlage, jeder Übergang höchstens eine Steuerung |
 | S7 | Signal und Kontakt liegen auf ihrem Segment |
 | S8 | Signale können alles zeigen, was ihre Steuerung braucht: Halt und Fahrt, jede Weichenlage, die Abfahrt |
 

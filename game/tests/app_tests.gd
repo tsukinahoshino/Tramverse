@@ -262,12 +262,23 @@ func _timetable() -> void:
 	_tap("tueren-frei")
 	_check(await _wait(func() -> bool: return _app._current.guidance.on_board > 0, 10.0), "Fahrgäste steigen ein")
 	_check(_app.hud.status.visible and _app.hud.status.rows() >= 1, "Fahrgäste stehen in der Anzeige")
+	_signals()
 	_app._finish_trip(_app.systems.simulation.trip_report())
 	await process_frame
 	_check(paused and _app.menu.visible and _texts(_app.menu).contains("von 100 Punkten"), "Fahrtabschluss hält an und zeigt die Punkte")
 	_app.resume()
 	_app._to_start()
 	await process_frame
+
+
+## Signale: gezeichnet und beschriftet, wenn das Paket welche nennt, sonst sagt der Hinweis, dass keine sichtbar sind.
+func _signals() -> void:
+	var placed: int = _app._city.rows("SELECT count(*) AS n FROM signal")[0].n
+	var unconfirmed: int = _app._city.rows("SELECT count(*) AS n FROM signal WHERE position_claim = 'unconfirmed'")[0].n
+	var signs := root.find_children("*", "Label3D", true, false).filter(func(n: Label3D) -> bool: return n.text == "laut OSM, unbestätigt")
+	_check((signs.size() > 0) == (unconfirmed > 0), "Unbestätigte Signale sind beschriftet (%d Schilder, %d Signale)" % [signs.size(), unconfirmed])
+	_check(_app.menu._notice().contains("nicht bestätigt") == (unconfirmed > 0), "Der Hinweis nennt unbestätigte Signale")
+	_check(_app.menu._notice().contains("keine sichtbaren Signale") == (placed == 0), "Der Hinweis nennt fehlende Signale")
 
 
 func _career_depot_explore() -> void:

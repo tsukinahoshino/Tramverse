@@ -46,6 +46,21 @@ func _conflicts(snap: TvSnapshot) -> Array:
 	return out
 
 
+## Autos und Busse, deren Mitte in einem Wagen liegt.
+func _cars_inside(snap: TvSnapshot) -> Array:
+	var out := []
+	for v in snap.vehicles:
+		for k in range(0, v.occupied.size(), 3):
+			var at := v.occupied[k + 1]
+			while at <= v.occupied[k + 2]:
+				var spot := field.systems.track.sample(PackedFloat64Array([v.occupied[k], at]))
+				for i in range(0, snap.agents.size(), TvSnapshot.AGENT_STRIDE):
+					if snap.agents[i] != 2.0 and absf(snap.agents[i + 1] - spot[0]) < 1.6 and absf(snap.agents[i + 2] - spot[1]) < 1.6:
+						out.append("Auto in %s bei %.0f/%.0f" % [v.course_id, spot[0], spot[1]])
+				at += 2.0
+	return out
+
+
 func test_ai_runs_the_timetable_without_conflicts() -> void:
 	assert_eq(simulation.start(DAY, 18000 - 45), OK)
 	simulation.set_traffic(true, true, 1.0)
@@ -56,6 +71,7 @@ func test_ai_runs_the_timetable_without_conflicts() -> void:
 	_run(780.0, func() -> void:
 		var snap := simulation.snapshot()
 		found.append_array(_conflicts(snap))
+		found.append_array(_cars_inside(snap))
 		most_agents[0] = maxi(most_agents[0], snap.agents.size() / TvSnapshot.AGENT_STRIDE)
 		for v in snap.vehicles:
 			seen[v.course_id] = true

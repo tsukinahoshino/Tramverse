@@ -133,6 +133,7 @@ Alle Nachweise stehen auf `workflow: raw`; der Kanal `stable` lehnt sie ab.
 - Kurven: Folge tangentialer Bögen, auf Wunsch vorher geglättet. Radien sind errechnet, keine Trassierungsdaten.
 - Fahrtrichtung: abgeleitet. Laufen zwei Gleise zwischen denselben zwei Weichen, zählt zuerst die Richtung der Strecke davor: Kommt sie nur in einer an, sind es Aufstellgleise und keine Gegengleise. An den 9 Wegen mit bekannter Richtung stimmt die Regel überall.
 - Neigung: aus dem Geländemodell. Brücken und Tunnel werden gerade verbunden.
+- Boden am Gleis: Geländeraster, Brückenplatte und das Band des Nachbargleises werden abgesenkt, wo sie über eine Schiene ragen würden. Brückenplatten laufen an beiden Enden 5 m weiter und tauchen ins Gelände ein.
 - Weichen: Antrieb und Verschluss unbekannt, 15 km/h angenommen.
 - Tempo: immer `basis: assumed` (OSM `maxspeed`, sonst 30), in Bögen nach 0,65 m/s² Seitenbeschleunigung begrenzt.
 - Bahnsteige: Kante und Länge aus OSM, wo eine Fläche oder Linie eingetragen ist, sonst 30 m rechts angenommen. Höhe leer.

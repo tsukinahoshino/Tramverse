@@ -24,6 +24,12 @@ CLEAR_HALF_M = 1.6                      # so weit links und rechts der Achse dar
 # Mit Geländemodell liegt das Gleis auf einem schmalen Band in Gleishöhe. Das gröbere Geländeraster bleibt knapp darunter.
 FORMATION_HALF_M, FORMATION_DROP_M = 1.45, 0.30
 CLEARANCE_M = {0: 0.05, 1: 0.12, 2: 0.25}
+# Kein Boden über dem Gleis: geprüft an der Achse und an beiden Schienen, so weit bleiben Raster und Brückenplatte darunter
+RAIL_REACH_M, BELOW_RAIL_M = 0.75, {0: 0.02, 1: 0.05}
+BAND_TOLERANCE_M = 0.012                # so viel darf das Band eines Nachbargleises höher liegen, das Gleisbett deckt es ab
+PLATE_CELL_M = 4.0                      # Feldgröße der Brückenplatten
+# Vor jedem Widerlager läuft die Platte ein Stück weiter und taucht ins Gelände ein. Das grobe Raster ist dort eingedrückt.
+APPROACH_M, APPROACH_SINK_M, APPROACH_DROP_M = 5.0, 0.10, 0.60
 DECK_M, UNDER_DECK_M = 1.2, 0.5         # Dicke des Brückendecks (angenommen), Mindestabstand zum Gelände darunter
 WIRE_HEIGHT_M, WIRE_BAND_M = 5.5, 0.15  # Höhe angenommen, solange die Daten keine nennen. Band mit weichem Rand, der Draht selbst steckt in der Textur
 PLATFORM_EDGE_M, PLATFORM_HEIGHT_M = 1.25, 0.20
@@ -184,6 +190,42 @@ def add_solid(model, building, origin, corner, low, roof, color):
                            [(float((r - reach.min()) / (size or 1.0) * axes), float((1.0 - (h - low) / (up or 1.0)) * storeys)) for r, h in zip(reach, stacked[:, 2])])
 
 
+def lower_below(points, triangles, rails, margin):
+    """Senkt Ecken so weit ab, dass kein Dreieck höher als margin unter einem Gleispunkt liegt.
+
+    points: (n,3) Ost, Nord, Höhe; rails: (m,3) im selben System. Sinken alle drei Ecken um den Überstand, sinkt auch die
+    Fläche dazwischen mindestens so weit. Flächen ohne Überstand bleiben unverändert.
+    """
+    points, triangles = np.asarray(points, dtype=float), np.asarray(triangles, dtype=int)
+    if not len(rails) or not len(triangles):
+        return points
+    low, high = points[:, :2].min(axis=0), points[:, :2].max(axis=0)
+    rails = rails[((rails[:, :2] >= low) & (rails[:, :2] <= high)).all(axis=1)]
+    a, b, c = (points[triangles[:, i]] for i in range(3))
+    area = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
+    kept = np.abs(area) > 1e-9
+    triangles, a, b, c, area = triangles[kept], a[kept], b[kept], c[kept], area[kept]
+    drop = np.zeros(len(points))
+    for i in range(0, len(rails), 256):
+        x, y, level = (rails[i:i + 256, k, None] for k in range(3))
+        u = ((b[:, 0] - x) * (c[:, 1] - y) - (b[:, 1] - y) * (c[:, 0] - x)) / area
+        v = ((c[:, 0] - x) * (a[:, 1] - y) - (c[:, 1] - y) * (a[:, 0] - x)) / area
+        w = 1.0 - u - v
+        over = np.where((u >= -1e-9) & (v >= -1e-9) & (w >= -1e-9), u * a[:, 2] + v * b[:, 2] + w * c[:, 2] - (level - margin), 0.0).max(axis=0)
+        for hit in np.nonzero(over > 0.0)[0]:
+            drop[triangles[hit]] = np.maximum(drop[triangles[hit]], over[hit])
+    out = points.copy()
+    out[:, 2] -= drop
+    return out
+
+
+def grid_triangles(rows, columns):
+    """Dreiecke eines Rasters mit zeilenweise nummerierten Punkten, geteilt wie in add_terrain."""
+    at = np.arange(rows * columns).reshape(rows, columns)
+    a, b, c, d = at[:-1, :-1].ravel(), at[:-1, 1:].ravel(), at[1:, 1:].ravel(), at[1:, :-1].ravel()
+    return np.concatenate([np.stack([a, b, c], axis=1), np.stack([a, c, d], axis=1)])
+
+
 class Ground:
     """Geländehöhen relativ zum Ursprung; Lücken werden mit dem Median gefüllt und gezählt."""
 
@@ -233,56 +275,73 @@ def formation_pieces(track, origin):
     return out
 
 
-def add_formation(mesh, pieces, corner):
-    """Band in Gleishöhe mit abfallenden Rändern, eingefärbt mit dem Luftbild."""
+def add_formation(mesh, pieces, corner, rails):
+    """Band in Gleishöhe mit abfallenden Rändern, eingefärbt mit dem Luftbild. An Weichen weicht es dem Nachbargleis aus."""
     edge, foot = FORMATION_HALF_M, FORMATION_HALF_M + 0.25
-    for a, b in pieces:
-        for inner, outer, low_in, low_out in ((-edge, edge, 0.0, 0.0), (edge, foot, 0.0, FORMATION_DROP_M), (-foot, -edge, FORMATION_DROP_M, 0.0)):
-            points = []
-            for (p, left, h), offset, low in ((a, inner, low_in), (b, inner, low_in), (b, outer, low_out), (a, outer, low_out)):
-                q = p + left * offset - corner
-                points.append((q[0], h - low, -q[1]))
-            mesh.face(points, [(0, 1, 2), (0, 2, 3)], (0.0, 1.0, 0.0), (255, 255, 255), _roof_uv(points))
+    corners = np.array([(*(p + left * offset), h - low) for a, b in pieces
+                        for inner, outer, low_in, low_out in ((-edge, edge, 0.0, 0.0), (edge, foot, 0.0, FORMATION_DROP_M), (-foot, -edge, FORMATION_DROP_M, 0.0))
+                        for (p, left, h), offset, low in ((a, inner, low_in), (b, inner, low_in), (b, outer, low_out), (a, outer, low_out))])
+    if not len(corners):
+        return
+    # Gemeinsame Ecken sinken gemeinsam, sonst reißt das Band auf.
+    _, first, same = np.unique(corners.round(3), axis=0, return_index=True, return_inverse=True)
+    same = same.reshape(-1, 4)
+    corners = lower_below(corners[first], np.concatenate([same[:, [0, 1, 2]], same[:, [0, 2, 3]]]), rails, -BAND_TOLERANCE_M)[same]
+    for quad in corners:
+        points = [(q[0] - corner[0], q[2], corner[1] - q[1]) for q in quad]
+        mesh.face(points, [(0, 1, 2), (0, 2, 3)], (0.0, 1.0, 0.0), (255, 255, 255), _roof_uv(points))
 
 
-def add_bridges(models, looks, bridges, origin, corner, key):
-    """Brückendecks als Platten: oben das Luftbild, Rand und Unterseite schlicht. Pfeiler und Geländer fehlen."""
-    shift = np.array((origin["easting_m"], origin["northing_m"], origin["height_m"]))
+def bridge_plate(bridge, terrain, origin, rails, margin):
+    """Ecken der Platte als (Reihe, Spalte, 3), Ost, Nord, Höhe relativ zum Ursprung. Reihen laufen von Widerlager zu Widerlager.
+
+    An den Enden senkt sich das Gleis oft schon neben der gerade verbundenen Platte ab, dort gibt die Platte nach.
+    """
+    shift = np.array((origin["easting_m"], origin["northing_m"], origin["height_m"] + CLEARANCE_M[0]))
+    a, b, c, d = bridge.corners
+    along = math.hypot(*(bridge.corners[[0, 1]].mean(axis=0) - bridge.corners[[2, 3]].mean(axis=0)))
+    across = max(math.hypot(*(b - a)), math.hypot(*(c - d)))
+    rows, columns = (max(1, math.ceil(size / PLATE_CELL_M)) + 1 for size in (along, across))
+    shares = np.concatenate([[-APPROACH_M / along], np.linspace(0.0, 1.0, rows), [1.0 + APPROACH_M / along]])
+    points = np.array([[bridge.place(s, u) for u in np.linspace(0.0, 1.0, columns)] for s in shares])
+    for row in (points[0], points[-1]):
+        ground = terrain.sample(row[:, 0], row[:, 1]) - APPROACH_SINK_M
+        row[:, 2] = np.clip(np.where(np.isnan(ground), row[:, 2], ground), row[:, 2] - APPROACH_DROP_M, row[:, 2])
+    rows, points = rows + 2, points.reshape(-1, 3) - shift
+    return lower_below(points, grid_triangles(rows, columns), rails, margin).reshape(rows, columns, 3)
+
+
+def add_bridges(models, looks, plates, origin, corner, key):
+    """Brückendecks als Platten: oben das Luftbild, Rand und Unterseite schlicht. Pfeiler und Geländer fehlen.
+
+    plates: je Detailstufe die Ecken aller Platten aus bridge_plate.
+    """
     found = False
-    for bridge in bridges:
-        length = float(np.hypot(*(bridge.corners[[0, 1]].mean(axis=0) - bridge.corners[[2, 3]].mean(axis=0))))
-        shares = np.linspace(0.0, 1.0, max(1, math.ceil(length / 5.0)) + 1)
-        for number, (s, t) in enumerate(zip(shares, shares[1:])):
-            quad = [np.array(bridge.place(*c)) - shift - (0.0, 0.0, CLEARANCE_M[0]) for c in ((s, 0.0), (s, 1.0), (t, 1.0), (t, 0.0))]
-            middle = sum(q[:2] for q in quad) / 4
-            if _tile(middle, origin) != key:
-                continue
-            found = True
-            if signed_area(np.array([q[:2] for q in quad])) < 0:
-                quad = quad[::-1]
-            top = [(q[0] - corner[0], q[2], corner[1] - q[1]) for q in quad]
-            bottom = [(x, y - DECK_M, z) for x, y, z in top]
-            centre = np.mean(top, axis=0)
-            for lod in models:
-                models[lod][looks[lod]].face(top, [(0, 1, 2), (0, 2, 3)], (0.0, 1.0, 0.0), (255, 255, 255), _roof_uv(top))
-                if lod == 2:
-                    continue
-                models[lod]["farbe"].face(bottom, [(0, 1, 2), (0, 2, 3)], (0.0, -1.0, 0.0), KERB)
-                for i in range(4):
-                    j = (i + 1) % 4
-                    edge = np.array(top[j]) - top[i]
-                    normal = np.array((-edge[2], 0.0, edge[0])) / (math.hypot(edge[0], edge[2]) or 1.0)
-                    normal *= np.sign(normal @ ((np.array(top[i]) + top[j]) / 2 - centre)) or 1.0
-                    inner_joint = abs(normal @ _bridge_axis(bridge)) > 0.7 and not (number in (0, len(shares) - 2))
-                    if not inner_joint:
+    for lod in models:
+        for plate in plates[lod]:
+            rows, columns = plate.shape[0] - 1, plate.shape[1] - 1
+            for r in range(rows):
+                for c in range(columns):
+                    quad = plate[[r, r, r + 1, r + 1], [c, c + 1, c + 1, c]]
+                    if _tile(quad[:, :2].mean(axis=0), origin) != key:
+                        continue
+                    found = True
+                    top = [(q[0] - corner[0], q[2], corner[1] - q[1]) for q in quad]
+                    bottom = [(x, y - DECK_M, z) for x, y, z in top]
+                    models[lod][looks[lod]].face(top, [(0, 1, 2), (0, 2, 3)], (0.0, 1.0, 0.0), (255, 255, 255), _roof_uv(top))
+                    if lod == 2:
+                        continue
+                    models[lod]["farbe"].face(bottom, [(0, 1, 2), (0, 2, 3)], (0.0, -1.0, 0.0), KERB)
+                    centre = np.mean(top, axis=0)
+                    for i, outer in enumerate((r == 0, c == columns - 1, r == rows - 1, c == 0)):
+                        if not outer:
+                            continue
+                        j = (i + 1) % 4
+                        edge = np.array(top[j]) - top[i]
+                        normal = np.array((-edge[2], 0.0, edge[0])) / (math.hypot(edge[0], edge[2]) or 1.0)
+                        normal *= np.sign(normal @ ((np.array(top[i]) + top[j]) / 2 - centre)) or 1.0
                         models[lod]["farbe"].face([top[i], top[j], bottom[j], bottom[i]], [(0, 1, 2), (0, 2, 3)], tuple(map(float, normal)), SLAB)
     return found
-
-
-def _bridge_axis(bridge):
-    along = bridge.corners[[2, 3]].mean(axis=0) - bridge.corners[[0, 1]].mean(axis=0)
-    along = along / np.hypot(*along)
-    return np.array((along[0], 0.0, -along[1]))
 
 
 def add_terrain(mesh, local, heights, offset=(0.0, 0.0), skirt=True, color=(255, 255, 255)):
@@ -457,12 +516,14 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
     budgets = contracts.read_json(contracts.CONTRACTS / "budgets.android.json")["per_chunk"]
     node_heights = [n["position"][2] for n in track["nodes"]]
     offset = np.array((origin["easting_m"], origin["northing_m"]))
-    levels = None
+    levels, rail_points, plates = None, np.empty((0, 3)), {}
     if terrain:
         at = _axis(track, origin)
         lengths = {s["id"]: geo.alignment_length(s["alignment"]) for s in track["segments"]}
         rows = [at(sid, float(m)) for sid, length in lengths.items() for m in np.linspace(0.0, length, max(2, int(length) + 1))]
         levels = np.array([(*p, h) for p, _, h in rows])
+        rail_points = np.array([(*(p + left * side), h) for p, left, h in rows for side in (-RAIL_REACH_M, 0.0, RAIL_REACH_M)])
+        plates = {lod: [bridge_plate(b, terrain, origin, rail_points, BELOW_RAIL_M.get(lod, BELOW_RAIL_M[1])) for b in terrain.bridges] for lod in STEPS}
         levels[~np.isnan(terrain.deck(*(levels[:, :2] + offset).T)), 2] = np.nan
     ground = Ground(terrain, origin, float(np.median(node_heights)), report, levels)
     meta_ids = {}
@@ -548,6 +609,10 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
             models[lod] = Model()
             if terrain:
                 heights = ground.fit(corner, local, heights, CLEARANCE_M[lod])
+                if lod in BELOW_RAIL_M:      # das grobe Raster kann zwischen ungleich hohen Gleisen noch darüber liegen
+                    x, y = np.meshgrid(local + corner[0], local + corner[1])
+                    flat = np.stack([x.ravel(), y.ravel(), heights.ravel()], axis=1)
+                    heights = lower_below(flat, grid_triangles(*heights.shape), rail_points, BELOW_RAIL_M[lod])[:, 2].reshape(heights.shape)
             add_terrain(models[lod][far_look if lod == 2 else near], local, heights, skirt=terrain is not None, color=ground_color)
         here = prepared.get(key, [])
         if terrain and not covered and not here and key not in rails:
@@ -558,10 +623,10 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
         if terrain:
             looks = {0: near, 1: near, 2: far_look}
             for lod in pieces:
-                add_formation(models[lod][looks[lod]], pieces[lod].get(key, []), corner)
-            if add_bridges(models, looks, terrain.bridges, origin, corner, key):
+                add_formation(models[lod][looks[lod]], pieces[lod].get(key, []), corner, rail_points)
+            if add_bridges(models, looks, plates, origin, corner, key):
                 bridged = [prov.meta("bruecken", sorted({*terrain.source_ids, *ortho_sources}), "assumed", 5,
-                                     "Brückendeck: Umriss aus dem Luftbild abgelesen, Höhe zwischen den Widerlagern gerade verbunden, Dicke angenommen. Pfeiler und Geländer fehlen.")]
+                                     "Brückendeck: Umriss aus dem Luftbild abgelesen, Höhe zwischen den Widerlagern gerade verbunden, Dicke und Übergang zum Gelände angenommen. Pfeiler und Geländer fehlen.")]
         for lod in STEPS:
             asset("terrain", lod, f"terrain{lod}", models[lod], [terrain_meta if covered else flat_meta] + ([photo_meta] if picture else []) + bridged,
                   texture_bytes(PIXELS_FAR if lod == 2 else PIXELS) if picture else 0)

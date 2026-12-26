@@ -157,8 +157,6 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 
 Die Städte laufen im Test mit einer vereinfachten Karte und Darstellung. `test_app` scheitert im Projektordner weiter an einem Knotennamen der Abfahrtstafel, der Test sucht ihn in der Testkopie anders.
 
-**Bekannt:** Zwischen Potsdam Hauptbahnhof und der Haltestelle Lange Brücke liegt an einer Stelle ein Streifen Gelände über den Gleisen. Das betrifft nur das Bild.
-
 **Nicht geprüft:** ein echtes Android-Gerät, ein echter Windows-PC, eine echte Grafikkarte, Exporte dieses Standes, Bildrate, Speicherbedarf und Wärme auf einem Gerät, Ton. Alle Bilder stammen von einem Software-Renderer.
 
 Beim Stand von Teil 3 liefen noch ein Linux- und ein Windows-Export (unter Wine) und ein x86-Bau in einem virtuellen Android-Gerät mit OpenGL. **Vulkan auf Android ist offen:** Mit dem Vulkan-Treiber des virtuellen Geräts stürzte die App damals ab, ohne Vulkan lief sie.

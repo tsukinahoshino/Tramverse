@@ -123,6 +123,30 @@ def test_bridge_carries_the_track(imported, tmp_path):
         dgm.Bridge("daneben", [[500900, 5800090], [500900, 5800110], [500960, 5800110], [500960, 5800090]], ditch)
 
 
+def test_no_ground_above_the_rails():
+    """Am Brückenende senkt sich das Gleis, die Platte gibt dort nach und bleibt sonst, wie sie ist."""
+    square = np.array([[0, 0, 5.0], [10, 0, 5.0], [0, 10, 5.0], [10, 10, 5.0], [50, 50, 5.0]])
+    triangles = [[0, 1, 3], [0, 3, 2]]
+    rail = np.array([[8.0, 2.0, 4.8]])
+    lowered = scene.lower_below(square, triangles, rail, 0.02)
+    assert lowered[[0, 1, 3], 2] == pytest.approx([4.78] * 3)
+    assert lowered[[2, 4], 2] == pytest.approx([5.0, 5.0]), "nur das Dreieck über dem Gleis sinkt"
+    assert (scene.lower_below(square, triangles, rail + (0, 0, 1.0), 0.02) == square).all()
+    assert (scene.lower_below(square, triangles, np.empty((0, 3)), 0.02) == square).all()
+
+
+def test_bridge_plate_gives_way_at_its_end():
+    ground = dgm.Terrain([dgm.Tile(np.full((200, 200), 35.0, dtype=np.float32), 500000.5, 5800199.5, 1.0, "EPSG:25833")], Projector("EPSG:25833"))
+    bridge = dgm.Bridge("Test", [[500070, 5800090], [500070, 5800110], [500130, 5800110], [500130, 5800090]], ground)
+    origin = {"easting_m": 500000.0, "northing_m": 5800000.0, "height_m": 0.0}
+    rails = np.array([(x, 100.0, 35.0 - max(0.0, x - 120.0) * 0.02) for x in range(60, 141)])      # senkt sich auf den letzten 10 m
+    plate = scene.bridge_plate(bridge, ground, origin, rails, 0.02)
+    assert plate[0, 0, 0] == pytest.approx(65.0) and plate[-1, 0, 0] == pytest.approx(135.0), "Übergang an beiden Enden"
+    level = {round(x, 1): z for x, z in zip(plate[:, 2, 0], plate[:, 2, 2])}
+    assert level[70.0] == pytest.approx(34.95) and level[130.0] < 34.8 - 0.02 + 1e-6
+    assert (plate[[0, -1], :, 2] < 34.91).all(), "die Enden liegen unter dem Gelände"
+
+
 def test_bridge_in_the_package(imported, tmp_path):
     folder, _, _ = imported
     corners = [[500100, 5800490], [500100, 5800510], [500200, 5800510], [500200, 5800490]]

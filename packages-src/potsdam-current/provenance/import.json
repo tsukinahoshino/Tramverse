@@ -1014,7 +1014,7 @@
    "valid_to": null,
    "quality": 5,
    "workflow": "raw",
-   "note": "Brückendeck: Umriss aus dem Luftbild abgelesen, Höhe zwischen den Widerlagern gerade verbunden, Dicke angenommen. Pfeiler und Geländer fehlen."
+   "note": "Brückendeck: Umriss aus dem Luftbild abgelesen, Höhe zwischen den Widerlagern gerade verbunden, Dicke und Übergang zum Gelände angenommen. Pfeiler und Geländer fehlen."
   },
   {
    "id": "mt-fahrplan-91-hbf-nord",

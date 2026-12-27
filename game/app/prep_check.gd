@@ -83,6 +83,36 @@ func watch(state: TvVehicleState, delta: float) -> void:
 		_next()
 
 
+## Das Bedienelement, das jetzt dran ist, als [Funktion, Hinweis]. Leer, wenn nur zu schauen oder zu warten ist.
+func wanted() -> Array:
+	match current():
+		&"battery":
+			return [&"battery", "Batterie einschalten"]
+		&"key":
+			return [&"cab-key", "Schlüssel einschalten"]
+		&"pantograph":
+			return [&"pantograph", "Stromabnehmer heben"]
+		&"light":
+			return [&"headlight", "Fahrlicht einschalten"]
+		&"indicators":
+			return [&"indicator-right", "Blinker rechts"] if _seen.has(&"left") else [&"indicator-left", "Blinker links"]
+		&"bell":
+			return [&"bell", "Klingeln"]
+		&"sand":
+			return [&"sanding", "Sanden"]
+		&"doors":
+			return [&"doors-close", "Türen schließen"] if _seen.has(&"open") else [&"doors-release", "Türen freigeben"]
+		&"reverser":
+			return [&"reverser", "Auf V stellen"]
+		&"parking":
+			return [&"parking-brake", "Feststellbremse lösen"]
+		&"deadman":
+			return [&"deadman", "Halten und loslassen"]
+		&"brake":
+			return [&"emergency-brake", "Wieder lösen"] if _seen.has(&"on") else [&"emergency-brake", "Gefahrbremse"]
+	return []
+
+
 func _mark(name: StringName, seen: bool) -> void:
 	if seen:
 		_seen[name] = true

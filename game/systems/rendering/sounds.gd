@@ -6,8 +6,6 @@ extends Node
 const FOLDER := "res://systems/rendering/sounds/"
 const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn", "lichtbogen"]
 const SILENT_DB := -60.0
-## Abstand der Achsen im Drehgestell für den Doppelschlag an Weichen.
-const AXLES_M := 1.85
 ## Enge Bögen quietschen, trocken und oberhalb von Schritttempo.
 const SQUEAL_RADIUS_M := 42.0
 
@@ -24,7 +22,6 @@ var _next_alarm := 0.0
 var _held := true
 var _raised := true
 var _knocks := -1
-var _echoes: Array[Vector2] = []      # Zeitpunkt und Lautstärke in dB der zweiten Achse
 var _course := &""
 var _speed := 0.0
 var _speed_at := 0.0
@@ -168,13 +165,9 @@ func _events(state: TvVehicleState, inside: bool, now: float) -> void:
 	elif not state.bell:
 		_next_ring = minf(_next_ring, now + 0.05)
 	if state.knocks > _knocks and _knocks >= 0:
-		var loud := linear_to_db(clampf(speed / 14.0, 0.12, 1.0)) - (5.0 if inside else 8.0)
+		var loud := linear_to_db(clampf(state.knock_force, 0.10, 1.0)) - (5.0 if inside else 8.0)
 		_shot("schlag_%d" % (state.knocks % 3 + 1), loud, randf_range(0.94, 1.06))
-		_echoes.append(Vector2(now + AXLES_M / maxf(speed, 1.0), loud - 1.5))
 	_knocks = state.knocks
-	while not _echoes.is_empty() and _echoes[0].x <= now:
-		var echo: Vector2 = _echoes.pop_front()
-		_shot("schlag_%d" % (randi() % 3 + 1), echo.y, randf_range(0.94, 1.06))
 	# Aufprall: Das Tempo springt schneller, als jede Bremse es ändern kann.
 	var jump := absf(state.speed_mps - _speed)
 	if jump > 0.15 and jump / maxf(now - _speed_at, 0.016) > 7.0:

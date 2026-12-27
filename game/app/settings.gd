@@ -123,7 +123,8 @@ func save_file() -> void:
 
 ## Regeln für den Wagen des Spielers im gewählten Modus.
 func rules(mode: StringName) -> TvOperationRules:
-	if not (realistic_shift if mode == &"shift" or mode == &"hall" else realistic):
+	# In der Halle gehört die Probe des Totmanns immer zum Aufrüsten, auch wenn er unterwegs ausgeschaltet ist.
+	if mode != &"hall" and not (realistic_shift if mode == &"shift" else realistic):
 		return TvOperationRules.new(&"off", doors_by_passengers)
 	return TvOperationRules.new(&"pulse" if deadman_pulse else &"hold", doors_by_passengers)
 

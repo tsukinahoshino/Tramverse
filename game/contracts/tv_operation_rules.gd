@@ -8,6 +8,8 @@ var deadman := &"off"
 var single_doors := false
 ## Probe in der Halle: Der Totmann wirkt auch im Stand, sobald er einmal gehalten wurde.
 var standing_test := false
+## Der Wagen wird auf- und abgerüstet: Batterie, Schlüssel und Innenlicht sind auch ohne Totmann zu bedienen.
+var whole_desk := false
 
 
 func _init(p_deadman := &"off", p_single_doors := false) -> void:
@@ -16,10 +18,11 @@ func _init(p_deadman := &"off", p_single_doors := false) -> void:
 
 
 func save() -> Dictionary:
-	return {"deadman": deadman, "single_doors": single_doors, "standing_test": standing_test}
+	return {"deadman": deadman, "single_doors": single_doors, "standing_test": standing_test, "whole_desk": whole_desk}
 
 
 static func restore(state: Dictionary) -> TvOperationRules:
 	var out := TvOperationRules.new(StringName(state.get("deadman", "off")), state.get("single_doors", false))
 	out.standing_test = state.get("standing_test", false)
+	out.whole_desk = state.get("whole_desk", false)
 	return out

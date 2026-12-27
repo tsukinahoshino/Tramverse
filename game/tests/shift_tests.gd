@@ -102,6 +102,9 @@ func _run() -> void:
 	_app.settings.deadman_pulse = false
 	_app.menu.shifts.remove()
 	_check(_app.menu.shifts.pool.size() >= 1, "Fahrgastwagen für die Zuteilung: %d" % _app.menu.shifts.pool.size())
+	await _choice()
+	await _desks()
+	_app.settings.realistic_shift = true
 	await _hall()
 	await _trips()
 	await _breakdown()
@@ -278,6 +281,115 @@ func _hall() -> void:
 	_check(_press(_app.menu, "Ausfahrt"), "Ausfahrt frei")
 	_check(await _wait(func() -> bool: return _app.driving, 40.0), "Die erste Fahrt beginnt")
 	_check(shift.missed == ([&"flat-wheel"] as Array[StringName]), "Übersehen: Flachstelle")
+
+
+## Der gewünschte Wagen gilt im Dienst, in der Halle und als Ersatz.
+func _choice() -> void:
+	var pages: TvShiftPages = _app.menu.shifts
+	if pages.pool.size() < 2:
+		return
+	for entry: Array in pages.pool:
+		_app.menu._car = entry[0]
+		for seed_value in 5:
+			pages.seed_value = seed_value
+			pages.new_shift()
+			_check(pages.shift.vehicle == StringName(entry[0]), "Dienst mit %s statt %s" % [entry[1], pages.shift.vehicle_name])
+		await process_frame
+		_check(_texts(_app.menu).contains("Von dir gewählt") and pages.hall_session().vehicle == entry[0] and pages.trip_session().vehicle == entry[0], "%s steht im Dienstplan" % entry[1])
+		var before := pages.shift.car_number
+		pages.shift.swap_vehicle()
+		var numbers: Array = entry[2].numbers
+		_check(pages.shift.vehicle == StringName(entry[0]) and (numbers.size() < 2 or pages.shift.car_number != before), "Ersatz ist ein anderer Wagen derselben Bauart")
+	pages.new_shift()
+	pages.show_plan()
+	await process_frame
+	var picker: OptionButton = _app.menu.find_children("Wagenwahl", "OptionButton", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion())[-1]
+	picker.item_selected.emit(1)
+	_check(pages.shift.vehicle == StringName(pages.pool[0][0]), "Umwählen im Dienstplan")
+	var back := TvShift.restore(JSON.parse_string(JSON.stringify(pages.shift.save())), _app.menu.timetable, pages.pool)
+	_check(back != null and back.wish == pages.shift.wish, "Der Wunsch bleibt gespeichert")
+	_app.menu._car = ""
+
+
+## Ein Finger auf der Bildschirmstelle.
+func _touch(at: Vector2, pressed: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = 3
+	event.position = root.get_final_transform() * at
+	event.pressed = pressed
+	root.push_input(event)
+
+
+## Aufrüsten mit jedem Wagen, nur mit Fingertipps auf das hervorgehobene Bedienelement. Der Totmann ist dabei für unterwegs ausgeschaltet.
+func _desks() -> void:
+	var pages: TvShiftPages = _app.menu.shifts
+	_app.settings.realistic_shift = false
+	for entry: Array in pages.pool:
+		pages.seed_value = 3
+		pages.new_shift()
+		pages.shift.choose(StringName(entry[0]))
+		pages.shift.starts_in_hall = true
+		pages.shift.faults = []
+		pages.show_plan()
+		await process_frame
+		_check(_press(_app.menu, "In die Halle"), "%s: Knopf zur Halle" % entry[1])
+		_check(await _wait(func() -> bool: return _app.driving and _app._hall != null, 60.0), "%s: Halle wird geladen" % entry[1])
+		var hall: TvHallPanel = _app._hall
+		for i in TvShift.PLACES.size():
+			await process_frame
+			_check_quiet(_press(hall, "Weiter") or _press(hall, "In den Fahrerstand"), "Rundgang")
+		for window: Vector2i in [Vector2i(1024, 768), Vector2i(1280, 720), Vector2i(1600, 720)]:
+			root.size = window
+			await process_frame
+			await process_frame
+			for item: Object in _app._cab._items:
+				if item.widget == null or not item.widget.visible:
+					continue
+				var at: Vector2 = item.widget.get_global_rect().get_center()
+				_check(not hall._panel.get_global_rect().has_point(at), "%s, %s: Das Feld verdeckt %s" % [entry[1], window, item.function])
+			for function: StringName in [&"battery", &"cab-key", &"deadman"]:
+				_check(_cab_item(function).widget.is_visible_in_tree(), "%s, %s: %s ist zu sehen" % [entry[1], window, function])
+		var stuck := ""
+		var tries := 0
+		while not hall.prep.finished() and stuck == "":
+			var step: StringName = hall.prep.current()
+			_step(hall, 0.1)
+			await process_frame
+			var next: Array = hall.prep.wanted()
+			if step == &"sign":
+				_press(hall, "%s %s" % [pages.shift.line, hall.signs[0]])
+				await process_frame
+			elif next.is_empty():
+				_step(hall, 4.0)
+			else:
+				var widget: Control = _cab_item(next[0]).widget
+				_check(widget.hint.begins_with(next[1]) and _press_text(hall, next[1]), "%s: %s ist hervorgehoben" % [entry[1], next[1]])
+				var at: Vector2 = widget.get_global_rect().get_center() + (Vector2(widget.size.x * 0.35, 0.0) if step == &"reverser" else Vector2.ZERO)
+				_touch(at, true)
+				_check(widget.finger == 3, "%s: %s nimmt den Finger an, dort liegt %s" % [entry[1], next[1], _covering(at)])
+				await process_frame
+				await process_frame
+				_step(hall, 0.8)
+				_touch(at, false)
+				await create_timer(0.2).timeout
+				_step(hall, 6.0)
+			tries += 1
+			if tries > 40:
+				stuck = step
+		_check(stuck == "", "%s: Aufrüsten bis zum Ende, hängt bei: %s" % [entry[1], stuck])
+		await process_frame
+		_app._to_start()
+		await process_frame
+	pages.remove()
+
+
+## Bedienflächen an einer Bildschirmstelle, für die Fehlersuche.
+func _covering(at: Vector2) -> String:
+	return ", ".join(root.find_children("*", "Control", true, false).filter(func(c: Control) -> bool: return c.is_visible_in_tree() and c.mouse_filter == Control.MOUSE_FILTER_STOP and c.get_global_rect().has_point(at)).map(func(c: Control) -> String: return "%s %s" % [c.name, c.get_global_rect()]))
+
+
+func _press_text(node: Node, begin: String) -> bool:
+	return node.find_children("*", "Button", true, false).any(func(b: Button) -> bool: return b.text.begins_with(begin) and not b.is_queued_for_deletion())
 
 
 ## Zeit in der Halle: Simulation und Prüfliste.

@@ -33,9 +33,10 @@ func _draw() -> void:
 	plate(Rect2(Vector2.ZERO, size), PANEL, LINE, size.y * 0.26)
 	var step := size.x / positions.size()
 	for i in positions.size():
-		var cell := Rect2(step * i, 0, step, size.y).grow(-5.0)
+		var cell := Rect2(step * i, 0, step, size.y * 0.72).grow(-5.0)
 		var here: bool = positions[i].value == value
 		if here:
 			plate(cell, Color(ACCENT, 0.55 * tint), ACCENT, size.y * 0.2)
-		text(Vector2(cell.get_center().x, size.y * 0.40), positions[i].label, size.y * 0.36, Color(TEXT, tint) if here else Color(MUTED, 0.55 * tint))
-	text(Vector2(size.x / 2.0, size.y * 0.82), caption, size.y * 0.155, Color(TEXT, tint))
+		text(Vector2(cell.get_center().x, size.y * 0.36), positions[i].label, size.y * 0.34, Color(TEXT, tint) if here else Color(MUTED, 0.55 * tint))
+	text(Vector2(size.x / 2.0, size.y * 0.84), caption, size.y * 0.155, Color(TEXT, tint))
+	draw_hint()

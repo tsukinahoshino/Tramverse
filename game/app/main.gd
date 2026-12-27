@@ -259,6 +259,7 @@ func start(next: Dictionary) -> void:
 	_shift = menu.shifts.shift if in_hall or session.mode == &"shift" else null
 	var rules := settings.rules(session.mode)
 	rules.standing_test = in_hall or session.mode == &"depot"
+	rules.whole_desk = rules.standing_test or _shift != null
 	simulation.set_rules(rules)
 	var handle := -1
 	if not exploring:
@@ -343,6 +344,8 @@ func _enter_hall() -> void:
 	_hall.place_wanted.connect(func(place: StringName) -> void:
 		systems.rendering.show_hall(place)
 		_cab.set_overlay(place == &"cab"))
+	_hall.control_wanted.connect(func(function: StringName, label: String) -> void: _cab.point_at(function, label))
+	_hall.operate_wanted.connect(func(function: StringName) -> void: _cab.operate(function))
 	_hall.finished.connect(func() -> void:
 		get_tree().paused = true
 		systems.simulation.set_faults(_shift.faults)

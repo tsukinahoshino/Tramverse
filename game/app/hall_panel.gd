@@ -4,6 +4,10 @@ extends Control
 
 signal place_wanted(place: StringName)
 signal finished
+## Bedienelement, das am Pult hervorzuheben ist. Leer: keines.
+signal control_wanted(function: StringName, label: String)
+## Knopf im Feld: Der Fahrerstand soll das Element selbst betätigen.
+signal operate_wanted(function: StringName)
 
 const Prep := preload("res://app/prep_check.gd")
 const PLACE_KEYS := "Beobachtung antippen, wenn sie ein Mangel ist"
@@ -19,6 +23,7 @@ var _scale := 1.0
 var _clock: Label
 var _started := 0
 var _note := ""
+var _wanted: Array = []
 
 
 func _init() -> void:
@@ -55,6 +60,11 @@ func _arrange() -> void:
 	_panel.scale = Vector2.ONE * minf(u, 1.0)
 	var width := 440.0 if walking() else 392.0
 	_panel.custom_minimum_size = Vector2(width, 0)
+	# Umbrochene Texte rechnen ihre Höhe aus ihrer Breite. Ohne sie wäre das Feld für ein Bild meterhoch und läge über den Bedienflächen.
+	var inside := width - _panel.get_theme_stylebox("panel").get_minimum_size().x
+	for child: Control in _body.get_children():
+		child.size.x = inside
+		child.update_minimum_size()
 	_panel.reset_size()
 	var s := _panel.scale.x
 	# Rundgang rechts, beim Aufrüsten links oben: Dort ist das Pult frei.
@@ -152,6 +162,14 @@ func _show_step() -> void:
 			made.add_theme_font_size_override("font_size", 18)
 			_body.add_child(made)
 	else:
+		if not _wanted.is_empty():
+			var function: StringName = _wanted[0]
+			var act := TvLook.button(_wanted[1], func() -> void: operate_wanted.emit(function), true)
+			act.name = "Betaetigen"
+			act.custom_minimum_size = Vector2(0, 46)
+			act.add_theme_font_size_override("font_size", 18)
+			_body.add_child(act)
+			_body.add_child(TvLook.label("Oder am Pult: Das Bedienelement blinkt.", 15, TvLook.SOFT))
 		var report := TvLook.button("Geht nicht: Mangel melden", complain)
 		report.name = "Mangel"
 		report.custom_minimum_size = Vector2(0, 46)
@@ -159,6 +177,17 @@ func _show_step() -> void:
 		_body.add_child(report)
 	if _note != "":
 		_body.add_child(TvLook.label(_note, 16, TvLook.ACCENT))
+
+
+## Zeigt am Pult und im Feld, was als Nächstes zu bedienen ist.
+func _point() -> void:
+	var next: Array = prep.wanted()
+	if next == _wanted:
+		return
+	_wanted = next
+	control_wanted.emit(next[0] if not next.is_empty() else &"", next[1] if not next.is_empty() else "")
+	if not prep.finished():
+		_show()
 
 
 ## Meldet den jetzigen Schritt. Fehlt wirklich etwas, geht es mit dem nächsten weiter.
@@ -176,6 +205,7 @@ func complain() -> void:
 func show_state(state: TvVehicleState, delta: float) -> void:
 	if not walking():
 		prep.watch(state, delta)
+		_point()
 	if _clock:
 		_tell_time()
 	# Umbrochene Zeilen kennen ihre Höhe erst, wenn die Breite steht.

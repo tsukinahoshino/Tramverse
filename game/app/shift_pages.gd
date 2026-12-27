@@ -50,11 +50,13 @@ func show_choice() -> void:
 			show_plan(), true))
 	if lines.size() > 1:
 		left.append_array([_menu._heading("Linie"), TvLook.choice(Array(lines), lines.find(_line), func(i: int) -> void: _line = lines[i], 4)])
+	if pool.size() > 1:
+		left.append_array([_menu._heading("Wagen"), _menu.car_picker("Zufällig zugeteilt")])
 	left.append_array([_menu._heading("Dienstbeginn"), TvLook.choice(STARTS.map(func(row: Array) -> String: return row[0]), _start, func(i: int) -> void: _start = i, 2),
 		_menu._heading("Dienstlänge"), TvLook.choice(TvShift.LENGTH_NAMES, settings.shift_length, func(i: int) -> void: _menu._change(func() -> void: settings.shift_length = i)),
 		_menu._note("Kurz: zwei Fahrten. Mittel: etwa zwei Stunden. Voll: bis acht Stunden mit Pause. An jedem Endhalt wird gespeichert."),
 		TvLook.button("Dienst antreten", new_shift, not saved), TvLook.button("Nur Abfahrtkontrolle", _menu.start_inspection)])
-	_menu._mode_page("Schichtdienst", "Wagen aufrüsten, fahren, abgelöst werden", [left, _menu.realism() + _menu._conditions(false, true, true)], show_choice)
+	_menu._mode_page("Schichtdienst", "Wagen aufrüsten, fahren, abgelöst werden", [left, _menu.realism() + _menu._conditions(false, true, true, true, false) + [_menu._heading("Türen nach der Freigabe"), _menu._door_choice()]], show_choice)
 
 
 func new_shift() -> void:
@@ -65,7 +67,8 @@ func new_shift() -> void:
 	var start: int = STARTS[_start][1]
 	var chance := seed_value if seed_value >= 0 else int(Time.get_unix_time_from_system()) * 7 + Time.get_ticks_msec()
 	var trips := _menu.timetable.trips()
-	if not made.plan(_menu.day, trips, _line, start, _menu.settings.shift_length, _menu.settings.trouble, pool, chance) and not made.plan(_menu.day, trips, _line, 0, _menu.settings.shift_length, _menu.settings.trouble, pool, chance):
+	var plan := func(from_s: int) -> bool: return made.plan(_menu.day, trips, _line, from_s, _menu.settings.shift_length, _menu.settings.trouble, pool, chance, StringName(_menu.own_car()))
+	if not plan.call(start) and not plan.call(0):
 		show_choice()
 		return
 	shift = made
@@ -86,7 +89,12 @@ func show_plan() -> void:
 	var last := _trip(shift.trip_ids[-1])
 	list.append(TvLook.label("Ablösung um %s: %s" % [clock(last.end_s), last.names[-1]], 18))
 	var fresh := shift.index == 0
-	var info: Array = [TvLook.label("%s, Wagen %d" % [shift.vehicle_name, shift.car_number], 21), _menu._note("Zufällig zugeteilt. Die Wagennummer %s." % ("steht in der Wagenparkliste" if shift.real_number else "ist eine Spielnummer"))]
+	var info: Array = [TvLook.label("%s, Wagen %d" % [shift.vehicle_name, shift.car_number], 21), _menu._note("%s Die Wagennummer %s." % ["Zufällig zugeteilt." if shift.wish == &"" else "Von dir gewählt.", "steht in der Wagenparkliste" if shift.real_number else "ist eine Spielnummer"])]
+	if fresh and pool.size() > 1:
+		info.append(_menu.car_picker("Zufällig zugeteilt", func() -> void:
+			shift.choose(StringName(_menu.own_car()))
+			write()
+			show_plan()))
 	if shift.sick > 0:
 		info.append(TvLook.label("%d %s heute krankgemeldet. %s" % [shift.sick, "Person ist" if shift.sick == 1 else "Personen sind", "Es fallen %d Fahrten aus, an den Halten warten mehr Leute." % shift.cancelled.size() if not shift.cancelled.is_empty() else "Alle Fahrten sind trotzdem besetzt."], 18))
 	else:

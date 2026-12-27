@@ -72,8 +72,9 @@ func _draw() -> void:
 	if glow:
 		fill = Color(color, 0.55)
 	var tint := Color(1, 1, 1, 1.0 if enabled else 0.35)
-	plate(Rect2(Vector2.ZERO, size), fill, color if down or lit else LINE, minf(size.x, size.y) * 0.26, 3.0 if down or lit else 2.0)
+	plate(Rect2(Vector2.ZERO, size), fill, Color(color, 0.9) if down or lit else LINE, minf(size.x, size.y) * 0.28, 2.0 if down or lit else 1.0)
 	var small := caption != ""
-	SYMBOLS.paint(self, symbol, Rect2(size.x * 0.22, size.y * (0.12 if small else 0.22), size.x * 0.56, size.y * (0.52 if small else 0.56)), (TEXT if glow or down else color.lerp(TEXT, 0.35)) * tint)
+	SYMBOLS.paint(self, symbol, Rect2(size.x * 0.2, size.y * (0.13 if small else 0.2), size.x * 0.6, size.y * (0.5 if small else 0.6)), (TEXT if glow or down else color.lerp(TEXT, 0.45)) * tint)
 	if small:
-		text(Vector2(size.x / 2.0, size.y * 0.82), caption, size.y * 0.155, TEXT * tint)
+		text(Vector2(size.x / 2.0, size.y * 0.81), caption, size.y * 0.145, TEXT * tint)
+	draw_hint()

@@ -20,6 +20,12 @@ const LOOK := {
 ## Bedienelemente des Schichtdiensts. Fehlen sie im Fahrerstandsprofil, zum Beispiel in Paketen nach Vertrag 1.4.0, ergänzt sie der Fahrerstand
 ## ohne Modell am Pult.
 const SHIFT := {&"deadman": ["hold_button", "Q"], &"battery": ["toggle", "B"], &"cab-key": ["toggle", "J"], &"door-front": ["button", "V"], &"interior-light": ["toggle", "O"], &"deicing": ["toggle", "N"]}
+## Namen für Hinweise und Kurzinfos.
+const NAMES := {&"bell": "Klingel", &"sanding": "Sander", &"doors-release": "Türen freigeben", &"doors-close": "Türen schließen", &"emergency-brake": "Gefahrbremse", &"parking-brake": "Feststellbremse",
+	&"pantograph": "Stromabnehmer", &"headlight": "Fahrlicht", &"indicator-left": "Blinker links", &"indicator-right": "Blinker rechts", &"hazard": "Warnblinker", &"wiper": "Scheibenwischer",
+	&"deadman": "Totmann", &"battery": "Batterie", &"cab-key": "Schlüssel", &"door-front": "Vordere Tür", &"interior-light": "Innenlicht", &"deicing": "Enteisung", &"reverser": "Fahrtrichtung"}
+## So lange hält operate() einen Taster gedrückt.
+const OPERATE_S := 0.7
 const LEVER_KEYS_PER_S := 0.9
 
 class Item:
@@ -147,7 +153,7 @@ func shut_down() -> void:
 ## Totmann, Batterie, Schlüssel und Einzeltüren gibt es nur, wenn die Regeln sie verlangen, die Enteisung nur bei Frost. Sonst bleibt das Pult übersichtlich.
 func set_rules(rules: TvOperationRules) -> void:
 	_rules = rules
-	var full := rules.deadman != &"off"
+	var full := rules.deadman != &"off" or rules.whole_desk
 	for item in _items:
 		if item.widget == null:
 			continue
@@ -189,6 +195,8 @@ func _widget(item: Item) -> Control:
 			made.caption = look[1]
 			made.color = Color(look[2])
 	made.name = item.control.id
+	if NAMES.has(item.function) and not OS.has_feature("mobile"):
+		made.tooltip_text = NAMES[item.function] + _key_text(item)
 	made.value_changed.connect(func(value: float) -> void:
 		item.touched = true
 		_apply(item, value))
@@ -283,7 +291,7 @@ func _arrange() -> void:
 			_:
 				strip.append(item.widget)
 	var right := 116.0 + (122.0 if _pedals else 0.0)
-	var more := 28.0 if _rules.deadman != &"off" else 0.0
+	var more := 28.0 if _rules.deadman != &"off" or _rules.whole_desk else 0.0
 	put.call(_gauge, -right - 12.0 - 216.0, 0.0, 216.0, 276.0 + more)
 	put.call(_strip, 138.0, 202.0, 218.0, 56.0)
 	# Der Spiegel nimmt den Platz über dem Tacho, soweit einer ist.
@@ -307,6 +315,31 @@ func _arrange() -> void:
 	_panel.position = Vector2(maxf(area.get_center().x - _panel.size.x / 2.0, _next.position.x + _next.size.x + 10.0), area.position.y)
 	for child in _root.get_children():
 		child.queue_redraw()
+
+
+static func _key_text(item: Item) -> String:
+	var key: String = item.control.keys.get("press", item.control.keys.get("increase", ""))
+	return " · Taste %s" % key if key != "" else ""
+
+
+func point_at(function: StringName, label: String) -> void:
+	for item in _items:
+		if item.widget:
+			item.widget.hint = label + ("" if OS.has_feature("mobile") else _key_text(item)) if item.function == function else ""
+
+
+func operate(function: StringName) -> void:
+	for item in _items:
+		if item.function != function or item.widget == null:
+			continue
+		if item.widget is Stepper:
+			item.widget.nudge(1)
+		elif item.widget is Push:
+			item.widget.press()
+			if item.widget.mode != "toggle":
+				await get_tree().create_timer(OPERATE_S, false).timeout
+			item.widget.release()
+		return
 
 
 func set_overlay(shown: bool) -> void:
@@ -334,7 +367,7 @@ func show_state(state: TvVehicleState) -> void:
 			if fault.part >= 0 and (fault.bypassed and TvFault.CATALOG[fault.id].place == &"doors" or fault.id == &"door-jam" and fault.part < state.doors.size() and state.doors[fault.part] > 0.0):
 				broken[fault.part] = true
 		_strip.show_doors(state.doors, state.doors_released, not state.doors_open, broken)
-	if _rules.deadman != &"off":
+	if _rules.deadman != &"off" or _rules.whole_desk:
 		_gauge.lamps.append_array([["TOTM.", Gauge.RED, state.deadman_warning or state.deadman_braking], ["BATT.", Gauge.RED if state.battery_v < 21.0 else Gauge.GREEN, state.battery_v > 0.0],
 			["STÖR.", Gauge.AMBER, state.damage > 0.5 or state.faults.any(func(f: TvFault) -> bool: return not f.bypassed and (f.id == &"converter-out" or f.id == &"motor-out"))], ["BEREIT", Gauge.GREEN, state.ready]])
 	_gauge.queue_redraw()
@@ -438,6 +471,7 @@ func show_guidance(guidance: TvGuidance, service_second: float) -> void:
 	var minutes := floori(service_second / 60.0) % 1440
 	@warning_ignore("integer_division")
 	var clock := "%02d:%02d" % [minutes / 60, minutes % 60]
+	_next.visible = guidance != null
 	_next.show_stop(guidance, clock)
 	for entry in _instruments:
 		if not _powered:
@@ -466,6 +500,8 @@ func _hold_deadman() -> void:
 func _process(delta: float) -> void:
 	_hold_deadman()
 	for item in _items:
+		if item.widget and item.widget.hint != "":
+			item.widget.queue_redraw()
 		if item.widget is Pedal and item.widget.held:
 			item.widget.nudge(LEVER_KEYS_PER_S * delta)
 		if item.widget is Lever and _held.has(item):

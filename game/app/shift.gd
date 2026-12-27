@@ -47,6 +47,8 @@ var vehicle := &""
 var vehicle_name := ""
 ## Alle Fahrgastwagen, aus denen zugeteilt wird, als [Kennung, Name].
 var pool: Array = []
+## Gewünschte Bauart aus pool. Leer: Der Zufall teilt zu.
+var wish := &""
 ## Nummer am Wagen. Steht keine im Profil, ist sie eine Spielnummer.
 var car_number := 0
 var real_number := false
@@ -77,12 +79,13 @@ var _rng := RandomNumberGenerator.new()
 
 
 ## Stellt einen Dienst zusammen. trips: Fahrten des Tages nach Abfahrt, from_s: frühester Beginn. false, wenn keine Fahrt passt.
-func plan(p_date: String, trips: Array[TvTrip], p_line: String, from_s: int, p_length: int, p_trouble: int, p_pool: Array, seed_value: int) -> bool:
+func plan(p_date: String, trips: Array[TvTrip], p_line: String, from_s: int, p_length: int, p_trouble: int, p_pool: Array, seed_value: int, p_wish := &"") -> bool:
 	date = p_date
 	line = p_line
 	length = clampi(p_length, 0, LENGTH_NAMES.size() - 1)
 	trouble = p_trouble
 	pool = p_pool
+	wish = p_wish
 	_rng.seed = seed_value
 	var mine := trips.filter(func(t: TvTrip) -> bool: return t.line == line and t.platform_ids.size() > 1)
 	var chain := _chain(mine, from_s)
@@ -121,9 +124,17 @@ func _chain(trips: Array, from_s: int) -> Array:
 	return out
 
 
-## Zufälliger Wagen mit zufälligem Zustand.
+## Anderer Wunsch, solange der Dienst noch nicht begonnen hat.
+func choose(p_wish: StringName) -> void:
+	wish = p_wish
+	_assign()
+
+
+## Zufälliger Wagen mit zufälligem Zustand, auf Wunsch aus einer bestimmten Bauart. Ein Ersatz ist dann ein anderer Wagen derselben Bauart.
 func _assign(other_than := &"") -> void:
-	var from := pool.filter(func(entry: Array) -> bool: return entry[0] != other_than)
+	var from := pool.filter(func(entry: Array) -> bool: return StringName(entry[0]) == wish)
+	if from.is_empty():
+		from = pool.filter(func(entry: Array) -> bool: return StringName(entry[0]) != other_than)
 	if from.is_empty():
 		from = pool
 	# Jede bekannte Wagennummer ist ein Los. Bauarten ohne Nummern im Profil bekommen vier.
@@ -132,6 +143,10 @@ func _assign(other_than := &"") -> void:
 		var numbers: Array = entry[2].get("numbers", []) if entry.size() > 2 else []
 		for n in 4 if numbers.is_empty() else numbers.size():
 			lots.append([entry, 0 if numbers.is_empty() else numbers[n]])
+	if other_than != &"":
+		var others := lots.filter(func(row: Array) -> bool: return StringName(row[0][0]) != vehicle or row[1] == 0 or row[1] != car_number)
+		if not others.is_empty():
+			lots = others
 	var lot: Array = lots[_rng.randi_range(0, lots.size() - 1)]
 	var pick: Array = lot[0]
 	vehicle = StringName(pick[0])
@@ -384,7 +399,7 @@ func result() -> Dictionary:
 
 func save() -> Dictionary:
 	return {"format": 1, "date": date, "line": line, "length": length, "trouble": trouble, "trips": trip_ids.map(func(id: StringName) -> String: return String(id)), "index": index,
-		"vehicle": vehicle, "vehicle_name": vehicle_name, "car": car_number, "real": real_number, "faults": faults.map(func(f: TvFault) -> Dictionary: return f.save()), "damage": damage,
+		"wish": wish, "vehicle": vehicle, "vehicle_name": vehicle_name, "car": car_number, "real": real_number, "faults": faults.map(func(f: TvFault) -> Dictionary: return f.save()), "damage": damage,
 		"reported": reported, "missed": missed, "false_alarms": false_alarms, "repaired": repaired, "clock": clock, "hall": starts_in_hall, "sick": sick,
 		"cancelled": cancelled.map(func(id: StringName) -> String: return String(id)), "relief_late": relief_late_s, "extra": extra, "extra_state": extra_state, "reports": reports,
 		"crashes": crashes, "swaps": swaps, "broken_down": broken_down, "handed_over": handed_over, "rng": str(_rng.state), "seed": str(_rng.seed)}
@@ -408,6 +423,7 @@ static func restore(state: Dictionary, timetable: TvTimetableApi, p_pool: Array)
 		out.trip_ids.append(StringName(id))
 	out.index = int(state.index)
 	out.vehicle = StringName(state.vehicle)
+	out.wish = StringName(state.get("wish", ""))
 	out.vehicle_name = state.vehicle_name
 	out.car_number = int(state.car)
 	out.real_number = state.get("real", false)

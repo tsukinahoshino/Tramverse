@@ -261,16 +261,7 @@ func _change(action: Callable) -> void:
 func _conditions(daytime: bool, traffic: bool, switches: bool, weather := true, car := switches) -> Array:
 	var out := []
 	if car and shifts.pool.size() > 1:
-		var picker := OptionButton.new()
-		picker.name = "Wagenwahl"
-		picker.add_theme_font_size_override("font_size", 18)
-		picker.add_item("Wie eingeteilt")
-		for i in shifts.pool.size():
-			picker.add_item(shifts.pool[i][1])
-			if shifts.pool[i][0] == _car:
-				picker.select(i + 1)
-		picker.item_selected.connect(func(i: int) -> void: _car = shifts.pool[i - 1][0] if i > 0 else "")
-		out += [_heading("Wagen"), picker]
+		out += [_heading("Wagen"), car_picker("Wie eingeteilt")]
 	if weather:
 		out += [_heading("Wetter"), TvLook.choice(WEATHER_NAMES, TvSettings.WEATHERS.find(settings.weather), func(i: int) -> void: _change(func() -> void: settings.weather = TvSettings.WEATHERS[i]), 3)]
 	if daytime:
@@ -285,6 +276,24 @@ func _conditions(daytime: bool, traffic: bool, switches: bool, weather := true, 
 	return out
 
 
+## Auswahl der Fahrgastwagen. automatic: Text für den Eintrag ohne eigene Wahl.
+func car_picker(automatic: String, chosen := Callable()) -> OptionButton:
+	var picker := OptionButton.new()
+	picker.name = "Wagenwahl"
+	picker.custom_minimum_size = Vector2(0, 54)
+	picker.add_theme_font_size_override("font_size", 18)
+	picker.add_item(automatic)
+	for i in shifts.pool.size():
+		picker.add_item(shifts.pool[i][1])
+		if shifts.pool[i][0] == _car:
+			picker.select(i + 1)
+	picker.item_selected.connect(func(i: int) -> void:
+		_car = shifts.pool[i - 1][0] if i > 0 else ""
+		if chosen.is_valid():
+			chosen.call())
+	return picker
+
+
 func _door_choice() -> Control:
 	return TvLook.choice(["Fahrgäste drücken", "Alle öffnen"], int(not settings.doors_by_passengers), func(i: int) -> void: _change(func() -> void: settings.doors_by_passengers = i == 0))
 
@@ -292,17 +301,17 @@ func _door_choice() -> Control:
 # --- Sitzungen ---------------------------------------------------------------------------------------------------------
 
 func free_session(course: String, mode := &"free") -> Dictionary:
-	return {"mode": mode, "course": course, "date": day, "second": start_second(), "vehicle": _own_car()}
+	return {"mode": mode, "course": course, "date": day, "second": start_second(), "vehicle": own_car()}
 
 
 ## Gewählter Wagen, leer für den, den die Simulation einteilt.
-func _own_car() -> String:
+func own_car() -> String:
 	return _car if shifts.pool.any(func(entry: Array) -> bool: return entry[0] == _car) else ""
 
 
 func trip_session(trip: TvTrip, date: String, mode := &"timetable", call_index := 0) -> Dictionary:
 	return {"mode": mode, "course": String(trip.course_id), "trip": trip.trip_id, "call": call_index, "date": date, "second": maxi(0, trip.departures[call_index] - 60),
-		"vehicle": _own_car() if mode == &"timetable" else ""}
+		"vehicle": own_car() if mode == &"timetable" else ""}
 
 
 ## Wo ein Dienst beginnen darf: am ersten Halt der Fahrt, unterwegs nur am Hauptbahnhof und am Betriebshof. Halte derselben Station zählen einmal.

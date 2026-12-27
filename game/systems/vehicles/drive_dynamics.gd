@@ -29,6 +29,8 @@ const DRIVE_EFFICIENCY := 0.88
 const DERAILED_FRICTION := 0.35
 ## Sicherheitsfahrschaltung: So lange warnt sie nach dem Loslassen, so oft muss sie im Tippbetrieb betätigt werden. Vorgeschrieben ist
 ## nach BOStrab § 38 nur, dass es sie gibt. Die Zeiten sind Annahmen.
+## So lange hält die Bremse nach der Probe im Stand.
+const DEADMAN_TEST_S := 2.0
 const DEADMAN_RELEASE_S := 2.5
 const DEADMAN_PULSE_S := 20.0
 const DEADMAN_ANSWER_S := 3.0
@@ -416,6 +418,9 @@ func _deadman(command: TvDriveCommand, standing: bool, delta: float) -> bool:
 	var works := not faults.has(&"deadman-out")
 	deadman_warning = works and late > 0.0 and not deadman_braking
 	deadman_braking = deadman_braking or works and late > (DEADMAN_RELEASE_S if rules.deadman == &"hold" or testing else DEADMAN_ANSWER_S)
+	if testing and deadman_braking and late > DEADMAN_RELEASE_S + DEADMAN_TEST_S:      # Probe bestanden, die Hände sind frei für den nächsten Handgriff
+		_deadman_primed = false
+		deadman_braking = false
 	return deadman_braking
 
 

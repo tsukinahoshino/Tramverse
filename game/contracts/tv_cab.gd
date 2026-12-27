@@ -21,3 +21,7 @@ signal command_changed(command: TvDriveCommand)
 @abstract func set_rules(rules: TvOperationRules) -> void
 ## Alles aus: Batterie, Fahrerstand, Stromabnehmer, Fahrtrichtung. Feststellbremse an. So steht ein Wagen in der Halle.
 @abstract func shut_down() -> void
+## Hebt das Bedienelement einer Funktion hervor und schreibt label mit seiner Taste darüber. Leere Funktion: nichts hervorheben.
+@abstract func point_at(function: StringName, label: String) -> void
+## Betätigt das Bedienelement einer Funktion einmal so, wie es der Spieler antippen würde.
+@abstract func operate(function: StringName) -> void

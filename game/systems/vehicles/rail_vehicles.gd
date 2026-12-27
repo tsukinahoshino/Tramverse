@@ -40,10 +40,15 @@ var _query := PackedFloat64Array()
 var _spot := PackedFloat64Array([0.0, 0.0])
 ## Segmentpaare, zwischen denen eine Weiche liegt, kleinerer Index zuerst.
 var _switches := {}
+## Segment -> Meter, an denen ein Rad über eine Lücke der Schiene rollt: Herzstücke und Kreuzungen mit anderen Gleisen.
+var _frogs := {}
 var _ice := WireIce.new()
 
 ## Stoßzahl eines Aufpralls. Unter SOFT_MPS federn die Fahrzeuge nicht zurück. Annahmen.
 const RESTITUTION := 0.1
+## So weit hinter der Weiche wird das Herzstück gesucht.
+const FROG_MAX_M := 45.0
+const FROG_STEP_M := 0.5
 const SOFT_MPS := 0.5
 ## Ab diesem Aufprall bleibt Schaden, so viel mehr macht den Wagen unbrauchbar. Annahmen.
 const DAMAGE_FROM_MPS := 1.5
@@ -58,7 +63,42 @@ func setup(city: TvCityPackage, track: TvTrackApi, signals: TvSignalApi) -> Erro
 		_nominal_v = row.nominal_voltage_v
 	for row in city.rows("SELECT a.idx AS a, b.idx AS b FROM switch s JOIN segment a ON s.node_id IN (a.from_node, a.to_node) JOIN segment b ON s.node_id IN (b.from_node, b.to_node) WHERE a.idx < b.idx"):
 		_switches[Vector2i(row.a, row.b)] = 1
+	_find_frogs(city)
 	return OK
+
+
+## Das Herzstück liegt dort, wo sich die inneren Schienen zweier Zweige kreuzen: wo ihre Gleisachsen um die Spurweite auseinander sind.
+## Die Stelle folgt also aus dem Gleisplan. An Gleiskreuzungen rollt jedes Rad über zwei Lücken, je eine Schiene des anderen Gleises.
+func _find_frogs(city: TvCityPackage) -> void:
+	var gauge := 1.435
+	for row in city.rows("SELECT gauge_mm FROM track_info LIMIT 1"):
+		gauge = row.gauge_mm / 1000.0
+	var ends := {}
+	for row in city.rows("SELECT b.switch_id, s.idx, b.segment_end FROM switch_branch b JOIN segment s ON s.id = b.segment_id ORDER BY b.switch_id, b.side"):
+		ends.get_or_add(row.switch_id, []).append([row.idx, row.segment_end == "start"])
+	var steps := int(FROG_MAX_M / FROG_STEP_M)
+	for id: String in ends:
+		var points := []
+		for branch: Array in ends[id]:
+			var query := PackedFloat64Array()
+			var length := _track.segment_length_m(branch[0])
+			for i in steps:
+				var way := minf(i * FROG_STEP_M, length)
+				query.append_array([branch[0], way if branch[1] else length - way])
+			points.append([query, _track.sample(query), length])
+		for a in points.size():
+			for b in range(a + 1, points.size()):
+				for i in range(1, steps):
+					if i * FROG_STEP_M > minf(points[a][2], points[b][2]):
+						break
+					var k := i * TvTrackApi.SAMPLE_STRIDE
+					if Vector2(points[a][1][k], points[a][1][k + 1]).distance_to(Vector2(points[b][1][k], points[b][1][k + 1])) >= gauge:
+						for one: Array in [points[a], points[b]]:
+							_frogs.get_or_add(int(one[0][i * 2]), []).append(one[0][i * 2 + 1])
+						break
+	for row in city.rows("SELECT s.idx, t.from_m, t.to_m FROM crossing c JOIN crossing_track t ON t.crossing_id = c.id JOIN segment s ON s.id = t.segment_id WHERE c.kind = 'tram'"):
+		var middle: float = (row.from_m + row.to_m) / 2.0
+		_frogs.get_or_add(int(row.idx), []).append_array([middle - gauge / 2.0, middle + gauge / 2.0])
 
 
 func spawn(vehicle_id: StringName, course_id: StringName, front: TvTrackPosition) -> int:
@@ -164,7 +204,7 @@ func _move(car: Car, delta: float) -> void:
 	_touch_wire(car)
 	var wanted := car.front_m + car.dynamics.step(car.command, grade, bend, delta)
 	if car.tier == 0:
-		car.ride.step(car.dynamics.speed, car.dynamics.acceleration, _query, turn, car.joints.leans(), delta, _switches)
+		car.ride.step(car.dynamics.speed, car.dynamics.acceleration, _query, turn, car.joints.leans(), delta, _switches, _frogs)
 		car.dynamics.derailed = car.ride.derailed
 	var sides := _signals.switch_sides()
 	var free := car.path.reach_front(wanted, sides) if wanted >= car.front_m else car.path.reach_rear(wanted - car.length_m, sides)
@@ -253,6 +293,7 @@ func _settle(car: Car) -> void:
 	state.sway = car.ride.sway
 	state.lateral_mps2 = car.ride.lateral_mps2
 	state.knocks = car.ride.knocks
+	state.knock_force = car.ride.force
 	state.unloading = car.ride.unloading
 	state.derailed = car.ride.derailed
 	state.speed_mps = d.speed

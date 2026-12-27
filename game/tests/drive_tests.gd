@@ -335,6 +335,34 @@ func _field_profile() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(FIELD + "/vehicles/vh-testbahn.json"))
 
 
+## Weiche: Jeder Radsatz schlägt einmal an der Zunge und einmal am Herzstück. Das Ruckeln ist kurz und wächst mit dem Tempo.
+func _turnout(profile: Dictionary) -> void:
+	var count: int = profile.bogies.size()
+	var none := PackedFloat64Array()
+	none.resize(count)
+	var moved := []
+	for speed: float in [3.0, 8.0]:
+		var ride := Ride.new(profile)
+		var smooth := Ride.new(profile)
+		var most := Vector2.ZERO
+		var after := 0.0
+		for i in int(90.0 / speed / TICK):
+			var at := PackedFloat64Array()
+			for bogie: Dictionary in profile.bogies:
+				var front: float = i * speed * TICK - bogie.offset_m.value
+				at.append_array([0.0 if front < 10.0 else 1.0, front if front < 10.0 else front - 10.0])
+			ride.step(speed, 0.0, at, none, none, TICK, {Vector2i(0, 1): 1}, {1: [12.0]})
+			smooth.step(speed, 0.0, at, none, none, TICK)
+			var apart := Vector2(absf(ride.sway[0] - smooth.sway[0]), absf(ride.sway[2] - smooth.sway[2]))
+			most = most.max(apart)
+			after = apart.length()
+		_check(ride.knocks == count * 4, "%.0f km/h: %d Schläge, zwei Radsätze je Fahrwerk an Zunge und Herzstück" % [speed * 3.6, ride.knocks])
+		_check(smooth.knocks == 0 and after < 0.0004, "%.0f km/h: Danach beruhigt sich der Aufbau (%.2f mm)" % [speed * 3.6, after * 1000.0])
+		moved.append(most * 1000.0)
+	_check(moved[1].x > 2.0 and moved[1].x < 12.0 and moved[1].y > 1.0 and moved[1].y < 15.0, "Bei 29 km/h ruckelt die Weiche um %.1f mm senkrecht und %.1f mm seitlich" % [moved[1].x, moved[1].y])
+	_check(moved[0].x < moved[1].x and moved[0].y < moved[1].y, "Bei 11 km/h ist es weniger: %.1f und %.1f mm" % [moved[0].x, moved[0].y])
+
+
 ## Federung: Endlagen gegen die Handrechnung, Gelenke geschlossen, Ruhe im Stand.
 func _suspension() -> void:
 	var profile := _field_profile()
@@ -367,6 +395,7 @@ func _suspension() -> void:
 	for i in 1200:
 		braking.step(10.0, -1.2, at, none, none, TICK)
 	var last: int = (bodies - 1) * TvVehicleState.SWAY_STRIDE
+	_turnout(profile)
 	_check(braking.sway[0] < 0.0 and braking.sway[last + 1] > 0.0, "Beim Bremsen taucht die Front ein (%.1f mm) und das Heck steigt" % (braking.sway[0] * 1000.0))
 	for i in bodies - 1:
 		var k := i * TvVehicleState.SWAY_STRIDE
@@ -702,7 +731,7 @@ func _ring(course: StringName) -> void:
 	_check(over < 2.0, "%s: zulässige Geschwindigkeit eingehalten (%.1f km/h darüber)" % [course, over])
 	_check(lift < 0.4 and not systems.vehicles.state(handle).derailed, "%s: bei zulässiger Fahrt höchstens %.2f m/s² quer, %.0f %% der Kippgrenze" % [course, lateral, lift * 100.0])
 	var knocks := systems.vehicles.state(handle).knocks
-	_check(knocks > 0 and knocks % profile.bogies.size() == 0, "%s: %d Weichenschläge, jedes Fahrwerk an jeder Weiche einmal" % [course, knocks])
+	_check(knocks > 0 and knocks % (profile.bogies.size() * 2) == 0, "%s: %d Schläge an Weichen und Kreuzungen, jeder Radsatz an jeder Stelle einmal" % [course, knocks])
 	_measured["%s/weichenschlaege" % course] = knocks
 	_check(sway[0] > 0.2 and sway[0] < 5.0 and sway[1] < 0.03, "%s: Aufbau wankt höchstens %.1f Grad und federt %.0f mm" % [course, sway[0], sway[1] * 1000.0])
 	_measured[String(course)] = {"dauer_s": i / 60.0, "quer_mps2": lateral, "kippgrenze_anteil": lift, "wanken_grad": sway[0], "federn_mm": sway[1] * 1000.0, "gelenkfehler_m": worst, "ausdrehwinkel_grad": swing, "gelenkwinkel_grad": bend, "halte": arrivals.map(func(c: Array) -> Array: return [c[1], c[2]])}

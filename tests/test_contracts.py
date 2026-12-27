@@ -3,6 +3,7 @@
   python -m pytest tests            (oder: python tests/test_contracts.py)
   GODOT=/pfad/zu/godot python -m pytest tests     baut zusätzlich das Paket und testet in der Engine
 """
+import contextlib
 import copy
 import hashlib
 import json
@@ -257,6 +258,12 @@ def references(node):
         yield from references(child)
 
 
+def whole_database(path):
+    """Kennungen, Tabellen und alle Zeilen einer Datenbank. Sortiert, denn ANALYZE schreibt seine Statistik je nach SQLite in anderer Folge."""
+    with contextlib.closing(sqlite3.connect(path)) as db:
+        return [db.execute(f"PRAGMA {name}").fetchone()[0] for name in ("application_id", "user_version", "page_size", "encoding")], sorted(db.iterdump())
+
+
 class Contracts(unittest.TestCase):
     def test_schemas_are_valid_and_references_resolve(self):
         paths = sorted((ROOT / "contracts" / "schemas").glob("*.schema.json"))
@@ -301,7 +308,8 @@ class Contracts(unittest.TestCase):
         data = ROOT / "game" / "tests" / "data"
         with tempfile.TemporaryDirectory() as folder:
             built = network_db.compile_network(DATA, pathlib.Path(folder) / "network.sqlite")
-            self.assertEqual(built.read_bytes(), (data / "network.sqlite").read_bytes())
+            # Verglichen wird der ganze Inhalt. Die Bytes der Datei hängen von der SQLite-Version ab, auf GitHub läuft eine andere als hier.
+            self.assertEqual(whole_database(built), whole_database(data / "network.sqlite"))
         self.assertEqual((SOURCE / "track.json").read_bytes(), (data / "track.json").read_bytes())
 
     def test_versions_match(self):

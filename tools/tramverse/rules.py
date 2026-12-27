@@ -74,7 +74,7 @@ class Checker:
     def references(self):
         d, t = self.d, self.d["track"]
         pools = {
-            "nd": t["nodes"], "sg": t["segments"], "sw": t["switches"], "cx": t["crossings"], "ss": t["single_track_sections"], "hs": t["stops"], "pf": t["platforms"], "fd": t["feeding_sections"],
+            "nd": t["nodes"], "sg": t["segments"], "sw": t["switches"], "cx": t["crossings"], "ss": t["single_track_sections"], "hs": t["stops"], "pf": t["platforms"], "fd": t["feeding_sections"], "ms": t.get("masts", []),
             "sl": d["signals"]["placements"], "dt": d["signals"]["detectors"], "ct": d["signals"]["controllers"],
             "sv": d["timetable"]["services"], "ln": d["timetable"]["lines"], "pt": d["timetable"]["patterns"], "tr": d["timetable"]["trips"], "co": d["timetable"]["courses"],
             "ch": d["city"]["chunks"], "cl": d["city"]["clusters"], "pr": d["city"]["prototypes"], "bd": d["city"]["buildings"],
@@ -353,6 +353,14 @@ class Checker:
             point = p["stop_point"]
             if not any(part["segment_id"] == point["segment_id"] and part["from_m"] - EPS <= point["at_m"] <= part["to_m"] + EPS for part in p["spans"]):
                 self.error("T8", p["id"], "Halteplatz liegt nicht am Bahnsteig")
+
+        masts = {m["id"]: m for m in track.get("masts", [])}
+        for m in masts.values():
+            self.claim(m["id"], m["position_claim"], m["meta"])
+            for part in m["tracks"]:
+                self.inside("T10", m["id"], part["segment_id"], part["at_m"])
+            if m["partner_id"] and (m["support"] != "cross_span" or masts[m["partner_id"]]["partner_id"] != m["id"]):
+                self.error("T10", m["id"], "Querseil ohne Gegenstück am Partnermast")
 
     # --- S: Signale
     def claim(self, where, claim, meta_id):

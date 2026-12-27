@@ -1,8 +1,10 @@
 extends RefCounted
 ## Schienen, Fahrleitungsmasten mit Laternen, Bordsteine und Haltestellendächer entlang des Gleisgraphen, als MultiMesh
-## je Rasterfeld. Alles ist Darstellung nach Regeln: Wo Masten, Borde und Dächer in Wirklichkeit stehen, ist nicht belegt.
+## je Rasterfeld. Kartierte Masten (Tabelle mast, ab Vertrag 1.6.0) stehen, wo das Paket sie nennt. Alles andere ist
+## Darstellung nach Regeln: Wo Masten, Borde und Dächer dort in Wirklichkeit stehen, ist nicht belegt.
 
 const MeshTools := preload("res://systems/rendering/mesh_tools.gd")
+const Kit := preload("res://systems/rendering/overhead_kit.gd")
 const StopView := preload("res://systems/rendering/stop_view.gd")
 const Surfaces := preload("res://systems/rendering/surfaces.gd")
 
@@ -10,6 +12,9 @@ const CELL_M := 128.0
 const HASH_M := 8.0
 const MAST_EVERY_M := 30.0
 const MAST_OUT_M := 2.7
+## Näher an einem kartierten Mast steht kein Mast nach Regel.
+const OWN_REACH_M := 20.0
+const NEAR_OF := {"mast_far": "mast", "own_far": "own_near"}
 const KERB_OUT_M := 1.35
 const PLATFORM_EDGE_M := 1.25
 ## Schotterbett auf besonderem Bahnkörper: halbe Breite und Höhe über der Achse. Die Oberfläche kennt OSM dort meist nicht.
@@ -19,8 +24,6 @@ const STEEL_BRIGHT := Color(0.74, 0.74, 0.76)
 const STEEL_WORN := Color(0.52, 0.50, 0.48)
 const RUST := Color(0.23, 0.17, 0.13)
 const GROOVE := Color(0.11, 0.09, 0.08)
-const MAST_GREY := Color(0.30, 0.33, 0.35, 0.0)
-const BULB := Color(1.0, 0.84, 0.58, 0.5)
 
 var _track: TvTrackApi
 var _map: TvMapApi
@@ -30,11 +33,15 @@ var _axes := {}
 var _houses := {}
 var _platform_points := {}
 var _masts := {}
+var _own_masts := {}
+var _own: Array[Dictionary] = []          # Netze der kartierten Masten: near, far, at
+var _hung := {}             # Segment -> Meter der Signale über dem Gleis
 var _crossed := {}          # Segment -> [von, bis] der Straßen- und Fußgängerquerungen
 var _instances := {}        # [Art, Feld] -> Array[Transform3D]
 var _kits := {}             # [Art, Feld] -> MeshTools, durchgehende Profile
 var _groups := {}           # Art -> Array[GeometryInstance3D]
 var _gauge := 1.435
+var _ballast := {}          # Segmente mit Schotterbett
 ## Haltestellen mit Mast, für stop_view.gd.
 var stop_places: Array[StopView.Place] = []
 
@@ -55,15 +62,22 @@ func build(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 	_index_houses(city)
 	var platforms := city.rows("SELECT p.id, p.side, p.travel, p.height_mm, p.stop_segment, p.stop_at_m, s.segment_id, s.from_m, s.to_m FROM platform p JOIN platform_span s ON s.platform_id = p.id ORDER BY p.id, s.seq")
 	_index_platforms(platforms)
-	_rails()
+	for row in segments:
+		if row.track_body != "street" and row.surface in ["unknown", "ballast"]:
+			_ballast[row.id] = true
+	_rails(segments)
+	_mapped_masts(city)
+	for row in city.rows("SELECT segment_id, at_m FROM signal WHERE side = 'above' ORDER BY id"):
+		_hung.get_or_add(row.segment_id, []).append(row.at_m)
 	for row in segments:
 		var index := track.segment_index(row.id)
 		if wired.has(row.id):
-			_mast_row(index)
+			_mast_row(index, row.id)
 		if row.track_body == "separate" or row.surface == "grass":
 			_kerb_row(index, row.id)
-		if row.track_body != "street" and row.surface in ["unknown", "ballast"]:
+		if _ballast.has(row.id):
 			_bed_row(index, row.id)
+			_fasteners(index, row.id)
 	_stops(platforms)
 	_commit(surfaces)
 
@@ -208,6 +222,14 @@ const RAIL := [[Vector2(-0.052, 0.012), Vector2(-0.052, 0.036), Vector2(-1, 0), 
 	[Vector2(-0.036, 0.036), Vector2(-0.036, 0.024), Vector2(1, 0), RUST], [Vector2(-0.036, 0.024), Vector2(0.0, 0.024), Vector2(0, 1), GROOVE],
 	[Vector2(0.0, 0.024), Vector2(0.0, 0.040), Vector2(-1, 0), STEEL_WORN], [Vector2(0.0, 0.040), Vector2(0.056, 0.040), Vector2(0, 1), STEEL_BRIGHT],
 	[Vector2(0.056, 0.040), Vector2(0.056, 0.012), Vector2(1, 0), RUST]]
+## Vignolschiene im Schotter: Kopf ohne Rille, darunter der Schienenfuß.
+const RAIL_OPEN := [[Vector2(0.0, 0.020), Vector2(0.0, 0.040), Vector2(-1, 0), STEEL_WORN], [Vector2(0.0, 0.040), Vector2(0.050, 0.040), Vector2(0, 1), STEEL_BRIGHT],
+	[Vector2(0.050, 0.040), Vector2(0.067, 0.036), Vector2(0.2, 1), STEEL_WORN], [Vector2(0.067, 0.036), Vector2(0.067, 0.020), Vector2(1, 0), RUST],
+	[Vector2(-0.030, 0.0185), Vector2(0.0, 0.024), Vector2(-0.2, 1), RUST], [Vector2(0.067, 0.024), Vector2(0.096, 0.0185), Vector2(0.2, 1), RUST]]
+## Schwellenabstand wie in trackbed.gdshader.
+const SLEEPER_M := 0.65
+const CLIP := Color(0.25, 0.20, 0.165, 0.0)
+const CLIP_HEAD := Color(0.36, 0.31, 0.27, 0.0)
 const KERB_GREY := Color(0.47, 0.465, 0.45, 0.0)
 const KERB := [[Vector2(-0.075, 0.0), Vector2(-0.075, 0.10), Vector2(-1, 0), KERB_GREY], [Vector2(-0.075, 0.10), Vector2(0.075, 0.10), Vector2(0, 1), KERB_GREY],
 	[Vector2(0.075, 0.10), Vector2(0.075, 0.0), Vector2(1, 0), KERB_GREY]]
@@ -241,14 +263,49 @@ func _sweep(kind: String, a: Array, b: Array, offset: float, mirror: float, prof
 		kit.triangle(points[0], points[2], points[3], normal, part[3], PackedVector2Array([Vector2(p.x, from_m), Vector2(q.x, to_m), Vector2(p.x, to_m)]))
 
 
-## Zwei Schienen je Segment als durchgehendes Rillenprofil.
-func _rails() -> void:
-	for segment in _track.segment_count():
+## Zwei Schienen je Segment als durchgehendes Profil: im Schotter offen, sonst und auf Querungen mit Rille.
+func _rails(segments: Array[Dictionary]) -> void:
+	for row in segments:
+		var segment := _track.segment_index(row.id)
 		var metres := _stations(segment)
 		var spine := _spine(_sample(segment, metres), metres.size())
 		for i in metres.size() - 1:
+			var profile: Array = RAIL_OPEN if _ballast.has(row.id) and not _on_crossing(row.id, metres[i], metres[i + 1]) else RAIL
 			for side: float in [1.0, -1.0]:
-				_sweep("rail", spine[i], spine[i + 1], side * _gauge / 2.0, side, RAIL, metres[i], metres[i + 1])
+				_sweep("rail", spine[i], spine[i + 1], side * _gauge / 2.0, side, profile, metres[i], metres[i + 1])
+
+
+func _on_crossing(id: String, from: float, to: float) -> bool:
+	return _crossed.get(id, []).any(func(span: Array) -> bool: return to > span[0] - 0.3 and from < span[1] + 0.3)
+
+
+## Rippenplatten und Klemmen auf jeder Schwelle, eine Einheit je Schwelle.
+func _fasteners(segment: int, id: String) -> void:
+	var metres := PackedFloat64Array()
+	for i in int(_track.segment_length_m(segment) / SLEEPER_M):
+		var at := (i + 0.5) * SLEEPER_M
+		if not _on_crossing(id, at, at):
+			metres.append(at)
+	if metres.is_empty():
+		return
+	var rows := _sample(segment, metres)
+	for i in metres.size():
+		var k := i * TvTrackApi.SAMPLE_STRIDE
+		var right := -_left(rows[k + 3])
+		var x := Vector3(right.x, 0, -right.y)
+		var at := _map.to_world(rows[k], rows[k + 1], rows[k + 2])
+		_add("clip", at, Transform3D(Basis(x, Vector3.UP, x.cross(Vector3.UP)), at))
+
+
+func _clip_mesh(material: Material) -> ArrayMesh:
+	var kit := MeshTools.new()
+	for side: float in [-1.0, 1.0]:
+		var rail := side * (_gauge / 2.0 + 0.033)
+		kit.box(Vector3(rail, 0.0195, 0), Vector3(0.30, 0.007, 0.15), CLIP)
+		for beside: float in [-0.088, 0.088]:
+			kit.box(Vector3(rail + beside, 0.027, 0), Vector3(0.040, 0.012, 0.075), CLIP)
+			kit.rod(Vector3(rail + beside, 0.030, 0), Vector3(rail + beside, 0.042, 0), 0.013, CLIP_HEAD, 6)
+	return kit.build(material)
 
 
 ## Schotter mit Schwellen, außer auf Querungen. Nur Darstellung, die Bauart ist nicht belegt.
@@ -258,23 +315,78 @@ func _bed_row(segment: int, id: String) -> void:
 	for i in metres.size() - 1:
 		var from := metres[i]
 		var to := metres[i + 1]
-		if not _crossed.get(id, []).any(func(span: Array) -> bool: return to > span[0] - 0.3 and from < span[1] + 0.3):
+		if not _on_crossing(id, from, to):
 			_sweep("bed", spine[i], spine[i + 1], 0.0, 1.0, BED, from, to)
 
 
-## Masten neben dem Gleis, möglichst rechts, nie zwischen zwei Gleisen, in einem Haus oder auf einem Bahnsteig.
-func _mast_row(segment: int) -> void:
+## Kartierte Masten mit ihren Auslegern und Querseilen. Ältere Pakete haben die Tabelle nicht.
+func _mapped_masts(city: TvCityPackage) -> void:
+	if city.rows("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'mast'").is_empty():
+		return
+	var carried := {}
+	for row in city.rows("SELECT t.mast_id, t.segment_id, t.at_m, (SELECT o.wire_height_m FROM overhead o WHERE o.segment_id = t.segment_id AND o.kind != 'none' LIMIT 1) AS wire_m FROM mast_track t ORDER BY t.mast_id, t.seq"):
+		var spot := _sample(_track.segment_index(row.segment_id), PackedFloat64Array([row.at_m]))
+		carried.get_or_add(row.mast_id, []).append(_world_point(Vector2(spot[0], spot[1]), spot[2] + (Kit.WIRE_M if row.wire_m == null else float(row.wire_m))))
+	var rows := {}
+	for row in city.rows("SELECT * FROM mast ORDER BY id"):
+		rows[row.id] = row
+	for id: String in rows:
+		var row: Dictionary = rows[id]
+		var place := Vector2(row.east_m, row.north_m)
+		_file(_masts, place)
+		_file(_own_masts, place)
+		var foot := _world_point(place, row.height_m)
+		var top: float = Kit.TOP_M if row.top_m == null else row.top_m
+		var wires: Array = carried[id]
+		var x := Vector3(wires[0].x - foot.x, 0, wires[0].z - foot.z).normalized()
+		var basis := Basis(x, Vector3.UP, x.cross(Vector3.UP))
+		var kits: Array[MeshTools] = [MeshTools.new(), MeshTools.new()]
+		var light := 0.0
+		for i in 2:
+			Kit.mast(kits[i], row.shape, top, i == 0)
+			if row.partner_id == null:
+				var reach := PackedFloat64Array()
+				for wire: Vector3 in wires:
+					reach.append((wire - foot).dot(x))
+				Kit.bracket(kits[i], row.shape, top, reach, wires[0].y - foot.y, i == 0)
+			if row.lamp != "none":
+				light = Kit.lamp(kits[i], row.shape, top, 1.0 if row.lamp == "track" else -1.0, i == 0)
+		if row.weights == 1:
+			Kit.weights(kits[0], row.shape, top, wires[0].y - foot.y)
+		if row.lamp != "none":
+			_add("pool", foot, Transform3D(Basis.IDENTITY, foot + x * light + Vector3(0, 0.07, 0)))
+		_own.append({"near": kits[0], "far": kits[1], "at": Transform3D(basis, foot), "number": row.number, "face": Kit.radius(row.shape, top, 1.75)})
+		# Das Querseil baut der Mast mit der kleineren Kennung.
+		if row.partner_id != null and id < row.partner_id:
+			var other: Dictionary = rows[row.partner_id]
+			var far := _world_point(Vector2(other.east_m, other.north_m), other.height_m)
+			var lines := PackedVector3Array()
+			for wire: Vector3 in wires:
+				lines.append(wire - foot)
+			var ropes: Array[MeshTools] = [MeshTools.new(), MeshTools.new()]
+			for i in 2:
+				Kit.cross_span(ropes[i], Vector3.ZERO, far - foot, top, Kit.TOP_M if other.top_m == null else other.top_m, Kit.radius(row.shape, top, top * 0.9), lines, i == 0)
+			_own.append({"near": ropes[0], "far": ropes[1], "at": Transform3D(Basis.IDENTITY, foot), "number": null, "face": 0.0})
+
+
+## Masten nach Regel neben dem Gleis, möglichst rechts, nie zwischen zwei Gleisen, in einem Haus oder auf einem Bahnsteig.
+## Hängt ein Signal über dem Gleis, steht der Mast möglichst dort und trägt es mit.
+func _mast_row(segment: int, id: String) -> void:
 	var length := _track.segment_length_m(segment)
+	var stations: Array = _hung.get(id, []).duplicate()
 	var at := minf(10.0, length / 2.0)
 	while at < length:
-		var row := _sample(segment, PackedFloat64Array([at]))
+		stations.append(at)
+		at += MAST_EVERY_M
+	for metre: float in stations:
+		var row := _sample(segment, PackedFloat64Array([metre]))
 		var axis := Vector2(row[0], row[1])
 		var right := -_left(row[3])
 		for side: float in [1.0, -1.0]:
 			var spot := axis + right * side * MAST_OUT_M
 			if not clear_of_track(spot, MAST_OUT_M - 0.45) or in_house(spot, 0.4) or not clear_of_platforms(spot, 1.6):
 				continue
-			if _near(_masts, spot, 14.0):
+			if _near(_masts, spot, 14.0) or _near(_own_masts, spot, OWN_REACH_M):
 				break
 			_file(_masts, spot)
 			var toward := right * -side
@@ -282,20 +394,16 @@ func _mast_row(segment: int) -> void:
 			var basis := Basis(x, Vector3.UP, x.cross(Vector3.UP))
 			var foot := _world_point(spot, row[2])
 			_add("mast", foot, Transform3D(basis, foot))
-			_add("pool", foot, Transform3D(Basis.IDENTITY, foot + x * -1.05 + Vector3(0, 0.07, 0)))
+			_add("mast_far", foot, Transform3D(basis, foot))
+			_add("pool", foot, Transform3D(Basis.IDENTITY, foot + x * -1.79 + Vector3(0, 0.07, 0)))
 			break
-		at += MAST_EVERY_M
 
 
-static func _mast_mesh(material: Material) -> ArrayMesh:
+static func _mast_mesh(material: Material, fine: bool) -> ArrayMesh:
 	var kit := MeshTools.new()
-	kit.rod(Vector3.ZERO, Vector3(0, 6.4, 0), 0.09, MAST_GREY, 8)
-	kit.rod(Vector3(0, 5.80, 0), Vector3(MAST_OUT_M, 5.80, 0), 0.032, MAST_GREY)
-	kit.rod(Vector3(0, 6.32, 0), Vector3(MAST_OUT_M * 0.72, 5.82, 0), 0.010, MAST_GREY, 4)
-	kit.rod(Vector3(MAST_OUT_M, 5.80, 0), Vector3(MAST_OUT_M, 5.52, 0), 0.010, MAST_GREY, 4)
-	kit.rod(Vector3(0, 5.15, 0), Vector3(-0.9, 5.36, 0), 0.028, MAST_GREY)
-	kit.box(Vector3(-1.05, 5.34, 0), Vector3(0.46, 0.11, 0.20), MAST_GREY)
-	kit.box(Vector3(-1.05, 5.27, 0), Vector3(0.34, 0.035, 0.15), BULB)
+	Kit.mast(kit, "tube", Kit.TOP_M, fine)
+	Kit.bracket(kit, "tube", Kit.TOP_M, PackedFloat64Array([MAST_OUT_M]), Kit.WIRE_M, fine)
+	Kit.lamp(kit, "tube", Kit.TOP_M, -1.0, fine)
 	return kit.build(material)
 
 
@@ -423,7 +531,7 @@ func _commit(surfaces: Surfaces) -> void:
 		_world.add_child(strip)
 		_groups.get_or_add(key[0], []).append(strip)
 	_kits.clear()
-	var meshes := {"mast": _mast_mesh(furniture), "shelter": StopView.shelter_mesh(furniture), "shelter_glass": StopView.glass_mesh(glass), "stop_mast": StopView.mast_mesh(furniture), "board": StopView.board_mesh(furniture), "pool": pool}
+	var meshes := {"mast": _mast_mesh(furniture, true), "mast_far": _mast_mesh(furniture, false), "clip": _clip_mesh(furniture), "shelter": StopView.shelter_mesh(furniture), "shelter_glass": StopView.glass_mesh(glass), "stop_mast": StopView.mast_mesh(furniture), "board": StopView.board_mesh(furniture), "pool": pool}
 	for key: Array in _instances:
 		var kind: String = key[0]
 		var cell: Vector2i = key[1]
@@ -440,18 +548,41 @@ func _commit(surfaces: Surfaces) -> void:
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = multi
 		node.position = centre
-		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if kind in ["mast", "shelter", "stop_mast", "board"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if kind in ["mast", "mast_far", "shelter", "stop_mast", "board"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_world.add_child(node)
 		_groups.get_or_add(kind, []).append(node)
 	_instances.clear()
+	for item in _own:
+		for part: String in ["near", "far"]:
+			var node := MeshInstance3D.new()
+			node.mesh = item[part].build(furniture)
+			node.transform = item.at
+			_world.add_child(node)
+			_groups.get_or_add("own_" + part, []).append(node)
+		if item.number != null:
+			for turn: float in [0.0, PI]:      # lesbar aus beiden Fahrtrichtungen
+				var plate := Label3D.new()
+				plate.text = item.number
+				plate.font_size = 40
+				plate.pixel_size = 0.0022
+				plate.modulate = Color(0.05, 0.05, 0.05)
+				plate.outline_modulate = Color(0.90, 0.90, 0.88)
+				plate.outline_size = 14
+				plate.transform = item.at * Transform3D(Basis(Vector3.UP, turn), Vector3(0, 1.75, 0)) * Transform3D(Basis.IDENTITY, Vector3(0, 0, item.face + 0.004))
+				plate.visibility_range_end = 30.0
+				_world.add_child(plate)
+	_own.clear()
 
 
 ## Sichtweiten je Grafikstufe. Die flachen Schienenstreifen der Kacheln bleiben dahinter stehen.
 func set_quality(level: int) -> void:
-	var ranges := {"rail": [0.0, 200.0, 320.0, 500.0], "bed": [0.0, 200.0, 320.0, 500.0], "mast": [220.0, 350.0, 500.0, 800.0],
-		"kerb": [0.0, 160.0, 250.0, 400.0], "stop_mast": [160.0, 250.0, 400.0, 600.0], "board": [160.0, 250.0, 400.0, 600.0], "guide": [60.0, 110.0, 180.0, 260.0], "shelter": [220.0, 320.0, 450.0, 700.0], "shelter_glass": [120.0, 200.0, 300.0, 500.0], "pool": [120.0, 220.0, 320.0, 500.0]}
+	var ranges := {"rail": [0.0, 200.0, 320.0, 500.0], "bed": [0.0, 200.0, 320.0, 500.0], "clip": [0.0, 0.0, 100.0, 130.0], "mast": [0.0, 100.0, 150.0, 220.0],
+		"mast_far": [220.0, 350.0, 500.0, 800.0], "own_near": [30.0, 50.0, 90.0, 140.0], "own_far": [220.0, 350.0, 500.0, 800.0], "kerb": [0.0, 160.0, 250.0, 400.0], "stop_mast": [160.0, 250.0, 400.0, 600.0], "board": [160.0, 250.0, 400.0, 600.0], "guide": [60.0, 110.0, 180.0, 260.0], "shelter": [220.0, 320.0, 450.0, 700.0], "shelter_glass": [120.0, 200.0, 300.0, 500.0], "pool": [120.0, 220.0, 320.0, 500.0]}
 	for kind: String in _groups:
 		var reach: float = ranges[kind][level]
 		for node: GeometryInstance3D in _groups[kind]:
 			node.visible = reach > 0.0
 			node.visibility_range_end = reach
+			# Die sparsame Fassung beginnt, wo die genaue aufhört.
+			if NEAR_OF.has(kind):
+				node.visibility_range_begin = ranges[NEAR_OF[kind]][level]

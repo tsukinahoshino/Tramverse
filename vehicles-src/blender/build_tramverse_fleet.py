@@ -163,6 +163,17 @@ class Netz:
         return self.drehen([(0, 0), (radius, 0), (radius2 or radius, l), (0, l)],
                            mat, p1, p2 - p1, segmente)
 
+    def rohr(self, punkte, radius, mat, segmente=8):
+        """Gebogenes Rohr entlang eines Linienzugs ohne Verdrehung."""
+        punkte, ringe, u = [Vector(p) for p in punkte], [], None
+        for i, p in enumerate(punkte):
+            t = (punkte[min(i + 1, len(punkte) - 1)] - punkte[max(i - 1, 0)]).normalized()
+            u = (u - t * u.dot(t)).normalized() if u else t.orthogonal().normalized()
+            v = t.cross(u)
+            ringe.append([p + (u * math.cos(w) + v * math.sin(w)) * radius for w in
+                          (2 * math.pi * k / segmente for k in range(segmente))])
+        return self.loft(ringe, mat)
+
     def fenster(self, flaechen, rand=0.03, radius=0.07, tiefe=0.012, rahmen=None, mat='glas'):
         """
         Setzt in ein ebenes Feld ein abgerundetes Fenster mit Gummidichtung.
@@ -1086,34 +1097,87 @@ def baue_stromabnehmer(fz, y, z_dach, wagen, gehoben):
     knie = fuss + e * a + Vector((0, e.z, -e.y)) * math.sqrt(hoehe2)
 
     basis, unterarm, oberarm, wippe = Netz(), Netz(), Netz(), Netz()
-    for x in (-0.40, 0.40):
-        basis.quader((x, y, z_dach + 0.16), (0.06, 1.10, 0.05), 'fahrwerk')
-        for dy in (-0.46, 0.46):                       # Isolatoren
-            basis.stab((x, y + dy, z_dach - 0.05), (x, y + dy, z_dach + 0.14), 0.045, 'dach',
-                       segmente=10)
-    for dy in (-0.48, -0.25, 0.48):
-        basis.quader((0, y + dy, z_dach + 0.16), (0.86, 0.07, 0.045), 'fahrwerk')
-    for x in (-0.13, 0.13):
-        basis.quader((x, fuss.y, z_dach + 0.22), (0.03, 0.12, 0.14), 'fahrwerk')
-    basis.stab((0.22, y + 0.45, z_dach + 0.22), (0.22, y - 0.10, z_dach + 0.22), 0.045, 'metall')
-    quer = Vector((1, 0, 0))
-    unterarm.stab(fuss - quer * 0.15, fuss + quer * 0.15, 0.032, 'metall')
-    unterarm.stab(fuss, knie, 0.050, 'fahrwerk', radius2=0.036, segmente=12)
-    unterarm.stab(knie - quer * 0.09, knie + quer * 0.09, 0.034, 'metall')
+    quer, hoch = Vector((1, 0, 0)), Vector((0, 0, 1))
+    rahmen_z = z_dach + 0.165
+    # Grundrahmen aus schmalen Rohren auf vier Rippenisolatoren
+    ecken = [Vector((sx * 0.37, y + dy, rahmen_z)) for sx, dy in ((-1, -0.50), (1, -0.50), (1, 0.50), (-1, 0.50))]
+    for p1, p2 in zip(ecken, ecken[1:] + ecken[:1]):
+        basis.stab(p1, p2, 0.017, 'metall')
+    for e4 in ecken:
+        rippen = [(0.030, 0.0), (0.030, 0.045)]
+        for i in range(3):
+            rippen += [(0.026, 0.050 + i * 0.028), (0.046, 0.060 + i * 0.028), (0.026, 0.070 + i * 0.028)]
+        basis.drehen([(0, -0.05), (0.036, -0.05)] + rippen + [(0.020, 0.150), (0, 0.150)], 'dach',
+                     (e4.x, e4.y, z_dach), hoch, 10)
+    lager = [fuss + quer * s * 0.17 for s in (-1, 1)]
+    basis.stab((-0.37, fuss.y, rahmen_z), (0.37, fuss.y, rahmen_z), 0.017, 'metall')
+    for l in lager:                                    # Lagerböcke der Hauptwelle
+        basis.prisma([(fuss.y - 0.070, rahmen_z), (fuss.y + 0.070, rahmen_z), (fuss.y + 0.024, fuss.z + 0.026),
+                      (fuss.y - 0.024, fuss.z + 0.026)], l.x - 0.007, l.x + 0.007, 'x', 'fahrwerk')
+    basis.stab((-0.37, y + 0.30, rahmen_z), (0.37, y + 0.30, rahmen_z), 0.013, 'metall')
+    # Senkantrieb mit Hubstange, daneben die Hubfeder
+    basis.stab((0.10, y + 0.34, rahmen_z + 0.045), (0.10, y + 0.02, rahmen_z + 0.045), 0.030, 'fahrwerk', segmente=12)
+    basis.stab((0.10, y + 0.02, rahmen_z + 0.045), (0.10, fuss.y + 0.03, fuss.z - 0.045), 0.009, 'metall')
+    feder = [(0, 0.0), (0.014, 0.0)]
+    for i in range(9):
+        feder += [(0.016, 0.006 + i * 0.036), (0.027, 0.020 + i * 0.036), (0.016, 0.034 + i * 0.036)]
+    basis.drehen(feder + [(0.014, 0.34), (0, 0.34)], 'metall', (-0.10, y - 0.04, rahmen_z + 0.045), (0, 1, 0), 10)
+    for x in (-0.20, 0.20):                            # Auflager der abgesenkten Arme
+        basis.stab((x, y + 0.50, rahmen_z), (x, y + 0.50, rahmen_z + 0.050), 0.010, 'gummi')
+    basis.rohr([Vector((-0.37, y + 0.44, rahmen_z)), Vector((-0.43, y + 0.46, rahmen_z - 0.02)),
+                Vector((-0.45, y + 0.47, z_dach + 0.02)), Vector((-0.45, y + 0.47, z_dach - 0.05))], 0.009, 'gummi', 6)
+
+    # Unterarm: ein schlankes, zum Knie verjüngtes Rohr, darunter die dünne Kuppelstange
+    r1 = (knie - fuss).normalized()
+    n1 = Vector((0, r1.z, -r1.y))                      # senkrecht zum Arm, vom Kopf weg
+    unterarm.stab(lager[0], lager[1], 0.019, 'metall', segmente=12)
+    unterarm.stab(fuss, knie, 0.032, 'metall', radius2=0.022, segmente=12)
+    for s in (-1, 1):                                  # Knotenbleche am Fuß
+        unterarm.stab(fuss + quer * s * 0.13, fuss + r1 * 0.24, 0.011, 'metall')
+    stange = [fuss + n1 * 0.075 + quer * 0.055, knie + n1 * 0.055 - r1 * 0.02 + quer * 0.055]
+    unterarm.stab(*stange, 0.0085, 'fahrwerk')
+    for q in stange:
+        unterarm.stab(q - quer * 0.016, q + quer * 0.016, 0.016, 'fahrwerk')
+    unterarm.stab(knie - quer * 0.085, knie + quer * 0.085, 0.013, 'metall')
+    for s in (-1, 1):                                  # Gabel am Knie
+        unterarm.stab(knie + quer * s * 0.040 - quer * 0.004, knie + quer * s * 0.040 + quer * 0.004, 0.034, 'fahrwerk', segmente=12)
+
+    # Oberarm: zwei dünne Rohre, die sich zur Wippe öffnen, mit Querstreben und Führungsstange
+    r2 = (kopf - knie).normalized()
+    n2 = Vector((0, r2.z, -r2.y))
+    holm = lambda s, f: knie.lerp(kopf, f) + quer * s * (0.065 + 0.215 * f)
     for s in (-1, 1):
-        oberarm.stab(knie + quer * s * 0.06, kopf + quer * s * 0.30, 0.026, 'metall',
-                     radius2=0.020)
-    m = knie.lerp(kopf, 0.55)
-    oberarm.stab(m - quer * 0.19, m + quer * 0.19, 0.015, 'metall')
-    wippe.stab(kopf - quer * 0.36, kopf + quer * 0.36, 0.022, 'fahrwerk')
-    for dy in (-0.17, 0.17):
-        p = kopf + Vector((0, dy, 0.080))
-        wippe.quader(p, (1.04, 0.05, 0.04), 'fahrwerk')
-        for s in (-1, 1):                              # Auflaufhörner
-            wippe.stab(p + quer * s * 0.51, p + Vector((s * 0.68, 0, -0.03)), 0.015, 'metall')
-            wippe.stab(p + Vector((s * 0.68, 0, -0.03)), p + Vector((s * 0.78, 0, -0.15)), 0.015,
-                       'metall')
-            wippe.stab(kopf + quer * s * 0.30, p + quer * s * 0.30, 0.014, 'fahrwerk')
+        oberarm.stab(holm(s, 0), holm(s, 1), 0.0150, 'metall', radius2=0.0115)
+        oberarm.stab(holm(s, 0) - quer * 0.014, holm(s, 0) + quer * 0.014, 0.026, 'fahrwerk', segmente=12)
+    for f in (0.30, 0.66):
+        oberarm.stab(holm(-1, f), holm(1, f), 0.0075, 'metall', segmente=6)
+    oberarm.stab(holm(-1, 0.30), holm(1, 0.66), 0.0055, 'metall', segmente=6)
+    oberarm.stab(holm(1, 0.30), holm(-1, 0.66), 0.0055, 'metall', segmente=6)
+    oberarm.stab(knie + n2 * 0.045, kopf + n2 * 0.040, 0.0060, 'fahrwerk', segmente=6)
+    litze = [knie + quer * 0.10 + r2 * (0.10 * math.cos(w)) - r1 * (0.10 * math.sin(w)) + n2 * 0.02 for w in
+             (math.pi / 2 * i / 6 for i in range(7))]
+    oberarm.rohr(litze, 0.0055, 'gummi', 5)            # Strombrücke am Knie
+
+    # Wippe: zwei schmale Schleifleisten in Alu-Trägern, gefedert, mit rund gebogenen Hörnern
+    wippe.stab(kopf - quer * 0.30, kopf + quer * 0.30, 0.0125, 'metall')
+    for s in (-1, 1):
+        mitte = kopf + quer * s * 0.30
+        wippe.stab(mitte + Vector((0, -0.165, 0.028)), mitte + Vector((0, 0.165, 0.028)), 0.0090, 'metall')
+        wippe.stab(mitte, mitte + hoch * 0.030, 0.014, 'fahrwerk')
+        for dy in (-0.165, 0.165):                     # Federtöpfe
+            wippe.stab(mitte + Vector((0, dy, 0.024)), mitte + Vector((0, dy, 0.066)), 0.0135, 'fahrwerk')
+    for dy in (-0.165, 0.165):
+        p = kopf + Vector((0, dy, 0))
+        wippe.quader(p + hoch * 0.070, (1.08, 0.030, 0.012), 'metall')
+        wippe.prisma([(p.y - 0.0165, p.z + 0.076), (p.y + 0.0165, p.z + 0.076), (p.y + 0.0125, p.z + 0.100),
+                      (p.y - 0.0125, p.z + 0.100)], -0.50, 0.50, 'x', 'gummi')
+        for s in (-1, 1):
+            wippe.rohr([p + Vector((s * (0.50 + 0.28 * math.sin(w)), 0, 0.083 - 0.20 * (1 - math.cos(w)))) for w in
+                        (math.pi / 2 * i / 8 for i in range(9))], 0.0095, 'metall', 7)
+    for s in (-1, 1):                                  # Querverbindung der Hörner
+        w = math.radians(50)
+        p = kopf + Vector((s * (0.50 + 0.28 * math.sin(w)), 0, 0.083 - 0.20 * (1 - math.cos(w))))
+        wippe.stab(p - Vector((0, 0.165, 0)), p + Vector((0, 0.165, 0)), 0.0065, 'metall', segmente=6)
     endung = fz.einmalig("Pantograph").replace("Pantograph", "")
     eltern = wagen
     for teil, netz, ort in (("Base", basis, Vector((0, y, z_dach))), ("LowerArm", unterarm, fuss),

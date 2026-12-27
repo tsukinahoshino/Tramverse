@@ -158,6 +158,10 @@ MUTATIONS = [
     ("T8", E, "Halteplatz", lambda d: d["track"]["platforms"][0]["stop_point"].update(at_m=60)),
     ("T9", W, "eng", lambda d: seg(d, "sg-loop-west")["alignment"][0].update(radius_m=10)),
     ("T9", W, "steil", lambda d: seg(d, "sg-e-1")["gradient"][2].update(end_permille=120)),
+    ("T10", E, "ms-a: liegt außerhalb", lambda d: d["track"]["masts"][0]["tracks"][0].update(at_m=999)),
+    ("T10", E, "ohne Gegenstück", lambda d: d["track"]["masts"][2].update(partner_id=None)),
+    ("T10", E, "ohne Gegenstück", lambda d: d["track"]["masts"][1].update(support="bracket")),
+    ("S3", E, "erfundenen Gelände", lambda d: d["track"]["masts"][0].update(position_claim="original")),
     ("S1", E, "steht nicht im Katalog", lambda d: sig(d, "sl-w-ein")["heads"][0].update(aspects=["F 0", "F 9"])),
     ("S1", E, "ohne festen Standort", lambda d: sig(d, "sl-sh7-ost")["heads"][0].update(aspects=["Sh 5"], initial="Sh 5")),
     ("S1", E, "nur neben Lichtsignalen", lambda d: sig(d, "sl-sh7-ost")["heads"][0]["aspects"].append("dunkel")),
@@ -283,7 +287,7 @@ class Contracts(unittest.TestCase):
 
     def test_every_rule_has_a_counterexample(self):
         text = "".join((ROOT / "tools" / "tramverse" / f"{n}.py").read_text(encoding="utf-8") for n in ("rules", "contracts"))
-        used = set(re.findall(r'"([XEPTSFVCGR][0-9])"', text))
+        used = set(re.findall(r'"([XEPTSFVCGR][0-9]+)"', text))
         self.assertEqual(used, {row[0] for row in MUTATIONS})
 
     def test_sqlite_loses_nothing_and_is_reproducible(self):

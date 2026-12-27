@@ -40,7 +40,8 @@
    "type": "osm",
    "files": [
     "osm/netz.osm.json",
-    "osm/gleise.osm.json"
+    "osm/gleise.osm.json",
+    "osm/masten.geojson"
    ],
    "preset": "osm",
    "retrieved_on": "2026-12-26"

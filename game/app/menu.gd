@@ -12,11 +12,11 @@ signal view_pressed
 ## Andere Stadt laden, danach then zeigen (leer: Startseite).
 signal city_pressed(package_id: String, then: Callable)
 
+const SettingsPage := preload("res://app/settings_page.gd")
 const PackagePage := preload("res://app/package_page.gd")
 
 const WEATHER_NAMES := ["Klar", "Wolken", "Regen", "Schnee", "Nebel"]
 const PASSENGER_NAMES := ["Keine", "Normal", "Viele"]
-const QUALITY_NAMES := ["Niedrig", "Mittel", "Hoch", "Ultra"]
 const WEEKDAYS := ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]
 ## Dienste der Karriere. Uhrzeit, Richtung und Bedingungen sind Spielinhalt, keine Dienstpläne des Betriebs.
 ## at: die erste Fahrt ab dieser Sekunde, way: Fahrtrichtung in alphabetischer Folge der Ziele.
@@ -39,7 +39,7 @@ var dusk_s := 16 * 3600
 var package := {}
 var packages: TvPackageApi
 var licenses := ""
-## Angaben aus dem Paket für die Hinweise: city, lines, timetable_by, flat, assumed_buildings, signals, unconfirmed_signals, roads.
+## Angaben aus dem Paket für die Hinweise: city, lines, timetable_by, flat, assumed_buildings, signals, unconfirmed_signals, masts, roads.
 var facts := {}
 ## Arbeitswagen aller Städte: id, name, home, guest, package, designation, tasks, from.
 var works: Array = []
@@ -49,6 +49,7 @@ var scores := {}
 var _shade := ColorRect.new()
 var _center := MarginContainer.new()
 var _paused := false
+var _pause_mode := &"free"
 var _inner := false
 var _free_course := 0
 var _car := ""       # Kennung des gewählten Wagens
@@ -223,6 +224,8 @@ func _notice() -> String:
 		out += "Signale stehen nach OpenStreetMap und sind vor Ort nicht bestätigt, Zuordnung und Schaltzeiten sind angenommen."
 	elif facts.get("signals", 0) == 0:
 		out += "Signalstandorte sind nicht belegt, deshalb gibt es keine sichtbaren Signale; die Sicherung läuft unsichtbar mit."
+	if facts.get("masts", 0) > 0:
+		out += " %d Fahrleitungsmasten stehen nach OpenStreetMap, vor Ort nicht bestätigt, alle übrigen nach Regel." % facts.masts
 	if _lines() != "":
 		out += " Fahrzeiten der %s: %s. Die Umläufe sind daraus abgeleitet, die eingesetzten Fahrzeuge nicht belegt." % [_lines(), facts.timetable_by]
 	return out
@@ -715,36 +718,19 @@ func show_packages() -> void:
 
 # --- Pause, Abschluss, Einstellungen --------------------------------------------------------------------------------------
 
-func _display() -> Array:
-	var size := HSlider.new()
-	size.min_value = 0.7
-	size.max_value = 1.4
-	size.step = 0.05
-	size.value = settings.control_scale
-	size.custom_minimum_size = Vector2(0, 44)
-	size.value_changed.connect(func(value: float) -> void: _change(func() -> void: settings.control_scale = value))
-	return [
-		_heading("Größe der Bedienflächen"), size,
-		_heading("Fahrhebel"),
-		TvLook.choice(["Links", "Rechts"], 0 if settings.lever_left else 1, func(i: int) -> void: _change(func() -> void: settings.lever_left = i == 0)),
-		_heading("Grafik"),
-		TvLook.choice(QUALITY_NAMES, settings.quality, func(i: int) -> void: _change(func() -> void: settings.quality = i), 2),
-		_heading("Ton"),
-		TvLook.choice(["Aus", "An"], int(settings.sound), func(i: int) -> void: _change(func() -> void: settings.sound = i == 1)),
-	]
-
-
 func show_pause(mode := &"free") -> void:
 	_paused = true
+	_pause_mode = mode
 	_shade.color.a = 0.62
 	var left: Array = [TvLook.button("Weiter", func() -> void: resume_pressed.emit(), true)]
 	if mode != &"explore":
 		left.append(TvLook.button("Kamera wechseln", func() -> void: view_pressed.emit()))
 	left.append_array([TvLook.button("Neu beginnen", func() -> void: restart_pressed.emit()), TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()),
-		TvLook.button("Hinweise und Lizenzen", _show_info)])
+		TvLook.button("Einstellungen", _show_settings), TvLook.button("Hinweise und Lizenzen", _show_info)])
 	# Im Karrieredienst gehört das Wetter zum Dienst und lässt sich nicht ändern.
 	var middle := _conditions(false, false, mode != &"explore", mode != &"career")
-	_page("Pause", package.get("title", ""), [_column(left), _column(middle), _column(_display())])
+	var page := SettingsPage.new(settings, _change)
+	_page("Pause", package.get("title", ""), [_column(left), _column(middle), _column(page.sound() + page.picture())])
 
 
 const CODES := {&"speed": "Geschwindigkeit", &"signal": "Halt zeigendes Signal", &"route": "Fahrweg ohne Freigabe", &"collision": "Zusammenstoß", &"derailment": "Entgleisung",
@@ -813,13 +799,15 @@ func show_work_report(work: Dictionary, report: Dictionary, can_continue: bool) 
 
 func _back() -> void:
 	if _paused:
-		show_pause()
+		show_pause(_pause_mode)
 	else:
 		show_start()
 
 
 func _show_settings() -> void:
-	_page("Einstellungen", "", [_column(_display() + [TvLook.button("Zurück", _back, true)]), _column(realism(false))])
+	var page := SettingsPage.new(settings, _change)
+	_page("Einstellungen", "Alles gilt sofort und bleibt gespeichert.", [_column(page.picture() + [TvLook.button("Zurück", _back, true)]), _column(page.frames() + page.sound()),
+		_column(page.controls() + realism(false))])
 	_inner = true
 
 

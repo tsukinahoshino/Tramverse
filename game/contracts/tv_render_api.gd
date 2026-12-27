@@ -20,6 +20,8 @@ extends RefCounted
 @abstract func camera_point() -> Vector3
 ## 0 niedrig, 1 mittel, 2 hoch, 3 ultra.
 @abstract func set_quality(level: int) -> void
+## Ab Vertrag 1.6.0. scale: Anteil der Auflösung der 3D-Ansicht, 0,5 bis 1. brightness: Belichtung, 1 ist normal.
+@abstract func set_picture(scale: float, brightness: float) -> void
 ## Gerät eines Arbeitswagens am Fahrzeug des Spielers zeigen und hören: Aufgabe wie work.tasks im Fahrzeugprofil, leer schaltet ab.
 @abstract func set_work(task: StringName) -> void
 ## Hallenkulisse um den Wagen des Spielers. Sie ist erfunden und zeigt nur Wagen und Halle. place: cab, front, doors, running-gear, roof

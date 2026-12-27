@@ -49,6 +49,7 @@ Eingebaut sind 13 Fahrzeuge für Fahrgäste und 13 Arbeitstriebwagen (`atw-*`, s
 | Fahrzeug | Paket | Belegt | Angenommen |
 | --- | --- | --- | --- |
 | Škoda 48T | `brandenburg-havel-current` | siehe `vehicles-src/skoda-48t/provenance.json` | Formen, Farbflächen, Kennlinien |
+| Pult von 46T, 47T und 48T | alle drei | Anordnung nach einem Foto aus einem 48T: Bildschirm in der Mitte, Tastenpult mit zweitem Bildschirm rechts, Fahrhebel auf der linken Armlehne | Maße, Belegung der Tasten, Übertragung auf 46T und 47T. Gebaut in `tools/godot/forcity_cab.gd`, das Foto liegt nicht im Repository |
 | Stadler Tramlink Potsdam | `potsdam-current` | Hauptmaße, Türzahl, Raddurchmesser, Leistung und Höchstgeschwindigkeit laut Datenblatt TLViP0325d; Lage von Modulen, Türen, Fahrwerken und Stromabnehmer aus dessen Seitenansicht gemessen (etwa 2 cm genau) | Kennlinien, Fahrwiderstand, welches Fahrwerk antriebslos ist, Farbtöne, Pult |
 | Duewag MGT6D | `brandenburg-havel-current` | Bestand (100–105), Länge 28,62 m, Breite, Höhe, Leermasse, Leistung, 70 km/h, Plätze | Türen, Lage und Antrieb der Fahrwerke, Kennlinien, Pult |
 | Tatra KTNF6 | `brandenburg-havel-current` | Bestand, Umbau aus dem KT4D: rund 8 m länger, etwa 10 t schwerer, Motoren 50 bis 54 kW | Länge 26 m und Leermasse daraus, Höhe, Tempo, Plätze, Pedale |

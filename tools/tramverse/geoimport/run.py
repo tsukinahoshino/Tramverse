@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from .. import contracts
-from . import bridges as bridges_mod, buildings as buildings_mod, corridor, grades, operation, osm, roads as roads_mod, scene, signals as signals_mod, timetable as timetable_mod
+from . import bridges as bridges_mod, buildings as buildings_mod, corridor, grades, masts as masts_mod, operation, osm, roads as roads_mod, scene, signals as signals_mod, timetable as timetable_mod
 from .common import GeoImportError, Report, expand
 from .crs import Projector
 from .dgm import Bridge, Terrain, read_tiles
@@ -150,6 +150,7 @@ def run(config_path, data_dir, out_dir):
             below.append((min(xs), min(ys), max(xs), max(ys)))
             report.note(f"Unterführung {place['name']}: Gleishöhe gerade verbunden, das Bauwerk darüber fehlt")
         grades.level(track, builder.structures, below, lambda s, m: builder.point(s, m)[:2], report)
+    track["masts"] = masts_mod.build(builder, track, projector, prov, report)
     keep = None
     if config.get("corridor_m"):
         keep = corridor.cells((builder.point(s, float(m))[:2] for s, length in builder.length.items() for m in np.linspace(0.0, length, max(2, int(length / 10) + 1))),
@@ -269,7 +270,7 @@ def _odbl(out, track, signals, document, package_id):
     if signals["placements"] or signals["controllers"]:
         _dump(folder / "signale.json", {"package_id": package_id, **signals})
     (folder / "LIZENZ.txt").write_text(
-        "Gleisgraph und Signale sind aus OpenStreetMap-Daten abgeleitet und stehen unter der Open Database License 1.0.\n"
+        "Gleisgraph, Masten und Signale sind aus OpenStreetMap-Daten abgeleitet und stehen unter der Open Database License 1.0.\n"
         "© OpenStreetMap-Mitwirkende, https://www.openstreetmap.org/copyright\n"
         "https://opendatacommons.org/licenses/odbl/1-0/\n"
         "Höhen stammen zusätzlich aus den im Paket genannten Geländedaten:\n"

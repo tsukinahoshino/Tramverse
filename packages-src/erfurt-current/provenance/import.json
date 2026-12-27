@@ -1,6 +1,6 @@
 {
  "format": "tramverse.provenance",
- "format_version": "1.5.0",
+ "format_version": "1.6.0",
  "package_id": "erfurt-current",
  "licenses": [
   {
@@ -3377,6 +3377,17 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Geschwindigkeit angenommen, kein Nachweis."
+  },
+  {
+   "id": "mt-tempo-tafel",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Tempo nach einer Geschwindigkeitstafel aus OSM. Reichweite bis zur nächsten Tafel, höchstens 100 m, angenommen."
   },
   {
    "id": "mt-umlaeufe",

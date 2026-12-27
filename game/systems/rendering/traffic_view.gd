@@ -2,6 +2,7 @@ extends RefCounted
 ## Straßenfahrzeuge und Fußgänger aus dem Snapshot und die Wartenden an den Bahnsteigen. Die Figuren sind schlicht und
 ## stellen keine echten Fahrzeuge oder Personen dar.
 
+const Mirror := preload("res://systems/rendering/mirror.gd")
 const MeshTools := preload("res://systems/rendering/mesh_tools.gd")
 const Models := preload("res://systems/rendering/road_models.gd")
 const Surfaces := preload("res://systems/rendering/surfaces.gd")
@@ -37,6 +38,7 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 		flash.light_color = Color(0.25, 0.42, 1.0)
 		flash.omni_range = 16.0
 		flash.visible = false
+		flash.layers = Mirror.LAMPS
 		world.add_child(flash)
 		_flashes.append(flash)
 	_standing = _multi(_person(material), world)

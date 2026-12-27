@@ -70,6 +70,8 @@ def _track(db, t, sig):
     _put(db, "feeding_section", ((f["id"], f["nominal_voltage_v"]["value"], f["nominal_voltage_v"]["meta"], f["meta"]) for f in t["feeding_sections"]))
     _put(db, "overhead", ((s["id"], i, o["from_m"], o["to_m"], o["kind"], o["feeding_section_id"], (o["contact_wire_height_m"] or {}).get("value"), (o["contact_wire_height_m"] or {}).get("meta"))
                           for s in t["segments"] for i, o in enumerate(s["overhead"])))
+    _put(db, "mast", ((m["id"], *m["position"], m["shape"], m["support"], m["height_m"]["value"], m["height_m"]["meta"], m["partner_id"], int(m["weights"]), m["lamp"], m["number"], m["position_claim"], m["meta"]) for m in t.get("masts", [])))
+    _put(db, "mast_track", ((m["id"], i, r["segment_id"], r["at_m"]) for m in t.get("masts", []) for i, r in enumerate(m["tracks"])))
     _put(db, "switch", ((w["id"], w["node_id"], w["tip"]["segment_id"], w["tip"]["end"], w["drive"], None if w["locked"] is None else int(w["locked"]), w["default_side"], w["meta"]) for w in t["switches"]))
     _put(db, "switch_branch", ((w["id"], b["side"], i, b["segment_id"], b["end"], b["max_speed_kmh"]) for w in t["switches"] for i, b in enumerate(w["branches"])))
     _put(db, "crossing", ((c["id"], c["kind"], c["protection"], c["meta"]) for c in t["crossings"]))

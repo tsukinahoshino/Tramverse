@@ -1,6 +1,6 @@
 {
  "format": "tramverse.package-manifest",
- "format_version": "1.5.0",
+ "format_version": "1.6.0",
  "package_id": "potsdam-current",
  "version": "0.1.0",
  "channel": "dev",
@@ -38,7 +38,7 @@
   }
  },
  "compatibility": {
-  "contract": "1.5.0",
+  "contract": "1.6.0",
   "app_min": "0.1.0",
   "app_max_exclusive": null,
   "godot": "4.8"
@@ -76,8 +76,8 @@
    "path": "assets.android.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 2866068,
-   "sha256": "1abc6e04e600aa216e3d2ec04b63515ee64a454f0710faaefab39364a31f0892"
+   "bytes": 3355540,
+   "sha256": "7c5fa96dff731ca2704842f4a9d4b0aad536f28b353dbdc7dbab126efaa2ff73"
   },
   {
    "path": "assets.windows.cl-367-5806.pck",
@@ -111,8 +111,8 @@
    "path": "assets.windows.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 2864404,
-   "sha256": "767b4fa4785281c93cb1593747e0cabc3404503b9a36fdbe3a8054c481bf2843"
+   "bytes": 3353876,
+   "sha256": "6fabe1e9b605de0906acdbe91bb5fddf496763bb43a3967cf89a789a9e1cf4d6"
   },
   {
    "path": "cabs/cb-atw-potsdam-303-a.json",
@@ -160,8 +160,8 @@
    "path": "network.sqlite",
    "role": "network",
    "platform": "all",
-   "bytes": 1642496,
-   "sha256": "ada2b0aef05cc7b7b9078a48dbc58290eeb4a098a3a1ef7c0a8f87441aafabda"
+   "bytes": 1654784,
+   "sha256": "219d3567026be8be3e5e26be5fa46bda4e62705bd4ebcfac9218e12b765448f1"
   },
   {
    "path": "vehicles/vh-atw-potsdam-303.json",
@@ -207,8 +207,8 @@
   }
  ],
  "sizes": {
-  "android_bytes": 31263060,
-  "windows_bytes": 30960468
+  "android_bytes": 31764820,
+  "windows_bytes": 31462228
  },
  "attribution": [
   "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet",
@@ -218,6 +218,6 @@
  "build": {
   "tool_version": "1.0.0",
   "source_commit": "b9b6e64f935a79ec61e7730ad34725552da8ee07",
-  "built_at": "2026-12-26T22:59:41Z"
+  "built_at": "2026-12-27T01:15:31Z"
  }
 }

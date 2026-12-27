@@ -1,6 +1,6 @@
 {
  "format": "tramverse.track-graph",
- "format_version": "1.5.0",
+ "format_version": "1.6.0",
  "package_id": "testfeld-synthetic",
  "gauge_mm": {
   "value": 1000,
@@ -1216,6 +1216,124 @@
     "value": 600,
     "meta": "mt-testfeld"
    },
+   "meta": "mt-testfeld"
+  }
+ ],
+ "masts": [
+  {
+   "id": "ms-a",
+   "position": [
+    280,
+    124.3,
+    0.0
+   ],
+   "shape": "tube",
+   "support": "bracket",
+   "height_m": {
+    "value": 7.6,
+    "meta": "mt-testfeld"
+   },
+   "tracks": [
+    {
+     "segment_id": "sg-s-1",
+     "at_m": 80
+    },
+    {
+     "segment_id": "sg-n-2",
+     "at_m": 20
+    }
+   ],
+   "partner_id": null,
+   "weights": false,
+   "lamp": "away",
+   "number": "12",
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "ms-b",
+   "position": [
+    310,
+    124.3,
+    0.0
+   ],
+   "shape": "polygon",
+   "support": "cross_span",
+   "height_m": {
+    "value": 7.6,
+    "meta": "mt-testfeld"
+   },
+   "tracks": [
+    {
+     "segment_id": "sg-s-1",
+     "at_m": 110
+    },
+    {
+     "segment_id": "sg-n-1",
+     "at_m": 290
+    }
+   ],
+   "partner_id": "ms-c",
+   "weights": false,
+   "lamp": "none",
+   "number": null,
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "ms-c",
+   "position": [
+    310,
+    132.7,
+    0.0
+   ],
+   "shape": "polygon",
+   "support": "cross_span",
+   "height_m": {
+    "value": 7.6,
+    "meta": "mt-testfeld"
+   },
+   "tracks": [
+    {
+     "segment_id": "sg-n-1",
+     "at_m": 290
+    },
+    {
+     "segment_id": "sg-s-1",
+     "at_m": 110
+    }
+   ],
+   "partner_id": "ms-b",
+   "weights": false,
+   "lamp": "track",
+   "number": null,
+   "position_claim": "fictional",
+   "meta": "mt-testfeld"
+  },
+  {
+   "id": "ms-d",
+   "position": [
+    370,
+    124.3,
+    0.0
+   ],
+   "shape": "spun_concrete",
+   "support": "unknown",
+   "height_m": {
+    "value": 7.6,
+    "meta": "mt-testfeld"
+   },
+   "tracks": [
+    {
+     "segment_id": "sg-s-1",
+     "at_m": 170
+    }
+   ],
+   "partner_id": null,
+   "weights": true,
+   "lamp": "none",
+   "number": null,
+   "position_claim": "fictional",
    "meta": "mt-testfeld"
   }
  ]

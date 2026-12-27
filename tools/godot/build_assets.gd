@@ -400,7 +400,7 @@ func _vehicle(vehicle: Dictionary, cabs: Dictionary) -> void:
 		_scene(scene, vehicle.visual.scene)
 	for entry: Dictionary in vehicle.cabs:
 		var cab: Dictionary = cabs[entry.cab_id]
-		_scene(PlaceholderCab.new().build(cab, _material, _attach), cab.scene)
+		_scene((ForcityCab if cab.get("desk", "standard") == "forcity_plus" else PlaceholderCab).new().build(cab, _material, _attach), cab.scene)
 
 
 func _attach(root: Node, path: String, node: Node) -> void:

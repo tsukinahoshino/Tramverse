@@ -129,20 +129,36 @@ Nach jedem Lauf `review/vorschau.png` und `review/import-report.md` ansehen.
 |---|---|
 | Fahrsignal (`f0`, `f1` …) | Lichtsignal mit Steuerung für alle Übergänge mit Ampel bis zum nächsten Halt oder Signal, höchstens 90 m voraus; Übergänge derselben Straße am Gegengleis kommen dazu |
 | Weichensignal (`w12` …) | Lichtsignal mit Steuerung für die nächste spitz befahrene Weiche |
-| `st7` | Tafel „Streckentrenner“ über dem Gleis |
+| `st7`, `st2` | Tafeln „Streckentrenner“ und „Weichenkontakt“ |
+| `g1a`, `g2a`, `g3`, `g4` | Geschwindigkeitstafeln. Hinter `g2a` und `g4` sinkt das Tempo auf den Wert der Tafel, bis zur nächsten Tafel, höchstens 100 m weit |
+| `sh7`, `bü2` | Haltetafel und Überwachungssignal |
 | Übergang mit Ampel, aber ohne Signal davor | Steuerung ohne Mast, die Anzeige nennt sie „Simulationshilfe“ |
 | Fahrsignal ohne erkennbaren Übergang | Signal ohne Aufgabe, bleibt dunkel, steht im Bericht |
 
-Aus OSM stammen Lage, Fahrtrichtung und Begriffe. Angenommen sind Mastseite, Abstand, Höhe, Zuordnung und Schaltzeiten (Vorrang für die Bahn, Straße mindestens 5 s grün, 3 s gelb, 3 s Räumzeit). Der Begriff `w0` steht weder in der BOStrab noch im OSM-Wiki und wird weggelassen.
+Aus OSM stammen Lage, Fahrtrichtung und Begriffe. Nennt OSM die Seite (`position`), gilt sie; steht dort ein anderes Gleis im Weg, hängt die Tafel über dem Gleis. Angenommen sind sonst Mastseite, Abstand, Höhe, Zuordnung und Schaltzeiten (Vorrang für die Bahn, Straße mindestens 5 s grün, 3 s gelb, 3 s Räumzeit). Der Begriff `w0` steht weder in der BOStrab noch im OSM-Wiki und wird weggelassen.
 
-| | Potsdam | Brandenburg |
-|---|---|---|
-| Fahrsignale | 16, davon 4 ohne erkennbare Aufgabe | – |
-| Weichensignale | 4 | – |
-| Tafeln St 7 | 16 | – |
-| Gesteuerte Übergänge | 43 | 9 |
+| | Potsdam | Cottbus | Erfurt | Brandenburg |
+|---|---|---|---|---|
+| Fahrsignale | 16 | 11 | 1 | – |
+| Weichensignale | 4 | 16 | 1 | – |
+| Tafeln für Tempo | – | 18 | 6 | – |
+| Tafeln der Fahrleitung | 16 | 25 | 1 | – |
+| Gesteuerte Übergänge | 47 | 13 | 6 | 9 |
 
-Für Brandenburg und Frankfurt (Oder) kennt OSM kein Straßenbahnsignal, für Erfurt zwei, für Cottbus 45 (Stand 26.12.2026). Eingleisige Abschnitte und Weichen sichert dort die Simulation wie bisher.
+Für Brandenburg und Frankfurt (Oder) kennt OSM kein Straßenbahnsignal (Stand 26.12.2026). Eingleisige Abschnitte und Weichen sichert dort die Simulation wie bisher. Signale der Gruppen Abfahrt, Bahnübergang und Schalten, deren Bild im Katalog fehlt, übergeht der Import mit einer Notiz im Bericht.
+
+## Fahrleitungsmasten
+
+`masts.py` liest `power=catenary_mast`. `tools/osm_masten.py` legt die Punkte einer Stadt aus einem OSM-Auszug als `osm/masten.geojson` ab, die Konfiguration nennt sie als zweite OSM-Datei. Erfurt hat keine.
+
+| Aus OSM | Wird zu |
+|---|---|
+| Lage | Standort, `unconfirmed`. Punkte näher als 1,65 m an einer Gleisachse rücken nach außen |
+| `structure`, `material` | Bauform: Rohr, Vieleck, Schleuderbeton oder unbekannt |
+| `catenary_mast:supporting`, `design` | Ausleger oder Querseil. Beim Querseil sucht der Import den Partner gegenüber, höchstens 22 m entfernt |
+| `height`, `ref`, `tensioning`, `highway=street_lamp` | Höhe (sonst 7,6 m angenommen), Nummer, Gewichte, Leuchte |
+
+Ein Ausleger reicht über das zweite Gleis, wenn gegenüber kein eigener Mast steht. Masten weiter als 8 m vom Gleis bleiben weg. Wo keiner kartiert ist, stellt die App Masten nach Regel auf.
 
 ### Was ein Foto für ein belegtes Signal zeigen muss
 
@@ -205,5 +221,5 @@ Alle Nachweise stehen auf `workflow: raw`; der Kanal `stable` lehnt sie ab.
 
 ## Nicht enthalten
 
-Straßenflächen, Vegetation, Fahrdrahtmasten, Schienenprofil (Schienen und Rillen sind flache Bänder), Verdeckungsrechnung für die Sichtbarkeit.
+Straßenflächen, Vegetation, Schienenprofil (Schienen und Rillen sind flache Bänder), Verdeckungsrechnung für die Sichtbarkeit.
 Mit Geländemodell formt der Import unter jedem Gleis ein Band auf Gleishöhe, damit die Schiene im 5-m-Raster weder versinkt noch schwebt. Böschungen daneben sind dadurch leicht geglättet.

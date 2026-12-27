@@ -1,0 +1,6 @@
+{"type": "FeatureCollection", "copyright": "© OpenStreetMap-Mitwirkende, ODbL 1.0, https://www.openstreetmap.org/copyright", "timestamp": "2026-12-25T21:21:35Z", "features": [
+{"type": "Feature", "id": "node/14299575474", "properties": {"power": "catenary_mast"}, "geometry": {"type": "Point", "coordinates": [14.5555085, 52.3417033]}},
+{"type": "Feature", "id": "node/14299575475", "properties": {"power": "catenary_mast"}, "geometry": {"type": "Point", "coordinates": [14.5559119, 52.341677]}},
+{"type": "Feature", "id": "node/14299575476", "properties": {"power": "catenary_mast"}, "geometry": {"type": "Point", "coordinates": [14.5563556, 52.3416523]}},
+{"type": "Feature", "id": "node/14299575485", "properties": {"power": "catenary_mast"}, "geometry": {"type": "Point", "coordinates": [14.5551189, 52.3417209]}}
+]}

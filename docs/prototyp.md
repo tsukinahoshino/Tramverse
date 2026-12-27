@@ -1,6 +1,6 @@
 # Prototyp: Brandenburg an der Havel, Potsdam, Frankfurt (Oder), Cottbus, Erfurt
 
-Stand 27. Dezember 2026, App 0.1.0-rc3, Vertrag 1.5.0. In Brandenburg fahren die Linien 1 und 6 auf ganzer Länge, dazu der Ring um den Hauptbahnhof. Potsdam, Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
+Stand 27. Dezember 2026, App 0.1.0-rc4, Vertrag 1.6.0. In Brandenburg fahren die Linien 1 und 6 auf ganzer Länge, dazu der Ring um den Hauptbahnhof. Potsdam, Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
@@ -49,7 +49,25 @@ Jeder Fahrplan gilt nur an den Tagen, die das Paket nennt, in Brandenburg montag
 | Vorschläge auf der Tafel links, etwa Leitstelle rufen oder Tür sperren | antippen | 1, 2, 3 … |
 | Kamera, Pause | oben rechts | C, Esc |
 
-Bei Dämmerung, Nacht, Regen, Schnee oder Nebel ist das Fahrlicht beim Übernehmen schon an, außer in der Abfahrtkontrolle. Unter Pause lassen sich Wetter (außer in der Karriere), Weichenautomatik, Größe der Bedienflächen, Hebelseite, Grafik und Ton ändern.
+Bei Dämmerung, Nacht, Regen, Schnee oder Nebel ist das Fahrlicht beim Übernehmen schon an, außer in der Abfahrtkontrolle. Unter Pause lassen sich Wetter (außer in der Karriere), Weichenautomatik, Grafik, Helligkeit und Lautstärke ändern, alles Weitere unter Einstellungen.
+
+## Einstellungen
+
+Erreichbar von der Startseite und aus der Pause. Jede Änderung gilt sofort und bleibt gespeichert.
+
+| Einstellung | Bereich | Vorgabe |
+| --- | --- | --- |
+| Grafik | Niedrig, Mittel, Hoch, Ultra | Hoch am PC, Mittel auf Android |
+| Auflösung der 3D-Ansicht, Helligkeit | 50 bis 100 %, 50 bis 200 % | 100 % |
+| Anzeige (nur PC) | Fenster, Vollbild | Fenster |
+| Höchste Bildrate | jeder Wert von 24 bis 360 oder ohne Grenze | 60 am PC, 30 auf Android |
+| VSync (nur PC) | Aus, An. An begrenzt auf die Bildrate des Monitors | An |
+| Bildrate anzeigen | Aus, An | Aus |
+| Lautstärke | 0 bis 100 % | 100 % |
+| Bedienflächen, Tempo beim Umsehen, Hebelseite | 70 bis 140 %, 30 bis 250 %, links oder rechts | 100 %, 100 %, rechts |
+| Totmann, Einzeltüren, Störungen | siehe „Schichtdienst“ | aus |
+
+Die Fahrphysik rechnet unabhängig von der Bildrate immer 60-mal je Sekunde.
 
 ![Fahrerstand bei Regen mit Wischer und Tropfen auf der Scheibe](img/prototyp-fahrerstand.jpg)
 
@@ -66,7 +84,10 @@ Bei Dämmerung, Nacht, Regen, Schnee oder Nebel ist das Fahrlicht beim Übernehm
 
 Der Mobile-Renderer, den Android nimmt, kann weder SSAO noch SSIL. Asphalt, Kopfsteinpflaster, Beton, Schotter, Rasen, Putz, Rinde und Laub stammen aus Fotos von [ambientCG](https://ambientcg.com) (CC0) und werden mit `tools/godot/photo_textures.py` umgerechnet. Gehweg, Klinker und Platte rechnet `tools/godot/make_textures.py`. Keins der Fotos zeigt Brandenburg oder Potsdam, dafür gibt es nur das Luftbild.
 
-- **Gleis:** Schienen mit Kopf, Steg und Fuß, Borde und Schotterbett als durchgehende Profile, Schwellen und Schotter mit Relief.
+- **Fahrleitung:** Masten als abgesetztes Rohr, Vieleck oder Schleuderbeton mit Ausleger, Isolatoren, Zugseil und Seitenhalter oder mit Querseilen, dazu Leuchten. Weiter weg steht eine einfachere Fassung.
+- **Signale:** Köpfe mit Linsenring und Schute, Tafeln in Form und Farbe nach BOStrab Anlage 4. Die Maße sind angenommen.
+- **Außenspiegel:** Im mobilen Renderer von Godot 4.8 stören Lampen, die nur eine zweite Ansicht sieht, das Hauptbild. Dort sieht der Spiegel deshalb keine Punktlampen und bekommt nachts mehr Grundlicht.
+- **Gleis:** Im Schotter offene Schienen mit Klemmen auf jeder Schwelle, sonst Rillenschienen. Schienen mit Kopf, Steg und Fuß, Borde und Schotterbett als durchgehende Profile, Schwellen und Schotter mit Relief.
 - **Boden:** Das Luftbild bekommt aus der Nähe Asphalt-, Rasen- und Ziegelstruktur nach seiner Farbe. Diese Zuordnung ist geschätzt.
 - **Grün:** Bäume und Sträucher aus Stamm und Blattkarten, die sich im Wind bewegen, Grasbüschel ab der Stufe Hoch. Art und Standort sind frei gesetzt.
 - **Licht:** Das Umgebungslicht folgt dem Himmel, Fassaden haben Verwitterung und Schatten in den Laibungen. Nachts bleibt der Fahrerraum dunkel.
@@ -152,11 +173,12 @@ Einen öffentlichen Paketserver gibt es nicht. Je Programmstart wird ein Paket e
 | Halte | Name und Lage | Bahnsteigkante und nutzbare Länge an 16 von 22 Bahnsteigen | Haltepunkt 1,5 m vor dem Ende, Höhe 20 cm, übrige Bahnsteige |
 | Geschwindigkeit | – | – | alles: 30 km/h Grundwert, Bögen nach 0,65 m/s² Seitenbeschleunigung, 15 km/h gegen die Spitze |
 | Höhen | – | – | fehlen, das Gelände ist eben |
+| Fahrleitungsmasten | – | – | 124 Masten stehen nach OSM und sind nicht bestätigt (Brandenburg 56, Cottbus 42, Potsdam 22, Frankfurt (Oder) 4). Getragenes Gleis, Querseile und fehlende Höhen (7,6 m) sind angenommen, alle übrigen Masten stehen nach Regel alle 30 m |
 | Signale | – | – | in Brandenburg keine sichtbar, die Standorte sind nicht belegt; zwei Ampelanlagen, Weichen und eingleisige Abschnitte arbeiten ohne Mast und erscheinen in der Anzeige als Simulationshilfe. In Potsdam stehen die Signale aus OSM mit dem Hinweis „laut OSM, unbestätigt“ |
 | Fahrplan | Fahrzeiten der Linien (GTFS-Datensatz des VBB, CC BY 4.0) | Kurse | Fahrzeug je Kurs, Umläufe, Fahrgastzahlen |
 | Straßenverkehr | Lage, Einbahnregeln, Tempo und Brücken der Straßen von der Bundesstraße bis zur Kreisstraße, Querungen mit dem Gleis (OpenStreetMap) | Höhe aus Geländemodell und Brückendecks | Spurlage, Vorfahrt nach Straßenart, Ampelplan der Straßenknoten, Menge und Mischung; kurze Stücke an Querungen von Straßen, die im Export fehlen |
 | 48T | Länge, Breite, Leermasse, Leistung, Sitzplätze, Höchstgeschwindigkeit (Hersteller), Gelenk- und Achsabstände (Wikipedia, ungeprüft) | Überhang, größte Masse, Achslasten | Kennlinien, Laufwiderstand, rotierende Masse, Türlage, Pult, Modell, Töne |
-| Stadt | Luftbild (DOP20) als Boden | Grundrisse aus der ALKIS-Gebäudekarte | Gebäudehöhen, Fassadenart (Putz, Klinker, Platte), Fahrdrahthöhe, Masten, Borde, Wartehäuschen, Bäume |
+| Stadt | Luftbild (DOP20) als Boden | Grundrisse aus der ALKIS-Gebäudekarte | Gebäudehöhen, Fassadenart (Putz, Klinker, Platte), Fahrdrahthöhe, Borde, Wartehäuschen, Bäume |
 
 Die App nennt die Platzhalter dauerhaft oben rechts, am Fahrzeug und unter „Hinweise und Lizenzen“. Im Paket trägt jeder Wert seinen Nachweis (`meta_id`). Die Gebäude sind **kein LoD2**: Sie sind aus dem Kartenbild nachgezeichnet und haben feste angenommene Höhen.
 
@@ -258,6 +280,17 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | Windows-Export unter Wine, ohne Grafikkarte | Dienst antreten, Halle und freie Fahrt in Potsdam laufen, kein Skriptfehler |
 | Android-Export | gebaut, Signatur gültig, auf keinem Gerät gestartet |
 
+### Fahrleitung, Tafeln, Fahrerstand und Einstellungen (rc4), 27. Dezember 2026
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Import der fünf Städte nach Vertrag 1.6.0 | Vertragsprüfung ohne Fehler, 124 kartierte Masten, 115 Signale und Tafeln |
+| Vertrag, Fahrdynamik, Fahrzeugmodelle, Import, Fahrplanwerkzeug, Paket-Manager | alle Python-Tests bestanden |
+| GUT-Tests, neu für Fahrleitung und Einstellungen | 78 von 78 bestanden |
+| `app_tests.gd` | Brandenburg 123, Potsdam 119, Frankfurt (Oder) 118, Cottbus 123, Erfurt 122 Prüfungen, kein Fehler |
+| `shift_tests.gd` | je Stadt 59 Prüfungen, kein Fehler |
+| Flackern bei offener Tür, mobiler Renderer | vorher änderten sich nachts je Bild 23.000 von 352.000 Bildpunkten, jetzt höchstens 70 von 192.000 |
+
 ### Fünf Städte (erster Stand von rc3), 26. Dezember 2026
 
 | Prüfung | Ergebnis |
@@ -325,6 +358,8 @@ GODOT=<godot> python -m pytest tests
 Bilder aufnehmen: `game/tests/app_bilder.gd`.
 
 ## Änderungen am Vertrag
+
+**1.6.0** (Fahrleitung): Der Gleisgraph kennt `masts`, dazu die Tabellen `mast` und `mast_track`: Standort, Bauform, Ausleger oder Querseil mit Partner, Höhe, getragene Gleise, Leuchte, Gewichte, Nummer und der Nachweis des Standorts wie bei Signalen (T10). Pakete nach 1.5.0 bleiben lesbar, die App stellt dort alle Masten nach Regel auf. Der Signalkatalog nennt in `glyph` jetzt auch das Bild fester Tafeln (`sign_…`), der Fahrerstand in `desk` die Form des Pults, `TvRenderApi` kennt `set_picture` für Auflösung und Helligkeit.
 
 **1.5.0** (Schichtdienst): Das Fahrzeugprofil kennt `operation` mit Art des Totmanns, Türsteuerung und möglichen Störungen, die Störungen stehen in `contracts/catalogs/faults.json` (V8). Fahrerstand: Funktionen `battery`, `cab-key`, `door-front`, `interior-light`, Anzeigen `deadman`, `battery`, `fault`. Straßen können mit `links` an Knoten zusammenhängen, dazu die Tabelle `road_link` (R4). Neue Klassen `TvFault` und `TvOperationRules`. `TvVehicleState` nennt jede Tür einzeln, Batterie, Totmann, Störungen und Schaden. `TvSimulationApi` kennt `set_rules`, `set_faults`, `act`, `cancel_trips` und `set_hazards`, `TvRenderApi` `show_hall` und `mirror`. Verkehrsteilnehmer haben im Snapshot acht statt sechs Werte. Pakete nach 1.4.0 bleiben lesbar.
 

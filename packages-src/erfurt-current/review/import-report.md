@@ -30,7 +30,8 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Straßenknoten: 19
 - Straßennetz km: 12.9
 - Straßen- und Wegstücke an Querungen (angenommen): 16
-- Signale aus OSM (Standort unbestätigt): 2
+- Geschwindigkeitstafeln mit Wirkung auf das Tempo: 6
+- Signale aus OSM (Standort unbestätigt): 9
 - Übergänge mit Ampelsteuerung: 6
 - Fahrweg Robert-Koch-Straße – Anger – Domplatz – Bergstraße m: 2522
 - Fahrweg Gorkistraße – Anger – Leipziger Platz m: 2143
@@ -76,8 +77,9 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - sg-o1438724370-o3804730041 weicht 1.75 m von der OSM-Linie ab – prüfen
 - 10 Gebäude ragen näher als 1.6 m an eine Gleisachse und fehlen im Paket – Durchfahrten und Brücken prüfen
 - 66 Gebäude ohne brauchbaren Grundriss oder ohne Höhe übersprungen
+- Signal 3992083960: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o3992083960-o1223091044. Fahrtrichtung oder Signal prüfen
 - Signal 13602978933: OSM nennt nicht Halt und Fahrt, übersprungen
-- 2 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
+- 9 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
 
 ## Hinweise
 
@@ -98,20 +100,14 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - 15 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 3.1 m. Grenze 60 Promille angenommen
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
 - ch-2571-22596: Mittelbereich vereinfacht auf Rechtecke der größten Gebäude
-- Signal 1223091054: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 2416049466: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 3077328677: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 3077328678: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 3077328679: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 3077328680: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 3992083960: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 9470880235: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 9470880236: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 12246159500: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 13602978934: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 13645762708: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 13645762709: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 13645762712: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
+- Signal 2416049466: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 3077328677: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 3077328678: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 3077328679: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 3077328680: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 9470880235: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 9470880236: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 13602978934: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
 - Signal 13645762710: Begriff ? steht nicht im Signalkatalog, weggelassen
 - Fahrsignal 13645762710: OSM nennt voraus keine Ampel. Angenommen ist, dass es cx-o2501213223 sichert
 - Signal 13645762710: Begriff w0 steht nicht im Signalkatalog, weggelassen

@@ -36,6 +36,10 @@ func set_quality(_level: int) -> void:
 	pass
 
 
+func set_picture(_scale: float, _brightness: float) -> void:
+	pass
+
+
 func set_work(_task: StringName) -> void:
 	pass
 

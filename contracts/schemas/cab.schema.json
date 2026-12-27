@@ -12,6 +12,7 @@
     "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/cabId" },
     "vehicle_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/vehicleId" },
     "scene": { "$ref": "urn:tramverse:contracts:1:common#/$defs/relativePath" },
+    "desk": { "enum": [ "standard", "forcity_plus" ], "description": "Ab 1.6.0: Form des Platzhalterpults, das tools/godot baut. Fehlt es, gilt standard. forcity_plus: Bildschirm in der Mitte, Tastenpult rechts, Fahrhebel auf der linken Armlehne." },
     "eye": {
       "type": "object", "required": [ "position_m", "yaw_limit_deg", "pitch_limit_deg" ], "additionalProperties": false,
       "properties": {

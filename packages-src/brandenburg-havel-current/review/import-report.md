@@ -21,6 +21,8 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - kleinster rekonstruierter Radius m: 14.8
 - Steilste Gleisneigung Promille: 59.7
 - Segmente mit angeglichener Höhe: 20
+- Fahrleitungsmasten aus OSM (Standort unbestätigt): 56
+- davon mit Querseil: 0
 - Kacheln mit Luftbild: 115
 - Kacheln: 115
 - Gebäude: 8135
@@ -79,6 +81,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - pf-steinstrasse-kino-2: Kante laut OSM 3.1 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-neustaedtischer-markt-3: Kante laut OSM 3.7 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - 20 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 2.3 m. Grenze 60 Promille angenommen
+- 4 Masten lagen laut OSM näher als 1.65 m an der Gleisachse und sind bis zu 0.19 m nach außen gerückt
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
 - Ampel ct-o11543687184: cx-o11543687184, cx-o12186787351, cx-o12186787352, cx-o12186787353, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
 - Ampel ct-o12556134700: cx-o12556134700, cx-o12556136401, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
@@ -250,6 +253,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - src-lod2-333-5809-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 4a36568f2942c808…
 - src-lod2-334-5808-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 12ac02435d8291f5…
 - src-lod2-334-5809-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 40bb5c4e0657a05d…
+- src-masten: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 9205311abcec8445…
 - src-netz-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 3f4e681669cc34eb…
 - src-strassen-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 1f5717b1db4efccc…
 

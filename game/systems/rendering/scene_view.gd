@@ -61,6 +61,7 @@ var _night := -1.0
 var _arrows := {}
 var _sides: Dictionary[StringName, StringName] = {}
 var _quality := 1
+var _scale := 1.0
 
 
 func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D) -> Error:
@@ -227,6 +228,7 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	var own: Tram = _trams.get(player.course_id) if player else null
 	_work.follow(own.bodies if own else [], own.profile if own else {}, player)
 	_mirror.follow(own.bodies[0] if own else null, own.profile if own else {}, player, _quality >= 1 and _cameras.view == &"cab")
+	_mirror.light(_atmosphere.environment(), _atmosphere.night)
 	_lights(player)
 	_stop_view.update(current, _cameras.camera.global_position, _atmosphere.night, _quality)
 	_atmosphere.follow(_cameras.camera, _cameras.view)
@@ -266,6 +268,7 @@ func _lights(player: TvVehicleState) -> void:
 		return
 	if _headlight == null or not is_instance_valid(_headlight) or _headlight.get_parent() != tram.bodies[0]:
 		_headlight = SpotLight3D.new()
+		_headlight.layers = Mirror.LAMPS
 		_headlight.position = Vector3(0, 1.0, -0.25)
 		_headlight.rotation_degrees.x = -5.0
 		_headlight.spot_range = 55.0
@@ -370,6 +373,7 @@ func set_cab(course_id: StringName, cab: TvCab) -> void:
 		_desk_edge = Vector3(0, desk.end.y, desk.position.z)
 	var eye: Dictionary = _city.cab(entry.cab_id).eye
 	_cab_lamp = OmniLight3D.new()
+	_cab_lamp.layers = Mirror.LAMPS
 	_cab_lamp.light_color = Color(1.0, 0.86, 0.66)
 	_cab_lamp.omni_range = 2.2
 	_cab_lamp.position = Vector3(-eye.position_m[1], eye.position_m[2] + 0.2, eye.position_m[0] - 0.4)
@@ -405,8 +409,14 @@ func set_quality(level: int) -> void:
 	if _world and _world.is_inside_tree():
 		var view := _world.get_viewport()
 		view.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X, Viewport.MSAA_4X][_quality]
-		view.scaling_3d_scale = [0.67, 0.85 if OS.has_feature("mobile") else 1.0, 1.0, 1.0][_quality]
+		view.scaling_3d_scale = [0.67, 0.85 if OS.has_feature("mobile") else 1.0, 1.0, 1.0][_quality] * _scale
 		view.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if _quality >= 3 else Viewport.SCREEN_SPACE_AA_DISABLED
+
+
+func set_picture(scale: float, brightness: float) -> void:
+	_scale = clampf(scale, 0.5, 1.0)
+	_atmosphere.brightness = brightness
+	set_quality(_quality)
 
 
 func set_work(task: StringName) -> void:

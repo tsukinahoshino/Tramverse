@@ -59,7 +59,9 @@ def read_back(path):
              "platforms": [{"id": r["id"], "stop_id": r["stop_id"], "label": r["label"], "side": r["side"], "travel": r["travel"], "usable_length_m": num(r["usable_length_m"], r["usable_length_meta"]),
                             "height_mm": num(r["height_mm"], r["height_meta"]), "stop_point": {"segment_id": r["stop_segment"], "at_m": r["stop_at_m"]}, "meta": r["meta_id"],
                             "spans": [span(s) for s in q("SELECT * FROM platform_span WHERE platform_id=? ORDER BY seq", r["id"])]} for r in q("SELECT * FROM platform")],
-             "feeding_sections": [{"id": r["id"], "nominal_voltage_v": num(r["nominal_voltage_v"], r["voltage_meta"]), "meta": r["meta_id"]} for r in q("SELECT * FROM feeding_section")]}
+             "feeding_sections": [{"id": r["id"], "nominal_voltage_v": num(r["nominal_voltage_v"], r["voltage_meta"]), "meta": r["meta_id"]} for r in q("SELECT * FROM feeding_section")],
+             "masts": [{**{k: r[k] for k in ("id", "shape", "support", "partner_id", "lamp", "number", "position_claim")}, "position": [r["east_m"], r["north_m"], r["height_m"]], "height_m": num(r["top_m"], r["top_meta"]), "weights": bool(r["weights"]), "meta": r["meta_id"],
+                        "tracks": [{"segment_id": x["segment_id"], "at_m": x["at_m"]} for x in q("SELECT * FROM mast_track WHERE mast_id=? ORDER BY seq", r["id"])]} for r in q("SELECT * FROM mast")]}
 
     def heads(sid):
         out = {}

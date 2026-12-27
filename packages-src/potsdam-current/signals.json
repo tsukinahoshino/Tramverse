@@ -1,6 +1,6 @@
 {
  "format": "tramverse.signals",
- "format_version": "1.5.0",
+ "format_version": "1.6.0",
  "package_id": "potsdam-current",
  "rulebook_id": "de-bostrab-1987",
  "placements": [

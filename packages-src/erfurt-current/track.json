@@ -1,6 +1,6 @@
 {
  "format": "tramverse.track-graph",
- "format_version": "1.5.0",
+ "format_version": "1.6.0",
  "package_id": "erfurt-current",
  "nodes": [
   {
@@ -5484,9 +5484,9 @@
      "from_m": 0,
      "to_m": 16.424355,
      "direction": "forward",
-     "limit_kmh": 30.0,
+     "limit_kmh": 15.0,
      "basis": "assumed",
-     "meta": "mt-gleis-osm"
+     "meta": "mt-tempo-tafel"
     }
    ],
    "overhead": [
@@ -5702,27 +5702,11 @@
     },
     {
      "from_m": 10.0,
-     "to_m": 11.0178,
-     "direction": "forward",
-     "limit_kmh": 20.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 11.0178,
-     "to_m": 16.0259,
-     "direction": "forward",
-     "limit_kmh": 25.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 16.0259,
      "to_m": 63.102115,
      "direction": "forward",
-     "limit_kmh": 30.0,
+     "limit_kmh": 15.0,
      "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
+     "meta": "mt-tempo-tafel"
     }
    ],
    "overhead": [
@@ -6665,22 +6649,14 @@
     },
     {
      "from_m": 10.0028,
-     "to_m": 14.004,
+     "to_m": 91.38615,
      "direction": "forward",
-     "limit_kmh": 25.0,
+     "limit_kmh": 20.0,
      "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
+     "meta": "mt-tempo-tafel"
     },
     {
-     "from_m": 14.004,
-     "to_m": 78.0221,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 78.0221,
+     "from_m": 91.38615,
      "to_m": 146.0414,
      "direction": "forward",
      "limit_kmh": 25.0,
@@ -8883,6 +8859,14 @@
    "speed": [
     {
      "from_m": 0,
+     "to_m": 36.130885,
+     "direction": "forward",
+     "limit_kmh": 15.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-tafel"
+    },
+    {
+     "from_m": 36.130885,
      "to_m": 92.069878,
      "direction": "forward",
      "limit_kmh": 30.0,
@@ -20823,6 +20807,14 @@
    "speed": [
     {
      "from_m": 0,
+     "to_m": 77.731458,
+     "direction": "forward",
+     "limit_kmh": 20.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-tafel"
+    },
+    {
+     "from_m": 77.731458,
      "to_m": 91.995213,
      "direction": "forward",
      "limit_kmh": 30.0,
@@ -24758,11 +24750,19 @@
    "speed": [
     {
      "from_m": 0,
-     "to_m": 234.052242,
+     "to_m": 211.7837,
      "direction": "forward",
      "limit_kmh": 30.0,
      "basis": "assumed",
      "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 211.7837,
+     "to_m": 234.052242,
+     "direction": "forward",
+     "limit_kmh": 20.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-tafel"
     }
    ],
    "overhead": [
@@ -34470,5 +34470,6 @@
    },
    "meta": "mt-speiseabschnitt-angenommen"
   }
- ]
+ ],
+ "masts": []
 }

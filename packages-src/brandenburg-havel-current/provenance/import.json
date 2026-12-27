@@ -1,6 +1,6 @@
 {
  "format": "tramverse.provenance",
- "format_version": "1.5.0",
+ "format_version": "1.6.0",
  "package_id": "brandenburg-havel-current",
  "licenses": [
   {
@@ -2626,6 +2626,22 @@
    "note": "Datei lod2_334-5809-ausschnitt.zip"
   },
   {
+   "id": "src-masten",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "9205311abcec84451b9b79823fd0d783d1be261c81304c3e89fd367f7c6aaefb",
+   "note": "Datei masten.geojson"
+  },
+  {
    "id": "src-netz-osm",
    "kind": "community_map",
    "title": "OpenStreetMap-Auszug",
@@ -3410,6 +3426,30 @@
    "quality": 1,
    "workflow": "raw",
    "note": "Amtliches Luftbild als Bodentextur, umgerechnet auf 0,28 m je Bildpunkt."
+  },
+  {
+   "id": "mt-mast-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Masthöhe angenommen, OSM nennt keine."
+  },
+  {
+   "id": "mt-mast-osm",
+   "source_ids": [
+    "src-masten"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Maststandort laut OpenStreetMap, vor Ort nicht geprüft. Getragenes Gleis und Querseil folgen aus der Lage. Kein Standortnachweis."
   },
   {
    "id": "mt-prueffahrweg",

@@ -32,12 +32,15 @@ var _place := Vector2.ZERO
 var _previous: TvSnapshot
 var _current: TvSnapshot
 var _fingers := {}
+var _fps := Label.new()
 
 
 func _ready() -> void:
 	set_physics_process(false)
 	set_process(false)
 	settings.load_file()
+	_show_fps()
+	_apply_display()
 	menu.settings = settings
 	menu.scores = _load_scores()
 	add_child(menu)
@@ -104,6 +107,7 @@ func _facts() -> Dictionary:
 		"timetable_by": first.call("SELECT publisher AS value FROM source WHERE kind = 'timetable' ORDER BY id LIMIT 1"),
 		"flat": first.call("SELECT max(height_m) - min(height_m) AS value FROM node") == 0.0,
 		"assumed_buildings": first.call("SELECT count(*) AS value FROM building b JOIN meta m ON m.id = b.meta_id WHERE m.evidence = 'assumed'") > 0,
+		"masts": 0 if _city.rows("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'mast'").is_empty() else first.call("SELECT count(*) AS value FROM mast"),
 		"unconfirmed_signals": first.call("SELECT count(*) AS value FROM signal WHERE position_claim = 'unconfirmed'"),
 		"roads": first.call("SELECT count(*) AS value FROM sqlite_master WHERE name = 'road_link'") > 0 and first.call("SELECT count(*) AS value FROM road_link") > 0,
 		"signals": first.call("SELECT count(*) AS value FROM signal"),
@@ -530,11 +534,46 @@ func set_view(next: StringName) -> void:
 		hud.show_view(view)
 
 
+## Bildrate, Fenster und Ton. Gilt auch auf der Startseite, ohne geladene Stadt.
+func _apply_display() -> void:
+	Engine.max_fps = settings.max_fps
+	AudioServer.set_bus_mute(0, settings.volume <= 0.0)
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(settings.volume, 0.001)))
+	_fps.visible = settings.show_fps
+	if OS.has_feature("mobile") or DisplayServer.get_name() == "headless":
+		return
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if settings.vsync else DisplayServer.VSYNC_DISABLED)
+	var mode := DisplayServer.window_get_mode()
+	var full := mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+	if full != settings.fullscreen:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if settings.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
+
+
+## Zähler oben in der Mitte, auch über dem Menü.
+func _show_fps() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 20
+	_fps.add_theme_font_size_override("font_size", 16)
+	_fps.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	_fps.add_theme_constant_override("outline_size", 5)
+	_fps.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 4)
+	_fps.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	layer.add_child(_fps)
+	add_child(layer)
+	var timer := Timer.new()
+	timer.wait_time = 0.5
+	timer.autostart = true
+	timer.process_mode = Node.PROCESS_MODE_ALWAYS
+	timer.timeout.connect(func() -> void: _fps.text = "%d FPS" % Engine.get_frames_per_second())
+	layer.add_child(timer)
+
+
 func _apply_settings() -> void:
 	systems.simulation.set_weather(session.get("weather", settings.weather))
 	systems.simulation.set_auto_switches(settings.auto_switches)
 	systems.rendering.set_quality(settings.quality)
-	AudioServer.set_bus_mute(0, not settings.sound)
+	systems.rendering.set_picture(settings.render_scale, settings.brightness)
+	_apply_display()
 	var scale_factor := settings.control_scale * TvSettings.device_scale()
 	if _cab:
 		_cab.set_layout(scale_factor, settings.lever_left)
@@ -603,7 +642,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _fingers.size() == 1:
 			# Nach oben wischen heißt nach oben schauen. In der Verfolgeransicht sinkt dafür die Kamera, deshalb das andere Vorzeichen.
 			var turn := Vector2(-event.relative.x, -event.relative.y) if view != &"chase" else Vector2(-event.relative.x, event.relative.y) * 1.4
-			systems.rendering.steer_view(turn * LOOK_DEG_PER_PX, 1.0, Vector3.ZERO)
+			systems.rendering.steer_view(turn * LOOK_DEG_PER_PX * settings.look_speed, 1.0, Vector3.ZERO)
 		elif _fingers.size() == 2:
 			var other: Vector2 = _fingers.values()[0] if _fingers.keys()[1] == event.index else _fingers.values()[1]
 			var before: float = (_fingers[event.index] as Vector2).distance_to(other)

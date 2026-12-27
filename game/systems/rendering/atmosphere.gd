@@ -13,6 +13,11 @@ const MOON_AZIMUTH := 140.0
 const MOON_ELEVATION := 34.0
 
 var night := 0.0
+## Helligkeit laut Einstellungen, 1 ist normal.
+var brightness := 1.0:
+	set(value):
+		brightness = value
+		_environment.tonemap_exposure = _exposure * brightness
 var sun_elevation := 30.0
 
 var _world: Node3D
@@ -25,6 +30,7 @@ var _date := ""
 var _second := -1000.0
 var _weather := &""
 var _quality := 1
+var _exposure := 1.0
 var _drops: CPUParticles3D
 var _drop_look: StandardMaterial3D
 
@@ -60,6 +66,10 @@ func setup(world: Node3D, origin_east_m: float, origin_north_m: float) -> void:
 	holder.environment = _environment
 	world.add_child(holder)
 	update("2026-06-21", 12.0 * 3600.0, &"clear", true)
+
+
+func environment() -> Environment:
+	return _environment
 
 
 ## Neu gerechnet wird nur, wenn sich Tag oder Wetter ändern oder die Sonne merklich weitergewandert ist.
@@ -122,7 +132,8 @@ func update(date: String, second: float, weather: StringName, force := false) ->
 	_environment.fog_density = look[4]
 	_environment.fog_aerial_perspective = 0.0 if grey > 0.5 else 0.25
 	_environment.fog_sky_affect = 0.95 if weather == &"fog" else (0.35 if grey > 0.6 else 0.0)
-	_environment.tonemap_exposure = lerpf(1.45, 1.0, day)
+	_exposure = lerpf(1.45, 1.0, day)
+	_environment.tonemap_exposure = _exposure * brightness
 
 	RenderingServer.global_shader_parameter_set(&"tv_night", night)
 	RenderingServer.global_shader_parameter_set(&"tv_wetness", look[5])

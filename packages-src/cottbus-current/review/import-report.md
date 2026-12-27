@@ -22,6 +22,8 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - kleinster rekonstruierter Radius m: 13.9
 - Steilste Gleisneigung Promille: 59.7
 - Segmente mit angeglichener Höhe: 1
+- Fahrleitungsmasten aus OSM (Standort unbestätigt): 42
+- davon mit Querseil: 12
 - Kacheln mit Luftbild: 41
 - Kacheln: 41
 - Gebäude: 3370
@@ -30,7 +32,8 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Straßenknoten: 18
 - Straßennetz km: 9.8
 - Straßen- und Wegstücke an Querungen (angenommen): 0
-- Signale aus OSM (Standort unbestätigt): 45
+- Geschwindigkeitstafeln mit Wirkung auf das Tempo: 12
+- Signale aus OSM (Standort unbestätigt): 70
 - Übergänge mit Ampelsteuerung: 13
 - Fahrweg Hauptbahnhof – Stadtpromenade – Bonnaskenplatz m: 2574
 - Fahrweg Goethestraße – Altmarkt – Hauptbahnhof m: 2257
@@ -55,7 +58,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Signal 12527558095: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o5820769585-o5820769590. Fahrtrichtung oder Signal prüfen
 - Signal 12527558097: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o3202160467-o12527558097. Fahrtrichtung oder Signal prüfen
 - Signal 12630714965: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-p4-o3201785661. Fahrtrichtung oder Signal prüfen
-- 45 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
+- 70 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
 
 ## Hinweise
 
@@ -65,28 +68,19 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - sg-o3213272171-o7541675715: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - sg-o3366212193-o12520408139: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - 1 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 0.0 m. Grenze 60 Promille angenommen
+- Mast 11849867341: weiter als 8 m vom nächsten Gleis mit Fahrdraht, weggelassen
+- Mast 12992016194: weiter als 8 m vom nächsten Gleis mit Fahrdraht, weggelassen
+- Mast 12992016195: weiter als 8 m vom nächsten Gleis mit Fahrdraht, weggelassen
+- Mast 12992016198: weiter als 8 m vom nächsten Gleis mit Fahrdraht, weggelassen
+- Mast 12992030412: weiter als 8 m vom nächsten Gleis mit Fahrdraht, weggelassen
+- Masten mit Querseil ohne kartierten Partner: 13798086714, 13798086758. Die App zeigt sie mit Ausleger
+- 6 Masten lagen laut OSM näher als 1.65 m an der Gleisachse und sind bis zu 0.68 m nach außen gerückt
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
-- Signal 1323851307: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 1405728238: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 3201865762: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 3201866561: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 3202318775: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 3202319361: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 3213272008: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 3213272010: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 5820769582: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 5820769584: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 5820769596: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 12021054190: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 12023011399: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 12023011405: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 12023011424: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 12023011429: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 13571352136: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 14020273595: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 14020273596: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 14020314839: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
-- Signal 14020314840: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen
+- Signal 12023011424: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 13571352136: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 14020273596: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 14020314839: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 14020314840: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
 - Fahrsignal 3201759580: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
 - Fahrsignal 3202147663: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
 - Fahrsignal 3202206561: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
@@ -191,6 +185,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - src-lod2-454-5733-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 931222f222de9b2d…
 - src-lod2-454-5734-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 e4dc752a38dd7a4e…
 - src-lod2-454-5735-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 41a495ffea89f7fa…
+- src-masten: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 17bf6aecd55d9573…
 - src-netz-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 58619f46043ca247…
 - src-strassen-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 285cb2038c02dccb…
 

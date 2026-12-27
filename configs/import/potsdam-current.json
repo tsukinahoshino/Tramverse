@@ -39,7 +39,8 @@
   {
    "type": "osm",
    "files": [
-    "osm/gleise.geojson"
+    "osm/gleise.geojson",
+    "osm/masten.geojson"
    ],
    "preset": "osm",
    "retrieved_on": "2026-12-26"

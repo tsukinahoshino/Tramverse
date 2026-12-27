@@ -1,13 +1,13 @@
 {
  "format": "tramverse.signals",
- "format_version": "1.5.0",
+ "format_version": "1.6.0",
  "package_id": "erfurt-current",
  "rulebook_id": "de-bostrab-1987",
  "placements": [
   {
-   "id": "sl-o13645762710",
-   "segment_id": "sg-o1224123067-o1224117624",
-   "at_m": 68.8066,
+   "id": "sl-o1223091054",
+   "segment_id": "sg-o1223091054-o1223091053",
+   "at_m": 0.0,
    "applies_to": "forward",
    "mount": "mast",
    "side": "right",
@@ -17,6 +17,122 @@
    },
    "height_m": {
     "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "G 4"
+     ],
+     "initial": "G 4"
+    }
+   ],
+   "value_kmh": 30,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o12246159500",
+   "segment_id": "sg-o3077328678-o3941189194",
+   "at_m": 211.7837,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "G 2 a"
+     ],
+     "initial": "G 2 a"
+    }
+   ],
+   "value_kmh": 20,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o13645762708",
+   "segment_id": "sg-o1868897235-o1868897237",
+   "at_m": 53.3072,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "G 4"
+     ],
+     "initial": "G 4"
+    }
+   ],
+   "value_kmh": 20,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o13645762709",
+   "segment_id": "sg-o1224117681-o13645762709",
+   "at_m": 1.5285,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "G 2 a"
+     ],
+     "initial": "G 2 a"
+    }
+   ],
+   "value_kmh": 15,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o13645762710",
+   "segment_id": "sg-o1224123067-o1224117624",
+   "at_m": 68.8066,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
     "meta": "mt-signal-mast-angenommen"
    },
    "heads": [
@@ -40,14 +156,14 @@
    "segment_id": "sg-o1224123067-o1224117624",
    "at_m": 68.8066,
    "applies_to": "forward",
-   "mount": "mast",
-   "side": "right",
+   "mount": "overhead",
+   "side": "above",
    "offset_m": {
-    "value": 2.2,
+    "value": 0.0,
     "meta": "mt-signal-mast-angenommen"
    },
    "height_m": {
-    "value": 2.86,
+    "value": 6.26,
     "meta": "mt-signal-mast-angenommen"
    },
    "heads": [
@@ -61,6 +177,93 @@
     }
    ],
    "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o13645762711",
+   "segment_id": "sg-o1224123067-o1224117624",
+   "at_m": 37.6057,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "St 2"
+     ],
+     "initial": "St 2"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o13645762712",
+   "segment_id": "sg-o1224117681-o13645762712",
+   "at_m": 1.5929,
+   "applies_to": "forward",
+   "mount": "overhead",
+   "side": "above",
+   "offset_m": {
+    "value": 0.0,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 5.9,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "G 2 a"
+     ],
+     "initial": "G 2 a"
+    }
+   ],
+   "value_kmh": 15,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
+   "id": "sl-o3992083960",
+   "segment_id": "sg-o3992083960-o1223091044",
+   "at_m": 0.0,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "tafel",
+     "aspects": [
+      "G 4"
+     ],
+     "initial": "G 4"
+    }
+   ],
+   "value_kmh": 30,
    "controller_id": null,
    "position_claim": "unconfirmed",
    "meta": "mt-signal-osm"

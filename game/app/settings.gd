@@ -5,6 +5,9 @@ extends RefCounted
 const PATH := "user://einstellungen.cfg"
 const WEATHERS: Array[StringName] = [&"clear", &"cloudy", &"rain", &"snow", &"fog"]
 const QUALITIES := 4
+## Kleinste und größte wählbare Bildrate. Ohne Grenze steht max_fps auf 0.
+const FPS_LOW := 24
+const FPS_HIGH := 360
 
 var weather := &"clear"
 ## Uhrzeit für Fahrten ohne Fahrplan: 0 Tag, 1 Dämmerung, 2 Nacht.
@@ -27,11 +30,25 @@ var control_scale := 1.0
 var lever_left := false
 ## 0 niedrig, 1 mittel, 2 hoch, 3 ultra.
 var quality := default_quality()
-var sound := true
+## Lautstärke 0 bis 1.
+var volume := 1.0
+## Höchste Bildrate, 0 ohne Grenze.
+var max_fps := default_fps()
+var vsync := true
+var show_fps := false
+var fullscreen := false
+## Anteil der vollen Auflösung für die 3D-Ansicht, Schrift und Bedienflächen bleiben scharf.
+var render_scale := 1.0
+var brightness := 1.0
+var look_speed := 1.0
 ## Gewähltes Stadtpaket, leer für das erste vorhandene.
 var package := ""
 ## Adresse des Paketverzeichnisses für Downloads, leer ohne Downloads.
 var catalog_url := ""
+
+
+static func default_fps() -> int:
+	return 30 if OS.has_feature("mobile") else 60
 
 
 static func default_quality() -> int:
@@ -57,7 +74,17 @@ func load_file() -> void:
 	control_scale = clampf(file.get_value("anzeige", "groesse", control_scale), 0.7, 1.4)
 	lever_left = file.get_value("anzeige", "hebel_links", lever_left)
 	quality = clampi(file.get_value("anzeige", "grafik", quality), 0, QUALITIES - 1)
-	sound = file.get_value("anzeige", "ton", sound)
+	# Bis rc3 gab es nur Ton an oder aus.
+	volume = clampf(file.get_value("anzeige", "lautstaerke", 1.0 if file.get_value("anzeige", "ton", true) else 0.0), 0.0, 1.0)
+	max_fps = file.get_value("anzeige", "bildrate", max_fps)
+	if max_fps != 0:
+		max_fps = clampi(max_fps, FPS_LOW, FPS_HIGH)
+	vsync = file.get_value("anzeige", "vsync", vsync)
+	show_fps = file.get_value("anzeige", "bildrate_zeigen", show_fps)
+	fullscreen = file.get_value("anzeige", "vollbild", fullscreen)
+	render_scale = clampf(file.get_value("anzeige", "aufloesung", render_scale), 0.5, 1.0)
+	brightness = clampf(file.get_value("anzeige", "helligkeit", brightness), 0.5, 2.0)
+	look_speed = clampf(file.get_value("anzeige", "umsehen", look_speed), 0.3, 2.5)
 	package = file.get_value("pakete", "aktiv", package)
 	catalog_url = file.get_value("pakete", "verzeichnis", catalog_url)
 
@@ -77,7 +104,14 @@ func save_file() -> void:
 	file.set_value("anzeige", "groesse", control_scale)
 	file.set_value("anzeige", "hebel_links", lever_left)
 	file.set_value("anzeige", "grafik", quality)
-	file.set_value("anzeige", "ton", sound)
+	file.set_value("anzeige", "lautstaerke", volume)
+	file.set_value("anzeige", "bildrate", max_fps)
+	file.set_value("anzeige", "vsync", vsync)
+	file.set_value("anzeige", "bildrate_zeigen", show_fps)
+	file.set_value("anzeige", "vollbild", fullscreen)
+	file.set_value("anzeige", "aufloesung", render_scale)
+	file.set_value("anzeige", "helligkeit", brightness)
+	file.set_value("anzeige", "umsehen", look_speed)
 	file.set_value("pakete", "aktiv", package)
 	file.set_value("pakete", "verzeichnis", catalog_url)
 	file.save(PATH)

@@ -25,6 +25,8 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - größte Abweichung von der OSM-Linie m: 0.69
 - kleinster rekonstruierter Radius m: 14.3
 - Steilste Gleisneigung Promille: 57.1
+- Fahrleitungsmasten aus OSM (Standort unbestätigt): 22
+- davon mit Querseil: 2
 - Kacheln mit Luftbild: 30
 - Kacheln: 30
 - Gebäude: 1599
@@ -164,6 +166,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - src-lod2-33367-5807-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 39d9878f6c71e169…
 - src-lod2-33368-5806-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 a3d9462676a53e00…
 - src-lod2-33368-5807-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 c47faa1a45f3b215…
+- src-masten: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 ec9f77f1c85fb106…
 - src-strassen-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 0777c0d26aebef42…
 
 ## Namensnennung für die App

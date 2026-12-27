@@ -5,6 +5,7 @@ extends RefCounted
 ##
 ## Die festen Teile zeichnet track_details.gd als MultiMesh. Schriften und Licht gibt es nur an den Halten nahe der Kamera.
 
+const Mirror := preload("res://systems/rendering/mirror.gd")
 const MeshTools := preload("res://systems/rendering/mesh_tools.gd")
 const STEEL := Color(0.24, 0.26, 0.28, 0.0)
 const LIGHT_STEEL := Color(0.55, 0.57, 0.59, 0.0)
@@ -76,6 +77,7 @@ func _front(world: Node3D) -> Front:
 	made.lamp.omni_range = 6.5
 	made.lamp.light_color = Color(1.0, 0.95, 0.86)
 	made.lamp.shadow_enabled = false
+	made.lamp.layers = Mirror.LAMPS
 	made.root.add_child(made.lamp)
 	made.root.visible = false
 	return made

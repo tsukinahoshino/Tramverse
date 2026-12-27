@@ -1,9 +1,10 @@
 {
  "format": "tramverse.cab",
- "format_version": "1.5.0",
+ "format_version": "1.6.0",
  "id": "cb-skoda-48t-a",
  "vehicle_id": "vh-skoda-48t",
  "scene": "vehicles/vh-skoda-48t/cab.scn",
+ "desk": "forcity_plus",
  "eye": {
   "position_m": [
    1.35,

@@ -1,6 +1,6 @@
 {
  "format": "tramverse.provenance",
- "format_version": "1.5.0",
+ "format_version": "1.6.0",
  "package_id": "cottbus-current",
  "licenses": [
   {
@@ -1140,6 +1140,22 @@
    "note": "Datei lod2_454-5735-ausschnitt.zip"
   },
   {
+   "id": "src-masten",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "17bf6aecd55d957303552fa811e687b7a2a45e44ed4cf163a9d976c78083384e",
+   "note": "Datei masten.geojson"
+  },
+  {
    "id": "src-netz-osm",
    "kind": "community_map",
    "title": "OpenStreetMap-Auszug",
@@ -1752,6 +1768,30 @@
    "note": "Amtliches Luftbild als Bodentextur, umgerechnet auf 0,28 m je Bildpunkt."
   },
   {
+   "id": "mt-mast-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Masthöhe angenommen, OSM nennt keine."
+  },
+  {
+   "id": "mt-mast-osm",
+   "source_ids": [
+    "src-masten"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Maststandort laut OpenStreetMap, vor Ort nicht geprüft. Getragenes Gleis und Querseil folgen aus der Lage. Kein Standortnachweis."
+  },
+  {
    "id": "mt-prueffahrweg",
    "source_ids": [],
    "evidence": "assumed",
@@ -1863,6 +1903,17 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Geschwindigkeit angenommen, kein Nachweis."
+  },
+  {
+   "id": "mt-tempo-tafel",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Tempo nach einer Geschwindigkeitstafel aus OSM. Reichweite bis zur nächsten Tafel, höchstens 100 m, angenommen."
   },
   {
    "id": "mt-umlaeufe",

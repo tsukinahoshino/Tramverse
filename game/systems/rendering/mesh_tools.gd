@@ -60,6 +60,67 @@ func rod(from: Vector3, to: Vector3, radius: float, colour: Color, sides := 6) -
 		triangle(from, from + q * radius, from + p * radius, -along, colour)
 
 
+## Punktringe gleicher Länge glatt verbinden. normals wie rings.
+func _skin(rings: Array[PackedVector3Array], normals: Array[PackedVector3Array], colour: Color) -> void:
+	var sides := rings[0].size()
+	for r in rings.size() - 1:
+		for i in sides:
+			var j := (i + 1) % sides
+			var first := _vertices.size()
+			var around: Vector3 = normals[r][i] + normals[r][j] + normals[r + 1][i] + normals[r + 1][j]
+			_vertices.append_array([rings[r][i], rings[r][j], rings[r + 1][j], rings[r + 1][i]])
+			_normals.append_array([normals[r][i], normals[r][j], normals[r + 1][j], normals[r + 1][i]])
+			_colours.append_array([colour, colour, colour, colour])
+			_uvs.append_array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+			if (rings[r][j] - rings[r][i]).cross(rings[r + 1][j] - rings[r][i]).dot(around) + (rings[r + 1][j] - rings[r][i]).cross(rings[r + 1][i] - rings[r][i]).dot(around) > 0.0:
+				_indices.append_array([first, first + 2, first + 1, first, first + 3, first + 2])
+			else:
+				_indices.append_array([first, first + 1, first + 2, first, first + 2, first + 3])
+
+
+## Drehkörper um die Achse from nach to. profile: [Vector2(Meter ab from, Radius)]. Kanten entstehen durch doppelte Punkte.
+func turned(from: Vector3, to: Vector3, profile: PackedVector2Array, colour: Color, sides := 10) -> void:
+	var along := (to - from).normalized()
+	var across := along.cross(Vector3.UP if absf(along.y) < 0.95 else Vector3.RIGHT).normalized()
+	var up := along.cross(across).normalized()
+	for k in profile.size() - 1:
+		var a := profile[k]
+		var b := profile[k + 1]
+		if a.is_equal_approx(b):
+			continue
+		var lean := Vector2(b.y - a.y, b.x - a.x).normalized()      # Normale im Profil: (-Radiuszuwachs, Länge)
+		var rings: Array[PackedVector3Array] = [PackedVector3Array(), PackedVector3Array()]
+		var normals: Array[PackedVector3Array] = [PackedVector3Array(), PackedVector3Array()]
+		for i in sides:
+			var out := across * cos(TAU * i / sides) + up * sin(TAU * i / sides)
+			var normal := (out * lean.y - along * lean.x).normalized()
+			rings[0].append(from + along * a.x + out * a.y)
+			rings[1].append(from + along * b.x + out * b.y)
+			normals[0].append(normal)
+			normals[1].append(normal)
+		_skin(rings, normals, colour)
+
+
+## Gebogenes Rohr oder Seil entlang der Punkte, ohne Verdrehung.
+func tube(points: PackedVector3Array, radius: float, colour: Color, sides := 6) -> void:
+	var rings: Array[PackedVector3Array] = []
+	var normals: Array[PackedVector3Array] = []
+	var across := Vector3.ZERO
+	for k in points.size():
+		var along := (points[mini(k + 1, points.size() - 1)] - points[maxi(k - 1, 0)]).normalized()
+		across = (across - along * across.dot(along)).normalized() if across != Vector3.ZERO else along.cross(Vector3.UP if absf(along.y) < 0.95 else Vector3.RIGHT).normalized()
+		var up := along.cross(across)
+		var ring := PackedVector3Array()
+		var out := PackedVector3Array()
+		for i in sides:
+			var normal := across * cos(TAU * i / sides) + up * sin(TAU * i / sides)
+			out.append(normal)
+			ring.append(points[k] + normal * radius)
+		rings.append(ring)
+		normals.append(out)
+	_skin(rings, normals, colour)
+
+
 ## Unregelmäßige Kugel für Laub: ein Ikosaeder, jede Ecke etwas verschoben.
 func blob(centre: Vector3, radius: Vector3, colour: Color, random: RandomNumberGenerator, rough := 0.25) -> void:
 	var t := (1.0 + sqrt(5.0)) / 2.0

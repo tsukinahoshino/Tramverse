@@ -447,6 +447,44 @@ def test_signals_from_osm(imported, tmp_path):
     assert [e for e in errors(data, "stable") if e.split()[1] == "S3"], "unbestätigte Signale kommen in keine stabile Version"
 
 
+def test_boards_from_osm(imported, tmp_path):
+    """Tempotafel, Weichenkontakt und eine zweite Tafel dahinter: Seite, Wert und Tempo kommen aus OSM."""
+    slow = lambda kmh, **more: {"railway": "signal", "railway:signal:speed_limit": "DE-BOStrab:g2a", "railway:signal:speed_limit:speed": str(kmh), "railway:signal:direction": "forward", **more}
+    nodes = {1: (100, 500), 101: (110, 500, HALT("A")), 2: (150, 500, slow(20, **{"railway:signal:position": "left"})), 3: (190, 500, slow(15)),
+             4: (240, 500, {"railway": "signal", "railway:signal:switch": "DE-BOStrab:st2", "railway:signal:position": "overhead"}), 5: (250, 500, slow("signals")),
+             102: (330, 500, HALT("B")), 6: (400, 500), 7: (100, 503.2), 8: (400, 503.2)}
+    data, report = run_plan(imported, tmp_path, nodes, [([1, 101, 2, 3, 4, 5, 102, 6], {}), ([8, 7], {})])
+    signals = {s["id"]: s for s in data["signals"]["placements"]}
+    assert {k: (s["heads"][0]["aspects"], s["value_kmh"], s["side"]) for k, s in signals.items()} == {
+        "sl-o2": (["G 2 a"], 20, "above"), "sl-o3": (["G 2 a"], 15, "right"), "sl-o4": (["St 2"], None, "above")}, "links steht das Gegengleis im Weg"
+    assert "Signal 5: G 2 a ohne lesbare Geschwindigkeit" in " ".join(report.notes)
+    slowed = [p for s in data["track"]["segments"] for p in s["speed"] if p["meta"] == "mt-tempo-tafel" or p["meta"].endswith("tempo-tafel")]
+    length = {limit: sum(p["to_m"] - p["from_m"] for p in slowed if p["limit_kmh"] == limit) for limit in (20, 15)}
+    assert length[20] == pytest.approx(40, abs=1) and length[15] == pytest.approx(100, abs=1)
+    assert not errors(data)
+
+
+def test_masts_from_osm(imported, tmp_path):
+    """Ausleger über beide Gleise, Querseil mit Partner, Mast im Lichtraum und ein Mast ohne Gleis in der Nähe."""
+    pole = lambda **more: {"power": "catenary_mast", **more}
+    nodes = {1: (100, 500), 101: (110, 500, HALT("A")), 102: (330, 500, HALT("B")), 2: (400, 500), 3: (100, 503.2), 4: (400, 503.2),
+             10: (150, 497, pole(structure="tubular", height="8.5", highway="street_lamp", ref="7", **{"catenary_mast:supporting": "cantilever"})),
+             11: (200, 497, pole(material="concrete", **{"catenary_mast:supporting": "span_wire"})), 12: (200, 506.2, pole()),
+             13: (250, 499.2, pole()), 14: (300, 470, pole())}
+    data, report = run_plan(imported, tmp_path, nodes, [([1, 101, 102, 2], {}), ([4, 3], {})])
+    masts = {m["id"]: m for m in data["track"]["masts"]}
+    assert set(masts) == {"ms-o10", "ms-o11", "ms-o12", "ms-o13"}
+    a, b, c, d = (masts[k] for k in sorted(masts))
+    assert (a["shape"], a["support"], a["lamp"], a["number"], a["height_m"]["value"], len(a["tracks"])) == ("tube", "bracket", "away", "7", 8.5, 2)
+    assert (b["partner_id"], c["partner_id"], b["support"], c["support"], b["shape"]) == ("ms-o12", "ms-o11", "cross_span", "cross_span", "spun_concrete")
+    assert len(b["tracks"]) == len(c["tracks"]) == 2 and b["height_m"]["value"] == 7.6
+    assert {m["position_claim"] for m in masts.values()} == {"unconfirmed"}
+    assert d["position"][1] - a["position"][1] == pytest.approx(1.35, abs=0.1), "aus dem Lichtraum gerückt, 1,65 m neben das Gleis"
+    assert "Mast 14: weiter als 8 m" in " ".join(report.notes)
+    assert not errors(data)
+    assert [e for e in errors(data, "stable") if "ms-o10" in e], "unbestätigte Masten kommen in keine stabile Version"
+
+
 def test_signal_direction_follows_the_way(imported, tmp_path):
     """Der Weg ist gegen die Fahrtrichtung gezeichnet, das Signal gilt laut OSM entgegen der Wegrichtung."""
     main = {**LIGHT("main", "f0;f1"), "railway:signal:direction": "backward"}

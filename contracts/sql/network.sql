@@ -4,7 +4,7 @@
 -- Längen in Metern, Geschwindigkeiten in km/h, Neigungen in Promille, Zeiten in Sekunden seit Beginn des Betriebstags.
 
 PRAGMA application_id = 1414943315;  -- "TVRS"
-PRAGMA user_version = 10500;         -- Haupt*10000 + Neben*100 + Fehlerkorrektur
+PRAGMA user_version = 10600;         -- Haupt*10000 + Neben*100 + Fehlerkorrektur
 
 CREATE TABLE package (key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT, WITHOUT ROWID;
 
@@ -107,6 +107,10 @@ CREATE TABLE controller_signal (controller_id TEXT NOT NULL REFERENCES controlle
 -- Weitere Übergänge einer Kreuzung neben controller.target_id, ab 1.3.0. In älteren Paketen fehlt die Tabelle.
 CREATE TABLE controller_crossing (controller_id TEXT NOT NULL REFERENCES controller (id), seq INTEGER NOT NULL, crossing_id TEXT NOT NULL REFERENCES crossing (id), PRIMARY KEY (controller_id, seq)) STRICT, WITHOUT ROWID;
 CREATE TABLE controller_detector (controller_id TEXT NOT NULL REFERENCES controller (id), seq INTEGER NOT NULL, detector_id TEXT NOT NULL REFERENCES detector (id), PRIMARY KEY (controller_id, seq)) STRICT, WITHOUT ROWID;
+
+-- Fahrleitungsmasten, ab 1.6.0. In älteren Paketen fehlen die Tabellen. Wo keiner steht, stellt die App Masten nach Regel auf.
+CREATE TABLE mast (id TEXT PRIMARY KEY, east_m REAL NOT NULL, north_m REAL NOT NULL, height_m REAL NOT NULL, shape TEXT NOT NULL CHECK (shape IN ('tube', 'polygon', 'spun_concrete', 'unknown')), support TEXT NOT NULL CHECK (support IN ('bracket', 'cross_span', 'unknown')), top_m REAL, top_meta TEXT NOT NULL REFERENCES meta (id), partner_id TEXT REFERENCES mast (id) DEFERRABLE INITIALLY DEFERRED, weights INTEGER NOT NULL CHECK (weights IN (0, 1)), lamp TEXT NOT NULL CHECK (lamp IN ('none', 'track', 'away')), number TEXT, position_claim TEXT NOT NULL CHECK (position_claim IN ('original', 'unconfirmed', 'fictional')), meta_id TEXT NOT NULL REFERENCES meta (id)) STRICT, WITHOUT ROWID;
+CREATE TABLE mast_track (mast_id TEXT NOT NULL REFERENCES mast (id), seq INTEGER NOT NULL, segment_id TEXT NOT NULL REFERENCES segment (id), at_m REAL NOT NULL, PRIMARY KEY (mast_id, seq)) STRICT, WITHOUT ROWID;
 
 -- Straßen, ab 1.2.0 ------------------------------------------------------------
 -- points: JSON [[Ost, Nord, Höhe], ...] relativ zum Paketursprung. Ohne roads.json bleiben die Tabellen leer.

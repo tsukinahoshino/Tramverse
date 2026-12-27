@@ -138,6 +138,12 @@ def platform(pid, stop, label, sid, a, b, side, travel, at):
             "usable_length_m": num(b - a), "height_mm": num(200), "stop_point": {"segment_id": sid, "at_m": at}, "meta": META}
 
 
+def mast(mid, x, y, shape, support, *tracks, partner=None, lamp="none", weights=False, number=None):
+    """tracks: (Segment, Meter), das nächste Gleis zuerst."""
+    return {"id": mid, "position": [r(x), r(y), 0.0], "shape": shape, "support": support, "height_m": num(7.6), "tracks": [{"segment_id": s, "at_m": m} for s, m in tracks],
+            "partner_id": partner, "weights": weights, "lamp": lamp, "number": number, "position_claim": "fictional", "meta": META}
+
+
 loop_o_start = LEN["sg-loop-ost-1"] - S_LOOP
 track = {
     **header("track-graph"), "gauge_mm": num(1000), "nodes": list(nodes.values()), "segments": segments,
@@ -166,6 +172,11 @@ track = {
         platform("pf-quer-w", "hs-quer", "Richtung West", "sg-e-2", 5, 45, "left", "backward", 7),
         platform("pf-ost", "hs-ost", None, "sg-loop-ost-1", r(loop_o_start), r(loop_o_start + S_LOOP), "right", "forward", r(loop_o_start + S_LOOP - 1))],
     "feeding_sections": [{"id": "fd-1", "nominal_voltage_v": num(600), "meta": META}, {"id": "fd-2", "nominal_voltage_v": num(600), "meta": META}],
+    "masts": [
+        mast("ms-a", 280, Y_S - 2.7, "tube", "bracket", ("sg-s-1", 80), ("sg-n-2", 20), lamp="away", number="12"),
+        mast("ms-b", 310, Y_S - 2.7, "polygon", "cross_span", ("sg-s-1", 110), ("sg-n-1", 290), partner="ms-c"),
+        mast("ms-c", 310, Y_N + 2.7, "polygon", "cross_span", ("sg-n-1", 290), ("sg-s-1", 110), partner="ms-b", lamp="track"),
+        mast("ms-d", 370, Y_S - 2.7, "spun_concrete", "unknown", ("sg-s-1", 170), weights=True)],
 }
 
 

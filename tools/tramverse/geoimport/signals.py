@@ -24,8 +24,13 @@ SWITCH_REACH_M = 200.0
 MAST_CLEAR_M = 1.8
 OFFSET_M, HEIGHT_M, HEAD_M = 2.2, 2.5, 0.36
 OVERHEAD_M = 5.9       # über dem Fahrdraht
+# Eine Geschwindigkeitstafel gilt bis zur nächsten, höchstens aber so weit. Wo die Beschränkung endet, nennt OSM oft nicht.
+POSTED_M = 100.0
 PRIORITY = {"mode": "priority", "min_green_s": 5, "amber_s": 3, "clearance_s": 3}
 CROSSINGS = ("road", "pedestrian")
+# Feste Tafeln: OSM-Gruppe -> Anhang der Kennung, wenn am selben Punkt schon etwas steht
+BOARDS = {"electricity": "-e", "speed_limit": "-g", "speed_limit_distant": "-gv", "stop": "-h", "crossing_distant": "-bv", "switch": "-k"}
+GROUPS = ("main", *BOARDS)
 
 
 def has_lights(tags):
@@ -121,6 +126,19 @@ class Builder:
                 return "mast", side, OFFSET_M, HEIGHT_M
         return "overhead", "above", 0.0, OVERHEAD_M
 
+    def place_board(self, tags, spot, preset):
+        """Seite laut OSM, sonst preset. Eine Seite, auf der ein anderes Gleis im Weg ist, bleibt frei: Die Tafel hängt dann über dem Gleis."""
+        wanted = tags.get("railway:signal:position")
+        if wanted not in ("left", "right"):
+            return preset if wanted is None else ("overhead", "above", 0.0, OVERHEAD_M)
+        x, y, azimuth, _ = self.t.point(spot[0], spot[1])
+        a = math.radians(azimuth + (0 if spot[2] == "forward" else 180))
+        sign = 1 if wanted == "right" else -1
+        others = self.axes[self.axes[:, 2] != self.index[spot[0]]]
+        if np.hypot(others[:, 0] - x - sign * math.cos(a) * OFFSET_M, others[:, 1] - y + sign * math.sin(a) * OFFSET_M).min(initial=math.inf) > MAST_CLEAR_M:
+            return "mast", wanted, OFFSET_M, HEIGHT_M
+        return "overhead", "above", 0.0, OVERHEAD_M
+
     # --- Aufbau ---------------------------------------------------------------------
     def aspects(self, node, group, tags):
         """Signalbilder aus railway:signal:<group>:states, unbekannte werden genannt und weggelassen."""
@@ -143,9 +161,9 @@ class Builder:
         placed, moving, points = [], [], []
         for item in self.t.candidates:
             node, tags = item["osm_node"], item["tags"]
-            groups = {g: v for g in ("main", "switch", "electricity") if (v := tags.get(f"railway:signal:{g}", "")).startswith(RULES)}
+            groups = {g: v for g in GROUPS if (v := tags.get(f"railway:signal:{g}", "")).startswith(RULES)}
             if not groups:
-                self.report.note(f"Signal {node}: kein Straßenbahnsignal der Gruppen Fahrsignal, Weichensignal oder Fahrleitung, übersprungen")
+                self.report.note(f"Signal {node}: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen")
                 continue
             spot = self.spot(node)
             if spot is None:
@@ -164,7 +182,7 @@ class Builder:
                 self.at[sid].append((at, "signal " + travel, f"sl-{self.t.label(node)}"))
         controllers, near = [], {}
         for node, tags, groups, spot in points:
-            mount = self.mast(*spot)
+            mount = self.place_board(tags, spot, self.mast(*spot))
             name = f"sl-{self.t.label(node)}"
             if "main" in groups:
                 aspects = self.aspects(node, "main", tags)
@@ -179,20 +197,94 @@ class Builder:
                         head = {"id": "fahrt", "aspects": [DARK, *aspects], "initial": DARK}
                         self.report.note(f"Fahrsignal {node}: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel")
                     placed.append(self.placement(node, "", spot, mount, [head]))
-            if "switch" in groups:
+            if "switch" in groups and not self.contact(groups["switch"]):
                 above = (*mount[:3], mount[3] + HEAD_M) if "main" in groups else mount
                 self.points_signal(node, tags, spot, above, placed, controllers)
-            if "electricity" in groups:
-                code = self.codes.get(groups["electricity"].removeprefix(RULES).lower())
-                if code is None:
-                    self.report.note(f"Signal {node}: Fahrleitungssignal {groups['electricity']} steht nicht im Signalkatalog, übersprungen")
-                else:
-                    placed.append(self.placement(node, "-e" if len(groups) > 1 else "", spot, ("overhead", "above", 0.0, OVERHEAD_M), [{"id": "tafel", "aspects": [code], "initial": code}]))
+            self.boards(node, tags, groups, spot, mount, placed)
+        self.post_speeds(placed)
         controllers += self.junctions(near, placed)
         placed.sort(key=lambda s: s["id"])
         self.report.stats["Signale aus OSM (Standort unbestätigt)"] = len(placed)
         self.report.stats["Übergänge mit Ampelsteuerung"] = sum(1 + len(c.get("crossing_ids", [])) for c in controllers if c["target_id"].startswith("cx-"))
         return {"placements": placed, "detectors": [], "controllers": sorted(controllers, key=lambda c: c["id"])}
+
+    def contact(self, value):
+        """St 2, Weichenkontakt: eine Tafel, obwohl OSM sie in der Gruppe Weichensignal führt."""
+        return self.types.get(self.codes.get(value.removeprefix(RULES).lower()), {}).get("form") == "board"
+
+    def boards(self, node, tags, groups, spot, mount, placed):
+        """Feste Tafeln: Fahrleitung, Geschwindigkeit, Haltetafel, Überwachungssignal. Mehrere am selben Punkt hängen untereinander."""
+        lights = [g for g in ("main", "switch") if g in groups and any(p["id"].startswith(f"sl-{self.t.label(node)}") for p in placed)]
+        hung = len(lights)
+        for group, suffix in BOARDS.items():
+            if group not in groups or group == "switch" and not self.contact(groups[group]):
+                continue
+            code = self.codes.get(re.sub(r"\s", "", groups[group].removeprefix(RULES)).lower())
+            entry = self.types.get(code)
+            if entry is None or entry["form"] != "board":
+                self.report.note(f"Signal {node}: Tafel {groups[group]} steht nicht im Signalkatalog, übersprungen")
+                continue
+            value = None
+            if entry.get("value") == "speed_kmh":
+                given = tags.get(f"railway:signal:{group}:speed", "")
+                if not given.isdigit() or int(given) == 0:
+                    self.report.note(f"Signal {node}: {code} ohne lesbare Geschwindigkeit, übersprungen")
+                    continue
+                value = int(given)
+            at = mount if tags.get("railway:signal:position") or group != "electricity" else ("overhead", "above", 0.0, OVERHEAD_M)
+            drop = at[3] - (HEAD_M * hung if at[0] == "mast" else -HEAD_M * hung)
+            placed.append({**self.placement(node, suffix if len(groups) > 1 else "", spot, (*at[:3], drop), [{"id": "tafel", "aspects": [code], "initial": code}]), "value_kmh": value})
+            hung += 1
+
+    def post_speeds(self, placed):
+        """Das Tempo hinter einer Tafel G 2 a oder G 4 sinkt auf ihren Wert, damit Schild und Anzeige im Fahrerstand zusammenpassen."""
+        marks = defaultdict(list)
+        for s in placed:
+            code = s["heads"][0]["aspects"][0]
+            if self.types[code]["effect"] in ("speed", "speed_end"):
+                marks[s["segment_id"], s["applies_to"]].append((s["at_m"], s["value_kmh"]))
+        count = 0
+        for (sid, travel), boards in sorted(marks.items()):
+            for at, limit in boards:
+                if limit is None:
+                    continue
+                queue, seen, count = [(sid, travel, at, POSTED_M)], set(), count + 1
+                while queue:
+                    here, way, start, left = queue.pop()
+                    forward = way == "forward"
+                    end = min(self.t.length[here], start + left) if forward else max(0.0, start - left)
+                    following = [m for m, _ in marks.get((here, way), []) if (m > start + 0.01 if forward else m < start - 0.01)]
+                    stop = (min(following) if forward else max(following)) if following else None
+                    if stop is not None and abs(stop - start) < abs(end - start):
+                        end = stop
+                    self.lower(here, way, min(start, end), max(start, end), limit)
+                    left -= abs(end - start)
+                    if left > 0.5 and end != stop:
+                        for state in self.paths.next((here, way)):
+                            if self.paths.allowed(*state) and state not in seen:
+                                seen.add(state)
+                                queue.append((*state, 0.0 if state[1] == "forward" else self.t.length[state[0]], left))
+        if count:
+            self.report.stats["Geschwindigkeitstafeln mit Wirkung auf das Tempo"] = count
+
+    def lower(self, sid, travel, a, z, limit):
+        """Höchstens limit zwischen a und z in einer Fahrtrichtung."""
+        segment = self.paths.segments[sid]
+        if segment["direction"] != travel or z - a < 0.5:
+            return
+        meta = self.t.prov.meta("tempo-tafel", [], "assumed", 5, "Tempo nach einer Geschwindigkeitstafel aus OSM. Reichweite bis zur nächsten Tafel, höchstens 100 m, angenommen.")
+        out = []
+        for part in segment["speed"]:
+            x, y = part["from_m"], part["to_m"]
+            for p, q, inside in ((x, min(y, a), False), (max(x, a), min(y, z), True), (max(x, z), y, False)):
+                if q - p > 1e-3:
+                    lowered = inside and part["limit_kmh"] > limit
+                    piece = {**part, "from_m": round(p, 6), "to_m": round(q, 6), **({"limit_kmh": float(limit), "meta": meta} if lowered else {})}
+                    if out and (out[-1]["limit_kmh"], out[-1]["meta"]) == (piece["limit_kmh"], piece["meta"]):
+                        out[-1]["to_m"] = piece["to_m"]
+                    else:
+                        out.append(piece)
+        segment["speed"] = out
 
     def guards(self, node, spot):
         """Übergänge, die ein Fahrsignal sichert: bis zum letzten mit Ampel, ohne Ampel die nahen."""

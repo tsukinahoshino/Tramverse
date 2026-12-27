@@ -1,6 +1,6 @@
 {
  "format": "tramverse.track-graph",
- "format_version": "1.5.0",
+ "format_version": "1.6.0",
  "package_id": "frankfurt-oder-current",
  "nodes": [
   {
@@ -16925,6 +16925,112 @@
     "meta": "mt-gleis-osm"
    },
    "meta": "mt-speiseabschnitt-angenommen"
+  }
+ ],
+ "masts": [
+  {
+   "id": "ms-o14299575474",
+   "position": [
+    718.376,
+    137.524,
+    -5.264
+   ],
+   "shape": "unknown",
+   "support": "unknown",
+   "height_m": {
+    "value": 7.6,
+    "meta": "mt-mast-angenommen"
+   },
+   "tracks": [
+    {
+     "segment_id": "sg-o945009924-o3064153288",
+     "at_m": 85.502
+    }
+   ],
+   "partner_id": null,
+   "weights": false,
+   "lamp": "none",
+   "number": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-mast-osm"
+  },
+  {
+   "id": "ms-o14299575475",
+   "position": [
+    745.84,
+    134.43,
+    -5.6
+   ],
+   "shape": "unknown",
+   "support": "unknown",
+   "height_m": {
+    "value": 7.6,
+    "meta": "mt-mast-angenommen"
+   },
+   "tracks": [
+    {
+     "segment_id": "sg-o945009924-o3064153288",
+     "at_m": 58.001
+    }
+   ],
+   "partner_id": null,
+   "weights": false,
+   "lamp": "none",
+   "number": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-mast-osm"
+  },
+  {
+   "id": "ms-o14299575476",
+   "position": [
+    776.05,
+    131.497,
+    -5.952
+   ],
+   "shape": "unknown",
+   "support": "unknown",
+   "height_m": {
+    "value": 7.6,
+    "meta": "mt-mast-angenommen"
+   },
+   "tracks": [
+    {
+     "segment_id": "sg-o945009924-o3064153288",
+     "at_m": 28.001
+    }
+   ],
+   "partner_id": null,
+   "weights": false,
+   "lamp": "none",
+   "number": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-mast-osm"
+  },
+  {
+   "id": "ms-o14299575485",
+   "position": [
+    691.846,
+    139.645,
+    -4.944
+   ],
+   "shape": "unknown",
+   "support": "unknown",
+   "height_m": {
+    "value": 7.6,
+    "meta": "mt-mast-angenommen"
+   },
+   "tracks": [
+    {
+     "segment_id": "sg-o945009924-o3064153288",
+     "at_m": 112.003
+    }
+   ],
+   "partner_id": null,
+   "weights": false,
+   "lamp": "none",
+   "number": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-mast-osm"
   }
  ]
 }

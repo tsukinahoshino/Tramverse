@@ -1,9 +1,10 @@
 {
  "format": "tramverse.cab",
- "format_version": "1.5.0",
+ "format_version": "1.6.0",
  "id": "cb-skoda-46t-frankfurt-a",
  "vehicle_id": "vh-skoda-46t-frankfurt",
  "scene": "vehicles/vh-skoda-46t-frankfurt/cab.scn",
+ "desk": "forcity_plus",
  "eye": {
   "position_m": [
    1.35,

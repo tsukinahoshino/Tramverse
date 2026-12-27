@@ -326,6 +326,7 @@ Gekürztes Beispiel aus dem Testfeld, `speed` und `overhead` fehlen hier.
 | T7 | Weichenzweige stimmen, nicht verschlossene Weichen gegen die Spitze höchstens 15 km/h |
 | T8 | Bahnsteiglänge und Halteplatz passen zum Gleis, Spurweite ist bekannt |
 | T9 | Hinweis bei Radius unter 15 m oder Neigung über 100 ‰ |
+| T10 | Fahrleitungsmasten tragen Gleise, die es gibt, ein Querseil hat an beiden Enden denselben Partner |
 
 Die 15 km/h und die Regel gegen ungesicherten Gegenverkehr folgen [§ 50](https://www.gesetze-im-internet.de/strabbo_1987/__50.html) und [§ 49 BOStrab](https://www.gesetze-im-internet.de/strabbo_1987/__49.html). Für ältere Regelwerke ist der Grenzwert nicht belegt, dort prüft das Werkzeug ihn nicht. Toleranzen und Warnschwellen sind Projektannahmen.
 

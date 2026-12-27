@@ -1,6 +1,6 @@
 # Prototyp: Brandenburg an der Havel, Potsdam, Frankfurt (Oder), Cottbus, Erfurt
 
-Stand 27. Dezember 2026, App 0.1.0-rc4, Vertrag 1.5.0. In Brandenburg fahren die Linien 1 und 6 auf ganzer Länge, dazu der Ring um den Hauptbahnhof. Potsdam, Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
+Stand 27. Dezember 2026, App 0.1.0-rc3, Vertrag 1.5.0. In Brandenburg fahren die Linien 1 und 6 auf ganzer Länge, dazu der Ring um den Hauptbahnhof. Potsdam, Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
@@ -258,7 +258,7 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | Windows-Export unter Wine, ohne Grafikkarte | Dienst antreten, Halle und freie Fahrt in Potsdam laufen, kein Skriptfehler |
 | Android-Export | gebaut, Signatur gültig, auf keinem Gerät gestartet |
 
-### Fünf Städte (rc3), 26. Dezember 2026
+### Fünf Städte (erster Stand von rc3), 26. Dezember 2026
 
 | Prüfung | Ergebnis |
 | --- | --- |
@@ -280,7 +280,7 @@ Bekannt ist: Einsatzfahrzeuge und Busse in engen Kurven können sich mit anderen
 
 Die Städte laufen im Test mit einer vereinfachten Karte und Darstellung. `test_app` scheitert im Projektordner weiter an einem Knotennamen der Abfahrtstafel, der Test sucht ihn in der Testkopie anders.
 
-### Stadtwahl und Erfurter Arbeitswagen (rc4), 27. Dezember 2026
+### Stadtwahl und Erfurter Arbeitswagen (rc3), 27. Dezember 2026
 
 | Prüfung | Ergebnis |
 | --- | --- |

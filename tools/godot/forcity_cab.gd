@@ -19,9 +19,10 @@ const TEXTS := {"speed": Vector2(-0.205, 0.100), "line-voltage": Vector2(-0.205,
 	"brake-effort": Vector2(0.098, 0.100), "battery": Vector2(0.098, 0.066)}
 
 
-func build(cab: Dictionary, material: Callable, attach: Callable) -> Node3D:
+func build(cab: Dictionary, material: Callable, attach: Callable, walls := PackedVector2Array()) -> Node3D:
 	_material = material
 	_attach = attach
+	_walls = walls if walls.size() > 1 else PackedVector2Array([Vector2(0.12, 0.88), Vector2(2.0, 0.88)])
 	var root := Node3D.new()
 	root.name = "Fahrerstand"
 	var eye: Array = cab.eye.position_m
@@ -34,6 +35,7 @@ func build(cab: Dictionary, material: Callable, attach: Callable) -> Node3D:
 	var right := Transform3D(turned * Basis(Vector3.RIGHT, deg_to_rad(20)), Vector3(0.68, top + 0.015, 0.87))
 	var kit := MeshKit.new()
 	_shell(kit, top)
+	_partition(kit, eye[2])
 	_screen(kit, front, Vector2(0.45, 0.27))
 	_right_desk(kit, right, turned, top)
 	var second := right * Transform3D(Basis(Vector3.RIGHT, deg_to_rad(26)), Vector3(0.225, 0.075, -0.055))
@@ -76,14 +78,16 @@ func build(cab: Dictionary, material: Callable, attach: Callable) -> Node3D:
 
 ## Ablage unter der Scheibe, Träger des Bildschirms, Beinraum und Rollo an der Seitenscheibe.
 func _shell(kit: MeshKit, top: float) -> void:
-	kit.box("farbe", Vector3(0, top + 0.015, 0.27), Vector3(1.76, 0.05, 0.36), SHELL)
-	kit.rod("farbe", Vector3(-0.88, top + 0.012, 0.45), Vector3(0.88, top + 0.012, 0.45), 0.028, SHELL, 12)
-	for i in 30:
-		kit.box("farbe", Vector3(-0.725 + 0.05 * i, top + 0.042, 0.20), Vector3(0.034, 0.004, 0.09), SOFT)
-	kit.box("farbe", Vector3(0, (FLOOR_Y + top) / 2.0, 0.30), Vector3(1.70, top - FLOOR_Y, 0.18), SOFT)
+	_close(kit, top, SHELL, SHELL)
+	_side_console(kit, -1.0, top - 0.06, 1.34, func(_z: float) -> float: return 0.70, SHELL)
+	# rechts läuft der Unterbau schräg hinter dem Tastenpult entlang bis an die Wand
+	_side_console(kit, 1.0, top - 0.06, 1.30, func(z: float) -> float: return minf(0.446 + maxf(z - 0.485, 0.0) * 0.608, _half(z)), SHELL)
+	var wide := _half(WALL_Z)
+	kit.rod("farbe", Vector3(-wide, top + 0.012, WALL_Z + 0.01), Vector3(wide, top + 0.012, WALL_Z + 0.01), 0.028, SHELL, 12)
+	for i in 24:
+		kit.box("farbe", Vector3(-0.575 + 0.05 * i, top + 0.043, 0.32), Vector3(0.034, 0.004, 0.09), SOFT)
 	kit.box("farbe", Vector3(0, top - 0.09, 0.47), Vector3(0.50, 0.24, 0.16), SHELL, Basis(Vector3.RIGHT, deg_to_rad(-12)))
-	kit.box("farbe", Vector3(0, FLOOR_Y - 0.012, 0.62), Vector3(1.50, 0.02, 0.80), SHELL)
-	kit.box("farbe", Vector3(0, FLOOR_Y - 0.012, 1.40), Vector3(1.90, 0.02, 0.80), SHELL)
+	kit.box("farbe", Vector3(0, (FLOOR_Y + top - 0.12) / 2.0, 0.49), Vector3(0.50, top - 0.12 - FLOOR_Y, 0.12), SOFT)      # Sockel bis zum Boden
 	kit.box("farbe", Vector3(0, FLOOR_Y + 0.05, 0.80), Vector3(0.62, 0.06, 0.34), GREY, Basis(Vector3.RIGHT, deg_to_rad(14)))      # Fußstütze
 
 

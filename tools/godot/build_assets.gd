@@ -396,11 +396,16 @@ func _vehicle(vehicle: Dictionary, cabs: Dictionary) -> void:
 		scene = ModelVehicle.new().build(vehicle, model, _material, _attach, _fail)
 	else:
 		scene = PlaceholderVehicle.new().build(vehicle, _material, _attach)
+	var walls := {}      # Fahrerstand -> Innenkontur, gemessen, solange das Modell noch da ist
 	if scene:
+		for entry: Dictionary in vehicle.cabs:
+			walls[entry.cab_id] = PlaceholderCab.outline(scene, cabs[entry.cab_id].eye.position_m[2] - 0.70)
 		_scene(scene, vehicle.visual.scene)
 	for entry: Dictionary in vehicle.cabs:
 		var cab: Dictionary = cabs[entry.cab_id]
-		_scene((ForcityCab if cab.get("desk", "standard") == "forcity_plus" else PlaceholderCab).new().build(cab, _material, _attach), cab.scene)
+		var builder: PlaceholderCab = (ForcityCab if cab.get("desk", "standard") == "forcity_plus" else PlaceholderCab).new()
+		builder.fit(vehicle.doors.filter(func(door: Dictionary) -> bool: return door.body_id == vehicle.bodies[0].id))
+		_scene(builder.build(cab, _material, _attach, walls.get(entry.cab_id, PackedVector2Array())), cab.scene)
 
 
 func _attach(root: Node, path: String, node: Node) -> void:

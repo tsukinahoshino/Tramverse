@@ -16,29 +16,167 @@ const CONSOLE := Color("2b2c30")
 const COLORS := {"emergency-brake": Color("c22f36"), "bell": Color("d9a93c"), "sanding": Color("8a8f98"), "doors-release": Color("3f9a63"), "doors-close": Color("c98b34"),
 	"hazard": Color("c4423d"), "drive": Color("3f9a63"), "brake": Color("c98b34"), "deadman": Color("5f636b"), "battery": Color("d9a93c"), "cab-key": Color("c9ccd1"), "parking-brake": Color("b0486a")}
 
+## Tiefen, an denen die Innenkontur gemessen wird, und Abstand der Verkleidung zur Außenhaut.
+const DEPTHS: Array[float] = [0.12, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.85, 1.0, 1.15, 1.3, 1.5, 1.75, 2.0]
+const WALL_M := 0.03
+const WALL_Z := 0.44
+
 var _material: Callable
 var _attach: Callable
+## Innenkontur: x Tiefe hinter der Front, y halbe Breite.
+var _walls := PackedVector2Array()
+## Ende der Wandverkleidung links und rechts, denn Türen bleiben frei, und Tiefe der Trennwand.
+var _wall_end := {-1.0: 2.0, 1.0: 2.0}
+var _rear := 2.0
 
 
-func build(cab: Dictionary, material: Callable, attach: Callable) -> Node3D:
+## Misst am fertigen Wagenmodell, wie breit der Kopf zwischen Boden und Pultkante innen ist. Je Tiefe zählt die schmalste Höhe.
+static func outline(vehicle: Node3D, high: float) -> PackedVector2Array:
+	var faces := PackedVector3Array()
+	_faces(vehicle, Transform3D.IDENTITY, high, faces)
+	var found := PackedVector2Array()
+	for z in DEPTHS:
+		var narrow := INF
+		for step in 5:
+			var y := lerpf(FLOOR_Y + 0.05, high - 0.02, step / 4.0)
+			for side: float in [-1.0, 1.0]:
+				var out := 0.0
+				for i in range(0, faces.size(), 3):
+					if minf(faces[i].z, minf(faces[i + 1].z, faces[i + 2].z)) > z or maxf(faces[i].z, maxf(faces[i + 1].z, faces[i + 2].z)) < z:
+						continue
+					var hit: Variant = Geometry3D.ray_intersects_triangle(Vector3(side * 3.0, y, z), Vector3(-side, 0, 0), faces[i], faces[i + 1], faces[i + 2])
+					if hit != null:
+						out = maxf(out, (hit as Vector3).x * side)
+				narrow = minf(narrow, out)
+		if narrow > 0.3:
+			found.append(Vector2(z, narrow - WALL_M))
+	return found
+
+
+static func _faces(node: Node, to: Transform3D, high: float, into: PackedVector3Array) -> void:
+	for child in node.get_children():
+		var here: Transform3D = to * (child as Node3D).transform if child is Node3D else to
+		if child is MeshInstance3D and (child as MeshInstance3D).mesh:
+			var all: PackedVector3Array = here * (child as MeshInstance3D).mesh.get_faces()
+			for i in range(0, all.size(), 3):
+				var box := AABB(all[i], Vector3.ZERO).expand(all[i + 1]).expand(all[i + 2])
+				if box.position.z < DEPTHS[-1] + 0.1 and box.end.z > 0.0 and box.position.y < high and box.end.y > FLOOR_Y:
+					into.append_array(all.slice(i, i + 3))
+		_faces(child, here, high, into)
+
+
+## Türen des vordersten Kastens: Vor einer Fahrgasttür endet der Fahrerraum, vor einer eigenen Tür des Fahrerraums nur die Verkleidung.
+func fit(doors: Array) -> void:
+	for door: Dictionary in doors:
+		var start: float = door.offset_m.value - door.width_m.value / 2.0 - 0.02
+		var side := 1.0 if door.side == "right" else -1.0
+		if start < 2.0:
+			_wall_end[side] = minf(_wall_end[side], maxf(start, 0.5))
+			if start > 1.5:
+				_rear = minf(_rear, start)
+	for side: float in _wall_end:
+		_wall_end[side] = minf(_wall_end[side], _rear)
+
+
+## Halbe Innenbreite in der Tiefe z.
+func _half(z: float) -> float:
+	if z <= _walls[0].x:
+		return _walls[0].y
+	for i in _walls.size() - 1:
+		if z <= _walls[i + 1].x:
+			return lerpf(_walls[i].y, _walls[i + 1].y, inverse_lerp(_walls[i].x, _walls[i + 1].x, z))
+	return _walls[-1].y
+
+
+## Tiefen der Kontur zwischen from und to, mit beiden Enden.
+func _steps(from: float, to: float) -> Array[float]:
+	var steps: Array[float] = [from]
+	for point in _walls:
+		if point.x > from + 0.001 and point.x < to - 0.001:
+			steps.append(point.x)
+	steps.append(to)
+	return steps
+
+
+## Fläche mit zwei Seiten, damit sie auch durch die Scheiben von außen dicht aussieht.
+func _sheet(kit: MeshKit, a: Vector3, b: Vector3, c: Vector3, d: Vector3, outward: Vector3, color: Color) -> void:
+	kit.quad("farbe", a, b, c, d, outward, color)
+	kit.quad("farbe", a, b, c, d, -outward, color)
+
+
+## Boden, Wände bis zur Pultkante, Ablage bis an die Scheibe und die Wand vor dem Fußraum, passend zum Wagenkasten.
+func _close(kit: MeshKit, top: float, color: Color, shelf: Color) -> void:
+	var front := maxf(_walls[0].x, 0.12)
+	var steps := _steps(front, _rear)
+	for i in steps.size() - 1:
+		var z := steps[i]
+		var next := steps[i + 1]
+		_sheet(kit, Vector3(-_half(z), FLOOR_Y, z), Vector3(_half(z), FLOOR_Y, z), Vector3(_half(next), FLOOR_Y, next), Vector3(-_half(next), FLOOR_Y, next), Vector3.UP, color)
+	for side: float in [-1.0, 1.0]:
+		steps = _steps(front, _wall_end[side])
+		for i in steps.size() - 1:
+			var z := steps[i]
+			var next := steps[i + 1]
+			_sheet(kit, Vector3(side * _half(z), FLOOR_Y, z), Vector3(side * _half(next), FLOOR_Y, next), Vector3(side * _half(next), top + 0.04, next),
+				Vector3(side * _half(z), top + 0.04, z), Vector3(-side, 0, 0), color)
+	steps = _steps(front, WALL_Z + 0.02)
+	for i in steps.size() - 1:
+		var z := steps[i]
+		var next := steps[i + 1]
+		_sheet(kit, Vector3(-_half(z), top + 0.04, z), Vector3(_half(z), top + 0.04, z), Vector3(_half(next), top + 0.04, next), Vector3(-_half(next), top + 0.04, next), Vector3.UP, shelf)
+	for z: float in [front, WALL_Z]:
+		_sheet(kit, Vector3(-_half(z), FLOOR_Y, z), Vector3(_half(z), FLOOR_Y, z), Vector3(_half(z), top + 0.04, z), Vector3(-_half(z), top + 0.04, z), Vector3.BACK, color)
+
+
+## Trennwand zum Fahrgastraum, darüber bleibt der Blick nach hinten frei.
+func _partition(kit: MeshKit, eye_y: float) -> void:
+	var z := _rear
+	var wide := _half(z)
+	_sheet(kit, Vector3(-wide, FLOOR_Y, z), Vector3(wide, FLOOR_Y, z), Vector3(wide, eye_y - 0.30, z), Vector3(-wide, eye_y - 0.30, z), Vector3.FORWARD, CONSOLE)
+	kit.rod("farbe", Vector3(-wide, eye_y - 0.30, z), Vector3(wide, eye_y - 0.30, z), 0.018, RIM, 10)
+
+
+## Geschlossener Unterbau neben dem Fahrer, von der Fußraumwand bis zur Tiefe rear und bis an die Seitenwand. inner: Tiefe -> Innenkante.
+func _side_console(kit: MeshKit, side: float, high: float, rear: float, inner: Callable, color: Color) -> void:
+	rear = minf(rear, _wall_end[side])
+	var steps := _steps(WALL_Z, rear)
+	for i in steps.size() - 1:
+		var z := steps[i]
+		var next := steps[i + 1]
+		var near := Vector3(side * float(inner.call(z)), high, z)
+		var far := Vector3(side * float(inner.call(next)), high, next)
+		var drop := Vector3(0, FLOOR_Y - high, 0)
+		kit.quad("farbe", near, Vector3(side * _half(z), high, z), Vector3(side * _half(next), high, next), far, Vector3.UP, color)
+		kit.quad("farbe", near, far, far + drop, near + drop, Vector3(-side, 0, 0.3), color)
+	var x: float = inner.call(rear)
+	kit.quad("farbe", Vector3(side * x, FLOOR_Y, rear), Vector3(side * _half(rear), FLOOR_Y, rear), Vector3(side * _half(rear), high, rear), Vector3(side * x, high, rear), Vector3.BACK, color)
+
+
+## walls: Innenkontur aus outline(), ohne Modell gilt ein gerader, schmaler Kasten.
+func build(cab: Dictionary, material: Callable, attach: Callable, walls := PackedVector2Array()) -> Node3D:
 	_material = material
 	_attach = attach
+	_walls = walls if walls.size() > 1 else PackedVector2Array([Vector2(0.12, 0.88), Vector2(2.0, 0.88)])
 	var root := Node3D.new()
 	root.name = "Fahrerstand"
 	var eye: Array = cab.eye.position_m
 	var top: float = eye[2] - 0.70
 	var kit := MeshKit.new()
+	_close(kit, top, PANEL, CONSOLE)
+	_partition(kit, eye[2])
+	for side: float in [-1.0, 1.0]:
+		_side_console(kit, side, top - 0.10, 1.25, func(_z: float) -> float: return 0.68, CONSOLE)
+	var wide := minf(0.86, _half(0.42))
 	# Pult: vorn flach, zum Fahrer hin geneigt
-	kit.box("farbe", Vector3(0, (FLOOR_Y + top - 0.10) / 2.0, 0.50), Vector3(1.62, top - 0.10 - FLOOR_Y, 0.28), DESK)
-	kit.quad("farbe", Vector3(-0.86, top + 0.04, 0.42), Vector3(0.86, top + 0.04, 0.42), Vector3(0.86, top - 0.05, 0.98), Vector3(-0.86, top - 0.05, 0.98), Vector3.UP, DESK)
-	kit.quad("farbe", Vector3(-0.86, top - 0.05, 0.98), Vector3(0.86, top - 0.05, 0.98), Vector3(0.86, top - 0.13, 0.98), Vector3(-0.86, top - 0.13, 0.98), Vector3.BACK, PANEL)
-	kit.quad("farbe", Vector3(-0.86, top - 0.13, 0.98), Vector3(0.86, top - 0.13, 0.98), Vector3(0.86, top - 0.13, 0.42), Vector3(-0.86, top - 0.13, 0.42), Vector3.DOWN, PANEL)
+	kit.box("farbe", Vector3(0, (FLOOR_Y + top - 0.10) / 2.0, 0.50), Vector3(2.0 * wide - 0.10, top - 0.10 - FLOOR_Y, 0.28), DESK)
+	kit.quad("farbe", Vector3(-wide, top + 0.04, 0.42), Vector3(wide, top + 0.04, 0.42), Vector3(wide, top - 0.05, 0.98), Vector3(-wide, top - 0.05, 0.98), Vector3.UP, DESK)
+	kit.quad("farbe", Vector3(-wide, top - 0.05, 0.98), Vector3(wide, top - 0.05, 0.98), Vector3(wide, top - 0.13, 0.98), Vector3(-wide, top - 0.13, 0.98), Vector3.BACK, PANEL)
+	kit.quad("farbe", Vector3(-wide, top - 0.13, 0.98), Vector3(wide, top - 0.13, 0.98), Vector3(wide, top - 0.13, 0.42), Vector3(-wide, top - 0.13, 0.42), Vector3.DOWN, PANEL)
 	# Runde Vorderkante mit Handauflage
-	kit.rod("farbe", Vector3(-0.86, top - 0.075, 0.985), Vector3(0.86, top - 0.075, 0.985), 0.030, RIM, 14)
+	kit.rod("farbe", Vector3(-wide, top - 0.075, 0.985), Vector3(wide, top - 0.075, 0.985), 0.030, RIM, 14)
 	# Ablage unter der Scheibe mit Lüftungsschlitzen
-	kit.box("farbe", Vector3(0, top + 0.035, 0.30), Vector3(1.72, 0.02, 0.26), CONSOLE)
-	for i in 26:
-		kit.box("farbe", Vector3(-0.75 + 0.06 * i, top + 0.047, 0.26), Vector3(0.042, 0.004, 0.10), PANEL)
+	for i in 20:
+		kit.box("farbe", Vector3(-0.57 + 0.06 * i, top + 0.043, 0.33), Vector3(0.042, 0.004, 0.10), PANEL)
 	# Seitenkonsolen, zum Fahrer gedreht
 	for side: float in [-1.0, 1.0]:
 		var turn := Basis(Vector3.UP, side * deg_to_rad(-24))

@@ -30,6 +30,10 @@ func select(_course_id: StringName, _trip_id: StringName, _call_index := 0) -> b
 	return false
 
 
+func reroute(_course_id: StringName, _trip_id: StringName, _place: TvTrackPosition, _only_check := false) -> bool:
+	return false
+
+
 func course_title(_course_id: StringName) -> String:
 	return "Testgleis"
 

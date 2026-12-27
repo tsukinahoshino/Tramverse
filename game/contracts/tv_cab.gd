@@ -15,6 +15,10 @@ signal command_changed(command: TvDriveCommand)
 @abstract func set_layout(scale_factor: float, lever_left: bool) -> void
 ## Touchflächen und Anzeigen ein- oder ausblenden, das Pult bleibt.
 @abstract func set_overlay(shown: bool) -> void
+## Bild des Bordgeräts (IBIS) am Pult, Seitenverhältnis 16:9. null baut das Gerät ab.
+@abstract func show_device(picture: Texture2D) -> void
+## Ecken des Bordgeräts im Raum der Szene, links oben beginnend im Uhrzeigersinn. Leer ohne Gerät.
+@abstract func device_corners() -> PackedVector3Array
 ## Bild des Außenspiegels für die Abfertigung, null blendet es aus.
 @abstract func show_mirror(picture: Texture2D) -> void
 ## Totmann und Türen bedienen sich je nach Regel anders.

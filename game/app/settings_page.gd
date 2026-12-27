@@ -58,6 +58,9 @@ func controls() -> Array:
 	var out := _slider("Größe der Bedienflächen", 0.7, 1.4, 0.05, settings.control_scale, _percent, func(value: float) -> void: settings.control_scale = value)
 	out.append_array(_slider("Tempo beim Umsehen", 0.3, 2.5, 0.1, settings.look_speed, _percent, func(value: float) -> void: settings.look_speed = value))
 	out.append_array([_heading("Fahrhebel"), TvLook.choice(["Links", "Rechts"], 0 if settings.lever_left else 1, func(i: int) -> void: change.call(func() -> void: settings.lever_left = i == 0))])
+	if not OS.has_feature("mobile"):
+		out.append_array([_heading("IBIS im Fahrerstand"), TvLook.choice(["Selbst anmelden", "Vorkonfiguriert"], int(not settings.ibis_manual), func(i: int) -> void: change.call(func() -> void: settings.ibis_manual = i == 0)),
+			_note("Selbst anmelden: Linie und Kurs stehen auf dem Dienstzettel. Gilt ab der nächsten Fahrt.")])
 	return out
 
 

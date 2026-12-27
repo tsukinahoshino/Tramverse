@@ -21,6 +21,8 @@ signal message(kind: StringName, data: Dictionary)
 @abstract func snapshot() -> TvSnapshot
 ## Übernimmt einen Kurs. vehicle_id ersetzt das Fahrzeug des Kurses, zum Beispiel durch einen Arbeitswagen. Gibt die Fahrzeugnummer zurück oder -1.
 @abstract func take_control(course_id: StringName, vehicle_id := &"") -> int
+## Freie Fahrt des Spielers auf einen anderen Fahrweg umstellen, siehe TvTimetableApi.reroute(). Fahrten nach Fahrplan bleiben, wie sie sind.
+@abstract func change_route(trip_id: StringName, only_check := false) -> bool
 @abstract func release_control() -> void
 @abstract func player_command(command: TvDriveCommand) -> void
 ## Schienenzustand (dry, rain, snow) und Beladung des Spielerfahrzeugs von 0 bis 1.

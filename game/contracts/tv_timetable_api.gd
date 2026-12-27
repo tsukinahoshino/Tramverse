@@ -16,6 +16,9 @@ extends RefCounted
 @abstract func trip(trip_id: StringName) -> TvTrip
 ## Setzt einen Kurs auf eine seiner Fahrten, ohne call_index auf deren Anfang. Sonst beginnt der Dienst an diesem Halt, der letzte zählt nicht.
 @abstract func select(course_id: StringName, trip_id: StringName, call_index := 0) -> bool
+## Stellt einen freien Kurs auf den Fahrweg einer anderen freien Fahrt um, ab der Stelle place des Wagens. false, wenn dieser Fahrweg hier nicht
+## in Fahrtrichtung weiterführt oder kein Halt mehr folgt. only_check ändert nichts.
+@abstract func reroute(course_id: StringName, trip_id: StringName, place: TvTrackPosition, only_check := false) -> bool
 @abstract func course_title(course_id: StringName) -> String
 ## Auftrag nach dem Stand des Kurses. Ohne Wahl beginnt er mit der ersten Fahrt, die nach service_second noch läuft.
 ## null, wenn der Kurs nichts mehr zu tun hat.

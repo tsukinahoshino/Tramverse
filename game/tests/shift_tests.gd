@@ -96,6 +96,7 @@ func _run() -> void:
 	_app.settings.traffic = false
 	_app.settings.passengers = 1
 	_app.settings.auto_switches = true
+	_app.settings.ibis_manual = false
 	_app.settings.shift_length = 0
 	_app.settings.trouble = 1
 	_app.settings.realistic_shift = true

@@ -28,6 +28,8 @@ var _order: TvWorkOrder
 ## Laufender Dienst, solange eine Fahrt oder die Halle dazu gehört.
 var _shift: TvShift
 var _hall: TvHallPanel
+var ibis: TvIbis
+var _ibis_panel: TvIbisPanel
 ## Endhalt einer Dienstfahrt: Bericht, bis alle ausgestiegen sind.
 var _arrived := {}
 ## Breite und Länge des Pakets, für den Sonnenstand.
@@ -234,6 +236,8 @@ func _drop_hud() -> void:
 		hud.queue_free()
 		hud = null
 	_hall = null
+	ibis = null
+	_ibis_panel = null
 	_arrived = {}
 
 
@@ -322,6 +326,8 @@ func start(next: Dictionary) -> void:
 	if _order:
 		hud.set_work(_order)
 		hud.guest = session.get("guest", "")
+	if _cab and _order == null:
+		_start_ibis()
 	if in_hall:
 		_enter_hall()
 	menu.visible = false
@@ -339,11 +345,15 @@ func start(next: Dictionary) -> void:
 
 ## Halle: Panel für Rundgang und Aufrüsten. Das Tor bleibt zu, deshalb kommt kein Fahrbefehl an.
 func _enter_hall() -> void:
+	_ibis_panel.visible = false
 	_hall = TvHallPanel.new()
 	hud.add_child(_hall)
 	_hall.place_wanted.connect(func(place: StringName) -> void:
 		systems.rendering.show_hall(place)
-		_cab.set_overlay(place == &"cab"))
+		_cab.set_overlay(place == &"cab")
+		_ibis_panel.visible = place == &"cab")
+	_hall.ibis = null if ibis.logged_in() else ibis
+	_hall.ibis_wanted.connect(func() -> void: _ibis_panel.open())
 	_hall.control_wanted.connect(func(function: StringName, label: String) -> void: _cab.point_at(function, label))
 	_hall.operate_wanted.connect(func(function: StringName) -> void: _cab.operate(function))
 	_hall.finished.connect(func() -> void:
@@ -352,6 +362,52 @@ func _enter_hall() -> void:
 		menu.shifts.show_book())
 	_hall.set_layout(settings.control_scale * TvSettings.device_scale())
 	_hall.begin(_shift, menu.shifts.signs())
+
+
+## Bordrechner einrichten. Am PC meldet sich der Fahrer selbst an, am Handy und in Aufgaben ist das schon geschehen.
+func _start_ibis() -> void:
+	var by_hand: bool = settings.ibis_by_hand() and session.mode in [&"free", &"timetable", &"shift", &"hall"]
+	var trip := systems.timetable.trip(_current.guidance.trip_id) if _current.guidance else null
+	if trip == null:
+		return
+	ibis = TvIbis.new()
+	ibis.signed_on.connect(_on_signed.bind(true))
+	ibis.signed_off.connect(_on_signed.bind(false))
+	ibis.announced.connect(func(text: String) -> void: hud.toast(text, 4.0))
+	ibis.begin(systems.timetable, systems.simulation, StringName(session.course), trip, not by_hand or _shift != null and _shift.signed_on == trip.course_id)
+	_ibis_panel = TvIbisPanel.new()
+	hud.add_child(_ibis_panel)
+	_ibis_panel.begin(ibis)
+	_cab.show_device(_ibis_panel.picture())
+	hud.offer_device(by_hand)
+	hud.device_pressed.connect(_toggle_ibis)
+	_apply_settings()
+
+
+func _on_signed(on: bool) -> void:
+	systems.simulation.set_auto_switches(settings.auto_switches and on)
+	if _shift and _current.guidance:
+		var trip := systems.timetable.trip(_current.guidance.trip_id)
+		_shift.signed_on = trip.course_id if on and trip else &""
+
+
+func _toggle_ibis() -> void:
+	if _ibis_panel and settings.ibis_by_hand() and _ibis_panel.visible:
+		_ibis_panel.open(not _ibis_panel.is_open())
+
+
+## Trifft der Finger das kleine Gerät am Pult?
+func _on_device(at: Vector2) -> bool:
+	var camera := get_viewport().get_camera_3d()
+	var corners := _cab.device_corners() if _cab and _ibis_panel and view == &"cab" else PackedVector3Array()
+	if camera == null or corners.is_empty():
+		return false
+	var shape := PackedVector2Array()
+	for corner in corners:
+		if camera.is_position_behind(corner):
+			return false
+		shape.append(camera.unproject_position(corner))
+	return Geometry2D.is_point_in_polygon(at, shape)
 
 
 func _hall_command(command: TvDriveCommand) -> void:
@@ -456,6 +512,8 @@ func _on_message(kind: StringName, data: Dictionary) -> void:
 		return
 	if kind == &"crash" and _shift:
 		_shift.crashes += 1
+	if kind == &"stop_departure" and ibis:
+		ibis.leave_stop()
 	if kind == &"trip_end":
 		if _shift:
 			_arrived = data.report
@@ -580,7 +638,7 @@ func _show_fps() -> void:
 
 func _apply_settings() -> void:
 	systems.simulation.set_weather(session.get("weather", settings.weather))
-	systems.simulation.set_auto_switches(settings.auto_switches)
+	systems.simulation.set_auto_switches(settings.auto_switches and (ibis == null or ibis.logged_in()))
 	systems.rendering.set_quality(settings.quality)
 	systems.rendering.set_picture(settings.render_scale, settings.brightness)
 	_apply_display()
@@ -591,6 +649,8 @@ func _apply_settings() -> void:
 		hud.set_layout(scale_factor)
 	if _hall:
 		_hall.set_layout(scale_factor)
+	if _ibis_panel:
+		_ibis_panel.set_layout(scale_factor)
 
 
 func _physics_process(_delta: float) -> void:
@@ -618,7 +678,14 @@ func _process(delta: float) -> void:
 	systems.rendering.apply(_previous, _current, Engine.get_physics_interpolation_fraction())
 	if _cab and _current.player >= 0:
 		_cab.show_state(_current.vehicles[_current.player])
-		_cab.show_guidance(null if _hall else _current.guidance, _shift.clock if _hall else _current.service_second)
+		var guidance := _current.guidance
+		if ibis:
+			var state := _current.vehicles[_current.player]
+			_ibis_panel.standing = state.speed_mps == 0.0
+			ibis.power(state.battery_v > 0.0)
+			ibis.follow(guidance, _shift.clock if _hall else _current.service_second)
+			guidance = ibis.filter(guidance)
+		_cab.show_guidance(null if _hall else guidance, _shift.clock if _hall else _current.service_second)
 		_cab.show_mirror(systems.rendering.mirror())
 	if _hall and _current.player >= 0 and not get_tree().paused:
 		_hall.show_state(_current.vehicles[_current.player], delta)
@@ -647,7 +714,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not driving:
 		return
 	if event is InputEventScreenTouch:
-		if event.pressed:
+		if event.pressed and _on_device(event.position):
+			_toggle_ibis()
+		elif event.pressed:
 			_fingers[event.index] = event.position
 		else:
 			_fingers.erase(event.index)
@@ -667,6 +736,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo:
 		if event.physical_keycode == KEY_C:
 			next_view()
+		elif event.physical_keycode == KEY_K:
+			_toggle_ibis()
 		elif event.physical_keycode == KEY_E:
 			toggle_tool()
 		elif event.physical_keycode == KEY_ESCAPE:

@@ -17,6 +17,8 @@ var traffic := true
 ## Fahrgäste: 0 keine, 1 normal, 2 viele.
 var passengers := 1
 var auto_switches := false
+## Am PC: Linie und Kurs selbst am IBIS eingeben. Am Handy ist das Gerät immer vorkonfiguriert, siehe ibis_by_hand().
+var ibis_manual := true
 ## Totmann auch außerhalb des Schichtdiensts. Im Schichtdienst gilt er, solange realistic_shift an ist.
 var realistic := false
 var realistic_shift := true
@@ -68,6 +70,7 @@ func load_file() -> void:
 	traffic = file.get_value("fahrt", "verkehr", traffic)
 	passengers = clampi(file.get_value("fahrt", "fahrgaeste", passengers), 0, 2)
 	auto_switches = file.get_value("fahrt", "weichen_automatisch", auto_switches)
+	ibis_manual = file.get_value("fahrt", "ibis_eingeben", ibis_manual)
 	realistic = file.get_value("dienst", "realistisch", realistic)
 	realistic_shift = file.get_value("dienst", "realistisch_schicht", realistic_shift)
 	doors_by_passengers = file.get_value("dienst", "tueren_einzeln", doors_by_passengers)
@@ -99,6 +102,7 @@ func save_file() -> void:
 	file.set_value("fahrt", "verkehr", traffic)
 	file.set_value("fahrt", "fahrgaeste", passengers)
 	file.set_value("fahrt", "weichen_automatisch", auto_switches)
+	file.set_value("fahrt", "ibis_eingeben", ibis_manual)
 	file.set_value("dienst", "realistisch", realistic)
 	file.set_value("dienst", "realistisch_schicht", realistic_shift)
 	file.set_value("dienst", "totmann_tippen", deadman_pulse)
@@ -127,6 +131,10 @@ func rules(mode: StringName) -> TvOperationRules:
 	if mode != &"hall" and not (realistic_shift if mode == &"shift" else realistic):
 		return TvOperationRules.new(&"off", doors_by_passengers)
 	return TvOperationRules.new(&"pulse" if deadman_pulse else &"hold", doors_by_passengers)
+
+
+func ibis_by_hand() -> bool:
+	return ibis_manual and not OS.has_feature("mobile")
 
 
 ## Bedienflächen sollen auf jedem Gerät etwa gleich groß in der Hand liegen. Bezug ist ein Telefon mit 68 mm Bildhöhe.

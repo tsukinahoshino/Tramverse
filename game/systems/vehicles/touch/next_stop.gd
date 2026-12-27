@@ -50,7 +50,7 @@ func _draw() -> void:
 	var pad := size.y * 0.12
 	text(Vector2(pad, size.y * 0.19), "Nächster Halt" if not _at_stop else "Am Halteplatz", size.y * 0.135, GREEN if _at_stop else MUTED, HORIZONTAL_ALIGNMENT_LEFT)
 	text(Vector2(size.x - pad, size.y * 0.19), _clock, size.y * 0.16, TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
-	var title := _name if _name != "" else "kein Halt voraus"
+	var title := _name if _name != "" else _destination if _destination.begins_with("IBIS") else "kein Halt voraus"
 	fitted(Vector2(pad, size.y * 0.47), title, size.y * 0.235, size.x - pad * 2.0)
 	var way := ""
 	if _name != "":
@@ -63,5 +63,5 @@ func _draw() -> void:
 		text(Vector2(size.x - pad, size.y * 0.72), _time, size.y * 0.16, TEXT, HORIZONTAL_ALIGNMENT_RIGHT)
 		var tint := GREEN if _delay >= -30 and _delay <= 60 else AMBER if _delay > -60 and _delay <= 180 else RED
 		text(Vector2(size.x - pad, size.y * 0.89), delay_text(_delay), size.y * 0.13, tint, HORIZONTAL_ALIGNMENT_RIGHT)
-	var line := "Linie %s › %s" % [_line, _destination] if _line != "" else _destination
+	var line := "Linie %s › %s" % [_line, _destination] if _line != "" else "" if _destination.begins_with("IBIS") else _destination
 	fitted(Vector2(pad, size.y * 0.89), line, size.y * 0.12, size.x - pad * 2.0 - (size.y * 0.5 if _scheduled else 0.0), MUTED)

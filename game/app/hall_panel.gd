@@ -8,6 +8,7 @@ signal finished
 signal control_wanted(function: StringName, label: String)
 ## Knopf im Feld: Der Fahrerstand soll das Element selbst betätigen.
 signal operate_wanted(function: StringName)
+signal ibis_wanted
 
 const Prep := preload("res://app/prep_check.gd")
 const PLACE_KEYS := "Beobachtung antippen, wenn sie ein Mangel ist"
@@ -16,6 +17,8 @@ var shift: TvShift
 var prep := Prep.new()
 ## Ziele zur Auswahl beim Einstellen der Anzeige, das erste ist richtig.
 var signs: PackedStringArray = []
+## Gesetzt, wenn sich der Fahrer selbst anmeldet. Dann schließt die Anmeldung den letzten Schritt ab.
+var ibis: TvIbis
 var _place := 0
 var _panel := PanelContainer.new()
 var _body := VBoxContainer.new()
@@ -145,7 +148,13 @@ func _show_step() -> void:
 	bar.add_theme_stylebox_override("fill", TvLook.box(TvLook.ACCENT, Color.TRANSPARENT, 4, 1))
 	_body.add_child(bar)
 	_body.add_child(TvLook.label(step[1], 21))
-	if step[0] == &"sign":
+	if step[0] == &"sign" and ibis:
+		_body.add_child(TvLook.label("Am IBIS links am Pult mit Linie und Kurs vom Dienstzettel anmelden.", 17, TvLook.SOFT))
+		var open := TvLook.button("IBIS öffnen", func() -> void: ibis_wanted.emit(), true)
+		open.custom_minimum_size = Vector2(0, 46)
+		open.add_theme_font_size_override("font_size", 18)
+		_body.add_child(open)
+	elif step[0] == &"sign":
 		var order := Array(signs)
 		order.sort()
 		for name: String in order:
@@ -204,6 +213,10 @@ func complain() -> void:
 ## Jedes Bild: Zustand des Wagens und die Uhr der Schicht.
 func show_state(state: TvVehicleState, delta: float) -> void:
 	if not walking():
+		if ibis and prep.current() == &"sign" and ibis.logged_in():
+			prep.confirm_sign()
+			finished.emit()
+			return
 		prep.watch(state, delta)
 		_point()
 	if _clock:

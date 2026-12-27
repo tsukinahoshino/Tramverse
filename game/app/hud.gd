@@ -6,6 +6,7 @@ signal pause_pressed
 signal view_pressed
 signal checked
 signal tool_pressed
+signal device_pressed
 signal action_chosen(action: StringName, value: int)
 
 const Push := preload("res://core/touch/push.gd")
@@ -29,6 +30,7 @@ var actions := ActionPanel.new()
 var _root := Control.new()
 var _pause := Push.new()
 var _view := Push.new()
+var _device := Push.new()
 var _notice := Label.new()
 ## Siehe TvMenu.facts.
 var facts := {}:
@@ -58,7 +60,7 @@ func _init() -> void:
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
-	for pair: Array in [[_pause, "pause", pause_pressed], [_view, "camera", view_pressed]]:
+	for pair: Array in [[_pause, "pause", pause_pressed], [_view, "camera", view_pressed], [_device, "ibis", device_pressed]]:
 		var push: Push = pair[0]
 		push.symbol = pair[1]
 		push.color = TvLook.ACCENT
@@ -66,6 +68,7 @@ func _init() -> void:
 			if value > 0.5:
 				pair[2].emit())
 		_root.add_child(push)
+	_device.visible = false
 	_root.add_child(status)
 	_root.add_child(actions)
 	actions.chosen.connect(func(action: StringName, value: int) -> void: action_chosen.emit(action, value))
@@ -109,6 +112,13 @@ func set_mode(mode: StringName) -> void:
 	_arrange()
 
 
+## Knopf für das IBIS am PC.
+func offer_device(offered: bool) -> void:
+	_device.visible = offered
+	_device.tooltip_text = "IBIS · Taste K"
+	_arrange()
+
+
 func set_layout(scale_factor: float) -> void:
 	_scale = scale_factor
 	_arrange()
@@ -124,6 +134,8 @@ func _arrange() -> void:
 	_pause.position = Vector2(area.end.x - 80.0 * u, area.position.y)
 	_view.size = Vector2(80.0, 80.0) * u
 	_view.position = _pause.position - Vector2(90.0 * u, 0)
+	_device.size = _view.size
+	_device.position = _pause.position - Vector2((180.0 if _view.visible else 90.0) * u, 0)
 	_notice.add_theme_font_size_override("font_size", roundi(13.0 * clampf(u, 0.8, 1.2)))
 	_notice.reset_size()
 	_notice.position = Vector2(area.end.x - _notice.size.x, area.position.y + 84.0 * u)

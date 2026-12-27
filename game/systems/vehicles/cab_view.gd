@@ -58,6 +58,9 @@ var _mirror := TextureRect.new()
 ## Fahrpedal und Bremspedal statt eines Hebels.
 var _pedals := false
 var _powered := true
+## Bordgerät links am Pult.
+var _device: Node3D
+var _device_face: MeshInstance3D
 var _frozen := false
 
 
@@ -344,6 +347,63 @@ func operate(function: StringName) -> void:
 
 func set_overlay(shown: bool) -> void:
 	_layer.visible = shown
+
+
+## Größe des Bildschirms. Der Platz links neben der Anzeige folgt einem Foto aus dem 48T in Brandenburg, in den übrigen Wagen ist er
+## angenommen. Es steht etwas höher als dort, damit die Bedienflächen es nicht verdecken.
+## Ein Knoten Pult/ibis im Modell geht vor.
+const DEVICE_M := Vector2(0.30, 0.169)
+const DEVICE_AT := Transform3D(Basis(Vector3(0.9063, 0.0, -0.4226), Vector3(-0.1786, 0.9063, -0.3830), Vector3(0.3830, 0.4226, 0.8214)), Vector3(-0.60, 1.765, 0.55))
+
+
+func show_device(picture: Texture2D) -> void:
+	if picture == null:
+		if _device:
+			_device.queue_free()
+			_device = null
+		return
+	if _device == null:
+		_device = Node3D.new()
+		_device.transform = DEVICE_AT.orthonormalized()
+		var place := find_child("ibis", true, false) as Node3D
+		if place:
+			_device.transform = place.transform
+		add_child(_device)
+		var case := MeshInstance3D.new()
+		var body := BoxMesh.new()
+		body.size = Vector3(DEVICE_M.x + 0.016, DEVICE_M.y + 0.016, 0.035)
+		case.mesh = body
+		case.position.z = -0.0185
+		var dark := StandardMaterial3D.new()
+		dark.albedo_color = Color("17181b")
+		dark.roughness = 0.7
+		case.material_override = dark
+		_device.add_child(case)
+		var foot := MeshInstance3D.new()
+		var post := BoxMesh.new()
+		post.size = Vector3(0.05, 0.30, 0.03)
+		foot.mesh = post
+		foot.position = Vector3(0.0, -DEVICE_M.y / 2.0 - 0.13, -0.035)
+		foot.material_override = dark
+		_device.add_child(foot)
+		_device_face = MeshInstance3D.new()
+		var face := QuadMesh.new()
+		face.size = DEVICE_M
+		_device_face.mesh = face
+		var glow := StandardMaterial3D.new()
+		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		glow.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		_device_face.material_override = glow
+		_device.add_child(_device_face)
+	(_device_face.material_override as StandardMaterial3D).albedo_texture = picture
+
+
+func device_corners() -> PackedVector3Array:
+	var out := PackedVector3Array()
+	if _device and _device_face.is_inside_tree():
+		for corner: Vector2 in [Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+			out.append(_device_face.global_transform * Vector3(corner.x * DEVICE_M.x / 2.0, corner.y * DEVICE_M.y / 2.0, 0.0))
+	return out
 
 
 func show_mirror(picture: Texture2D) -> void:

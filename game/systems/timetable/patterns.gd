@@ -2,6 +2,9 @@ extends TvTimetableApi
 ## Kurse und Aufträge eines Betriebstags. Jeder Fahrweg ist außerdem als freie Fahrt ohne Zeiten fahrbar.
 
 const FREE := "frei/"
+## So weit hinter dem Halteplatz gilt ein Halt beim Umstellen noch als der nächste, und so nah davor steht der Wagen schon an ihm.
+const AT_STOP_M := 3.0
+const BEFORE_STOP_M := 12.0
 
 var _city: TvCityPackage
 var _track: TvTrackApi
@@ -14,6 +17,8 @@ var _trips := {}
 var _scheduled := PackedStringArray()
 ## Kurs -> [Fahrt, nächster Halt]. Fehlt, solange der Kurs noch nicht begonnen hat.
 var _progress := {}
+## Umgestellter freier Kurs -> Fahrweg.
+var _routes := {}
 var _delay := {}
 
 
@@ -37,7 +42,7 @@ func setup(city: TvCityPackage, track: TvTrackApi) -> Error:
 func _free_runs() -> void:
 	for id: String in _patterns:
 		var pattern: Dictionary = _patterns[id]
-		var trip := _trip(FREE + id, FREE + id, pattern)
+		var trip := _trip(FREE + id, FREE + id, id)
 		for i in pattern.platforms.size():
 			trip.arrivals.append(-1)
 			trip.departures.append(-1)
@@ -46,8 +51,11 @@ func _free_runs() -> void:
 		_trips[FREE + id] = trip
 
 
-func _trip(trip_id: String, course_id: String, pattern: Dictionary) -> TvTrip:
+func _trip(trip_id: String, course_id: String, pattern_id: String) -> TvTrip:
+	var pattern: Dictionary = _patterns[pattern_id]
 	var trip := TvTrip.new()
+	trip.pattern_id = pattern_id
+	trip.pattern_line = pattern.line
 	trip.trip_id = trip_id
 	trip.course_id = course_id
 	trip.line = "" if trip_id.begins_with(FREE) else pattern.line
@@ -101,6 +109,7 @@ func open_day(service_date: String) -> PackedStringArray:
 	_titles.clear()
 	_trips.clear()
 	_progress.clear()
+	_routes.clear()
 	_delay.clear()
 	_scheduled.clear()
 	_free_runs()
@@ -110,7 +119,7 @@ func open_day(service_date: String) -> PackedStringArray:
 			continue
 		var list := []
 		for item in _city.rows("SELECT t.id, t.start_s, t.end_s, t.pattern_id FROM course_trip x JOIN trip t ON t.id = x.trip_id WHERE x.course_id = ? ORDER BY x.seq", [row.id]):
-			var trip := _trip(item.id, row.id, _patterns[item.pattern_id])
+			var trip := _trip(item.id, row.id, item.pattern_id)
 			trip.start_s = item.start_s
 			trip.end_s = item.end_s
 			for call in _city.rows("SELECT arrival_s, departure_s FROM call WHERE trip_id = ? ORDER BY seq", [item.id]):
@@ -153,6 +162,52 @@ func select(course_id: StringName, trip_id: StringName, call_index := 0) -> bool
 				return false
 			_progress[String(course_id)] = [i, call_index]
 			_delay.erase(String(course_id))
+			return true
+	return false
+
+
+## Fahrwegstück jedes Halts, der Reihe nach. Leer, wenn ein Halt nicht am Fahrweg liegt.
+func _stop_legs(pattern: Dictionary) -> Array:
+	var out := []
+	var leg := 0
+	var before := -INF
+	for id: StringName in pattern.platforms:
+		var spot: Dictionary = _city.rows("SELECT stop_segment, stop_at_m FROM platform WHERE id = ?", [String(id)])[0]
+		var segment := _track.segment_index(spot.stop_segment)
+		while leg < pattern.route.size():
+			var along: float = spot.stop_at_m if pattern.forward[leg] else -spot.stop_at_m
+			if pattern.route[leg] == segment and along > before:
+				out.append([leg, along])
+				before = along
+				break
+			leg += 1
+			before = -INF
+		if leg == pattern.route.size():
+			return []
+	return out
+
+
+func reroute(course_id: StringName, trip_id: StringName, place: TvTrackPosition, only_check := false) -> bool:
+	var course := String(course_id)
+	if not course.begins_with(FREE) or not _courses.has(course) or not String(trip_id).begins_with(FREE) or not _trips.has(String(trip_id)):
+		return false
+	var id := String(trip_id).trim_prefix(FREE)
+	var pattern: Dictionary = _patterns[id]
+	var legs := _stop_legs(pattern)
+	for leg: int in pattern.route.size():
+		if pattern.route[leg] != place.segment or bool(pattern.forward[leg]) != place.facing_forward:
+			continue
+		var along := place.offset_m if place.facing_forward else -place.offset_m
+		for next in legs.size():
+			if legs[next][0] < leg or legs[next][0] == leg and legs[next][1] < along - AT_STOP_M:
+				continue
+			if next == legs.size() - 1 and legs[next][0] == leg and legs[next][1] < along + BEFORE_STOP_M:
+				break       # steht schon am letzten Halt
+			if not only_check:
+				_courses[course] = [[_trips[String(trip_id)], id]]
+				_titles[course] = pattern.destination
+				_progress[course] = [0, next]
+				_routes[course] = id
 			return true
 	return false
 
@@ -228,10 +283,18 @@ func delay_s(course_id: StringName) -> int:
 
 
 func save_state() -> Dictionary:
-	return {"progress": _progress.duplicate(true), "delay": _delay.duplicate()}
+	return {"progress": _progress.duplicate(true), "delay": _delay.duplicate(), "routes": _routes.duplicate()}
 
 
 func load_state(state: Dictionary) -> Error:
+	_routes = {}
+	for course: String in state.get("routes", {}):
+		var id: String = state.routes[course]
+		if not _patterns.has(id) or not _courses.has(course):
+			return ERR_INVALID_DATA
+		_routes[course] = id
+		_courses[course] = [[_trips[FREE + id], id]]
+		_titles[course] = _patterns[id].destination
 	_progress = {}
 	for course: String in state.progress:
 		if not _courses.has(course):

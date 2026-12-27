@@ -75,6 +75,8 @@ var crashes := 0
 var swaps := 0
 var broken_down := 0
 var handed_over := false
+## Kurs, mit dem der jetzige Wagen am IBIS angemeldet ist.
+var signed_on := &""
 var _rng := RandomNumberGenerator.new()
 
 
@@ -150,6 +152,7 @@ func _assign(other_than := &"") -> void:
 	var lot: Array = lots[_rng.randi_range(0, lots.size() - 1)]
 	var pick: Array = lot[0]
 	vehicle = StringName(pick[0])
+	signed_on = &""
 	vehicle_name = pick[1]
 	real_number = lot[1] > 0
 	car_number = lot[1] if real_number else _rng.randi_range(1, 40)
@@ -402,7 +405,7 @@ func save() -> Dictionary:
 		"wish": wish, "vehicle": vehicle, "vehicle_name": vehicle_name, "car": car_number, "real": real_number, "faults": faults.map(func(f: TvFault) -> Dictionary: return f.save()), "damage": damage,
 		"reported": reported, "missed": missed, "false_alarms": false_alarms, "repaired": repaired, "clock": clock, "hall": starts_in_hall, "sick": sick,
 		"cancelled": cancelled.map(func(id: StringName) -> String: return String(id)), "relief_late": relief_late_s, "extra": extra, "extra_state": extra_state, "reports": reports,
-		"crashes": crashes, "swaps": swaps, "broken_down": broken_down, "handed_over": handed_over, "rng": str(_rng.state), "seed": str(_rng.seed)}
+		"crashes": crashes, "swaps": swaps, "broken_down": broken_down, "handed_over": handed_over, "signed_on": signed_on, "rng": str(_rng.state), "seed": str(_rng.seed)}
 
 
 ## null, wenn der Stand nicht zu diesem Paket passt. p_pool wie bei plan().
@@ -451,6 +454,7 @@ static func restore(state: Dictionary, timetable: TvTimetableApi, p_pool: Array)
 	out.swaps = int(state.swaps)
 	out.broken_down = int(state.broken_down)
 	out.handed_over = state.handed_over
+	out.signed_on = StringName(state.get("signed_on", ""))
 	out._rng.seed = int(state.seed)
 	out._rng.state = int(state.rng)
 	return out

@@ -911,6 +911,15 @@ func take_control(course_id: StringName, vehicle_id := &"") -> int:
 	return run.handle
 
 
+func change_route(trip_id: StringName, only_check := false) -> bool:
+	var run: Run = _runs.get(_player_course)
+	if run == null or not _timetable.reroute(_player_course, trip_id, _vehicles.state(run.handle).front, only_check):
+		return false
+	if not only_check:
+		_refresh_job(run)
+	return true
+
+
 func release_control() -> void:
 	if _player_course != &"" and _runs.has(_player_course):
 		var run: Run = _runs[_player_course]

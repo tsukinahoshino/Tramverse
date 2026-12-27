@@ -124,6 +124,7 @@ func _run() -> void:
 	_app.settings.auto_switches = false
 	_app.settings.weather = &"clear"
 	_app.settings.traffic = false
+	_app.settings.ibis_manual = false
 	_app.settings.passengers = 0
 	_app.settings.daytime = 0
 	_check(_app.systems.timetable.free_courses().size() == _want[1], "Fahrwege der freien Fahrt (%d)" % _app.systems.timetable.free_courses().size())

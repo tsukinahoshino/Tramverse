@@ -83,6 +83,10 @@ func set_conditions(_rail: StringName, _load_share: float) -> void:
 	pass
 
 
+func change_route(_trip_id: StringName, _only_check := false) -> bool:
+	return false
+
+
 func set_auto_switches(_enabled: bool) -> void:
 	pass
 

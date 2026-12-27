@@ -357,6 +357,18 @@ GODOT=<godot> python -m pytest tests
 
 Bilder aufnehmen: `game/tests/app_bilder.gd`.
 
+### Automatischer Bau auf GitHub
+
+Der Ablauf „Release bauen“ (`.github/workflows/release.yml`) baut aus `main` alle fünf Städte, führt die Tests aus und erzeugt APK, Setup-EXE und MSI. Er startet nur von Hand unter „Actions“. Mit dem Haken „Als Release veröffentlichen“ legt er den Tag `v<Version>` und das Release mit dem Text aus `docs/releases/<Version>.md` an, sonst liegen die Dateien sieben Tage beim Lauf.
+
+| Secret | Inhalt |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | der Android-Schlüsselspeicher, mit Base64 als Text |
+| `ANDROID_KEYSTORE_PASSWORD` | das Passwort dazu, der Eintrag heißt `tramverse` |
+| `PAKET_SCHLUESSEL` | Inhalt von `private.pem` für die Stadtpakete |
+
+Mit anderen Schlüsseln nehmen installierte Apps weder Updates noch Stadtpakete an. Der Bau bricht deshalb ab, wenn ein Schlüssel nicht der bisherige ist. Dieselben Schritte laufen unter Linux auch ohne GitHub mit `tools/release/bauen.sh`.
+
 ## Änderungen am Vertrag
 
 **1.6.0** (Fahrleitung): Der Gleisgraph kennt `masts`, dazu die Tabellen `mast` und `mast_track`: Standort, Bauform, Ausleger oder Querseil mit Partner, Höhe, getragene Gleise, Leuchte, Gewichte, Nummer und der Nachweis des Standorts wie bei Signalen (T10). Pakete nach 1.5.0 bleiben lesbar, die App stellt dort alle Masten nach Regel auf. Der Signalkatalog nennt in `glyph` jetzt auch das Bild fester Tafeln (`sign_…`), der Fahrerstand in `desk` die Form des Pults, `TvRenderApi` kennt `set_picture` für Auflösung und Helligkeit.

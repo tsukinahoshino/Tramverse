@@ -1,0 +1,121 @@
+# Baut APK, Setup-EXE und MSI aus main, prüft sie und veröffentlicht sie auf Wunsch als Vorabversion.
+# Start: Actions → Release bauen → Run workflow. Braucht die Secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD und PAKET_SCHLUESSEL.
+name: Release bauen
+
+on:
+  workflow_dispatch:
+    inputs:
+      veroeffentlichen:
+        description: Als Release veröffentlichen (sonst nur bauen und als Artefakt ablegen)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  GODOT_URL: https://github.com/godotengine/godot/releases/download/4.8-stable
+  GODOT_SHA512: 3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b
+  VORLAGEN_SHA512: 1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307
+
+jobs:
+  bauen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: version
+        run: echo "version=$(sed -n 's/^version\/name="\(.*\)"/\1/p' game/export_presets.cfg | head -1)" >> "$GITHUB_OUTPUT"
+
+      - name: Werkzeuge
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq nsis wixl
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q -r tools/requirements.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          set +o pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" platform-tools "build-tools;36.1.0" "platforms;android-36" > /dev/null
+          test -x "$ANDROID_HOME/build-tools/36.1.0/apksigner"
+
+      - name: Godot
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o godot.zip "$GODOT_URL/Godot_v4.8-stable_linux.x86_64.zip"
+          curl -fsSL --retry 3 -o vorlagen.tpz "$GODOT_URL/Godot_v4.8-stable_export_templates.tpz"
+          printf '%s  godot.zip\n%s  vorlagen.tpz\n' "$GODOT_SHA512" "$VORLAGEN_SHA512" | sha512sum -c
+          unzip -q godot.zip
+          ziel="$HOME/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "$ziel"
+          unzip -qj vorlagen.tpz templates/version.txt templates/android_debug.apk templates/android_release.apk templates/windows_release_x86_64.exe templates/windows_release_x86_64_console.exe -d "$ziel"
+          rm vorlagen.tpz godot.zip
+          echo "GODOT=$RUNNER_TEMP/Godot_v4.8-stable_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Stadtpakete
+        env:
+          PAKET_SCHLUESSEL: ${{ secrets.PAKET_SCHLUESSEL }}
+        run: |
+          python tools/fetch_gut.py
+          umask 077
+          printf '%s\n' "$PAKET_SCHLUESSEL" > "$RUNNER_TEMP/paket.pem"
+          trap 'rm -f "$RUNNER_TEMP/paket.pem"' EXIT
+          tools/release/bauen.sh pakete "$RUNNER_TEMP/paket.pem"
+
+      - name: Tests
+        run: python -m pytest tests -q
+
+      - name: APK, EXE und MSI
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: tramverse
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          umask 077
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/android.keystore"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -di > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
+          trap 'rm -f "$RUNNER_TEMP/android.keystore"' EXIT
+          tools/release/bauen.sh export "$RUNNER_TEMP/out"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+        with:
+          name: tramverse
+          path: |
+            ${{ runner.temp }}/out/Tramverse-*
+            ${{ runner.temp }}/out/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  veroeffentlichen:
+    if: inputs.veroeffentlichen
+    needs: bauen
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.bauen.outputs.version }}
+    steps:
+      - run: gh run download "$GITHUB_RUN_ID" --name tramverse --dir dateien
+      - run: |
+          text="docs/releases/$VERSION.md"
+          if gh api -H "Accept: application/vnd.github.raw" "repos/$GH_REPO/contents/$text?ref=$GITHUB_SHA" > notizen.md; then
+            opt=(--notes-file notizen.md)
+          else
+            opt=(--generate-notes)
+          fi
+          case "$VERSION" in *-*) opt+=(--prerelease) ;; esac
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Tramverse $VERSION" "${opt[@]}" dateien/*

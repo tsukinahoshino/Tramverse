@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Baut alle fünf Städte und daraus APK, Setup-EXE und MSI. Läuft auf GitHub (.github/workflows/release.yml) und unter Linux von Hand.
+#
+#   tools/release/bauen.sh pakete <privater Paketschlüssel>
+#   tools/release/bauen.sh export <Zielordner>
+#
+# GODOT: Pfad zu Godot 4.8, die Exportvorlagen liegen am üblichen Ort. Für "export" zusätzlich ANDROID_HOME, JAVA_HOME und die drei Variablen
+# GODOT_ANDROID_KEYSTORE_RELEASE_PATH, _USER und _PASSWORD. Pakete: nsis, wixl.
+# Beide Schlüssel müssen die bisherigen sein, sonst nehmen installierte Apps weder Updates noch Stadtpakete an. Das prüft das Skript.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+: "${GODOT:?Pfad zu Godot fehlt}"
+CITIES="brandenburg-havel cottbus erfurt frankfurt-oder potsdam"
+APK_CERT=bf1c082bcb2e89c3af58e0c7e435de737e2fc3d281fa7ef9780a1e6eba08f293
+
+pakete() {
+	local key=$1 city jobs=()
+	if ! cmp -s <(openssl pkey -in "$key" -pubout) <(openssl pkey -pubin -in game/core/paket-schluessel.pub -pubout); then
+		echo "Der Paketschlüssel passt nicht zu game/core/paket-schluessel.pub" >&2; exit 1
+	fi
+	mkdir -p game/.godot
+	echo "res://bin/tram_core.gdextension" > game/.godot/extension_list.cfg
+	for city in $CITIES; do
+		python tools/tv.py build "packages-src/$city-current" --key "$key" --godot "$GODOT" --bundle --out "dist/$city" & jobs+=($!)
+	done
+	for job in "${jobs[@]}"; do wait "$job"; done
+	for city in $CITIES; do echo "$city-current"; done > game/packages/pakete.txt
+}
+
+exportieren() {
+	local target version settings tools
+	: "${ANDROID_HOME:?}" "${JAVA_HOME:?}" "${GODOT_ANDROID_KEYSTORE_RELEASE_PATH:?}"
+	mkdir -p "$1/win"; target=$(cd "$1" && pwd)
+	version=$(sed -n 's/^version\/name="\(.*\)"/\1/p' game/export_presets.cfg | head -1)
+	settings=${XDG_CONFIG_HOME:-$HOME/.config}/godot/editor_settings-4.8.tres
+	if [ ! -e "$settings" ]; then
+		mkdir -p "$(dirname "$settings")"
+		printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME" > "$settings"
+	fi
+	"$GODOT" --headless --path game --import > "$target/import.log" 2>&1
+	"$GODOT" --headless --path game --export-release Windows "$target/win/Tramverse.exe" 2>&1 | tail -3
+	"$GODOT" --headless --path game --export-release Android "$target/Tramverse-$version.apk" 2>&1 | tail -3
+	tools=$ANDROID_HOME/build-tools/36.1.0
+	"$tools/apksigner" verify --print-certs "$target/Tramverse-$version.apk" | grep -q "$APK_CERT" || { echo "Das APK trägt nicht die bisherige Signatur" >&2; exit 1; }
+	python tools/installer/bauen.py "$target/win" "$target"
+	rm -f "$target/Tramverse-$version.apk.idsig"
+	(cd "$target" && sha256sum Tramverse-"$version"* > SHA256SUMS.txt && cat SHA256SUMS.txt)
+}
+
+case ${1:-} in
+	pakete) pakete "${2:?privater Paketschlüssel fehlt}" ;;
+	export) exportieren "${2:?Zielordner fehlt}" ;;
+	*) sed -n '2,9p' "$0"; exit 2 ;;
+esac

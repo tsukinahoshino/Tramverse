@@ -4,7 +4,7 @@ extends Node
 ## Dauertöne laufen als Schleife, ihre Lautstärke und Tonhöhe folgen dem Zustand des Wagens. Kurze Töne werden angestoßen.
 
 const FOLDER := "res://systems/rendering/sounds/"
-const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn", "lichtbogen", "umrichter"]
+const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn", "lichtbogen", "umrichter", "buegel"]
 const SILENT_DB := -60.0
 ## Enge Bögen quietschen, trocken und oberhalb von Schritttempo.
 const SQUEAL_RADIUS_M := 42.0
@@ -21,6 +21,7 @@ var _ways := {}
 var _next_alarm := 0.0
 var _held := true
 var _raised := true
+var _lift := 1.0
 var _knocks := -1
 var _course := &""
 var _speed := 0.0
@@ -42,7 +43,7 @@ func _init() -> void:
 		stream.loop_end = int(stream.get_length() * stream.mix_rate)
 		_loops[name] = _player(stream)
 		_level[name] = 0.0
-	for name: String in ["schlag_1", "schlag_2", "schlag_3", "glocke", "tuer", "tuer_zu", "warnton", "taster", "totmann", "bremse", "blinker", "aufprall", "schuetz"]:
+	for name: String in ["schlag_1", "schlag_2", "schlag_3", "glocke", "tuer", "tuer_zu", "warnton", "taster", "totmann", "bremse", "blinker", "aufprall", "schuetz", "anschlag"]:
 		_shots[name] = _player(load(FOLDER + name + ".wav"))
 	for name: String in ["schlag_1", "schlag_2", "schlag_3"]:
 		_shots[name].max_polyphony = 4
@@ -96,6 +97,7 @@ func follow(state: TvVehicleState, view: StringName, weather := &"clear") -> voi
 		_ways.clear()
 		_held = state.stop_brake
 		_raised = state.pantograph
+		_lift = state.pantograph_lift
 		_speed = state.speed_mps
 		_contactor = state.battery_v > 0.0
 	_run(state, inside, wet)
@@ -137,6 +139,7 @@ func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
 	_loop("rollen_tief", going * (0.10 + minf(speed / 16.0, 1.0) * 0.42) * (1.0 if inside else 0.7), 0.72 + speed * 0.022)
 	_loop("rollen_hoch", going * minf(speed / 15.0, 1.0) ** 1.3 * 0.40 * muffled, 0.70 + speed * 0.026)
 	_loop("wind", minf(speed / 18.0, 1.0) ** 2 * (0.10 if inside else 0.05))
+	_loop("buegel", (0.14 if inside else 0.30) if state.pantograph_lift > 0.0 and state.pantograph_lift < 1.0 else 0.0)
 	var effort := clampf((absf(state.traction_n) + state.brake_electric_n) / 55000.0, 0.0, 1.0)
 	# Umrichter: beim Anfahren steigt der Ton in Gängen, wie es Schaltmuster tun. Reine Klangwahl.
 	var step := 1.0
@@ -184,6 +187,10 @@ func _events(state: TvVehicleState, inside: bool, now: float) -> void:
 	if state.pantograph != _raised:
 		_raised = state.pantograph
 		_shot("schuetz", -14.0 if inside else -10.0, 0.7)
+	# Ende des Wegs: oben am Draht lauter als unten in der Ruhelage.
+	if state.pantograph_lift != _lift and (state.pantograph_lift >= 1.0 or state.pantograph_lift <= 0.0):
+		_shot("anschlag", (-13.0 if inside else -8.0) - (0.0 if state.pantograph_lift >= 1.0 else 4.0))
+	_lift = state.pantograph_lift
 	if state.stop_brake != _held:
 		_shot("bremse", -17.0 if inside else -13.0, 1.0 if state.stop_brake else 1.15)
 		_held = state.stop_brake

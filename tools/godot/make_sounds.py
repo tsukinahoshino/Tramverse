@@ -159,6 +159,17 @@ def click():
     return edge(modes(t, [(420, 0.8, 70), (1150, 0.5, 120)]) + 0.3 * noise(0.12, band(800, 5000)) * np.exp(-t * 90), 0.0005, 0.02)
 
 
+def lift_drive():
+    """Stellantrieb des Stromabnehmers, solange er fährt. Angenommen, keine Aufnahme."""
+    return hum(1.0, [(180, 0.5), (360, 0.8), (541, 0.35), (1260, 0.12)], 0.05) + 0.12 * noise(1.0, band(900, 3500))
+
+
+def lift_stop():
+    """Die Wippe schlägt an den Draht oder legt sich ab. Angenommen."""
+    t = time(0.35)
+    return edge(modes(t, [(96, 1.0, 22), (310, 0.6, 30), (870, 0.35, 45), (2350, 0.2, 60)]), 0.001, 0.05)
+
+
 def brake():
     # Löse- und Anlegegeräusch der Bremszangen: Schlag und kurzes Zischen
     t = time(0.6)
@@ -191,7 +202,8 @@ def arc():
     return 0.85 * bursts * noise(seconds, band(1400, 9000)) + 0.12 * noise(seconds, band(3000, 11000))
 
 
-NEW = {"totmann": alarm, "martinshorn": siren, "aufprall": crash, "flachstelle": flat, "schuetz": click, "lichtbogen": arc, "taster": push, "umrichter": converter}
+NEW = {"totmann": alarm, "martinshorn": siren, "aufprall": crash, "flachstelle": flat, "schuetz": click, "lichtbogen": arc, "taster": push, "umrichter": converter,
+       "buegel": lift_drive, "anschlag": lift_stop}
 SOUNDS = {
     "rollen_tief": roll_low, "rollen_hoch": roll_high, "motor": motor, "getriebe": gear, "quietschen": squeal,
     "schlag_1": lambda: knock(0), "schlag_2": lambda: knock(1), "schlag_3": lambda: knock(2), "glocke": bell, "tuer": door,

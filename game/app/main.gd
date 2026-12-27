@@ -57,17 +57,30 @@ func _ready() -> void:
 	menu.view_pressed.connect(next_view)
 	systems = TvComposition.new()
 	var found := systems.packages.installed()
+	menu.packages = systems.packages
+	menu.city_pressed.connect(_switch_city)
+	_start_updater()
+	systems.packages.finished.connect(func(_id: StringName, error: String) -> void:
+		if error == "":
+			menu.works = _all_works(systems.packages.installed()))
+	get_window().files_dropped.connect(menu.open_files)
 	if found.is_empty():
-		menu.show_error("Kein Stadtpaket gefunden. Es gehört nach game/packages, siehe docs/prototyp.md.")
+		menu.show_packages()
 		return
 	var chosen: Dictionary = found[0]
 	for entry in found:
 		if entry.package_id == settings.package:
 			chosen = entry
-	menu.packages = systems.packages
 	menu.works = _all_works(found)
-	menu.city_pressed.connect(_switch_city)
 	await _open_city(chosen)
+
+
+func _start_updater() -> void:
+	menu.updater = TvUpdater.new()
+	menu.updater.settings = settings
+	menu.updater.closing.connect(func() -> void: get_tree().quit())
+	menu.updater.changed.connect(menu.update_found)
+	menu.updater.check_now_and_then()
 
 
 ## Bindet ein Stadtpaket ein und zeigt then oder die Startseite. Die Stadt lässt sich jederzeit wechseln.

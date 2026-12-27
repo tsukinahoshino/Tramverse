@@ -496,7 +496,7 @@ brandenburg-havel-current/1.0.0/
 ├─ vehicles/*.json        Fahrzeugprofile
 ├─ cabs/*.json            Fahrerstände
 ├─ assets.android.pck     Gemeinsames: Fahrzeuge, Masten, Signalbilder
-├─ assets.android.*.pck   ein Pack je Quadratkilometer
+├─ assets.android.*.pck   ein Pack je Quadratkilometer, dazu *-luftbild.pck (weglassbar)
 └─ assets.windows*.pck    dasselbe für Windows, ab Phase 6
 ```
 
@@ -508,7 +508,7 @@ Schema: `package-manifest.schema.json`, Lieferant H.
 | `city`, `epoch` | Stadt, Bundesland, Zeitraum, Stichtag, Signalregelwerk |
 | `spatial` | Bezugssysteme, Ursprung, Ausdehnung |
 | `compatibility` | Vertragsversion, kleinste App-Version, Godot-Version der Packs |
-| `files` | je Datei Pfad, Rolle, Plattform, Größe, SHA-256 |
+| `files` | je Datei Pfad, Rolle, Plattform, Größe, SHA-256, `part: luftbild` für Weglassbares |
 | `sizes`, `attribution`, `build` | Downloadgröße je Plattform, Quellenvermerke für die App, Werkzeugversion und Commit |
 
 ![Installation eines Stadtpakets: laden, vier Prüfungen, umschalten. Jede fehlgeschlagene Prüfung verwirft den Zwischenordner.](img/paket-installation.png)

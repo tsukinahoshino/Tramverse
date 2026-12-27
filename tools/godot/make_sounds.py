@@ -68,6 +68,11 @@ def motor():
     return hum(2.0, [(100, 0.50), (200, 0.42), (300, 0.12), (600, 0.22), (612, 0.12), (588, 0.12), (1200, 0.10), (1212, 0.05)], 0.12)
 
 
+def converter():
+    # Ton des Umrichters: 4000 Hz bei Tonhöhe 1, schwache Oberwelle bei 8000 Hz wie in der Aufnahme der Variobahn 435
+    return hum(2.0, [(4000, 1.0), (4006, 0.25), (3994, 0.25), (8000, 0.03)], 0.45)
+
+
 def gear():
     return hum(2.0, [(740, 0.5), (1480, 0.25), (2220, 0.10), (735, 0.2), (745, 0.2)], 0.35) + 0.10 * noise(2.0, band(600, 1800))
 
@@ -108,8 +113,17 @@ def thud():
 
 
 def chime():
-    t = time(0.17)
-    return edge(0.6 * np.sin(2 * np.pi * 1180 * t) + 0.15 * np.sin(2 * np.pi * 2360 * t), 0.004, 0.03)
+    # Türwarnton: Höhe, Takt und Tastverhältnis gemessen am 48T in Brandenburg (Video von 2026). Vier Pulse, die App reiht sie aneinander.
+    pulse, gap = 0.0615, 0.0615
+    t = time(pulse)
+    one = edge(0.6 * np.sin(2 * np.pi * 1901 * t) + 0.01 * np.sin(2 * np.pi * 3802 * t), 0.004, 0.012)
+    return np.concatenate([np.concatenate([one, np.zeros(int(gap * RATE))]) for _ in range(4)])
+
+
+def push():
+    # Quittungston am Türtaster. Dass es ihn gibt, sagt ein Fahrgast, im Video geht er unter: Höhe und Länge sind angenommen.
+    t = time(0.09)
+    return edge(np.sin(2 * np.pi * 1901 * t), 0.003, 0.015)
 
 
 def alarm():
@@ -177,7 +191,7 @@ def arc():
     return 0.85 * bursts * noise(seconds, band(1400, 9000)) + 0.12 * noise(seconds, band(3000, 11000))
 
 
-NEW = {"totmann": alarm, "martinshorn": siren, "aufprall": crash, "flachstelle": flat, "schuetz": click, "lichtbogen": arc}
+NEW = {"totmann": alarm, "martinshorn": siren, "aufprall": crash, "flachstelle": flat, "schuetz": click, "lichtbogen": arc, "taster": push, "umrichter": converter}
 SOUNDS = {
     "rollen_tief": roll_low, "rollen_hoch": roll_high, "motor": motor, "getriebe": gear, "quietschen": squeal,
     "schlag_1": lambda: knock(0), "schlag_2": lambda: knock(1), "schlag_3": lambda: knock(2), "glocke": bell, "tuer": door,

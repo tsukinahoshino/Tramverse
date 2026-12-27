@@ -128,7 +128,9 @@ PASSENGER = {
     "combino-potsdam": dict(model="Potsdam_Combino_5Teilig", kind="Combino5", name="Siemens Combino", home="Potsdam", years={"from": "1998", "to": "1999"}, numbers=[*range(401, 409)],
                             sources=["traminfo-potsdam"], note="Wagen 401 bis 408, Stand 13. Dezember 2026. Die Wagen 409 bis 416 sind verlängert und fehlen im Spiel."),
     "variobahn-potsdam": dict(model="Potsdam_Stadler_Variobahn", kind="Variobahn", name="Stadler Variobahn", home="Potsdam", years={"from": "2011", "to": "2014"}, numbers=[*range(421, 439)],
-                              sources=["traminfo-potsdam"], note="18 Wagen im Linienverkehr, Nummern 421 bis 438, Stand 13. Dezember 2026."),
+                              sources=["traminfo-potsdam"], note="18 Wagen im Linienverkehr, Nummern 421 bis 438, Stand 13. Dezember 2026.",
+                              tone=(3985, "video-variobahn-435", "Videoaufnahme der Variobahn 435 an einer Haltestelle in Potsdam", "2026-12-27",
+                                    "Umrichterton gemessen: 4020 Hz beim Näherkommen, 3950 Hz beim Entfernen, ohne Dopplereffekt rund 3985 Hz.")),
     "kt4dm-potsdam": dict(model="Potsdam_Tatra_KT4DM_Solo", kind="KT4DM", name="Tatra KT4DM", home="Potsdam", years=None, numbers=[148, 149, 152, 153, 156, 157, 159, 161, 248, 249, 251, 252, 253, 256],
                           sources=["traminfo-potsdam", "wiki-potsdam"],
                           note="18 Wagen, davon 151, 154, 254 und 255 abgestellt, Stand 13. Dezember 2026. Die Wagenparkliste nennt sie KT4DC und KT4DCG. Das Modell trägt immer die Nummer 161."),
@@ -315,7 +317,8 @@ def write(folder, exports):
         "gauge_mm": num(car["spurweite_mm"], fleet), "length_m": num(length, fact("length")), "width_m": num(car["breite_m"], fact("width")),
         "height_m": num(t["height"], fact("height")), "mass_empty_kg": num(t["mass"], fact("mass")), "mass_max_kg": num(t["mass"] + (75 * (t["seated"] + t["standing"]) if guest else 2000), assumed),
         "rotating_mass_factor": num(1.1, assumed), "capacity": {"seated": num(t["seated"], fact("seated")), "standing": num(t["standing"], fact("standing"))} if guest else {"seated": num(0, assumed), "standing": num(0, assumed)}, "max_speed_kmh": num(t["speed"], fact("speed")),
-        **({"operation": {"deadman": t["deadman"], "doors": "request", "failures": FAILURES, "fleet_numbers": {"value": guest["numbers"], "meta": fleet}, "meta": assumed}} if guest else
+        **({"operation": {"deadman": t["deadman"], "doors": "request", "failures": FAILURES, "fleet_numbers": {"value": guest["numbers"], "meta": fleet},
+                         **({"converter_tone_hz": num(guest["tone"][0], f"mt-{key}-umrichter")} if "tone" in guest else {}), "meta": assumed}} if guest else
            {"work": {"fleet_number": number, "home": home, "designation": use, "tasks": tasks, "meta": fleet}}),
         "bodies": bodies, "bogies": axles, "joints": joints,
         "traction": {"control": t["control"], "power_continuous_kw": num(t["power"], fact("power")),
@@ -343,6 +346,11 @@ def write(folder, exports):
                   entry(assumed, [], "assumed", 5, "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, "
                         "Kennlinien und Zuladung." + (f" Dazu {t['guess']}" if guest else " Fahrgäste befördert der Wagen im Spiel nicht.")),
                   entry(unknown, [], "unknown", 5, "Wert nicht gefunden.")]}
+    if guest and "tone" in guest:
+        _, source, title, day, text = guest["tone"]
+        provenance["sources"].append({"id": f"src-{source}", "kind": "photo", "title": title, "publisher": "Tramverse", "reference": "Aufnahme vor Ort, nicht im Repository",
+                                      "license_id": "lic-projekt", "source_date": day, "retrieved_on": day, "crs": None})
+        provenance["metas"].append({**entry(f"mt-{key}-umrichter", [source], "single_source", 4, text), "captured_on": day})
     out = ROOT / "vehicles-src" / folder
     out.mkdir(parents=True, exist_ok=True)
     for file, data in (("vehicle.json", vehicle), ("cab.json", cab), ("provenance.json", provenance)):

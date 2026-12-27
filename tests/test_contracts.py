@@ -426,6 +426,10 @@ class Engine(unittest.TestCase):
             self.assertEqual(self.changed_by_one_building(folder, godot, files(a), files), {"network.sqlite", "assets.android.cl-501-5800.pck", "manifest.json", "manifest.sig"})
             manifest = json.loads((a / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(contracts.schema_findings(manifest, "manifest"), [])
+            manifest["files"][0]["part"] = "luftbild"
+            self.assertEqual(contracts.schema_findings(manifest, "manifest"), [])
+            manifest["files"][0]["part"] = "gleise"
+            self.assertTrue(contracts.schema_findings(manifest, "manifest"), "nur das Luftbild darf fehlen")
             print(self.run_in_godot(a, folder / "keys" / "public.pem"))
 
     def test_new_rulebook_needs_no_change_in_the_app(self):

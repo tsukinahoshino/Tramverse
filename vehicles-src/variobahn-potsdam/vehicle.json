@@ -99,6 +99,10 @@
    ],
    "meta": "mt-variobahnpotsdam-wagenpark"
   },
+  "converter_tone_hz": {
+   "value": 3985,
+   "meta": "mt-variobahnpotsdam-umrichter"
+  },
   "meta": "mt-variobahnpotsdam-angenommen"
  },
  "bodies": [

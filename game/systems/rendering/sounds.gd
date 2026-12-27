@@ -4,7 +4,7 @@ extends Node
 ## Dauertöne laufen als Schleife, ihre Lautstärke und Tonhöhe folgen dem Zustand des Wagens. Kurze Töne werden angestoßen.
 
 const FOLDER := "res://systems/rendering/sounds/"
-const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn", "lichtbogen"]
+const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn", "lichtbogen", "umrichter"]
 const SILENT_DB := -60.0
 ## Enge Bögen quietschen, trocken und oberhalb von Schritttempo.
 const SQUEAL_RADIUS_M := 42.0
@@ -29,6 +29,8 @@ var _contactor := false
 var _siren_id := Vector2.INF
 var _siren_m := 0.0
 var _siren_pitch := 1.0
+## Fester Ton des Umrichters in Hz aus dem Fahrzeugprofil, 0 ohne Angabe.
+var converter_hz := 0.0
 ## Laufendes Gerät eines Arbeitswagens, siehe work_view.gd.
 var work := &""
 
@@ -40,7 +42,7 @@ func _init() -> void:
 		stream.loop_end = int(stream.get_length() * stream.mix_rate)
 		_loops[name] = _player(stream)
 		_level[name] = 0.0
-	for name: String in ["schlag_1", "schlag_2", "schlag_3", "glocke", "tuer", "tuer_zu", "warnton", "totmann", "bremse", "blinker", "aufprall", "schuetz"]:
+	for name: String in ["schlag_1", "schlag_2", "schlag_3", "glocke", "tuer", "tuer_zu", "warnton", "taster", "totmann", "bremse", "blinker", "aufprall", "schuetz"]:
 		_shots[name] = _player(load(FOLDER + name + ".wav"))
 	for name: String in ["schlag_1", "schlag_2", "schlag_3"]:
 		_shots[name].max_polyphony = 4
@@ -142,6 +144,8 @@ func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
 		if speed > edge:
 			step *= 0.72
 	_loop("motor", going * effort * 0.34 * muffled, (0.55 + speed * 0.34) * step)
+	# Fester Ton nach Aufnahme, nur wo das Profil ihn nennt. Die Lautstärke ist angenommen.
+	_loop("umrichter", going * (0.03 + effort * 0.05) * muffled if converter_hz > 0.0 and state.line_voltage_v > 0.0 else 0.0, converter_hz / 4000.0)
 	_loop("getriebe", going * (0.015 + effort * 0.10) * muffled, 0.16 + speed * 0.105)
 	var radius := speed * speed / maxf(absf(state.lateral_mps2), 0.001)
 	var tight := smoothstep(SQUEAL_RADIUS_M, SQUEAL_RADIUS_M * 0.55, radius) * smoothstep(1.2, 3.5, speed)
@@ -183,17 +187,22 @@ func _events(state: TvVehicleState, inside: bool, now: float) -> void:
 	if state.stop_brake != _held:
 		_shot("bremse", -17.0 if inside else -13.0, 1.0 if state.stop_brake else 1.15)
 		_held = state.stop_brake
+	var pushed := 0
 	for i in state.doors.size():
 		var change := state.doors[i] - _doors[i] if i < _doors.size() else 0.0
 		var way := 0 if absf(change) < 1e-4 else 1 if change > 0.0 else -1
 		if way != 0 and way != _ways.get(i, 0):
 			_shot("tuer", (-15.0 if inside else -13.0) - minf(i, 4) * 1.5, (1.0 if way > 0 else 0.93) + 0.015 * i)
+			pushed += int(way > 0 and state.doors[i] < 0.5)
 		if way < 0 and state.doors[i] <= 0.0:
 			_shot("tuer_zu", -12.0 - minf(i, 4) * 1.5)
 		_ways[i] = way
+	# Öffnen mehrere Türen im selben Augenblick, hat das Pult sie geöffnet und kein Fahrgast gedrückt.
+	if pushed == 1:
+		_shot("taster", -20.0 if inside else -17.0)
 	if state.doors_closing and now > _next_chime:
 		_shot("warnton", -14.0)
-		_next_chime = now + 0.32
+		_next_chime = now + 0.492
 	_doors = state.doors
 	# Totmann: heller, schneller Ton, solange noch Zeit zum Zugreifen ist.
 	if (state.deadman_warning or state.deadman_braking) and now > _next_alarm:

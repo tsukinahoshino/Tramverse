@@ -6,18 +6,22 @@ extends SceneTree
 ##
 ## godot --headless --path <Kopie dieses Ordners> --script res://build_assets.gd -- <Paketquelle> <Ziel.pck> <android|windows>
 ## Gebaut wird unter res://city/<Paket>/, damit Verweise zwischen den Dateien schon die Pfade der App tragen. tools/tv.py legt die Kopie an.
-## Neben Ziel.pck entsteht je Fernansicht-Feld ein Pack Ziel.<Feld>.pck.
+## Neben Ziel.pck entsteht je Fernansicht-Feld ein Pack Ziel.<Feld>.pck und mit dem scharfen Luftbild Ziel.<Feld>-luftbild.pck.
+## Letzteres darf fehlen, dann zeigt der Boden das grobe Bild der Fernansicht.
 
 const CHUNK := 250.0
 
 ## Material -> Eigenschaften. Farben stehen in den Eckpunkten, damit viele Teile mit einem Zeichenaufruf auskommen.
 const LIGHTS := {"licht-weiss": Color(1.0, 0.97, 0.88), "licht-rot": Color(1.0, 0.12, 0.10), "licht-gelb": Color(1.0, 0.62, 0.10), "licht-gruen": Color(0.25, 0.95, 0.45), "licht-innen": Color(1.0, 0.98, 0.94)}
 const GRAIN_M := 2.5
+const SHARP := "res://scharf"
 const PHOTO_PX := {"luftbild": 896, "luftbild-fern": 256}
 
 var _source: String
 var _work: String
 var _prefix: String
+## Fassungen, die nur mit dem scharfen Luftbild gelten: Pfad im Paket -> gebaute Datei. Sie ersetzen beim Einbinden die einfachen.
+var _sharp := {}
 var _compression := Image.COMPRESS_ETC2
 var _shared := {}
 var _failed := false
@@ -79,8 +83,8 @@ func _fail(text: String) -> void:
 
 ## Speichert bytegleich bei gleichem Inhalt. Godot würfelt sonst je Bau neue Kennungen,
 ## dann müsste ein Update jede Datei neu laden.
-func _save(resource: Resource, path: String) -> void:
-	var target := _work.path_join(path)
+func _save(resource: Resource, path: String, folder := "") -> void:
+	var target := (_work if folder == "" else folder).path_join(path)
 	DirAccess.make_dir_recursive_absolute(target.get_base_dir())
 	var nested := {}
 	_collect(resource, nested)
@@ -248,14 +252,10 @@ func _material(name: String) -> Material:
 	elif name.contains(":"):
 		var chunk := name.get_slice(":", 1)
 		var kind := name.get_slice(":", 0)
-		var picture := Image.load_from_file(_source.path_join("geometry/chunks/%s/luftbild.jpg" % chunk))
-		if picture == null or not PHOTO_PX.has(kind):
-			_fail("%s: Luftbild fehlt" % name)
+		if not PHOTO_PX.has(kind):
+			_fail("%s: unbekanntes Luftbild" % name)
 			return made
-		var pixels := mini(PHOTO_PX[kind], picture.get_width())      # abseits der Gleise ist die Vorlage schon kleiner
-		if picture.get_width() != pixels:
-			picture.resize(pixels, pixels, Image.INTERPOLATE_LANCZOS)
-		made.albedo_texture = _texture(picture, "chunks/%s/%s.res" % [chunk, kind])
+		made.albedo_texture = _photo(chunk, "luftbild-fern")
 		made.vertex_color_use_as_albedo = false
 		made.texture_repeat = false
 		made.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
@@ -267,11 +267,30 @@ func _material(name: String) -> Material:
 			made.detail_uv_layer = BaseMaterial3D.DETAIL_UV_2
 			made.detail_albedo = _grain()
 		path = "chunks/%s/%s-material.res" % [chunk, kind]
+		if kind == "luftbild":
+			var sharp := made.duplicate() as StandardMaterial3D
+			sharp.albedo_texture = _photo(chunk, kind)
+			_save(sharp, path, SHARP)
+			_sharp[path] = SHARP.path_join(path)
 	elif name != "farbe":
 		_fail("Unbekanntes Material %s" % name)
 	_shared[name] = made
 	_save(made, path)
 	return made
+
+
+func _photo(chunk: String, kind: String) -> Texture2D:
+	var path := "chunks/%s/%s.res" % [chunk, kind]
+	if not _shared.has(path):
+		var picture := Image.load_from_file(_source.path_join("geometry/chunks/%s/luftbild.jpg" % chunk))
+		if picture == null:
+			_fail("%s: Luftbild fehlt" % path)
+			return null
+		var pixels := mini(PHOTO_PX[kind], picture.get_width())      # abseits der Gleise ist die Vorlage schon kleiner
+		if picture.get_width() != pixels:
+			picture.resize(pixels, pixels, Image.INTERPOLATE_LANCZOS)
+		_shared[path] = _texture(picture, path)
+	return _shared[path]
 
 
 func _texture(picture: Image, path: String) -> Texture2D:
@@ -554,6 +573,7 @@ func _list(folder: String, prefix: String) -> PackedStringArray:
 
 
 ## Ein Pack je Fernansicht-Feld (1 km²), alles Gemeinsame ins Hauptpack. So lädt ein Update nur geänderte Felder.
+## Das scharfe Luftbild liegt daneben in eigenen Packs, weil es über die Hälfte der Größe ausmacht.
 func _pack(target: String, city: Dictionary) -> void:
 	var field := {}
 	for cluster: Dictionary in city.clusters:
@@ -562,15 +582,18 @@ func _pack(target: String, city: Dictionary) -> void:
 			field["chunks/" + id] = cluster.id
 	var groups := {"": []}
 	for path in _list(_work, ""):
-		groups.get_or_add(field.get("/".join(path.split("/").slice(0, 2)), ""), []).append(path)
+		var id: String = field.get("/".join(path.split("/").slice(0, 2)), "")
+		groups.get_or_add(id + "-luftbild" if path.get_file() == "luftbild.res" else id, []).append([path, _work.path_join(path)])
+	for path: String in _sharp:
+		groups.get_or_add(field.get("/".join(path.split("/").slice(0, 2)), "") + "-luftbild", []).append([path, _sharp[path]])
 	for id: String in groups:
-		var file := target if id == "" else "%s.%s.pck" % [target.get_basename(), id]
+		var file := target if id == "" else "%s.%s.pck" % [target.get_basename(), id.trim_prefix("-")]
 		var packer := PCKPacker.new()
 		if packer.pck_start(file) != OK:
 			_fail("%s nicht anlegbar" % file.get_file())
 			continue
-		for path: String in groups[id]:
-			if packer.add_file("res://" + _prefix + path, _work.path_join(path)) != OK:
-				_fail("%s nicht gepackt" % path)
+		for pair: Array in groups[id]:
+			if packer.add_file("res://" + _prefix + pair[0], pair[1]) != OK:
+				_fail("%s nicht gepackt" % pair[0])
 		if packer.flush() != OK:
 			_fail("%s nicht geschrieben" % file.get_file())

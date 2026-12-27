@@ -17,8 +17,11 @@ const Mirror := preload("res://systems/rendering/mirror.gd")
 const Arc := preload("res://systems/rendering/arc_flash.gd")
 
 const ARROW_COLOR := Color("e58fae")
+## Blinktakt beim Öffnen und Schließen, gemessen am 48T in Brandenburg.
+const FLASH_S := 0.67
+const FLASH_ON_S := 0.30
 ## Farben der Türleuchten nach TvVehicleState.DOOR_…, dunkel ohne Leuchte.
-const DOOR_COLORS := {TvVehicleState.DOOR_FREE: Color(0.16, 1.0, 0.36), TvVehicleState.DOOR_CLOSING: Color(1.0, 0.09, 0.06), TvVehicleState.DOOR_SHUT: Color(1.0, 0.09, 0.06)}
+const DOOR_COLORS := {TvVehicleState.DOOR_FREE: Color(0.0, 0.72, 0.27), TvVehicleState.DOOR_CLOSING: Color(0.85, 0.04, 0.02), TvVehicleState.DOOR_SHUT: Color(0.85, 0.04, 0.02)}
 ## Höhe der Wippe am Fahrdraht über der Schiene, wie im Modellbau.
 const WIPER_M := 5.40
 
@@ -96,7 +99,10 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D)
 	_arc = Arc.new()
 	world.add_child(_arc)
 	for state: int in DOOR_COLORS:
-		_door_looks[state] = _plain(DOOR_COLORS[state], 2.2)
+		# Ohne Sonnenlicht gerechnet, sonst bleicht der helle Tag die Farbe aus.
+		var look := _plain(DOOR_COLORS[state])
+		look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_door_looks[state] = look
 		_door_looks[state].shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		_door_looks[state].cull_mode = BaseMaterial3D.CULL_DISABLED       # auch von innen zu sehen
 	_stops()
@@ -240,10 +246,11 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	_in_hall(player)
 	_cameras.follow(_trams.get(player.course_id) if player else null, player)
 	_sounds.work = _work.task
+	var own: Tram = _trams.get(player.course_id) if player else null
+	_sounds.converter_hz = own.profile.get("operation", {}).get("converter_tone_hz", {}).get("value", 0.0) if own else 0.0
 	_sounds.follow(player, _cameras.view, current.weather)
 	var ear := _cameras.camera.global_position
 	_sounds.siren(current.agents, Vector2(ear.x, -ear.z) - _zero, _cameras.view == &"cab" or _cameras.view == &"passenger", _cameras.camera.get_process_delta_time())
-	var own: Tram = _trams.get(player.course_id) if player else null
 	_work.follow(own.bodies if own else [], own.profile if own else {}, player)
 	_mirror.follow(own.bodies[0] if own else null, own.profile if own else {}, player, _quality >= 1 and _cameras.view == &"cab")
 	_mirror.light(_atmosphere.environment(), _atmosphere.night)
@@ -392,9 +399,10 @@ func _pose(tram: Tram, before: TvVehicleState, now: TvVehicleState, alpha: float
 		var out: float = minf(opening * 4.0, 1.0) * 0.075
 		leaf[0].position = leaf[1] + Vector3(leaf[4] * out, 0, leaf[2] * leaf[3] * maxf(0.0, (opening - 0.12) / 0.88))
 	_raise(tram, lerpf(before.pantograph_lift, now.pantograph_lift, alpha))
-	var flash := fmod(Time.get_ticks_msec() / 1000.0, 0.5) < 0.25
+	var flash := fmod(Time.get_ticks_msec() / 1000.0, FLASH_S) < FLASH_ON_S
 	for i in mini(tram.lamps.size(), now.door_lights.size()):
-		var shown := now.door_lights[i] if now.door_lights[i] != TvVehicleState.DOOR_CLOSING or flash else TvVehicleState.DOOR_DARK
+		var opens := i < now.doors.size() and i < before.doors.size() and now.doors[i] > before.doors[i]
+		var shown := now.door_lights[i] if flash or not opens and now.door_lights[i] != TvVehicleState.DOOR_CLOSING else TvVehicleState.DOOR_DARK
 		for lamp: MeshInstance3D in tram.lamps[i]:
 			lamp.visible = shown != TvVehicleState.DOOR_DARK
 			if lamp.visible:

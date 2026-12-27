@@ -111,16 +111,21 @@ func _input(event: InputEvent) -> void:
 		ibis.press(key)
 
 
-## Zweiklang vor der Ansage, hier gerechnet. Es ist kein Originalton.
+## Zwei Töne vor der Ansage. Tonhöhen, Abstand und Ausklingen gemessen in einem 48T in Brandenburg.
+static func _tone(pitch: float, t: float) -> float:
+	return (0.8 * sin(TAU * pitch * t) + 0.2 * sin(TAU * pitch * 2.0 * t) * exp(-6.0 * t)) * exp(-3.6 * t) * minf(t * 300.0, 1.0)
+
+
+## Zweiklang vor der Ansage, hier gerechnet.
 static func _make_gong() -> AudioStreamWAV:
 	var rate := 22050
 	var data := PackedByteArray()
 	data.resize(int(rate * 1.5) * 2)
 	for i in int(rate * 1.5):
 		var t := float(i) / rate
-		var level := sin(TAU * 659.3 * t) * exp(-3.2 * t) * minf(t * 400.0, 1.0)
-		if t > 0.42:
-			level += sin(TAU * 523.3 * (t - 0.42)) * exp(-2.8 * (t - 0.42)) * minf((t - 0.42) * 400.0, 1.0)
+		var level := _tone(556.0, t)
+		if t > 0.33:
+			level += _tone(441.0, t - 0.33)
 		data.encode_s16(i * 2, int(clampf(level * 0.5, -1.0, 1.0) * 32000.0))
 	var out := AudioStreamWAV.new()
 	out.format = AudioStreamWAV.FORMAT_16_BITS

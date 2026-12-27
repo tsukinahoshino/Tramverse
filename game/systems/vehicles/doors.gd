@@ -6,7 +6,7 @@ extends RefCounted
 ## selbst wieder. Erst „Türen zu“ nimmt die Freigabe zurück, erst danach kann die Türschleife schließen. Zeiten sind Annahmen.
 
 const MOVE_S := 1.6
-const WARNING_S := 1.2
+const WARNING_S := 2.2
 const OPEN_S := 4.0
 const SENSOR_S := 0.6
 ## So weit bleibt eine klemmende Tür offen. So oft öffnet eine Tür mit verschmutzter Lichtschranke wieder.

@@ -46,6 +46,17 @@
    "source_date": null,
    "retrieved_on": "2026-12-26",
    "crs": null
+  },
+  {
+   "id": "src-video-variobahn-435",
+   "kind": "photo",
+   "title": "Videoaufnahme der Variobahn 435 an einer Haltestelle in Potsdam",
+   "publisher": "Tramverse",
+   "reference": "Aufnahme vor Ort, nicht im Repository",
+   "license_id": "lic-projekt",
+   "source_date": "2026-12-27",
+   "retrieved_on": "2026-12-27",
+   "crs": null
   }
  ],
  "metas": [
@@ -96,6 +107,19 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Wert nicht gefunden."
+  },
+  {
+   "id": "mt-variobahnpotsdam-umrichter",
+   "source_ids": [
+    "src-video-variobahn-435"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-27",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Umrichterton gemessen: 4020 Hz beim Näherkommen, 3950 Hz beim Entfernen, ohne Dopplereffekt rund 3985 Hz."
   }
  ]
 }

@@ -7,13 +7,13 @@ const HASH_BLOCK := 1 << 20
 const ROLE_ASSETS := "assets"
 
 
-## Leerer Text, wenn alles stimmt, sonst der Grund der Ablehnung.
+## Leerer Text, wenn alles stimmt, sonst der Grund der Ablehnung. Weglassbare Teile (part) dürfen fehlen, sind aber geprüft, wenn sie da sind.
 static func verify(folder: String, public_key: CryptoKey, platform: String) -> String:
 	var raw := FileAccess.get_file_as_bytes(folder.path_join("manifest.json"))
 	var signature := FileAccess.get_file_as_bytes(folder.path_join("manifest.sig"))
 	if raw.is_empty() or signature.is_empty():
 		return "Manifest oder Signatur fehlt"
-	if not Crypto.new().verify(HashingContext.HASH_SHA256, _sha256(raw), signature, public_key):
+	if not signed(raw, signature, public_key):
 		return "Signatur ist ungültig"
 	var manifest: Variant = JSON.parse_string(raw.get_string_from_utf8())
 	if not manifest is Dictionary or manifest.get("format") != "tramverse.package-manifest":
@@ -28,6 +28,8 @@ static func verify(folder: String, public_key: CryptoKey, platform: String) -> S
 			continue
 		var path := folder.path_join(entry.path)
 		var file := FileAccess.open(path, FileAccess.READ)
+		if file == null and entry.has("part"):
+			continue
 		if file == null:
 			return "%s fehlt" % entry.path
 		if file.get_length() != int(entry.bytes):
@@ -42,6 +44,11 @@ static func verify(folder: String, public_key: CryptoKey, platform: String) -> S
 		if not known.has(path):
 			return "%s steht nicht im Manifest" % path
 	return ""
+
+
+## Stammt data vom Herausgeber, dessen Schlüssel in der App liegt?
+static func signed(data: PackedByteArray, signature: PackedByteArray, public_key: CryptoKey) -> bool:
+	return Crypto.new().verify(HashingContext.HASH_SHA256, _sha256(data), signature, public_key)
 
 
 ## Passen Vertrag, App-Version und Engine zum Block compatibility? Leerer Text oder Grund.

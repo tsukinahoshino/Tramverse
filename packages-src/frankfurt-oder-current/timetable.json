@@ -1,6 +1,6 @@
 {
  "format": "tramverse.timetable",
- "format_version": "1.7.0",
+ "format_version": "1.8.0",
  "package_id": "frankfurt-oder-current",
  "timezone": "Europe/Berlin",
  "services": [

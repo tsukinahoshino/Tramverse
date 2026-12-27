@@ -1,6 +1,6 @@
 # Prototyp: Brandenburg an der Havel, Potsdam, Frankfurt (Oder), Cottbus, Erfurt
 
-Stand 27. Dezember 2026, App 0.1.0-rc5, Vertrag 1.7.0. In Potsdam fahren alle Linien (91, 92, 93, 94, 96, 98, 99) von Endstelle zu Endstelle, in Brandenburg die Linien 1 und 6, dazu der Ring um den Hauptbahnhof. Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
+Stand 27. Dezember 2026, App 0.1.0-rc5.1, Vertrag 1.8.0. In Potsdam fahren alle Linien (91, 92, 93, 94, 96, 98, 99) von Endstelle zu Endstelle, in Brandenburg die Linien 1 und 6, dazu der Ring um den Hauptbahnhof. Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
@@ -9,9 +9,9 @@ Stand 27. Dezember 2026, App 0.1.0-rc5, Vertrag 1.7.0. In Potsdam fahren alle Li
 | Weg | Was zu tun ist |
 | --- | --- |
 | Godot 4.8 | `game/project.godot` öffnen und F5 drücken. Die C++-Bibliotheken und das fertige Paket für Frankfurt (Oder) liegen bei. Die anderen vier Städte sind zu groß für das Repository und werden aus `packages-src` gebaut, Potsdam aus `data/potsdam`, siehe „Selbst bauen“. |
-| Android, Windows | APK und EXE selbst exportieren, siehe „Selbst bauen“. Gebaut am 26. Dezember 2026 mit Godot 4.8, allen fünf Städten und einem Testschlüssel: Die EXE fährt unter Wine 12, das APK ist signiert, lief aber noch auf keinem Gerät. |
+| Android, Windows | APK und EXE selbst exportieren, siehe „Selbst bauen“. Gebaut am 27. Dezember 2026 mit Godot 4.8, ohne Städte: Die EXE fährt unter Wine 12, das APK ist signiert, lief aber noch auf keinem Gerät. |
 
-Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Signatur und Prüfsummen. Danach läuft alles ohne Netz und ohne Konto.
+Beim ersten Start wählst du deine Städte, siehe „Stadtpakete“. Danach läuft alles ohne Netz und ohne Konto.
 
 ## Spielmodi
 
@@ -48,6 +48,7 @@ Jeder Fahrplan gilt nur an den Tagen, die das Paket nennt, in Brandenburg montag
 | Batterie, Fahrerstand, vordere Tür, Innenlicht (Schichtdienst) | Leiste unten | B, J, V, O |
 | Enteisung (nur bei Frost) | Schneeflocke in der Leiste unten | N |
 | Vorschläge auf der Tafel links, etwa Leitstelle rufen oder Tür sperren | antippen | 1, 2, 3 … |
+| IBIS (am PC) | – | K |
 | Kamera, Pause | oben rechts | C, Esc |
 
 Bei Dämmerung, Nacht, Regen, Schnee oder Nebel ist das Fahrlicht beim Übernehmen schon an, außer in der Abfahrtkontrolle. Unter Pause lassen sich Wetter (außer in der Karriere), Weichenautomatik, Grafik, Helligkeit und Lautstärke ändern, alles Weitere unter Einstellungen.
@@ -94,10 +95,20 @@ Der Mobile-Renderer, den Android nimmt, kann weder SSAO noch SSIL. Asphalt, Kopf
 - **Licht:** Das Umgebungslicht folgt dem Himmel, Fassaden haben Verwitterung und Schatten in den Laibungen. Nachts bleibt der Fahrerraum dunkel.
 - **Verfolgerkamera:** Steht ein Haus im Weg, schwenkt sie zur freien Seite und rückt sonst näher heran.
 
+## IBIS
+
+Das Bordgerät steht am Fahrerpult. Am PC öffnet es sich mit K oder einem Klick, bedient wird es mit Maus und Zifferntasten:
+
+1. Linie und Kurs eintragen. Beides steht auf dem Dienstzettel.
+2. Route wählen. Passt die Linie nicht zum Halt, sagt das Gerät das.
+3. Danach zeigt es die nächsten Halte mit Sollzeiten und Abweichung und sagt die Halte mit Gong an.
+
+Auf Android ist das Gerät schon angemeldet. Der Aufbau folgt einem Foto aus dem Führerstand eines Brandenburger 48T, wo IBIS und Fahrplananzeige ein Gerät sind. Menüs, die das Foto nicht zeigt, sind angenommen, ebenso das Gerät in allen anderen Wagen.
+
 ## Schichtdienst
 
 1. **Dienst wählen:** kurz (zwei Fahrten, Vorgabe), mittel (etwa 2 Stunden) oder voll (bis 8 Stunden mit Pause). Linie und Fahrten kommen aus dem Fahrplan im Paket.
-2. **Wagen:** Das Spiel teilt zufällig einen Fahrgastwagen der Stadt zu.
+2. **Wagen:** selbst wählen oder zufällig zuteilen lassen.
 3. **Halle:** Rundgang zu Front, Türen, Fahrwerken, Dach und Innenraum. Die Halle ist eine erfundene Kulisse und so beschriftet, ein echter Betriebshof braucht dessen Gleisdaten.
 4. **Aufrüsten:** 15 Schritte in fester Reihenfolge, von der Batterie über Stromabnehmer, Licht, Türen und Totmann bis zu Bremsprobe und Ziel. Die Uhr läuft bis zur Ausfahrt mit.
 5. **Fahren:** nach Fahrplan. Zwischen zwei Fahrten springt die Uhr zur nächsten Abfahrt, weil die Pakete nur einen Ausschnitt der Linien enthalten.
@@ -109,7 +120,7 @@ Der Mobile-Renderer, den Android nimmt, kann weder SSAO noch SSIL. Asphalt, Kopf
 
 Das gilt in allen Modi und für jeden Fahrgastwagen. Unter „Türen nach der Freigabe“ lässt sich stattdessen „Alle öffnen“ wählen, dann öffnet die Freigabe alle Türen zugleich. Ohne Fahrgäste und in der Abfahrtkontrolle öffnen sich ebenfalls alle.
 
-**Türleuchten.** Škoda 46T, 47T und 48T und die Tramlinks haben Lichtleisten an der Schließkante: dunkel ohne Freigabe, grün bei Freigabe, rot blinkend beim Schließen. Danach bleiben nur die Türen rot, die offen waren, bis der Wagen anfährt. Farben und Verhalten stammen aus der Beschreibung eines Fahrgasts, Lage und Form sind angenommen.
+**Türleuchten.** Škoda 46T, 47T und 48T und die Tramlinks haben Lichtleisten an der Schließkante: dunkel ohne Freigabe, grün bei Freigabe, grün blinkend beim Öffnen, rot blinkend beim Schließen. Danach bleiben nur die Türen rot, die offen waren, bis der Wagen anfährt. Am 48T folgen zweigeteilte Leiste, Taster mit Leuchtring, Blinktakt (0,30 s an, 0,37 s aus) und Warnton (1901 Hz, 8 Pulse je Sekunde, gut 2 s vor der Türbewegung) Videoaufnahmen aus einem Brandenburger 48T, ebenso die zwei Töne vor der Ansage (556 und 441 Hz). Der Piepton beim Drücken des Tasters ist zu hören, seine Höhe ist angenommen. Am Potsdamer Tramlink ist die Leiste nach einer Aufnahme von Wagen 442 durchgehend, der Taster sitzt am anderen Rand. An den anderen Wagen sind Lage und Form angenommen.
 
 **Stromabnehmer.** Heben und Senken dauert 3,5 Sekunden und ist an allen Wagen zu sehen. Strom fließt erst, wenn die Wippe am Draht liegt. Die Zeit ist angenommen.
 
@@ -165,14 +176,29 @@ Neu erzeugen: Modelle mit `vehicles-src/blender/build_tramverse_fleet.py` (`TRAM
 
 ## Stadtpakete
 
-Unter „Stadtpakete“ nimmt die App die Adresse eines Paketverzeichnisses. Sie zeigt Version, Epoche und Größe, lädt mit Fortschritt, setzt abgebrochene Downloads fort, prüft SHA-256 und Signatur, lehnt ältere Versionen ab und entfernt Pakete wieder. Ein eigenes Verzeichnis entsteht so:
+Die App enthält nur das Spiel. Beim ersten Start wählst du die Städte, später unter „Städte“. Jede Stadt gibt es in zwei Größen:
+
+| Auswahl | Inhalt |
+| --- | --- |
+| Kompakt | Gleise, Häuser, Wagen, Fahrplan, Boden mit grobem Luftbild |
+| Voll | dazu das scharfe Luftbild rund um die Gleise |
+
+Von Kompakt auf Voll lädt die App nur, was fehlt. Sie zeigt Größe und freien Speicher, reiht mehrere Städte hintereinander, hält an und setzt fort, prüft SHA-256 und Signatur und lehnt ältere Fassungen ab. Ändert sich die Stadt, in der du gerade fährst, gilt die neue Fassung nach einem Neustart.
+
+Ohne eigene Adresse nimmt die App die Städte aus dem neuesten Release auf GitHub. „Stadtdatei öffnen“ übernimmt ein Archiv (`.tvpaket`) vom Gerät, am PC geht auch Hineinziehen. Ein eigenes Verzeichnis entsteht so:
 
 ```sh
-python tools/tv.py catalog dist
-python tools/tv.py serve dist --port 8000
+python tools/tv.py catalog dist --out angebot
+python tools/tv.py serve angebot --port 8000
 ```
 
-Einen öffentlichen Paketserver gibt es nicht. Je Programmstart wird ein Paket eingebunden; ein Wechsel braucht einen Neustart.
+Ein Archiv besteht aus der Kennung `TVPAKET1`, zwei Längen (je 4 Byte), Manifest, Signatur und den Dateien in fester Reihenfolge, Weglassbares am Ende. So reicht für Kompakt der vordere Teil.
+
+## Updates
+
+Beim Start fragt die App über HTTPS bei GitHub nach einer neuen Fassung, höchstens alle sechs Stunden und abschaltbar. Geladen und installiert wird nur, wenn du es auslöst. Das Verzeichnis im Release (`verzeichnis.json`) trägt dieselbe Signatur wie die Stadtpakete, die Datei selbst muss in Größe und SHA-256 dazu passen, geprüft wird vor dem Öffnen noch einmal. Unter Windows beginnt dann das Setup, unter Android fragt das System nach der Erlaubnis. Städte, Einstellungen und Spielstände bleiben liegen.
+
+Beides funktioniert erst, wenn ein Release mit `verzeichnis.json`, `verzeichnis.sig` und den Stadtarchiven veröffentlicht ist.
 
 ## Was belegt ist und was nicht
 
@@ -289,6 +315,28 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | Windows-Export unter Wine, ohne Grafikkarte | Dienst antreten, Halle und freie Fahrt in Potsdam laufen, kein Skriptfehler |
 | Android-Export | gebaut, Signatur gültig, auf keinem Gerät gestartet |
 
+### Schlanke App, Updater, IBIS (rc5.1), 27. Dezember 2026
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Vertrag, Import, Fahrplanwerkzeug, Fahrzeugmodelle, Fahrdynamik, Paket-Manager und Updater | alle Python-Tests bestanden |
+| GUT-Tests | 86 von 86 bestanden |
+| `app_tests.gd` | Brandenburg 131, Potsdam 127, Frankfurt (Oder) 122, Cottbus 131, Erfurt 130 Prüfungen, kein Fehler |
+| `shift_tests.gd` | Brandenburg 382, Potsdam 488, Frankfurt (Oder) 158, Cottbus 276, Erfurt 379 Prüfungen, kein Fehler |
+| `ibis_tests.gd` | Brandenburg 67, Potsdam 151, Frankfurt (Oder) 75, Cottbus 119, Erfurt 143 Prüfungen, kein Fehler |
+| Paket-Manager gegen einen Testserver | beschädigtes, gefälschtes, älteres und unterbrochenes Archiv, falsche Plattform, Warteschlange, Entfernen: wie erwartet |
+| Updater gegen einen nachgestellten GitHub-Server | neue, alte, fremd signierte und beschädigte Fassung, Verbindung ohne HTTPS: wie erwartet |
+| Setup und MSI unter Wine 12 | ersetzen rc5, Deinstallation hinterlässt nichts |
+| APK | 45 MB, bisherige Signatur, auf keinem Gerät gestartet |
+
+| Stadt (Android) | Kompakt | Voll |
+| --- | --- | --- |
+| Potsdam | 79 MB | 182 MB |
+| Brandenburg an der Havel | 37 MB | 84 MB |
+| Erfurt | 26 MB | 51 MB |
+| Cottbus | 17 MB | 33 MB |
+| Frankfurt (Oder) | 11 MB | 25 MB |
+
 ### Ganz Potsdam, Türen, Stromabnehmer und Frost (rc5), 27. Dezember 2026
 
 | Prüfung | Ergebnis |
@@ -352,6 +400,9 @@ Beim Stand von Teil 3 liefen noch ein Linux- und ein Windows-Export (unter Wine)
 
 ## Grenzen
 
+- Der Updater lief hier gegen einen nachgestellten Server. Die Installation auf einem echten Android-Gerät und einem echten Windows-PC ist nicht geprüft.
+- Das scharfe Luftbild lässt sich weglassen, einzelne Stadtteile nicht.
+
 - Ohne Vulkan (OpenGL) gibt es keine Schatten, weil Godot die Szene mit Schatten dort deutlich zu hell zeichnet.
 - Gleise sind höchstens 60 Promille steil, der Wert ist angenommen. Unter Bahnanlagen und großen Brücken fehlt das Bauwerk über dem Gleis.
 - An der Glienicker Brücke wenden die Bahnen in einem Gleisdreieck und müssten dabei rückwärts fahren. Das entfällt: Die Fahrt endet am Ausstieg, die nächste beginnt am Einstieg.
@@ -378,13 +429,13 @@ GODOT=<godot> python -m pytest tests
 <godot> --headless --path game --export-release Windows Tramverse.exe
 ```
 
-`--bundle` legt das Paket nach `game/packages` und tauscht den Prüfschlüssel der App gegen den zu deinem privaten Schlüssel. Der private Schlüssel bleibt außerhalb des Projekts. Für Android braucht Godot in den Editor-Einstellungen das Android-SDK und ein Java-SDK, sonst nichts: Die native Bibliothek liegt bei. Godot 4.8 verlangt im SDK `platform-tools`, `build-tools;36.1.0` und die Kommandozeilenwerkzeuge unter `cmdline-tools/latest`. Für `--export-release Android` gehört der Signaturschlüssel in `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `_USER` und `_PASSWORD`. Neben `Tramverse.exe` müssen `Tramverse.pck` und die DLL liegen bleiben.
+`--bundle` legt das Paket nach `game/packages` und tauscht den Prüfschlüssel der App gegen den zu deinem privaten Schlüssel. Der private Schlüssel bleibt außerhalb des Projekts. Für Android braucht Godot in den Editor-Einstellungen das Android-SDK und ein Java-SDK, sonst nichts: Die native Bibliothek liegt bei. Godot 4.8 verlangt im SDK `platform-tools`, `build-tools;36.1.0` und die Kommandozeilenwerkzeuge unter `cmdline-tools/latest`. Für `--export-release Android` gehört der Signaturschlüssel in `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `_USER` und `_PASSWORD`. Die Exportvorlagen lassen die Städte weg. `tools/tv.py catalog game/packages --out <ordner>` macht daraus Stadtarchive. Neben `Tramverse.exe` müssen `Tramverse.pck` und die DLL liegen bleiben.
 
 Bilder aufnehmen: `game/tests/app_bilder.gd`.
 
 ### Automatischer Bau auf GitHub
 
-Der Ablauf „Release bauen“ (`.github/workflows/release.yml`) baut aus `main` alle fünf Städte, führt die Tests aus und erzeugt APK, Setup-EXE und MSI. Er startet nur von Hand unter „Actions“. Mit dem Haken „Als Release veröffentlichen“ legt er den Tag `v<Version>` und das Release mit dem Text aus `docs/releases/<Version>.md` an, sonst liegen die Dateien sieben Tage beim Lauf.
+Der Ablauf „Release bauen“ (`.github/workflows/release.yml`) baut aus `main` alle fünf Städte, führt die Tests aus und erzeugt APK, Setup-EXE, MSI, die Stadtarchive und das signierte Verzeichnis. Er startet nur von Hand unter „Actions“. Mit dem Haken „Als Release veröffentlichen“ legt er den Tag `v<Version>` und das Release mit dem Text aus `docs/releases/<Version>.md` an, sonst liegen die Dateien sieben Tage beim Lauf.
 
 | Secret | Inhalt |
 | --- | --- |
@@ -395,6 +446,8 @@ Der Ablauf „Release bauen“ (`.github/workflows/release.yml`) baut aus `main`
 Mit anderen Schlüsseln nehmen installierte Apps weder Updates noch Stadtpakete an. Der Bau bricht deshalb ab, wenn ein Schlüssel nicht der bisherige ist. Dieselben Schritte laufen unter Linux auch ohne GitHub mit `tools/release/bauen.sh`.
 
 ## Änderungen am Vertrag
+
+**1.8.0** (Städte zum Herunterladen): Ein Dateieintrag im Manifest kann mit `part: luftbild` als weglassbar gekennzeichnet sein. Fehlt so eine Datei, ist das Paket trotzdem gültig, ist sie da, muss sie stimmen. Das Fahrzeugprofil kennt `visual.door_light_form` (Leiste geteilt oder durchgehend) und `operation.converter_tone_hz` (fester Umrichterton, gemessen an der Variobahn 435). Das Verzeichnis hat das Format 2.0.0 mit einem Archiv je Plattform. Ältere Pakete bleiben lesbar, Apps bis 0.1.0-rc5 lesen das neue Verzeichnis nicht.
 
 **1.7.0** (Türen, Stromabnehmer, Frost): Das Fahrzeugprofil kennt unter `part_nodes` die beweglichen `pantographs` und die `door_lights`, der Fahrerstand die Funktion `deicing`. Neu im Zustand sind `door_lights`, `pantograph_lift`, `wire_contact`, `wire_frozen`, `wire_ice`, `deicing` und `deicing_warmth`, neu in `TvVehicleApi` ist `set_frost`. Ältere Pakete bleiben lesbar, ihr Stromabnehmer springt weiter zwischen zwei Stellungen.
 

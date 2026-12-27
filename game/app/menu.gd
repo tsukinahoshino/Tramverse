@@ -14,6 +14,7 @@ signal city_pressed(package_id: String, then: Callable)
 
 const SettingsPage := preload("res://app/settings_page.gd")
 const PackagePage := preload("res://app/package_page.gd")
+const UpdatePage := preload("res://app/update_page.gd")
 
 const WEATHER_NAMES := ["Klar", "Wolken", "Regen", "Schnee", "Nebel", "Frost"]
 const PASSENGER_NAMES := ["Keine", "Normal", "Viele"]
@@ -38,6 +39,8 @@ var day := ""
 var dusk_s := 16 * 3600
 var package := {}
 var packages: TvPackageApi
+var updater: TvUpdater
+var _package_page: PackagePage
 var licenses := ""
 ## Angaben aus dem Paket für die Hinweise: city, lines, timetable_by, flat, assumed_buildings, signals, unconfirmed_signals, masts, roads.
 var facts := {}
@@ -51,6 +54,7 @@ var _center := MarginContainer.new()
 var _paused := false
 var _pause_mode := &"free"
 var _inner := false
+var _at_start := false
 var _free_course := 0
 var _car := ""       # Kennung des gewählten Wagens
 var _work_car := ""   # Kennung des gewählten Arbeitswagens
@@ -149,6 +153,7 @@ func _page(title: String, subtitle: String, columns: Array[Control], header: Con
 		row.add_child(scroll)
 	_center.add_child(panel)
 	_inner = false
+	_at_start = false
 	visible = true
 
 
@@ -197,9 +202,19 @@ func show_start() -> void:
 	var first: VBoxContainer = modes.call([["Freie Fahrt", "Ohne Zeiten, wann und wie du willst", show_free, true], ["Abfahrtstafeln", "Fünf Städte offline", _show_board], ["Fahrplan", "Linie und Kurs nach Zeit", show_timetable],
 		["Karriere", "Dienste mit Punkten", show_career], ["Historisch", "Frühere Netze", show_historic]])
 	var second: VBoxContainer = modes.call([["Schichtdienst", "Aufrüsten, fahren, abgelöst werden", show_shift], ["Arbeitswagen", _works_hint(), show_works],
-		["Erkundung", "Freie Kamera über der Stadt", show_explore], ["Stadtpakete", "Laden, prüfen, entfernen", show_packages]])
-	var third := _column([TvLook.button("Einstellungen", _show_settings), TvLook.button("Hinweise und Lizenzen", _show_info), _note(_notice())])
+		["Erkundung", "Freie Kamera über der Stadt", show_explore], ["Städte", "Laden, Größe wählen, entfernen", show_packages]])
+	var update := TvLook.button("Updates", show_updates)
+	if updater and updater.offer:
+		update = TvLook.button("Update auf %s" % updater.offer.version, show_updates, true)
+	var third := _column([TvLook.button("Einstellungen", _show_settings), update, TvLook.button("Hinweise und Lizenzen", _show_info), _note(_notice())])
 	_page("Tramverse", "In welcher Stadt möchtest du fahren?", [first, second, third], _city_row(Callable()))
+	_at_start = true
+
+
+## Meldet der Updater etwas Neues, zeigt es die Startseite.
+func update_found() -> void:
+	if _at_start and visible and updater.state in [TvUpdater.State.FOUND, TvUpdater.State.READY]:
+		show_start()
 
 
 func _works_hint() -> String:
@@ -607,11 +622,11 @@ func show_historic() -> void:
 	var parts: Array = [TvLook.label("Ein Stadtpaket ist genau eine Stadt in genau einer Epoche. Alte und heutige Strecken und Fahrzeuge werden nie gemischt.", 19)]
 	if found.is_empty():
 		parts.append(TvLook.label("Ein historisches Paket ist noch nicht vorhanden.", 21))
-		parts.append(_note("Es braucht belegte Gleise, Haltestellen, Signale und Fahrzeuge zu einem Stichtag. Nichts davon wird erfunden oder aus dem heutigen Netz abgeleitet. Liegt ein geprüftes Paket vor, lässt es sich unter „Stadtpakete“ laden und wählen."))
+		parts.append(_note("Es braucht belegte Gleise, Haltestellen, Signale und Fahrzeuge zu einem Stichtag. Nichts davon wird erfunden oder aus dem heutigen Netz abgeleitet. Liegt ein geprüftes Paket vor, lässt es sich unter „Städte“ laden und wählen."))
 	else:
 		for entry: Dictionary in found:
 			parts.append(TvLook.label("%s (%s)" % [entry.title, entry.epoch], 21))
-		parts.append(_note("Ausgewählt wird unter „Stadtpakete“."))
+		parts.append(_note("Ausgewählt wird unter „Städte“."))
 	_mode_page("Historisch", "", [parts])
 
 
@@ -751,11 +766,32 @@ func show_explore() -> void:
 
 
 func show_packages() -> void:
-	var page := PackagePage.new()
-	page.build(packages, settings, package.get("package_id", ""))
-	page.chosen.connect(func(id: String) -> void: city_pressed.emit(id, Callable()))
+	_package_page = PackagePage.new()
+	_package_page.build(packages, settings, package.get("package_id", ""))
+	_package_page.chosen.connect(func(id: String) -> void: city_pressed.emit(id, Callable()))
 	_shade.color.a = 1.0
-	_page("Stadtpakete", "Heruntergeladene Pakete laufen ohne Netz und ohne Konto.", [page, _column([page.sidebar, TvLook.button("Zurück", show_start)])])
+	var side := _column([_package_page.sidebar])
+	if package:
+		side.add_child(TvLook.button("Zurück", show_start))
+	else:      # erster Start ohne Stadt
+		side.add_child(TvLook.button("Updates", show_updates))
+	_page("Städte" if package else "Willkommen bei Tramverse", "Du entscheidest, was auf deinem Gerät liegt. Geladene Städte laufen ohne Netz und ohne Konto.", [_package_page, side])
+	_inner = not package.is_empty()
+
+
+## Auf das Fenster gezogene Stadtdateien.
+func open_files(paths: PackedStringArray) -> void:
+	if _paused or not visible or packages == null:
+		return
+	show_packages()
+	_package_page.open_files(paths)
+
+
+func show_updates() -> void:
+	var page := UpdatePage.new()
+	page.build(updater, settings)
+	_shade.color.a = 1.0
+	_page("Updates", "Neue Fassungen von Tramverse kommen über HTTPS von GitHub.", [page, _column([TvLook.button("Zurück", _back)])])
 	_inner = true
 
 
@@ -841,6 +877,9 @@ func show_work_report(work: Dictionary, report: Dictionary, can_continue: bool) 
 
 
 func _back() -> void:
+	if package.is_empty():
+		show_packages()
+		return
 	if _paused:
 		show_pause(_pause_mode)
 	else:
@@ -870,6 +909,8 @@ func show_error(text: String) -> void:
 	var parts: Array = [TvLook.label(text, 22)]
 	if timetable != null:
 		parts.append(TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()))
+	if packages != null:      # beschädigte Stadt neu laden oder entfernen
+		parts.append(TvLook.button("Städte verwalten", show_packages))
 	_page("Das hat nicht geklappt", "", [_column(parts)])
 
 

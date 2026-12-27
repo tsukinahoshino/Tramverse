@@ -13,7 +13,12 @@ const CAB_LINING := Color("4a4650")
 const CAB_M := 2.0
 ## Lichtleiste einer Tür: Breite und Zahl der Stufen, mit denen sie der Wölbung folgt.
 const STRIP_M := 0.030
-const STRIP_ROWS := 8
+## Höhen der Lichtleiste als Anteil des Türblatts, unterer und oberer Teil. Zweiteilig wie beim 48T in Brandenburg (Video von 2026).
+const STRIP_ROWS: Array[float] = [0.30, 0.36, 0.42, 0.48, 0.53, 0.56, 0.65, 0.74, 0.82, 0.90]
+const STRIP_LOWER := 5
+## Taster neben der Leiste: Abstand zur Leiste und Höhe wie oben.
+const PUSH_AWAY_M := 0.125
+const PUSH_ROW := 0.50
 const STRIP_FRAME_M := 0.058
 const STRIP_FRAME := Color("101214")
 ## Überlappung der beiden Balghälften hinter der Gelenkmitte. Schließt den Spalt, der sich im Bogen außen öffnet.
@@ -259,12 +264,26 @@ func _doors(wagon: String, body: Dictionary, origin: Vector3) -> void:
 			var lamps: Array = _profile.visual.get("part_nodes", {}).get("door_lights", {}).get(door.id, []).filter(func(item: String) -> bool: return item.begins_with(path + "/"))
 			if lamps:
 				# Schließkante: beim vorderen von zwei Blättern hinten, sonst vorn. Die schwarze Fassung gehört zum Türblatt.
-				var rows := _edge(part.mesh, side, leaves.size() > 1 and i == 0)
+				var shape := part.mesh
+				var rows := _edge(shape, side, leaves.size() > 1 and i == 0)
+				var whole: bool = _profile.visual.get("door_light_form", "split") == "single"
 				_ribbon(kit, "farbe", rows, side, 0.004, STRIP_FRAME_M, STRIP_FRAME)
+				var light := Builder.new()
+				var spot := _push_spot(shape, side, (leaves.size() > 1 and i == 0) != whole)
+				if spot != Vector3.INF:
+					_disc(kit, "farbe", spot, side, 0.004, 0.0, 0.066, STRIP_FRAME)
+					_disc(kit, "farbe", spot, side, 0.010, 0.036, 0.052, Color("8d9091") if not whole else Color("e0b400"))
+					_disc(kit, "farbe", spot, side, 0.012, 0.0, 0.036, Color("c98312") if not whole else Color("1f8a4c"))
+					for k in 6:
+						var turn := TAU * k / 6.0
+						_disc(light, "licht-gruen", spot + Vector3(0, sin(turn), cos(turn)) * 0.044, side, 0.013, 0.0, 0.0055, Color.WHITE, 4)
 				part.free()
 				part = _mesh(kit)
-				var light := Builder.new()
-				_ribbon(light, "licht-gruen", rows, side, 0.008, STRIP_M, Color.WHITE)
+				if rows.size() == STRIP_ROWS.size() and not whole:
+					_ribbon(light, "licht-gruen", rows.slice(0, STRIP_LOWER), side, 0.008, STRIP_M, Color.WHITE)
+					_ribbon(light, "licht-gruen", rows.slice(STRIP_LOWER), side, 0.008, STRIP_M, Color.WHITE)
+				else:
+					_ribbon(light, "licht-gruen", rows, side, 0.008, STRIP_M, Color.WHITE)
 				part.position = at - origin
 				_attach.call(_root, path, part)
 				var lamp := _mesh(light)
@@ -277,14 +296,14 @@ func _doors(wagon: String, body: Dictionary, origin: Vector3) -> void:
 		_fail.call("Türblätter ohne Tür im Profil: %s" % ", ".join(free))
 
 
-## Außenfläche eines Türblatts entlang der Schließkante, von unten nach oben. Lage und Form der Lichtleiste sind angenommen.
+## Außenfläche eines Türblatts entlang der Schließkante, von unten nach oben. Lage und Form folgen dem 48T in Brandenburg, bei den übrigen Wagen sind sie angenommen.
 func _edge(leaf: Mesh, side: float, at_rear: bool) -> Array[Vector3]:
 	var box := leaf.get_aabb()
 	var middle := box.end.z - STRIP_FRAME_M / 2.0 if at_rear else box.position.z + STRIP_FRAME_M / 2.0
 	var faces := leaf.get_faces()
 	var rows: Array[Vector3] = []
-	for i in STRIP_ROWS + 1:
-		var y := lerpf(box.position.y + box.size.y * 0.30, box.position.y + box.size.y * 0.86, float(i) / STRIP_ROWS)
+	for share in STRIP_ROWS:
+		var y := box.position.y + box.size.y * share
 		var out := -INF
 		for t in range(0, faces.size(), 3):
 			var hit: Variant = Geometry3D.ray_intersects_triangle(Vector3(side * 3.0, y, middle), Vector3(-side, 0, 0), faces[t], faces[t + 1], faces[t + 2])
@@ -295,6 +314,44 @@ func _edge(leaf: Mesh, side: float, at_rear: bool) -> Array[Vector3]:
 	if rows.size() < 2:
 		_fail.call("Für die Türleuchte fehlt das Türblatt")
 	return rows
+
+
+## Mitte des Tasters auf der Außenfläche des Türblatts, INF wenn dort nichts ist.
+func _push_spot(leaf: Mesh, side: float, at_rear: bool) -> Vector3:
+	var box := leaf.get_aabb()
+	var away := STRIP_FRAME_M / 2.0 + PUSH_AWAY_M
+	var z := box.end.z - away if at_rear else box.position.z + away
+	var y := box.position.y + box.size.y * PUSH_ROW
+	var faces := leaf.get_faces()
+	var out := -INF
+	for t in range(0, faces.size(), 3):
+		var hit: Variant = Geometry3D.ray_intersects_triangle(Vector3(side * 3.0, y, z), Vector3(-side, 0, 0), faces[t], faces[t + 1], faces[t + 2])
+		if hit != null:
+			out = maxf(out, (hit as Vector3).x * side)
+	return Vector3(side * out, y, z) if out > -INF else Vector3.INF
+
+
+## Kreisscheibe oder Ring auf der Wagenseite.
+static func _disc(kit: Builder, material: String, middle: Vector3, side: float, raised: float, inner: float, outer: float, color: Color, corners := 16) -> void:
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	for i in corners:
+		var turn := TAU * i / corners
+		for radius: float in [inner, outer]:
+			points.append(middle + Vector3(side * raised, sin(turn) * radius, cos(turn) * radius))
+			normals.append(Vector3(side, 0, 0))
+	for i in corners:
+		var a := i * 2
+		var b := (i + 1) % corners * 2
+		var quad := [a, a + 1, b + 1] if inner == 0.0 else [a, a + 1, b + 1, a, b + 1, b]
+		if side < 0.0:
+			for k in range(0, quad.size(), 3):
+				var swap: int = quad[k + 1]
+				quad[k + 1] = quad[k + 2]
+				quad[k + 2] = swap
+		indices.append_array(quad)
+	kit.add(material, points, normals, indices, color)
 
 
 ## Senkrechtes Band auf den Punkten von _edge(), um raised abgehoben.

@@ -25,6 +25,13 @@ JSON bleibt ein nachvollziehbares **Quell- und Austauschformat** für Geodaten, 
 - Private Schlüssel niemals ins Repository, in Release-Dateien oder Logs schreiben. Öffentliche Prüf-Schlüssel und signierte Manifeste sind normal. Keine Schlüsselrotation ohne ausdrückliche Entscheidung und dokumentierten Migrationsweg.
 - Ab Version 1.0 sichtbarer App-Name **Tramverse**, nicht „Tramverse Prototyp“. Android-Paket-ID für Updates beibehalten; bestehende Nutzerdaten und Spielfortschritt nicht unbeabsichtigt löschen.
 
+## Nächste Schritte nach 0.1.0-rc5.1: Klang nach Aufnahmen
+
+- **Tatra Potsdam (KT4DM):** Aufnahmen fehlen noch: Anfahren, Bremsen, Türen mit Warnton, Klingel. Danach Töne und Türen des Wagens daran anpassen.
+- **Klang im Fahrgastraum für alle Straßenbahnen:** je Bauart eigene Töne innen (Fahren, Bremsen, Türen, Ansagegong) statt der heutigen gemeinsamen Platzhalter. Aufnahmen aus dem Wagen fehlen noch für alle Bauarten außer kurzen Stücken aus dem 48T.
+- **Schon ausgewertet:** 48T (Türleiste, Warnton, Gong), Tramlink 442 (Türleiste, Taster), Variobahn 435 (Umrichterton). Der verlängerte Combino 412 war für eine Auswertung zu weit weg, seine Bauform fehlt im Spiel.
+- Regeln: Aufnahmen kommen nicht ins Repository. Gemessenes wird als Quelle im Nachweis eingetragen, alles andere bleibt als Annahme gekennzeichnet.
+
 ## 4. Abnahme
 
 - Basis-App ohne vollständige Stadtpakete startet auf Android und Windows; jede Stadt lässt sich separat installieren, verifizieren, aktivieren, offline fahren, entfernen und erneut installieren.

@@ -38,7 +38,7 @@ Der zweite Kopierschritt ersetzt den Import, solange sich nur das Modell ändert
 
 Für die Tramlink gilt dasselbe mit `Potsdam_Stadler_Tramlink.glb`, `vehicles-src/tramlink-potsdam` und `packages-src/potsdam-current/geometry/vehicles/vh-tramlink-potsdam`.
 
-Nennt das Profil `part_nodes.door_lights`, setzt der Paketbau eine Lichtleiste mit schwarzer Fassung auf die Schließkante jedes Türblatts. Sie steht nicht in der GLB-Datei.
+Nennt das Profil `part_nodes.door_lights`, setzt der Paketbau eine zweigeteilte Lichtleiste mit schwarzer Fassung auf die Schließkante jedes Türblatts und daneben den Türtaster. Beides steht nicht in der GLB-Datei.
 
 Den Innenraum des Fahrerstands baut `tools/godot/build_assets.gd` beim Paketbau: Es misst die Innenkontur des Wagenmodells und schließt Boden, Seitenwände und Rückwand daran an, damit neben dem Pult kein Gleis durchscheint.
 

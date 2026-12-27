@@ -16,6 +16,7 @@ from . import contracts, network_db, rules
 
 TOOL_VERSION = "1.0.0"
 ASSET_PACK = re.compile(r"assets\.(android|windows)(?:\.[a-z0-9-]+)?\.pck")  # Hauptpack und je Quadratkilometer eins: assets.android.cl-500-5800.pck
+OPTIONAL = "luftbild"  # scharfes Luftbild, darf in einer installierten Fassung fehlen: assets.android.cl-500-5800-luftbild.pck
 FORBIDDEN = {".gd", ".gdc", ".cs", ".so", ".dll", ".dylib", ".dex", ".jar", ".apk", ".aar", ".gdextension", ".exe", ".sh", ".bat", ".py"}
 
 
@@ -93,7 +94,8 @@ def build(source, out, godot, private_pem, channel=None, platforms=("android",))
         pack = ASSET_PACK.fullmatch(name)
         role, platform = ("assets", pack[1]) if pack else ({"network.sqlite": "network", "vehicles": "vehicle", "cabs": "cab"}[name.split("/")[0]], "all")
         raw = path.read_bytes()
-        files.append({"path": name, "role": role, "platform": platform, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()})
+        files.append({"path": name, "role": role, "platform": platform, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                      **({"part": OPTIONAL} if pack and path.stem.endswith(OPTIONAL) else {})})
     size = lambda platform: sum(f["bytes"] for f in files if f["platform"] in ("all", platform))
     stamp = dt.datetime.fromtimestamp(int(os.environ.get("SOURCE_DATE_EPOCH", dt.datetime.now().timestamp())), dt.timezone.utc)
     used = {s["license_id"] for s in data["provenance"]["sources"]}

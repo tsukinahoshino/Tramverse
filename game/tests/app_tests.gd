@@ -132,7 +132,7 @@ func _run() -> void:
 
 	# Jede Seite öffnet sich, mit Zurück oder Start.
 	for page: Array in [["show_free", "Losfahren"], ["show_timetable", "Dienst beginnen"], ["show_career", "Einweisung"], ["show_historic", "historisches Paket"],
-			["show_shift", "Dienst antreten"], ["show_explore", "Erkunden"], ["show_packages", "Paketverzeichnis"],
+			["show_shift", "Dienst antreten"], ["show_explore", "Erkunden"], ["show_packages", "Du entscheidest, was auf deinem Gerät liegt"],
 			["_show_settings", "Ultra"], ["_show_info", "OpenStreetMap"], ["show_start", "Erkundung"]]:
 		_app.menu.call(page[0])
 		await process_frame

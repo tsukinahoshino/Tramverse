@@ -2,6 +2,7 @@ extends "res://addons/gut/test.gd"
 ## Paketprüfung: Signatur, Vollständigkeit, Prüfsummen, fremde Dateien, Verträglichkeit, Versionen und Dateinamen.
 
 const Downloader := preload("res://systems/packages/downloader.gd")
+const ReleaseSource := preload("res://systems/packages/release_source.gd")
 const FOLDER := "user://gut-paket"
 
 static var _key: CryptoKey
@@ -125,3 +126,38 @@ func test_release_candidate_counts_as_its_version() -> void:
 	assert_false(TvPackageVerifier.older("0.1.0-rc1", "0.1.0"))
 	assert_false(TvPackageVerifier.older("0.1.0", "0.1.0-rc1"))
 	assert_true(TvPackageVerifier.older("0.1.0-rc1", "0.1.1"))
+
+
+func test_app_versions_are_ordered() -> void:
+	var order := ["0.1.0-dev", "0.1.0-beta1", "0.1.0-rc4", "0.1.0-rc5", "0.1.0-rc5.1", "0.1.0-rc5.2", "0.1.0-rc6", "0.1.0-rc10", "0.1.0", "0.1.1-rc1", "0.2.0", "1.0.0"]
+	for i in order.size():
+		for k in order.size():
+			assert_eq(ReleaseSource.newer(order[i], order[k]), i > k, "%s neuer als %s" % [order[i], order[k]])
+	assert_true(ReleaseSource.newer("v0.1.0-rc6", "0.1.0-rc5.1"))
+
+
+func test_release_list_reads_only_usable_entries() -> void:
+	var asset := func(name: String) -> Dictionary: return {"name": name, "browser_download_url": "https://github.com/x/%s" % name}
+	var found := ReleaseSource.releases(JSON.stringify([
+		{"tag_name": "v0.1.0-rc5.1", "assets": [asset.call("verzeichnis.json"), asset.call("verzeichnis.sig")]},
+		{"tag_name": "v0.1.0-rc4", "assets": [asset.call("Tramverse.apk")]},
+		{"tag_name": "v9.0.0", "draft": true, "assets": [asset.call("verzeichnis.json")]},
+		{"tag_name": "v0.1.0-rc6", "assets": [asset.call("verzeichnis.json")]}, "unsinn"]))
+	assert_eq(found.map(func(r: Dictionary) -> String: return r.version), ["0.1.0-rc6", "0.1.0-rc5.1"])
+	assert_eq(found[0].signature, "")
+	assert_eq(ReleaseSource.releases("{}"), [] as Array[Dictionary])
+
+
+func test_optional_part_may_be_missing_but_not_wrong() -> void:
+	_package()
+	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FOLDER.path_join("manifest.json")))
+	var extra := _entry("bild.bin", "scharf")
+	extra.part = "luftbild"
+	manifest.files.append(extra)
+	_write("manifest.json", JSON.stringify(manifest))
+	_sign()
+	assert_eq(TvPackageVerifier.verify(FOLDER, _key, "windows"), "", "mit dem Teil")
+	_write("bild.bin", "falsch")
+	assert_string_contains(TvPackageVerifier.verify(FOLDER, _key, "windows"), "beschädigt")
+	DirAccess.remove_absolute(FOLDER.path_join("bild.bin"))
+	assert_eq(TvPackageVerifier.verify(FOLDER, _key, "windows"), "", "ohne den Teil")

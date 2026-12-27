@@ -1,17 +1,25 @@
 extends VBoxContainer
-## Seite „Stadtpakete“: vorhandene prüfen, wählen und entfernen; aus einem Verzeichnis laden, fortsetzen und aktualisieren.
+## Seite „Städte“: aussuchen, in welcher Größe welche Stadt auf dem Gerät liegt, laden, aktualisieren, prüfen, entfernen.
 
 ## Ein vorhandenes Paket soll geladen werden.
 signal chosen(package_id: String)
+
+const NONE := 0
+const COMPACT := 1
+const FULL := 2
 
 var sidebar := VBoxContainer.new()
 var _packages: TvPackageApi
 var _settings: TvSettings
 var _active := ""
-var _installed := VBoxContainer.new()
-var _catalog := VBoxContainer.new()
+var _list := VBoxContainer.new()
 var _message := TvLook.label("", 18, TvLook.ACCENT)
+var _sum := TvLook.label("", 17, TvLook.SOFT)
+var _go: Button
+var _again: Button
 var _entries: Array[Dictionary] = []
+## Gewünschte Größe je Stadt. Fehlt sie, gilt die vorhandene.
+var _wish := {}
 var _bars := {}
 var _confirm := &""
 
@@ -22,25 +30,26 @@ func build(packages: TvPackageApi, settings: TvSettings, active: String) -> void
 	_active = active
 	for pair: Array in [[packages.progress, _on_progress], [packages.finished, _on_finished], [packages.catalog_received, _on_catalog]]:
 		(pair[0] as Signal).connect(pair[1])
-	add_child(TvLook.label("Vorhanden", 17, TvLook.SOFT))
-	add_child(_installed)
-	add_child(_message)
+	add_child(_list)
+	_again = TvLook.button("Neu starten" if TvLook.can_restart() else "Tramverse schließen", TvLook.restart.bind(self))
+	_again.visible = false
+	_go = TvLook.button("Auswahl laden", _load, true)
+	for part: Control in [_go, _sum, _message, _again]:
+		sidebar.add_child(part)
+	sidebar.add_child(TvLook.button("Stadtdatei öffnen (.tvpaket)", _pick))
+	sidebar.add_child(TvLook.label("Kompakt zeigt den Boden mit grobem Luftbild, Voll mit scharfem. Gleise, Häuser, Wagen und Fahrplan sind gleich.", 15, TvLook.SOFT))
 	var address := LineEdit.new()
 	address.text = settings.catalog_url
-	address.placeholder_text = "https://…/verzeichnis.json"
+	address.placeholder_text = "leer: offizielle Städte von GitHub"
 	address.custom_minimum_size = Vector2(0, 48)
-	var load_button := TvLook.button("Verzeichnis laden", func() -> void:
+	var refresh := TvLook.button("Liste neu laden", func() -> void:
 		_settings.catalog_url = address.text.strip_edges()
 		_settings.save_file()
-		if _settings.catalog_url == "":
-			_message.text = "Bitte zuerst die Adresse eintragen."
-			return
-		_message.text = "Verzeichnis wird geladen …"
-		_packages.fetch_catalog(_settings.catalog_url))
-	for part: Control in [TvLook.label("Paketverzeichnis", 17, TvLook.SOFT), address, load_button, _catalog,
-			TvLook.label("Angenommen werden nur Pakete, die mit dem Schlüssel dieser App signiert sind. Ein Verzeichnis erzeugt tools/tv.py catalog.", 15, TvLook.SOFT)]:
+		_fetch())
+	for part: Control in [TvLook.label("Eigenes Verzeichnis (Adresse)", 15, TvLook.SOFT), address, refresh]:
 		sidebar.add_child(part)
 	_fill()
+	_fetch.call_deferred()
 
 
 func _exit_tree() -> void:
@@ -50,8 +59,10 @@ func _exit_tree() -> void:
 				(pair[0] as Signal).disconnect(pair[1])
 
 
-static func _size(bytes: int) -> String:
-	return "%s MB" % String.num(bytes / 1e6, 1).replace(".", ",")
+func _fetch() -> void:
+	if _packages.loading() == &"":
+		_message.text = "Liste der Städte wird geladen …"
+		_packages.fetch_catalog(_settings.catalog_url)
 
 
 func _row(buttons: Array) -> HBoxContainer:
@@ -59,7 +70,7 @@ func _row(buttons: Array) -> HBoxContainer:
 	for button: Button in buttons:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.custom_minimum_size = Vector2(0, 46)
-		button.add_theme_font_size_override("font_size", 18)
+		button.add_theme_font_size_override("font_size", 17)
 		row.add_child(button)
 	return row
 
@@ -70,72 +81,183 @@ static func _empty(box: Container) -> void:
 		child.queue_free()
 
 
-func _fill() -> void:
-	_empty(_installed)
+func _present() -> Dictionary:
+	var out := {}
 	for entry in _packages.installed():
-		var id := StringName(entry.package_id)
-		var states := PackedStringArray(["Version %s" % entry.version, entry.epoch, _size(entry.bytes), entry.source])
-		if entry.package_id == _active:
-			states.append("aktiv")
-		if entry.fictional:
-			states.append("frei erfunden")
-		_installed.add_child(TvLook.label(entry.title, 20))
-		_installed.add_child(TvLook.label(" · ".join(states), 15, TvLook.SOFT))
-		var buttons := [TvLook.button("Prüfen", func() -> void:
-			var problem := _packages.verify(id)
-			_message.text = "%s: Signatur und Prüfsummen stimmen." % id if problem == "" else "%s: %s" % [id, problem])]
-		if entry.package_id != _active:
-			buttons.append(TvLook.button("Wählen", func() -> void: chosen.emit(String(id))))
-		if entry.source == "geladen" and entry.package_id != _active:
-			buttons.append(TvLook.button("Wirklich entfernen" if _confirm == id else "Entfernen", func() -> void:
-				if _confirm != id:
-					_confirm = id
-					_fill()
-					return
-				_confirm = &""
-				var error := _packages.remove(id)
-				_message.text = "Entfernt." if error == OK else "Entfernen nicht möglich: %s" % error_string(error)
-				if error == OK and _settings.package == String(id):
-					_settings.package = ""
-					_settings.save_file()
-				_fill()))
-		_installed.add_child(_row(buttons))
-	_fill_catalog()
+		out[entry.package_id] = entry
+	return out
 
 
-func _fill_catalog() -> void:
-	_empty(_catalog)
-	_bars.clear()
-	var present := {}
-	for entry in _packages.installed():
-		present[entry.package_id] = entry.version
+func _offer(id: String) -> Dictionary:
 	for entry in _entries:
-		var id := StringName(entry.package_id)
-		var version: String = present.get(entry.package_id, "")
-		_catalog.add_child(TvLook.label(entry.title, 19))
-		_catalog.add_child(TvLook.label("Version %s · %s · %s" % [entry.version, entry.epoch, _size(entry.bytes)], 15, TvLook.SOFT))
-		if entry.problem != "":
-			_catalog.add_child(TvLook.label(entry.problem, 15, TvLook.SOFT))
-			continue
-		if _packages.loading() == id:
-			var bar := ProgressBar.new()
-			bar.max_value = 1.0
-			bar.custom_minimum_size = Vector2(0, 24)
-			_bars[id] = bar
-			_catalog.add_child(bar)
-			_catalog.add_child(_row([TvLook.button("Anhalten", func() -> void: _packages.cancel(id))]))
-			continue
-		if version != "" and not TvPackageVerifier.older(version, entry.version):
-			_catalog.add_child(TvLook.label("Installiert und aktuell.", 15, TvLook.SOFT))
-			continue
-		var caption := "Aktualisieren" if version != "" else "Laden"
-		if entry.partial_bytes > 0:
-			caption = "Fortsetzen (%s geladen)" % _size(entry.partial_bytes)
-		var url: String = entry.base_url
-		_catalog.add_child(_row([TvLook.button(caption, func() -> void:
-			_message.text = "Download läuft …"
-			_packages.install(id, url)
-			_fill_catalog())]))
+		if entry.package_id == id:
+			return entry
+	return {}
+
+
+static func _size_of(had: Dictionary) -> int:
+	return NONE if had.is_empty() else FULL if had.full else COMPACT
+
+
+## Was für eine Stadt zu laden ist, in Bytes. -1: nichts zu tun.
+func _todo(offer: Dictionary, had: Dictionary) -> int:
+	var wish: int = _wish.get(offer.package_id, _size_of(had))
+	if offer.problem != "" or wish == NONE or _packages.waits_for_restart(StringName(offer.package_id)):
+		return -1
+	var extra: int = offer.bytes - offer.base_bytes
+	var full := wish == FULL or extra == 0
+	if had.is_empty() or not offer.current:
+		return offer.bytes if full else offer.base_bytes
+	if full == had.full:
+		return -1
+	return extra if full else 0
+
+
+func _fill() -> void:
+	_empty(_list)
+	_bars.clear()
+	var present := _present()
+	var ids: Array = present.keys()
+	for entry in _entries:
+		if not ids.has(entry.package_id):
+			ids.append(entry.package_id)
+	ids.sort()
+	if ids.is_empty():
+		_list.add_child(TvLook.label("Noch keine Stadt auf diesem Gerät. Suche dir aus, welche du laden möchtest.", 19))
+	for id: String in ids:
+		_city(id, present.get(id, {}), _offer(id))
+	_total(present)
+
+
+func _city(id: String, had: Dictionary, offer: Dictionary) -> void:
+	var name_of := StringName(id)
+	var shown: Dictionary = had if had else offer
+	_list.add_child(TvLook.label(shown.city if shown.epoch == "heute" else shown.title, 21))
+	var states := PackedStringArray()
+	if had:
+		states.append("%s auf dem Gerät" % TvLook.megabytes(had.bytes))
+		if had.extra_bytes > 0:
+			states.append("Voll" if had.full else "Kompakt")
+		if id == _active:
+			states.append("aktiv")
+		if had.source == "mitgeliefert":
+			states.append("mitgeliefert")
+		if had.fictional:
+			states.append("frei erfunden")
+		if _packages.waits_for_restart(name_of):
+			states.append("neue Fassung gilt ab dem nächsten Start")
+		elif _packages.removed_at_restart(name_of):
+			states.append("wird beim nächsten Start entfernt")
+		elif offer and offer.problem == "" and not offer.current:
+			states.append("Aktualisierung verfügbar")
+	else:
+		states.append("nicht geladen")
+		if offer.partial_bytes > 0:
+			states.append("%s schon da" % TvLook.megabytes(offer.partial_bytes))
+	if offer and offer.problem != "":
+		states.append(offer.problem)
+	_list.add_child(TvLook.label(" · ".join(states), 15, TvLook.SOFT))
+	if _packages.loading() == name_of:
+		var bar := ProgressBar.new()
+		bar.max_value = 1.0
+		bar.custom_minimum_size = Vector2(0, 24)
+		_bars[name_of] = bar
+		_list.add_child(bar)
+		_list.add_child(_row([TvLook.button("Anhalten", func() -> void: _packages.cancel(name_of))]))
+		return
+	if _packages.waiting().has(name_of):
+		_list.add_child(_row([TvLook.button("Wartet · aus der Reihe nehmen", func() -> void:
+			_packages.cancel(name_of)
+			_fill())]))
+		return
+	if offer and offer.problem == "":
+		var names := ["Kompakt %s" % TvLook.megabytes(offer.base_bytes), "Voll %s" % TvLook.megabytes(offer.bytes)] if offer.bytes > offer.base_bytes else ["Laden %s" % TvLook.megabytes(offer.bytes)]
+		if had.is_empty():
+			names.push_front("Nicht laden")
+		var first := NONE if had.is_empty() else COMPACT
+		var pick := TvLook.choice(names, mini(_wish.get(id, _size_of(had)) - first, names.size() - 1), func(i: int) -> void:
+			_wish[id] = i + first
+			_total(_present()))
+		for button: Button in pick.get_children():
+			button.custom_minimum_size = Vector2(0, 46)
+			button.add_theme_font_size_override("font_size", 17)
+		_list.add_child(pick)
+	if had.is_empty():
+		return
+	var buttons := []
+	if id != _active:
+		buttons.append(TvLook.button("Hier fahren", func() -> void: chosen.emit(id), _active == ""))
+	buttons.append(TvLook.button("Prüfen", func() -> void:
+		var problem := _packages.verify(name_of)
+		_message.text = "%s: Signatur und Prüfsummen stimmen." % had.city if problem == "" else "%s: %s" % [had.city, problem]))
+	if had.source == "geladen":
+		buttons.append(TvLook.button("Wirklich entfernen" if _confirm == name_of else "Entfernen", _remove.bind(name_of, had.city)))
+	_list.add_child(_row(buttons))
+
+
+func _remove(id: StringName, city: String) -> void:
+	if _confirm != id:
+		_confirm = id
+		_fill()
+		return
+	_confirm = &""
+	_wish.erase(String(id))
+	var error := _packages.remove(id)
+	_message.text = "%s ist entfernt." % city if error == OK else "%s wird beim nächsten Start entfernt." % city if _packages.removed_at_restart(id) else "Entfernen geht gerade nicht."
+	if _settings.package == String(id):
+		_settings.package = ""
+		_settings.save_file()
+	for entry in _entries:
+		if error == OK and entry.package_id == String(id):
+			entry.current = false
+			entry.installed = ""
+	_fill()
+
+
+func _total(present: Dictionary) -> void:
+	var bytes := 0
+	var count := 0
+	for offer in _entries:
+		var need := _todo(offer, present.get(offer.package_id, {}))
+		if need >= 0 and not _packages.waiting().has(StringName(offer.package_id)) and _packages.loading() != StringName(offer.package_id):
+			bytes += maxi(need - int(offer.partial_bytes), 0)
+			count += 1
+	_go.disabled = count == 0
+	_go.text = "Auswahl laden (%s)" % TvLook.megabytes(bytes) if count > 0 else "Auswahl laden"
+	var space := _packages.free_bytes()
+	_sum.text = "%s Speicher frei" % TvLook.megabytes(space) if space > 0 else ""
+	if space > 0 and bytes > space:
+		_sum.text += ". Das reicht nicht für die Auswahl."
+
+
+func _load() -> void:
+	var present := _present()
+	for offer in _entries:
+		if _todo(offer, present.get(offer.package_id, {})) >= 0:
+			var wish: int = _wish.get(offer.package_id, _size_of(present.get(offer.package_id, {})))
+			_packages.install(StringName(offer.package_id), offer.url, wish == FULL or offer.bytes == offer.base_bytes)
+	_message.text = "Wird geladen. Du kannst die Seite verlassen, der Download läuft weiter."
+	_fill()
+
+
+## Archiv vom Gerät wählen, zum Beispiel aus dem Ordner Downloads.
+func _pick() -> void:
+	if not DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE):
+		_message.text = "Dieses System bietet keine Dateiauswahl an."
+		return
+	# Android kennt die Endung nicht und würde die Dateien sonst ausgrauen.
+	var filters := PackedStringArray() if OS.has_feature("android") else PackedStringArray(["*.tvpaket;Tramverse-Stadt"])
+	DisplayServer.file_dialog_show("Stadtdatei öffnen", OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS), "", false, DisplayServer.FILE_DIALOG_MODE_OPEN_FILES, filters,
+		func(ok: bool, paths: PackedStringArray, _filter: int) -> void:
+			if ok:
+				open_files(paths))
+
+
+func open_files(paths: PackedStringArray) -> void:
+	for path in paths:
+		_packages.install_file(path)
+	_message.text = "Stadtdatei wird geprüft und übernommen …"
+	_fill()
 
 
 func _on_progress(package_id: StringName, done: int, total: int) -> void:
@@ -144,14 +266,25 @@ func _on_progress(package_id: StringName, done: int, total: int) -> void:
 
 
 func _on_finished(package_id: StringName, error: String) -> void:
-	_message.text = "%s ist geladen und geprüft. Er läuft ohne Netz." % package_id if error == "" else "%s: %s" % [package_id, error]
+	var present := _present()
+	var had: Dictionary = present.get(String(package_id), {})
 	for entry in _entries:
 		if entry.package_id == String(package_id):
 			entry.partial_bytes = 0 if error == "" else _packages.partial_bytes(entry.package_id)
-	_fill()
+			entry.current = not had.is_empty() and had.content == entry.content
+	if error == "":
+		_wish.erase(String(package_id))
+		_message.text = "%s ist geladen und geprüft." % had.get("city", package_id)
+		if _packages.waits_for_restart(package_id):
+			_message.text += " Die neue Fassung gilt ab dem nächsten Start."
+			_again.visible = true
+	else:
+		_message.text = "%s: %s" % [had.get("city", package_id), error] if package_id != &"" else error
+	# Der nächste wartende Download beginnt erst nach diesem Signal.
+	_fill.call_deferred()
 
 
 func _on_catalog(entries: Array[Dictionary], error: String) -> void:
 	_entries = entries
-	_message.text = error if error != "" else ("Das Verzeichnis ist leer." if entries.is_empty() else "")
-	_fill_catalog()
+	_message.text = error if error != "" else "Das Verzeichnis ist leer." if entries.is_empty() else ""
+	_fill()

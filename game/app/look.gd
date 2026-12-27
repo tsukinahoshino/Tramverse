@@ -53,6 +53,10 @@ static func label(content: String, size := 22, color := INK) -> Label:
 	return made
 
 
+static func megabytes(bytes: int) -> String:
+	return "%s GB" % String.num(bytes / 1e9, 1).replace(".", ",") if bytes >= 1e9 else "%d MB" % ceili(bytes / 1e6)
+
+
 static func button(content: String, action: Callable, main := false) -> Button:
 	var made := Button.new()
 	made.text = content
@@ -87,3 +91,14 @@ static func choice(names: Array, current: int, action: Callable, columns := 0) -
 		made.pressed.connect(func() -> void: action.call(i))
 		row.add_child(made)
 	return row
+
+
+## Nur am PC kann sich das Programm selbst wieder öffnen.
+static func can_restart() -> bool:
+	return OS.has_feature("windows") or OS.has_feature("linux")
+
+
+static func restart(node: Node) -> void:
+	if can_restart():
+		OS.set_restart_on_exit(true, OS.get_cmdline_args())
+	node.get_tree().quit()

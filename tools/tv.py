@@ -5,11 +5,12 @@
   python tools/tv.py keygen ~/.tramverse-keys
   python tools/tv.py build packages-src/testfeld-synthetic --key ~/.tramverse-keys/private.pem --godot godot
   python tools/tv.py build packages-src/brandenburg-havel-current --key ~/.tramverse-keys/private.pem --godot godot --bundle
-  python tools/tv.py catalog dist                  # dist/verzeichnis.json für den Paket-Manager der App
-  python tools/tv.py serve dist --port 8000        # im eigenen Netz anbieten, mit Fortsetzen
+  python tools/tv.py catalog dist --out angebot    # Archive und verzeichnis.json für den Paket-Manager der App
+  python tools/tv.py serve angebot --port 8000        # im eigenen Netz anbieten, mit Fortsetzen
 """
 import argparse
 import pathlib
+import re
 import shutil
 import sys
 
@@ -46,6 +47,17 @@ def build(args):
     return 0
 
 
+def write_catalog(args):
+    app = None
+    if args.app:
+        if not args.key:
+            print("--app braucht --key, sonst nimmt keine App das Update an")
+            return 1
+        presets = (contracts.ROOT / "game" / "export_presets.cfg").read_text(encoding="utf-8")
+        app = catalog.app_entry(args.app, re.search(r'version/name="([^"]+)"', presets)[1], int(re.search(r"version/code=([0-9]+)", presets)[1]))
+    print(catalog.write(args.dist, args.out, app, args.key))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -65,10 +77,12 @@ def main():
     p.add_argument("--bundle", action="store_true", help="fertiges Paket nach game/packages legen und den Prüfschlüssel der App setzen")
     p.add_argument("--platform", action="append", choices=("android", "windows"), help="nur für diese Plattform, sonst beide")
     p.set_defaults(run=build)
-    p = commands.add_parser("catalog", help="Paketverzeichnis über alle gebauten Pakete schreiben")
+    p = commands.add_parser("catalog", help="Ladbare Archive und Verzeichnis über alle gebauten Pakete schreiben")
     p.add_argument("dist")
-    p.add_argument("--out")
-    p.set_defaults(run=lambda a: print(catalog.write(a.dist, a.out)))
+    p.add_argument("--out", help="Zielordner, sonst dist")
+    p.add_argument("--app", help="Ordner mit APK, Setup und MSI: nimmt diese App-Fassung als Update auf")
+    p.add_argument("--key", help="privater Schlüssel (PEM) für verzeichnis.sig, nötig mit --app")
+    p.set_defaults(run=write_catalog)
     p = commands.add_parser("serve", help="Ordner mit Paketen über HTTP anbieten")
     p.add_argument("dist")
     p.add_argument("--port", type=int, default=8000)

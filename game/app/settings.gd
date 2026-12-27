@@ -47,8 +47,11 @@ var brightness := 1.0
 var look_speed := 1.0
 ## Gewähltes Stadtpaket, leer für das erste vorhandene.
 var package := ""
-## Adresse des Paketverzeichnisses für Downloads, leer ohne Downloads.
+## Adresse eines eigenen Paketverzeichnisses, leer für die offiziellen Städte.
 var catalog_url := ""
+## Beim Start auf GitHub nach einer neueren App fragen, und wann das zuletzt gelang (Unix-Zeit).
+var auto_update := true
+var update_checked := 0
 
 
 static func default_fps() -> int:
@@ -93,6 +96,8 @@ func load_file() -> void:
 	look_speed = clampf(file.get_value("anzeige", "umsehen", look_speed), 0.3, 2.5)
 	package = file.get_value("pakete", "aktiv", package)
 	catalog_url = file.get_value("pakete", "verzeichnis", catalog_url)
+	auto_update = file.get_value("update", "automatisch", auto_update)
+	update_checked = file.get_value("update", "zuletzt", update_checked)
 
 
 func save_file() -> void:
@@ -122,6 +127,8 @@ func save_file() -> void:
 	file.set_value("anzeige", "umsehen", look_speed)
 	file.set_value("pakete", "aktiv", package)
 	file.set_value("pakete", "verzeichnis", catalog_url)
+	file.set_value("update", "automatisch", auto_update)
+	file.set_value("update", "zuletzt", update_checked)
 	file.save(PATH)
 
 

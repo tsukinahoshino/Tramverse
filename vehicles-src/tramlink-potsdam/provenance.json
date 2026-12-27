@@ -57,6 +57,17 @@
    "source_date": null,
    "retrieved_on": "2026-12-26",
    "crs": null
+  },
+  {
+   "id": "src-video-tramlink-442",
+   "kind": "photo",
+   "title": "Videoaufnahme des Tramlink 442 an einer Haltestelle in Potsdam",
+   "publisher": "Tramverse",
+   "reference": "Aufnahme vor Ort, nicht im Repository",
+   "license_id": "lic-projekt",
+   "source_date": "2026-12-27",
+   "retrieved_on": "2026-12-27",
+   "crs": null
   }
  ],
  "metas": [
@@ -147,6 +158,19 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Wert nicht gefunden."
+  },
+  {
+   "id": "mt-tramlinkpotsdam-tuerleuchte",
+   "source_ids": [
+    "src-video-tramlink-442"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-27",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Türleuchte an einer einzelnen Tür: durchgehende Leiste an einem Rand, gelber Taster mit grüner Mitte am anderen, Rot bleibt nach dem Schließen an. An Doppeltüren übertragen, dort nicht gesehen."
   }
  ]
 }

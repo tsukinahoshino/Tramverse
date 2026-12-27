@@ -1,9 +1,8 @@
 extends RefCounted
-## Lädt ein Verzeichnis oder ein Paket. Die Methoden blockieren und gehören in einen eigenen Faden.
+## Lädt Verzeichnisse, einzelne Dateien und Teile eines Archivs. Die Methoden blockieren und gehören in einen eigenen Faden.
 ##
-## Ein Paket wird in einen Zwischenordner geladen und erst nach vollständiger Prüfung übernommen. Angefangene Dateien
-## heißen .part und werden beim nächsten Versuch per HTTP-Range fortgesetzt. Signatur und Prüfsummen schützen den
-## Inhalt, deshalb ist auch http erlaubt, etwa im eigenen Netz.
+## Angefangene Dateien heißen .part und werden beim nächsten Versuch per HTTP-Range fortgesetzt. Signatur und Prüfsummen
+## schützen den Inhalt, deshalb ist für Stadtpakete auch http erlaubt, etwa im eigenen Netz. App-Updates setzen https_only.
 
 const TIMEOUT_MS := 30000
 const CHUNK := 1 << 16
@@ -13,6 +12,12 @@ const SMALL_LIMIT := 4 << 20
 
 ## Wird vom Hauptfaden gesetzt. Bereits Geladenes bleibt liegen.
 var cancelled := false
+## Lehnt alles ab, was nicht über HTTPS kommt, auch nach einer Umleitung.
+var https_only := false
+## HTTP-Code der letzten Antwort, 0 ohne Antwort.
+var last_code := 0
+
+const STOP := "genug"
 
 
 ## {tls, host, port, path} zu einer http- oder https-Adresse, leer bei anderen.
@@ -65,14 +70,93 @@ static func safe_path(path: String) -> bool:
 	return true
 
 
-## Ganze Antwort als Bytes: {data, error}.
-func fetch(url: String) -> Dictionary:
+## Ganze Antwort als Bytes: {data, error}. Mit first nur der Anfang der Datei, mindestens so viele Bytes, wenn es sie gibt.
+func fetch(url: String, first := 0) -> Dictionary:
 	var out := PackedByteArray()
-	var error := _request(url, [], func(code: int, _headers: Dictionary) -> String:
-		return "" if code == 200 else "Der Server antwortet mit %d" % code, func(chunk: PackedByteArray) -> String:
+	var error := _request(url, ["Range: bytes=0-%d" % (first - 1)] if first > 0 else [], func(code: int, _headers: Dictionary) -> String:
+		return "" if code == 200 or first > 0 and code == 206 else _refusal(code), func(chunk: PackedByteArray) -> String:
 		out.append_array(chunk)
+		if first > 0 and out.size() >= first:
+			return STOP
 		return "" if out.size() <= SMALL_LIMIT else "Antwort ist zu groß")
-	return {"data": out, "error": error}
+	return {"data": out, "error": "" if error == STOP else error}
+
+
+static func _refusal(code: int) -> String:
+	match code:
+		404:
+			return "Die Datei gibt es dort nicht (404)"
+		403, 429:
+			return "Der Server nimmt gerade keine weiteren Anfragen an (%d). Bitte später noch einmal versuchen" % code
+	return "Der Server antwortet mit %d" % code
+
+
+## Lädt aufeinanderfolgende Stücke einer großen Datei in einem Zug. Je Stück {offset, bytes, sha256, target}. Das erste darf
+## angefangen sein. got(bytes) meldet, wie viel aller Stücke schon da ist.
+func stream(url: String, pieces: Array, got: Callable) -> String:
+	var part: String = pieces[0].target + ".part"
+	var have := _size(part)
+	if have >= int(pieces[0].bytes):
+		DirAccess.remove_absolute(part)
+		have = 0
+	var from: int = pieces[0].offset + have
+	var last: int = pieces[-1].offset + pieces[-1].bytes - 1
+	# at: Stück, in: Bytes darin, done: Bytes aller fertigen Stücke, skip: Bytes vor dem Anfang, wenn der Server kein Range kennt
+	var state := {"at": 0, "in": have, "done": 0, "skip": 0, "file": null}
+	var open := func() -> bool:
+		var path: String = pieces[state.at].target + ".part"
+		DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+		state.file = FileAccess.open(path, FileAccess.READ_WRITE if state.in > 0 else FileAccess.WRITE)
+		if state.file:
+			(state.file as FileAccess).seek(state.in)
+		return state.file != null
+	var error := _request(url, ["Range: bytes=%d-%d" % [from, last]], func(code: int, answer: Dictionary) -> String:
+		if code == 200:
+			state.skip = from
+		elif code != 206 or not String(answer.get("content-range", "")).begins_with("bytes %d-" % from):
+			return _refusal(code)
+		return "" if open.call() else "Zielordner ist nicht beschreibbar", func(chunk: PackedByteArray) -> String:
+		var start := mini(state.skip, chunk.size())
+		state.skip -= start
+		while start < chunk.size():
+			if state.at >= pieces.size():
+				return STOP
+			var piece: Dictionary = pieces[state.at]
+			var take := mini(chunk.size() - start, int(piece.bytes) - state.in)
+			(state.file as FileAccess).store_buffer(chunk.slice(start, start + take))
+			if (state.file as FileAccess).get_error() != OK:
+				return "Zu wenig Speicherplatz"
+			start += take
+			state.in += take
+			if state.in == int(piece.bytes):
+				(state.file as FileAccess).close()
+				state.file = null
+				var problem := _finish(piece)
+				if problem != "":
+					return problem
+				state.done += int(piece.bytes)
+				state.at += 1
+				state.in = 0
+				if state.at < pieces.size() and not open.call():
+					return "Zielordner ist nicht beschreibbar"
+			got.call(state.done + state.in)
+		return "")
+	if state.file:
+		(state.file as FileAccess).close()
+	if error != "" and error != STOP:
+		return error
+	return "" if state.at == pieces.size() else "Der Download ist unvollständig"
+
+
+## Prüft ein fertiges Stück und gibt ihm seinen Namen.
+static func _finish(piece: Dictionary) -> String:
+	var part: String = piece.target + ".part"
+	if _hash(part) != piece.sha256:
+		DirAccess.remove_absolute(part)
+		return "Die Prüfsumme stimmt nicht, die Datei wird beim nächsten Versuch neu geladen"
+	if FileAccess.file_exists(piece.target):
+		DirAccess.remove_absolute(piece.target)
+	return "" if DirAccess.rename_absolute(part, piece.target) == OK else "Datei lässt sich nicht ablegen"
 
 
 ## Lädt url nach target, setzt einen Teil fort und prüft Größe und SHA-256. got(bytes) meldet den Fortschritt.
@@ -98,14 +182,14 @@ func file(url: String, target: String, bytes: int, sha256: String, got: Callable
 				sink[0] = FileAccess.open(part, FileAccess.WRITE)
 				sink[1] = 0
 			else:
-				return "Der Server antwortet mit %d" % code
+				return _refusal(code)
 			return "" if sink[0] else "Zielordner ist nicht beschreibbar", func(chunk: PackedByteArray) -> String:
 			sink[0].store_buffer(chunk)
 			if sink[0].get_error() != OK:
 				return "Zu wenig Speicherplatz"
 			sink[1] += chunk.size()
 			if sink[1] > bytes:
-				return "Die Datei ist größer als im Manifest"
+				return "Die Datei ist größer als angegeben"
 			got.call(sink[1])
 			return "")
 		if sink[0]:
@@ -114,17 +198,16 @@ func file(url: String, target: String, bytes: int, sha256: String, got: Callable
 			return error
 	if _size(part) != bytes:
 		return "Der Download ist unvollständig"
-	if _hash(part) != sha256:
-		DirAccess.remove_absolute(part)
-		return "Die Prüfsumme stimmt nicht, die Datei wird beim nächsten Versuch neu geladen"
-	if FileAccess.file_exists(target):
-		DirAccess.remove_absolute(target)
-	return "" if DirAccess.rename_absolute(part, target) == OK else "Datei lässt sich nicht ablegen"
+	return _finish({"target": target, "sha256": sha256})
 
 
 static func _size(path: String) -> int:
 	var file := FileAccess.open(path, FileAccess.READ)
 	return file.get_length() if file else 0
+
+
+static func matches(path: String, sha256: String) -> bool:
+	return _hash(path) == sha256
 
 
 static func _hash(path: String) -> String:
@@ -137,6 +220,9 @@ func _request(url: String, headers: PackedStringArray, head: Callable, body: Cal
 	var parts := split(url)
 	if parts.is_empty():
 		return "Keine gültige Adresse: %s" % url
+	if https_only and not parts.tls:
+		return "Diese Adresse ist nicht über HTTPS gesichert"
+	last_code = 0
 	var client := HTTPClient.new()
 	client.read_chunk_size = CHUNK
 	if client.connect_to_host(parts.host, parts.port, TLSOptions.client() if parts.tls else null) != OK:
@@ -155,6 +241,7 @@ func _request(url: String, headers: PackedStringArray, head: Callable, body: Cal
 	if not client.has_response():
 		return "Keine Antwort von %s" % parts.host
 	var code := client.get_response_code()
+	last_code = code
 	var answer := {}
 	var raw := client.get_response_headers_as_dictionary()
 	for key: String in raw:

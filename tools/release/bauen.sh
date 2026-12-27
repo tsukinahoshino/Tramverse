@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Baut alle fünf Städte und daraus APK, Setup-EXE und MSI. Läuft auf GitHub (.github/workflows/release.yml) und unter Linux von Hand.
+# Baut alle fünf Städte als ladbare Archive und die App ohne Städte: APK, Setup-EXE und MSI. Läuft auf GitHub (.github/workflows/release.yml) und unter Linux von Hand.
 #
 #   tools/release/bauen.sh pakete <privater Paketschlüssel>
 #   tools/release/bauen.sh export <Zielordner>
+#   tools/release/bauen.sh verzeichnis <Zielordner> <privater Paketschlüssel>
 #
 # GODOT: Pfad zu Godot 4.8, die Exportvorlagen liegen am üblichen Ort. Für "export" zusätzlich ANDROID_HOME, JAVA_HOME und die drei Variablen
 # GODOT_ANDROID_KEYSTORE_RELEASE_PATH, _USER und _PASSWORD. Pakete: nsis, wixl.
@@ -13,11 +14,17 @@ cd "$(dirname "$0")/../.."
 CITIES="brandenburg-havel cottbus erfurt frankfurt-oder potsdam"
 APK_CERT=bf1c082bcb2e89c3af58e0c7e435de737e2fc3d281fa7ef9780a1e6eba08f293
 
-pakete() {
-	local key=$1 city jobs=()
+schluessel_pruefen() {
+	local key=$1
 	if ! cmp -s <(openssl pkey -in "$key" -pubout) <(openssl pkey -pubin -in game/core/paket-schluessel.pub -pubout); then
 		echo "Der Paketschlüssel passt nicht zu game/core/paket-schluessel.pub" >&2; exit 1
 	fi
+}
+
+# Die Pakete liegen danach auch in game/packages. Das brauchen die Tests, die Exportvorlagen lassen sie weg.
+pakete() {
+	local key=$1 city jobs=()
+	schluessel_pruefen "$key"
 	mkdir -p game/.godot
 	echo "res://bin/tram_core.gdextension" > game/.godot/extension_list.cfg
 	for city in $CITIES; do
@@ -47,11 +54,18 @@ exportieren() {
 	"$tools/apksigner" verify --print-certs "$target/Tramverse-$version.apk" | grep -q "$APK_CERT" || { echo "Das APK trägt nicht die bisherige Signatur" >&2; exit 1; }
 	python tools/installer/bauen.py "$target/win" "$target"
 	rm -f "$target/Tramverse-$version.apk.idsig"
-	(cd "$target" && sha256sum Tramverse-"$version"* > SHA256SUMS.txt && cat SHA256SUMS.txt)
+}
+
+# Stadtarchive und das unterschriebene Verzeichnis, aus dem App-Updater und Städte-Seite lesen.
+verzeichnis() {
+	schluessel_pruefen "$2"
+	python tools/tv.py catalog game/packages --out "$1" --app "$1" --key "$2"
+	(cd "$1" && sha256sum Tramverse-* verzeichnis.json verzeichnis.sig > SHA256SUMS.txt && cat SHA256SUMS.txt)
 }
 
 case ${1:-} in
 	pakete) pakete "${2:?privater Paketschlüssel fehlt}" ;;
 	export) exportieren "${2:?Zielordner fehlt}" ;;
-	*) sed -n '2,9p' "$0"; exit 2 ;;
+	verzeichnis) verzeichnis "${2:?Zielordner fehlt}" "${3:?privater Paketschlüssel fehlt}" ;;
+	*) sed -n '2,10p' "$0"; exit 2 ;;
 esac

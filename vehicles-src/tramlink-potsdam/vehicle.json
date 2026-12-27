@@ -662,6 +662,7 @@
    "d3": "DrehgestellD3",
    "d4": "DrehgestellD4"
   },
+  "door_light_form": "single",
   "part_nodes": {
    "doors": {
     "t1": [

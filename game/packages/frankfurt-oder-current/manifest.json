@@ -1,6 +1,6 @@
 {
  "format": "tramverse.package-manifest",
- "format_version": "1.7.0",
+ "format_version": "1.8.0",
  "package_id": "frankfurt-oder-current",
  "version": "0.1.0",
  "channel": "dev",
@@ -38,95 +38,175 @@
   }
  },
  "compatibility": {
-  "contract": "1.7.0",
+  "contract": "1.8.0",
   "app_min": "0.1.0",
   "app_max_exclusive": null,
   "godot": "4.8"
  },
  "files": [
   {
+   "path": "assets.android.cl-468-5798-luftbild.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 2072572,
+   "sha256": "28894561a3fb1b686c9debe0853add657f3b51c7d4246c1306cc31bfae3becb4",
+   "part": "luftbild"
+  },
+  {
    "path": "assets.android.cl-468-5798.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 3165056,
-   "sha256": "753db82827306034315e2939e3f5021a648964f4591c7c821091025ed254495c"
+   "bytes": 1099416,
+   "sha256": "21c2a760d43b40ba180c8322058964dfc2f180521bb1ea3cd77b7692d90b35b5"
+  },
+  {
+   "path": "assets.android.cl-468-5799-luftbild.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 2888468,
+   "sha256": "024f7896460ec46db1dace79cb44c16e3fb700e814d2f472f1777fc5671711f4",
+   "part": "luftbild"
   },
   {
    "path": "assets.android.cl-468-5799.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 4217224,
-   "sha256": "5328104326eeca915b584f714a6bc2e5446a50cb6f865ad7d3c546e95d93d2b8"
+   "bytes": 1337048,
+   "sha256": "f9eca9924a74ef1d913aa9149a4469bfb2d1613d01ca157a43b07ac345cd3783"
+  },
+  {
+   "path": "assets.android.cl-469-5798-luftbild.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 4118556,
+   "sha256": "064b23483dc6d072fefa2a2196c6cb63220a1180f07f641d85a53ecc042fb3dd",
+   "part": "luftbild"
   },
   {
    "path": "assets.android.cl-469-5798.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 6407616,
-   "sha256": "27616e77c7a601a74cfbc317ab36839fccb543a2ab09bf7fe4be799445f7d55a"
+   "bytes": 2301432,
+   "sha256": "295621382bb03d755cab2870394389f0a3f044fd1e9d70a49168666b94342966"
+  },
+  {
+   "path": "assets.android.cl-469-5799-luftbild.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 4092748,
+   "sha256": "d64591b0c467c9e724169c2727223a8358ea6205ea6f8efbcda8e916c861725f",
+   "part": "luftbild"
   },
   {
    "path": "assets.android.cl-469-5799.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 7264836,
-   "sha256": "b9624600d34cbcd94a680312b2b68af592560a9be8b48bcfd74c53d10fa0b26f"
+   "bytes": 3187180,
+   "sha256": "3a963bd3cd86b534b0bde4380a7f5347bfbcfef0374a240c10bb6b854b17daf5"
+  },
+  {
+   "path": "assets.android.cl-469-5800-luftbild.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 619284,
+   "sha256": "574e784a564529afecb02815a308fbc5aca0f2331267c529c0e45d03a7c58263",
+   "part": "luftbild"
   },
   {
    "path": "assets.android.cl-469-5800.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 939980,
-   "sha256": "3d261280000d729373df47b6f88e284404727532251cf8a5136991710d424b5c"
+   "bytes": 323548,
+   "sha256": "5d4714be76125f7f9f9f24ea9465903e10b143acdf4af9cbfd38e924a6e4a7cc"
   },
   {
    "path": "assets.android.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 1127412,
-   "sha256": "d62ae59c4a4f30d2ef1846fc237bd81277bfa2196f45dc6677444df42dcf9573"
+   "bytes": 1136212,
+   "sha256": "55ddcba4aeb3bc783a63045219be6b1fff7b4805731b580d26070b73448afc99"
+  },
+  {
+   "path": "assets.windows.cl-468-5798-luftbild.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 2325532,
+   "sha256": "bff7ede5b26d5aae86a8c583a60582070947b4b1b2807290316b9bf510d16aab",
+   "part": "luftbild"
   },
   {
    "path": "assets.windows.cl-468-5798.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 3434432,
-   "sha256": "4bc2b58cd82d3a9adfd44fa7e7b6881ce55ba141787b0f79f50ed64699e709e8"
+   "bytes": 1115832,
+   "sha256": "c84bbacbb4f6113e507eff899a935b5079d9c79873544596a3b15dda09b4c038"
+  },
+  {
+   "path": "assets.windows.cl-468-5799-luftbild.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 3223188,
+   "sha256": "651c27eb825efd265b3cff1c5f8e8d2e7cb9a18df055f0adc0d006e42caf6ef2",
+   "part": "luftbild"
   },
   {
    "path": "assets.windows.cl-468-5799.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 4571176,
-   "sha256": "9c0e1101a09634af415bbfa62a5e8eed4ee7a26ea5beef2ca390af713b873190"
+   "bytes": 1356280,
+   "sha256": "55bc57bf64103ba668344e94e14baf2ac669b3ba3ed0fb19c35e0fea6ccd02e9"
+  },
+  {
+   "path": "assets.windows.cl-469-5798-luftbild.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 4474236,
+   "sha256": "ad3c1d444fa990d76cc7c5360d16920a8c34649407e0572b5103f2e5692aea2a",
+   "part": "luftbild"
   },
   {
    "path": "assets.windows.cl-469-5798.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 6785536,
-   "sha256": "747c905a5d1a671c5e17b22370c738a8fa67c320242345cdbaab936c04e972e8"
+   "bytes": 2323672,
+   "sha256": "00ce0ec34b50b0be2526ee9d9ad75b3db0e0a795cbcfff8c84d0fe810408bfdb"
+  },
+  {
+   "path": "assets.windows.cl-469-5799-luftbild.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 4467148,
+   "sha256": "18f36720728e411bc277e6696f31b17de5184682ebdf588118dbba54ed69daab",
+   "part": "luftbild"
   },
   {
    "path": "assets.windows.cl-469-5799.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 7666532,
-   "sha256": "2b2250a98d46c3eaab951c30789026b537475249a48bc40d0fb55bee9dd30a01"
+   "bytes": 3214476,
+   "sha256": "278e60429c0105d00211d692f7800c368fdb86a33c07f18184389c91388fa80c"
+  },
+  {
+   "path": "assets.windows.cl-469-5800-luftbild.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 714004,
+   "sha256": "1bc0d9496632850f989d831787aaa97237a36a99d4b05da01fa5eaac2a65a9f6",
+   "part": "luftbild"
   },
   {
    "path": "assets.windows.cl-469-5800.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 1043660,
-   "sha256": "761e18f88c9caf2620fdad3f0745b522ed846aaa16c654741808f19cc72d90c9"
+   "bytes": 332508,
+   "sha256": "3c874a92ac0f0dc53c521f8d3241121b98de331ca7deb48ca640ab1a07c81996"
   },
   {
    "path": "assets.windows.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 1141460,
-   "sha256": "8bb3f1cde47b1d2b3dc0b21c5156e06ad9607ca8a6ea2ccfc9c59fed82fabda2"
+   "bytes": 1150260,
+   "sha256": "ce2f88c11afed802a842303702a5ba7f1b87f2c5e22e159095e24e2b80d72290"
   },
   {
    "path": "cabs/cb-atw-frankfurt-2-a.json",
@@ -154,7 +234,7 @@
    "role": "network",
    "platform": "all",
    "bytes": 1794048,
-   "sha256": "345088857e81b4d40b59a245b282102e59d11a6431a3a2f08f8116a2b42efff1"
+   "sha256": "df10104e8124478b0ed572feb3f198db63a7be9083744b41695f74b464c907ca"
   },
   {
    "path": "vehicles/vh-atw-frankfurt-2.json",
@@ -179,8 +259,8 @@
   }
  ],
  "sizes": {
-  "android_bytes": 24960157,
-  "windows_bytes": 26480829
+  "android_bytes": 25014497,
+  "windows_bytes": 26535169
  },
  "attribution": [
   "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet",
@@ -190,6 +270,6 @@
  "build": {
   "tool_version": "1.0.0",
   "source_commit": "b9b6e64f935a79ec61e7730ad34725552da8ee07",
-  "built_at": "2026-12-27T04:20:44Z"
+  "built_at": "2026-12-27T13:38:47Z"
  }
 }

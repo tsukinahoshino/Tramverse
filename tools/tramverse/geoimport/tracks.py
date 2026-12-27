@@ -5,7 +5,8 @@ durch zwei tangential anschließende Kreisbögen (Biarc) ersetzt, die genau durc
 Die so entstehenden Radien sind Rekonstruktionen, keine Trassierungsdaten.
 """
 import math
-from collections import defaultdict
+import re
+from collections import Counter, defaultdict
 
 import numpy as np
 
@@ -102,6 +103,12 @@ def _number(text):
         return None
 
 
+# Näher liegende Punkte gelten als derselbe.
+SAME_POINT_M = 0.05
+
+# Getrennte Punkte zum Ein- und Aussteigen gehören zu einer Haltestelle.
+STOP_PART = re.compile(r"\s*\((?:Einstieg|Ausstieg|Ankunft|Abfahrt)\)$")
+
 # Kürzere Reste bis zum Kartenrand entfallen.
 EDGE_MIN_M = 2.0
 
@@ -186,7 +193,37 @@ class TrackBuilder:
             out.append(v)
         return out
 
+    def _merge_twins(self):
+        """Zwei Punkte eines Weges an derselben Stelle rissen das Gleis auf. Der freie Punkt entfällt, seine Merkmale gehen auf den Nachbarn über."""
+        uses = Counter(n for refs, tags in self.x.ways.values() if tags.get("railway") == "tram" for n in set(refs))
+        for way_id, (refs, tags) in list(self.x.ways.items()):
+            if tags.get("railway") != "tram":
+                continue
+            out = refs[:1]
+            for v in refs[1:]:
+                u = out[-1]
+                if u == v or u not in self.world or v not in self.world or math.dist(self.world[u], self.world[v]) >= SAME_POINT_M:
+                    out.append(v)
+                    continue
+                gone, kept = (v, u) if uses[v] == 1 and v != refs[-1] else (u, v)
+                if uses[gone] != 1 or gone == refs[0] or self.x.nodes[gone][2] and self.x.nodes[kept][2]:
+                    out.append(v)
+                    continue
+                lon, lat, own = self.x.nodes[kept]
+                self.x.nodes[kept] = (lon, lat, own or self.x.nodes[gone][2])
+                self.x.nodes[gone] = (*self.x.nodes[gone][:2], {})
+                if ("n", gone) in self.x.source_of:
+                    self.x.source_of[("n", kept)] = self.x.source_of[("n", gone)]
+                out[-1] = kept
+                self.report.count("Deckungsgleiche Gleispunkte zusammengelegt")
+            self.x.ways[way_id] = (out, tags)
+
     def graph(self):
+        areas = [w for w, (_, tags) in self.x.ways.items() if tags.get("railway") == "tram" and ("landuse" in tags or tags.get("area") == "yes")]
+        for way_id in areas:                      # Umriss eines Gleisfelds, kein Gleis
+            del self.x.ways[way_id]
+            self.report.note(f"Weg {way_id}: Fläche statt Gleis, übersprungen")
+        self._merge_twins()
         self.xy, self.adj, self.tags_of, self.cut = {}, defaultdict(dict), {}, set()
         for way_id in sorted(self.x.ways):
             refs, tags = self.x.ways[way_id]
@@ -208,7 +245,7 @@ class TrackBuilder:
                 edge = {"from": u, "tags": tags, "way": way_id, "direction": direction, "known": known, "source": source}
                 if v in self.adj[u] and self.adj[u][v]["tags"].get("service") in operation.SERVICE and tags.get("service") not in operation.SERVICE:
                     self.report.note(f"Weg {way_id}: teilt sich die Kante {u}–{v} mit einer Gleisverbindung, das Streckengleis geht vor")
-                elif math.dist(self.world[u], self.world[v]) < 0.05 or v in self.adj[u]:
+                elif math.dist(self.world[u], self.world[v]) < SAME_POINT_M or v in self.adj[u]:
                     self.report.warn(f"Weg {way_id}: doppelte oder deckungsgleiche Punkte bei Knoten {u}")
                     continue
                 self.adj[u][v] = self.adj[v][u] = edge
@@ -726,7 +763,7 @@ class TrackBuilder:
         locate = lambda s, m: self.point(s, m)[:3]
         stops, platforms, stop_ids, used, self.platform_width = {}, [], set(), set(), {}
         for sid, at, node, tags in marks:
-            name = tags.get("name") or f"Haltestelle {node}"
+            name = STOP_PART.sub("", tags.get("name") or "") or f"Haltestelle {node}"
             travel = self.by_id[sid]["direction"]
             match = operation.match_platform(paths, locate, shapes, name, sid, at, "forward" if travel == "both" else travel)
             dhid = tags.get("ref:IFOPT") or (match and match[6].get("ref:IFOPT"))

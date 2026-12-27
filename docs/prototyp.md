@@ -1,6 +1,6 @@
 # Prototyp: Brandenburg an der Havel, Potsdam, Frankfurt (Oder), Cottbus, Erfurt
 
-Stand 27. Dezember 2026, App 0.1.0-rc4, Vertrag 1.6.0. In Brandenburg fahren die Linien 1 und 6 auf ganzer Länge, dazu der Ring um den Hauptbahnhof. Potsdam, Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
+Stand 27. Dezember 2026, App 0.1.0-rc4, Vertrag 1.6.0. In Potsdam fahren alle Linien (91, 92, 93, 94, 96, 98, 99) von Endstelle zu Endstelle, in Brandenburg die Linien 1 und 6, dazu der Ring um den Hauptbahnhof. Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
@@ -8,7 +8,7 @@ Stand 27. Dezember 2026, App 0.1.0-rc4, Vertrag 1.6.0. In Brandenburg fahren die
 
 | Weg | Was zu tun ist |
 | --- | --- |
-| Godot 4.8 | `game/project.godot` öffnen und F5 drücken. Die C++-Bibliotheken und das fertige Paket für Potsdam liegen bei. Die anderen vier Städte sind zu groß für das Repository und werden aus `packages-src` gebaut, siehe „Selbst bauen“. |
+| Godot 4.8 | `game/project.godot` öffnen und F5 drücken. Die C++-Bibliotheken und das fertige Paket für Frankfurt (Oder) liegen bei. Die anderen vier Städte sind zu groß für das Repository und werden aus `packages-src` gebaut, Potsdam aus `data/potsdam`, siehe „Selbst bauen“. |
 | Android, Windows | APK und EXE selbst exportieren, siehe „Selbst bauen“. Gebaut am 26. Dezember 2026 mit Godot 4.8, allen fünf Städten und einem Testschlüssel: Die EXE fährt unter Wine 12, das APK ist signiert, lief aber noch auf keinem Gerät. |
 
 Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Signatur und Prüfsummen. Danach läuft alles ohne Netz und ohne Konto.
@@ -20,7 +20,7 @@ Die Stadt wählst du oben auf der Startseite, ebenso bei Freier Fahrt, Fahrplan,
 | Modus | Inhalt |
 | --- | --- |
 | Freie Fahrt | Ohne Zeiten. Fahrweg, Tageszeit, Wetter, Verkehr, Fahrgäste und Weichenautomatik sind wählbar. |
-| Fahrplan | In Brandenburg die Linien 1 und 6, in Potsdam sieben Linien, in Frankfurt (Oder) fünf, in Cottbus vier, in Erfurt sechs und zwei Nachtlinien, nach den offenen Fahrplandaten von VBB und VMT: Fahrt wählen, Halte abfertigen, Fahrgastwechsel, Verspätung, Punkte, Abschlussbericht. |
+| Fahrplan | In Brandenburg die Linien 1 und 6, in Potsdam sieben Linien, in Frankfurt (Oder) fünf, in Cottbus vier, in Erfurt sechs und zwei Nachtlinien, nach den offenen Fahrplandaten von VBB und VMT: Fahrt wählen, am ersten Halt beginnen oder am Hauptbahnhof oder Betriebshof übernehmen, Halte abfertigen, Fahrgastwechsel, Verspätung, Punkte, Abschlussbericht. |
 | Karriere | Fünf Dienste, ab 60 Punkten ist der nächste offen. |
 | Historisch | Es gibt noch kein historisches Paket. Die Seite erklärt, was dafür belegt sein muss. |
 | Schichtdienst | Dienst antreten, zugeteilten Wagen prüfen und aufrüsten, nach Fahrplan fahren, abgelöst werden. Ersetzt den Betriebshof, die Abfahrtkontrolle gibt es dort auch einzeln. Siehe unten. |
@@ -280,6 +280,18 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | Windows-Export unter Wine, ohne Grafikkarte | Dienst antreten, Halle und freie Fahrt in Potsdam laufen, kein Skriptfehler |
 | Android-Export | gebaut, Signatur gültig, auf keinem Gerät gestartet |
 
+### Ganz Potsdam und Übernahme unterwegs (nach rc4), 27. Dezember 2026
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Import von ganz Potsdam | Vertragsprüfung ohne Fehler, 442 Warnungen, alle 43 Fahrwege des Fahrplans gehen auf |
+| Vergleich Frankfurt (Oder) vor und nach dem schnelleren Import | Dateien identisch |
+| GUT-Tests | 78 von 78 bestanden |
+| `app_tests.gd` | Brandenburg 127, Potsdam 123, Frankfurt (Oder) 118, Cottbus 127, Erfurt 126 Prüfungen, kein Fehler |
+| `shift_tests.gd` | Potsdam und Brandenburg je 59 Prüfungen, kein Fehler |
+| KI-Bahnen in Potsdam ohne Autos, vier Läufe von 90 Minuten an verschiedenen Enden des Netzes | keine Bahn steht länger als 150 s, keine Überlappung, kein überfahrenes Haltsignal. 182 von 193 Gleisstücken der Linien wurden befahren |
+| Dasselbe mit Autos, vier Läufe von 11 bis 12 Minuten | ebenso, kein Auto in einer Bahn |
+
 ### Fahrleitung, Tafeln, Fahrerstand und Einstellungen (rc4), 27. Dezember 2026
 
 | Prüfung | Ergebnis |
@@ -332,11 +344,14 @@ Beim Stand von Teil 3 liefen noch ein Linux- und ein Windows-Export (unter Wine)
 
 - Ohne Vulkan (OpenGL) gibt es keine Schatten, weil Godot die Szene mit Schatten dort deutlich zu hell zeichnet.
 - Gleise sind höchstens 60 Promille steil, der Wert ist angenommen. Unter Bahnanlagen und großen Brücken fehlt das Bauwerk über dem Gleis.
+- An der Glienicker Brücke wenden die Bahnen in einem Gleisdreieck und müssten dabei rückwärts fahren. Das entfällt: Die Fahrt endet am Ausstieg, die nächste beginnt am Einstieg.
+- Es fahren höchstens acht KI-Bahnen gleichzeitig. In großen Netzen sind das die in deiner Nähe.
+- Im Potsdamer Betriebshof liegen alle Gleise, dort fährt aber nichts. Die Fahrten beginnen am Halt „Abzweig Betriebshof ViP“.
 - Das Umsetzen in den hinteren Fahrerstand entfällt, der 48T hat nur einen. Rückwärts fahren geht.
 - Kein Signalstandort ist belegt. Potsdam, Cottbus und Erfurt zeigen die aus OpenStreetMap, Brandenburg und Frankfurt (Oder) keine. Erfundene Signale gibt es nur im Testfeld, das der App nicht beiliegt.
 - Der Fahrstrom fällt am Streckentrenner nicht wirklich aus.
 - Wohnstraßen fehlen, der Straßenexport enthält nur die größeren Straßen.
-- Außer in Brandenburg gibt es nur Innenstadt-Ausschnitte. Nicht jede Stadt hat an jedem Tag Fahrten. Ohne Fahrplan am gewählten Tag gibt es keinen Dienst.
+- Frankfurt (Oder), Cottbus und Erfurt sind nur Innenstadt-Ausschnitte. Nicht jede Stadt hat an jedem Tag Fahrten. Ohne Fahrplan am gewählten Tag gibt es keinen Dienst.
 - Die Potsdamer Tatras und der Erfurter Combino Classic fahren im Spiel allein, üblich sind Züge aus zwei Wagen.
 - Dreiwegeweichen (Cottbus) sind zwei Weichen kurz hintereinander. Das Pult zeigt sie als eine und stellt beide zusammen.
 

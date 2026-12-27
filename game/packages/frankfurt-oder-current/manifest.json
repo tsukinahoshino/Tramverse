@@ -1,0 +1,195 @@
+{
+ "format": "tramverse.package-manifest",
+ "format_version": "1.6.0",
+ "package_id": "frankfurt-oder-current",
+ "version": "0.1.0",
+ "channel": "dev",
+ "title": "Frankfurt (Oder) – Innenstadt",
+ "city": {
+  "slug": "frankfurt-oder",
+  "name": "Frankfurt (Oder)",
+  "country": "DE",
+  "state": "DE-BB",
+  "fictional": false
+ },
+ "epoch": {
+  "slug": "current",
+  "label": "heute",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-11",
+  "reference_date": "2026-12-28",
+  "rulebook_id": "de-bostrab-1987"
+ },
+ "spatial": {
+  "crs_horizontal": "EPSG:25833",
+  "crs_vertical": "EPSG:7837",
+  "origin": {
+   "easting_m": 469000,
+   "northing_m": 5799000,
+   "height_m": 30.0
+  },
+  "extent": {
+   "min_e": -750,
+   "min_n": -750,
+   "min_h": -14,
+   "max_e": 1000,
+   "max_n": 1250,
+   "max_h": 87
+  }
+ },
+ "compatibility": {
+  "contract": "1.6.0",
+  "app_min": "0.1.0",
+  "app_max_exclusive": null,
+  "godot": "4.8"
+ },
+ "files": [
+  {
+   "path": "assets.android.cl-468-5798.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 4343552,
+   "sha256": "9f17d4258e488ca78a018e899387312b6143a1ceb365b0570ed2b056fc30b264"
+  },
+  {
+   "path": "assets.android.cl-468-5799.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 5264136,
+   "sha256": "6d66003f05cc0c303e6213aab43d6846e9e398d7e1584620433fc2b0e1c1a6c5"
+  },
+  {
+   "path": "assets.android.cl-469-5798.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 8331936,
+   "sha256": "0de9c21a4567f343864118bf390c2bbdb974c43112159d98d333b4a09d84e27e"
+  },
+  {
+   "path": "assets.android.cl-469-5799.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 10571908,
+   "sha256": "fb8101e07b2df84baaac7a4bb21bdef8f021b099ae1985cb6f498b2aa3c1c380"
+  },
+  {
+   "path": "assets.android.cl-469-5800.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 1561708,
+   "sha256": "28d05ba21989d6f382c0b7bfbc1e510f4859ccc3d04aac842820889b3960440b"
+  },
+  {
+   "path": "assets.android.pck",
+   "role": "assets",
+   "platform": "android",
+   "bytes": 1517716,
+   "sha256": "17745afc50b72228be270e2185d6d7213362ab1d59d30a07ae974df903a1a115"
+  },
+  {
+   "path": "assets.windows.cl-468-5798.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 4257312,
+   "sha256": "e24c712e3d8c9f9688da85fd1fd6dd86d3bd7bf63b53218dc790f0ad5cb0350b"
+  },
+  {
+   "path": "assets.windows.cl-468-5799.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 5167272,
+   "sha256": "0424a78a96de25d0f3ba39a6349310549f24308291920183d99dc22d5158b433"
+  },
+  {
+   "path": "assets.windows.cl-469-5798.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 8222752,
+   "sha256": "462728403f649ae933235d41217b22f811db30b36d4ff6a08b0d9d0bfcecb76b"
+  },
+  {
+   "path": "assets.windows.cl-469-5799.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 10383108,
+   "sha256": "33064f635eb2f5d3a857149eba695114e8c965174d3b71f1a3fd220a7b2e8262"
+  },
+  {
+   "path": "assets.windows.cl-469-5800.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 1528844,
+   "sha256": "684cb16f983a3a3a4c7d14f37e167f10ccf5d13b179c886a110771d114d2addd"
+  },
+  {
+   "path": "assets.windows.pck",
+   "role": "assets",
+   "platform": "windows",
+   "bytes": 1516020,
+   "sha256": "1c59052231921596c9dc9f56eef95f0b700c65a38f07c93c28ebac1cf8177e05"
+  },
+  {
+   "path": "cabs/cb-atw-frankfurt-2-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 7955,
+   "sha256": "1a965b61c790e536d9058590b2fd372c36d78f07cb4b6c6e1789ca76b1823439"
+  },
+  {
+   "path": "cabs/cb-atw-frankfurt-501-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 8025,
+   "sha256": "88aa992937302ea41b938f5e15ba70c90f6d05c5a35c136724c371126d782d83"
+  },
+  {
+   "path": "cabs/cb-skoda-46t-frankfurt-a.json",
+   "role": "cab",
+   "platform": "all",
+   "bytes": 10227,
+   "sha256": "f37ba2957319810ecdd141828e2937f9d1de7d6c61dae9d73a68e0e74a43d930"
+  },
+  {
+   "path": "network.sqlite",
+   "role": "network",
+   "platform": "all",
+   "bytes": 1794048,
+   "sha256": "e21cbc0d8603ac3c03f5f3ef89e4ab744d070114fedb9aaa9b2ab47c520d922f"
+  },
+  {
+   "path": "vehicles/vh-atw-frankfurt-2.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 4845,
+   "sha256": "36b6f3fd10231db9c756bb2278bf4a90f6f316d9c69d7e1f8d3e398aeb02ca67"
+  },
+  {
+   "path": "vehicles/vh-atw-frankfurt-501.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 5411,
+   "sha256": "5ba5bba0d4f43f8ee0ca2c8e54f5c3a92c9707f9f4c7cd561bb25bb2e9d78030"
+  },
+  {
+   "path": "vehicles/vh-skoda-46t-frankfurt.json",
+   "role": "vehicle",
+   "platform": "all",
+   "bytes": 7311,
+   "sha256": "06ef995293f131eeed1f7a98580b0471b1f88ed6fd519a5d08f88d7b25fc40ef"
+  }
+ ],
+ "sizes": {
+  "android_bytes": 33428778,
+  "windows_bytes": 32913130
+ },
+ "attribution": [
+  "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet",
+  "© GeoBasis-DE/LGB 2026, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)",
+  "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+ ],
+ "build": {
+  "tool_version": "1.0.0",
+  "source_commit": "b9b6e64f935a79ec61e7730ad34725552da8ee07",
+  "built_at": "2026-12-27T01:55:51Z"
+ }
+}

@@ -255,6 +255,32 @@ class Paths:
                         queue.append(state2)
         return best
 
+    def marks(self, legs, platform_ids, track):
+        """(Weg bis zu jedem Halt des Fahrwegs in Metern, höchstes zugelassenes Tempo darauf in m/s)."""
+        spots, out, at, position = {p["id"]: p["stop_point"] for p in track["platforms"]}, [], 0, 0.0
+        for leg in legs:
+            sid = leg["segment_id"]
+            while at < len(platform_ids) and spots[platform_ids[at]]["segment_id"] == sid:
+                point = spots[platform_ids[at]]["at_m"]
+                mark = position + (point if leg["travel"] == "forward" else self.length[sid] - point)
+                if out and mark <= out[-1]:
+                    break
+                out.append(mark)
+                at += 1
+            position += self.length[sid]
+        limits = [p["limit_kmh"] for leg in legs for p in self.segments[leg["segment_id"]]["speed"] if p["direction"] in (leg["travel"], "both")]
+        return out, max(limits) / 3.6
+
+    def linked(self, one, other, reach_m):
+        """Führt vom Bahnsteig one vorwärts ein Weg zum Bahnsteig other?"""
+        def spots(platform):
+            point = platform["stop_point"]
+            for travel in ("forward", "backward"):
+                if platform["travel"] in (travel, "both") and self.allowed(point["segment_id"], travel):
+                    yield point["segment_id"], travel, point["at_m"] if travel == "forward" else self.length[point["segment_id"]] - point["at_m"]
+        goals = list(spots(other))
+        return any(self.shortest(start, goals)[0] <= reach_m for start in spots(one))
+
 
 def named_route(track, paths, names, report):
     """Fahrweg über Haltestellen in dieser Reihenfolge. (Segmentfolge, Bahnsteige) oder None."""

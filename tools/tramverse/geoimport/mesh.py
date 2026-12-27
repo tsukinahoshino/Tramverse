@@ -25,12 +25,16 @@ class Mesh:
     def face(self, points, triangles, normal, color=GREY, uvs=None):
         """points als (n,3) in Godot-Koordinaten; jedes Dreieck wird zur Außennormale passend gedreht."""
         first = len(self.positions)
-        self.positions += [tuple(map(float, p)) for p in points]
-        self.normals += [tuple(map(float, normal))] * len(points)
+        points = [tuple(map(float, p)) for p in points]
+        nx, ny, nz = map(float, normal)
+        self.positions += points
+        self.normals += [(nx, ny, nz)] * len(points)
         self.colors += [color] * len(points)
         self.uvs += uvs if uvs is not None else [(0.0, 0.0)] * len(points)
         for a, b, c in triangles:
-            turn = np.dot(np.cross(np.subtract(points[b], points[a]), np.subtract(points[c], points[a])), normal)
+            (x, y, z), (bx, by, bz), (cx, cy, cz) = points[a], points[b], points[c]
+            bx, by, bz, cx, cy, cz = bx - x, by - y, bz - z, cx - x, cy - y, cz - z
+            turn = (by * cz - bz * cy) * nx + (bz * cx - bx * cz) * ny + (bx * cy - by * cx) * nz
             self.indices += [first + a, first + c, first + b] if turn > 0 else [first + a, first + b, first + c]
 
 

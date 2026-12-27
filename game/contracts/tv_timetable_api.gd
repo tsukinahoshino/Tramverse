@@ -14,8 +14,8 @@ extends RefCounted
 @abstract func trips() -> Array[TvTrip]
 ## null, wenn es die Fahrt am geöffneten Tag nicht gibt.
 @abstract func trip(trip_id: StringName) -> TvTrip
-## Setzt einen Kurs auf den Anfang einer seiner Fahrten.
-@abstract func select(course_id: StringName, trip_id: StringName) -> bool
+## Setzt einen Kurs auf eine seiner Fahrten, ohne call_index auf deren Anfang. Sonst beginnt der Dienst an diesem Halt, der letzte zählt nicht.
+@abstract func select(course_id: StringName, trip_id: StringName, call_index := 0) -> bool
 @abstract func course_title(course_id: StringName) -> String
 ## Auftrag nach dem Stand des Kurses. Ohne Wahl beginnt er mit der ersten Fahrt, die nach service_second noch läuft.
 ## null, wenn der Kurs nichts mehr zu tun hat.

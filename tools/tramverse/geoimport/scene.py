@@ -205,15 +205,23 @@ def lower_below(points, triangles, rails, margin):
     area = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
     kept = np.abs(area) > 1e-9
     triangles, a, b, c, area = triangles[kept], a[kept], b[kept], c[kept], area[kept]
+    left, right = np.minimum(np.minimum(a[:, 0], b[:, 0]), c[:, 0]), np.maximum(np.maximum(a[:, 0], b[:, 0]), c[:, 0])
+    lower, upper = np.minimum(np.minimum(a[:, 1], b[:, 1]), c[:, 1]), np.maximum(np.maximum(a[:, 1], b[:, 1]), c[:, 1])
     drop = np.zeros(len(points))
     for i in range(0, len(rails), 256):
         x, y, level = (rails[i:i + 256, k, None] for k in range(3))
-        u = ((b[:, 0] - x) * (c[:, 1] - y) - (b[:, 1] - y) * (c[:, 0] - x)) / area
-        v = ((c[:, 0] - x) * (a[:, 1] - y) - (c[:, 1] - y) * (a[:, 0] - x)) / area
+        # Nur Dreiecke, deren Umriss den Bereich dieser Gleispunkte berührt
+        near = np.nonzero((right >= x.min() - 1e-3) & (left <= x.max() + 1e-3) & (upper >= y.min() - 1e-3) & (lower <= y.max() + 1e-3))[0]
+        if not len(near):
+            continue
+        p, q, r, size = a[near], b[near], c[near], area[near]
+        u = ((q[:, 0] - x) * (r[:, 1] - y) - (q[:, 1] - y) * (r[:, 0] - x)) / size
+        v = ((r[:, 0] - x) * (p[:, 1] - y) - (r[:, 1] - y) * (p[:, 0] - x)) / size
         w = 1.0 - u - v
-        over = np.where((u >= -1e-9) & (v >= -1e-9) & (w >= -1e-9), u * a[:, 2] + v * b[:, 2] + w * c[:, 2] - (level - margin), 0.0).max(axis=0)
+        over = np.where((u >= -1e-9) & (v >= -1e-9) & (w >= -1e-9), u * p[:, 2] + v * q[:, 2] + w * r[:, 2] - (level - margin), 0.0).max(axis=0)
         for hit in np.nonzero(over > 0.0)[0]:
-            drop[triangles[hit]] = np.maximum(drop[triangles[hit]], over[hit])
+            corners = triangles[near[hit]]
+            drop[corners] = np.maximum(drop[corners], over[hit])
     out = points.copy()
     out[:, 2] -= drop
     return out
@@ -320,6 +328,9 @@ def add_bridges(models, looks, plates, origin, corner, key):
     for lod in models:
         for plate in plates[lod]:
             rows, columns = plate.shape[0] - 1, plate.shape[1] - 1
+            first, last = _tile(plate[..., :2].min(axis=(0, 1)), origin), _tile(plate[..., :2].max(axis=(0, 1)), origin)
+            if not (first[0] <= key[0] <= last[0] and first[1] <= key[1] <= last[1]):
+                continue
             for r in range(rows):
                 for c in range(columns):
                     quad = plate[[r, r, r + 1, r + 1], [c, c + 1, c + 1, c]]
@@ -407,9 +418,10 @@ def _axis_points(track, step_m=1.0):
 
 
 def _touches(ring, points, distance):
-    """Liegt einer der Punkte im Vieleck oder näher als distance an seinem Rand?"""
+    """Liegt einer der Punkte im Vieleck oder näher als distance an seinem Rand? points muss nach Ost sortiert sein."""
     low, high = ring.min(axis=0) - distance, ring.max(axis=0) + distance
-    near = points[((points >= low) & (points <= high)).all(axis=1)]
+    near = points[np.searchsorted(points[:, 0], low[0]):np.searchsorted(points[:, 0], high[0], "right")]
+    near = near[(near[:, 1] >= low[1]) & (near[:, 1] <= high[1])]
     if not len(near):
         return False
     a, b = ring, np.roll(ring, -1, axis=0)
@@ -528,9 +540,12 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
     ground = Ground(terrain, origin, float(np.median(node_heights)), report, levels)
     meta_ids = {}
 
-    axis = np.array([p[:2] for p in _axis_points(track)])
-    prepared, used_ids, skipped, blocking = defaultdict(list), set(), 0, 0
+    axis = np.array(sorted(p[:2] for p in _axis_points(track)))
+    prepared, used_ids, skipped, blocking, seen = defaultdict(list), set(), 0, 0, {}
     for building, source_id in found:
+        if seen.setdefault(building.object_id, source_id) != source_id:       # dasselbe Haus aus einer zweiten Datei
+            report.count("Gebäude aus sich überschneidenden Dateien, nur einmal übernommen")
+            continue
         shape = footprint(building)
         if shape is None:
             skipped += 1

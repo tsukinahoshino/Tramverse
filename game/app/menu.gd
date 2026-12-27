@@ -60,6 +60,7 @@ var _tt_line := ""
 var _tt_way := ""
 var _tt_course := ""
 var _tt_trip := &""
+var _tt_call := 0
 var _level := 0
 
 
@@ -293,8 +294,19 @@ func _own_car() -> String:
 	return _car if shifts.pool.any(func(entry: Array) -> bool: return entry[0] == _car) else ""
 
 
-func trip_session(trip: TvTrip, date: String, mode := &"timetable") -> Dictionary:
-	return {"mode": mode, "course": String(trip.course_id), "trip": trip.trip_id, "date": date, "second": maxi(0, trip.start_s - 60), "vehicle": _own_car() if mode == &"timetable" else ""}
+func trip_session(trip: TvTrip, date: String, mode := &"timetable", call_index := 0) -> Dictionary:
+	return {"mode": mode, "course": String(trip.course_id), "trip": trip.trip_id, "call": call_index, "date": date, "second": maxi(0, trip.departures[call_index] - 60),
+		"vehicle": _own_car() if mode == &"timetable" else ""}
+
+
+## Wo ein Dienst beginnen darf: am ersten Halt der Fahrt, unterwegs nur am Hauptbahnhof und am Betriebshof. Halte derselben Station zählen einmal.
+static func takeovers(trip: TvTrip) -> PackedInt32Array:
+	var out := PackedInt32Array([0])
+	for i in range(1, trip.names.size() - 1):
+		for place: String in ["Hauptbahnhof", "Betriebshof"]:
+			if trip.names[i].contains(place) and not out.has(i) and not Array(out).any(func(k: int) -> bool: return trip.names[k].contains(place)):
+				out.append(i)
+	return out
 
 
 ## Leer, wenn am Bezugstag keine passende Fahrt fährt.
@@ -385,8 +397,9 @@ func show_timetable() -> void:
 		_tt_line = lines[0]
 	trips = trips.filter(func(t: TvTrip) -> bool: return t.line == _tt_line)
 	var ways := _destinations(trips)
-	if not ways.has(_tt_way):
-		_tt_way = ways[0]
+	if not ways.has(_tt_way):       # Vorgabe: die Richtung mit den meisten Fahrten, nicht eine verkürzte
+		var count := func(way: String) -> int: return trips.filter(func(t: TvTrip) -> bool: return t.destination == way).size()
+		_tt_way = Array(ways).reduce(func(a: String, b: String) -> String: return b if count.call(b) > count.call(a) else a)
 	var courses := PackedStringArray([""])
 	for trip in trips:
 		if trip.destination == _tt_way and not courses.has(String(trip.course_id)):
@@ -481,6 +494,9 @@ func show_timetable() -> void:
 			pressed = made
 		list.add_child(made)
 
+	var from := takeovers(chosen)
+	if not from.has(_tt_call):
+		_tt_call = 0
 	var stops: Array = [_heading("Fahrplan: %s › %s" % [chosen.names[0], chosen.destination])]
 	for i in chosen.names.size():
 		var time := chosen.departures[i] if i < chosen.names.size() - 1 else chosen.arrivals[i]
@@ -496,7 +512,18 @@ func show_timetable() -> void:
 	var halts := _column(stops)
 	halts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	way.add_child(halts)
-	var plan := _column([way, TvLook.button("Dienst beginnen", func() -> void: start_pressed.emit(trip_session(chosen, _tt_day)), true)])
+	var parts: Array = [way]
+	if from.size() > 1:
+		var labels := Array(from).map(func(k: int) -> String: return "%s %s" % [_clock(chosen.departures[k]), chosen.names[k]])
+		var takeover := TvLook.choice(labels, from.find(_tt_call), func(i: int) -> void: _tt_call = from[i], 1)
+		takeover.name = "Übernahme"
+		for button: Button in takeover.get_children():
+			button.add_theme_font_size_override("font_size", 16)
+			button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			button.custom_minimum_size = Vector2(0, 44)
+		parts += [_heading("Übernahme"), takeover]
+	parts.append(TvLook.button("Dienst beginnen", func() -> void: start_pressed.emit(trip_session(chosen, _tt_day, &"timetable", _tt_call)), true))
+	var plan := _column(parts)
 	plan.set_meta(OWN_SCROLL, true)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

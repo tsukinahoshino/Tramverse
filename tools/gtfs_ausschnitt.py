@@ -3,9 +3,8 @@
     python tools/gtfs_ausschnitt.py <stadt> <gtfs.zip> <JJJJ-MM-TT>
 
 Der Tag gibt den Fahrplan vor. Danach trägt das Werkzeug "service" und "lines" in configs/import/<stadt>-current.json ein: alle Tage mit
-genau demselben Fahrplan im Ausschnitt. Eine Fahrt behält nur die zusammenhängenden Halte im Ausschnitt. Welche Halte das sind, steht für
-Potsdam hier, sonst ergibt es sich aus Lage und Namen der Halte in den OSM-Gleisen, auch die Zuordnung "stop_names". Die Datensätze liegen
-nicht im Repository. Quellen: https://www.vbb.de/vbb-services/api-open-data/datensaetze/ und
+genau demselben Fahrplan im Ausschnitt. Eine Fahrt behält nur die zusammenhängenden Halte im Ausschnitt. Welche Halte das sind,
+ergibt sich aus Lage und Namen der Halte in den OSM-Gleisen, auch die Zuordnung "stop_names". Die Datensätze liegen nicht im Repository. Quellen: https://www.vbb.de/vbb-services/api-open-data/datensaetze/ und
 https://www.vmt-thueringen.de/service/open-data/, beide CC BY 4.0.
 """
 import argparse
@@ -25,9 +24,7 @@ from tramverse.geoimport.common import expand, slug  # noqa: E402
 # Je Stadt der Name im Datensatz und die Halte im Ausschnitt mit Kurznamen für die Dateien, None: aus den OSM-Gleisen.
 REACH_M = 150.0       # so weit darf ein Halt im Datensatz von seinem OSM-Halt entfernt sein
 CITIES = {
-    "potsdam": ("potsdam", {"Hauptbahnhof/Friedrich-Engels-Str.": "engels", "S Potsdam Hauptbahnhof": "hbf", "Lange Brücke": "bruecke",
-                            "Alter Markt/Landtag": "markt", "Platz der Einheit/West": "west", "Platz der Einheit/Bildungsforum": "forum",
-                            "Platz der Einheit/Nord": "nord"}),
+    "potsdam": ("potsdam", None),
     "brandenburg-havel": ("brandenburg", None), "frankfurt-oder": ("frankfurt-oder", None), "cottbus": ("cottbus", None),
     "erfurt": ("erfurt", None),
 }

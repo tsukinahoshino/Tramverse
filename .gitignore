@@ -9,8 +9,10 @@ __pycache__/
 .sconsign.dblite
 *.pem
 /game/addons/gut/
-# Fertige Stadtpakete sind zu groß, sie entstehen mit tools/tv.py build … --bundle. Nur Potsdam liegt bei.
+# Fertige Stadtpakete sind zu groß, sie entstehen mit tools/tv.py build … --bundle. Nur Frankfurt (Oder) liegt bei.
 /game/packages/brandenburg-havel-current/
-/game/packages/frankfurt-oder-current/
 /game/packages/cottbus-current/
 /game/packages/erfurt-current/
+/game/packages/potsdam-current/
+# Das Quellpaket von ganz Potsdam hat über 300 MB und entsteht in gut zwei Minuten aus data/potsdam, siehe docs/geoimport.md.
+/packages-src/potsdam-current/

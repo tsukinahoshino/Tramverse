@@ -259,7 +259,7 @@ func start(next: Dictionary) -> void:
 	simulation.set_rules(rules)
 	var handle := -1
 	if not exploring:
-		if session.has("trip") and not systems.timetable.select(StringName(session.course), session.trip):
+		if session.has("trip") and not systems.timetable.select(StringName(session.course), session.trip, int(session.get("call", 0))):
 			menu.show_error("Diese Fahrt fährt an dem Tag nicht.")
 			return
 		handle = simulation.take_control(StringName(session.course), StringName(session.get("vehicle", "")))

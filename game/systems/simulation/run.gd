@@ -28,6 +28,7 @@ var central := false
 ## Fahrgäste, die pro Sekunde durch alle Türen passen.
 var doors_per_s := 1.0
 var on_board := 0
+var taken_over := false            # gerade unterwegs übernommen
 ## Der laufende Halt ist der letzte der Fahrt.
 var last_stop := false
 ## Bruchteile beim Fahrgastwechsel und noch Aussteigende am jetzigen Halt.

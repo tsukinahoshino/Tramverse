@@ -18,6 +18,9 @@ const AUTO_M := 70.0
 ## KI-Bahnen erscheinen so lange vor ihrer Abfahrt am ersten Halt, höchstens so viele zugleich.
 const SPAWN_BEFORE_S := 60
 const MAX_AI := 8
+const LEAVE_M := 2500.0              # weiter weg darf eine KI-Bahn einer näheren Platz machen …
+const LEAVE_GAIN_M := 1000.0         # … wenn sie so viel weiter weg ist
+const ARRIVE_M := 300.0              # näher taucht dabei keine auf
 ## Bleibt der Wagen länger am Endhalt stehen, räumt er ihn (Abstellen ist eine Annahme).
 const LAYOVER_S := 300
 ## Steht eine KI so lange fest und weit weg, wird sie entfernt, damit sich nichts verklemmt.
@@ -684,11 +687,14 @@ func _blocking(platform_id: StringName) -> Array[Run]:
 func _schedule() -> void:
 	if not _trams:
 		return
-	var count := 0
+	var running: Array[Run] = []
 	for run: Run in _runs.values():
-		count += int(run.ai)
+		if run.ai:
+			running.append(run)
+	var centre := _centre()
+	var open: Array = []                        # [Entfernung, Fahrt, Auftrag, Halt]
 	for trip in _timetable.trips():
-		if trip.start_s - SPAWN_BEFORE_S > _second or count >= MAX_AI:
+		if trip.start_s - SPAWN_BEFORE_S > _second:
 			break
 		if trip.end_s <= _second + 60.0 or _finished.has(trip.trip_id) or _cancelled.has(trip.trip_id) or _runs.has(trip.course_id) or trip.course_id == _player_course:
 			continue
@@ -700,21 +706,38 @@ func _schedule() -> void:
 		for i in trip.departures.size() - 1:
 			if trip.departures[i] <= _second:
 				at = i
-		var platform := trip.platform_ids[at]
+		open.append([_platform_at(trip.platform_ids[at])[0].distance_to(centre), trip, job, at])
+	# Im großen Netz fahren mehr Bahnen als gerechnet werden. Dann zählen die in der Nähe, und eine weit entfernte macht einer näheren Platz.
+	open.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	for entry: Array in open:
+		var trip: TvTrip = entry[1]
+		var platform := trip.platform_ids[entry[3]]
 		if not _free(platform):
 			continue
-		var run := _spawn(trip.course_id, platform, job, true)
+		if running.size() >= MAX_AI:
+			var last: Run = null
+			var away := maxf(LEAVE_M, entry[0] + LEAVE_GAIN_M)
+			for run in running:
+				var distance := _position(_vehicles.state(run.handle).front).distance_to(centre)
+				if distance > away:
+					last = run
+					away = distance
+			if last == null or entry[0] < ARRIVE_M:
+				continue
+			running.erase(last)
+			_remove(last)
+		var run := _spawn(trip.course_id, platform, entry[2], true)
 		if run == null:
 			_finished[trip.trip_id] = true
 			continue
-		if at > 0:
+		if entry[3] > 0:
 			_timetable.report_call(trip.course_id, platform, floori(_second), true)
 			_refresh_job(run)
 			run.target = &""
 			run.served = platform
 			run.look(_track, _signals, _vehicles.state(run.handle))
 			run.phase = &"leave"
-		count += 1
+		running.append(run)
 
 
 ## Setzt ein Fahrzeug mit der Spitze an den Halteplatz, in Richtung des Fahrwegs.
@@ -756,9 +779,8 @@ func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: boo
 	var now := _vehicles.state(handle)
 	for i in range(0, now.occupied.size(), 3):
 		run.length_m += now.occupied[i + 2] - now.occupied[i + 1]
-	if _passengers.level > 0.0 and ai:
-		run.on_board = roundi(run.capacity * 0.15 * _passengers.level)
-		_vehicles.set_load(handle, float(run.on_board) / maxi(run.capacity, 1))
+	if ai:
+		_seat(run)
 	_runs[course_id] = run
 	run.set_job(job, _timetable.trip(job.trip_id), _switch_rows, _track)
 	_signals.report_vehicle(course_id, now.front, now.occupied)
@@ -770,6 +792,13 @@ func _remove(run: Run) -> void:
 	_signals.report_vehicle(run.course, null, PackedFloat64Array())
 	_vehicles.despawn(run.handle)
 	_runs.erase(run.course)
+
+
+## Fahrgäste, die beim Einsetzen schon an Bord sind.
+func _seat(run: Run) -> void:
+	if _passengers.level > 0.0:
+		run.on_board = roundi(run.capacity * 0.15 * _passengers.level)
+		_vehicles.set_load(run.handle, float(run.on_board) / maxi(run.capacity, 1))
 
 
 ## Entfernt KI-Kurse am Ende der Fahrten, in langen Wendezeiten oder wenn sie weit weg feststecken.
@@ -857,6 +886,7 @@ func take_control(course_id: StringName, vehicle_id := &"") -> int:
 		if run == null:
 			return -1
 	run.ai = false
+	run.taken_over = job.call_index > 0
 	run.broken_until = -1.0
 	run.single = _rules.single_doors and not run.central
 	_vehicles.set_rules(run.handle, _rules)
@@ -927,6 +957,9 @@ func set_traffic(trams: bool, road: bool, passengers: float) -> void:
 		_passengers.waiting.clear()
 	elif _date != "":
 		_passengers.reset(_platforms.keys(), _second, _date)
+	if _runs.has(_player_course) and _runs[_player_course].taken_over:       # Wer unterwegs übernimmt, bekommt keinen leeren Wagen.
+		_seat(_runs[_player_course])
+		_runs[_player_course].taken_over = false
 	if road and not was and _date != "":
 		_road.reset(_date, _second, _centre())
 	if not road:

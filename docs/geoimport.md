@@ -9,7 +9,7 @@ Mit echten Daten gelaufen, dargestellt mit einem Software-Renderer:
 | Stadt | Umfang | Gleis | Weichen | Haltestellen | Fahrten am Tag |
 | --- | --- | --- | --- | --- | --- |
 | Brandenburg an der Havel | Linien 1 und 6 ganz | 32,3 km | 93 | 34 | 254 |
-| Potsdam | Hauptbahnhof bis Platz der Einheit | 6,2 km | 22 | 9 | 815 |
+| Potsdam | ganzes Netz | 69,2 km | 158 | 69 | 865 |
 | Frankfurt (Oder) | Innenstadt | 8,5 km | 17 | 13 | 452 |
 | Cottbus | Innenstadt | 13,2 km | 42 | 15 | 563 |
 | Erfurt | Innenstadt | 16,5 km | 38 | 24 | 1243 |
@@ -58,16 +58,21 @@ Annahmen, die im Paket als solche gekennzeichnet sind:
 
 | Eingabe | Herkunft | Lizenz |
 |---|---|---|
-| `osm/gleise.geojson` | OpenStreetMap, Export aus overpass-turbo.eu mit der Abfrage aus `tv_import.py overpass`, Datenstand 26.12.2026 | ODbL 1.0 |
-| `osm/strassen.osm.json` | wie in Brandenburg | ODbL 1.0 |
-| `luftbild/*.jpg` | DOP20 der LGB, 30 Kacheln je 250 m | dl-de/by-2-0 |
-| `gelaende/dgm1-ausschnitt.zip` | DGM1 der LGB | dl-de/by-2-0 |
+| `osm/netz.osm.json` | OpenStreetMap, Overpass-Export vom 26.12.2026, Gleise mit `tools/osm_gleise.py` herausgelöst, Tafeln aus einem Export der Innenstadt vom selben Tag ergänzt | ODbL 1.0 |
+| `osm/masten.geojson`, `osm/strassen.osm.json` | derselbe Export, `tools/osm_masten.py` und `tools/osm_strassen.py` | ODbL 1.0 |
+| `luftbild/*.jpg` | DOP20 der LGB, 284 Kacheln je 250 m | dl-de/by-2-0 |
+| `gelaende/dgm1_*-ausschnitt.zip` | DGM1 der LGB | dl-de/by-2-0 |
 | `gebaeude/lod2_*-ausschnitt.zip` | LoD2-Gebäude der LGB | dl-de/by-2-0 |
 | `fahrplan/linie*.csv` | GTFS des VBB, umgerechnet mit `tools/gtfs_ausschnitt.py` | CC BY 4.0 |
 
-`data/potsdam/zuschneiden.py` schneidet die amtlichen Kacheln auf das Rechteck 367500–368750 Ost, 5806000–5807500 Nord zu. Die Rohdaten liegen nicht im Repository.
+`tools/geodaten.py potsdam <Zwischenspeicher>` lädt die amtlichen Kacheln und schneidet sie auf 100 m beiderseits der Gleise zu. Die Rohdaten liegen nicht im Repository, das fertige Quellpaket (über 300 MB) auch nicht.
 
-Der Ausschnitt hat 6,2 km Gleis, 22 Weichen und 9 Haltestellen. Die Wendeschleifen am Hauptbahnhof und am Platz der Einheit stehen so in OSM, der Prüffahrweg „Runde“ nutzt beide (2,8 km). GeoJSON nennt in Wegen keine Knotennummern. Punkte ohne eigenen Eintrag heißen deshalb `p` und laufende Nummer statt `o` und OSM-Nummer.
+Das Paket umfasst das ganze Netz: 69 km Gleis mit dem Betriebshof, 158 Weichen, 69 Haltestellen und alle sieben Linien von Endstelle zu Endstelle, auch die verkürzten Fahrten ab und bis Bisamkiez, Gaußstraße, Platz der Einheit, Hauptbahnhof und Betriebshof. Der Fahrplan gilt montags bis donnerstags in der Schulzeit 2027.
+
+- **Umläufe:** Eine Fahrt schließt nur an, wenn vom Ankunfts- zum Abfahrtsbahnsteig vorwärts ein Gleis führt. An der Glienicker Brücke liegt ein Gleisdreieck, dort endet der Umlauf.
+- **Leonardo-da-Vinci-Straße:** OSM nennt den Halt nur stadteinwärts. Der Bahnsteig am Gegengleis ist angenommen.
+- **Tafeln der Fahrleitung:** Der große Export nennt sie nicht. Sie stammen aus einem älteren Export der Innenstadt, außerhalb fehlen sie. Gleiches gilt für die 22 Masten.
+- **Deckungsgleiche Punkte:** Liegen zwei Gleispunkte näher als 5 cm beieinander, gilt nur einer, sonst wäre das Gleis dort unterbrochen.
 
 Annahmen, die im Paket als solche gekennzeichnet sind:
 
@@ -139,11 +144,11 @@ Aus OSM stammen Lage, Fahrtrichtung und Begriffe. Nennt OSM die Seite (`position
 
 | | Potsdam | Cottbus | Erfurt | Brandenburg |
 |---|---|---|---|---|
-| Fahrsignale | 16 | 11 | 1 | – |
-| Weichensignale | 4 | 16 | 1 | – |
+| Fahrsignale | 129 | 11 | 1 | – |
+| Weichensignale | 15 | 16 | 1 | – |
 | Tafeln für Tempo | – | 18 | 6 | – |
-| Tafeln der Fahrleitung | 16 | 25 | 1 | – |
-| Gesteuerte Übergänge | 47 | 13 | 6 | 9 |
+| Tafeln der Fahrleitung | 19 | 25 | 1 | – |
+| Gesteuerte Übergänge | 32 | 13 | 6 | 9 |
 
 Für Brandenburg und Frankfurt (Oder) kennt OSM kein Straßenbahnsignal (Stand 26.12.2026). Eingleisige Abschnitte und Weichen sichert dort die Simulation wie bisher. Signale der Gruppen Abfahrt, Bahnübergang und Schalten, deren Bild im Katalog fehlt, übergeht der Import mit einer Notiz im Bericht.
 
@@ -185,7 +190,7 @@ Bitte vom Gehweg oder Bahnsteig fotografieren, nie aus dem Gleis. Ein Foto beleg
 
 | | Straßen | Knoten | Länge | angenommene Stücke |
 | --- | --- | --- | --- | --- |
-| Potsdam | 34 | 12 | 7,3 km | 40 |
+| Potsdam | 150 | 47 | 48,1 km | 1 |
 | Brandenburg | 70 | 22 | 17,5 km | 23 |
 | Frankfurt (Oder) | 36 | 8 | 7,1 km | 19 |
 | Cottbus | 49 | 18 | 9,8 km | 0 |

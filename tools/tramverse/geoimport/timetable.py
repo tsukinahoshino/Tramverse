@@ -10,6 +10,7 @@ from . import operation
 from .common import GeoImportError, expand, slug
 
 NIGHT_END_S = 3 * 3600
+TURN_REACH_M = 2000.0            # so lang darf der Weg durch eine Wendeanlage höchstens sein
 
 
 def read(path):
@@ -50,11 +51,29 @@ def spread(times):
     return out
 
 
-def courses(trips, turn_at, turnaround_s, longest_s):
+def by_distance(times, marks, fastest_mps):
+    """Reicht die gleichmäßige Verteilung für einen Abschnitt nicht, zählt innerhalb der Minute die Entfernung.
+
+    marks: Weg bis zu jedem Halt. Die Fahrplanminute bleibt immer erhalten."""
+    out, i = list(times), 0
+    while i < len(out):
+        minute, end = out[i] // 60, i
+        while end + 1 < len(out) and out[end + 1] // 60 == minute:
+            end += 1
+        after = min(end + 1, len(out) - 1)
+        if after > i and any((marks[k + 1] - marks[k]) / fastest_mps > out[k + 1] - out[k] for k in range(i, after)):
+            for k in range(i + 1, end + 1):
+                out[k] = minute * 60 + min(59, round(60 * (marks[k] - marks[i]) / (marks[after] - marks[i])))
+        i = end + 1
+    return out
+
+
+def courses(trips, turn_at, turnaround_s, longest_s, linked=lambda last, following: True):
     """Fahrten zu Umläufen verketten: an eine Ankunft an einer Wendestelle schließt die nächste freie Abfahrt dort an.
 
     trips: [{id, first, last, start, end}]. Jede Fahrt kommt genau einmal vor. Wendestellen sind nur Haltestellen im
     Ausschnitt, an denen der Wagen wirklich umkehrt: Wo er den Ausschnitt verlässt, ist sein weiterer Weg unbekannt.
+    linked(Fahrt, nächste Fahrt) sagt, ob der Wagen vom Ankunfts- zum Abfahrtsbahnsteig vorwärts weiterfahren kann.
     """
     taken = set()
     out = []
@@ -66,7 +85,7 @@ def courses(trips, turn_at, turnaround_s, longest_s):
         while True:
             last = chain[-1]
             follow = [t for t in trips if t["id"] not in taken and last["last"] in turn_at and t["first"] == last["last"]
-                      and last["end"] + turnaround_s <= t["start"] <= last["end"] + longest_s]
+                      and last["end"] + turnaround_s <= t["start"] <= last["end"] + longest_s and linked(last, t)]
             if not follow:
                 break
             best = min(follow, key=lambda t: (t["start"], t["id"]))
@@ -99,6 +118,8 @@ def build(config, data_dir, track, paths, prov, report):
                 report.warn(f"Linie {line['number']} Richtung {direction['destination']}: kein Fahrweg, Richtung fehlt")
                 continue
             legs, platforms, length = route
+            marks, fastest = paths.marks(legs, platforms, track)
+            rows = [by_distance(times, marks, fastest) for times in rows]
             key = f"{slug(line['number'])}-{direction['id']}"
             meta = prov.meta(f"fahrplan-{key}", [source_id], "single_source", 3, direction["note"], captured_on=spec["source"]["retrieved_on"])
             # Der Fahrplan kann früher gelten als sein erster Betriebstag, zum Beispiel wenn erst nach den Ferien so gefahren wird.
@@ -112,7 +133,8 @@ def build(config, data_dir, track, paths, prov, report):
                 trip_id = f"tr-{key}-{clock}"
                 out["trips"].append({"id": trip_id, "pattern_id": f"pt-{key}", "service_id": f"sv-{service['id']}",
                                      "calls": [[t, t] for t in times], "meta": meta})
-                trips.append({"id": trip_id, "first": names[0], "last": names[-1], "start": times[0], "end": times[-1], "line": line["number"]})
+                trips.append({"id": trip_id, "first": names[0], "last": names[-1], "start": times[0], "end": times[-1], "line": line["number"],
+                              "from": platforms[0], "to": platforms[-1]})
         if line_sources:
             sources += line_sources
             meta = prov.meta(f"linie-{slug(line['number'])}", line_sources, "single_source", 3, f"Linie {line['number']} laut Fahrplantabelle.",
@@ -126,9 +148,17 @@ def build(config, data_dir, track, paths, prov, report):
                             "removed": service.get("removed", []), "meta": meta})
     chain = spec["courses"]
     meta = prov.meta("umlaeufe", sources, "assumed", 5, chain["note"])
+    spots, reach = {p["id"]: p for p in track["platforms"]}, {}
+
+    def linked(last, following):
+        ends = last["to"], following["from"]
+        if ends not in reach:
+            reach[ends] = ends[0] == ends[1] or paths.linked(spots[ends[0]], spots[ends[1]], TURN_REACH_M)
+        return reach[ends]
+
     for line in spec["lines"]:
         of_line = [t for t in trips if t["line"] == line["number"]]
-        for number, trip_ids in enumerate(courses(of_line, chain["turn_at"], chain["turnaround_min_s"], chain["turnaround_max_s"]), 1):
+        for number, trip_ids in enumerate(courses(of_line, chain["turn_at"], chain["turnaround_min_s"], chain["turnaround_max_s"], linked), 1):
             out["courses"].append({"id": f"co-{slug(line['number'])}-{number:02d}", "number": f"{line['number']}/{number:02d}",
                                    "service_id": f"sv-{service['id']}", "trip_ids": trip_ids, "vehicle_ids": [chain["vehicle"]],
                                    "claim": "assumed", "meta": meta})

@@ -22,6 +22,19 @@ def test_stops_in_the_same_minute_are_spread():
     assert timetable.spread([60, 60, 60, 120, 180, 180]) == [60, 80, 100, 120, 180, 210]
 
 
+def test_long_hop_gets_its_share_of_the_minute():
+    assert timetable.by_distance([0, 30, 60], [0, 300, 600], 13.9) == [0, 30, 60]          # passt schon
+    assert timetable.by_distance([0, 30, 60], [0, 440, 600], 13.9) == [0, 44, 60]
+    assert timetable.by_distance([0, 30, 180], [0, 440, 600], 13.9)[0] == 0
+
+
+def test_course_ends_where_the_car_cannot_turn():
+    trips = [{"id": "a", "first": "X", "last": "Y", "start": 0, "end": 600, "from": "x", "to": "y1"},
+             {"id": "b", "first": "Y", "last": "X", "start": 900, "end": 1500, "from": "y2", "to": "x"}]
+    assert timetable.courses(trips, ["Y"], 60, 1800) == [["a", "b"]]
+    assert timetable.courses(trips, ["Y"], 60, 1800, lambda last, following: last["to"] == following["from"]) == [["a"], ["b"]]
+
+
 def _line(levels, step=10.0):
     """Drei Segmente hintereinander, levels sind die Höhen alle step Meter."""
     third = (len(levels) - 1) // 3
@@ -109,6 +122,17 @@ def test_opposite_stop_only_when_named(imported, tmp_path):  # noqa: F811
         count[len(wanted)] = len(mine)
     assert count == {0: 1, 1: 2}
     assert len({p["stop_point"]["segment_id"] for p in mine}) == 2
+
+
+def test_double_point_and_area_do_not_break_the_track(imported, tmp_path):  # noqa: F811
+    """Zwei Punkte an derselben Stelle, eine Gleisfläche und getrennte Punkte zum Ein- und Aussteigen."""
+    nodes = {1: (0, 500, HALT("A")), 2: (200, 500, {"railway": "signal"}), 3: (200.02, 500), 4: (400, 500, HALT("B")),
+             5: (0, 600, HALT("B (Einstieg)")), 6: (200, 600, HALT("C")), 21: (50, 700), 22: (70, 700), 23: (60, 715)}
+    ways = [([1, 2, 3, 4], {"oneway": "yes"}), ([5, 6], {"oneway": "yes"}), ([21, 22, 23, 21], {"landuse": "railway"})]
+    data, report = run_plan(imported, tmp_path, nodes, ways, routes=[{"id": "ab", "label": "ab", "via": ["A", "B"]}, {"id": "bc", "label": "bc", "via": ["B", "C"]}])
+    assert {"pt-ab", "pt-bc"} <= {p["id"] for p in data["timetable"]["patterns"]}
+    assert {s["name"] for s in data["track"]["stops"]} == {"A", "B", "C"}
+    assert any("Fläche statt Gleis" in note for note in report.notes)
 
 
 def test_speed_zone(imported, tmp_path):  # noqa: F811

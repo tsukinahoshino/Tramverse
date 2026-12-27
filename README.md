@@ -2,9 +2,9 @@
 
 Originalgetreuer Straßenbahn-Simulator in Godot 4.8, zuerst für Android, später für Windows. Eine Stadt in einer Epoche ist ein herunterladbares Paket. Der Simulatorkern ändert sich dafür nicht.
 
-Dieser Stand fährt nach Fahrplan oder frei in fünf Städten, mit KI-Bahnen, Fahrgästen, Wetter, Tageszeiten, Schichtdienst und Paket-Manager: Brandenburg an der Havel mit den ganzen Linien 1 und 6, dazu Innenstadt-Ausschnitte von Potsdam, Frankfurt (Oder), Cottbus und Erfurt. Fahrzeugmodelle, Fassaden, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Auf einem echten Gerät lief dieser Stand noch nicht.
+Dieser Stand fährt nach Fahrplan oder frei in fünf Städten, mit KI-Bahnen, Fahrgästen, Wetter, Tageszeiten, Schichtdienst und Paket-Manager: Potsdam mit dem ganzen Straßenbahnnetz (Linien 91 bis 99), Brandenburg an der Havel mit den ganzen Linien 1 und 6, dazu Innenstadt-Ausschnitte von Frankfurt (Oder), Cottbus und Erfurt. Fahrzeugmodelle, Fassaden, Kennlinien und Geschwindigkeiten sind Platzhalter oder Annahmen. Auf einem echten Gerät lief dieser Stand noch nicht.
 
-`game/project.godot` in Godot 4.8 öffnen und F5 drücken. Bibliotheken und das fertige Paket für Potsdam liegen bei, signiert mit einem Testschlüssel. Brandenburg, Frankfurt (Oder), Cottbus und Erfurt liegen als Quellpaket in `packages-src` und werden mit `tools/tv.py build … --bundle` gebaut, zusammen wären sie über 450 MB groß. EXE und APK enthalten alle fünf. Wer eigene Pakete baut, erzeugt ein eigenes Schlüsselpaar, siehe unten.
+`game/project.godot` in Godot 4.8 öffnen und F5 drücken. Bibliotheken und das fertige Paket für Frankfurt (Oder) liegen bei, signiert mit einem Testschlüssel. Brandenburg, Cottbus und Erfurt liegen als Quellpaket in `packages-src` und werden mit `tools/tv.py build … --bundle` gebaut. Potsdam wird vorher mit `tools/tv_import.py` aus `data/potsdam` erzeugt (gut zwei Minuten). Zusammen wären sie fast 900 MB groß. EXE und APK enthalten alle fünf. Wer eigene Pakete baut, erzeugt ein eigenes Schlüsselpaar, siehe unten.
 
 - `docs/prototyp.md`: Starten, Spielmodi, Bedienen, Grafik, Pakete, was belegt ist, Prüfergebnisse, Grenzen
 - `docs/geoimport.md`: Geodaten einlesen

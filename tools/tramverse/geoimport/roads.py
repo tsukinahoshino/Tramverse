@@ -19,6 +19,11 @@ SPAN_M = 4.0
 BUILDING_GAP_M = 1.0
 
 
+def _end(length, along):
+    """Ende des Gleisbereichs auf Zentimeter, nie hinter dem Wegende."""
+    return min(round(along + SPAN_M, 2), math.floor(length * 100.0) / 100.0)
+
+
 def _inside(point, ring):
     x, y = point
     inside = False
@@ -95,7 +100,7 @@ def build(track, footprints, meta, reach_m=REACH_M):
         for point in group:
             along = behind + (point["x"] - cx) * direction[0] + (point["y"] - cy) * direction[1]
             if point["id"] not in [c["crossing_id"] for c in crossings]:
-                crossings.append({"crossing_id": point["id"], "from_m": round(max(0.0, along - SPAN_M), 2), "to_m": round(min(length, along + SPAN_M), 2)})
+                crossings.append({"crossing_id": point["id"], "from_m": round(max(0.0, along - SPAN_M), 2), "to_m": _end(length, along)})
         foot = group[0]["kind"] == "pedestrian"
         out.append({"id": f"rd-{len(out) + 1:03d}", "kind": "foot" if foot else "car",
                     "points": [[round(start[0], 2), round(start[1], 2), round(h, 2)], [round(end[0], 2), round(end[1], 2), round(h, 2)]],
@@ -410,6 +415,6 @@ def _attach(roads, track):
                 best.setdefault(nearest[1]["id"], (nearest[1], []))[1].append(nearest[2])
         for road, places in best.values():
             length = _length([p[:2] for p in road["points"]])
-            road["crossings"].append({"crossing_id": crossing["id"], "from_m": round(max(0.0, min(places) - SPAN_M), 2), "to_m": round(min(length, max(places) + SPAN_M), 2)})
+            road["crossings"].append({"crossing_id": crossing["id"], "from_m": round(max(0.0, min(places) - SPAN_M), 2), "to_m": _end(length, max(places))})
     for road in roads:
         road["crossings"].sort(key=lambda c: c["from_m"])

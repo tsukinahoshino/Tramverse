@@ -145,11 +145,13 @@ func trip(trip_id: StringName) -> TvTrip:
 	return _trips.get(String(trip_id))
 
 
-func select(course_id: StringName, trip_id: StringName) -> bool:
+func select(course_id: StringName, trip_id: StringName, call_index := 0) -> bool:
 	var list: Array = _courses.get(String(course_id), [])
 	for i in list.size():
 		if list[i][0].trip_id == trip_id:
-			_progress[String(course_id)] = [i, 0]
+			if call_index < 0 or call_index > 0 and call_index >= list[i][0].platform_ids.size() - 1:
+				return false
+			_progress[String(course_id)] = [i, call_index]
 			_delay.erase(String(course_id))
 			return true
 	return false

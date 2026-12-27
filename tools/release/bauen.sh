@@ -21,6 +21,9 @@ pakete() {
 	mkdir -p game/.godot
 	echo "res://bin/tram_core.gdextension" > game/.godot/extension_list.cfg
 	for city in $CITIES; do
+		[ -e "packages-src/$city-current/package.json" ] || python tools/tv_import.py run "configs/import/$city-current.json" --data "data/$city" --out "packages-src/$city-current"
+	done
+	for city in $CITIES; do
 		python tools/tv.py build "packages-src/$city-current" --key "$key" --godot "$GODOT" --bundle --out "dist/$city" & jobs+=($!)
 	done
 	for job in "${jobs[@]}"; do wait "$job"; done

@@ -26,7 +26,7 @@ func trip(_trip_id: StringName) -> TvTrip:
 	return null
 
 
-func select(_course_id: StringName, _trip_id: StringName) -> bool:
+func select(_course_id: StringName, _trip_id: StringName, _call_index := 0) -> bool:
 	return false
 
 

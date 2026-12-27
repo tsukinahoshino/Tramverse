@@ -7,7 +7,7 @@ extends SceneTree
 ## Je Stadtpaket: Kurs der freien Fahrt, Zahl der Fahrwege, erster Betriebstag, Linie der Karriere.
 const CITIES := {
 	"brandenburg-havel-current": ["frei/pt-ring-uhrzeigersinn", 9, "2026-12-23", "1"],
-	"potsdam-current": ["frei/pt-runde", 24, "2027-01-04", "96"],
+	"potsdam-current": ["frei/pt-runde", 44, "2027-01-04", "96"],
 	"frankfurt-oder-current": ["frei/pt-linie-2", 12, "2027-01-04", "2"],
 	"cottbus-current": ["frei/pt-linie-4", 18, "2026-12-23", "4"],
 	"erfurt-current": ["frei/pt-linie-3", 60, "2026-11-03", "4"],
@@ -348,6 +348,30 @@ func _timetable() -> void:
 	await process_frame
 	_check(paused and _app.menu.visible and _texts(_app.menu).contains("von 100 Punkten"), "Fahrtabschluss hält an und zeigt die Punkte")
 	_app.resume()
+	_app._to_start()
+	await process_frame
+	await _takeover()
+
+
+## Übernahme: am ersten Halt immer, unterwegs nur am Hauptbahnhof oder Betriebshof.
+func _takeover() -> void:
+	_app.systems.timetable.open_day(_app.menu.day)
+	var trip: TvTrip = null
+	for candidate in _app.systems.timetable.trips():
+		var from := TvMenu.takeovers(candidate)
+		if from[0] != 0 or Array(from).any(func(i: int) -> bool: return i > 0 and not (candidate.names[i].contains("Hauptbahnhof") or candidate.names[i].contains("Betriebshof")) or i >= candidate.names.size() - 1):
+			_check(false, "Übernahme nur an festen Punkten (%s)" % candidate.trip_id)
+			return
+		if trip == null and candidate.start_s >= 39600 and from.size() > 1:
+			trip = candidate
+	if trip == null:
+		return
+	var at := TvMenu.takeovers(trip)[1]
+	_check(not _app.systems.timetable.select(trip.course_id, trip.trip_id, trip.names.size() - 1), "Am letzten Halt beginnt kein Dienst")
+	_check(await _start(_app.menu.trip_session(trip, _app.menu.day, &"timetable", at)), "Übernahme an %s" % trip.names[at])
+	var guidance: TvGuidance = _app._current.guidance
+	_check(guidance.at_stop and guidance.departure_s == trip.departures[at] and guidance.destination == trip.destination, "Übernahme vor der Abfahrt am Halt")
+	_check(await _wait(func() -> bool: return _app._current.guidance.on_board > 0, 2.0), "Bei der Übernahme sitzen schon Fahrgäste im Wagen")
 	_app._to_start()
 	await process_frame
 

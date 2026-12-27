@@ -11,6 +11,11 @@ const TOLERANCE_M := 0.02
 const LINING := Color("dcd9d6")
 const CAB_LINING := Color("4a4650")
 const CAB_M := 2.0
+## Lichtleiste einer Tür: Breite und Zahl der Stufen, mit denen sie der Wölbung folgt.
+const STRIP_M := 0.030
+const STRIP_ROWS := 8
+const STRIP_FRAME_M := 0.058
+const STRIP_FRAME := Color("101214")
 ## Überlappung der beiden Balghälften hinter der Gelenkmitte. Schließt den Spalt, der sich im Bogen außen öffnet.
 const BELLOWS_OVERLAP_M := 0.13
 ## Name in der Datei -> Material des Pakets. Lichter leuchten in der Farbe des Pakets, alles andere behält seine Farbe.
@@ -196,6 +201,9 @@ func _body(i: int, front: float) -> void:
 	_attach.call(_root, path, node)
 	var kit := Builder.new()
 	_take(kit, wagon, origin, "hell")
+	if _profile.visual.get("part_nodes", {}).has("pantographs"):
+		for name: String in _parts(wagon, "Pantograph_Base"):
+			_take(kit, name, origin)
 	for name: String in _parts(wagon, "Cockpit_"):
 		_take(kit, name, origin, "", CAB_PARTS)
 	for name: String in _parts(wagon, "Coupler_"):
@@ -247,10 +255,61 @@ func _doors(wagon: String, body: Dictionary, origin: Vector3) -> void:
 			var at := _place(leaves[i][1])
 			_take(kit, leaves[i][1], at, "eigen")
 			var part := _mesh(kit)
+			var path: String = paths[i] if paths else "%s/Tuer_%s_%d" % [_profile.visual.body_nodes[body.id], door.id, i + 1]
+			var lamps: Array = _profile.visual.get("part_nodes", {}).get("door_lights", {}).get(door.id, []).filter(func(item: String) -> bool: return item.begins_with(path + "/"))
+			if lamps:
+				# Schließkante: beim vorderen von zwei Blättern hinten, sonst vorn. Die schwarze Fassung gehört zum Türblatt.
+				var rows := _edge(part.mesh, side, leaves.size() > 1 and i == 0)
+				_ribbon(kit, "farbe", rows, side, 0.004, STRIP_FRAME_M, STRIP_FRAME)
+				part.free()
+				part = _mesh(kit)
+				var light := Builder.new()
+				_ribbon(light, "licht-gruen", rows, side, 0.008, STRIP_M, Color.WHITE)
+				part.position = at - origin
+				_attach.call(_root, path, part)
+				var lamp := _mesh(light)
+				lamp.visible = false
+				_attach.call(_root, lamps[0], lamp)
+				continue
 			part.position = at - origin
-			_attach.call(_root, paths[i] if paths else "%s/Tuer_%s_%d" % [_profile.visual.body_nodes[body.id], door.id, i + 1], part)
+			_attach.call(_root, path, part)
 	if free:
 		_fail.call("Türblätter ohne Tür im Profil: %s" % ", ".join(free))
+
+
+## Außenfläche eines Türblatts entlang der Schließkante, von unten nach oben. Lage und Form der Lichtleiste sind angenommen.
+func _edge(leaf: Mesh, side: float, at_rear: bool) -> Array[Vector3]:
+	var box := leaf.get_aabb()
+	var middle := box.end.z - STRIP_FRAME_M / 2.0 if at_rear else box.position.z + STRIP_FRAME_M / 2.0
+	var faces := leaf.get_faces()
+	var rows: Array[Vector3] = []
+	for i in STRIP_ROWS + 1:
+		var y := lerpf(box.position.y + box.size.y * 0.30, box.position.y + box.size.y * 0.86, float(i) / STRIP_ROWS)
+		var out := -INF
+		for t in range(0, faces.size(), 3):
+			var hit: Variant = Geometry3D.ray_intersects_triangle(Vector3(side * 3.0, y, middle), Vector3(-side, 0, 0), faces[t], faces[t + 1], faces[t + 2])
+			if hit != null:
+				out = maxf(out, (hit as Vector3).x * side)
+		if out > -INF:
+			rows.append(Vector3(side * out, y, middle))
+	if rows.size() < 2:
+		_fail.call("Für die Türleuchte fehlt das Türblatt")
+	return rows
+
+
+## Senkrechtes Band auf den Punkten von _edge(), um raised abgehoben.
+static func _ribbon(kit: Builder, material: String, rows: Array[Vector3], side: float, raised: float, width: float, color: Color) -> void:
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	for row in rows:
+		for z: float in [-width / 2.0, width / 2.0]:
+			points.append(row + Vector3(side * raised, 0, z))
+			normals.append(Vector3(side, 0, 0))
+	for i in rows.size() - 1:
+		var a := i * 2
+		indices.append_array([a, a + 1, a + 2, a + 1, a + 3, a + 2] if side > 0.0 else [a, a + 2, a + 1, a + 1, a + 2, a + 3])
+	kit.add(material, points, normals, indices, color)
 
 
 ## Leuchten sind anfangs aus, die Darstellung schaltet sie nach dem Zustand des Fahrzeugs.
@@ -281,6 +340,10 @@ func _pantographs(wagon: String, body: Dictionary, origin: Vector3) -> void:
 		if item.begins_with(path) and _parts(wagon, "Pantograph_Base").is_empty():
 			_fail.call("%s hat kein Pantograph_Base für %s" % [wagon, item])
 	var bases := _parts(wagon, "Pantograph_Base")
+	var arms: Array = parts.get("pantographs", []).filter(func(items: Array) -> bool: return items[0].begins_with(path))
+	if parts.has("pantographs") and arms.size() != bases.size():
+		_fail.call("%s hat %d Stromabnehmer statt %d" % [wagon, bases.size(), arms.size()])
+		return
 	for base: String in bases:
 		var number := base.trim_prefix("Pantograph_Base")
 		if not _profile.pantographs.any(func(entry: Dictionary) -> bool: return absf(entry.offset_m.value - _place(base).z) < TOLERANCE_M):
@@ -288,6 +351,19 @@ func _pantographs(wagon: String, body: Dictionary, origin: Vector3) -> void:
 		var foot := _place("Pantograph_LowerArm" + number)
 		var knee := _place("Pantograph_UpperArm" + number)
 		var head := _place("Pantograph_Head" + number)
+		if arms:
+			# Abgesenkt und beweglich: Jeder Knoten liegt in seinem unteren Gelenk, die App rechnet daraus jede Stellung.
+			var low := foot + Vector3(0, 0.20, -0.42)
+			var folded := _knee(foot, low, knee.distance_to(foot), head.distance_to(knee))
+			var items: Array = arms[bases.find(base)]
+			for piece: Array in [["Pantograph_LowerArm", foot, _swing(foot, knee, foot, folded)], ["Pantograph_UpperArm", folded, _swing(knee, head, folded, low)],
+					["Pantograph_Head", low, Transform3D(Basis.IDENTITY, low - head)]]:
+				var kit := Builder.new()
+				_take(kit, piece[0] + number, piece[1], "", [], Callable(), piece[2])
+				var part := _mesh(kit)
+				part.position = piece[1] - origin
+				_attach.call(_root, items[["Pantograph_LowerArm", "Pantograph_UpperArm", "Pantograph_Head"].find(piece[0])], part)
+			continue
 		for state: Array in [["pantograph_raised", Vector3(0, 5.40, foot.z + 0.20)], ["pantograph_lowered", foot + Vector3(0, 0.20, -0.42)]]:
 			var target: Vector3 = state[1]
 			var bend := _knee(foot, target, knee.distance_to(foot), head.distance_to(knee))

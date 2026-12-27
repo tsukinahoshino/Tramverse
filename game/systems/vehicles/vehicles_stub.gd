@@ -45,6 +45,10 @@ func set_rail(_condition: StringName) -> void:
 	pass
 
 
+func set_frost(_on: bool) -> void:
+	pass
+
+
 func set_load(_handle: int, _share: float) -> void:
 	pass
 

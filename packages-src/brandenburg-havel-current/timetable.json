@@ -1,6 +1,6 @@
 {
  "format": "tramverse.timetable",
- "format_version": "1.6.0",
+ "format_version": "1.7.0",
  "package_id": "brandenburg-havel-current",
  "timezone": "Europe/Berlin",
  "services": [
@@ -23839,34 +23839,7 @@
    "number": "1/01",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-betriebshof-ho-anton-saefkow-0422",
-    "tr-1-anton-saefkow-hauptbahnhof-0439",
-    "tr-1-hauptbahnhof-anton-saefkow-0516",
-    "tr-1-anton-saefkow-hauptbahnhof-0551",
-    "tr-1-hauptbahnhof-anton-saefkow-0627",
-    "tr-1-anton-saefkow-hauptbahnhof-0703",
-    "tr-1-hauptbahnhof-anton-saefkow-0746",
-    "tr-1-anton-saefkow-hauptbahnhof-0819",
-    "tr-1-hauptbahnhof-anton-saefkow-0905",
-    "tr-1-anton-saefkow-hauptbahnhof-0938",
-    "tr-1-hauptbahnhof-anton-saefkow-1014",
-    "tr-1-anton-saefkow-hauptbahnhof-1051",
-    "tr-1-hauptbahnhof-anton-saefkow-1127",
-    "tr-1-anton-saefkow-hauptbahnhof-1203",
-    "tr-1-hauptbahnhof-anton-saefkow-1246",
-    "tr-1-anton-saefkow-hauptbahnhof-1319",
-    "tr-1-hauptbahnhof-anton-saefkow-1405",
-    "tr-1-anton-saefkow-hauptbahnhof-1438",
-    "tr-1-hauptbahnhof-anton-saefkow-1514",
-    "tr-1-anton-saefkow-hauptbahnhof-1551",
-    "tr-1-hauptbahnhof-anton-saefkow-1627",
-    "tr-1-anton-saefkow-hauptbahnhof-1703",
-    "tr-1-hauptbahnhof-anton-saefkow-1746",
-    "tr-1-anton-saefkow-hauptbahnhof-1819",
-    "tr-1-hauptbahnhof-anton-saefkow-1905",
-    "tr-1-anton-saefkow-hauptbahnhof-1938",
-    "tr-1-hauptbahnhof-anton-saefkow-2027",
-    "tr-1-anton-saefkow-betriebshof-ho-2100"
+    "tr-1-betriebshof-ho-anton-saefkow-0422"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -23879,32 +23852,8 @@
    "number": "1/02",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-betriebshof-ho-anton-saefkow-0447",
-    "tr-1-anton-saefkow-hauptbahnhof-0504",
-    "tr-1-hauptbahnhof-anton-saefkow-0547",
-    "tr-1-anton-saefkow-hauptbahnhof-0619",
-    "tr-1-hauptbahnhof-anton-saefkow-0705",
-    "tr-1-anton-saefkow-hauptbahnhof-0738",
-    "tr-1-hauptbahnhof-anton-saefkow-0814",
-    "tr-1-anton-saefkow-hauptbahnhof-0851",
-    "tr-1-hauptbahnhof-anton-saefkow-0927",
-    "tr-1-anton-saefkow-hauptbahnhof-1003",
-    "tr-1-hauptbahnhof-anton-saefkow-1046",
-    "tr-1-anton-saefkow-hauptbahnhof-1119",
-    "tr-1-hauptbahnhof-anton-saefkow-1205",
-    "tr-1-anton-saefkow-hauptbahnhof-1238",
-    "tr-1-hauptbahnhof-anton-saefkow-1314",
-    "tr-1-anton-saefkow-hauptbahnhof-1351",
-    "tr-1-hauptbahnhof-anton-saefkow-1427",
-    "tr-1-anton-saefkow-hauptbahnhof-1503",
-    "tr-1-hauptbahnhof-anton-saefkow-1546",
-    "tr-1-anton-saefkow-hauptbahnhof-1619",
-    "tr-1-hauptbahnhof-anton-saefkow-1705",
-    "tr-1-anton-saefkow-hauptbahnhof-1738",
-    "tr-1-hauptbahnhof-anton-saefkow-1814",
-    "tr-1-anton-saefkow-hauptbahnhof-1903",
-    "tr-1-hauptbahnhof-anton-saefkow-1946",
-    "tr-1-anton-saefkow-betriebshof-ho-2019"
+    "tr-1-anton-saefkow-hauptbahnhof-0439",
+    "tr-1-hauptbahnhof-anton-saefkow-0516"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -23917,34 +23866,7 @@
    "number": "1/03",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-betriebshof-ho-anton-saefkow-0502",
-    "tr-1-anton-saefkow-betriebshof-ho-0519",
-    "tr-1-betriebshof-ho-anton-saefkow-0541",
-    "tr-1-anton-saefkow-hauptbahnhof-0603",
-    "tr-1-hauptbahnhof-anton-saefkow-0646",
-    "tr-1-anton-saefkow-hauptbahnhof-0719",
-    "tr-1-hauptbahnhof-anton-saefkow-0805",
-    "tr-1-anton-saefkow-hauptbahnhof-0838",
-    "tr-1-hauptbahnhof-anton-saefkow-0914",
-    "tr-1-anton-saefkow-hauptbahnhof-0951",
-    "tr-1-hauptbahnhof-anton-saefkow-1027",
-    "tr-1-anton-saefkow-hauptbahnhof-1103",
-    "tr-1-hauptbahnhof-anton-saefkow-1146",
-    "tr-1-anton-saefkow-hauptbahnhof-1219",
-    "tr-1-hauptbahnhof-anton-saefkow-1305",
-    "tr-1-anton-saefkow-hauptbahnhof-1338",
-    "tr-1-hauptbahnhof-anton-saefkow-1414",
-    "tr-1-anton-saefkow-hauptbahnhof-1451",
-    "tr-1-hauptbahnhof-anton-saefkow-1527",
-    "tr-1-anton-saefkow-hauptbahnhof-1603",
-    "tr-1-hauptbahnhof-anton-saefkow-1646",
-    "tr-1-anton-saefkow-hauptbahnhof-1719",
-    "tr-1-hauptbahnhof-anton-saefkow-1805",
-    "tr-1-anton-saefkow-hauptbahnhof-1838",
-    "tr-1-hauptbahnhof-anton-saefkow-1927",
-    "tr-1-anton-saefkow-hauptbahnhof-2003",
-    "tr-1-hauptbahnhof-anton-saefkow-2046",
-    "tr-1-anton-saefkow-betriebshof-ho-2119"
+    "tr-1-betriebshof-ho-anton-saefkow-0447"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -23957,32 +23879,7 @@
    "number": "1/04",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-betriebshof-ho-anton-saefkow-0523",
-    "tr-1-anton-saefkow-hauptbahnhof-0539",
-    "tr-1-hauptbahnhof-anton-saefkow-0615",
-    "tr-1-anton-saefkow-hauptbahnhof-0651",
-    "tr-1-hauptbahnhof-anton-saefkow-0727",
-    "tr-1-anton-saefkow-hauptbahnhof-0803",
-    "tr-1-hauptbahnhof-anton-saefkow-0846",
-    "tr-1-anton-saefkow-hauptbahnhof-0919",
-    "tr-1-hauptbahnhof-anton-saefkow-1005",
-    "tr-1-anton-saefkow-hauptbahnhof-1038",
-    "tr-1-hauptbahnhof-anton-saefkow-1114",
-    "tr-1-anton-saefkow-hauptbahnhof-1151",
-    "tr-1-hauptbahnhof-anton-saefkow-1227",
-    "tr-1-anton-saefkow-hauptbahnhof-1303",
-    "tr-1-hauptbahnhof-anton-saefkow-1346",
-    "tr-1-anton-saefkow-hauptbahnhof-1419",
-    "tr-1-hauptbahnhof-anton-saefkow-1505",
-    "tr-1-anton-saefkow-hauptbahnhof-1538",
-    "tr-1-hauptbahnhof-anton-saefkow-1614",
-    "tr-1-anton-saefkow-hauptbahnhof-1651",
-    "tr-1-hauptbahnhof-anton-saefkow-1727",
-    "tr-1-anton-saefkow-hauptbahnhof-1803",
-    "tr-1-hauptbahnhof-anton-saefkow-1846",
-    "tr-1-anton-saefkow-hauptbahnhof-1919",
-    "tr-1-hauptbahnhof-anton-saefkow-2005",
-    "tr-1-anton-saefkow-betriebshof-ho-2038"
+    "tr-1-betriebshof-ho-anton-saefkow-0502"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"
@@ -23995,28 +23892,923 @@
    "number": "1/05",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-betriebshof-ho-anton-saefkow-0623",
+    "tr-1-anton-saefkow-hauptbahnhof-0504",
+    "tr-1-hauptbahnhof-anton-saefkow-0547"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-06",
+   "number": "1/06",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-betriebshof-ho-0519"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-07",
+   "number": "1/07",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-betriebshof-ho-anton-saefkow-0523"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-08",
+   "number": "1/08",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0539",
+    "tr-1-hauptbahnhof-anton-saefkow-0615"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-09",
+   "number": "1/09",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-betriebshof-ho-anton-saefkow-0541"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-10",
+   "number": "1/10",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0551",
+    "tr-1-hauptbahnhof-anton-saefkow-0627"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-11",
+   "number": "1/11",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0603",
+    "tr-1-hauptbahnhof-anton-saefkow-0646"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-12",
+   "number": "1/12",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0619",
+    "tr-1-hauptbahnhof-anton-saefkow-0705"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-13",
+   "number": "1/13",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-betriebshof-ho-anton-saefkow-0623"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-14",
+   "number": "1/14",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-1-anton-saefkow-hauptbahnhof-0639",
-    "tr-1-hauptbahnhof-anton-saefkow-0714",
+    "tr-1-hauptbahnhof-anton-saefkow-0714"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-15",
+   "number": "1/15",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0651",
+    "tr-1-hauptbahnhof-anton-saefkow-0727"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-16",
+   "number": "1/16",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0703",
+    "tr-1-hauptbahnhof-anton-saefkow-0746"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-17",
+   "number": "1/17",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0719",
+    "tr-1-hauptbahnhof-anton-saefkow-0805"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-18",
+   "number": "1/18",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0738",
+    "tr-1-hauptbahnhof-anton-saefkow-0814"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-19",
+   "number": "1/19",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-1-anton-saefkow-hauptbahnhof-0751",
-    "tr-1-hauptbahnhof-anton-saefkow-0827",
+    "tr-1-hauptbahnhof-anton-saefkow-0827"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-20",
+   "number": "1/20",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0803",
+    "tr-1-hauptbahnhof-anton-saefkow-0846"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-21",
+   "number": "1/21",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0819",
+    "tr-1-hauptbahnhof-anton-saefkow-0905"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-22",
+   "number": "1/22",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0838",
+    "tr-1-hauptbahnhof-anton-saefkow-0914"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-23",
+   "number": "1/23",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0851",
+    "tr-1-hauptbahnhof-anton-saefkow-0927"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-24",
+   "number": "1/24",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-1-anton-saefkow-hauptbahnhof-0903",
-    "tr-1-hauptbahnhof-anton-saefkow-0946",
+    "tr-1-hauptbahnhof-anton-saefkow-0946"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-25",
+   "number": "1/25",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0919",
+    "tr-1-hauptbahnhof-anton-saefkow-1005"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-26",
+   "number": "1/26",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0938",
+    "tr-1-hauptbahnhof-anton-saefkow-1014"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-27",
+   "number": "1/27",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-0951",
+    "tr-1-hauptbahnhof-anton-saefkow-1027"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-28",
+   "number": "1/28",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1003",
+    "tr-1-hauptbahnhof-anton-saefkow-1046"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-29",
+   "number": "1/29",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-1-anton-saefkow-hauptbahnhof-1019",
-    "tr-1-hauptbahnhof-anton-saefkow-1105",
+    "tr-1-hauptbahnhof-anton-saefkow-1105"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-30",
+   "number": "1/30",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1038",
+    "tr-1-hauptbahnhof-anton-saefkow-1114"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-31",
+   "number": "1/31",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1051",
+    "tr-1-hauptbahnhof-anton-saefkow-1127"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-32",
+   "number": "1/32",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1103",
+    "tr-1-hauptbahnhof-anton-saefkow-1146"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-33",
+   "number": "1/33",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1119",
+    "tr-1-hauptbahnhof-anton-saefkow-1205"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-34",
+   "number": "1/34",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-1-anton-saefkow-hauptbahnhof-1138",
-    "tr-1-hauptbahnhof-anton-saefkow-1214",
+    "tr-1-hauptbahnhof-anton-saefkow-1214"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-35",
+   "number": "1/35",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1151",
+    "tr-1-hauptbahnhof-anton-saefkow-1227"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-36",
+   "number": "1/36",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1203",
+    "tr-1-hauptbahnhof-anton-saefkow-1246"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-37",
+   "number": "1/37",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1219",
+    "tr-1-hauptbahnhof-anton-saefkow-1305"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-38",
+   "number": "1/38",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1238",
+    "tr-1-hauptbahnhof-anton-saefkow-1314"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-39",
+   "number": "1/39",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-1-anton-saefkow-hauptbahnhof-1251",
-    "tr-1-hauptbahnhof-anton-saefkow-1327",
+    "tr-1-hauptbahnhof-anton-saefkow-1327"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-40",
+   "number": "1/40",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1303",
+    "tr-1-hauptbahnhof-anton-saefkow-1346"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-41",
+   "number": "1/41",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1319",
+    "tr-1-hauptbahnhof-anton-saefkow-1405"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-42",
+   "number": "1/42",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1338",
+    "tr-1-hauptbahnhof-anton-saefkow-1414"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-43",
+   "number": "1/43",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1351",
+    "tr-1-hauptbahnhof-anton-saefkow-1427"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-44",
+   "number": "1/44",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-1-anton-saefkow-hauptbahnhof-1403",
-    "tr-1-hauptbahnhof-anton-saefkow-1446",
+    "tr-1-hauptbahnhof-anton-saefkow-1446"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-45",
+   "number": "1/45",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1419",
+    "tr-1-hauptbahnhof-anton-saefkow-1505"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-46",
+   "number": "1/46",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1438",
+    "tr-1-hauptbahnhof-anton-saefkow-1514"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-47",
+   "number": "1/47",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1451",
+    "tr-1-hauptbahnhof-anton-saefkow-1527"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-48",
+   "number": "1/48",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1503",
+    "tr-1-hauptbahnhof-anton-saefkow-1546"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-49",
+   "number": "1/49",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-1-anton-saefkow-hauptbahnhof-1519",
-    "tr-1-hauptbahnhof-anton-saefkow-1605",
+    "tr-1-hauptbahnhof-anton-saefkow-1605"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-50",
+   "number": "1/50",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1538",
+    "tr-1-hauptbahnhof-anton-saefkow-1614"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-51",
+   "number": "1/51",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1551",
+    "tr-1-hauptbahnhof-anton-saefkow-1627"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-52",
+   "number": "1/52",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1603",
+    "tr-1-hauptbahnhof-anton-saefkow-1646"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-53",
+   "number": "1/53",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1619",
+    "tr-1-hauptbahnhof-anton-saefkow-1705"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-54",
+   "number": "1/54",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-1-anton-saefkow-hauptbahnhof-1638",
-    "tr-1-hauptbahnhof-anton-saefkow-1714",
+    "tr-1-hauptbahnhof-anton-saefkow-1714"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-55",
+   "number": "1/55",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1651",
+    "tr-1-hauptbahnhof-anton-saefkow-1727"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-56",
+   "number": "1/56",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1703",
+    "tr-1-hauptbahnhof-anton-saefkow-1746"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-57",
+   "number": "1/57",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1719",
+    "tr-1-hauptbahnhof-anton-saefkow-1805"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-58",
+   "number": "1/58",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1738",
+    "tr-1-hauptbahnhof-anton-saefkow-1814"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-59",
+   "number": "1/59",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-1-anton-saefkow-hauptbahnhof-1751",
-    "tr-1-hauptbahnhof-anton-saefkow-1827",
+    "tr-1-hauptbahnhof-anton-saefkow-1827"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-60",
+   "number": "1/60",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1803",
+    "tr-1-hauptbahnhof-anton-saefkow-1846"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-61",
+   "number": "1/61",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1819",
+    "tr-1-hauptbahnhof-anton-saefkow-1905"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-62",
+   "number": "1/62",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1838",
+    "tr-1-hauptbahnhof-anton-saefkow-1927"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-63",
+   "number": "1/63",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1903",
+    "tr-1-hauptbahnhof-anton-saefkow-1946"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-64",
+   "number": "1/64",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-1-anton-saefkow-betriebshof-ho-1910"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-65",
+   "number": "1/65",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1919",
+    "tr-1-hauptbahnhof-anton-saefkow-2005"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-66",
+   "number": "1/66",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-1938",
+    "tr-1-hauptbahnhof-anton-saefkow-2027"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-67",
+   "number": "1/67",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-hauptbahnhof-2003",
+    "tr-1-hauptbahnhof-anton-saefkow-2046"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-68",
+   "number": "1/68",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-betriebshof-ho-2019"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-69",
+   "number": "1/69",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-betriebshof-ho-2038"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-70",
+   "number": "1/70",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-betriebshof-ho-2100"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-48t"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-71",
+   "number": "1/71",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-anton-saefkow-betriebshof-ho-2119"
    ],
    "vehicle_ids": [
     "vh-skoda-48t"

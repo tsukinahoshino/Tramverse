@@ -1,6 +1,6 @@
 # Prototyp: Brandenburg an der Havel, Potsdam, Frankfurt (Oder), Cottbus, Erfurt
 
-Stand 27. Dezember 2026, App 0.1.0-rc4, Vertrag 1.6.0. In Potsdam fahren alle Linien (91, 92, 93, 94, 96, 98, 99) von Endstelle zu Endstelle, in Brandenburg die Linien 1 und 6, dazu der Ring um den Hauptbahnhof. Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
+Stand 27. Dezember 2026, App 0.1.0-rc5, Vertrag 1.7.0. In Potsdam fahren alle Linien (91, 92, 93, 94, 96, 98, 99) von Endstelle zu Endstelle, in Brandenburg die Linien 1 und 6, dazu der Ring um den Hauptbahnhof. Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
@@ -46,6 +46,7 @@ Jeder Fahrplan gilt nur an den Tagen, die das Paket nennt, in Brandenburg montag
 | Gerät am Arbeitswagen | Tafel links antippen | E |
 | Totmann | Hebel, Pedal oder Taste gedrückt halten; einstellbar: alle 20 Sekunden antippen | Q |
 | Batterie, Fahrerstand, vordere Tür, Innenlicht (Schichtdienst) | Leiste unten | B, J, V, O |
+| Enteisung (nur bei Frost) | Schneeflocke in der Leiste unten | N |
 | Vorschläge auf der Tafel links, etwa Leitstelle rufen oder Tür sperren | antippen | 1, 2, 3 … |
 | Kamera, Pause | oben rechts | C, Esc |
 
@@ -106,11 +107,19 @@ Der Mobile-Renderer, den Android nimmt, kann weder SSAO noch SSIL. Asphalt, Kopf
 
 **Türen.** Du gibst frei, Fahrgäste drücken selbst, jede Tür öffnet und schließt einzeln mit Warnton und Lichtschranke. Anfahren geht erst, wenn alle Türen zu sind und die Türschleife leuchtet. Der Spiegelblick zeigt die Seite des Wagens. Eine klemmende Tür lässt sich sperren.
 
+Das gilt in allen Modi und für jeden Fahrgastwagen. Unter „Türen nach der Freigabe“ lässt sich stattdessen „Alle öffnen“ wählen, dann öffnet die Freigabe alle Türen zugleich. Ohne Fahrgäste und in der Abfahrtkontrolle öffnen sich ebenfalls alle.
+
+**Türleuchten.** Škoda 46T, 47T und 48T und die Tramlinks haben Lichtleisten an der Schließkante: dunkel ohne Freigabe, grün bei Freigabe, rot blinkend beim Schließen. Danach bleiben nur die Türen rot, die offen waren, bis der Wagen anfährt. Farben und Verhalten stammen aus der Beschreibung eines Fahrgasts, Lage und Form sind angenommen.
+
+**Stromabnehmer.** Heben und Senken dauert 3,5 Sekunden und ist an allen Wagen zu sehen. Strom fließt erst, wenn die Wippe am Draht liegt. Die Zeit ist angenommen.
+
+**Frost.** Das Wetter „Frost“ legt Raureif auf die Stadt und Eis auf den Fahrdraht, streckenweise unterschiedlich dick. Unter dickem Eis setzt der Strom für 0,3 bis 2,4 Sekunden aus: Lichtbogen am Bügel, 0 V im Pult, keine Zugkraft, im Fahrgastraum nur Notlicht. Die Enteisung braucht 8 Sekunden zum Aufwärmen, danach hält der Kontakt, und der Draht bleibt für alle Bahnen eine Viertelstunde frei. Arbeitswagen mit der Aufgabe „Fahrleitung enteisen“ schaffen dasselbe. KI-Bahnen enteisen von selbst. Dass Eis den Strom unterbricht und Betriebe den Draht enteisen, ist belegt, alle Zahlen sind Spielregel.
+
 **Störungen.** 14 Arten stehen in `contracts/catalogs/faults.json`, jede mit Zeichen beim Rundgang oder beim Aufrüsten und mit Wirkung in der Fahrt: melden und reparieren, Wagen tauschen oder mit Einschränkung fahren. Übersehenes kann unterwegs zur Panne werden. Auch KI-Bahnen bleiben gelegentlich liegen.
 
 **Krankmeldungen** betreffen Kolleginnen und Kollegen: Fahrten fallen aus, die Leitstelle bittet um eine Zusatzfahrt, oder die Ablösung kommt später.
 
-Störungen, Pannen und Krankmeldungen stehen auf „Keine“, „Normal“ oder „Viele“. Totmann und einzelne Türen sind im Schichtdienst an und lassen sich abschalten, in den anderen Modi sind sie aus und lassen sich einschalten. Dienstzuschnitt, Häufigkeiten, Arbeitszeiten und Reihenfolge sind Spielregel, keine Vorschrift eines Betriebs.
+Störungen, Pannen und Krankmeldungen stehen auf „Keine“, „Normal“ oder „Viele“. Der Totmann ist im Schichtdienst an und lässt sich abschalten, in den anderen Modi ist er aus und lässt sich einschalten. Dienstzuschnitt, Häufigkeiten, Arbeitszeiten und Reihenfolge sind Spielregel, keine Vorschrift eines Betriebs.
 
 ## Fahrgastwagen
 
@@ -280,17 +289,18 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | Windows-Export unter Wine, ohne Grafikkarte | Dienst antreten, Halle und freie Fahrt in Potsdam laufen, kein Skriptfehler |
 | Android-Export | gebaut, Signatur gültig, auf keinem Gerät gestartet |
 
-### Ganz Potsdam und Übernahme unterwegs (nach rc4), 27. Dezember 2026
+### Ganz Potsdam, Türen, Stromabnehmer und Frost (rc5), 27. Dezember 2026
 
 | Prüfung | Ergebnis |
 | --- | --- |
 | Import von ganz Potsdam | Vertragsprüfung ohne Fehler, 442 Warnungen, alle 43 Fahrwege des Fahrplans gehen auf |
 | Vergleich Frankfurt (Oder) vor und nach dem schnelleren Import | Dateien identisch |
-| GUT-Tests | 78 von 78 bestanden |
-| `app_tests.gd` | Brandenburg 127, Potsdam 123, Frankfurt (Oder) 118, Cottbus 127, Erfurt 126 Prüfungen, kein Fehler |
-| `shift_tests.gd` | Potsdam und Brandenburg je 59 Prüfungen, kein Fehler |
+| GUT-Tests | 83 von 83 bestanden |
+| `app_tests.gd` | Brandenburg 131, Potsdam 127, Frankfurt (Oder) 122, Cottbus 131, Erfurt 130 Prüfungen, kein Fehler |
+| `shift_tests.gd` | je Stadt 59 Prüfungen, kein Fehler |
 | KI-Bahnen in Potsdam ohne Autos, vier Läufe von 90 Minuten an verschiedenen Enden des Netzes | keine Bahn steht länger als 150 s, keine Überlappung, kein überfahrenes Haltsignal. 182 von 193 Gleisstücken der Linien wurden befahren |
-| Dasselbe mit Autos, vier Läufe von 11 bis 12 Minuten | ebenso, kein Auto in einer Bahn |
+| KI-Bahnen bei Frost mit Einzeltüren in Potsdam und Brandenburg | ebenso, keine Bahn bleibt am Eis liegen |
+| Dasselbe mit Autos ohne Frost, vier Läufe von 11 bis 12 Minuten | ebenso, kein Auto in einer Bahn |
 
 ### Fahrleitung, Tafeln, Fahrerstand und Einstellungen (rc4), 27. Dezember 2026
 
@@ -385,6 +395,8 @@ Der Ablauf „Release bauen“ (`.github/workflows/release.yml`) baut aus `main`
 Mit anderen Schlüsseln nehmen installierte Apps weder Updates noch Stadtpakete an. Der Bau bricht deshalb ab, wenn ein Schlüssel nicht der bisherige ist. Dieselben Schritte laufen unter Linux auch ohne GitHub mit `tools/release/bauen.sh`.
 
 ## Änderungen am Vertrag
+
+**1.7.0** (Türen, Stromabnehmer, Frost): Das Fahrzeugprofil kennt unter `part_nodes` die beweglichen `pantographs` und die `door_lights`, der Fahrerstand die Funktion `deicing`. Neu im Zustand sind `door_lights`, `pantograph_lift`, `wire_contact`, `wire_frozen`, `wire_ice`, `deicing` und `deicing_warmth`, neu in `TvVehicleApi` ist `set_frost`. Ältere Pakete bleiben lesbar, ihr Stromabnehmer springt weiter zwischen zwei Stellungen.
 
 **1.6.0** (Fahrleitung): Der Gleisgraph kennt `masts`, dazu die Tabellen `mast` und `mast_track`: Standort, Bauform, Ausleger oder Querseil mit Partner, Höhe, getragene Gleise, Leuchte, Gewichte, Nummer und der Nachweis des Standorts wie bei Signalen (T10). Pakete nach 1.5.0 bleiben lesbar, die App stellt dort alle Masten nach Regel auf. Der Signalkatalog nennt in `glyph` jetzt auch das Bild fester Tafeln (`sign_…`), der Fahrerstand in `desk` die Form des Pults, `TvRenderApi` kennt `set_picture` für Auflösung und Helligkeit.
 

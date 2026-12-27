@@ -224,6 +224,16 @@ func _run() -> void:
 	_app._apply_settings()
 	_app.resume()
 	_check(await _wait(func() -> bool: return _app._current.rail == &"snow" and _app._current.tick > tick, 2.0), "Weiter mit Schnee auf den Schienen")
+	_app.settings.weather = &"frost"
+	_app._apply_settings()
+	_check(await _wait(func() -> bool: return _state().wire_frozen, 2.0), "Bei Frost liegt Eis am Fahrdraht")
+	var heat: Array = _app._cab._items.filter(func(item: Object) -> bool: return item.function == &"deicing")
+	_check(await _wait(func() -> bool: return heat.size() == 1 and heat[0].widget.visible, 1.0), "Dann gibt es den Schalter für die Enteisung")
+	heat[0].widget.value_changed.emit(1.0)
+	_check(await _wait(func() -> bool: return _state().deicing and _state().deicing_warmth > 0.0, 2.0), "Die Enteisung heizt")
+	_app.settings.weather = &"clear"
+	_app._apply_settings()
+	_check(await _wait(func() -> bool: return not heat[0].widget.visible, 2.0), "Ohne Frost verschwindet der Schalter")
 	_check(await _start(_app.session), "Neu beginnen")
 	_check(_state().travelled_m == 0.0, "setzt das Fahrzeug zurück")
 	_app._to_start()

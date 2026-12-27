@@ -27,6 +27,8 @@ var cab_key := true
 ## Kurzer Impuls: öffnet oder schließt nur die vordere Tür.
 var door_front := false
 var interior_light := true
+## Ab 1.7.0: heizt das Schleifstück und trägt Enteisungsmittel auf den Fahrdraht auf.
+var deicing := false
 ## Gewünschte Weichenlage: left, straight, right oder leer.
 var switch_request := &""
 
@@ -59,7 +61,7 @@ func apply(function_id: StringName, value: float) -> bool:
 			switch_request = &"right" if value > 0.5 else &""
 		&"emergency-brake", &"parking-brake", &"deadman", &"bell", &"sanding", &"doors-release", &"doors-close", &"indicator-left", \
 		&"indicator-right", &"hazard", &"pantograph", &"headlight", &"wiper", \
-		&"battery", &"cab-key", &"door-front", &"interior-light":
+		&"battery", &"cab-key", &"door-front", &"interior-light", &"deicing":
 			set(String(function_id).replace("-", "_"), value > 0.5)
 		_:
 			return false

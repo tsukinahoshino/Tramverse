@@ -1,6 +1,6 @@
 {
  "format": "tramverse.timetable",
- "format_version": "1.6.0",
+ "format_version": "1.7.0",
  "package_id": "cottbus-current",
  "timezone": "Europe/Berlin",
  "services": [
@@ -21700,8 +21700,7 @@
    "number": "1/01",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0443",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0456"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0443"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21714,8 +21713,7 @@
    "number": "1/02",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0458",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0511"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0456"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21728,8 +21726,7 @@
    "number": "1/03",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0519",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0531"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0458"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21742,8 +21739,7 @@
    "number": "1/04",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0539",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0551"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0511"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21756,8 +21752,7 @@
    "number": "1/05",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0559",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0611"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0519"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21770,8 +21765,7 @@
    "number": "1/06",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0619",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0631"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0531"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21784,8 +21778,7 @@
    "number": "1/07",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0639",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0651"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0539"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21798,8 +21791,7 @@
    "number": "1/08",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0659",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0711"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0551"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21812,8 +21804,7 @@
    "number": "1/09",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0719",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0731"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0559"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21826,8 +21817,7 @@
    "number": "1/10",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0739",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0751"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0611"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21840,8 +21830,7 @@
    "number": "1/11",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0759",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0811"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0619"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21854,8 +21843,7 @@
    "number": "1/12",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0819",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0831"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0631"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21868,8 +21856,7 @@
    "number": "1/13",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0839",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0851"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0639"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21882,8 +21869,7 @@
    "number": "1/14",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0859",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0911"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0651"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21896,8 +21882,7 @@
    "number": "1/15",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0919",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0931"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0659"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21910,8 +21895,7 @@
    "number": "1/16",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0939",
-    "tr-1-hauptbahnhof-bonnaskenplatz-0951"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0711"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21924,8 +21908,7 @@
    "number": "1/17",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-0959",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1011"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0719"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21938,8 +21921,7 @@
    "number": "1/18",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1019",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1031"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0731"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21952,8 +21934,7 @@
    "number": "1/19",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1039",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1051"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0739"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21966,8 +21947,7 @@
    "number": "1/20",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1059",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1111"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0751"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21980,8 +21960,7 @@
    "number": "1/21",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1119",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1131"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0759"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -21994,8 +21973,7 @@
    "number": "1/22",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1139",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1151"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0811"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22008,8 +21986,7 @@
    "number": "1/23",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1159",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1211"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0819"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22022,8 +21999,7 @@
    "number": "1/24",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1219",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1231"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0831"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22036,8 +22012,7 @@
    "number": "1/25",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1239",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1251"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0839"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22050,8 +22025,7 @@
    "number": "1/26",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1259",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1311"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0851"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22064,8 +22038,7 @@
    "number": "1/27",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1319",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1331"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0859"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22078,8 +22051,7 @@
    "number": "1/28",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1339",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1351"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0911"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22092,8 +22064,7 @@
    "number": "1/29",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1359",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1411"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0919"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22106,8 +22077,7 @@
    "number": "1/30",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1419",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1431"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0931"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22120,8 +22090,7 @@
    "number": "1/31",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1439",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1451"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0939"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22134,8 +22103,7 @@
    "number": "1/32",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1459",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1511"
+    "tr-1-hauptbahnhof-bonnaskenplatz-0951"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22148,8 +22116,7 @@
    "number": "1/33",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1519",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1531"
+    "tr-1-bonnaskenplatz-hauptbahnhof-0959"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22162,8 +22129,7 @@
    "number": "1/34",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1539",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1551"
+    "tr-1-hauptbahnhof-bonnaskenplatz-1011"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22176,8 +22142,7 @@
    "number": "1/35",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1559",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1611"
+    "tr-1-bonnaskenplatz-hauptbahnhof-1019"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22190,8 +22155,7 @@
    "number": "1/36",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1619",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1631"
+    "tr-1-hauptbahnhof-bonnaskenplatz-1031"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22204,8 +22168,7 @@
    "number": "1/37",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1639",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1651"
+    "tr-1-bonnaskenplatz-hauptbahnhof-1039"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22218,8 +22181,7 @@
    "number": "1/38",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1659",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1711"
+    "tr-1-hauptbahnhof-bonnaskenplatz-1051"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22232,8 +22194,7 @@
    "number": "1/39",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1719",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1731"
+    "tr-1-bonnaskenplatz-hauptbahnhof-1059"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22246,8 +22207,7 @@
    "number": "1/40",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1739",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1751"
+    "tr-1-hauptbahnhof-bonnaskenplatz-1111"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22260,8 +22220,7 @@
    "number": "1/41",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1759",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1811"
+    "tr-1-bonnaskenplatz-hauptbahnhof-1119"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22274,8 +22233,7 @@
    "number": "1/42",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1824",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1836"
+    "tr-1-hauptbahnhof-bonnaskenplatz-1131"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22288,8 +22246,7 @@
    "number": "1/43",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1844",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1856"
+    "tr-1-bonnaskenplatz-hauptbahnhof-1139"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22302,8 +22259,7 @@
    "number": "1/44",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1904",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1916"
+    "tr-1-hauptbahnhof-bonnaskenplatz-1151"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22316,8 +22272,7 @@
    "number": "1/45",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1924",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1936"
+    "tr-1-bonnaskenplatz-hauptbahnhof-1159"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22330,8 +22285,7 @@
    "number": "1/46",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-1944",
-    "tr-1-hauptbahnhof-bonnaskenplatz-1956"
+    "tr-1-hauptbahnhof-bonnaskenplatz-1211"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22344,8 +22298,7 @@
    "number": "1/47",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-2004",
-    "tr-1-hauptbahnhof-bonnaskenplatz-2016"
+    "tr-1-bonnaskenplatz-hauptbahnhof-1219"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22358,8 +22311,7 @@
    "number": "1/48",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-2024",
-    "tr-1-hauptbahnhof-bonnaskenplatz-2036"
+    "tr-1-hauptbahnhof-bonnaskenplatz-1231"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22372,7 +22324,643 @@
    "number": "1/49",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-1-bonnaskenplatz-hauptbahnhof-2050",
+    "tr-1-bonnaskenplatz-hauptbahnhof-1239"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-50",
+   "number": "1/50",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1251"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-51",
+   "number": "1/51",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1259"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-52",
+   "number": "1/52",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1311"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-53",
+   "number": "1/53",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1319"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-54",
+   "number": "1/54",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1331"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-55",
+   "number": "1/55",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1339"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-56",
+   "number": "1/56",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1351"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-57",
+   "number": "1/57",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1359"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-58",
+   "number": "1/58",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1411"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-59",
+   "number": "1/59",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1419"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-60",
+   "number": "1/60",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1431"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-61",
+   "number": "1/61",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1439"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-62",
+   "number": "1/62",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1451"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-63",
+   "number": "1/63",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1459"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-64",
+   "number": "1/64",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1511"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-65",
+   "number": "1/65",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1519"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-66",
+   "number": "1/66",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1531"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-67",
+   "number": "1/67",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1539"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-68",
+   "number": "1/68",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1551"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-69",
+   "number": "1/69",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1559"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-70",
+   "number": "1/70",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1611"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-71",
+   "number": "1/71",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1619"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-72",
+   "number": "1/72",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1631"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-73",
+   "number": "1/73",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1639"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-74",
+   "number": "1/74",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1651"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-75",
+   "number": "1/75",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1659"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-76",
+   "number": "1/76",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1711"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-77",
+   "number": "1/77",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1719"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-78",
+   "number": "1/78",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1731"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-79",
+   "number": "1/79",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1739"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-80",
+   "number": "1/80",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1751"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-81",
+   "number": "1/81",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1759"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-82",
+   "number": "1/82",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1811"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-83",
+   "number": "1/83",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1824"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-84",
+   "number": "1/84",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1836"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-85",
+   "number": "1/85",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1844"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-86",
+   "number": "1/86",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1856"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-87",
+   "number": "1/87",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1904"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-88",
+   "number": "1/88",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1916"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-89",
+   "number": "1/89",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1924"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-90",
+   "number": "1/90",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1936"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-91",
+   "number": "1/91",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-1944"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-92",
+   "number": "1/92",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-1956"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-93",
+   "number": "1/93",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-2004"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-94",
+   "number": "1/94",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-2016"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-95",
+   "number": "1/95",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-2024"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-96",
+   "number": "1/96",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-hauptbahnhof-bonnaskenplatz-2036"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-97",
+   "number": "1/97",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-1-bonnaskenplatz-hauptbahnhof-2050"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-1-98",
+   "number": "1/98",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-1-hauptbahnhof-bonnaskenplatz-2102"
    ],
    "vehicle_ids": [
@@ -22386,8 +22974,7 @@
    "number": "2/01",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-bonnaskenplatz-hauptbahnhof-0416",
-    "tr-2-hauptbahnhof-schillerstr-0450"
+    "tr-2-bonnaskenplatz-hauptbahnhof-0416"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22426,8 +23013,7 @@
    "number": "2/04",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0438",
-    "tr-2-hauptbahnhof-schillerstr-0509"
+    "tr-2-schillerstr-hauptbahnhof-0438"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22440,8 +23026,7 @@
    "number": "2/05",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0457",
-    "tr-2-hauptbahnhof-schillerstr-0519"
+    "tr-2-hauptbahnhof-schillerstr-0450"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22454,8 +23039,7 @@
    "number": "2/06",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0512",
-    "tr-2-hauptbahnhof-schillerstr-0539"
+    "tr-2-schillerstr-hauptbahnhof-0457"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22468,8 +23052,7 @@
    "number": "2/07",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0535",
-    "tr-2-hauptbahnhof-schillerstr-0602"
+    "tr-2-hauptbahnhof-schillerstr-0509"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22482,8 +23065,7 @@
    "number": "2/08",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0555",
-    "tr-2-hauptbahnhof-schillerstr-0617"
+    "tr-2-schillerstr-hauptbahnhof-0512"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22496,8 +23078,7 @@
    "number": "2/09",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0610",
-    "tr-2-hauptbahnhof-schillerstr-0647"
+    "tr-2-hauptbahnhof-schillerstr-0519"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22510,8 +23091,7 @@
    "number": "2/10",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0625",
-    "tr-2-hauptbahnhof-schillerstr-0702"
+    "tr-2-schillerstr-hauptbahnhof-0535"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22524,7 +23104,7 @@
    "number": "2/11",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-bonnaskenplatz-schillerstr-0635"
+    "tr-2-hauptbahnhof-schillerstr-0539"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22537,8 +23117,7 @@
    "number": "2/12",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0640",
-    "tr-2-hauptbahnhof-schillerstr-0717"
+    "tr-2-schillerstr-hauptbahnhof-0555"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22551,8 +23130,7 @@
    "number": "2/13",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0655",
-    "tr-2-hauptbahnhof-schillerstr-0732"
+    "tr-2-hauptbahnhof-schillerstr-0602"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22565,8 +23143,7 @@
    "number": "2/14",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0710",
-    "tr-2-hauptbahnhof-schillerstr-0747"
+    "tr-2-schillerstr-hauptbahnhof-0610"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22579,8 +23156,7 @@
    "number": "2/15",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0725",
-    "tr-2-hauptbahnhof-schillerstr-0802"
+    "tr-2-hauptbahnhof-schillerstr-0617"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22593,8 +23169,7 @@
    "number": "2/16",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0740",
-    "tr-2-hauptbahnhof-schillerstr-0817"
+    "tr-2-schillerstr-hauptbahnhof-0625"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22607,8 +23182,7 @@
    "number": "2/17",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0755",
-    "tr-2-hauptbahnhof-schillerstr-0832"
+    "tr-2-bonnaskenplatz-schillerstr-0635"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22621,8 +23195,7 @@
    "number": "2/18",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0810",
-    "tr-2-hauptbahnhof-schillerstr-0847"
+    "tr-2-schillerstr-hauptbahnhof-0640"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22635,8 +23208,7 @@
    "number": "2/19",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0825",
-    "tr-2-hauptbahnhof-schillerstr-0902"
+    "tr-2-hauptbahnhof-schillerstr-0647"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22649,8 +23221,7 @@
    "number": "2/20",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0840",
-    "tr-2-hauptbahnhof-schillerstr-0917"
+    "tr-2-schillerstr-hauptbahnhof-0655"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22663,8 +23234,7 @@
    "number": "2/21",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0855",
-    "tr-2-hauptbahnhof-schillerstr-0932"
+    "tr-2-hauptbahnhof-schillerstr-0702"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22677,8 +23247,7 @@
    "number": "2/22",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0910",
-    "tr-2-hauptbahnhof-schillerstr-0947"
+    "tr-2-schillerstr-hauptbahnhof-0710"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22691,8 +23260,7 @@
    "number": "2/23",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0925",
-    "tr-2-hauptbahnhof-schillerstr-1002"
+    "tr-2-hauptbahnhof-schillerstr-0717"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22705,8 +23273,7 @@
    "number": "2/24",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0940",
-    "tr-2-hauptbahnhof-schillerstr-1017"
+    "tr-2-schillerstr-hauptbahnhof-0725"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22719,8 +23286,7 @@
    "number": "2/25",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-0955",
-    "tr-2-hauptbahnhof-schillerstr-1032"
+    "tr-2-hauptbahnhof-schillerstr-0732"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22733,8 +23299,7 @@
    "number": "2/26",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1010",
-    "tr-2-hauptbahnhof-schillerstr-1047"
+    "tr-2-schillerstr-hauptbahnhof-0740"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22747,8 +23312,7 @@
    "number": "2/27",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1025",
-    "tr-2-hauptbahnhof-schillerstr-1102"
+    "tr-2-hauptbahnhof-schillerstr-0747"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22761,8 +23325,7 @@
    "number": "2/28",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1040",
-    "tr-2-hauptbahnhof-schillerstr-1117"
+    "tr-2-schillerstr-hauptbahnhof-0755"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22775,8 +23338,7 @@
    "number": "2/29",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1055",
-    "tr-2-hauptbahnhof-schillerstr-1132"
+    "tr-2-hauptbahnhof-schillerstr-0802"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22789,8 +23351,7 @@
    "number": "2/30",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1110",
-    "tr-2-hauptbahnhof-schillerstr-1147"
+    "tr-2-schillerstr-hauptbahnhof-0810"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22803,8 +23364,7 @@
    "number": "2/31",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1125",
-    "tr-2-hauptbahnhof-schillerstr-1202"
+    "tr-2-hauptbahnhof-schillerstr-0817"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22817,8 +23377,7 @@
    "number": "2/32",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1140",
-    "tr-2-hauptbahnhof-schillerstr-1217"
+    "tr-2-schillerstr-hauptbahnhof-0825"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22831,8 +23390,7 @@
    "number": "2/33",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1155",
-    "tr-2-hauptbahnhof-schillerstr-1232"
+    "tr-2-hauptbahnhof-schillerstr-0832"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22845,8 +23403,7 @@
    "number": "2/34",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1210",
-    "tr-2-hauptbahnhof-schillerstr-1247"
+    "tr-2-schillerstr-hauptbahnhof-0840"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22859,8 +23416,7 @@
    "number": "2/35",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1225",
-    "tr-2-hauptbahnhof-schillerstr-1302"
+    "tr-2-hauptbahnhof-schillerstr-0847"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22873,8 +23429,7 @@
    "number": "2/36",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1240",
-    "tr-2-hauptbahnhof-schillerstr-1317"
+    "tr-2-schillerstr-hauptbahnhof-0855"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22887,8 +23442,7 @@
    "number": "2/37",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1255",
-    "tr-2-hauptbahnhof-schillerstr-1332"
+    "tr-2-hauptbahnhof-schillerstr-0902"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22901,8 +23455,7 @@
    "number": "2/38",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1310",
-    "tr-2-hauptbahnhof-schillerstr-1347"
+    "tr-2-schillerstr-hauptbahnhof-0910"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22915,8 +23468,7 @@
    "number": "2/39",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1325",
-    "tr-2-hauptbahnhof-schillerstr-1402"
+    "tr-2-hauptbahnhof-schillerstr-0917"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22929,8 +23481,7 @@
    "number": "2/40",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1340",
-    "tr-2-hauptbahnhof-schillerstr-1417"
+    "tr-2-schillerstr-hauptbahnhof-0925"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22943,8 +23494,7 @@
    "number": "2/41",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1355",
-    "tr-2-hauptbahnhof-schillerstr-1432"
+    "tr-2-hauptbahnhof-schillerstr-0932"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22957,8 +23507,7 @@
    "number": "2/42",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1410",
-    "tr-2-hauptbahnhof-schillerstr-1447"
+    "tr-2-schillerstr-hauptbahnhof-0940"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22971,8 +23520,7 @@
    "number": "2/43",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1425",
-    "tr-2-hauptbahnhof-schillerstr-1502"
+    "tr-2-hauptbahnhof-schillerstr-0947"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22985,8 +23533,7 @@
    "number": "2/44",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1440",
-    "tr-2-hauptbahnhof-schillerstr-1517"
+    "tr-2-schillerstr-hauptbahnhof-0955"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -22999,8 +23546,7 @@
    "number": "2/45",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1455",
-    "tr-2-hauptbahnhof-schillerstr-1532"
+    "tr-2-hauptbahnhof-schillerstr-1002"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23013,8 +23559,7 @@
    "number": "2/46",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1510",
-    "tr-2-hauptbahnhof-schillerstr-1547"
+    "tr-2-schillerstr-hauptbahnhof-1010"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23027,8 +23572,7 @@
    "number": "2/47",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1525",
-    "tr-2-hauptbahnhof-schillerstr-1602"
+    "tr-2-hauptbahnhof-schillerstr-1017"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23041,8 +23585,7 @@
    "number": "2/48",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1540",
-    "tr-2-hauptbahnhof-schillerstr-1617"
+    "tr-2-schillerstr-hauptbahnhof-1025"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23055,8 +23598,7 @@
    "number": "2/49",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1555",
-    "tr-2-hauptbahnhof-schillerstr-1632"
+    "tr-2-hauptbahnhof-schillerstr-1032"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23069,8 +23611,7 @@
    "number": "2/50",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1610",
-    "tr-2-hauptbahnhof-schillerstr-1647"
+    "tr-2-schillerstr-hauptbahnhof-1040"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23083,8 +23624,7 @@
    "number": "2/51",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1625",
-    "tr-2-hauptbahnhof-schillerstr-1702"
+    "tr-2-hauptbahnhof-schillerstr-1047"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23097,8 +23637,7 @@
    "number": "2/52",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1640",
-    "tr-2-hauptbahnhof-schillerstr-1717"
+    "tr-2-schillerstr-hauptbahnhof-1055"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23111,8 +23650,7 @@
    "number": "2/53",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1655",
-    "tr-2-hauptbahnhof-schillerstr-1732"
+    "tr-2-hauptbahnhof-schillerstr-1102"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23125,8 +23663,7 @@
    "number": "2/54",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1710",
-    "tr-2-hauptbahnhof-schillerstr-1747"
+    "tr-2-schillerstr-hauptbahnhof-1110"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23139,8 +23676,7 @@
    "number": "2/55",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1725",
-    "tr-2-hauptbahnhof-schillerstr-1802"
+    "tr-2-hauptbahnhof-schillerstr-1117"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23153,8 +23689,7 @@
    "number": "2/56",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1740",
-    "tr-2-hauptbahnhof-schillerstr-1817"
+    "tr-2-schillerstr-hauptbahnhof-1125"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23167,8 +23702,7 @@
    "number": "2/57",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1755",
-    "tr-2-hauptbahnhof-schillerstr-1837"
+    "tr-2-hauptbahnhof-schillerstr-1132"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23181,8 +23715,7 @@
    "number": "2/58",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1815",
-    "tr-2-hauptbahnhof-schillerstr-1852"
+    "tr-2-schillerstr-hauptbahnhof-1140"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23195,7 +23728,7 @@
    "number": "2/59",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-bonnaskenplatz-1830"
+    "tr-2-hauptbahnhof-schillerstr-1147"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23208,8 +23741,7 @@
    "number": "2/60",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1841",
-    "tr-2-hauptbahnhof-schillerstr-1909"
+    "tr-2-schillerstr-hauptbahnhof-1155"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23222,8 +23754,7 @@
    "number": "2/61",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1901",
-    "tr-2-hauptbahnhof-schillerstr-1929"
+    "tr-2-hauptbahnhof-schillerstr-1202"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23236,8 +23767,7 @@
    "number": "2/62",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1914",
-    "tr-2-hauptbahnhof-schillerstr-1949"
+    "tr-2-schillerstr-hauptbahnhof-1210"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23250,8 +23780,7 @@
    "number": "2/63",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1934",
-    "tr-2-hauptbahnhof-schillerstr-2009"
+    "tr-2-hauptbahnhof-schillerstr-1217"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23264,8 +23793,7 @@
    "number": "2/64",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-1954",
-    "tr-2-hauptbahnhof-schillerstr-2029"
+    "tr-2-schillerstr-hauptbahnhof-1225"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23278,8 +23806,7 @@
    "number": "2/65",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-2014",
-    "tr-2-hauptbahnhof-bonnaskenplatz-2049"
+    "tr-2-hauptbahnhof-schillerstr-1232"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23292,8 +23819,7 @@
    "number": "2/66",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-2-schillerstr-hauptbahnhof-2034",
-    "tr-2-hauptbahnhof-bonnaskenplatz-2109"
+    "tr-2-schillerstr-hauptbahnhof-1240"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -23306,7 +23832,813 @@
    "number": "2/67",
    "service_id": "sv-mofr",
    "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1247"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-68",
+   "number": "2/68",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1255"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-69",
+   "number": "2/69",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1302"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-70",
+   "number": "2/70",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1310"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-71",
+   "number": "2/71",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1317"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-72",
+   "number": "2/72",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1325"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-73",
+   "number": "2/73",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1332"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-74",
+   "number": "2/74",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1340"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-75",
+   "number": "2/75",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1347"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-76",
+   "number": "2/76",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1355"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-77",
+   "number": "2/77",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1402"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-78",
+   "number": "2/78",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1410"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-79",
+   "number": "2/79",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1417"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-80",
+   "number": "2/80",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1425"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-81",
+   "number": "2/81",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1432"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-82",
+   "number": "2/82",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1440"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-83",
+   "number": "2/83",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1447"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-84",
+   "number": "2/84",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1455"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-85",
+   "number": "2/85",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1502"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-86",
+   "number": "2/86",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1510"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-87",
+   "number": "2/87",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1517"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-88",
+   "number": "2/88",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1525"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-89",
+   "number": "2/89",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1532"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-90",
+   "number": "2/90",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1540"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-91",
+   "number": "2/91",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1547"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-92",
+   "number": "2/92",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1555"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-93",
+   "number": "2/93",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1602"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-94",
+   "number": "2/94",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1610"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-95",
+   "number": "2/95",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1617"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-96",
+   "number": "2/96",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1625"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-97",
+   "number": "2/97",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1632"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-98",
+   "number": "2/98",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1640"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-99",
+   "number": "2/99",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1647"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-100",
+   "number": "2/100",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1655"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-101",
+   "number": "2/101",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1702"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-102",
+   "number": "2/102",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1710"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-103",
+   "number": "2/103",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1717"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-104",
+   "number": "2/104",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1725"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-105",
+   "number": "2/105",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1732"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-106",
+   "number": "2/106",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1740"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-107",
+   "number": "2/107",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1747"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-108",
+   "number": "2/108",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1755"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-109",
+   "number": "2/109",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1802"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-110",
+   "number": "2/110",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1815"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-111",
+   "number": "2/111",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1817"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-112",
+   "number": "2/112",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-bonnaskenplatz-1830"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-113",
+   "number": "2/113",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1837"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-114",
+   "number": "2/114",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1841"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-115",
+   "number": "2/115",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1852"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-116",
+   "number": "2/116",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1901"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-117",
+   "number": "2/117",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1909"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-118",
+   "number": "2/118",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1914"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-119",
+   "number": "2/119",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1929"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-120",
+   "number": "2/120",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1934"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-121",
+   "number": "2/121",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-1949"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-122",
+   "number": "2/122",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-1954"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-123",
+   "number": "2/123",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-2009"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-124",
+   "number": "2/124",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-2014"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-125",
+   "number": "2/125",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-schillerstr-2029"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-126",
+   "number": "2/126",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-schillerstr-hauptbahnhof-2034"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-127",
+   "number": "2/127",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-bonnaskenplatz-2049"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-128",
+   "number": "2/128",
+   "service_id": "sv-mofr",
+   "trip_ids": [
     "tr-2-schillerstr-bonnaskenplatz-2104"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-2-129",
+   "number": "2/129",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-2-hauptbahnhof-bonnaskenplatz-2109"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25412,8 +26744,7 @@
    "number": "4/02",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0439",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0452"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0439"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25426,8 +26757,7 @@
    "number": "4/03",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0452",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0515"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0452"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25440,8 +26770,7 @@
    "number": "4/04",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0512",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0535"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0452"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25454,8 +26783,7 @@
    "number": "4/05",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0532",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0549"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0512"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25468,8 +26796,7 @@
    "number": "4/06",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0543",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0609"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0515"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25482,8 +26809,7 @@
    "number": "4/07",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0554",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0624"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0532"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25496,8 +26822,7 @@
    "number": "4/08",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0604",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0634"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0535"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25510,8 +26835,7 @@
    "number": "4/09",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0614",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0644"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0543"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25524,8 +26848,7 @@
    "number": "4/10",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0624",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0654"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0549"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25538,8 +26861,7 @@
    "number": "4/11",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0634",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0704"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0554"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25552,8 +26874,7 @@
    "number": "4/12",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0644",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0714"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0604"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25566,8 +26887,7 @@
    "number": "4/13",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0654",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0724"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0609"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25580,8 +26900,7 @@
    "number": "4/14",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0704",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0734"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0614"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25594,8 +26913,7 @@
    "number": "4/15",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0714",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0744"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0624"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25608,8 +26926,7 @@
    "number": "4/16",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0724",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0754"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0624"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25622,8 +26939,7 @@
    "number": "4/17",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0734",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0804"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0634"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25636,8 +26952,7 @@
    "number": "4/18",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0744",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0814"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0634"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25650,8 +26965,7 @@
    "number": "4/19",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0754",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0824"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0644"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25664,8 +26978,7 @@
    "number": "4/20",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0804",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0834"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0644"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25678,8 +26991,7 @@
    "number": "4/21",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0814",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0844"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0654"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25692,8 +27004,7 @@
    "number": "4/22",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0824",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0854"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0654"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25706,8 +27017,7 @@
    "number": "4/23",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0834",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0904"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0704"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25720,8 +27030,7 @@
    "number": "4/24",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0844",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0914"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0704"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25734,8 +27043,7 @@
    "number": "4/25",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0854",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0924"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0714"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25748,8 +27056,7 @@
    "number": "4/26",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0904",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0934"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0714"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25762,8 +27069,7 @@
    "number": "4/27",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0914",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0944"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0724"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25776,8 +27082,7 @@
    "number": "4/28",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0924",
-    "tr-4-hauptbahnhof-bonnaskenplatz-0954"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0724"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25790,8 +27095,7 @@
    "number": "4/29",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0934",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1004"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0734"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25804,8 +27108,7 @@
    "number": "4/30",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0944",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1014"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0734"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25818,8 +27121,7 @@
    "number": "4/31",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-0954",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1024"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0744"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25832,8 +27134,7 @@
    "number": "4/32",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1004",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1034"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0744"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25846,8 +27147,7 @@
    "number": "4/33",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1014",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1044"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0754"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25860,8 +27160,7 @@
    "number": "4/34",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1024",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1054"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0754"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25874,8 +27173,7 @@
    "number": "4/35",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1034",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1104"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0804"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25888,8 +27186,7 @@
    "number": "4/36",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1044",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1114"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0804"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25902,8 +27199,7 @@
    "number": "4/37",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1054",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1124"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0814"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25916,8 +27212,7 @@
    "number": "4/38",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1104",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1134"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0814"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25930,8 +27225,7 @@
    "number": "4/39",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1114",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1144"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0824"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25944,8 +27238,7 @@
    "number": "4/40",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1124",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1154"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0824"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25958,8 +27251,7 @@
    "number": "4/41",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1134",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1204"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0834"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25972,8 +27264,7 @@
    "number": "4/42",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1144",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1214"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0834"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -25986,8 +27277,7 @@
    "number": "4/43",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1154",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1224"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0844"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26000,8 +27290,7 @@
    "number": "4/44",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1204",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1234"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0844"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26014,8 +27303,7 @@
    "number": "4/45",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1214",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1244"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0854"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26028,8 +27316,7 @@
    "number": "4/46",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1224",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1254"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0854"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26042,8 +27329,7 @@
    "number": "4/47",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1234",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1304"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0904"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26056,8 +27342,7 @@
    "number": "4/48",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1244",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1314"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0904"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26070,8 +27355,7 @@
    "number": "4/49",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1254",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1324"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0914"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26084,8 +27368,7 @@
    "number": "4/50",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1304",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1334"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0914"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26098,8 +27381,7 @@
    "number": "4/51",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1314",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1344"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0924"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26112,8 +27394,7 @@
    "number": "4/52",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1324",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1354"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0924"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26126,8 +27407,7 @@
    "number": "4/53",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1334",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1404"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0934"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26140,8 +27420,7 @@
    "number": "4/54",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1344",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1414"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0934"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26154,8 +27433,7 @@
    "number": "4/55",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1354",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1424"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0944"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26168,8 +27446,7 @@
    "number": "4/56",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1404",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1434"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0944"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26182,8 +27459,7 @@
    "number": "4/57",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1414",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1444"
+    "tr-4-bonnaskenplatz-hauptbahnhof-0954"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26196,8 +27472,7 @@
    "number": "4/58",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1424",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1454"
+    "tr-4-hauptbahnhof-bonnaskenplatz-0954"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26210,8 +27485,7 @@
    "number": "4/59",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1434",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1504"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1004"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26224,8 +27498,7 @@
    "number": "4/60",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1444",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1514"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1004"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26238,8 +27511,7 @@
    "number": "4/61",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1454",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1524"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1014"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26252,8 +27524,7 @@
    "number": "4/62",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1504",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1534"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1014"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26266,8 +27537,7 @@
    "number": "4/63",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1514",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1544"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1024"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26280,8 +27550,7 @@
    "number": "4/64",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1524",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1554"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1024"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26294,8 +27563,7 @@
    "number": "4/65",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1534",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1604"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1034"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26308,8 +27576,7 @@
    "number": "4/66",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1544",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1614"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1034"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26322,8 +27589,7 @@
    "number": "4/67",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1554",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1624"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1044"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26336,8 +27602,7 @@
    "number": "4/68",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1604",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1634"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1044"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26350,8 +27615,7 @@
    "number": "4/69",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1614",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1644"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1054"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26364,8 +27628,7 @@
    "number": "4/70",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1624",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1654"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1054"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26378,8 +27641,7 @@
    "number": "4/71",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1634",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1704"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1104"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26392,8 +27654,7 @@
    "number": "4/72",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1644",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1714"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1104"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26406,8 +27667,7 @@
    "number": "4/73",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1654",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1724"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1114"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26420,8 +27680,7 @@
    "number": "4/74",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1704",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1734"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1114"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26434,8 +27693,7 @@
    "number": "4/75",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1714",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1744"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1124"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26448,8 +27706,7 @@
    "number": "4/76",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1724",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1754"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1124"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26462,8 +27719,7 @@
    "number": "4/77",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1734",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1804"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1134"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26476,8 +27732,7 @@
    "number": "4/78",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1744",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1814"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1134"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26490,8 +27745,7 @@
    "number": "4/79",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1754",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1824"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1144"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26504,8 +27758,7 @@
    "number": "4/80",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1814",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1839"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1144"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26518,8 +27771,7 @@
    "number": "4/81",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1834",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1849"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1154"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26532,8 +27784,7 @@
    "number": "4/82",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1854",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1909"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1154"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26546,8 +27797,7 @@
    "number": "4/83",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1914",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1929"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1204"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26560,8 +27810,7 @@
    "number": "4/84",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1934",
-    "tr-4-hauptbahnhof-bonnaskenplatz-1949"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1204"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26574,8 +27823,7 @@
    "number": "4/85",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-1954",
-    "tr-4-hauptbahnhof-bonnaskenplatz-2009"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1214"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26588,8 +27836,7 @@
    "number": "4/86",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-2014",
-    "tr-4-hauptbahnhof-bonnaskenplatz-2029"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1214"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26602,8 +27849,7 @@
    "number": "4/87",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-2033",
-    "tr-4-hauptbahnhof-bonnaskenplatz-2049"
+    "tr-4-bonnaskenplatz-hauptbahnhof-1224"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26616,8 +27862,7 @@
    "number": "4/88",
    "service_id": "sv-mofr",
    "trip_ids": [
-    "tr-4-bonnaskenplatz-hauptbahnhof-2053",
-    "tr-4-hauptbahnhof-bonnaskenplatz-2108"
+    "tr-4-hauptbahnhof-bonnaskenplatz-1224"
    ],
    "vehicle_ids": [
     "vh-skoda-47t-cottbus"
@@ -26628,6 +27873,1137 @@
   {
    "id": "co-4-89",
    "number": "4/89",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1234"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-90",
+   "number": "4/90",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1234"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-91",
+   "number": "4/91",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1244"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-92",
+   "number": "4/92",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1244"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-93",
+   "number": "4/93",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1254"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-94",
+   "number": "4/94",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1254"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-95",
+   "number": "4/95",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1304"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-96",
+   "number": "4/96",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1304"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-97",
+   "number": "4/97",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1314"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-98",
+   "number": "4/98",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1314"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-99",
+   "number": "4/99",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1324"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-100",
+   "number": "4/100",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1324"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-101",
+   "number": "4/101",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1334"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-102",
+   "number": "4/102",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1334"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-103",
+   "number": "4/103",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1344"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-104",
+   "number": "4/104",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1344"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-105",
+   "number": "4/105",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1354"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-106",
+   "number": "4/106",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1354"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-107",
+   "number": "4/107",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1404"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-108",
+   "number": "4/108",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1404"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-109",
+   "number": "4/109",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1414"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-110",
+   "number": "4/110",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1414"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-111",
+   "number": "4/111",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1424"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-112",
+   "number": "4/112",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1424"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-113",
+   "number": "4/113",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1434"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-114",
+   "number": "4/114",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1434"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-115",
+   "number": "4/115",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1444"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-116",
+   "number": "4/116",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1444"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-117",
+   "number": "4/117",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1454"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-118",
+   "number": "4/118",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1454"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-119",
+   "number": "4/119",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1504"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-120",
+   "number": "4/120",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1504"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-121",
+   "number": "4/121",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1514"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-122",
+   "number": "4/122",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1514"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-123",
+   "number": "4/123",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1524"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-124",
+   "number": "4/124",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1524"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-125",
+   "number": "4/125",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1534"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-126",
+   "number": "4/126",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1534"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-127",
+   "number": "4/127",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1544"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-128",
+   "number": "4/128",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1544"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-129",
+   "number": "4/129",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1554"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-130",
+   "number": "4/130",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1554"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-131",
+   "number": "4/131",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1604"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-132",
+   "number": "4/132",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1604"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-133",
+   "number": "4/133",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1614"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-134",
+   "number": "4/134",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1614"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-135",
+   "number": "4/135",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1624"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-136",
+   "number": "4/136",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1624"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-137",
+   "number": "4/137",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1634"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-138",
+   "number": "4/138",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1634"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-139",
+   "number": "4/139",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1644"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-140",
+   "number": "4/140",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1644"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-141",
+   "number": "4/141",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1654"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-142",
+   "number": "4/142",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1654"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-143",
+   "number": "4/143",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1704"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-144",
+   "number": "4/144",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1704"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-145",
+   "number": "4/145",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1714"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-146",
+   "number": "4/146",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1714"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-147",
+   "number": "4/147",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1724"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-148",
+   "number": "4/148",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1724"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-149",
+   "number": "4/149",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1734"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-150",
+   "number": "4/150",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1734"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-151",
+   "number": "4/151",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1744"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-152",
+   "number": "4/152",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1744"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-153",
+   "number": "4/153",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1754"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-154",
+   "number": "4/154",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1754"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-155",
+   "number": "4/155",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1804"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-156",
+   "number": "4/156",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1814"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-157",
+   "number": "4/157",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1814"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-158",
+   "number": "4/158",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1824"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-159",
+   "number": "4/159",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1834"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-160",
+   "number": "4/160",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1839"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-161",
+   "number": "4/161",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1849"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-162",
+   "number": "4/162",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1854"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-163",
+   "number": "4/163",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1909"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-164",
+   "number": "4/164",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1914"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-165",
+   "number": "4/165",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1929"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-166",
+   "number": "4/166",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1934"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-167",
+   "number": "4/167",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-1949"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-168",
+   "number": "4/168",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-1954"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-169",
+   "number": "4/169",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-2009"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-170",
+   "number": "4/170",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-2014"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-171",
+   "number": "4/171",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-2029"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-172",
+   "number": "4/172",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-2033"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-173",
+   "number": "4/173",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-2049"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-174",
+   "number": "4/174",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-bonnaskenplatz-hauptbahnhof-2053"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-175",
+   "number": "4/175",
+   "service_id": "sv-mofr",
+   "trip_ids": [
+    "tr-4-hauptbahnhof-bonnaskenplatz-2108"
+   ],
+   "vehicle_ids": [
+    "vh-skoda-47t-cottbus"
+   ],
+   "claim": "assumed",
+   "meta": "mt-umlaeufe"
+  },
+  {
+   "id": "co-4-176",
+   "number": "4/176",
    "service_id": "sv-mofr",
    "trip_ids": [
     "tr-4-hauptbahnhof-bonnaskenplatz-2128"

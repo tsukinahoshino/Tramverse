@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.5.0",
+ "format_version": "1.7.0",
  "id": "vh-ktnf6-cottbus",
  "type_name": "Tatra KTNF6 (Platzhalter)",
  "manufacturer": "ČKD Tatra, umgebaut",
@@ -578,12 +578,6 @@
      "DrehgestellD4/Achse2"
     ]
    },
-   "pantograph_raised": [
-    "WagenA/StromabnehmerOben"
-   ],
-   "pantograph_lowered": [
-    "WagenA/StromabnehmerUnten"
-   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -600,6 +594,13 @@
    "indicators_right": [
     "WagenA/BlinkerRechts",
     "WagenC/BlinkerRechts"
+   ],
+   "pantographs": [
+    [
+     "WagenA/Unterarm",
+     "WagenA/Oberarm",
+     "WagenA/Wippe"
+    ]
    ]
   }
  },

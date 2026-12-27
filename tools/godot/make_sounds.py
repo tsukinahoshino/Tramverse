@@ -165,7 +165,19 @@ def rain():
     return out
 
 
-NEW = {"totmann": alarm, "martinshorn": siren, "aufprall": crash, "flachstelle": flat, "schuetz": click}
+def arc():
+    """Lichtbogen am vereisten Fahrdraht: Prasseln im Takt der Entladungen über hellem Zischen."""
+    seconds = 1.5
+    t = time(seconds)
+    bursts = np.zeros_like(t)
+    for start in rng.uniform(0, seconds, 95):
+        k = int(start * RATE)
+        ring = np.exp(-np.arange(int(0.012 * RATE)) / RATE * 420) * rng.uniform(0.3, 1.0)
+        bursts[np.arange(k, k + len(ring)) % len(t)] += ring
+    return 0.85 * bursts * noise(seconds, band(1400, 9000)) + 0.12 * noise(seconds, band(3000, 11000))
+
+
+NEW = {"totmann": alarm, "martinshorn": siren, "aufprall": crash, "flachstelle": flat, "schuetz": click, "lichtbogen": arc}
 SOUNDS = {
     "rollen_tief": roll_low, "rollen_hoch": roll_high, "motor": motor, "getriebe": gear, "quietschen": squeal,
     "schlag_1": lambda: knock(0), "schlag_2": lambda: knock(1), "schlag_3": lambda: knock(2), "glocke": bell, "tuer": door,

@@ -14,8 +14,13 @@ const Work := preload("res://systems/rendering/work_view.gd")
 const Hall := preload("res://systems/rendering/depot_hall.gd")
 const StopView := preload("res://systems/rendering/stop_view.gd")
 const Mirror := preload("res://systems/rendering/mirror.gd")
+const Arc := preload("res://systems/rendering/arc_flash.gd")
 
 const ARROW_COLOR := Color("e58fae")
+## Farben der Türleuchten nach TvVehicleState.DOOR_…, dunkel ohne Leuchte.
+const DOOR_COLORS := {TvVehicleState.DOOR_FREE: Color(0.16, 1.0, 0.36), TvVehicleState.DOOR_CLOSING: Color(1.0, 0.09, 0.06), TvVehicleState.DOOR_SHUT: Color(1.0, 0.09, 0.06)}
+## Höhe der Wippe am Fahrdraht über der Schiene, wie im Modellbau.
+const WIPER_M := 5.40
 
 
 class Tram:
@@ -28,6 +33,11 @@ class Tram:
 	## [Knoten, Ruhelage, Richtung, Weg, nach außen, Nummer der Tür]
 	var leaves: Array[Array] = []
 	var parts := {}
+	## Je Stromabnehmer: [Unterarm, Oberarm, Wippe, Fuß, Länge unten, Länge oben, Wippe abgesenkt, Wippe gehoben, Ruhe-Knie]
+	var arms: Array[Array] = []
+	var lift := -1.0
+	## Leuchten je Tür in der Reihenfolge des Profils.
+	var lamps: Array[Array] = []
 	var frames := PackedFloat64Array()
 	var sway := PackedFloat64Array()
 
@@ -51,6 +61,8 @@ var _work := Work.new()
 var _zero := Vector2.ZERO
 var _stop_view := StopView.new()
 var _mirror: Mirror
+var _arc: Arc
+var _door_looks := {}
 var _hall: Hall
 var _hall_place := &""
 var _headlight: SpotLight3D
@@ -81,6 +93,12 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D)
 	_windshield.setup(_cameras.camera)
 	_mirror = Mirror.new()
 	world.add_child(_mirror)
+	_arc = Arc.new()
+	world.add_child(_arc)
+	for state: int in DOOR_COLORS:
+		_door_looks[state] = _plain(DOOR_COLORS[state], 2.2)
+		_door_looks[state].shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_door_looks[state].cull_mode = BaseMaterial3D.CULL_DISABLED       # auch von innen zu sehen
 	_stops()
 	_switches()
 	_details.build(city, track, map, world, _surfaces)
@@ -230,6 +248,7 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	_mirror.follow(own.bodies[0] if own else null, own.profile if own else {}, player, _quality >= 1 and _cameras.view == &"cab")
 	_mirror.light(_atmosphere.environment(), _atmosphere.night)
 	_lights(player)
+	_power_loss(own, player)
 	_stop_view.update(current, _cameras.camera.global_position, _atmosphere.night, _quality)
 	_atmosphere.follow(_cameras.camera, _cameras.view)
 	_windshield.update(current.weather, player != null and player.wiper, _cameras.view, _desk_line())
@@ -259,6 +278,18 @@ static func _bounds(node: Node, to := Transform3D.IDENTITY) -> AABB:
 		if found.size != Vector3.ZERO:
 			box = found if box.size == Vector3.ZERO else box.merge(found)
 	return box
+
+
+## Eis unterbricht den Strom: Lichtbogen an der Wippe, im Wagen nur Notlicht.
+func _power_loss(own: Tram, player: TvVehicleState) -> void:
+	var out := own != null and player.wire_frozen and not player.wire_contact and player.pantograph_lift >= 1.0
+	var inside := _cameras.view == &"cab" or _cameras.view == &"passenger"
+	_surfaces.set_power(0.35 if out and inside else 1.0)
+	if out and not own.arms.is_empty():
+		var head: Node3D = own.arms[0][2]
+		_arc.burn(true, head.global_position + Vector3(0, 0.07, 0), head.global_basis.x, _atmosphere.night)
+	else:
+		_arc.burn(false)
 
 
 ## Scheinwerfer des eigenen Wagens als echtes Licht und nachts ein schwaches Licht im Fahrerstand.
@@ -305,9 +336,40 @@ func _tram(vehicle_id: StringName) -> Tram:
 			var node: Node3D = tram.scene.get_node(leaves[i])
 			var way := -1.0 if i == 0 and leaves.size() > 1 else 1.0
 			tram.leaves.append([node, node.position, way, door.width_m.value / leaves.size() * 0.96, 1.0 if door.side == "right" else -1.0, number])
+		var lamps: Array = parts.get("door_lights", {}).get(door.id, [])
+		tram.lamps.append(lamps.map(func(path: String) -> Node: return tram.scene.get_node(path)))
 	for name: String in ["pantograph_raised", "pantograph_lowered", "headlights", "taillights", "brakelights", "indicators_left", "indicators_right"]:
 		tram.parts[name] = parts.get(name, []).map(func(path: String) -> Node: return tram.scene.get_node(path))
+	for paths: Array in parts.get("pantographs", []):
+		var nodes := paths.map(func(path: String) -> Node: return tram.scene.get_node(path))
+		var foot: Vector3 = nodes[0].position
+		var knee: Vector3 = nodes[1].position
+		var low: Vector3 = nodes[2].position
+		tram.arms.append([nodes[0], nodes[1], nodes[2], foot, knee.distance_to(foot), low.distance_to(knee), low, Vector3(0, WIPER_M, foot.z + 0.20), knee])
 	return tram
+
+
+## Stellt die Stromabnehmer: Die Wippe fährt zwischen Ruhelage und Draht, das Knie folgt aus den Längen beider Arme.
+static func _raise(tram: Tram, lift: float) -> void:
+	if lift == tram.lift:
+		return
+	tram.lift = lift
+	var share := smoothstep(0.0, 1.0, lift)
+	for arm in tram.arms:
+		var foot: Vector3 = arm[3]
+		var head: Vector3 = (arm[6] as Vector3).lerp(arm[7], share)
+		var chord := head - foot
+		var along: float = (arm[4] * arm[4] - arm[5] * arm[5] + chord.length_squared()) / (2.0 * chord.length())
+		var way := chord.normalized()
+		var knee := foot + way * along + Vector3(0, -way.z, way.y) * sqrt(maxf(arm[4] * arm[4] - along * along, 0.0))
+		arm[0].rotation.x = _angle(knee - foot) - _angle(arm[8] - foot)
+		arm[1].position = knee
+		arm[1].rotation.x = _angle(head - knee) - _angle((arm[6] as Vector3) - (arm[8] as Vector3))
+		arm[2].position = head
+
+
+static func _angle(way: Vector3) -> float:
+	return atan2(way.z, way.y)
 
 
 func _pose(tram: Tram, before: TvVehicleState, now: TvVehicleState, alpha: float) -> void:
@@ -326,11 +388,19 @@ func _pose(tram: Tram, before: TvVehicleState, now: TvVehicleState, alpha: float
 			wheel.rotation.x = -fmod(travelled / tram.wheel_radius[i], TAU)
 	for leaf in tram.leaves:
 		var door: int = leaf[5]
-		var opening := lerpf(before.doors[door], now.doors[door], alpha) if door < now.doors.size() and door < before.doors.size() else 0.0
+		var opening := smoothstep(0.0, 1.0, lerpf(before.doors[door], now.doors[door], alpha)) if door < now.doors.size() and door < before.doors.size() else 0.0
 		var out: float = minf(opening * 4.0, 1.0) * 0.075
 		leaf[0].position = leaf[1] + Vector3(leaf[4] * out, 0, leaf[2] * leaf[3] * maxf(0.0, (opening - 0.12) / 0.88))
+	_raise(tram, lerpf(before.pantograph_lift, now.pantograph_lift, alpha))
+	var flash := fmod(Time.get_ticks_msec() / 1000.0, 0.5) < 0.25
+	for i in mini(tram.lamps.size(), now.door_lights.size()):
+		var shown := now.door_lights[i] if now.door_lights[i] != TvVehicleState.DOOR_CLOSING or flash else TvVehicleState.DOOR_DARK
+		for lamp: MeshInstance3D in tram.lamps[i]:
+			lamp.visible = shown != TvVehicleState.DOOR_DARK
+			if lamp.visible:
+				lamp.material_override = _door_looks[shown]
 	var blink := fmod(Time.get_ticks_msec() / 1000.0, 0.8) < 0.4
-	for pair: Array in [["pantograph_raised", now.pantograph], ["pantograph_lowered", not now.pantograph], ["headlights", now.headlight], ["taillights", now.headlight],
+	for pair: Array in [["pantograph_raised", now.pantograph_lift > 0.5], ["pantograph_lowered", now.pantograph_lift <= 0.5], ["headlights", now.headlight], ["taillights", now.headlight],
 			["brakelights", now.brake_n > 4000.0 or now.stop_brake], ["indicators_left", now.indicator_left and blink], ["indicators_right", now.indicator_right and blink]]:
 		for node: Node3D in tram.parts[pair[0]]:
 			node.visible = pair[1]

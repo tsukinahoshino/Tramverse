@@ -2,6 +2,7 @@
 global uniform float tv_wetness;
 global uniform float tv_snow;
 global uniform float tv_night;
+global uniform float tv_frost;
 
 float tv_hash(vec2 p) {
 	vec3 q = fract(vec3(p.xyx) * 0.1031);
@@ -53,6 +54,12 @@ void tv_weather(inout vec3 albedo, inout float rough, inout float spec, inout ve
 				spec = mix(spec, 0.9, puddle);
 			}
 		}
+	}
+	// Raureif: überall ein Hauch, oben und in Vertiefungen mehr.
+	if (tv_frost > 0.001) {
+		float rime = tv_frost * clamp(0.10 + 0.42 * smoothstep(0.2, 0.95, n.y) * (0.45 + 0.75 * tv_noise(world.xz * 2.1)) + cavity * 0.15, 0.0, 0.7);
+		albedo = mix(albedo, vec3(0.74, 0.79, 0.86), rime);
+		rough = mix(rough, 0.5, rime);
 	}
 	float snow = tv_snow * smoothstep(0.55, 0.85, n.y);
 	if (snow > 0.001) {

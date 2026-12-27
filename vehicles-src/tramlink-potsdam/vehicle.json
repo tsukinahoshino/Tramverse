@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.5.0",
+ "format_version": "1.7.0",
  "id": "vh-tramlink-potsdam",
  "type_name": "Stadler Tramlink Potsdam (Platzhalter)",
  "manufacturer": "Stadler Rail",
@@ -713,12 +713,6 @@
      "DrehgestellD4/Achse2"
     ]
    },
-   "pantograph_raised": [
-    "WagenC/StromabnehmerOben"
-   ],
-   "pantograph_lowered": [
-    "WagenC/StromabnehmerUnten"
-   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -735,7 +729,46 @@
    "indicators_right": [
     "WagenA/BlinkerRechts",
     "WagenG/BlinkerRechts"
-   ]
+   ],
+   "pantographs": [
+    [
+     "WagenC/Unterarm",
+     "WagenC/Oberarm",
+     "WagenC/Wippe"
+    ]
+   ],
+   "door_lights": {
+    "t1": [
+     "WagenA/TuerT1A/Leuchte"
+    ],
+    "t2": [
+     "WagenB/TuerT2A/Leuchte",
+     "WagenB/TuerT2B/Leuchte"
+    ],
+    "t3": [
+     "WagenB/TuerT3A/Leuchte",
+     "WagenB/TuerT3B/Leuchte"
+    ],
+    "t4": [
+     "WagenD/TuerT4A/Leuchte",
+     "WagenD/TuerT4B/Leuchte"
+    ],
+    "t5": [
+     "WagenD/TuerT5A/Leuchte",
+     "WagenD/TuerT5B/Leuchte"
+    ],
+    "t6": [
+     "WagenF/TuerT6A/Leuchte",
+     "WagenF/TuerT6B/Leuchte"
+    ],
+    "t7": [
+     "WagenF/TuerT7A/Leuchte",
+     "WagenF/TuerT7B/Leuchte"
+    ],
+    "t8": [
+     "WagenG/TuerT8A/Leuchte"
+    ]
+   }
   }
  },
  "meta": "mt-tlp-datenblatt"

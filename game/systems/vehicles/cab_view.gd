@@ -16,10 +16,10 @@ const LOOK := {
 	&"doors-close": ["doors-close", "Türen zu", "f0b64a"], &"emergency-brake": ["emergency", "Gefahr", "e5484f"], &"parking-brake": ["parking", "", "e5484f"],
 	&"pantograph": ["pantograph", "", "7fb5e6"], &"headlight": ["light", "", "7fb5e6"], &"indicator-left": ["left", "", "5fcf8a"], &"indicator-right": ["right", "", "5fcf8a"],
 	&"hazard": ["hazard", "", "e5484f"], &"wiper": ["wiper", "", "7fb5e6"], &"deadman": ["deadman", "Totmann", "5fcf8a"], &"battery": ["battery", "", "f0b64a"], &"cab-key": ["key", "", "f0b64a"],
-	&"door-front": ["door-front", "", "5fcf8a"], &"interior-light": ["lamp", "", "7fb5e6"]}
+	&"door-front": ["door-front", "", "5fcf8a"], &"interior-light": ["lamp", "", "7fb5e6"], &"deicing": ["frost", "", "8fd3f0"]}
 ## Bedienelemente des Schichtdiensts. Fehlen sie im Fahrerstandsprofil, zum Beispiel in Paketen nach Vertrag 1.4.0, ergänzt sie der Fahrerstand
 ## ohne Modell am Pult.
-const SHIFT := {&"deadman": ["hold_button", "Q"], &"battery": ["toggle", "B"], &"cab-key": ["toggle", "J"], &"door-front": ["button", "V"], &"interior-light": ["toggle", "O"]}
+const SHIFT := {&"deadman": ["hold_button", "Q"], &"battery": ["toggle", "B"], &"cab-key": ["toggle", "J"], &"door-front": ["button", "V"], &"interior-light": ["toggle", "O"], &"deicing": ["toggle", "N"]}
 const LEVER_KEYS_PER_S := 0.9
 
 class Item:
@@ -52,6 +52,7 @@ var _mirror := TextureRect.new()
 ## Fahrpedal und Bremspedal statt eines Hebels.
 var _pedals := false
 var _powered := true
+var _frozen := false
 
 
 func build(profile: Dictionary, vehicle: Dictionary, asset_root: String) -> void:
@@ -143,18 +144,22 @@ func shut_down() -> void:
 	command_changed.emit(_command)
 
 
-## Totmann, Batterie, Schlüssel und Einzeltüren gibt es nur, wenn die Regeln sie verlangen. Sonst bleibt das Pult übersichtlich.
+## Totmann, Batterie, Schlüssel und Einzeltüren gibt es nur, wenn die Regeln sie verlangen, die Enteisung nur bei Frost. Sonst bleibt das Pult übersichtlich.
 func set_rules(rules: TvOperationRules) -> void:
 	_rules = rules
-	var full := rules.deadman != &"off" or rules.single_doors
+	var full := rules.deadman != &"off"
 	for item in _items:
 		if item.widget == null:
 			continue
 		if item.function == &"deadman":
 			item.widget.visible = rules.deadman != &"off"
+		elif item.function == &"deicing":
+			item.widget.visible = _frozen
+		elif item.function == &"door-front":
+			item.widget.visible = full or rules.single_doors
 		elif SHIFT.has(item.function):
 			item.widget.visible = full
-	_strip.visible = full
+	_strip.visible = full or rules.single_doors
 	if rules.deadman == &"off":
 		_command.deadman = true
 	_arrange()
@@ -278,10 +283,11 @@ func _arrange() -> void:
 			_:
 				strip.append(item.widget)
 	var right := 116.0 + (122.0 if _pedals else 0.0)
-	put.call(_gauge, -right - 12.0 - 216.0, 0.0, 216.0, 276.0 + (28.0 if _strip.visible else 0.0))
+	var more := 28.0 if _rules.deadman != &"off" else 0.0
+	put.call(_gauge, -right - 12.0 - 216.0, 0.0, 216.0, 276.0 + more)
 	put.call(_strip, 138.0, 202.0, 218.0, 56.0)
 	# Der Spiegel nimmt den Platz über dem Tacho, soweit einer ist.
-	var high := 276.0 + (28.0 if _strip.visible else 0.0) + 12.0
+	var high := 276.0 + more + 12.0
 	put.call(_mirror, -right - 12.0 - 216.0, high, 216.0, clampf(area.size.y / u - high - 150.0, 90.0, 190.0))
 	var from := area.position.x + 372.0 * u
 	var room := area.size.x - (372.0 + right + 12.0 + 216.0 + 14.0) * u
@@ -314,6 +320,9 @@ func show_mirror(picture: Texture2D) -> void:
 
 func show_state(state: TvVehicleState) -> void:
 	var kmh := state.speed_mps * 3.6
+	if state.wire_frozen != _frozen:
+		_frozen = state.wire_frozen
+		set_rules(_rules)
 	_gauge.speed_kmh = absf(kmh)
 	_gauge.effort = clampf((absf(state.traction_n) - state.brake_n) / _peak_n, -1.0, 1.0)
 	_gauge.lamps = [
@@ -325,6 +334,7 @@ func show_state(state: TvVehicleState) -> void:
 			if fault.part >= 0 and (fault.bypassed and TvFault.CATALOG[fault.id].place == &"doors" or fault.id == &"door-jam" and fault.part < state.doors.size() and state.doors[fault.part] > 0.0):
 				broken[fault.part] = true
 		_strip.show_doors(state.doors, state.doors_released, not state.doors_open, broken)
+	if _rules.deadman != &"off":
 		_gauge.lamps.append_array([["TOTM.", Gauge.RED, state.deadman_warning or state.deadman_braking], ["BATT.", Gauge.RED if state.battery_v < 21.0 else Gauge.GREEN, state.battery_v > 0.0],
 			["STÖR.", Gauge.AMBER, state.damage > 0.5 or state.faults.any(func(f: TvFault) -> bool: return not f.bypassed and (f.id == &"converter-out" or f.id == &"motor-out"))], ["BEREIT", Gauge.GREEN, state.ready]])
 	_gauge.queue_redraw()
@@ -358,6 +368,8 @@ func show_state(state: TvVehicleState) -> void:
 				item.widget.show_feedback(_command.cab_key and state.battery_v > 0.0)
 			&"interior-light":
 				item.widget.show_feedback(state.interior_light)
+			&"deicing":       # blinkt, bis das Schleifstück warm ist
+				item.widget.show_feedback(state.deicing, state.deicing_warmth < 1.0)
 			&"wiper":
 				item.widget.show_feedback(item.value > 0.5)
 			&"indicator-left":

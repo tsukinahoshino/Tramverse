@@ -18,7 +18,7 @@ Front nach +z, y nach oben, Ursprung in Fahrzeugmitte auf Schienenoberkante, kei
 | `Bogie_01` … mit `Wheel_01` … | Fahrwerk und Einzelräder. Räder derselben Achse werden ein Radsatz |
 | `Bellows_01` … | Faltenbalg mit Ursprung im Gelenk. Er wird geteilt, jede Hälfte folgt ihrem Wagenkasten |
 | `Door_01` … | ein Türblatt je Knoten, als Kind des Wagenkastens. Die Zuordnung folgt aus Lage und Seite |
-| `Pantograph_Base`, `_LowerArm`, `_UpperArm`, `_Head` | Ursprünge in den Gelenken. Mehrere Stromabnehmer auf einem Kasten bekommen je einen Knoten im Profil, von vorn nach hinten. Die gehobene und die abgesenkte Stellung werden daraus gerechnet |
+| `Pantograph_Base`, `_LowerArm`, `_UpperArm`, `_Head` | Ursprünge in den Gelenken. Daraus entstehen je Stromabnehmer drei bewegliche Knoten (`part_nodes.pantographs`: Unterarm, Oberarm, Wippe, von vorn nach hinten), die App rechnet jede Stellung zwischen Dach und Draht. Nennt ein Profil stattdessen `pantograph_raised` und `pantograph_lowered`, entstehen zwei feste Stellungen |
 | `Light_Front`, `Light_Rear`, `Light_Brake`, `Light_Blinker_L`, `Light_Blinker_R` | Leuchten, vom Spiel geschaltet |
 | `Cockpit_Interior` | nur Boden, Sitz und Rückwand. Das Pult kommt aus `cab.scn` |
 | `Coupler_01` … | Kupplung, fest am Wagenkasten |
@@ -37,6 +37,8 @@ python tools/tv.py build packages-src/brandenburg-havel-current --key ~/.tramver
 Der zweite Kopierschritt ersetzt den Import, solange sich nur das Modell ändert. Beim Import geschieht er von selbst.
 
 Für die Tramlink gilt dasselbe mit `Potsdam_Stadler_Tramlink.glb`, `vehicles-src/tramlink-potsdam` und `packages-src/potsdam-current/geometry/vehicles/vh-tramlink-potsdam`.
+
+Nennt das Profil `part_nodes.door_lights`, setzt der Paketbau eine Lichtleiste mit schwarzer Fassung auf die Schließkante jedes Türblatts. Sie steht nicht in der GLB-Datei.
 
 Den Innenraum des Fahrerstands baut `tools/godot/build_assets.gd` beim Paketbau: Es misst die Innenkontur des Wagenmodells und schließt Boden, Seitenwände und Rückwand daran an, damit neben dem Pult kein Gleis durchscheint.
 

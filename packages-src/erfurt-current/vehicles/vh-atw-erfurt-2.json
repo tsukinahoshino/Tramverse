@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.4.0",
+ "format_version": "1.7.0",
  "id": "vh-atw-erfurt-2",
  "type_name": "T2D Tw 2 (Platzhalter)",
  "manufacturer": "ČKD Tatra",
@@ -368,12 +368,6 @@
      "DrehgestellD1/Achse2"
     ]
    },
-   "pantograph_raised": [
-    "WagenA/StromabnehmerOben"
-   ],
-   "pantograph_lowered": [
-    "WagenA/StromabnehmerUnten"
-   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -388,6 +382,13 @@
    ],
    "indicators_right": [
     "WagenA/BlinkerRechts"
+   ],
+   "pantographs": [
+    [
+     "WagenA/Unterarm",
+     "WagenA/Oberarm",
+     "WagenA/Wippe"
+    ]
    ]
   }
  },

@@ -37,6 +37,8 @@ var door_opening := 0.0
 var doors: PackedFloat64Array
 ## Der Warnton vor dem Schließen läuft, oder eine Tür geht zu.
 var doors_closing := false
+## Ab 1.7.0: Leuchte je Tür, Werte DOOR_…, Reihenfolge wie doors.
+var door_lights: PackedByteArray
 ## Batteriespannung in V, 0 ausgeschaltet. ready: Batterie, Fahrerstand und Umrichter sind an, der Wagen kann fahren.
 var battery_v := 24.0
 var ready := true
@@ -70,6 +72,14 @@ var headlight := false
 var interior_light := true
 var wiper := false
 var pantograph := true
+## Ab 1.7.0. pantograph_lift: 0 abgesenkt bis 1 am Fahrdraht. wire_contact: Strom fließt. wire_frozen: Es ist Frost. wire_ice: Eis am Fahrdraht über dem Wagen, 0 bis 1.
+## deicing: Die Enteisung ist an. deicing_warmth: 0 kalt bis 1 warm.
+var pantograph_lift := 1.0
+var wire_contact := true
+var wire_frozen := false
+var wire_ice := 0.0
+var deicing := false
+var deicing_warmth := 0.0
 ## Gefahrener Weg seit dem Einsetzen, Rückwärtsfahrt zählt zurück. Daraus dreht die Darstellung die Räder.
 var travelled_m := 0.0
 var mass_kg := 0.0
@@ -78,6 +88,11 @@ var tier := 0
 
 const FRAME_STRIDE := 7
 const SWAY_STRIDE := 5
+## Dunkel: keine Freigabe. Freigegeben oder offen. Schließt. Geschlossen, nachdem sie offen war.
+const DOOR_DARK := 0
+const DOOR_FREE := 1
+const DOOR_CLOSING := 2
+const DOOR_SHUT := 3
 
 
 ## Unabhängige Kopie für einen Snapshot.

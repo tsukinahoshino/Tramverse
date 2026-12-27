@@ -35,6 +35,17 @@ const DEADMAN_ANSWER_S := 3.0
 ## Umrichter braucht nach dem Heben des Stromabnehmers so lange. Annahme.
 const CONVERTER_S := 3.0
 const BATTERY_V := 24.0
+## Heben und Senken des Stromabnehmers. Annahme.
+const LIFT_S := 3.5
+## Fährt der Wagen schneller als das, gehen die roten Türleuchten aus. Annahme.
+const DOOR_LIGHTS_KMH := 5.0
+## Eis am Fahrdraht: ab dieser Dicke reißt der Kontakt ab, höchstens so lange, danach fließt mindestens so lange wieder Strom. Die Enteisung
+## braucht so lange zum Aufwärmen und lässt so viel Eis übrig. Alles Spielregel.
+const ICE_FROM := 0.30
+const ICE_GAP_S := 2.4
+const ICE_HOLD_S := 2.5
+const DEICING_S := 8.0
+const DEICING_REST := 0.12
 
 var mass_kg: float
 var speed := 0.0
@@ -70,6 +81,12 @@ var door_opening: float:
 var powered := true
 var ready := true
 var battery_v := BATTERY_V
+## Stromabnehmer: 0 unten bis 1 am Draht. Eis über dem Wagen setzt rail_vehicles.gd vor jedem Schritt.
+var lift := -1.0
+var wire_ice := 0.0
+var warmth := 0.0
+var contact: bool:
+	get: return _contact
 var deadman_warning := false
 var deadman_braking := false
 
@@ -104,6 +121,8 @@ var _deadman_seen := false
 var _deadman_primed := false
 var _lever := 0.0
 var _contact := true
+var _ice_gap_s := 0.0
+var _ice_hold_s := 0.0
 
 
 func _init(profile: Dictionary, nominal_voltage_v: float) -> void:
@@ -207,6 +226,8 @@ func step(command: TvDriveCommand, grade: PackedFloat64Array, curvature: PackedF
 	var standing := absf(speed) < STANDSTILL_MPS
 	_supply(command, delta)
 	doors.step(command.doors_release and command.cab_key, command.doors_close, command.door_front, powered, standing, kmh <= _limits["door_release_max_kmh"], delta)
+	if kmh > DOOR_LIGHTS_KMH:
+		doors.used.fill(0)
 	if standing:
 		reverser = command.reverser
 	var weight := mass_kg * GRAVITY
@@ -340,15 +361,32 @@ func _wheels(command: TvDriveCommand, kmh: float, weight: float, inertia: float,
 
 ## Batterie, Fahrdraht und Umrichter.
 func _supply(command: TvDriveCommand, delta: float) -> void:
-	_contact = command.pantograph and faults.contact(travelled, speed)
+	# Beim Einsetzen steht der Stromabnehmer schon so, wie der Schalter es verlangt.
+	lift = float(command.pantograph) if lift < 0.0 else move_toward(lift, float(command.pantograph), delta / LIFT_S)
+	warmth = move_toward(warmth, float(command.deicing and powered and lift >= 1.0), delta / DEICING_S)
+	_contact = lift >= 1.0 and faults.contact(travelled, speed) and _through_ice(delta)
 	var weak := faults.has(&"battery-weak")
-	_converter = minf(_converter + delta, CONVERTER_S) if command.pantograph and command.battery and _drained < Faults.WEAK_BATTERY_S else 0.0
+	_converter = minf(_converter + delta, CONVERTER_S) if lift >= 1.0 and command.battery and _drained < Faults.WEAK_BATTERY_S else 0.0
 	var charging := _converter >= CONVERTER_S
 	if weak and command.battery and not charging:
 		_drained = minf(_drained + delta, Faults.WEAK_BATTERY_S)
 	powered = command.battery and (charging or _drained < Faults.WEAK_BATTERY_S)
 	ready = powered and command.cab_key and charging and not faults.has(&"converter-out")
 	battery_v = 0.0 if not powered else BATTERY_V + 3.0 if charging and not weak else BATTERY_V if not weak else lerpf(Faults.WEAK_BATTERY_V, 16.0, _drained / Faults.WEAK_BATTERY_S)
+
+
+## Kommt der Strom durch das Eis? Der Lichtbogen taut jede Stelle nach kurzer Zeit frei, deshalb bleibt niemand liegen.
+func _through_ice(delta: float) -> bool:
+	if _ice_gap_s > 0.0:
+		_ice_gap_s -= delta
+		_ice_hold_s = ICE_HOLD_S
+		return false
+	_ice_hold_s = maxf(0.0, _ice_hold_s - delta)
+	var thick := wire_ice * lerpf(1.0, DEICING_REST, warmth)
+	if thick <= ICE_FROM or _ice_hold_s > 0.0:
+		return true
+	_ice_gap_s = lerpf(0.3, ICE_GAP_S, (thick - ICE_FROM) / (1.0 - ICE_FROM))
+	return false
 
 
 ## Sicherheitsfahrschaltung. true löst die Zwangsbremsung aus, sie hält bis zum Stand an.
@@ -399,7 +437,7 @@ func save() -> Dictionary:
 	return {"speed": speed, "travelled": travelled, "load": load_share, "reverser": reverser, "stop_brake": stop_brake, "emergency": emergency,
 		"doors": doors.save(), "converter": _converter, "drained": _drained, "deadman_s": _deadman_s, "deadman": deadman_braking, "rules": rules.save(),
 		"faults": faults.list.map(func(f: TvFault) -> Dictionary: return f.save()), "traction": _asked_traction, "brake": _asked_brake,
-		"brake_e": Array(_brake_e), "brake_f": Array(_brake_f), "parking": parking, "magnetic": magnetic, "guard": Array(_guard), "derailed": derailed}
+		"brake_e": Array(_brake_e), "brake_f": Array(_brake_f), "parking": parking, "magnetic": magnetic, "lift": lift, "warmth": warmth, "ice": [_ice_gap_s, _ice_hold_s], "guard": Array(_guard), "derailed": derailed}
 
 
 func restore(state: Dictionary) -> void:
@@ -418,6 +456,10 @@ func restore(state: Dictionary) -> void:
 		doors.restore(state.doors)
 	_converter = state.get("converter", CONVERTER_S)
 	_drained = state.get("drained", 0.0)
+	lift = state.get("lift", -1.0)
+	warmth = state.get("warmth", 0.0)
+	_ice_gap_s = state.get("ice", [0.0, 0.0])[0]
+	_ice_hold_s = state.get("ice", [0.0, 0.0])[1]
 	_deadman_s = state.get("deadman_s", 0.0)
 	deadman_braking = state.get("deadman", false)
 	_asked_traction = state.traction

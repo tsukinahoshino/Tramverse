@@ -20,6 +20,8 @@ var opening := PackedFloat64Array()
 var locked_out := PackedByteArray()
 var jammed := PackedByteArray()
 var blind := PackedByteArray()
+## War seit der letzten Freigabe offen. Diese Türen leuchten nach dem Schließen rot, bis der Wagen anfährt.
+var used := PackedByteArray()
 ## Vordere Tür, -1 ohne Türen.
 var front := -1
 
@@ -38,7 +40,7 @@ var _seen := [false, false, false]
 func _init(doors: Array) -> void:
 	for list: PackedFloat64Array in [opening, _stay, _warn]:
 		list.resize(doors.size())
-	for list: PackedByteArray in [locked_out, jammed, blind, _open, _tries]:
+	for list: PackedByteArray in [locked_out, jammed, blind, used, _open, _tries]:
 		list.resize(doors.size())
 	for i in doors.size():
 		if doors[i].side == "right" and (front < 0 or doors[i].offset_m.value < doors[front].offset_m.value):
@@ -55,6 +57,19 @@ func widest() -> float:
 ## Türschleife geschlossen: Alle Türen sind zu und keine ist freigegeben.
 func locked() -> bool:
 	return not released and widest() <= 0.0
+
+
+## Leuchte je Tür, Werte TvVehicleState.DOOR_…
+func lights(power: bool) -> PackedByteArray:
+	var out := PackedByteArray()
+	out.resize(opening.size())
+	if not power:
+		return out
+	for i in opening.size():
+		var closing := opening[i] > 0.0 and (_warn[i] > 0.0 or _open[i] == 0 or _closing)
+		if locked_out[i] == 0:
+			out[i] = TvVehicleState.DOOR_CLOSING if closing else TvVehicleState.DOOR_FREE if opening[i] > 0.0 or released and not _closing else TvVehicleState.DOOR_SHUT if used[i] == 1 else TvVehicleState.DOOR_DARK
+	return out
 
 
 ## Läuft gerade der Warnton oder eine Tür zu?
@@ -86,6 +101,8 @@ func step(release: bool, close: bool, front_button: bool, power: bool, standing:
 	if not power:
 		return
 	if edges[0] and may_release:
+		if not released:
+			used.fill(0)
 		released = true
 		_closing = false
 	if edges[2] and standing and front >= 0 and not released:
@@ -159,6 +176,7 @@ func _move(i: int, up: bool, delta: float) -> void:
 	if up:
 		if locked_out[i] == 0:
 			opening[i] = minf(1.0, opening[i] + delta / MOVE_S)
+			used[i] = 1
 		return
 	var floor_at := JAM_AT if jammed[i] == 1 and locked_out[i] == 0 else 0.0
 	if blind[i] == 1 and locked_out[i] == 0 and _tries[i] < SENSOR_TRIES and opening[i] < 0.5:
@@ -181,14 +199,14 @@ func lock_out(i: int, on: bool) -> void:
 
 
 func save() -> Dictionary:
-	return {"released": released, "opening": Array(opening), "open": Array(_open), "stay": Array(_stay), "warn": Array(_warn), "tries": Array(_tries),
+	return {"released": released, "opening": Array(opening), "open": Array(_open), "stay": Array(_stay), "warn": Array(_warn), "tries": Array(_tries), "used": Array(used),
 		"by_hand": _by_hand, "closing": _closing, "timer": _timer}
 
 
 func restore(state: Dictionary) -> void:
 	released = state.released
-	for pair: Array in [[opening, "opening"], [_stay, "stay"], [_warn, "warn"], [_open, "open"], [_tries, "tries"]]:
-		var from: Array = state[pair[1]]
+	for pair: Array in [[opening, "opening"], [_stay, "stay"], [_warn, "warn"], [_open, "open"], [_tries, "tries"], [used, "used"]]:
+		var from: Array = state.get(pair[1], [])
 		for i in mini(from.size(), pair[0].size()):
 			pair[0][i] = from[i]
 	_by_hand = state.by_hand

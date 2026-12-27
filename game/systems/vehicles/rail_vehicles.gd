@@ -6,6 +6,7 @@ const Articulation := preload("res://systems/vehicles/articulation.gd")
 const Dynamics := preload("res://systems/vehicles/drive_dynamics.gd")
 const Ride := preload("res://systems/vehicles/ride.gd")
 const CabView := preload("res://systems/vehicles/cab_view.gd")
+const WireIce := preload("res://systems/vehicles/wire_ice.gd")
 
 
 class Car:
@@ -23,6 +24,9 @@ class Car:
 	## Spitze als Weg auf path.
 	var front_m: float
 	var tier := 0
+	## Erster Stromabnehmer ab Vorderkante und der Abschnitt des Fahrdrahts, den er gerade berührt.
+	var pantograph_m := 0.0
+	var wire := Vector2i(-1, -1)
 
 
 var _city: TvCityPackage
@@ -36,6 +40,7 @@ var _query := PackedFloat64Array()
 var _spot := PackedFloat64Array([0.0, 0.0])
 ## Segmentpaare, zwischen denen eine Weiche liegt, kleinerer Index zuerst.
 var _switches := {}
+var _ice := WireIce.new()
 
 ## Stoßzahl eines Aufpralls. Unter SOFT_MPS federn die Fahrzeuge nicht zurück. Annahmen.
 const RESTITUTION := 0.1
@@ -80,6 +85,7 @@ func _build(profile: Dictionary) -> Car:
 	car.dynamics = Dynamics.new(profile, _nominal_v)
 	car.dynamics.rail = _rail
 	car.ride = Ride.new(profile)
+	car.pantograph_m = profile.pantographs[0].offset_m.value if profile.get("pantographs", []) else car.length_m / 2.0
 	return car
 
 
@@ -100,6 +106,13 @@ func set_rail(condition: StringName) -> void:
 	_rail = condition
 	for car: Car in _cars.values():
 		car.dynamics.rail = condition
+
+
+## Frost: Am Fahrdraht liegt Eis.
+func set_frost(on: bool) -> void:
+	if on != _ice.on:
+		_ice.on = on
+		_ice.clear()
 
 
 func set_load(handle: int, share: float) -> void:
@@ -124,6 +137,7 @@ func strike(handle: int, change_mps: float, impact_mps: float) -> void:
 
 
 func tick(delta_s: float) -> void:
+	_ice.tick(delta_s)
 	for car: Car in _cars.values():
 		_move(car, delta_s)
 		_settle(car)
@@ -147,6 +161,7 @@ func _move(car: Car, delta: float) -> void:
 		turn.append(here[i * TvTrackApi.SAMPLE_STRIDE + 5] * ways[i])
 		grade.append(here[i * TvTrackApi.SAMPLE_STRIDE + 4] * 0.001 * ways[i])
 		bend.append(absf(here[i * TvTrackApi.SAMPLE_STRIDE + 5]))
+	_touch_wire(car)
 	var wanted := car.front_m + car.dynamics.step(car.command, grade, bend, delta)
 	if car.tier == 0:
 		car.ride.step(car.dynamics.speed, car.dynamics.acceleration, _query, turn, car.joints.leans(), delta, _switches)
@@ -157,6 +172,20 @@ func _move(car: Car, delta: float) -> void:
 		wanted = minf(wanted, car.path.front_m()) if wanted >= car.front_m else maxf(wanted, car.path.rear_m() + car.length_m)
 		_strike(car, 0.0, absf(car.dynamics.speed))
 	car.front_m = wanted
+
+
+## Eis an der Stelle, die das Schleifstück gerade berührt.
+func _touch_wire(car: Car) -> void:
+	car.dynamics.wire_ice = 0.0
+	if not _ice.on:
+		return
+	car.path.locate(car.front_m - car.pantograph_m, _spot, 0)
+	var here := WireIce.cell(int(_spot[0]), _spot[1])
+	if car.wire != here:
+		if car.wire.x >= 0 and car.dynamics.lift >= 1.0:
+			_ice.leave(car.wire, car.dynamics.warmth > 0.5)
+		car.wire = here
+	car.dynamics.wire_ice = _ice.at(int(_spot[0]), _spot[1])
 
 
 func _strike(car: Car, speed: float, impact: float) -> void:
@@ -241,6 +270,7 @@ func _settle(car: Car) -> void:
 	state.door_opening = d.door_opening
 	state.doors = d.doors.opening.duplicate()
 	state.doors_closing = d.doors.moving_shut()
+	state.door_lights = d.doors.lights(d.powered)
 	state.battery_v = d.battery_v
 	state.ready = d.ready
 	state.deadman_warning = d.deadman_warning
@@ -262,6 +292,12 @@ func _settle(car: Car) -> void:
 	state.interior_light = car.command.interior_light and d.powered
 	state.wiper = car.command.wiper and d.powered and not d.faults.has(&"wiper-out")
 	state.pantograph = car.command.pantograph
+	state.pantograph_lift = maxf(d.lift, 0.0)
+	state.wire_contact = d.contact
+	state.wire_frozen = _ice.on
+	state.wire_ice = d.wire_ice
+	state.deicing = car.command.deicing and d.powered
+	state.deicing_warmth = d.warmth
 	state.tier = car.tier
 
 
@@ -285,7 +321,7 @@ func save_state() -> Dictionary:
 	for handle in _cars:
 		var car := _cars[handle]
 		out[str(handle)] = {"vehicle": car.state.vehicle_id, "course": car.state.course_id, "front_m": car.front_m, "path": car.path.save(), "dynamics": car.dynamics.save(), "ride": car.ride.save(), "damage": car.damage}
-	return {"next": _next, "rail": _rail, "cars": out}
+	return {"next": _next, "rail": _rail, "ice": _ice.save(), "cars": out}
 
 
 func load_state(state_in: Dictionary) -> Error:
@@ -309,6 +345,7 @@ func load_state(state_in: Dictionary) -> Error:
 	_cars = cars
 	_next = int(state_in.next)
 	set_rail(StringName(state_in.rail))
+	_ice.restore(state_in.get("ice", {}))
 	for car: Car in _cars.values():
 		_settle(car)
 	return OK

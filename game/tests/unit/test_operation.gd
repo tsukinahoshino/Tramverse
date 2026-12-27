@@ -216,7 +216,7 @@ func test_cold_car_needs_every_step() -> void:
 		_run(1.0)
 		assert_eq(_now().speed_mps, 0.0, "steht noch nach %s" % step[0])
 	assert_true(_now().bell and _now().headlight)
-	_run(6.0)
+	_run(9.5)
 	assert_true(_now().ready)
 	assert_gt(_now().speed_mps, 1.0, "nach dem Hochlauf des Umrichters fährt er")
 

@@ -3,7 +3,7 @@ extends RefCounted
 ## Einstellungen des Spielers, bleiben zwischen den Starts erhalten.
 
 const PATH := "user://einstellungen.cfg"
-const WEATHERS: Array[StringName] = [&"clear", &"cloudy", &"rain", &"snow", &"fog"]
+const WEATHERS: Array[StringName] = [&"clear", &"cloudy", &"rain", &"snow", &"fog", &"frost"]
 const QUALITIES := 4
 ## Kleinste und größte wählbare Bildrate. Ohne Grenze steht max_fps auf 0.
 const FPS_LOW := 24
@@ -17,9 +17,11 @@ var traffic := true
 ## Fahrgäste: 0 keine, 1 normal, 2 viele.
 var passengers := 1
 var auto_switches := false
-## Totmann und Einzeltüren auch außerhalb des Schichtdiensts. Im Schichtdienst gelten sie immer, solange realistic_shift an ist.
+## Totmann auch außerhalb des Schichtdiensts. Im Schichtdienst gilt er, solange realistic_shift an ist.
 var realistic := false
 var realistic_shift := true
+## Nach der Freigabe drücken Fahrgäste an den Türen, die sie brauchen. false: Die Freigabe öffnet alle Türen.
+var doors_by_passengers := true
 ## Totmann: false halten, true alle 20 Sekunden antippen.
 var deadman_pulse := false
 ## Dienstlänge: 0 kurz, 1 etwa zwei Stunden, 2 bis acht Stunden.
@@ -68,6 +70,7 @@ func load_file() -> void:
 	auto_switches = file.get_value("fahrt", "weichen_automatisch", auto_switches)
 	realistic = file.get_value("dienst", "realistisch", realistic)
 	realistic_shift = file.get_value("dienst", "realistisch_schicht", realistic_shift)
+	doors_by_passengers = file.get_value("dienst", "tueren_einzeln", doors_by_passengers)
 	deadman_pulse = file.get_value("dienst", "totmann_tippen", deadman_pulse)
 	shift_length = clampi(file.get_value("dienst", "laenge", shift_length), 0, 2)
 	trouble = clampi(file.get_value("dienst", "stoerungen", trouble), 0, 2)
@@ -99,6 +102,7 @@ func save_file() -> void:
 	file.set_value("dienst", "realistisch", realistic)
 	file.set_value("dienst", "realistisch_schicht", realistic_shift)
 	file.set_value("dienst", "totmann_tippen", deadman_pulse)
+	file.set_value("dienst", "tueren_einzeln", doors_by_passengers)
 	file.set_value("dienst", "laenge", shift_length)
 	file.set_value("dienst", "stoerungen", trouble)
 	file.set_value("anzeige", "groesse", control_scale)
@@ -120,8 +124,8 @@ func save_file() -> void:
 ## Regeln für den Wagen des Spielers im gewählten Modus.
 func rules(mode: StringName) -> TvOperationRules:
 	if not (realistic_shift if mode == &"shift" or mode == &"hall" else realistic):
-		return TvOperationRules.new()
-	return TvOperationRules.new(&"pulse" if deadman_pulse else &"hold", true)
+		return TvOperationRules.new(&"off", doors_by_passengers)
+	return TvOperationRules.new(&"pulse" if deadman_pulse else &"hold", doors_by_passengers)
 
 
 ## Bedienflächen sollen auf jedem Gerät etwa gleich groß in der Hand liegen. Bezug ist ein Telefon mit 68 mm Bildhöhe.

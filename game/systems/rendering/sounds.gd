@@ -4,7 +4,7 @@ extends Node
 ## Dauertöne laufen als Schleife, ihre Lautstärke und Tonhöhe folgen dem Zustand des Wagens. Kurze Töne werden angestoßen.
 
 const FOLDER := "res://systems/rendering/sounds/"
-const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn"]
+const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn", "lichtbogen"]
 const SILENT_DB := -60.0
 ## Abstand der Achsen im Drehgestell für den Doppelschlag an Weichen.
 const AXLES_M := 1.85
@@ -22,6 +22,7 @@ var _doors := PackedFloat64Array()
 var _ways := {}
 var _next_alarm := 0.0
 var _held := true
+var _raised := true
 var _knocks := -1
 var _echoes: Array[Vector2] = []      # Zeitpunkt und Lautstärke in dB der zweiten Achse
 var _course := &""
@@ -95,6 +96,7 @@ func follow(state: TvVehicleState, view: StringName, weather := &"clear") -> voi
 		_doors = state.doors
 		_ways.clear()
 		_held = state.stop_brake
+		_raised = state.pantograph
 		_speed = state.speed_mps
 		_contactor = state.battery_v > 0.0
 	_run(state, inside, wet)
@@ -149,6 +151,7 @@ func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
 	_loop("quietschen", tight * (0.02 if wet else 0.13) * muffled, 0.94 + speed * 0.012)
 	var spraying := 0.16 if work in [&"rail_lubrication", &"wire_deicing"] else 0.0
 	_loop("sand", maxf(0.10 if state.sanding else 0.0, spraying * going))
+	_loop("lichtbogen", (0.20 if inside else 0.34) if state.wire_frozen and not state.wire_contact and state.pantograph_lift >= 1.0 else 0.0)
 	# Flachstelle: ein Schlag je Umdrehung, die Schleife enthält einen Schlag.
 	var flat := state.faults.any(func(f: TvFault) -> bool: return f.id == &"flat-wheel")
 	_loop("flachstelle", going * 0.32 * muffled if flat else 0.0, clampf(speed / (TAU * 0.33) * _loops["flachstelle"].stream.get_length(), 0.1, 4.0))
@@ -181,6 +184,9 @@ func _events(state: TvVehicleState, inside: bool, now: float) -> void:
 	if (state.battery_v > 0.0) != _contactor:
 		_contactor = state.battery_v > 0.0
 		_shot("schuetz", -12.0 if inside else -22.0)
+	if state.pantograph != _raised:
+		_raised = state.pantograph
+		_shot("schuetz", -14.0 if inside else -10.0, 0.7)
 	if state.stop_brake != _held:
 		_shot("bremse", -17.0 if inside else -13.0, 1.0 if state.stop_brake else 1.15)
 		_held = state.stop_brake

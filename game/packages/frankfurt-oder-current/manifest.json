@@ -1,6 +1,6 @@
 {
  "format": "tramverse.package-manifest",
- "format_version": "1.6.0",
+ "format_version": "1.7.0",
  "package_id": "frankfurt-oder-current",
  "version": "0.1.0",
  "channel": "dev",
@@ -38,7 +38,7 @@
   }
  },
  "compatibility": {
-  "contract": "1.6.0",
+  "contract": "1.7.0",
   "app_min": "0.1.0",
   "app_max_exclusive": null,
   "godot": "4.8"
@@ -83,8 +83,8 @@
    "path": "assets.android.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 1517716,
-   "sha256": "17745afc50b72228be270e2185d6d7213362ab1d59d30a07ae974df903a1a115"
+   "bytes": 1296276,
+   "sha256": "28ab7e721bccbcadc32bb2f251c5efb7b1d1b5db67d0c4a17ee15989362d424d"
   },
   {
    "path": "assets.windows.cl-468-5798.pck",
@@ -125,8 +125,8 @@
    "path": "assets.windows.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 1516020,
-   "sha256": "1c59052231921596c9dc9f56eef95f0b700c65a38f07c93c28ebac1cf8177e05"
+   "bytes": 1294580,
+   "sha256": "cfc592c4a58fc84eb9a7cfe1e9ac398985567bb2753ff73e43e2d7880a015a3f"
   },
   {
    "path": "cabs/cb-atw-frankfurt-2-a.json",
@@ -154,33 +154,33 @@
    "role": "network",
    "platform": "all",
    "bytes": 1794048,
-   "sha256": "e21cbc0d8603ac3c03f5f3ef89e4ab744d070114fedb9aaa9b2ab47c520d922f"
+   "sha256": "ec42598cef758d69d6145454eef7fc97857891636433820e724fa7adfb852ee9"
   },
   {
    "path": "vehicles/vh-atw-frankfurt-2.json",
    "role": "vehicle",
    "platform": "all",
-   "bytes": 4845,
-   "sha256": "36b6f3fd10231db9c756bb2278bf4a90f6f316d9c69d7e1f8d3e398aeb02ca67"
+   "bytes": 4813,
+   "sha256": "71c072443367100c29f6172f998d76c1bdda85764c9cd5854364296bb5a632af"
   },
   {
    "path": "vehicles/vh-atw-frankfurt-501.json",
    "role": "vehicle",
    "platform": "all",
-   "bytes": 5411,
-   "sha256": "5ba5bba0d4f43f8ee0ca2c8e54f5c3a92c9707f9f4c7cd561bb25bb2e9d78030"
+   "bytes": 5378,
+   "sha256": "57c91ecaf1b91a59e84688518a0c2c7e3de2987fb87aeafeb89dd263924aa98f"
   },
   {
    "path": "vehicles/vh-skoda-46t-frankfurt.json",
    "role": "vehicle",
    "platform": "all",
-   "bytes": 7311,
-   "sha256": "06ef995293f131eeed1f7a98580b0471b1f88ed6fd519a5d08f88d7b25fc40ef"
+   "bytes": 7587,
+   "sha256": "8bd661a67cb7f1df89862b86c209bbba1b44ebd5f88224f9093518cd339b2347"
   }
  ],
  "sizes": {
-  "android_bytes": 33428778,
-  "windows_bytes": 32913130
+  "android_bytes": 33207549,
+  "windows_bytes": 32691901
  },
  "attribution": [
   "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet",
@@ -190,6 +190,6 @@
  "build": {
   "tool_version": "1.0.0",
   "source_commit": "b9b6e64f935a79ec61e7730ad34725552da8ee07",
-  "built_at": "2026-12-27T01:55:51Z"
+  "built_at": "2026-12-27T03:29:42Z"
  }
 }

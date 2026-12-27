@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.5.0",
+ "format_version": "1.7.0",
  "id": "vh-variobahn-potsdam",
  "type_name": "Stadler Variobahn (Platzhalter)",
  "manufacturer": "Stadler Pankow",
@@ -629,12 +629,6 @@
      "DrehgestellD3/Achse2"
     ]
    },
-   "pantograph_raised": [
-    "WagenC/StromabnehmerOben"
-   ],
-   "pantograph_lowered": [
-    "WagenC/StromabnehmerUnten"
-   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -651,6 +645,13 @@
    "indicators_right": [
     "WagenA/BlinkerRechts",
     "WagenE/BlinkerRechts"
+   ],
+   "pantographs": [
+    [
+     "WagenC/Unterarm",
+     "WagenC/Oberarm",
+     "WagenC/Wippe"
+    ]
    ]
   }
  },

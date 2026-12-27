@@ -12,6 +12,8 @@ extends RefCounted
 @abstract func set_tier(handle: int, tier: int) -> void
 ## Schienenzustand für alle Fahrzeuge: dry, rain oder snow.
 @abstract func set_rail(condition: StringName) -> void
+## Ab 1.7.0. Frost: Am Fahrdraht liegt streckenweise Eis, das den Strom kurz unterbricht.
+@abstract func set_frost(on: bool) -> void
 ## Beladung von 0 (leer) bis 1 (zulässige Gesamtmasse).
 @abstract func set_load(handle: int, share: float) -> void
 ## Totmann und Türen eines Fahrzeugs, ohne Aufruf die einfachen Vorgaben.

@@ -25,6 +25,7 @@ void fragment() {
 	vec4 leaf = texture(picture, UV);
 	vec3 colour = leaf.rgb * tone;
 	float snow = tv_snow * smoothstep(0.1, 0.8, normalize(world_normal).y) * step(0.35, tv_noise(UV * 22.0));
+	snow = max(snow, tv_frost * (0.35 + 0.35 * tv_noise(UV * 17.0)));
 	colour = mix(colour, vec3(0.78, 0.81, 0.86), snow);
 	ALBEDO = colour;
 	ALPHA = leaf.a;

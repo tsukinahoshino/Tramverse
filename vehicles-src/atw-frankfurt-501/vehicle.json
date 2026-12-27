@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.4.0",
+ "format_version": "1.7.0",
  "id": "vh-atw-frankfurt-501",
  "type_name": "T6A2M Tw 501 (Platzhalter)",
  "manufacturer": "ČKD Tatra",
@@ -435,14 +435,6 @@
      "DrehgestellD2/Achse2"
     ]
    },
-   "pantograph_raised": [
-    "WagenA/StromabnehmerOben1",
-    "WagenA/StromabnehmerOben2"
-   ],
-   "pantograph_lowered": [
-    "WagenA/StromabnehmerUnten1",
-    "WagenA/StromabnehmerUnten2"
-   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -457,6 +449,18 @@
    ],
    "indicators_right": [
     "WagenA/BlinkerRechts"
+   ],
+   "pantographs": [
+    [
+     "WagenA/Unterarm1",
+     "WagenA/Oberarm1",
+     "WagenA/Wippe1"
+    ],
+    [
+     "WagenA/Unterarm2",
+     "WagenA/Oberarm2",
+     "WagenA/Wippe2"
+    ]
    ]
   }
  },

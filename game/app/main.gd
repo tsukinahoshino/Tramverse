@@ -20,6 +20,9 @@ var session := {}
 var _city: TvCityPackage
 var _world: Node3D
 var _cab: TvCab
+## Zuletzt gegebener Befehl des Fahrerstands.
+var _sent: TvDriveCommand
+var _ice_told_s := -1.0
 ## Auftrag im Modus „Arbeitswagen“, sonst null.
 var _order: TvWorkOrder
 ## Laufender Dienst, solange eine Fahrt oder die Halle dazu gehört.
@@ -255,7 +258,7 @@ func start(next: Dictionary) -> void:
 	var in_hall: bool = session.mode == &"hall"
 	_shift = menu.shifts.shift if in_hall or session.mode == &"shift" else null
 	var rules := settings.rules(session.mode)
-	rules.standing_test = in_hall
+	rules.standing_test = in_hall or session.mode == &"depot"
 	simulation.set_rules(rules)
 	var handle := -1
 	if not exploring:
@@ -290,7 +293,9 @@ func start(next: Dictionary) -> void:
 			_cab.command_changed.connect(_hall_command)
 			_cab.shut_down()
 		else:
-			_cab.command_changed.connect(simulation.player_command)
+			_cab.command_changed.connect(func(command: TvDriveCommand) -> void:
+				_sent = command
+				simulation.player_command(command))
 		systems.rendering.set_cab(StringName(session.course), _cab)
 	view = &"free" if exploring else &"cab"
 	if exploring:
@@ -424,6 +429,8 @@ func _work() -> void:
 	var state := _current.vehicles[_current.player]
 	if _order.step(state):
 		hud.toast("%s: Auftrag erledigt. Anhalten beendet ihn." % _order.title, 5.0)
+	if _order.task == &"wire_deicing" and _sent:
+		_sent.deicing = _order.active       # das Gerät des Arbeitswagens enteist den Draht auch für die Bahnen danach
 	systems.rendering.set_work(_order.task if _order.working(state) else &"")
 	if _order.finished() and absf(state.speed_mps) < 0.05:
 		_finish_trip(systems.simulation.trip_report())
@@ -592,6 +599,9 @@ func _physics_process(_delta: float) -> void:
 		systems.map.set_focus(player.front, player.speed_mps)
 		if _order:
 			_work()
+		if player.wire_frozen and not player.wire_contact and not player.deicing and player.pantograph_lift >= 1.0 and _current.service_second > _ice_told_s:
+			_ice_told_s = _current.service_second + 45.0
+			hud.toast("Eis am Fahrdraht: Der Strom setzt kurz aus. Enteisung mit Taste N oder der Schneeflocke einschalten.", 5.0)
 		if not _arrived.is_empty():
 			_wait_at_end()
 	elif _current.tick % 15 == 0:

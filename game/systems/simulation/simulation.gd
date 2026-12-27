@@ -42,8 +42,8 @@ const WRECK_DAMAGE := 0.6
 const JAM_AT := 0.45
 ## Ab diesem Abstand zum Mittelpunkt werden Bahnen vereinfacht.
 const FAR_M := 400.0
-## Wetter -> [Schienenzustand, Sichtweite in m]. Nasse Schienen bei Nebel sind eine Annahme.
-const WEATHER: Dictionary = {&"clear": [&"dry", 2000.0], &"cloudy": [&"dry", 2000.0], &"rain": [&"rain", 500.0], &"snow": [&"snow", 300.0], &"fog": [&"rain", 80.0]}
+## Wetter -> [Schienenzustand, Sichtweite in m]. Nasse Schienen bei Nebel und ebenso glatte bei Frost sind eine Annahme.
+const WEATHER: Dictionary = {&"clear": [&"dry", 2000.0], &"frost": [&"rain", 1500.0], &"cloudy": [&"dry", 2000.0], &"rain": [&"rain", 500.0], &"snow": [&"snow", 300.0], &"fog": [&"rain", 80.0]}
 
 var _city: TvCityPackage
 var _track: TvTrackApi
@@ -160,7 +160,9 @@ func tick() -> void:
 			_vehicles.set_command(run.handle, _command)
 		else:
 			var wet := _weather == &"rain" or _weather == &"snow"
-			_vehicles.set_command(run.handle, Driver.command(run, now, _second, run.gap_at - now.travelled_m, WEATHER[_weather][1], wet, TICK_S))
+			var command := Driver.command(run, now, _second, run.gap_at - now.travelled_m, WEATHER[_weather][1], wet, TICK_S)
+			command.deicing = now.wire_frozen
+			_vehicles.set_command(run.handle, command)
 	_signals.tick(TICK_S)
 	_vehicles.tick(TICK_S)
 	for run: Run in _runs.values():
@@ -276,7 +278,8 @@ func _board(run: Run, now: TvVehicleState) -> void:
 			run.ramp = 0
 			run.on_board += int(run.on_board < run.capacity)
 			message.emit(&"ramp", {"code": &"done"})
-	if run.single and _rules.standing_test and now.doors_released:       # Türprobe in der Halle: Alle Taster werden gedrückt.
+	# Bei der Türprobe und ohne Fahrgäste drückt niemand. Dann gelten alle Taster als gedrückt.
+	if run.single and now.doors_released and (_rules.standing_test or _passengers.level <= 0.0):
 		for i in run.widths.size():
 			_vehicles.request_door(run.handle, i)
 	if _passengers.level <= 0.0 and not run.clearing:
@@ -942,6 +945,7 @@ func set_conditions(rail: StringName, load_share: float) -> void:
 func set_weather(weather: StringName) -> void:
 	_weather = weather if WEATHER.has(weather) else &"clear"
 	set_conditions(WEATHER[_weather][0], _load)
+	_vehicles.set_frost(_weather == &"frost")
 
 
 func set_traffic(trams: bool, road: bool, passengers: float) -> void:

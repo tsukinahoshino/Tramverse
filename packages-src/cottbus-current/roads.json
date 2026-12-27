@@ -1,6 +1,6 @@
 {
  "format": "tramverse.roads",
- "format_version": "1.6.0",
+ "format_version": "1.7.0",
  "package_id": "cottbus-current",
  "roads": [
   {
@@ -2741,7 +2741,7 @@
     {
      "crossing_id": "cx-o3213270308",
      "from_m": 202.25,
-     "to_m": 208.68
+     "to_m": 208.67
     }
    ],
    "claim": "derived",
@@ -2889,7 +2889,7 @@
     {
      "crossing_id": "cx-o3202368365",
      "from_m": 276.69,
-     "to_m": 282.72
+     "to_m": 282.71
     }
    ],
    "claim": "derived",
@@ -5603,7 +5603,7 @@
     {
      "crossing_id": "cx-o9641316955",
      "from_m": 518.3,
-     "to_m": 525.69
+     "to_m": 525.68
     }
    ],
    "claim": "derived",

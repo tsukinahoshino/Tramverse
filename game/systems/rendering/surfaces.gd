@@ -10,6 +10,7 @@ var _made := {}
 var _cache := {}       # [Pfad des Originals, Stadt?] -> Ersatz oder null
 var _strips: Array[StandardMaterial3D] = []       # Deckenleuchten
 var _night := 0.0
+var _power := 1.0
 
 
 func shader(name: String) -> ShaderMaterial:
@@ -84,6 +85,10 @@ func _city(original: Material) -> Material:
 			return shader("paint")
 		"schiene":
 			return shader("rail")
+		"fahrdraht":
+			if original is StandardMaterial3D:
+				shader("wire").set_shader_parameter("cross_section", (original as StandardMaterial3D).albedo_texture)
+				return shader("wire")
 	if not name.begins_with("luftbild") or not original is StandardMaterial3D:
 		return null
 	var photo := original as StandardMaterial3D
@@ -133,6 +138,15 @@ func set_night(night: float) -> void:
 		_light(material)
 
 
+## Fällt der Strom aus, brennt im Fahrgastraum nur noch das Notlicht. share: 1 volles Licht.
+func set_power(share: float) -> void:
+	if share == _power:
+		return
+	_power = share
+	shader("interior").set_shader_parameter("power", share)
+	set_night(_night)
+
+
 ## Auch Wagen, die erst nachts dazukommen, brauchen den Stand der Dunkelheit.
 func _light(material: StandardMaterial3D) -> void:
-	material.emission_energy_multiplier = lerpf(0.6, 1.5, _night)
+	material.emission_energy_multiplier = lerpf(0.6, 1.5, _night) * _power

@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.4.0",
+ "format_version": "1.7.0",
  "id": "vh-atw-potsdam-303",
  "type_name": "Windhoff SPF60 Tw 303 (Platzhalter)",
  "manufacturer": "Windhoff",
@@ -434,12 +434,6 @@
      "DrehgestellD2/Achse2"
     ]
    },
-   "pantograph_raised": [
-    "WagenA/StromabnehmerOben"
-   ],
-   "pantograph_lowered": [
-    "WagenA/StromabnehmerUnten"
-   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -454,6 +448,13 @@
    ],
    "indicators_right": [
     "WagenA/BlinkerRechts"
+   ],
+   "pantographs": [
+    [
+     "WagenA/Unterarm",
+     "WagenA/Oberarm",
+     "WagenA/Wippe"
+    ]
    ]
   }
  },

@@ -76,6 +76,13 @@ static func paint(on: CanvasItem, name: String, box: Rect2, color: Color) -> voi
 			on.draw_arc(p.call(0, -0.20), s * 0.27, PI * 0.80, PI * 2.20, 20, color, w, true)
 			on.draw_polyline([p.call(-0.30, 0.16), p.call(-0.22, 0.55), p.call(0.22, 0.55), p.call(0.30, 0.16)], color, w, true)
 			on.draw_line(p.call(-0.16, 0.80), p.call(0.16, 0.80), color, w, true)
+		"frost":
+			for i in 3:
+				var arm := Vector2.UP.rotated(i * PI / 3.0) * s * 0.42
+				on.draw_line(c - arm, c + arm, color, w * 0.8, true)
+				for end: float in [-1.0, 1.0]:
+					for twig: float in [-0.6, 0.6]:
+						on.draw_line(c + arm * end * 0.60, c + arm * end * 0.60 + (arm * end * 0.36).rotated(twig), color, w * 0.7, true)
 		"mirror":
 			on.draw_rect(Rect2(p.call(-0.55, -0.85), Vector2(s * 0.55, s * 0.85)), color, false, w)
 			on.draw_line(p.call(-0.25, 0.30), p.call(0.25, -0.40), color, w * 0.8, true)

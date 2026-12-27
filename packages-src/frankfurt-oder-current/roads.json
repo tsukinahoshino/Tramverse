@@ -1,6 +1,6 @@
 {
  "format": "tramverse.roads",
- "format_version": "1.6.0",
+ "format_version": "1.7.0",
  "package_id": "frankfurt-oder-current",
  "roads": [
   {
@@ -2015,7 +2015,7 @@
     {
      "crossing_id": "cx-o5621747657",
      "from_m": 316.18,
-     "to_m": 321.64
+     "to_m": 321.63
     }
    ],
    "claim": "derived",
@@ -3213,12 +3213,12 @@
     {
      "crossing_id": "cx-o583515036",
      "from_m": 178.01,
-     "to_m": 184.58
+     "to_m": 184.57
     },
     {
      "crossing_id": "cx-o7147089338",
      "from_m": 178.74,
-     "to_m": 184.58
+     "to_m": 184.57
     }
    ],
    "claim": "derived",

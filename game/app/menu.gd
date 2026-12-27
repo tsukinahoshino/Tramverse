@@ -15,7 +15,7 @@ signal city_pressed(package_id: String, then: Callable)
 const SettingsPage := preload("res://app/settings_page.gd")
 const PackagePage := preload("res://app/package_page.gd")
 
-const WEATHER_NAMES := ["Klar", "Wolken", "Regen", "Schnee", "Nebel"]
+const WEATHER_NAMES := ["Klar", "Wolken", "Regen", "Schnee", "Nebel", "Frost"]
 const PASSENGER_NAMES := ["Keine", "Normal", "Viele"]
 const WEEKDAYS := ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]
 ## Dienste der Karriere. Uhrzeit, Richtung und Bedingungen sind Spielinhalt, keine Dienstpläne des Betriebs.
@@ -278,9 +278,15 @@ func _conditions(daytime: bool, traffic: bool, switches: bool, weather := true, 
 	if traffic:
 		out += [_heading("KI-Bahnen und Straßenverkehr"), TvLook.choice(["Aus", "An"], int(settings.traffic), func(i: int) -> void: _change(func() -> void: settings.traffic = i == 1)),
 			_heading("Fahrgäste"), TvLook.choice(PASSENGER_NAMES, settings.passengers, func(i: int) -> void: _change(func() -> void: settings.passengers = i))]
+	if car:
+		out += [_heading("Türen nach der Freigabe"), _door_choice()]
 	if switches:
 		out += [_heading("Weichen"), TvLook.choice(["Von Hand", "Nach Fahrweg"], int(settings.auto_switches), func(i: int) -> void: _change(func() -> void: settings.auto_switches = i == 1))]
 	return out
+
+
+func _door_choice() -> Control:
+	return TvLook.choice(["Fahrgäste drücken", "Alle öffnen"], int(not settings.doors_by_passengers), func(i: int) -> void: _change(func() -> void: settings.doors_by_passengers = i == 0))
 
 
 # --- Sitzungen ---------------------------------------------------------------------------------------------------------
@@ -613,12 +619,13 @@ func start_inspection() -> void:
 
 ## Härtegrad. shift: für den Schichtdienst, sonst für alle anderen Modi.
 func realism(shift := true) -> Array:
-	return [_heading("Totmann und einzelne Türen" if shift else "Totmann und einzelne Türen auch außerhalb des Schichtdiensts"),
+	return [_heading("Totmann" if shift else "Totmann auch außerhalb des Schichtdiensts"),
 		TvLook.choice(["Aus", "An"], int(settings.realistic_shift if shift else settings.realistic), func(i: int) -> void: _change(func() -> void:
 			if shift:
 				settings.realistic_shift = i == 1
 			else:
 				settings.realistic = i == 1)),
+		_heading("Türen nach der Freigabe"), _door_choice(),
 		_heading("Totmann bedienen"), TvLook.choice(["Halten", "Antippen"], int(settings.deadman_pulse), func(i: int) -> void: _change(func() -> void: settings.deadman_pulse = i == 1)),
 		_heading("Störungen, Pannen, Krankmeldungen"), TvLook.choice(["Keine", "Normal", "Viele"], settings.trouble, func(i: int) -> void: _change(func() -> void: settings.trouble = i))]
 

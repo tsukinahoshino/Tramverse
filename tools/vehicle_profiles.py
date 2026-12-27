@@ -171,6 +171,8 @@ CARS = {
 # Störungen, die jede Bauart treffen können. Häufigkeit und Auswahl sind Spielregel.
 FAILURES = ["door-jam", "door-sensor", "sand-empty", "headlight-out", "indicator-out", "bell-out", "wiper-out", "battery-weak", "motor-out", "brake-weak",
             "flat-wheel", "pantograph-worn", "deadman-out", "converter-out"]
+# Wagen mit Lichtleisten an den Türen, nach Angabe eines Fahrgasts. Lage und Form sind angenommen.
+DOOR_LIGHTS = {"skoda-46t-frankfurt", "skoda-47t-cottbus", "tramlink-erfurt"}
 
 
 def _desk(cab, t, meta):
@@ -300,14 +302,14 @@ def write(folder, exports):
     visual = {"scene": f"vehicles/vh-{folder}/model.scn", "body_nodes": {letters[i]: node(f"Wagon_{i + 1:02d}") for i in range(len(wagons))},
               "bogie_nodes": {a["id"]: "Drehgestell" + a["id"].upper() for a in axles},
               "part_nodes": {"doors": door_nodes, "wheelsets": {a["id"]: [f"Drehgestell{a['id'].upper()}/Achse{k + 1}" for k in range(b["achsen"])] for a, b in zip(axles, bogies)},
-                             "pantograph_raised": [f"{node(p['wagen'])}/StromabnehmerOben{x}" for p, x in zip(bars, tail)],
-                             "pantograph_lowered": [f"{node(p['wagen'])}/StromabnehmerUnten{x}" for p, x in zip(bars, tail)],
+                             "pantographs": [[f"{node(p['wagen'])}/{part}{x}" for part in ("Unterarm", "Oberarm", "Wippe")] for p, x in zip(bars, tail)],
+                             **({"door_lights": {d: [f"{path}/Leuchte" for path in paths] for d, paths in door_nodes.items()}} if folder in DOOR_LIGHTS else {}),
                              **{end: [f"{n}/{names[end]}" for n in found] for end, found in ends.items()}}}
     if not doors:
         visual["part_nodes"].pop("doors")
     drag = t["mass"] / 55900
     vehicle = {
-        "format": "tramverse.vehicle", "format_version": "1.5.0" if guest else "1.4.0", "id": f"vh-{folder}", "type_name": f"{name} (Platzhalter)", "manufacturer": t["maker"],
+        "format": "tramverse.vehicle", "format_version": "1.7.0", "id": f"vh-{folder}", "type_name": f"{name} (Platzhalter)", "manufacturer": t["maker"],
         "build_years": guest["years"] if guest else {"from": year, "to": year} if year else None,
         "reconstruction": {"level": 5, "license_id": "lic-projekt", "rights_holder": None, "permission_reference": None, "meta": assumed},
         "gauge_mm": num(car["spurweite_mm"], fleet), "length_m": num(length, fact("length")), "width_m": num(car["breite_m"], fact("width")),

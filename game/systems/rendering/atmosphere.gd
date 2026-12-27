@@ -8,6 +8,7 @@ const WEATHER := {
 	&"cloudy": [0.72, 0.32, 1.10, 0.55, 0.0008, 0.0, 0.0],
 	&"rain": [1.0, 0.06, 0.95, 0.85, 0.0032, 1.0, 0.0],
 	&"snow": [1.0, 0.10, 1.10, 0.70, 0.0048, 0.2, 1.0],
+	&"frost": [0.22, 0.90, 1.08, 0.12, 0.0014, 0.0, 0.0],
 	&"fog": [0.80, 0.14, 1.05, 0.90, 0.020, 0.35, 0.0]}
 const MOON_AZIMUTH := 140.0
 const MOON_ELEVATION := 34.0
@@ -138,6 +139,7 @@ func update(date: String, second: float, weather: StringName, force := false) ->
 	RenderingServer.global_shader_parameter_set(&"tv_night", night)
 	RenderingServer.global_shader_parameter_set(&"tv_wetness", look[5])
 	RenderingServer.global_shader_parameter_set(&"tv_snow", look[6])
+	RenderingServer.global_shader_parameter_set(&"tv_frost", 1.0 if weather == &"frost" else 0.0)
 	if new_weather:
 		_precipitation()
 

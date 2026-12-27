@@ -27,6 +27,7 @@ void fragment() {
 	vec3 n = normalize(world_normal);
 	// Züge halten die Fahrfläche frei, in Rille und Flanken bleibt Schnee liegen.
 	float snow = tv_snow * (1.0 - bright) * smoothstep(0.5, 0.9, n.y) * step(0.35, tv_noise(world_pos.xz * 6.0));
+	snow = max(snow, tv_frost * (1.0 - bright) * 0.45);
 	colour = mix(colour, vec3(0.75, 0.78, 0.83), snow);
 	ALBEDO = colour;
 	ROUGHNESS = mix(rough, 0.6, snow);

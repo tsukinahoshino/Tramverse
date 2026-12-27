@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.5.0",
+ "format_version": "1.7.0",
  "id": "vh-skoda-47t-cottbus",
  "type_name": "Škoda ForCity Plus 47T (Platzhalter)",
  "manufacturer": "Škoda Transportation",
@@ -601,12 +601,6 @@
      "DrehgestellD3/Achse2"
     ]
    },
-   "pantograph_raised": [
-    "WagenB/StromabnehmerOben"
-   ],
-   "pantograph_lowered": [
-    "WagenB/StromabnehmerUnten"
-   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -623,7 +617,38 @@
    "indicators_right": [
     "WagenA/BlinkerRechts",
     "WagenC/BlinkerRechts"
-   ]
+   ],
+   "pantographs": [
+    [
+     "WagenB/Unterarm",
+     "WagenB/Oberarm",
+     "WagenB/Wippe"
+    ]
+   ],
+   "door_lights": {
+    "t1": [
+     "WagenA/TuerT1A/Leuchte"
+    ],
+    "t2": [
+     "WagenA/TuerT2A/Leuchte",
+     "WagenA/TuerT2B/Leuchte"
+    ],
+    "t3": [
+     "WagenA/TuerT3A/Leuchte",
+     "WagenA/TuerT3B/Leuchte"
+    ],
+    "t4": [
+     "WagenC/TuerT4A/Leuchte",
+     "WagenC/TuerT4B/Leuchte"
+    ],
+    "t5": [
+     "WagenC/TuerT5A/Leuchte",
+     "WagenC/TuerT5B/Leuchte"
+    ],
+    "t6": [
+     "WagenC/TuerT6A/Leuchte"
+    ]
+   }
   }
  },
  "meta": "mt-skoda47tcottbus-wagenpark"

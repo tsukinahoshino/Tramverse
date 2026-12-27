@@ -459,7 +459,8 @@ func _verify(city: Dictionary) -> void:
 		var names: Array = vehicle.visual.body_nodes.values() + vehicle.visual.bogie_nodes.values()
 		for group: Variant in vehicle.visual.get("part_nodes", {}).values():
 			for item: Variant in (group.values() if group is Dictionary else [group]):
-				names.append_array(item)
+				for path: Variant in item:
+					names.append_array(path if path is Array else [path])
 		_nodes(vehicle.visual.scene, names)
 	for name in DirAccess.get_files_at(_source.path_join("cabs")):
 		var cab := _read("cabs/" + name)

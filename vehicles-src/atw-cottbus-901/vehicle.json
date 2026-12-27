@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.4.0",
+ "format_version": "1.7.0",
  "id": "vh-atw-cottbus-901",
  "type_name": "Gotha T57 Tw 901 (Platzhalter)",
  "manufacturer": "VEB Waggonbau Gotha",
@@ -405,12 +405,6 @@
      "DrehgestellD1/Achse2"
     ]
    },
-   "pantograph_raised": [
-    "WagenA/StromabnehmerOben"
-   ],
-   "pantograph_lowered": [
-    "WagenA/StromabnehmerUnten"
-   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -425,6 +419,13 @@
    ],
    "indicators_right": [
     "WagenA/BlinkerRechts"
+   ],
+   "pantographs": [
+    [
+     "WagenA/Unterarm",
+     "WagenA/Oberarm",
+     "WagenA/Wippe"
+    ]
    ]
   }
  },

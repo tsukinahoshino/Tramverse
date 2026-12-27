@@ -1,6 +1,6 @@
 {
  "format": "tramverse.roads",
- "format_version": "1.6.0",
+ "format_version": "1.7.0",
  "package_id": "brandenburg-havel-current",
  "roads": [
   {
@@ -6898,7 +6898,7 @@
     {
      "crossing_id": "cx-o1617284559",
      "from_m": 44.08,
-     "to_m": 49.93
+     "to_m": 49.92
     }
    ],
    "claim": "derived",
@@ -7880,7 +7880,7 @@
     {
      "crossing_id": "cx-o12610053132",
      "from_m": 95.32,
-     "to_m": 101.87
+     "to_m": 101.86
     }
    ],
    "claim": "derived",

@@ -1,6 +1,6 @@
 {
   "format": "tramverse.cab-functions",
-  "format_version": "1.0.0",
+  "format_version": "1.1.0",
   "note": "Einheitliche Funktionen der Fahrerstände. Die Wirkung legt TvDriveCommand.apply() in game/contracts fest. Ein Fahrerstand braucht drive-brake oder drive und brake, dazu bell. Alles andere hängt vom Fahrzeug ab.",
   "functions": [
     { "id": "drive-brake", "kind": "axis", "range": [-1, 1], "label": "Fahr- und Bremshebel" },
@@ -26,6 +26,7 @@
     { "id": "battery", "kind": "toggle", "range": [0, 1], "label": "Batterie" },
     { "id": "cab-key", "kind": "toggle", "range": [0, 1], "label": "Fahrerstand besetzt" },
     { "id": "door-front", "kind": "trigger", "range": [0, 1], "label": "Vordere Tür" },
-    { "id": "interior-light", "kind": "toggle", "range": [0, 1], "label": "Innenlicht" }
+    { "id": "interior-light", "kind": "toggle", "range": [0, 1], "label": "Innenlicht" },
+    { "id": "deicing", "kind": "toggle", "range": [0, 1], "label": "Enteisung des Stromabnehmers" }
   ]
 }

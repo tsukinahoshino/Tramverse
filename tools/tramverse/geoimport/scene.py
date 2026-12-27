@@ -10,7 +10,7 @@ from .. import contracts, geometry as geo
 from .buildings import ROOF_TYPES
 from .common import slug, unique
 from .mesh import Mesh, Model
-from .ortho import MARGIN_M, PIXELS, PIXELS_FAR, texture_bytes
+from .ortho import MARGIN_M, PIXELS, PIXELS_AWAY, PIXELS_FAR, texture_bytes
 
 CHUNK = 250.0
 STEPS = {0: 5.0, 1: 12.5, 2: 25.0}     # Geländeraster je Detailstufe in Metern
@@ -523,7 +523,7 @@ def chunk_name(key):
     return f"ch-{key[0]}-{key[1]}"
 
 
-def build(package_id, track, found, terrain, origin, area, prov, out, report, format_version, ortho=None, platform_width=None, keep=None):
+def build(package_id, track, found, terrain, origin, area, prov, out, report, format_version, ortho=None, platform_width=None, keep=None, near_track=None):
     """Schreibt die Netze nach <out>/geometry und gibt city.json sowie die benutzten Kacheln zurück."""
     budgets = contracts.read_json(contracts.CONTRACTS / "budgets.android.json")["per_chunk"]
     node_heights = [n["position"][2] for n in track["nodes"]]
@@ -609,13 +609,14 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
             if model.heights:
                 heights_seen.extend((min(model.heights), max(model.heights)))
 
-        picture = ortho.picture(key) if ortho else None
+        pixels = PIXELS if near_track is None or key in near_track else PIXELS_AWAY
+        picture = ortho.picture(key, pixels) if ortho else None
         if picture:
             (out / "geometry" / "chunks" / cid).mkdir(parents=True, exist_ok=True)
             picture.save(out / "geometry" / "chunks" / cid / "luftbild.jpg", quality=88)
             sources = sorted({ortho.source_of[key]})
             pictured += 1
-            photo_meta = prov.meta("luftbild", ortho_sources, *prov.grade(sources), "Amtliches Luftbild als Bodentextur, umgerechnet auf 0,28 m je Bildpunkt.")
+            photo_meta = prov.meta("luftbild", ortho_sources, *prov.grade(sources), "Amtliches Luftbild als Bodentextur, umgerechnet auf 0,28 m je Bildpunkt, abseits der Gleise auf 0,57 m.")
         near = f"luftbild:{cid}" if picture else "farbe"
         far_look = f"luftbild-fern:{cid}" if picture else "farbe"
         ground_color = (255, 255, 255) if picture else OPEN_GROUND
@@ -647,7 +648,7 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
                                      "Brückendeck: Umriss aus dem Luftbild abgelesen, Höhe zwischen den Widerlagern gerade verbunden, Dicke und Übergang zum Gelände angenommen. Pfeiler und Geländer fehlen.")]
         for lod in STEPS:
             asset("terrain", lod, f"terrain{lod}", models[lod], [terrain_meta if covered else flat_meta] + ([photo_meta] if picture else []) + bridged,
-                  texture_bytes(PIXELS_FAR if lod == 2 else PIXELS) if picture else 0)
+                  texture_bytes(PIXELS_FAR if lod == 2 else pixels) if picture else 0)
 
         fixed = [0, 0]        # Dreiecke, die in Detailstufe 0 und 1 immer dabei sind
         if key in rails:

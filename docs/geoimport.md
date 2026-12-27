@@ -27,7 +27,7 @@ Alle fünf mit OSM-Gleisen und -Straßen, Luftbild DOP20, Geländemodell DGM1, L
 | Eingabe | Herkunft | Lizenz |
 |---|---|---|
 | `osm/netz.osm.json`, `osm/strassen.osm.json` | OpenStreetMap, Exporte aus overpass-turbo.eu, Datenstand 26.12.2026 | ODbL 1.0 |
-| `luftbild/*.jpg`, `gelaende/*.zip`, `gebaeude/*.zip` | DOP20, DGM1 und LoD2 der LGB, in Erfurt der GDI-Th. `tools/geodaten.py` lädt die amtlichen Kacheln und schneidet sie auf den Streifen am Gleis zu | dl-de/by-2-0, Erfurt CC BY 4.0 |
+| `luftbild/*.jpg`, `gelaende/*.zip`, `gebaeude/*.zip` | DOP20, DGM1 und LoD2 der LGB, in Erfurt der GDI-Th. `tools/geodaten.py` lädt die amtlichen Kacheln und schneidet sie auf den Streifen am Gleis zu. Kacheln, die mehr als 30 m vom Gleis entfernt sind, bekommen das Luftbild mit halber Auflösung | dl-de/by-2-0, Erfurt CC BY 4.0 |
 | `fahrplan/linie*.csv` | GTFS des VBB, in Erfurt des VMT, umgerechnet mit `tools/gtfs_ausschnitt.py` | CC BY 4.0 |
 
 ### Schalter für ganze Netze

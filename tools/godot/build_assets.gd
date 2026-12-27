@@ -86,7 +86,9 @@ func _save(resource: Resource, path: String) -> void:
 	_collect(resource, nested)
 	for part: Resource in nested:
 		part.resource_scene_unique_id = "r%d" % nested[part]
-	if ResourceSaver.save(resource, target, ResourceSaver.FLAG_COMPRESS) != OK:
+	# Für Windows bleiben Texturen unverpackt: Das Setup packt sie dann um ein Fünftel kleiner als schon verdichtete Dateien.
+	var plain := resource is ImageTexture and _compression == Image.COMPRESS_S3TC
+	if ResourceSaver.save(resource, target, ResourceSaver.FLAG_NONE if plain else ResourceSaver.FLAG_COMPRESS) != OK:
 		_fail("%s nicht gespeichert" % path)
 	resource.take_over_path(target)
 	ResourceSaver.set_uid(target, ResourceUID.create_id_for_path("res://" + _prefix + path))
@@ -250,8 +252,9 @@ func _material(name: String) -> Material:
 		if picture == null or not PHOTO_PX.has(kind):
 			_fail("%s: Luftbild fehlt" % name)
 			return made
-		if picture.get_width() != PHOTO_PX[kind]:
-			picture.resize(PHOTO_PX[kind], PHOTO_PX[kind], Image.INTERPOLATE_LANCZOS)
+		var pixels := mini(PHOTO_PX[kind], picture.get_width())      # abseits der Gleise ist die Vorlage schon kleiner
+		if picture.get_width() != pixels:
+			picture.resize(pixels, pixels, Image.INTERPOLATE_LANCZOS)
 		made.albedo_texture = _texture(picture, "chunks/%s/%s.res" % [chunk, kind])
 		made.vertex_color_use_as_albedo = false
 		made.texture_repeat = false

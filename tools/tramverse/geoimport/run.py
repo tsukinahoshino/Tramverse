@@ -13,7 +13,7 @@ from . import bridges as bridges_mod, buildings as buildings_mod, corridor, grad
 from .common import GeoImportError, Report, expand
 from .crs import Projector
 from .dgm import Bridge, Terrain, read_tiles
-from .ortho import Ortho
+from .ortho import NEAR_TRACK_M, Ortho
 from .provenance import PRESETS, Provenance
 from .tracks import TrackBuilder, test_route
 
@@ -151,10 +151,8 @@ def run(config_path, data_dir, out_dir):
             report.note(f"Unterführung {place['name']}: Gleishöhe gerade verbunden, das Bauwerk darüber fehlt")
         grades.level(track, builder.structures, below, lambda s, m: builder.point(s, m)[:2], report)
     track["masts"] = masts_mod.build(builder, track, projector, prov, report)
-    keep = None
-    if config.get("corridor_m"):
-        keep = corridor.cells((builder.point(s, float(m))[:2] for s, length in builder.length.items() for m in np.linspace(0.0, length, max(2, int(length / 10) + 1))),
-                              config["corridor_m"])
+    along = [builder.point(s, float(m))[:2] for s, length in builder.length.items() for m in np.linspace(0.0, length, max(2, int(length / 10) + 1))]
+    keep = corridor.cells(along, config["corridor_m"]) if config.get("corridor_m") else None
 
     def found():
         for path, source_id, profile in building_inputs:
@@ -163,7 +161,7 @@ def run(config_path, data_dir, out_dir):
 
     out = _prepare(out_dir)
     head = lambda name: {"format": f"tramverse.{name}", "format_version": FORMAT, "package_id": package_id}
-    city = scene.build(package_id, track, found(), terrain, origin, area, prov, out, report, FORMAT, Ortho(photos) if photos else None, builder.platform_width, keep)
+    city = scene.build(package_id, track, found(), terrain, origin, area, prov, out, report, FORMAT, Ortho(photos) if photos else None, builder.platform_width, keep, corridor.cells(along, NEAR_TRACK_M))
 
     stubs = []
     if config.get("roads"):

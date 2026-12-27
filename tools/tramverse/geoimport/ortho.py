@@ -9,7 +9,8 @@ from .common import GeoImportError
 
 CHUNK = 250
 MARGIN_M = 20.0          # Rand um die Kachel, damit Dächer über die Kachelgrenze ragen dürfen und Texturen nicht ausfransen
-PIXELS, PIXELS_FAR = 1024, 256
+PIXELS, PIXELS_AWAY, PIXELS_FAR = 1024, 512, 256   # am Gleis, abseits davon, aus der Ferne
+NEAR_TRACK_M = 30.0      # so weit vom Gleis gilt eine Kachel als nah
 
 
 def texture_bytes(pixels):

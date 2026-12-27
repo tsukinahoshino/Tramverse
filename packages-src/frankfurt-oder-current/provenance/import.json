@@ -1398,7 +1398,7 @@
    "valid_to": null,
    "quality": 1,
    "workflow": "raw",
-   "note": "Amtliches Luftbild als Bodentextur, umgerechnet auf 0,28 m je Bildpunkt."
+   "note": "Amtliches Luftbild als Bodentextur, umgerechnet auf 0,28 m je Bildpunkt, abseits der Gleise auf 0,57 m."
   },
   {
    "id": "mt-mast-angenommen",

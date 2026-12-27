@@ -48,8 +48,8 @@
    "path": "assets.android.cl-468-5798.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 4343552,
-   "sha256": "9f17d4258e488ca78a018e899387312b6143a1ceb365b0570ed2b056fc30b264"
+   "bytes": 3873696,
+   "sha256": "ed64d22ba4e627a1fc24549c6565bdd910355c3810b8f54c0d6d965f2d68e018"
   },
   {
    "path": "assets.android.cl-468-5799.pck",
@@ -62,22 +62,22 @@
    "path": "assets.android.cl-469-5798.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 8331936,
-   "sha256": "0de9c21a4567f343864118bf390c2bbdb974c43112159d98d333b4a09d84e27e"
+   "bytes": 7875456,
+   "sha256": "f0e39216a4ab42330640214eb73a6b180cd939bc5db4d34f4e8296bfe5ea693f"
   },
   {
    "path": "assets.android.cl-469-5799.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 10571908,
-   "sha256": "fb8101e07b2df84baaac7a4bb21bdef8f021b099ae1985cb6f498b2aa3c1c380"
+   "bytes": 8693412,
+   "sha256": "43648bcdb043e35c3acf9069f56c8155f1a03c546c5323db4cbfb62ec9143866"
   },
   {
    "path": "assets.android.cl-469-5800.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 1561708,
-   "sha256": "28d05ba21989d6f382c0b7bfbc1e510f4859ccc3d04aac842820889b3960440b"
+   "bytes": 1111948,
+   "sha256": "6393ce667c3697b9eb390684d47ae911e7224e55eabd08207fd005dd093307c5"
   },
   {
    "path": "assets.android.pck",
@@ -90,43 +90,43 @@
    "path": "assets.windows.cl-468-5798.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 4257312,
-   "sha256": "e24c712e3d8c9f9688da85fd1fd6dd86d3bd7bf63b53218dc790f0ad5cb0350b"
+   "bytes": 4183776,
+   "sha256": "be980079d74db6eb8d1e63caf43134b3b6a0ee563a68fc4a1ac667ad13d98436"
   },
   {
    "path": "assets.windows.cl-468-5799.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 5167272,
-   "sha256": "0424a78a96de25d0f3ba39a6349310549f24308291920183d99dc22d5158b433"
+   "bytes": 5664936,
+   "sha256": "8aa0bed5587839820e7db7c640594a85d3a45471bd8e6bcb56727f57c3323bf6"
   },
   {
    "path": "assets.windows.cl-469-5798.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 8222752,
-   "sha256": "462728403f649ae933235d41217b22f811db30b36d4ff6a08b0d9d0bfcecb76b"
+   "bytes": 8292704,
+   "sha256": "6be159ac41e5b526a018a41ffbe50c07f54e84763e3379837b2b17e2e95b4c62"
   },
   {
    "path": "assets.windows.cl-469-5799.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 10383108,
-   "sha256": "33064f635eb2f5d3a857149eba695114e8c965174d3b71f1a3fd220a7b2e8262"
+   "bytes": 9093988,
+   "sha256": "65d0a161f4ec4d319ae51efca208fbc84fb1444adcde3c010d3243ef1c313482"
   },
   {
    "path": "assets.windows.cl-469-5800.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 1528844,
-   "sha256": "684cb16f983a3a3a4c7d14f37e167f10ccf5d13b179c886a110771d114d2addd"
+   "bytes": 1227468,
+   "sha256": "986118e63943bf584cbb16997a4a99562761f488afb7795abb4f158e64aa946f"
   },
   {
    "path": "assets.windows.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 1294580,
-   "sha256": "cfc592c4a58fc84eb9a7cfe1e9ac398985567bb2753ff73e43e2d7880a015a3f"
+   "bytes": 1309524,
+   "sha256": "31cf2b90d4e43095b9a7f6f41ae8a2fe83caef0f66614cc02a3df35ff0254f97"
   },
   {
    "path": "cabs/cb-atw-frankfurt-2-a.json",
@@ -154,7 +154,7 @@
    "role": "network",
    "platform": "all",
    "bytes": 1794048,
-   "sha256": "ec42598cef758d69d6145454eef7fc97857891636433820e724fa7adfb852ee9"
+   "sha256": "ab9463aa2d7321fe6bb2884eae54710432303edd9604951aadfe431f2fddba2f"
   },
   {
    "path": "vehicles/vh-atw-frankfurt-2.json",
@@ -179,8 +179,8 @@
   }
  ],
  "sizes": {
-  "android_bytes": 33207549,
-  "windows_bytes": 32691901
+  "android_bytes": 29952957,
+  "windows_bytes": 31610429
  },
  "attribution": [
   "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet",
@@ -190,6 +190,6 @@
  "build": {
   "tool_version": "1.0.0",
   "source_commit": "b9b6e64f935a79ec61e7730ad34725552da8ee07",
-  "built_at": "2026-12-27T03:29:42Z"
+  "built_at": "2026-12-27T03:57:47Z"
  }
 }

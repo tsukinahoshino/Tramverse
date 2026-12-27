@@ -32,6 +32,8 @@ var _siren_m := 0.0
 var _siren_pitch := 1.0
 ## Fester Ton des Umrichters in Hz aus dem Fahrzeugprofil, 0 ohne Angabe.
 var converter_hz := 0.0
+## Türpieptöne (Warnton beim Schließen, Quittung am Türtaster). Tatra-Wagen klingen anders, ihr Ton ist nicht belegt.
+var door_beeps := true
 ## Laufendes Gerät eines Arbeitswagens, siehe work_view.gd.
 var work := &""
 
@@ -205,9 +207,9 @@ func _events(state: TvVehicleState, inside: bool, now: float) -> void:
 			_shot("tuer_zu", -12.0 - minf(i, 4) * 1.5)
 		_ways[i] = way
 	# Öffnen mehrere Türen im selben Augenblick, hat das Pult sie geöffnet und kein Fahrgast gedrückt.
-	if pushed == 1:
+	if pushed == 1 and door_beeps:
 		_shot("taster", -20.0 if inside else -17.0)
-	if state.doors_closing and now > _next_chime:
+	if door_beeps and state.doors_closing and now > _next_chime:
 		_shot("warnton", -14.0)
 		_next_chime = now + 0.492
 	_doors = state.doors

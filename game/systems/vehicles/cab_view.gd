@@ -353,7 +353,7 @@ func set_overlay(shown: bool) -> void:
 ## angenommen. Es steht etwas höher als dort, damit die Bedienflächen es nicht verdecken.
 ## Ein Knoten Pult/ibis im Modell geht vor.
 const DEVICE_M := Vector2(0.30, 0.169)
-const DEVICE_AT := Transform3D(Basis(Vector3(0.9063, 0.0, -0.4226), Vector3(-0.1786, 0.9063, -0.3830), Vector3(0.3830, 0.4226, 0.8214)), Vector3(-0.60, 1.765, 0.55))
+const DEVICE_AT := Transform3D(Basis(Vector3(0.9063, 0.0, -0.4226), Vector3(-0.1786, 0.9063, -0.3830), Vector3(0.3830, 0.4226, 0.8214)), Vector3(-0.66, 1.80, 0.55))
 
 
 func show_device(picture: Texture2D) -> void:
@@ -369,23 +369,21 @@ func show_device(picture: Texture2D) -> void:
 		if place:
 			_device.transform = place.transform
 		add_child(_device)
-		var case := MeshInstance3D.new()
-		var body := BoxMesh.new()
-		body.size = Vector3(DEVICE_M.x + 0.016, DEVICE_M.y + 0.016, 0.035)
-		case.mesh = body
-		case.position.z = -0.0185
 		var dark := StandardMaterial3D.new()
 		dark.albedo_color = Color("17181b")
 		dark.roughness = 0.7
-		case.material_override = dark
-		_device.add_child(case)
-		var foot := MeshInstance3D.new()
-		var post := BoxMesh.new()
-		post.size = Vector3(0.05, 0.30, 0.03)
-		foot.mesh = post
-		foot.position = Vector3(0.0, -DEVICE_M.y / 2.0 - 0.13, -0.035)
-		foot.material_override = dark
-		_device.add_child(foot)
+		var rim := StandardMaterial3D.new()
+		rim.albedo_color = Color("2c2e33")
+		rim.roughness = 0.55
+		var wide := DEVICE_M.x + 0.07
+		var high := DEVICE_M.y + 0.07
+		# Pultaufbau, in dem das Gerät sitzt, und sein Sockel bis aufs Pult. Maße angenommen.
+		_block(Vector3(wide, high, 0.11), Vector3(0.0, 0.0, -0.057), dark)
+		_block(Vector3(wide, 0.34, 0.10), Vector3(0.0, -high / 2.0 - 0.17, -0.062), dark)
+		# Erhabener Rahmen ringsum, der Bildschirm liegt darin vertieft.
+		for side: float in [-1.0, 1.0]:
+			_block(Vector3(0.028, high, 0.016), Vector3(side * (wide - 0.028) / 2.0, 0.0, 0.004), rim)
+			_block(Vector3(wide - 0.056, 0.028, 0.016), Vector3(0.0, side * (high - 0.028) / 2.0, 0.004), rim)
 		_device_face = MeshInstance3D.new()
 		var face := QuadMesh.new()
 		face.size = DEVICE_M
@@ -396,6 +394,16 @@ func show_device(picture: Texture2D) -> void:
 		_device_face.material_override = glow
 		_device.add_child(_device_face)
 	(_device_face.material_override as StandardMaterial3D).albedo_texture = picture
+
+
+func _block(size: Vector3, at: Vector3, material: Material) -> void:
+	var part := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = size
+	part.mesh = box
+	part.position = at
+	part.material_override = material
+	_device.add_child(part)
 
 
 func device_corners() -> PackedVector3Array:

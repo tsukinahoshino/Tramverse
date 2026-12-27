@@ -4,7 +4,7 @@ extends RefCounted
 
 ## Bewölkung, Sonnenanteil, Streulicht, Graustufe, Dunst je Meter, Nässe, Schnee
 const WEATHER := {
-	&"clear": [0.16, 1.0, 1.0, 0.0, 0.0011, 0.0, 0.0],
+	&"clear": [0.16, 1.0, 1.0, 0.0, 0.0006, 0.0, 0.0],
 	&"cloudy": [0.72, 0.32, 1.10, 0.55, 0.0008, 0.0, 0.0],
 	&"rain": [1.0, 0.06, 0.95, 0.85, 0.0032, 1.0, 0.0],
 	&"snow": [1.0, 0.10, 1.10, 0.70, 0.0048, 0.2, 1.0],

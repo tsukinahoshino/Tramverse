@@ -4,7 +4,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 
 ## Zahlen
 
-- Übergänge aus gemeinsamen Punkten von Gleis und Straße: 23
+- Übergänge aus gemeinsamen Punkten von Gleis und Straße: 18
 - Brückendecks aus OSM: 69
 - Rechtsfahrregel an Wegen mit bekannter Richtung bestätigt: 457 von 464
 - Glättung: größte Verschiebung eines OSM-Punkts m: 1.35
@@ -14,7 +14,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Segmente: 475
 - Gleislänge m: 98393.9
 - Weichen: 209
-- Kreuzungen: 123
+- Kreuzungen: 257
 - Haltestellen: 96
 - Bahnsteige: 188
 - größte Abweichung von der OSM-Linie m: 1.75
@@ -29,10 +29,10 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Straßen aus OSM: 79
 - Straßenknoten: 23
 - Straßennetz km: 19.6
-- Straßen- und Wegstücke an Querungen (angenommen): 18
+- Straßen- und Wegstücke an Querungen (angenommen): 88
 - Geschwindigkeitstafeln mit Wirkung auf das Tempo: 6
-- Signale aus OSM (Standort unbestätigt): 9
-- Übergänge mit Ampelsteuerung: 8
+- Signale aus OSM (Standort unbestätigt): 16
+- Übergänge mit Ampelsteuerung: 20
 - Linie 1 nach Rieth m: 6712
 - Linie 1 nach Thüringenhalle m: 8302
 - Linie 1 nach Europaplatz m: 9074
@@ -89,9 +89,14 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - 34 Gebäude ragen näher als 1.6 m an eine Gleisachse und fehlen im Paket – Durchfahrten und Brücken prüfen
 - 96 Gebäude ohne brauchbaren Grundriss oder ohne Höhe übersprungen
 - Geländemodell hat 5 Lücken im 5-m-Raster; dort steht die mittlere Gleishöhe
+- Signal 3797407737: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o1438271505-o3797407756. Fahrtrichtung oder Signal prüfen
+- Signal 3797407887: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o1438271561-o3797407930. Fahrtrichtung oder Signal prüfen
+- Signal 3797407916: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o1438271499-o3797407954. Fahrtrichtung oder Signal prüfen
+- Signal 3797408083: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o1438362520-o3797408083. Fahrtrichtung oder Signal prüfen
+- Signal 3797408108: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o428564129-o3797408108. Fahrtrichtung oder Signal prüfen
 - Signal 3992083960: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o3992083960-o1223091044. Fahrtrichtung oder Signal prüfen
 - Signal 13602978933: OSM nennt nicht Halt und Fahrt, übersprungen
-- 9 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
+- 16 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
 
 ## Hinweise
 
@@ -145,21 +150,23 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Signal 3077328678: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
 - Signal 3077328679: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
 - Signal 3077328680: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
-- Signal 3797407737: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
-- Signal 3797407887: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
-- Signal 3797407916: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
-- Signal 3797408083: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
-- Signal 3797408108: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
-- Signal 9470880235: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
-- Signal 9470880236: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
-- Signal 13602978934: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 13602978934: Tafel DE-BOStrab:st23 steht nicht im Signalkatalog, übersprungen
+- Signal 13645762709: Tafel DE-BOStrab:st24a steht nicht im Signalkatalog, übersprungen
 - Signal 13645762710: Begriff ? steht nicht im Signalkatalog, weggelassen
 - Fahrsignal 13645762710: OSM nennt voraus keine Ampel. Angenommen ist, dass es cx-o2501213223 sichert
 - Signal 13645762710: Begriff w0 steht nicht im Signalkatalog, weggelassen
 - Weichensignal 13645762710: passt nicht zur nächsten Weiche sw-o1224117681, das Signal bleibt dunkel
-- Ampel ct-o1223091059: cx-o1223091059, cx-o1224123074, cx-o1224123087, cx-o1224123121, cx-o1430931601, cx-o2501213223, Signale sl-o13645762710
+- Signal 13645762712: Tafel DE-BOStrab:st24a steht nicht im Signalkatalog, übersprungen
+- Ampel ct-o1215283878: cx-o1215283878, cx-o1215283904, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel ct-o1223091059: cx-o1223091059, cx-o1224123074, cx-o1224123087, cx-o1224123121, cx-o1430931601, cx-o2501213223, cx-o981060492, Signale sl-o13645762710
+- Ampel ct-o13889947: cx-o13889947, cx-o1438333239, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel ct-o1438333233: cx-o1438333233, cx-o196166600, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel ct-o1440123721: cx-o1440123721, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
 - Ampel ct-o2046485912: cx-o2046485912, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
 - Ampel ct-o2046644225: cx-o2046644225, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel ct-o28235420: cx-o28235420, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel ct-o334485344: cx-o334485344, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel ct-o8906219912: cx-o8906219912, cx-o8906219913, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
 
 ## Quellen und Lizenzen
 

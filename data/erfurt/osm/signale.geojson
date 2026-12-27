@@ -1,0 +1,2912 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-27T22:06:06Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "node/13889947",
+      "properties": {
+        "@id": "node/13889947",
+        "level_crossing": "traffic_signals",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0358336,
+          50.9741351
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/26558144",
+      "properties": {
+        "@id": "node/26558144",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0141684,
+          50.9885093
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/29865134",
+      "properties": {
+        "@id": "node/29865134",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0407151,
+          50.9659857
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/59748829",
+      "properties": {
+        "@id": "node/59748829",
+        "crossing": "unmarked",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.035924,
+          50.9739915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/78023362",
+      "properties": {
+        "@id": "node/78023362",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0225304,
+          51.0028901
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/78023370",
+      "properties": {
+        "@id": "node/78023370",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0220781,
+          51.0027719
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/196166600",
+      "properties": {
+        "@id": "node/196166600",
+        "level_crossing": "traffic_signals",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0357959,
+          50.9741929
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/246149260",
+      "properties": {
+        "@id": "node/246149260",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0764753,
+          50.9508832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/259515256",
+      "properties": {
+        "@id": "node/259515256",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.062887,
+          50.9505741
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/263708420",
+      "properties": {
+        "@id": "node/263708420",
+        "crossing": "uncontrolled",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9554206,
+          50.9718723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/269225931",
+      "properties": {
+        "@id": "node/269225931",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0325304,
+          51.005884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/270356978",
+      "properties": {
+        "@id": "node/270356978",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0197919,
+          51.0023351
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/270614571",
+      "properties": {
+        "@id": "node/270614571",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0168525,
+          50.9861045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/270645702",
+      "properties": {
+        "@id": "node/270645702",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9831189,
+          50.9581709
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/275226339",
+      "properties": {
+        "@id": "node/275226339",
+        "crossing": "uncontrolled",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.956432,
+          50.9716218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/298462087",
+      "properties": {
+        "@id": "node/298462087",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0136411,
+          51.0056721
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/300388877",
+      "properties": {
+        "@id": "node/300388877",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0149346,
+          51.0035793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/331130475",
+      "properties": {
+        "@id": "node/331130475",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0177038,
+          50.9853365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/331399848",
+      "properties": {
+        "@id": "node/331399848",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.984736,
+          50.9588233
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/334413696",
+      "properties": {
+        "@id": "node/334413696",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0319672,
+          50.9682186
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/334485344",
+      "properties": {
+        "@id": "node/334485344",
+        "crossing:light": "yes",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9917875,
+          51.0136167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/335112642",
+      "properties": {
+        "@id": "node/335112642",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.011484,
+          50.9964745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/442078514",
+      "properties": {
+        "@id": "node/442078514",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.984868,
+          50.9586746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/472655784",
+      "properties": {
+        "@id": "node/472655784",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0594945,
+          50.9570218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/472655879",
+      "properties": {
+        "@id": "node/472655879",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0600668,
+          50.9569122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/566123986",
+      "properties": {
+        "@id": "node/566123986",
+        "crossing": "uncontrolled",
+        "name": "Talknoten",
+        "railway": "tram_crossing",
+        "railway:electricity": "power_supply",
+        "railway:electricity:ref": "050411",
+        "source": "survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0273306,
+          50.9876972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/600227547",
+      "properties": {
+        "@id": "node/600227547",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0095509,
+          50.9957274
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/981060492",
+      "properties": {
+        "@id": "node/981060492",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0342498,
+          50.9691182
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1198204146",
+      "properties": {
+        "@id": "node/1198204146",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0115401,
+          50.9718366
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1198204152",
+      "properties": {
+        "@id": "node/1198204152",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0114839,
+          50.9718306
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1203519902",
+      "properties": {
+        "@id": "node/1203519902",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0678117,
+          50.9509843
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1203520038",
+      "properties": {
+        "@id": "node/1203520038",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0678239,
+          50.9509557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1203565723",
+      "properties": {
+        "@id": "node/1203565723",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0764261,
+          50.9508669
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1206036468",
+      "properties": {
+        "@id": "node/1206036468",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0415794,
+          50.9819272
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1212266171",
+      "properties": {
+        "@id": "node/1212266171",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0347753,
+          50.9599071
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1215283878",
+      "properties": {
+        "@id": "node/1215283878",
+        "crossing": "traffic_signals",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0317284,
+          50.9678731
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1215283904",
+      "properties": {
+        "@id": "node/1215283904",
+        "crossing": "traffic_signals",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0316868,
+          50.9678632
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1215323393",
+      "properties": {
+        "@id": "node/1215323393",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0319963,
+          50.9681895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1215323395",
+      "properties": {
+        "@id": "node/1215323395",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0317012,
+          50.9680257
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1215323407",
+      "properties": {
+        "@id": "node/1215323407",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0317631,
+          50.9680447
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1215323451",
+      "properties": {
+        "@id": "node/1215323451",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0317345,
+          50.968124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1215323459",
+      "properties": {
+        "@id": "node/1215323459",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0317462,
+          50.9680944
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1215744068",
+      "properties": {
+        "@id": "node/1215744068",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0293232,
+          50.9675132
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1215744070",
+      "properties": {
+        "@id": "node/1215744070",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0293117,
+          50.9675332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1217177872",
+      "properties": {
+        "@id": "node/1217177872",
+        "crossing": "unmarked",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0367942,
+          50.9726547
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1222992153",
+      "properties": {
+        "@id": "node/1222992153",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0407542,
+          50.9659914
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1222998745",
+      "properties": {
+        "@id": "node/1222998745",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0404803,
+          50.9683942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1222998753",
+      "properties": {
+        "@id": "node/1222998753",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0407932,
+          50.9695454
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1222998787",
+      "properties": {
+        "@id": "node/1222998787",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0407491,
+          50.9695443
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1222998811",
+      "properties": {
+        "@id": "node/1222998811",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0403527,
+          50.9672451
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1222998823",
+      "properties": {
+        "@id": "node/1222998823",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0404443,
+          50.9684014
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1222998828",
+      "properties": {
+        "@id": "node/1222998828",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0403939,
+          50.9672485
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1223079696",
+      "properties": {
+        "@id": "node/1223079696",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0342717,
+          50.9690967
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1223091054",
+      "properties": {
+        "@id": "node/1223091054",
+        "description": "Geschwindigkeitssignal für 30 km/h in nordöstlicher Richtung",
+        "operator": "DB Netz AG",
+        "railway": "signal",
+        "railway:signal:direction": "forward",
+        "railway:signal:speed_limit": "DE-BOStrab:g4",
+        "railway:signal:speed_limit:form": "sign",
+        "railway:signal:speed_limit:speed": "30"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0364059,
+          50.9706271
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1224106341",
+      "properties": {
+        "@id": "node/1224106341",
+        "maxheight": "default",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0377379,
+          50.9714939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1359333230",
+      "properties": {
+        "@id": "node/1359333230",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0347243,
+          50.9599023
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1369710801",
+      "properties": {
+        "@id": "node/1369710801",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9846945,
+          50.9588636
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1392629799",
+      "properties": {
+        "@id": "node/1392629799",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9711203,
+          50.9722809
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1438333233",
+      "properties": {
+        "@id": "node/1438333233",
+        "level_crossing": "traffic_signals",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.035833,
+          50.9742149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1438333239",
+      "properties": {
+        "@id": "node/1438333239",
+        "level_crossing": "traffic_signals",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0358688,
+          50.9741564
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1438333245",
+      "properties": {
+        "@id": "node/1438333245",
+        "crossing": "unmarked",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0368472,
+          50.9726709
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1438434480",
+      "properties": {
+        "@id": "node/1438434480",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0187757,
+          50.9743263
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1438658011",
+      "properties": {
+        "@id": "node/1438658011",
+        "crossing": "unmarked",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0362714,
+          50.9735238
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1438724366",
+      "properties": {
+        "@id": "node/1438724366",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0253235,
+          50.9720402
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439206827",
+      "properties": {
+        "@id": "node/1439206827",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0029828,
+          50.9743927
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439228333",
+      "properties": {
+        "@id": "node/1439228333",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9606776,
+          50.9716042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439228334",
+      "properties": {
+        "@id": "node/1439228334",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9610156,
+          50.971888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439228335",
+      "properties": {
+        "@id": "node/1439228335",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9609458,
+          50.9718938
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439228350",
+      "properties": {
+        "@id": "node/1439228350",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9606996,
+          50.9715836
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439250053",
+      "properties": {
+        "@id": "node/1439250053",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0297436,
+          50.9830239
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439270219",
+      "properties": {
+        "@id": "node/1439270219",
+        "crossing": "uncontrolled",
+        "name": "Talknoten",
+        "railway": "tram_crossing",
+        "railway:electricity": "power_supply",
+        "railway:electricity:ref": "050411",
+        "source": "survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0273004,
+          50.9876921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439316793",
+      "properties": {
+        "@id": "node/1439316793",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0220894,
+          51.0027481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439316795",
+      "properties": {
+        "@id": "node/1439316795",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0198014,
+          51.0023212
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439316804",
+      "properties": {
+        "@id": "node/1439316804",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0225488,
+          51.0028658
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439342035",
+      "properties": {
+        "@id": "node/1439342035",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0136631,
+          51.0056342
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439387128",
+      "properties": {
+        "@id": "node/1439387128",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.03257,
+          51.0058706
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439387143",
+      "properties": {
+        "@id": "node/1439387143",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0317216,
+          51.0048327
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439387147",
+      "properties": {
+        "@id": "node/1439387147",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0326882,
+          51.0065468
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1439387282",
+      "properties": {
+        "@id": "node/1439387282",
+        "crossing": "uncontrolled",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0325844,
+          51.0057528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1440165777",
+      "properties": {
+        "@id": "node/1440165777",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0141393,
+          50.9884958
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1440165792",
+      "properties": {
+        "@id": "node/1440165792",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0176783,
+          50.9853248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1440165825",
+      "properties": {
+        "@id": "node/1440165825",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0168189,
+          50.9860866
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1440192913",
+      "properties": {
+        "@id": "node/1440192913",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0095263,
+          50.9957587
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1480382467",
+      "properties": {
+        "@id": "node/1480382467",
+        "operator": "SWE Erfurter Verkehrsbetriebe AG",
+        "railway": "tram_level_crossing",
+        "railway:electricity": "joint",
+        "railway:electricity:jumpering": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.032627,
+          51.0056652
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1537937594",
+      "properties": {
+        "@id": "node/1537937594",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0265833,
+          50.989509
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1537937595",
+      "properties": {
+        "@id": "node/1537937595",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0266243,
+          50.9895151
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1584131137",
+      "properties": {
+        "@id": "node/1584131137",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9780995,
+          50.9714753
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1584131139",
+      "properties": {
+        "@id": "node/1584131139",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9781012,
+          50.9714996
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1584583785",
+      "properties": {
+        "@id": "node/1584583785",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9711321,
+          50.9722457
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1588246218",
+      "properties": {
+        "@id": "node/1588246218",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0057879,
+          50.9695263
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1588246219",
+      "properties": {
+        "@id": "node/1588246219",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.005763,
+          50.9695522
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1588246222",
+      "properties": {
+        "@id": "node/1588246222",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.006537,
+          50.9697959
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1588246223",
+      "properties": {
+        "@id": "node/1588246223",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0065137,
+          50.9698231
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1588246226",
+      "properties": {
+        "@id": "node/1588246226",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0068616,
+          50.9699094
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1588246227",
+      "properties": {
+        "@id": "node/1588246227",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0068391,
+          50.9699344
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1588272539",
+      "properties": {
+        "@id": "node/1588272539",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0316378,
+          50.9680617
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1588272543",
+      "properties": {
+        "@id": "node/1588272543",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.031635,
+          50.9680888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2026237119",
+      "properties": {
+        "@id": "node/2026237119",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0374372,
+          50.9718106
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2026237121",
+      "properties": {
+        "@id": "node/2026237121",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0374897,
+          50.9718267
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2026237165",
+      "properties": {
+        "@id": "node/2026237165",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0373175,
+          50.972051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2042477169",
+      "properties": {
+        "@id": "node/2042477169",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0326371,
+          51.0065483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2042501638",
+      "properties": {
+        "@id": "node/2042501638",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0317423,
+          51.0048204
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2042501722",
+      "properties": {
+        "@id": "node/2042501722",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0325636,
+          51.0055263
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2046255811",
+      "properties": {
+        "@id": "node/2046255811",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0316854,
+          51.0048542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2046504937",
+      "properties": {
+        "@id": "node/2046504937",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0265919,
+          51.0026124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2046511538",
+      "properties": {
+        "@id": "node/2046511538",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0272517,
+          51.0015864
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2046517410",
+      "properties": {
+        "@id": "node/2046517410",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0259312,
+          51.0036534
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2046517432",
+      "properties": {
+        "@id": "node/2046517432",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0258935,
+          51.0036367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2305245210",
+      "properties": {
+        "@id": "node/2305245210",
+        "crossing": "unmarked",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0366777,
+          50.9728128
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2305245215",
+      "properties": {
+        "@id": "node/2305245215",
+        "crossing": "unmarked",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.036733,
+          50.9728278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2317923007",
+      "properties": {
+        "@id": "node/2317923007",
+        "maxheight": "default",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0377109,
+          50.9714829
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2416049466",
+      "properties": {
+        "@id": "node/2416049466",
+        "railway": "signal",
+        "railway:signal:direction": "forward",
+        "railway:signal:stop": "DE-ESO:ne5",
+        "railway:signal:stop:form": "sign"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0356349,
+          50.9744488
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3077328677",
+      "properties": {
+        "@id": "node/3077328677",
+        "railway": "signal",
+        "railway:signal:direction": "forward",
+        "railway:signal:stop": "DE-ESO:ne5",
+        "railway:signal:stop:form": "sign"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0359959,
+          50.9739487
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3077328678",
+      "properties": {
+        "@id": "node/3077328678",
+        "operator": "SWE Erfurter Verkehrsbetriebe AG",
+        "railway": "signal",
+        "railway:electricity": "joint",
+        "railway:electricity:jumpering": "possible",
+        "railway:electricity:ref": "040710",
+        "railway:signal:direction": "forward",
+        "railway:signal:speed_limit:form": "sign",
+        "railway:signal:speed_limit:speed": "30",
+        "source:railway:electricity": "survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0356946,
+          50.9743576
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3077328679",
+      "properties": {
+        "@id": "node/3077328679",
+        "operator": "SWE Erfurter Verkehrsbetriebe AG",
+        "railway": "signal",
+        "railway:electricity": "joint",
+        "railway:electricity:jumpering": "possible",
+        "railway:electricity:ref": "040710",
+        "railway:signal:direction": "forward",
+        "railway:signal:speed_limit:form": "sign",
+        "railway:signal:speed_limit:speed": "20",
+        "source:railway:electricity": "survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0357346,
+          50.9743716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3077328680",
+      "properties": {
+        "@id": "node/3077328680",
+        "railway": "signal",
+        "railway:signal:direction": "forward",
+        "railway:signal:speed_limit": "DE-ESO:lf7",
+        "railway:signal:speed_limit:form": "sign",
+        "railway:signal:speed_limit:speed": "20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0344626,
+          50.9759483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3797407737",
+      "properties": {
+        "@id": "node/3797407737",
+        "entrance": "railway",
+        "railway": "signal",
+        "railway:signal:direction": "both",
+        "railway:signal:minor": "DE-BOStrab:sh2",
+        "railway:signal:minor:form": "sign",
+        "railway:signal:position": "in_track",
+        "ref": "8"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0083777,
+          50.9941728
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3797407887",
+      "properties": {
+        "@id": "node/3797407887",
+        "entrance": "railway",
+        "railway": "signal",
+        "railway:signal:direction": "both",
+        "railway:signal:minor": "DE-BOStrab:sh2",
+        "railway:signal:minor:form": "sign",
+        "railway:signal:position": "in_track",
+        "ref": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0082354,
+          50.9943445
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3797407916",
+      "properties": {
+        "@id": "node/3797407916",
+        "entrance": "railway",
+        "railway": "signal",
+        "railway:signal:direction": "both",
+        "railway:signal:minor": "DE-BOStrab:sh2",
+        "railway:signal:minor:form": "sign",
+        "railway:signal:position": "in_track",
+        "ref": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0082003,
+          50.9943868
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3797408083",
+      "properties": {
+        "@id": "node/3797408083",
+        "access": "private",
+        "barrier": "lift_gate",
+        "psv": "yes",
+        "railway": "signal",
+        "railway:signal:direction": "both",
+        "railway:signal:minor": "DE-BOStrab:sh2",
+        "railway:signal:minor:form": "sign",
+        "railway:signal:position": "in_track"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0089376,
+          50.9944725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3797408108",
+      "properties": {
+        "@id": "node/3797408108",
+        "access": "private",
+        "barrier": "lift_gate",
+        "psv": "yes",
+        "railway": "signal",
+        "railway:signal:direction": "both",
+        "railway:signal:minor": "DE-BOStrab:sh2",
+        "railway:signal:minor:form": "sign",
+        "railway:signal:position": "in_track"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0089201,
+          50.9944949
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3804730041",
+      "properties": {
+        "@id": "node/3804730041",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0222641,
+          50.9728299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3992083960",
+      "properties": {
+        "@id": "node/3992083960",
+        "description": "Geschwindigkeitssignal für 30 km/h in nordöstlicher Richtung",
+        "operator": "DB Netz AG",
+        "railway": "signal",
+        "railway:signal:direction": "backward",
+        "railway:signal:speed_limit": "DE-BOStrab:g4",
+        "railway:signal:speed_limit:form": "sign",
+        "railway:signal:speed_limit:speed": "30"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.036366,
+          50.9706346
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4367900144",
+      "properties": {
+        "@id": "node/4367900144",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0372653,
+          50.972035
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4447862342",
+      "properties": {
+        "@id": "node/4447862342",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0210993,
+          50.9656943
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4545413618",
+      "properties": {
+        "@id": "node/4545413618",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0049102,
+          50.9750493
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4545413619",
+      "properties": {
+        "@id": "node/4545413619",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0049224,
+          50.9750328
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4545661529",
+      "properties": {
+        "@id": "node/4545661529",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0194597,
+          50.9640061
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4545690696",
+      "properties": {
+        "@id": "node/4545690696",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0201283,
+          50.9646475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4546783488",
+      "properties": {
+        "@id": "node/4546783488",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0315328,
+          50.9680359
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4546783989",
+      "properties": {
+        "@id": "node/4546783989",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0315273,
+          50.9680605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4547521597",
+      "properties": {
+        "@id": "node/4547521597",
+        "crossing": "unmarked",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0364234,
+          50.9732813
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4547521601",
+      "properties": {
+        "@id": "node/4547521601",
+        "crossing": "unmarked",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0364529,
+          50.9731543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7808818843",
+      "properties": {
+        "@id": "node/7808818843",
+        "crossing": "uncontrolled",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9553752,
+          50.9718452
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7834975580",
+      "properties": {
+        "@id": "node/7834975580",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0187456,
+          50.9743418
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7835195330",
+      "properties": {
+        "@id": "node/7835195330",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0249046,
+          50.9719159
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7835195331",
+      "properties": {
+        "@id": "node/7835195331",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0265546,
+          50.9724459
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7835195332",
+      "properties": {
+        "@id": "node/7835195332",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0269547,
+          50.9725851
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7835195335",
+      "properties": {
+        "@id": "node/7835195335",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0260892,
+          50.9723023
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7835195336",
+      "properties": {
+        "@id": "node/7835195336",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0263602,
+          50.9723859
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7835195337",
+      "properties": {
+        "@id": "node/7835195337",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0254908,
+          50.9721024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7859385135",
+      "properties": {
+        "@id": "node/7859385135",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0223804,
+          50.9727593
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8050092020",
+      "properties": {
+        "@id": "node/8050092020",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0983834,
+          50.9522664
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8128563273",
+      "properties": {
+        "@id": "node/8128563273",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0269873,
+          50.9728101
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8210064789",
+      "properties": {
+        "@id": "node/8210064789",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.040782,
+          50.9650677
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8210064790",
+      "properties": {
+        "@id": "node/8210064790",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0408214,
+          50.9650696
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8906219912",
+      "properties": {
+        "@id": "node/8906219912",
+        "crossing": "traffic_signals",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0094472,
+          51.0046978
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8906219913",
+      "properties": {
+        "@id": "node/8906219913",
+        "crossing": "traffic_signals",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.009419,
+          51.0047285
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8925377558",
+      "properties": {
+        "@id": "node/8925377558",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0415969,
+          50.9819025
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9470880235",
+      "properties": {
+        "@id": "node/9470880235",
+        "railway": "signal",
+        "railway:signal:direction": "forward",
+        "railway:signal:tram": "st7"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0357374,
+          50.9742867
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9470880236",
+      "properties": {
+        "@id": "node/9470880236",
+        "railway": "signal",
+        "railway:signal:direction": "forward",
+        "railway:signal:tram": "st7"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0357787,
+          50.9742992
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10220605202",
+      "properties": {
+        "@id": "node/10220605202",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.040772,
+          50.9652569
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10220605203",
+      "properties": {
+        "@id": "node/10220605203",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.040816,
+          50.9652615
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10290333332",
+      "properties": {
+        "@id": "node/10290333332",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0356681,
+          50.9705754
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10716512576",
+      "properties": {
+        "@id": "node/10716512576",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.032348,
+          50.9816984
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10839092260",
+      "properties": {
+        "@id": "node/10839092260",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.076708,
+          50.9495444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10839092261",
+      "properties": {
+        "@id": "node/10839092261",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0766656,
+          50.9495433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10959126128",
+      "properties": {
+        "@id": "node/10959126128",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0324764,
+          50.9816097
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11222378745",
+      "properties": {
+        "@id": "node/11222378745",
+        "crossing": "uncontrolled",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.9561379,
+          50.9714048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11382542829",
+      "properties": {
+        "@id": "node/11382542829",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0198801,
+          51.0023358
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11382542830",
+      "properties": {
+        "@id": "node/11382542830",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0198727,
+          51.0023504
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11532653800",
+      "properties": {
+        "@id": "node/11532653800",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0325792,
+          51.0058684
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11750943323",
+      "properties": {
+        "@id": "node/11750943323",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0313335,
+          50.9680144
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11750943324",
+      "properties": {
+        "@id": "node/11750943324",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0313449,
+          50.9679907
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12246159500",
+      "properties": {
+        "@id": "node/12246159500",
+        "railway": "signal",
+        "railway:signal:direction": "forward",
+        "railway:signal:position": "overhead",
+        "railway:signal:speed_limit": "DE-BOStrab:g2a",
+        "railway:signal:speed_limit:form": "sign",
+        "railway:signal:speed_limit:speed": "20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0368367,
+          50.9725958
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13461405363",
+      "properties": {
+        "@id": "node/13461405363",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0319564,
+          50.9819293
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13461405364",
+      "properties": {
+        "@id": "node/13461405364",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0304866,
+          50.9825895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13461405367",
+      "properties": {
+        "@id": "node/13461405367",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0314937,
+          50.974458
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13461405368",
+      "properties": {
+        "@id": "node/13461405368",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0314602,
+          50.9745009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13461405369",
+      "properties": {
+        "@id": "node/13461405369",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0309984,
+          50.9741725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13461405372",
+      "properties": {
+        "@id": "node/13461405372",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0289924,
+          50.973284
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13461405373",
+      "properties": {
+        "@id": "node/13461405373",
+        "railway": "tram_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0284682,
+          50.9730783
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13461405375",
+      "properties": {
+        "@id": "node/13461405375",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0275495,
+          50.9727664
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13602978933",
+      "properties": {
+        "@id": "node/13602978933",
+        "railway": "signal",
+        "railway:signal:direction": "forward",
+        "railway:signal:main": "DE-BOStrab:f",
+        "railway:signal:main:form": "light",
+        "railway:signal:position": "right"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0377058,
+          50.9713748
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13602978934",
+      "properties": {
+        "@id": "node/13602978934",
+        "check_date": "2026-02-11",
+        "railway": "signal",
+        "railway:signal:direction": "forward",
+        "railway:signal:minor": "DE-BOStrab:st23",
+        "railway:signal:minor:form": "sign",
+        "railway:signal:minor:type": "give_way",
+        "railway:signal:position": "overhead"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0376803,
+          50.9715081
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13645762708",
+      "properties": {
+        "@id": "node/13645762708",
+        "check_date": "2026-03-13",
+        "railway": "signal",
+        "railway:signal:catenary_mast": "no",
+        "railway:signal:direction": "forward",
+        "railway:signal:position": "overhead",
+        "railway:signal:speed_limit": "DE-BOStrab:g4",
+        "railway:signal:speed_limit:form": "sign",
+        "railway:signal:speed_limit:speed": "20"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0390296,
+          50.9714504
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13645762709",
+      "properties": {
+        "@id": "node/13645762709",
+        "check_date": "2026-03-13",
+        "note": "gemeinsames Signal für beide Gleise",
+        "railway": "signal",
+        "railway:signal:catenary_mast": "no",
+        "railway:signal:direction": "forward",
+        "railway:signal:minor": "DE-BOStrab:st24a",
+        "railway:signal:minor:form": "sign",
+        "railway:signal:minor:type": "has_priority",
+        "railway:signal:position": "overhead",
+        "railway:signal:speed_limit": "DE-BOStrab:g2a",
+        "railway:signal:speed_limit:form": "sign",
+        "railway:signal:speed_limit:speed": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.038254,
+          50.9713826
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13645762710",
+      "properties": {
+        "@id": "node/13645762710",
+        "check_date": "2026-03-13",
+        "note": "je ein Signalgeber pro Abbiegerichtung",
+        "railway": "signal",
+        "railway:signal:catenary_mast": "no",
+        "railway:signal:direction": "forward",
+        "railway:signal:main": "DE-BOStrab:f",
+        "railway:signal:main:PT_priority": "requested;off",
+        "railway:signal:main:form": "light",
+        "railway:signal:main:states": "DE-BOStrab:f0;DE-BOStrab:f4;DE-BOStrab:f2;?",
+        "railway:signal:position": "bridge",
+        "railway:signal:switch": "DE-BOStrab:w",
+        "railway:signal:switch:form": "light",
+        "railway:signal:switch:shape": "yellow",
+        "railway:signal:switch:states": "DE-BOStrab:w0;DE-BOStrab:w2;?"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0382874,
+          50.9713874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13645762711",
+      "properties": {
+        "@id": "node/13645762711",
+        "check_date": "2026-03-13",
+        "railway": "signal",
+        "railway:signal:catenary_mast": "no",
+        "railway:signal:direction": "forward",
+        "railway:signal:position": "overhead",
+        "railway:signal:switch": "DE-BOStrab:st2",
+        "railway:signal:switch:form": "sign"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0387237,
+          50.9714404
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13645762712",
+      "properties": {
+        "@id": "node/13645762712",
+        "check_date": "2026-03-13",
+        "note": "gemeinsames Signal für beide Gleise",
+        "railway": "signal",
+        "railway:signal:catenary_mast": "no",
+        "railway:signal:direction": "forward",
+        "railway:signal:minor": "DE-BOStrab:st24a",
+        "railway:signal:minor:form": "sign",
+        "railway:signal:minor:type": "has_priority",
+        "railway:signal:position": "overhead",
+        "railway:signal:speed_limit": "DE-BOStrab:g2a",
+        "railway:signal:speed_limit:form": "sign",
+        "railway:signal:speed_limit:speed": "15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0382525,
+          50.9713849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14331338845",
+      "properties": {
+        "@id": "node/14331338845",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0287991,
+          50.9911652
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14331338846",
+      "properties": {
+        "@id": "node/14331338846",
+        "railway": "tram_level_crossing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.028758,
+          50.9911812
+        ]
+      }
+    }
+  ]
+}

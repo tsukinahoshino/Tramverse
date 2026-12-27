@@ -78,9 +78,6 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
 - Signal 12023011424: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
 - Signal 13571352136: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
-- Signal 14020273596: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
-- Signal 14020314839: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
-- Signal 14020314840: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
 - Fahrsignal 3201759580: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
 - Fahrsignal 3202147663: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
 - Fahrsignal 3202206561: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
@@ -102,6 +99,9 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Weichensignal 12023011432: passt nicht zur nächsten Weiche sw-o1325316765, das Signal bleibt dunkel
 - Fahrsignal 12023011434: OSM nennt voraus keine Ampel. Angenommen ist, dass es cx-o3213268753 sichert
 - Weichensignal 13571352137: passt nicht zur nächsten Weiche sw-o3202318369, das Signal bleibt dunkel
+- Signal 14020273596: Tafel DE-BOStrab:st25 steht nicht im Signalkatalog, übersprungen
+- Signal 14020314839: Tafel DE-BOStrab:st25 steht nicht im Signalkatalog, übersprungen
+- Signal 14020314840: Tafel DE-BOStrab:st24a steht nicht im Signalkatalog, übersprungen
 - Ampel ct-o1324905551: cx-o1324905551, cx-o3202160761, Signale sl-o12023011411
 - Ampel ct-o1325055357: cx-o1325055357, Signale sl-o3202206761
 - Ampel ct-o3202151368: cx-o3202151368, cx-o3202232961, Signale sl-o10629600603

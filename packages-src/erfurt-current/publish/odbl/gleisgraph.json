@@ -184109,6 +184109,19 @@
      "to_m": 31.6054
     }
    ],
+   "protection": "signals",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o26558144",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o332005027-o6398641931",
+     "from_m": 1418.3315,
+     "to_m": 1428.3315
+    }
+   ],
    "protection": "unknown",
    "meta": "mt-gleis-osm"
   },
@@ -184120,6 +184133,19 @@
      "segment_id": "sg-o332005027-o6398641931",
      "from_m": 656.9371,
      "to_m": 666.9371
+    }
+   ],
+   "protection": "signals",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o29865134",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1224123098-o1224117648",
+     "from_m": 663.4395,
+     "to_m": 673.4395
     }
    ],
    "protection": "unknown",
@@ -184165,6 +184191,32 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o78023362",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439316856-o2046517412",
+     "from_m": 266.2194,
+     "to_m": 276.2194
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o78023370",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439316856-o2046517412",
+     "from_m": 300.5994,
+     "to_m": 310.5994
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o150592168",
    "kind": "road",
    "tracks": [
@@ -184185,6 +184237,97 @@
      "segment_id": "sg-o3077328678-o3941189194",
      "from_m": 14.6525,
      "to_m": 24.6525
+    }
+   ],
+   "protection": "signals",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o246149260",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o976008255-o31342952",
+     "from_m": 691.5461,
+     "to_m": 701.5461
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o259515256",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1203519874-o259515256",
+     "from_m": 12.2301,
+     "to_m": 22.2301
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o263708420",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1392629729-o1392629737",
+     "from_m": 124.5668,
+     "to_m": 134.5668
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o269225931",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o3286820852-o270614171",
+     "from_m": 1340.0553,
+     "to_m": 1350.0553
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o270356978",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o299462248-o7858116967",
+     "from_m": 133.2964,
+     "to_m": 143.2964
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o270614571",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o332005027-o6398641931",
+     "from_m": 1091.1199,
+     "to_m": 1101.1199
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o270645702",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439166481-o1439166427",
+     "from_m": 13.9622,
+     "to_m": 23.9622
     }
    ],
    "protection": "unknown",
@@ -184217,6 +184360,19 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o275226339",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o265219667-o7808818845",
+     "from_m": 157.7019,
+     "to_m": 167.7019
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o280204534",
    "kind": "pedestrian",
    "tracks": [
@@ -184243,6 +184399,175 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o298462087",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o297948001-o1913927891",
+     "from_m": 127.3963,
+     "to_m": 136.4408
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o300388877",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o298462082-o1913933435",
+     "from_m": 217.1735,
+     "to_m": 227.1735
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o331130475",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o332005027-o6398641931",
+     "from_m": 986.8596,
+     "to_m": 996.8596
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o331399848",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o331399828-o1587744461",
+     "from_m": 39.2247,
+     "to_m": 49.2247
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o334413696",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1430931597-o981060492",
+     "from_m": 209.0696,
+     "to_m": 219.0696
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o334485344",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o334485343-o3544942911",
+     "from_m": 9.6747,
+     "to_m": 19.6747
+    }
+   ],
+   "protection": "signals",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o335112642",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o335112626-o3797408945",
+     "from_m": 301.4093,
+     "to_m": 311.4093
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o442078514",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439166481-o1439166427",
+     "from_m": 223.4781,
+     "to_m": 233.4781
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o472655784",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1204658698-o1204658732",
+     "from_m": 208.9722,
+     "to_m": 218.9722
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o472655879",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1204658698-o1204658732",
+     "from_m": 31.8052,
+     "to_m": 41.8052
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o566123986",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o3134983783-o441550864",
+     "from_m": 133.7149,
+     "to_m": 143.7149
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o600227547",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o335111770-o3797408536",
+     "from_m": 75.4719,
+     "to_m": 85.4719
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o981060492",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1430931597-o981060492",
+     "from_m": 20.0877,
+     "to_m": 30.0877
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o1108698537",
    "kind": "pedestrian",
    "tracks": [
@@ -184250,6 +184575,84 @@
      "segment_id": "sg-o1439241324-o1185707291",
      "from_m": 198.8928,
      "to_m": 208.8928
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1198204146",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1198396461-o7810213728",
+     "from_m": 60.9975,
+     "to_m": 70.9975
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1198204152",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439206815-o1439206822",
+     "from_m": 464.7002,
+     "to_m": 474.7002
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1203519902",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1203520069-o1203519942",
+     "from_m": 383.3687,
+     "to_m": 393.3687
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1203520038",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o259515363-o1038469211",
+     "from_m": 341.8047,
+     "to_m": 351.8047
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1203565723",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1205962637-o1203565720",
+     "from_m": 40.5309,
+     "to_m": 50.5309
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1206036468",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o271736530-o6444790183",
+     "from_m": 3710.255,
+     "to_m": 3720.255
     }
    ],
    "protection": "unknown",
@@ -184360,6 +184763,71 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o1212266171",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1212253164-o8526490371",
+     "from_m": 128.4812,
+     "to_m": 138.4812
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1215283878",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1212253164-o8526490371",
+     "from_m": 1044.9799,
+     "to_m": 1054.9799
+    }
+   ],
+   "protection": "signals",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1215283904",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o2317922959-o9302330944",
+     "from_m": 35.196,
+     "to_m": 45.196
+    }
+   ],
+   "protection": "signals",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1215323393",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o2317922958-o1215323393",
+     "from_m": 2.6715,
+     "to_m": 12.6715
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1215323395",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o2317922959-o9302330944",
+     "from_m": 16.9349,
+     "to_m": 26.9349
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o1215323407",
    "kind": "road",
    "tracks": [
@@ -184399,6 +184867,32 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o1215744068",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1440232781-o1440232758",
+     "from_m": 603.9263,
+     "to_m": 613.9263
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1215744070",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o2317922959-o9302330945",
+     "from_m": 189.7281,
+     "to_m": 199.7281
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o1217177872",
    "kind": "pedestrian",
    "tracks": [
@@ -184412,6 +184906,110 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o1222992153",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1211992534-o4547277001",
+     "from_m": 785.9703,
+     "to_m": 795.9703
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1222998745",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1211992534-o4547277001",
+     "from_m": 1056.0896,
+     "to_m": 1066.0896
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1222998753",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1211992534-o4547277001",
+     "from_m": 1186.1402,
+     "to_m": 1196.1402
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1222998787",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1224123098-o1224117648",
+     "from_m": 262.629,
+     "to_m": 272.629
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1222998811",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1224123098-o1224117648",
+     "from_m": 521.0133,
+     "to_m": 531.0133
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1222998823",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1224123098-o1224117648",
+     "from_m": 391.6978,
+     "to_m": 401.6978
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1222998828",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1211992534-o4547277001",
+     "from_m": 928.121,
+     "to_m": 938.121
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1223079696",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o2317922958-o1215323393",
+     "from_m": 191.6841,
+     "to_m": 201.6841
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o1223091059",
    "kind": "road",
    "tracks": [
@@ -184419,6 +185017,19 @@
      "segment_id": "sg-o1430931597-o1430931601",
      "from_m": 316.4653,
      "to_m": 326.4653
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1224106341",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1224106342-o2317923005",
+     "from_m": 2.4134,
+     "to_m": 12.4134
     }
    ],
    "protection": "unknown",
@@ -184490,6 +185101,45 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o1359333230",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o2317922959-o9302330944",
+     "from_m": 950.9998,
+     "to_m": 960.9998
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1369710801",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o331399828-o1587744468",
+     "from_m": 38.6145,
+     "to_m": 48.6145
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1392629799",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o308382109-o265225184",
+     "from_m": 1477.0982,
+     "to_m": 1487.0982
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o1430931601",
    "kind": "road",
    "tracks": [
@@ -184512,7 +185162,7 @@
      "to_m": 220.3829
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -184525,7 +185175,7 @@
      "to_m": 213.4073
     }
    ],
-   "protection": "unknown",
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -184536,6 +185186,19 @@
      "segment_id": "sg-o2317489565-o1438333245",
      "from_m": 24.4256,
      "to_m": 34.4256
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1438434480",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o9589766594-o1438434532",
+     "from_m": 324.8153,
+     "to_m": 334.8153
     }
    ],
    "protection": "unknown",
@@ -184555,6 +185218,84 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o1438724366",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o9589535179-o10310869537",
+     "from_m": 169.1207,
+     "to_m": 179.1207
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439206827",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439206877-o12002532823",
+     "from_m": 53.6696,
+     "to_m": 63.6696
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439228333",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439228319-o1439228359",
+     "from_m": 190.3688,
+     "to_m": 200.3688
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439228334",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439228347-o1439228337",
+     "from_m": 268.2321,
+     "to_m": 278.2321
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439228335",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439228319-o1439228359",
+     "from_m": 152.7531,
+     "to_m": 162.7531
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439228350",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439228347-o1439228337",
+     "from_m": 227.274,
+     "to_m": 237.274
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o1439250053",
    "kind": "road",
    "tracks": [
@@ -184562,6 +185303,123 @@
      "segment_id": "sg-o1439774358-o1439250030",
      "from_m": 644.0074,
      "to_m": 654.0074
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439270219",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439270233-o1537937594",
+     "from_m": 242.5279,
+     "to_m": 252.5279
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439316793",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439316820-o1439316793",
+     "from_m": 4.0795,
+     "to_m": 14.0795
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439316795",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1105299787-o1439342036",
+     "from_m": 328.8073,
+     "to_m": 338.8073
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439316804",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439316820-o1439316793",
+     "from_m": 38.8871,
+     "to_m": 48.8871
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439342035",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439342018-o1439342025",
+     "from_m": 70.9868,
+     "to_m": 80.9868
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439387128",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o2042501689-o1439387143",
+     "from_m": 135.4768,
+     "to_m": 145.4768
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439387143",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o2042501689-o1439387143",
+     "from_m": 4.7447,
+     "to_m": 14.7447
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439387147",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o11532653801-o1439387178",
+     "from_m": 64.5187,
+     "to_m": 74.5187
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1439387282",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o2042501629-o1439387280",
+     "from_m": 35.9979,
+     "to_m": 45.9979
     }
    ],
    "protection": "unknown",
@@ -184577,6 +185435,32 @@
      "to_m": 1496.6639
     }
    ],
+   "protection": "signals",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1440165777",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1440192961-o1440193009",
+     "from_m": 726.0773,
+     "to_m": 736.0773
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1440165792",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1440192961-o1440193009",
+     "from_m": 1157.5274,
+     "to_m": 1167.5274
+    }
+   ],
    "protection": "unknown",
    "meta": "mt-gleis-osm"
   },
@@ -184588,6 +185472,188 @@
      "segment_id": "sg-o1440192961-o1440193009",
      "from_m": 1269.7483,
      "to_m": 1279.7483
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1440165825",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1440192961-o1440193009",
+     "from_m": 1053.5031,
+     "to_m": 1063.5031
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1440192913",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1440192993-o1440192981",
+     "from_m": 88.355,
+     "to_m": 98.355
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1480382467",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o2042501629-o1439387280",
+     "from_m": 25.8028,
+     "to_m": 35.8028
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1537937594",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439270233-o1537937594",
+     "from_m": 34.2526,
+     "to_m": 44.2526
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1537937595",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o3134983783-o441550864",
+     "from_m": 341.9183,
+     "to_m": 351.9183
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1584131137",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o3092075742-o1439219094",
+     "from_m": 1562.5157,
+     "to_m": 1572.5157
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1584131139",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o308382109-o265225184",
+     "from_m": 979.1883,
+     "to_m": 989.1883
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1584583785",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o3092075742-o1439219094",
+     "from_m": 1065.7386,
+     "to_m": 1075.7386
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1588246218",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439166447-o1439166475",
+     "from_m": 1422.7318,
+     "to_m": 1432.7318
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1588246219",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1198396461-o923179954",
+     "from_m": 497.3077,
+     "to_m": 507.3077
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1588246222",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439166447-o1439166475",
+     "from_m": 1483.2916,
+     "to_m": 1493.2916
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1588246223",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1198396461-o923179954",
+     "from_m": 436.5676,
+     "to_m": 446.5676
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1588246226",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439166447-o1439166475",
+     "from_m": 1509.3511,
+     "to_m": 1519.3511
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1588246227",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1198396461-o923179954",
+     "from_m": 410.5763,
+     "to_m": 420.5763
     }
    ],
    "protection": "unknown",
@@ -184620,6 +185686,97 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o2026237119",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o2317489564-o312721255",
+     "from_m": 69.7187,
+     "to_m": 79.7187
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o2026237121",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1438333149-o2026237121",
+     "from_m": 12.3148,
+     "to_m": 22.3148
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o2026237165",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1438333149-o2026237121",
+     "from_m": 40.0405,
+     "to_m": 50.0405
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o2042477169",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o3286820852-o270614171",
+     "from_m": 1265.7794,
+     "to_m": 1275.7794
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o2042501638",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o2042501689-o2042501638",
+     "from_m": 4.4999,
+     "to_m": 14.4999
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o2042501722",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o2042501629-o2042501684",
+     "from_m": 20.2792,
+     "to_m": 30.2792
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o2046255811",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439387137-o2482589160",
+     "from_m": 71.8461,
+     "to_m": 81.8461
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o2046485912",
    "kind": "pedestrian",
    "tracks": [
@@ -184630,6 +185787,58 @@
     }
    ],
    "protection": "signals",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o2046504937",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439316820-o1439316793",
+     "from_m": 419.3447,
+     "to_m": 429.3447
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o2046511538",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439316820-o1439316793",
+     "from_m": 542.5053,
+     "to_m": 552.5053
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o2046517410",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439316856-o2046517412",
+     "from_m": 6.1804,
+     "to_m": 16.1804
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o2046517432",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439316820-o1439316793",
+     "from_m": 294.9541,
+     "to_m": 304.9541
+    }
+   ],
+   "protection": "unknown",
    "meta": "mt-gleis-osm"
   },
   {
@@ -184672,6 +185881,19 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o2317923007",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o33177301-o2317923007",
+     "from_m": 2.4436,
+     "to_m": 12.4436
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o2501213223",
    "kind": "road",
    "tracks": [
@@ -184698,6 +185920,19 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o3804730041",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1438724370-o3804730041",
+     "from_m": 6.78,
+     "to_m": 16.78
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o3950352407",
    "kind": "pedestrian",
    "tracks": [
@@ -184718,6 +185953,110 @@
      "segment_id": "sg-o280204513-o4262868311",
      "from_m": 80.7447,
      "to_m": 90.7447
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o4367900144",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o2317489564-o312721255",
+     "from_m": 41.9923,
+     "to_m": 51.9923
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o4447862342",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1438282574-o5628206384",
+     "from_m": 9.0243,
+     "to_m": 19.0243
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o4545413618",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o265228777-o11533495191",
+     "from_m": 512.7826,
+     "to_m": 522.7826
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o4545413619",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439206877-o12002532823",
+     "from_m": 207.3771,
+     "to_m": 217.3771
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o4545661529",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o382896747-o4545661529",
+     "from_m": 29.9545,
+     "to_m": 39.9545
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o4545690696",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o382896747-o4545661529",
+     "from_m": 115.3861,
+     "to_m": 125.3861
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o4546783488",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1440232781-o1440232758",
+     "from_m": 769.6524,
+     "to_m": 779.6524
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o4546783989",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o2317922959-o9302330945",
+     "from_m": 23.4264,
+     "to_m": 33.4264
     }
    ],
    "protection": "unknown",
@@ -184796,6 +186135,19 @@
      "segment_id": "sg-o1440192961-o1440193009",
      "from_m": 1763.5203,
      "to_m": 1773.5203
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o7808818843",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1392629729-o5321620476",
+     "from_m": 127.5902,
+     "to_m": 137.5902
     }
    ],
    "protection": "unknown",
@@ -184919,6 +186271,97 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o7834975580",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1438434468-o2134124604",
+     "from_m": 569.3921,
+     "to_m": 579.3921
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o7835195330",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o9589535179-o10310869537",
+     "from_m": 136.3323,
+     "to_m": 146.3323
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o7835195331",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o9589535179-o10310869537",
+     "from_m": 266.6902,
+     "to_m": 276.6902
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o7835195332",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o3077397376-o7835195332",
+     "from_m": 0.0,
+     "to_m": 7.5822
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o7835195335",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o9589535179-o10310869537",
+     "from_m": 230.3064,
+     "to_m": 240.3064
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o7835195336",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o9589535179-o10310869537",
+     "from_m": 251.488,
+     "to_m": 261.488
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o7835195337",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o9589535179-o10310869537",
+     "from_m": 182.7561,
+     "to_m": 192.7561
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o7836360910",
    "kind": "pedestrian",
    "tracks": [
@@ -184926,6 +186369,149 @@
      "segment_id": "sg-o1538548034-o1439270237",
      "from_m": 324.1264,
      "to_m": 334.1264
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o7859385135",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1438724370-o1438724374",
+     "from_m": 8.2676,
+     "to_m": 18.2676
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o8050092020",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1099565924-o8050092020",
+     "from_m": 22.9978,
+     "to_m": 32.5251
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o8128563273",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o3077397376-o7835195332",
+     "from_m": 24.0027,
+     "to_m": 34.0027
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o8210064789",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1224123098-o1224117648",
+     "from_m": 765.8496,
+     "to_m": 775.8496
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o8210064790",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1211992534-o4547277001",
+     "from_m": 683.101,
+     "to_m": 693.101
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o8906219912",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1439387109-o1439387238",
+     "from_m": 433.3479,
+     "to_m": 443.3479
+    }
+   ],
+   "protection": "signals",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o8906219913",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o3054379979-o1439387197",
+     "from_m": 55.2408,
+     "to_m": 65.2408
+    }
+   ],
+   "protection": "signals",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o8925377558",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o5628267559-o1206251836",
+     "from_m": 196.8371,
+     "to_m": 206.8371
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o10220605202",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1224123098-o1224117648",
+     "from_m": 744.7893,
+     "to_m": 754.7893
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o10220605203",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1211992534-o4547277001",
+     "from_m": 704.4567,
+     "to_m": 714.4567
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o10290333332",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1430931597-o1430931601",
+     "from_m": 258.8959,
+     "to_m": 268.8959
     }
    ],
    "protection": "unknown",
@@ -184945,6 +186531,32 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o10839092260",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o976008255-o31342952",
+     "from_m": 540.3054,
+     "to_m": 550.3054
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o10839092261",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1205962637-o1203565720",
+     "from_m": 190.0875,
+     "to_m": 200.0875
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o10959126128",
    "kind": "road",
    "tracks": [
@@ -184952,6 +186564,84 @@
      "segment_id": "sg-o1439774358-o1439250030",
      "from_m": 395.3461,
      "to_m": 405.3461
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o11222378745",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1392629729-o1392629737",
+     "from_m": 52.1861,
+     "to_m": 62.1861
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o11382542829",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1105299787-o1439342036",
+     "from_m": 334.5645,
+     "to_m": 344.5645
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o11382542830",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o299462248-o7858116967",
+     "from_m": 127.3758,
+     "to_m": 137.3758
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o11532653800",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o2042501629-o1439387280",
+     "from_m": 48.8554,
+     "to_m": 58.8554
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o11750943323",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o2317922959-o9302330945",
+     "from_m": 37.974,
+     "to_m": 47.974
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o11750943324",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o1440232781-o1440232758",
+     "from_m": 755.5302,
+     "to_m": 765.5302
     }
    ],
    "protection": "unknown",
@@ -185030,6 +186720,58 @@
      "segment_id": "sg-o3077397376-o13461405375",
      "from_m": 160.3985,
      "to_m": 170.3985
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o13461405373",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o3077397376-o13461405375",
+     "from_m": 117.0539,
+     "to_m": 127.0539
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o13461405375",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o3077397376-o13461405375",
+     "from_m": 43.7975,
+     "to_m": 53.7975
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o14331338845",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1438271470-o14331338845",
+     "from_m": 14.9974,
+     "to_m": 24.9974
+    }
+   ],
+   "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o14331338846",
+   "kind": "road",
+   "tracks": [
+    {
+     "segment_id": "sg-o1438271482-o14331338846",
+     "from_m": 14.8324,
+     "to_m": 24.8324
     }
    ],
    "protection": "unknown",

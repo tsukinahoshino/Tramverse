@@ -419,12 +419,14 @@ def test_signals_from_osm(imported, tmp_path):
              4: (170, 500, {"railway": "tram_level_crossing"}), 5: (180, 500, {"railway": "tram_crossing", "crossing:signals": "yes"}), 6: (195, 500, {"railway": "tram_crossing"}),
              7: (220, 500, LIGHT("switch", "w12;w13;w0")), 8: (260, 500), 9: (300, 500), 102: (330, 500, HALT("B")), 10: (350, 500, LIGHT("main", "f0;f1")), 11: (400, 500),
              12: (290, 495), 13: (330, 480), 14: (240, 500, {"railway": "signal", "railway:signal:electricity": "DE-BOStrab:st7", "railway:signal:electricity:form": "sign"}),
+             15: (265, 500, {"railway": "signal", "railway:signal:tram": "st7"}),
              20: (400, 503.2), 21: (180, 503.2, {"railway": "tram_crossing", "crossing": "traffic_signals"}), 22: (100, 503.2), 30: (380, 500, {"railway": "signal", "railway:signal:main": "DE-ESO:ks"})}
-    data, report = run_plan(imported, tmp_path, nodes, [([1, 101, 2, 3, 4, 5, 6, 7, 14, 8, 9, 102, 10, 30, 11], {}), ([8, 12, 13], {}), ([20, 21, 22], {})],
+    data, report = run_plan(imported, tmp_path, nodes, [([1, 101, 2, 3, 4, 5, 6, 7, 14, 15, 8, 9, 102, 10, 30, 11], {}), ([8, 12, 13], {}), ([20, 21, 22], {})],
                             roads={"note": "angenommen"})
     signals = {s["id"]: s for s in data["signals"]["placements"]}
     control = {c["id"]: c for c in data["signals"]["controllers"]}
-    assert set(signals) == {"sl-o2", "sl-o7-w", "sl-o14", "sl-o10"}
+    assert set(signals) == {"sl-o2", "sl-o7-w", "sl-o14", "sl-o10", "sl-o15"}
+    assert signals["sl-o15"]["heads"][0]["aspects"] == ["St 7"]
     assert {s["position_claim"] for s in signals.values()} == {"unconfirmed"}
     assert signals["sl-o2"]["heads"] == [{"id": "fahrt", "aspects": ["F 0", "F 1", "F 4"], "initial": "F 0"}]
     junction = control[signals["sl-o2"]["controller_id"]]
@@ -629,3 +631,11 @@ def test_track_reaches_the_map_edge(imported, tmp_path):
         west[reach] = min(nodes, key=lambda n: n["position"][0])
     assert west[True]["kind"] == west[False]["kind"] == "boundary"
     assert west[False]["position"][0] - west[True]["position"][0] == pytest.approx(40.0, abs=0.5)
+
+
+def test_lights_and_bare_boards_as_osm_writes_them():
+    """Schreibweisen aus Erfurt: Ampel als level_crossing=traffic_signals oder crossing:light am Gleisübergang."""
+    from tramverse.geoimport.signals import has_lights
+    assert has_lights({"railway": "tram_level_crossing", "level_crossing": "traffic_signals"})
+    assert has_lights({"railway": "tram_level_crossing", "crossing:light": "yes"})
+    assert not has_lights({"railway": "tram_crossing", "crossing": "uncontrolled"})

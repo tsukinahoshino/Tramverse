@@ -29,12 +29,14 @@ POSTED_M = 100.0
 PRIORITY = {"mode": "priority", "min_green_s": 5, "amber_s": 3, "clearance_s": 3}
 CROSSINGS = ("road", "pedestrian")
 # Feste Tafeln: OSM-Gruppe -> Anhang der Kennung, wenn am selben Punkt schon etwas steht
-BOARDS = {"electricity": "-e", "speed_limit": "-g", "speed_limit_distant": "-gv", "stop": "-h", "crossing_distant": "-bv", "switch": "-k"}
+BOARDS = {"electricity": "-e", "speed_limit": "-g", "speed_limit_distant": "-gv", "stop": "-h", "crossing_distant": "-bv", "switch": "-k",
+          "minor": "-n", "tram": "-t"}
 GROUPS = ("main", *BOARDS)
 
 
 def has_lights(tags):
-    return tags.get("crossing") == "traffic_signals" or tags.get("crossing:signals") == "yes" or tags.get("railway") == "level_crossing" and tags.get("crossing:light") == "yes"
+    return (tags.get("crossing") == "traffic_signals" or tags.get("level_crossing") == "traffic_signals" or tags.get("crossing:signals") == "yes"
+            or tags.get("railway") in ("level_crossing", "tram_level_crossing") and tags.get("crossing:light") == "yes")
 
 
 class Builder:
@@ -162,6 +164,9 @@ class Builder:
         for item in self.t.candidates:
             node, tags = item["osm_node"], item["tags"]
             groups = {g: v for g in GROUPS if (v := tags.get(f"railway:signal:{g}", "")).startswith(RULES)}
+            # Manche Tafeln stehen ohne Regelwerk als railway:signal:tram=st7 in OSM.
+            if re.fullmatch(r"(st|sh|so|g) ?\d+ ?a?", bare := tags.get("railway:signal:tram", "")):
+                groups["tram"] = RULES + bare
             if not groups:
                 self.report.note(f"Signal {node}: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen")
                 continue

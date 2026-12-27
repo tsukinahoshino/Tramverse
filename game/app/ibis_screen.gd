@@ -17,6 +17,23 @@ var ibis: TvIbis:
 	set(value):
 		ibis = value
 		ibis.changed.connect(queue_redraw)
+## Klassisches Gerät mit grüner Zeilenanzeige und Tastenfeld, nach einem Foto aus dem Erfurter Combino Advanced. Farben und Lage der
+## Tasten nach dem Foto, ihre Beschriftung ist angenommen.
+var classic := false:
+	set(value):
+		classic = value
+		queue_redraw()
+
+const GLASS := Color("7f9a2c")
+const INK := Color("17220a")
+## [Taste, Aufschrift, Spalte, Zeile, Farbe]
+const PAD := [["sign_off", "Abm.", 0, 0, Color("c0392b")], ["route", "Route", 1, 0, Color("2563ae")], ["announce", "Ansage", 2, 0, Color("2563ae")],
+	["back", "Zurück", 3, 0, Color("2563ae")], ["line", "Linie", 0, 1, Color("8a3a8c")], ["course", "Kurs", 1, 1, Color("2563ae")],
+	["up", "▲", 2, 1, Color("21874a")], ["down", "▼", 3, 1, Color("21874a")], ["N", "N", 0, 2, Color("8a3a8c")], ["ok", "OK", 3, 2, Color("21874a")],
+	["7", "7", 5, 0, Color("85878d")], ["8", "8", 6, 0, Color("85878d")], ["9", "9", 7, 0, Color("85878d")], ["4", "4", 5, 1, Color("85878d")],
+	["5", "5", 6, 1, Color("85878d")], ["6", "6", 7, 1, Color("85878d")], ["1", "1", 5, 2, Color("85878d")], ["2", "2", 6, 2, Color("85878d")],
+	["3", "3", 7, 2, Color("85878d")], ["0", "0", 6, 3, Color("85878d")], ["clear", "C", 7, 3, Color("2563ae")]]
+
 var _spots: Array = []      # [Rect2 im Maß von BASE, Taste]
 var _held := ""
 
@@ -46,6 +63,9 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * size.x / BASE.x)
 	_spots = []
 	plate(Rect2(Vector2.ZERO, BASE), CASE, Color("3a3c42"), 26.0, 2.0)
+	if classic:
+		_classic()
+		return
 	for entry: Array in BUTTONS:
 		_round(entry[0], entry[1])
 	if ibis == null or ibis.state == TvIbis.OFF:
@@ -63,6 +83,44 @@ func _draw() -> void:
 		var bar := Rect2(SCREEN.position.x, 172, SCREEN.size.x, 40)
 		draw_rect(bar, BAD)
 		text(bar.get_center(), ibis.note, 23, WHITE)
+
+
+func _classic() -> void:
+	var glass := Rect2(120, 24, 560, 172)
+	var on := ibis != null and ibis.state != TvIbis.OFF
+	draw_rect(glass.grow(8), Color("05060a"))
+	draw_rect(glass, GLASS if on else Color("2c3318"))
+	for key: Array in PAD:
+		var area := Rect2(36 + key[2] * 92.0 + (8.0 if key[2] >= 5 else 0.0), 214 + key[3] * 56.0, 82, 46)
+		var fill: Color = key[4]
+		plate(area, fill.lightened(0.3) if _held == key[0] else fill, Color("0b0c0e"), 7.0, 2.0)
+		text(area.get_center(), key[1], 30 if key[1].length() < 3 else 19, WHITE)
+		if on:
+			_spots.append([area, key[0]])
+	if not on:
+		return
+	var lines: Array = []      # [Text, Taste beim Antippen oder ""]
+	match ibis.state:
+		TvIbis.LOGIN:
+			lines = [["%s   ANMELDUNG" % ibis.clock, ""], ["Linie: %s%s" % [ibis.line, "_" if ibis.field == 0 else ""], ""],
+				["Kurs:  %s%s" % [ibis.course, "_" if ibis.field == 1 else ""], ""]]
+		TvIbis.ROUTE:
+			lines = [["ROUTE  Linie %s" % ibis.line, ""]]
+			var first := maxi(ibis.choice - 1, ibis.first_row())
+			for i in range(first, mini(first + 3, ibis.routes.size())):
+				lines.append(["%s %s" % [">" if i == ibis.choice else " ", ibis.routes[i][0].destination], "row:%d" % (i - ibis.first_row())])
+		TvIbis.RUN:
+			lines = [["%s %s  %s" % [ibis.clock, ibis.line, ibis.destination], ""]]
+			for stop: Array in ibis.stops:
+				if not stop[2] and lines.size() < 4:
+					lines.append(["%s%s" % [_hm(stop[1]) + " " if stop[1] >= 0 else "", stop[0]], ""])
+	if ibis.note != "":
+		lines = [[ibis.note, ""]]
+	for i in lines.size():
+		var area := Rect2(glass.position.x + 12, glass.position.y + 8 + i * 40, glass.size.x - 24, 38)
+		fitted(area.position + Vector2(0, 19), lines[i][0], 29, area.size.x, INK, HORIZONTAL_ALIGNMENT_LEFT)
+		if lines[i][1] != "":
+			_spots.append([area, lines[i][1]])
 
 
 func _round(key: String, y: float) -> void:

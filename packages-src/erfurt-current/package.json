@@ -4,7 +4,7 @@
  "package_id": "erfurt-current",
  "version": "0.1.0",
  "channel": "dev",
- "title": "Erfurt – Innenstadt",
+ "title": "Erfurt",
  "city": {
   "slug": "erfurt",
   "name": "Erfurt",
@@ -29,12 +29,12 @@
    "height_m": 190.0
   },
   "extent": {
-   "min_e": -500,
-   "min_n": -1000,
-   "min_h": -9,
-   "max_e": 1500,
-   "max_n": 1250,
-   "max_h": 93
+   "min_e": -5000,
+   "min_n": -3500,
+   "min_h": -21,
+   "max_e": 5750,
+   "max_n": 5250,
+   "max_h": 163
   }
  },
  "compatibility": {

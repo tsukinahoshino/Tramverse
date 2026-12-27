@@ -351,7 +351,7 @@ func set_overlay(shown: bool) -> void:
 
 ## Größe des Bildschirms. Der Platz links neben der Anzeige folgt einem Foto aus dem 48T in Brandenburg, in den übrigen Wagen ist er
 ## angenommen. Es steht etwas höher als dort, damit die Bedienflächen es nicht verdecken.
-## Ein Knoten Pult/ibis im Modell geht vor.
+## Ein Knoten Pult/ibis im Modell geht vor. Dann ist das Gehäuse schon Teil des Pults und hier kommt nur das Bild dazu.
 const DEVICE_M := Vector2(0.30, 0.169)
 const DEVICE_AT := Transform3D(Basis(Vector3(0.9063, 0.0, -0.4226), Vector3(-0.1786, 0.9063, -0.3830), Vector3(0.3830, 0.4226, 0.8214)), Vector3(-0.66, 1.80, 0.55))
 
@@ -369,21 +369,29 @@ func show_device(picture: Texture2D) -> void:
 		if place:
 			_device.transform = place.transform
 		add_child(_device)
-		var dark := StandardMaterial3D.new()
-		dark.albedo_color = Color("17181b")
-		dark.roughness = 0.7
-		var rim := StandardMaterial3D.new()
-		rim.albedo_color = Color("2c2e33")
-		rim.roughness = 0.55
-		var wide := DEVICE_M.x + 0.07
-		var high := DEVICE_M.y + 0.07
-		# Pultaufbau, in dem das Gerät sitzt, und sein Sockel bis aufs Pult. Maße angenommen.
-		_block(Vector3(wide, high, 0.11), Vector3(0.0, 0.0, -0.057), dark)
-		_block(Vector3(wide, 0.34, 0.10), Vector3(0.0, -high / 2.0 - 0.17, -0.062), dark)
-		# Erhabener Rahmen ringsum, der Bildschirm liegt darin vertieft.
-		for side: float in [-1.0, 1.0]:
-			_block(Vector3(0.028, high, 0.016), Vector3(side * (wide - 0.028) / 2.0, 0.0, 0.004), rim)
-			_block(Vector3(wide - 0.056, 0.028, 0.016), Vector3(0.0, side * (high - 0.028) / 2.0, 0.004), rim)
+		if place == null:
+			var dark := StandardMaterial3D.new()
+			dark.albedo_color = Color("17181b")
+			dark.roughness = 0.7
+			# Potsdamer Combino, nach Foto: hellgraues Gehäuse mit Tasten links neben dem Glas.
+			var vehicle := String(_profile.get("vehicle_id", ""))
+			var pale := vehicle.begins_with("vh-combino") and vehicle.ends_with("potsdam")
+			var rim := StandardMaterial3D.new()
+			rim.albedo_color = Color("b9bbb6") if pale else Color("2c2e33")
+			rim.roughness = 0.55
+			var wide := DEVICE_M.x + 0.07
+			var high := DEVICE_M.y + 0.07
+			# Pultaufbau, in dem das Gerät sitzt, und sein Sockel bis aufs Pult. Maße angenommen.
+			_block(Vector3(wide, high, 0.11), Vector3(0.0, 0.0, -0.057), dark)
+			_block(Vector3(wide, 0.34, 0.10), Vector3(0.0, -high / 2.0 - 0.17, -0.062), dark)
+			# Erhabener Rahmen ringsum, der Bildschirm liegt darin vertieft.
+			for side: float in [-1.0, 1.0]:
+				_block(Vector3(0.028, high, 0.016), Vector3(side * (wide - 0.028) / 2.0, 0.0, 0.004), rim)
+				_block(Vector3(wide - 0.056, 0.028, 0.016), Vector3(0.0, side * (high - 0.028) / 2.0, 0.004), rim)
+			if pale:
+				_block(Vector3(0.05, high, 0.016), Vector3(-wide / 2.0 - 0.025, 0.0, 0.004), rim)
+				for i in 3:
+					_block(Vector3(0.022, 0.022, 0.008), Vector3(-wide / 2.0 - 0.022, 0.05 - 0.05 * i, 0.015), dark)
 		_device_face = MeshInstance3D.new()
 		var face := QuadMesh.new()
 		face.size = DEVICE_M

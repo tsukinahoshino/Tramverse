@@ -51,6 +51,14 @@ func begin(p_ibis: TvIbis) -> void:
 	_refresh()
 
 
+## Gerätebauart, siehe TvIbisScreen.classic.
+func set_classic(on: bool) -> void:
+	_screen.classic = on
+	_small.classic = on
+	if ibis:
+		_refresh()
+
+
 func picture() -> Texture2D:
 	return _view.get_texture()
 

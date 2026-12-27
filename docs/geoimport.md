@@ -12,7 +12,7 @@ Mit echten Daten gelaufen, dargestellt mit einem Software-Renderer:
 | Potsdam | ganzes Netz | 69,2 km | 158 | 69 | 865 |
 | Frankfurt (Oder) | Innenstadt | 8,5 km | 17 | 13 | 452 |
 | Cottbus | Innenstadt | 13,2 km | 42 | 15 | 563 |
-| Erfurt | Innenstadt | 16,5 km | 38 | 24 | 1243 |
+| Erfurt | ganzes Netz | 98,4 km | 209 | 96 | 1281 |
 
 Alle fünf mit OSM-Gleisen und -Straßen, Luftbild DOP20, Geländemodell DGM1, LoD2-Gebäuden und Fahrplan. Paketkoordinaten in Erfurt: EPSG:25832, sonst EPSG:25833.
 
@@ -47,7 +47,7 @@ Annahmen, die im Paket als solche gekennzeichnet sind:
 - **Höhe:** Ein Gleis ist nirgends steiler als 60 Promille. Steilere Stellen entstehen im Geländemodell an Brückenenden und Dämmen und werden gestreckt (`grades.py`). Der Wert ist angenommen.
 - **Frankfurt (Oder), Bahnhof:** Das Gleis unterquert die Bahnanlagen. Das Bauwerk darüber fehlt, das Gleis liegt dort im offenen Einschnitt.
 - **Cottbus:** Neun Dreiwegeweichen stehen als je zwei Weichen im Abstand von 2 m im Netz. Sieben Signale gelten laut OSM gegen die angenommene Fahrtrichtung, das ist offen.
-- **Erfurt:** Der stadtauswärtige Halt Bergstraße ist am Gegengleis angenommen. Eine Fahrt über den Bogen am Krämpfertor ist ausgelassen, der Fahrweg geht im Ausschnitt nicht auf.
+- **Erfurt:** Das ganze Netz. 50 km/h sind angenommen, in der Innenstadt 30 km/h. Die Fahrt der Linie 4 von Ringelberg über die Lutherkirche ist ausgelassen: Der Bogen am Krämpfertor geht in den Kartendaten nicht auf.
 - **Tempo:** 50 km/h in Brandenburg außerhalb der Innenstadt, sonst 30 km/h.
 - **Umläufe** sind aus dem Fahrplan abgeleitet. Endet eine Linie im Ausschnitt nicht, ist jede Fahrt ein eigener Umlauf.
 - **Straßenbrücken über dem Gleis** fehlen, in Brandenburg sind es zwei.

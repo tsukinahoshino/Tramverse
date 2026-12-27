@@ -86,6 +86,83 @@
   "status": "unbestätigt"
  },
  {
+  "osm_node": 3797407737,
+  "lon": 11.0083777,
+  "lat": 50.9941728,
+  "tags": {
+   "entrance": "railway",
+   "railway": "signal",
+   "railway:signal:direction": "both",
+   "railway:signal:minor": "DE-BOStrab:sh2",
+   "railway:signal:minor:form": "sign",
+   "railway:signal:position": "in_track",
+   "ref": "8"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3797407887,
+  "lon": 11.0082354,
+  "lat": 50.9943445,
+  "tags": {
+   "entrance": "railway",
+   "railway": "signal",
+   "railway:signal:direction": "both",
+   "railway:signal:minor": "DE-BOStrab:sh2",
+   "railway:signal:minor:form": "sign",
+   "railway:signal:position": "in_track",
+   "ref": "3"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3797407916,
+  "lon": 11.0082003,
+  "lat": 50.9943868,
+  "tags": {
+   "entrance": "railway",
+   "railway": "signal",
+   "railway:signal:direction": "both",
+   "railway:signal:minor": "DE-BOStrab:sh2",
+   "railway:signal:minor:form": "sign",
+   "railway:signal:position": "in_track",
+   "ref": "2"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3797408083,
+  "lon": 11.0089376,
+  "lat": 50.9944725,
+  "tags": {
+   "access": "private",
+   "barrier": "lift_gate",
+   "psv": "yes",
+   "railway": "signal",
+   "railway:signal:direction": "both",
+   "railway:signal:minor": "DE-BOStrab:sh2",
+   "railway:signal:minor:form": "sign",
+   "railway:signal:position": "in_track"
+  },
+  "status": "unbestätigt"
+ },
+ {
+  "osm_node": 3797408108,
+  "lon": 11.0089201,
+  "lat": 50.9944949,
+  "tags": {
+   "access": "private",
+   "barrier": "lift_gate",
+   "psv": "yes",
+   "railway": "signal",
+   "railway:signal:direction": "both",
+   "railway:signal:minor": "DE-BOStrab:sh2",
+   "railway:signal:minor:form": "sign",
+   "railway:signal:position": "in_track"
+  },
+  "status": "unbestätigt"
+ },
+ {
   "osm_node": 3992083960,
   "lon": 11.036366,
   "lat": 50.9706346,

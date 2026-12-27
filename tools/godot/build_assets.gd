@@ -426,6 +426,11 @@ func _vehicle(vehicle: Dictionary, cabs: Dictionary) -> void:
 	for entry: Dictionary in vehicle.cabs:
 		var cab: Dictionary = cabs[entry.cab_id]
 		var builder: PlaceholderCab = (ForcityCab if cab.get("desk", "standard") == "forcity_plus" else PlaceholderCab).new()
+		if String(cab.get("vehicle_id", "")).begins_with("vh-tramlink"):
+			builder = TramlinkCab.new()
+		if cab.get("vehicle_id", "") == "vh-combino-advanced-erfurt":
+			builder = TramlinkCab.new()
+			(builder as TramlinkCab).centre_device = true
 		builder.fit(vehicle.doors.filter(func(door: Dictionary) -> bool: return door.body_id == vehicle.bodies[0].id))
 		_scene(builder.build(cab, _material, _attach, walls.get(entry.cab_id, PackedVector2Array())), cab.scene)
 

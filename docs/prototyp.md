@@ -1,6 +1,6 @@
-# Prototyp: Brandenburg an der Havel, Potsdam, Frankfurt (Oder), Cottbus, Erfurt
+# Stand: Brandenburg an der Havel, Potsdam, Frankfurt (Oder), Cottbus, Erfurt
 
-Stand 27. Dezember 2026, App 0.1.0-rc5.3, Vertrag 1.9.0. In Potsdam fahren alle Linien (91, 92, 93, 94, 96, 98, 99) von Endstelle zu Endstelle, in Brandenburg die Linien 1 und 6, dazu der Ring um den Hauptbahnhof. Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
+Stand 27. Dezember 2026, App 0.1.1, Vertrag 1.9.0. In Potsdam fahren alle Linien (91, 92, 93, 94, 96, 98, 99) von Endstelle zu Endstelle, in Brandenburg die Linien 1 und 6, dazu der Ring um den Hauptbahnhof. Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
@@ -426,7 +426,7 @@ Beim Stand von Teil 3 liefen noch ein Linux- und ein Windows-Export (unter Wine)
 - Kein Signalstandort ist belegt. Potsdam, Cottbus und Erfurt zeigen die aus OpenStreetMap, Brandenburg und Frankfurt (Oder) keine. Erfundene Signale gibt es nur im Testfeld, das der App nicht beiliegt.
 - Der Fahrstrom fällt am Streckentrenner nicht wirklich aus.
 - Wohnstraßen fehlen, der Straßenexport enthält nur die größeren Straßen.
-- Frankfurt (Oder), Cottbus und Erfurt sind nur Innenstadt-Ausschnitte. Nicht jede Stadt hat an jedem Tag Fahrten. Ohne Fahrplan am gewählten Tag gibt es keinen Dienst.
+- Frankfurt (Oder) und Cottbus sind nur Innenstadt-Ausschnitte. Nicht jede Stadt hat an jedem Tag Fahrten. Ohne Fahrplan am gewählten Tag gibt es keinen Dienst.
 - Die Potsdamer Tatras und der Erfurter Combino Classic fahren im Spiel allein, üblich sind Züge aus zwei Wagen.
 - Dreiwegeweichen (Cottbus) sind zwei Weichen kurz hintereinander. Das Pult zeigt sie als eine und stellt beide zusammen.
 
@@ -439,7 +439,7 @@ python tools/tv.py keygen ~/.tramverse-keys
 python tools/tv_import.py run configs/import/brandenburg-havel-current.json --data data/brandenburg-havel --out packages-src/brandenburg-havel-current
 python tools/tv.py build packages-src/brandenburg-havel-current --key ~/.tramverse-keys/private.pem --godot <godot> --bundle
 GODOT=<godot> python -m pytest tests
-<godot> --headless --path game --export-debug Android Tramverse-Prototyp.apk
+<godot> --headless --path game --export-debug Android Tramverse.apk
 <godot> --headless --path game --export-release Windows Tramverse.exe
 ```
 

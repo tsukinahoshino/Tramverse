@@ -10,7 +10,7 @@ const CITIES := {
 	"potsdam-current": ["frei/pt-runde", 44, "2027-01-04", "96"],
 	"frankfurt-oder-current": ["frei/pt-linie-2", 12, "2027-01-04", "2"],
 	"cottbus-current": ["frei/pt-linie-4", 18, "2026-12-23", "4"],
-	"erfurt-current": ["frei/pt-linie-3", 60, "2026-11-03", "4"],
+	"erfurt-current": ["frei/pt-3-anger-urbicher-kreuz", 95, "2026-11-03", "3"],
 }
 
 ## Arbeitswagen je Stadtpaket, Gäste eingeschlossen.

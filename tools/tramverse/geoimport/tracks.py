@@ -296,8 +296,13 @@ class TrackBuilder:
             first = near[0]
             partner = max(near[1:], key=lambda n: abs(_angle(d[first], d[n])))
             rest = [n for n in near if n not in (first, partner)]
-            if min(abs(_angle(d[first], d[partner])), abs(_angle(d[rest[0]], d[rest[1]]))) > math.radians(150):
-                pairs = [(first, partner), tuple(rest)]
+            options = [[(first, partner), tuple(rest)]]
+            # Passt der gerade Gegenüber zum ersten Ende nicht zu den übrigen beiden, kann eine andere Paarung beide gerade führen.
+            options += [[(first, other), tuple(n for n in near[1:] if n != other)] for other in near[1:] if other != partner]
+            straight = [min(abs(_angle(d[a], d[b])) for a, b in option) for option in options]
+            best = 0 if straight[0] > math.radians(150) else max(range(len(options)), key=straight.__getitem__)
+            if straight[best] > math.radians(150):
+                pairs = options[best]
         if pairs is None and len(near) == 4 and self._three_way(node, near):
             return
         if pairs is None:
@@ -657,7 +662,9 @@ class TrackBuilder:
             kind = {"tram_level_crossing": "road", "level_crossing": "road", "tram_crossing": "pedestrian", "crossing": "pedestrian"}.get(self.x.nodes[node][2].get("railway"))
             if kind:
                 sid, at, _ = self.place[node][0]
-                crossings.append({"id": f"cx-{self.label(node)}", "kind": kind, "tracks": [span(node, sid, at, 5.0)], "protection": "unknown", "meta": m_track})
+                # Derselbe OSM-Knoten kann zugleich Gleiskreuzung und Überweg sein.
+                suffix = "-weg" if any(c["id"] == f"cx-{self.label(node)}" for c in crossings) else ""
+                crossings.append({"id": f"cx-{self.label(node)}{suffix}", "kind": kind, "tracks": [span(node, sid, at, 5.0)], "protection": "unknown", "meta": m_track})
 
         paths = operation.Paths({"nodes": nodes, "segments": segments, "switches": switches}, self.length)
         stops, platforms = self._stops(m_track, m_unknown, captured, osm_sources, paths)

@@ -325,7 +325,7 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | Vertrag, Import, Fahrplanwerkzeug, Fahrzeugmodelle, Fahrdynamik, Paket-Manager und Updater | alle Python-Tests bestanden |
 | GUT-Tests mit Fuhrparkliste, Platzhalter-Szenen und Gerätesteuerung | 96 von 96 bestanden |
 | `app_tests.gd`: Brandenburg 132, Potsdam 139, Frankfurt 123, Cottbus 132, Erfurt 141 | kein Fehler |
-| `shift_tests.gd`: Potsdam 594, Erfurt 379 | kein Fehler, die anderen Städte zuletzt mit rc5.1 geprüft |
+| `shift_tests.gd`: Brandenburg 382, Potsdam 594, Frankfurt 158, Cottbus 276, Erfurt 379 | kein Fehler |
 | `drive_tests.gd` mit dem Combino XL | 212.321 Prüfungen, kein Fehler |
 | `city_tests.gd` | 103 Prüfungen, kein Fehler |
 

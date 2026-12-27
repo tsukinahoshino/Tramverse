@@ -19,7 +19,7 @@
      "path": "chunks/ch-2566-22594/terrain0.res",
      "triangles": 6048,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -31,7 +31,7 @@
      "path": "chunks/ch-2566-22594/terrain1.res",
      "triangles": 1482,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -151,7 +151,7 @@
      "path": "chunks/ch-2566-22595/terrain0.res",
      "triangles": 6180,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -163,7 +163,7 @@
      "path": "chunks/ch-2566-22595/terrain1.res",
      "triangles": 1644,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -371,7 +371,7 @@
      "path": "chunks/ch-2566-22599/terrain0.res",
      "triangles": 5550,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -383,7 +383,7 @@
      "path": "chunks/ch-2566-22599/terrain1.res",
      "triangles": 1110,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -481,7 +481,7 @@
      "path": "chunks/ch-2566-22600/terrain0.res",
      "triangles": 5538,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -493,7 +493,7 @@
      "path": "chunks/ch-2566-22600/terrain1.res",
      "triangles": 1098,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -595,7 +595,7 @@
      "path": "chunks/ch-2567-22594/terrain0.res",
      "triangles": 6114,
      "surfaces": 2,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild",
@@ -608,7 +608,7 @@
      "path": "chunks/ch-2567-22594/terrain1.res",
      "triangles": 1494,
      "surfaces": 2,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild",
@@ -730,7 +730,7 @@
      "path": "chunks/ch-2567-22595/terrain0.res",
      "triangles": 6768,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -742,7 +742,7 @@
      "path": "chunks/ch-2567-22595/terrain1.res",
      "triangles": 2010,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -862,7 +862,7 @@
      "path": "chunks/ch-2567-22596/terrain0.res",
      "triangles": 6132,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -874,7 +874,7 @@
      "path": "chunks/ch-2567-22596/terrain1.res",
      "triangles": 1554,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -972,7 +972,7 @@
      "path": "chunks/ch-2567-22597/terrain0.res",
      "triangles": 5400,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -984,7 +984,7 @@
      "path": "chunks/ch-2567-22597/terrain1.res",
      "triangles": 960,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1060,7 +1060,7 @@
      "path": "chunks/ch-2567-22598/terrain0.res",
      "triangles": 6192,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1072,7 +1072,7 @@
      "path": "chunks/ch-2567-22598/terrain1.res",
      "triangles": 1710,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1192,7 +1192,7 @@
      "path": "chunks/ch-2567-22599/terrain0.res",
      "triangles": 6162,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1204,7 +1204,7 @@
      "path": "chunks/ch-2567-22599/terrain1.res",
      "triangles": 1638,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1324,7 +1324,7 @@
      "path": "chunks/ch-2567-22600/terrain0.res",
      "triangles": 5400,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1336,7 +1336,7 @@
      "path": "chunks/ch-2567-22600/terrain1.res",
      "triangles": 960,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1412,7 +1412,7 @@
      "path": "chunks/ch-2568-22594/terrain0.res",
      "triangles": 5910,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1424,7 +1424,7 @@
      "path": "chunks/ch-2568-22594/terrain1.res",
      "triangles": 1386,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1548,7 +1548,7 @@
      "path": "chunks/ch-2568-22595/terrain0.res",
      "triangles": 6066,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1560,7 +1560,7 @@
      "path": "chunks/ch-2568-22595/terrain1.res",
      "triangles": 1458,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1680,7 +1680,7 @@
      "path": "chunks/ch-2568-22596/terrain0.res",
      "triangles": 8058,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1692,7 +1692,7 @@
      "path": "chunks/ch-2568-22596/terrain1.res",
      "triangles": 2874,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1816,7 +1816,7 @@
      "path": "chunks/ch-2568-22597/terrain0.res",
      "triangles": 7194,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1828,7 +1828,7 @@
      "path": "chunks/ch-2568-22597/terrain1.res",
      "triangles": 2412,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1948,7 +1948,7 @@
      "path": "chunks/ch-2568-22598/terrain0.res",
      "triangles": 5448,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -1960,7 +1960,7 @@
      "path": "chunks/ch-2568-22598/terrain1.res",
      "triangles": 1008,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2058,7 +2058,7 @@
      "path": "chunks/ch-2569-22594/terrain0.res",
      "triangles": 5742,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2070,7 +2070,7 @@
      "path": "chunks/ch-2569-22594/terrain1.res",
      "triangles": 1218,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2168,7 +2168,7 @@
      "path": "chunks/ch-2569-22595/terrain0.res",
      "triangles": 6462,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2180,7 +2180,7 @@
      "path": "chunks/ch-2569-22595/terrain1.res",
      "triangles": 1836,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2300,7 +2300,7 @@
      "path": "chunks/ch-2569-22596/terrain0.res",
      "triangles": 5424,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2312,7 +2312,7 @@
      "path": "chunks/ch-2569-22596/terrain1.res",
      "triangles": 984,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2410,7 +2410,7 @@
      "path": "chunks/ch-2569-22597/terrain0.res",
      "triangles": 6564,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2422,7 +2422,7 @@
      "path": "chunks/ch-2569-22597/terrain1.res",
      "triangles": 1872,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2630,7 +2630,7 @@
      "path": "chunks/ch-2569-22599/terrain0.res",
      "triangles": 6036,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2642,7 +2642,7 @@
      "path": "chunks/ch-2569-22599/terrain1.res",
      "triangles": 1440,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2740,7 +2740,7 @@
      "path": "chunks/ch-2569-22600/terrain0.res",
      "triangles": 5736,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2752,7 +2752,7 @@
      "path": "chunks/ch-2569-22600/terrain1.res",
      "triangles": 1194,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2850,7 +2850,7 @@
      "path": "chunks/ch-2570-22592/terrain0.res",
      "triangles": 5730,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2862,7 +2862,7 @@
      "path": "chunks/ch-2570-22592/terrain1.res",
      "triangles": 1212,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -2960,7 +2960,7 @@
      "path": "chunks/ch-2570-22593/terrain0.res",
      "triangles": 5928,
      "surfaces": 2,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild",
@@ -2973,7 +2973,7 @@
      "path": "chunks/ch-2570-22593/terrain1.res",
      "triangles": 1452,
      "surfaces": 2,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild",
@@ -3183,7 +3183,7 @@
      "path": "chunks/ch-2570-22595/terrain0.res",
      "triangles": 6186,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -3195,7 +3195,7 @@
      "path": "chunks/ch-2570-22595/terrain1.res",
      "triangles": 1632,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -3315,7 +3315,7 @@
      "path": "chunks/ch-2570-22596/terrain0.res",
      "triangles": 6868,
      "surfaces": 2,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild",
@@ -3328,7 +3328,7 @@
      "path": "chunks/ch-2570-22596/terrain1.res",
      "triangles": 2236,
      "surfaces": 2,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild",
@@ -3428,7 +3428,7 @@
      "path": "chunks/ch-2570-22597/terrain0.res",
      "triangles": 5400,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -3440,7 +3440,7 @@
      "path": "chunks/ch-2570-22597/terrain1.res",
      "triangles": 960,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -3516,7 +3516,7 @@
      "path": "chunks/ch-2570-22598/terrain0.res",
      "triangles": 5856,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -3528,7 +3528,7 @@
      "path": "chunks/ch-2570-22598/terrain1.res",
      "triangles": 1380,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -3626,7 +3626,7 @@
      "path": "chunks/ch-2570-22599/terrain0.res",
      "triangles": 6054,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -3638,7 +3638,7 @@
      "path": "chunks/ch-2570-22599/terrain1.res",
      "triangles": 1548,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -3938,7 +3938,7 @@
      "path": "chunks/ch-2571-22593/terrain0.res",
      "triangles": 6942,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -3950,7 +3950,7 @@
      "path": "chunks/ch-2571-22593/terrain1.res",
      "triangles": 2232,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4048,7 +4048,7 @@
      "path": "chunks/ch-2571-22594/terrain0.res",
      "triangles": 6006,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4060,7 +4060,7 @@
      "path": "chunks/ch-2571-22594/terrain1.res",
      "triangles": 1434,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4180,7 +4180,7 @@
      "path": "chunks/ch-2571-22595/terrain0.res",
      "triangles": 6120,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4192,7 +4192,7 @@
      "path": "chunks/ch-2571-22595/terrain1.res",
      "triangles": 1662,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4290,7 +4290,7 @@
      "path": "chunks/ch-2571-22596/terrain0.res",
      "triangles": 7782,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4302,7 +4302,7 @@
      "path": "chunks/ch-2571-22596/terrain1.res",
      "triangles": 2844,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4422,7 +4422,7 @@
      "path": "chunks/ch-2571-22597/terrain0.res",
      "triangles": 7242,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4434,7 +4434,7 @@
      "path": "chunks/ch-2571-22597/terrain1.res",
      "triangles": 2430,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4532,7 +4532,7 @@
      "path": "chunks/ch-2571-22598/terrain0.res",
      "triangles": 5880,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4544,7 +4544,7 @@
      "path": "chunks/ch-2571-22598/terrain1.res",
      "triangles": 1410,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4755,7 +4755,7 @@
      "path": "chunks/ch-2572-22592/terrain0.res",
      "triangles": 5400,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4767,7 +4767,7 @@
      "path": "chunks/ch-2572-22592/terrain1.res",
      "triangles": 960,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4843,7 +4843,7 @@
      "path": "chunks/ch-2572-22593/terrain0.res",
      "triangles": 5400,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4855,7 +4855,7 @@
      "path": "chunks/ch-2572-22593/terrain1.res",
      "triangles": 960,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -4931,7 +4931,7 @@
      "path": "chunks/ch-2572-22594/terrain0.res",
      "triangles": 8354,
      "surfaces": 2,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild",
@@ -4944,7 +4944,7 @@
      "path": "chunks/ch-2572-22594/terrain1.res",
      "triangles": 3380,
      "surfaces": 2,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild",
@@ -5066,7 +5066,7 @@
      "path": "chunks/ch-2572-22595/terrain0.res",
      "triangles": 5430,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5078,7 +5078,7 @@
      "path": "chunks/ch-2572-22595/terrain1.res",
      "triangles": 990,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5264,7 +5264,7 @@
      "path": "chunks/ch-2572-22597/terrain0.res",
      "triangles": 5826,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5276,7 +5276,7 @@
      "path": "chunks/ch-2572-22597/terrain1.res",
      "triangles": 1332,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5396,7 +5396,7 @@
      "path": "chunks/ch-2572-22598/terrain0.res",
      "triangles": 6826,
      "surfaces": 2,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild",
@@ -5409,7 +5409,7 @@
      "path": "chunks/ch-2572-22598/terrain1.res",
      "triangles": 2260,
      "surfaces": 2,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild",
@@ -5531,7 +5531,7 @@
      "path": "chunks/ch-2572-22599/terrain0.res",
      "triangles": 5400,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5543,7 +5543,7 @@
      "path": "chunks/ch-2572-22599/terrain1.res",
      "triangles": 960,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5619,7 +5619,7 @@
      "path": "chunks/ch-2573-22592/terrain0.res",
      "triangles": 5400,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5631,7 +5631,7 @@
      "path": "chunks/ch-2573-22592/terrain1.res",
      "triangles": 960,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5707,7 +5707,7 @@
      "path": "chunks/ch-2573-22593/terrain0.res",
      "triangles": 6186,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5719,7 +5719,7 @@
      "path": "chunks/ch-2573-22593/terrain1.res",
      "triangles": 1680,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5839,7 +5839,7 @@
      "path": "chunks/ch-2573-22594/terrain0.res",
      "triangles": 5832,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5851,7 +5851,7 @@
      "path": "chunks/ch-2573-22594/terrain1.res",
      "triangles": 1272,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5949,7 +5949,7 @@
      "path": "chunks/ch-2573-22598/terrain0.res",
      "triangles": 5652,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -5961,7 +5961,7 @@
      "path": "chunks/ch-2573-22598/terrain1.res",
      "triangles": 1182,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -6081,7 +6081,7 @@
      "path": "chunks/ch-2573-22599/terrain0.res",
      "triangles": 5748,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"
@@ -6093,7 +6093,7 @@
      "path": "chunks/ch-2573-22599/terrain1.res",
      "triangles": 1236,
      "surfaces": 1,
-     "texture_bytes": 699064,
+     "texture_bytes": 535256,
      "metas": [
       "mt-gelaende",
       "mt-luftbild"

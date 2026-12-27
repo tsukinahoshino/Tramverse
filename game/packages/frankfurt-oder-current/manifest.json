@@ -48,85 +48,85 @@
    "path": "assets.android.cl-468-5798.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 3873696,
-   "sha256": "ed64d22ba4e627a1fc24549c6565bdd910355c3810b8f54c0d6d965f2d68e018"
+   "bytes": 3165056,
+   "sha256": "753db82827306034315e2939e3f5021a648964f4591c7c821091025ed254495c"
   },
   {
    "path": "assets.android.cl-468-5799.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 5264136,
-   "sha256": "6d66003f05cc0c303e6213aab43d6846e9e398d7e1584620433fc2b0e1c1a6c5"
+   "bytes": 4217224,
+   "sha256": "5328104326eeca915b584f714a6bc2e5446a50cb6f865ad7d3c546e95d93d2b8"
   },
   {
    "path": "assets.android.cl-469-5798.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 7875456,
-   "sha256": "f0e39216a4ab42330640214eb73a6b180cd939bc5db4d34f4e8296bfe5ea693f"
+   "bytes": 6407616,
+   "sha256": "27616e77c7a601a74cfbc317ab36839fccb543a2ab09bf7fe4be799445f7d55a"
   },
   {
    "path": "assets.android.cl-469-5799.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 8693412,
-   "sha256": "43648bcdb043e35c3acf9069f56c8155f1a03c546c5323db4cbfb62ec9143866"
+   "bytes": 7264836,
+   "sha256": "b9624600d34cbcd94a680312b2b68af592560a9be8b48bcfd74c53d10fa0b26f"
   },
   {
    "path": "assets.android.cl-469-5800.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 1111948,
-   "sha256": "6393ce667c3697b9eb390684d47ae911e7224e55eabd08207fd005dd093307c5"
+   "bytes": 939980,
+   "sha256": "3d261280000d729373df47b6f88e284404727532251cf8a5136991710d424b5c"
   },
   {
    "path": "assets.android.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 1296276,
-   "sha256": "28ab7e721bccbcadc32bb2f251c5efb7b1d1b5db67d0c4a17ee15989362d424d"
+   "bytes": 1127412,
+   "sha256": "d62ae59c4a4f30d2ef1846fc237bd81277bfa2196f45dc6677444df42dcf9573"
   },
   {
    "path": "assets.windows.cl-468-5798.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 4183776,
-   "sha256": "be980079d74db6eb8d1e63caf43134b3b6a0ee563a68fc4a1ac667ad13d98436"
+   "bytes": 3434432,
+   "sha256": "4bc2b58cd82d3a9adfd44fa7e7b6881ce55ba141787b0f79f50ed64699e709e8"
   },
   {
    "path": "assets.windows.cl-468-5799.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 5664936,
-   "sha256": "8aa0bed5587839820e7db7c640594a85d3a45471bd8e6bcb56727f57c3323bf6"
+   "bytes": 4571176,
+   "sha256": "9c0e1101a09634af415bbfa62a5e8eed4ee7a26ea5beef2ca390af713b873190"
   },
   {
    "path": "assets.windows.cl-469-5798.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 8292704,
-   "sha256": "6be159ac41e5b526a018a41ffbe50c07f54e84763e3379837b2b17e2e95b4c62"
+   "bytes": 6785536,
+   "sha256": "747c905a5d1a671c5e17b22370c738a8fa67c320242345cdbaab936c04e972e8"
   },
   {
    "path": "assets.windows.cl-469-5799.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 9093988,
-   "sha256": "65d0a161f4ec4d319ae51efca208fbc84fb1444adcde3c010d3243ef1c313482"
+   "bytes": 7666532,
+   "sha256": "2b2250a98d46c3eaab951c30789026b537475249a48bc40d0fb55bee9dd30a01"
   },
   {
    "path": "assets.windows.cl-469-5800.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 1227468,
-   "sha256": "986118e63943bf584cbb16997a4a99562761f488afb7795abb4f158e64aa946f"
+   "bytes": 1043660,
+   "sha256": "761e18f88c9caf2620fdad3f0745b522ed846aaa16c654741808f19cc72d90c9"
   },
   {
    "path": "assets.windows.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 1309524,
-   "sha256": "31cf2b90d4e43095b9a7f6f41ae8a2fe83caef0f66614cc02a3df35ff0254f97"
+   "bytes": 1141460,
+   "sha256": "8bb3f1cde47b1d2b3dc0b21c5156e06ad9607ca8a6ea2ccfc9c59fed82fabda2"
   },
   {
    "path": "cabs/cb-atw-frankfurt-2-a.json",
@@ -154,7 +154,7 @@
    "role": "network",
    "platform": "all",
    "bytes": 1794048,
-   "sha256": "ab9463aa2d7321fe6bb2884eae54710432303edd9604951aadfe431f2fddba2f"
+   "sha256": "345088857e81b4d40b59a245b282102e59d11a6431a3a2f08f8116a2b42efff1"
   },
   {
    "path": "vehicles/vh-atw-frankfurt-2.json",
@@ -179,8 +179,8 @@
   }
  ],
  "sizes": {
-  "android_bytes": 29952957,
-  "windows_bytes": 31610429
+  "android_bytes": 24960157,
+  "windows_bytes": 26480829
  },
  "attribution": [
   "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet",
@@ -190,6 +190,6 @@
  "build": {
   "tool_version": "1.0.0",
   "source_commit": "b9b6e64f935a79ec61e7730ad34725552da8ee07",
-  "built_at": "2026-12-27T03:57:47Z"
+  "built_at": "2026-12-27T04:20:44Z"
  }
 }

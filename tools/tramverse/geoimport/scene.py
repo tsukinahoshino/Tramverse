@@ -616,7 +616,7 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
             picture.save(out / "geometry" / "chunks" / cid / "luftbild.jpg", quality=88)
             sources = sorted({ortho.source_of[key]})
             pictured += 1
-            photo_meta = prov.meta("luftbild", ortho_sources, *prov.grade(sources), "Amtliches Luftbild als Bodentextur, umgerechnet auf 0,28 m je Bildpunkt, abseits der Gleise auf 0,57 m.")
+            photo_meta = prov.meta("luftbild", ortho_sources, *prov.grade(sources), "Amtliches Luftbild als Bodentextur, umgerechnet auf 0,32 m je Bildpunkt, abseits der Gleise auf 0,57 m.")
         near = f"luftbild:{cid}" if picture else "farbe"
         far_look = f"luftbild-fern:{cid}" if picture else "farbe"
         ground_color = (255, 255, 255) if picture else OPEN_GROUND

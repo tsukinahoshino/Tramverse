@@ -13,7 +13,7 @@ const CHUNK := 250.0
 ## Material -> Eigenschaften. Farben stehen in den Eckpunkten, damit viele Teile mit einem Zeichenaufruf auskommen.
 const LIGHTS := {"licht-weiss": Color(1.0, 0.97, 0.88), "licht-rot": Color(1.0, 0.12, 0.10), "licht-gelb": Color(1.0, 0.62, 0.10), "licht-gruen": Color(0.25, 0.95, 0.45), "licht-innen": Color(1.0, 0.98, 0.94)}
 const GRAIN_M := 2.5
-const PHOTO_PX := {"luftbild": 1024, "luftbild-fern": 256}
+const PHOTO_PX := {"luftbild": 896, "luftbild-fern": 256}
 
 var _source: String
 var _work: String

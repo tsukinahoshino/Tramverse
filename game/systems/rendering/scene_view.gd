@@ -22,8 +22,9 @@ const FLASH_S := 0.67
 const FLASH_ON_S := 0.30
 ## Farben der Türleuchten nach TvVehicleState.DOOR_…, dunkel ohne Leuchte.
 const DOOR_COLORS := {TvVehicleState.DOOR_FREE: Color(0.0, 0.72, 0.27), TvVehicleState.DOOR_CLOSING: Color(0.85, 0.04, 0.02), TvVehicleState.DOOR_SHUT: Color(0.85, 0.04, 0.02)}
-## Höhe der Wippe am Fahrdraht über der Schiene, wie im Modellbau.
-const WIPER_M := 5.40
+## Drehpunkt der Wippe über der Schiene bei angelegtem Bügel: Die Schleifleisten liegen 10 cm höher und berühren so
+## den Fahrdraht (Mitte 5,50 m, gezeichnet 2,4 cm dick) von unten, statt hindurchzuragen.
+const WIPER_M := 5.388
 
 
 class Tram:

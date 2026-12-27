@@ -52,6 +52,9 @@ exportieren() {
 	"$GODOT" --headless --path game --export-release Android "$target/Tramverse-$version.apk" 2>&1 | tail -3
 	tools=$ANDROID_HOME/build-tools/36.1.0
 	"$tools/apksigner" verify --print-certs "$target/Tramverse-$version.apk" | grep -q "$APK_CERT" || { echo "Das APK trägt nicht die bisherige Signatur" >&2; exit 1; }
+	# Städte gehören nicht in die App: Schon ein beigelegtes manifest.json lässt sie wie mitgeliefert aussehen.
+	if unzip -l "$target/Tramverse-$version.apk" | grep -E "assets/packages/[a-z]"; then echo "Im APK stecken Teile von Stadtpaketen" >&2; exit 1; fi
+	if grep -aoE "packages/[a-z0-9-]+-current/[a-z./-]+" "$target/win/Tramverse.pck" | sort -u | grep .; then echo "In der Windows-Fassung stecken Teile von Stadtpaketen" >&2; exit 1; fi
 	python tools/installer/bauen.py "$target/win" "$target"
 	rm -f "$target/Tramverse-$version.apk.idsig"
 }

@@ -1,6 +1,6 @@
 # Prototyp: Brandenburg an der Havel, Potsdam, Frankfurt (Oder), Cottbus, Erfurt
 
-Stand 27. Dezember 2026, App 0.1.0-rc5.2, Vertrag 1.9.0. In Potsdam fahren alle Linien (91, 92, 93, 94, 96, 98, 99) von Endstelle zu Endstelle, in Brandenburg die Linien 1 und 6, dazu der Ring um den Hauptbahnhof. Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
+Stand 27. Dezember 2026, App 0.1.0-rc5.3, Vertrag 1.9.0. In Potsdam fahren alle Linien (91, 92, 93, 94, 96, 98, 99) von Endstelle zu Endstelle, in Brandenburg die Linien 1 und 6, dazu der Ring um den Hauptbahnhof. Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 

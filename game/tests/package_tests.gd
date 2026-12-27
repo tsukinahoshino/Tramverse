@@ -206,6 +206,7 @@ func made_wait() -> void:
 
 ## Ohne Server: auflisten, einbinden, alle Systeme öffnen und ein paar Ticks rechnen.
 func _offline() -> void:
+	_shell()
 	var found := _packages.installed()
 	_check(found.size() == 1 and found[0].package_id == String(ID), "offline gelistet: %s" % [found])
 	var city := _packages.mount(ID)
@@ -228,6 +229,23 @@ func _offline() -> void:
 	await process_frame
 
 
+## rc5.2 brachte versehentlich nur die Beschreibungen der Städte mit. So eine Hülle darf einen Download weder verdecken noch löschen.
+func _shell() -> void:
+	var made := _packages as PACKAGES
+	var from := made.installed_root.path_join(ID)
+	var to := made.bundled_root.path_join(ID)
+	DirAccess.make_dir_recursive_absolute(to)
+	DirAccess.copy_absolute(from.path_join("manifest.json"), to.path_join("manifest.json"))
+	_check(made.verify(ID) == "", "Hülle ohne Signatur stört nicht: %s" % made.verify(ID))
+	DirAccess.copy_absolute(from.path_join("manifest.sig"), to.path_join("manifest.sig"))
+	_check(made.verify(ID) == "", "Hülle ohne Daten stört nicht: %s" % made.verify(ID))
+	var listed := made.installed()
+	_check(listed.size() == 1 and listed[0].source == "geladen", "die geladene Stadt bleibt in der Liste: %s" % [listed])
+	for name: String in ["manifest.json", "manifest.sig"]:
+		DirAccess.remove_absolute(to.path_join(name))
+	DirAccess.remove_absolute(to)
+
+
 func _remove() -> void:
 	_check(_packages.remove(ID) == OK, "Entfernen")
 	_check(_packages.installed().is_empty(), "danach ist nichts mehr installiert")
@@ -243,7 +261,7 @@ func _updated(work: String) -> void:
 		var folder := root.path_join(ID)
 		DirAccess.make_dir_recursive_absolute(folder.path_join("vehicles"))
 		FileAccess.open(folder.path_join("manifest.json"), FileAccess.WRITE).store_string(JSON.stringify(
-			{"package_id": ID, "version": version, "files": [{"path": "vehicles/%s.json" % car}]}))
+			{"package_id": ID, "version": version, "files": [{"path": "vehicles/%s.json" % car, "platform": "all"}]}))
 		FileAccess.open(folder.path_join("manifest.sig"), FileAccess.WRITE).store_string(signature)
 		FileAccess.open(folder.path_join("vehicles/%s.json" % car), FileAccess.WRITE).store_string(JSON.stringify({"id": car}))
 	var shown := func() -> String: return ",".join(made.vehicles(ID).map(func(v: Dictionary) -> String: return v.id))

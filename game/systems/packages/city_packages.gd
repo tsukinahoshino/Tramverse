@@ -63,7 +63,7 @@ func installed() -> Array[Dictionary]:
 	ids.sort()
 	var out: Array[Dictionary] = []
 	for id in ids:
-		var shipped := _manifest(bundled_root.path_join(id))
+		var shipped := _shipped(id)
 		var local := _manifest(installed_root.path_join(id))
 		var newer := not local.is_empty() and (shipped.is_empty() or TvPackageVerifier.older(shipped.version, local.version))
 		var manifest := local if newer else shipped
@@ -119,6 +119,18 @@ static func _manifest(folder: String) -> Dictionary:
 	return data if data is Dictionary and data.has("package_id") and data.has("version") else {}
 
 
+## Das mitgelieferte Paket, aber nur wenn es vollständig ist. Eine Hülle ohne Daten darf keinen Download verdecken.
+func _shipped(package_id: String) -> Dictionary:
+	var folder := bundled_root.path_join(package_id)
+	var manifest := _manifest(folder)
+	if manifest.is_empty() or not FileAccess.file_exists(folder.path_join("manifest.sig")):
+		return {}
+	for entry: Dictionary in manifest.files:
+		if entry.platform in ["all", platform()] and not entry.has("part") and not FileAccess.file_exists(folder.path_join(entry.path)):
+			return {}
+	return manifest
+
+
 ## Fahrzeugprofile eines Pakets, ohne es einzubinden.
 func vehicles(package_id: StringName) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -136,7 +148,7 @@ func vehicles(package_id: StringName) -> Array[Dictionary]:
 func _current(package_id: StringName) -> bool:
 	var from := bundled_root.path_join(package_id)
 	var to := installed_root.path_join(package_id)
-	var shipped := _manifest(from)
+	var shipped := _shipped(package_id)
 	var local := _manifest(to)
 	if local.is_empty() or shipped.is_empty():
 		return not local.is_empty()
@@ -561,7 +573,7 @@ func mount(package_id: StringName) -> TvCityPackage:
 func _unpack(package_id: StringName) -> String:
 	var from := bundled_root.path_join(package_id)
 	var to := installed_root.path_join(package_id)
-	var manifest := _manifest(from)
+	var manifest := _shipped(package_id)
 	if _current(package_id):
 		return ""
 	if manifest.is_empty():

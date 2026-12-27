@@ -324,7 +324,7 @@ class Contracts(unittest.TestCase):
         catalog = contracts.catalog("signals.de-bostrab-1987.json")
         self.assertEqual(contracts.schema_findings(catalog, "catalog"), [])
         codes = [s["code"] for s in catalog["signals"]]
-        self.assertEqual((len(codes), len(set(codes))), (63, 63))
+        self.assertEqual((len(codes), len(set(codes))), (64, 64))
         self.assertTrue(all(s["group"] in catalog["groups"] for s in catalog["signals"]))
         self.assertTrue(all((s["value"] == "speed_kmh") == (s["effect"] in ("speed", "expect_speed")) for s in catalog["signals"]))
         schema = contracts.read_json(ROOT / "contracts" / "schemas" / "signal-catalog.schema.json")

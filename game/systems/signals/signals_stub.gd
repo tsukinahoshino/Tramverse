@@ -65,7 +65,7 @@ func holder(_course_id: StringName, _id: StringName) -> StringName:
 	return &""
 
 
-func request_signal(_signal_id: StringName, _course_id: StringName) -> void:
+func request_signal(_signal_id: StringName, _course_id: StringName, _turn := &"", _doors_open := false) -> void:
 	pass
 
 

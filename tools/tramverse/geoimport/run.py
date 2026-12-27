@@ -177,7 +177,7 @@ def run(config_path, data_dir, out_dir):
         report.stats["Straßen- und Wegstücke an Querungen (angenommen)"] = len(stubs) - len(network)
     routes = []
     paths = operation.Paths(track, builder.length)
-    signals = signals_mod.build(builder, track, paths, config["epoch"]["rulebook_id"], stubs, prov, report)
+    signals = signals_mod.build(builder, track, paths, config["epoch"]["rulebook_id"], stubs, prov, report, config.get("signal_profile"))
     for wanted in config.get("routes", []):
         found_route = operation.named_route(track, paths, wanted["via"], report)
         if found_route:

@@ -1,6 +1,6 @@
 {
  "format": "tramverse.track-graph",
- "format_version": "1.9.0",
+ "format_version": "1.10.0",
  "package_id": "brandenburg-havel-current",
  "nodes": [
   {

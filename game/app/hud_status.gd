@@ -39,6 +39,8 @@ func show_guidance(guidance: TvGuidance, passengers: bool) -> void:
 			# Ohne sichtbares Signal sichert die Simulation unsichtbar. Das ist eine Hilfe des Spiels, keine Anlage.
 			if not visible_stop and guidance.hold_reason != &"vehicle":
 				text_of += " (Simulationshilfe)"
+			if guidance.hold_reason == &"road" and guidance.priority == &"stored":
+				text_of += " · A: angemeldet"
 			lines.append([text_of, AMBER, "stop" if guidance.hold_reason in [&"road", &"section"] and not visible_stop else ""])
 		elif guidance.guard_kind != &"" and guidance.guard_open and guidance.guard_m < 150.0:
 			lines.append(["%s in %d m: Fahrt (Simulationshilfe)" % [GUARDS[guidance.guard_kind], roundi(guidance.guard_m)], GREEN, "proceed"])
@@ -47,7 +49,8 @@ func show_guidance(guidance: TvGuidance, passengers: bool) -> void:
 			for effect in signal_ahead.effects:
 				if EFFECTS.has(effect):
 					words.append(EFFECTS[effect])
-			var name := "Signal" if signal_ahead.aspects.is_empty() else ", ".join(signal_ahead.aspects)
+			var lit := Array(signal_ahead.aspects).filter(func(code: String) -> bool: return code != "dunkel")
+			var name := "Signal" if lit.is_empty() else ", ".join(PackedStringArray(lit))
 			var shown := "%s in %d m: %s" % [name, maxi(0, roundi(signal_ahead.distance_m)), ", ".join(words)]
 			if CLAIMS.has(signal_ahead.position_claim):
 				shown += " · " + CLAIMS[signal_ahead.position_claim]

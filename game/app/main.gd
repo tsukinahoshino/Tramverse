@@ -693,6 +693,7 @@ func _show_fps() -> void:
 func _apply_settings() -> void:
 	systems.simulation.set_weather(session.get("weather", settings.weather))
 	systems.simulation.set_auto_switches(settings.auto_switches and (ibis == null or ibis.logged_in()))
+	systems.simulation.set_priority_radio(ibis == null or ibis.logged_in())
 	systems.rendering.set_quality(settings.quality)
 	systems.rendering.set_picture(settings.render_scale, settings.brightness)
 	_apply_display()

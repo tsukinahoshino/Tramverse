@@ -60,6 +60,7 @@ var _weather := &"clear"
 var _rail := &"dry"
 var _load := 0.0
 var _auto := false
+var _radio := true
 var _platforms := {}
 var _switch_rows: Array = []
 var _three_way := ThreeWay.new()
@@ -147,13 +148,14 @@ func tick() -> void:
 		var now := _vehicles.state(run.handle)
 		var player := run.course == _player_course
 		if index % 6 == slot:
+			run.radio = run.course != _player_course or _radio
 			run.reserve(_signals, now, not _waits(run, now))
 			run.gap_at = now.travelled_m + _gap(run, now)
 			if run.ai and _road.enabled:
 				run.gap_at = minf(run.gap_at, now.travelled_m + _road_gap(run, now))
 			if not player:
 				run.look(_track, _signals, now)
-				run.read_signals(_signals, now, _waits(run, now))
+				run.read_signals(_signals, now, _waits(run, now), _track)
 		index += 1
 		if player:
 			_request_switches(run)
@@ -202,13 +204,15 @@ func _operate(run: Run, now: TvVehicleState) -> void:
 	if not event.is_empty():
 		_stop_event(run, event, player)
 	# Abfahrtsignal: zur Planzeit, ohne Fahrplan sobald die Türen zu sind.
+	run.dispatch = false
 	if run.arrived and now.speed_mps == 0.0:
 		var planned := run.job.departure_s if run.job else -1
 		if planned >= 0 and _second >= planned or planned < 0 and not now.doors_open:
 			_signals.report_departure(run.target, run.course)
+			run.dispatch = run.radio
 	_board(run, now)
 	if player:
-		run.read_signals(_signals, now, _waits(run, now))
+		run.read_signals(_signals, now, _waits(run, now), _track)
 		_fill(run, now)
 
 
@@ -984,6 +988,10 @@ func set_traffic(trams: bool, road: bool, passengers: float) -> void:
 
 func set_focus(east: float, north: float) -> void:
 	_focus = Vector2(east, north)
+
+
+func set_priority_radio(enabled: bool) -> void:
+	_radio = enabled
 
 
 func set_auto_switches(enabled: bool) -> void:

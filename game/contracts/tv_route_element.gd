@@ -18,3 +18,5 @@ var side: StringName
 var facing := false
 ## Bei road: Die Steuerung hat Signale am Gleis.
 var signalled := false
+## Bei road: ab diesem Abstand meldet sich ein Kurs mit IBIS voran, 0 ohne Voranmeldung.
+var announce_m := 0.0

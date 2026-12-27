@@ -29,6 +29,8 @@ signal message(kind: StringName, data: Dictionary)
 @abstract func set_conditions(rail: StringName, load_share: float) -> void
 ## Stellt die nächste Weiche von selbst nach dem Fahrweg des Kurses.
 @abstract func set_auto_switches(enabled: bool) -> void
+## false: Das IBIS des Spielerwagens ist nicht angemeldet, Ampeln erfahren erst kurz davor von ihm.
+@abstract func set_priority_radio(enabled: bool) -> void
 ## Wetter: clear, cloudy, rain, snow oder fog. Setzt den Schienenzustand.
 @abstract func set_weather(weather: StringName) -> void
 ## KI-Straßenbahnen nach Fahrplan, Straßenverkehr und Fahrgäste (0 keine, 1 normal, 2 viele).

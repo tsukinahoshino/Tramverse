@@ -288,7 +288,7 @@ func filter(guidance: TvGuidance) -> TvGuidance:
 	if guidance == null or _logged_in and _powered:
 		return guidance
 	var out := TvGuidance.new()
-	for part: String in ["limit_kmh", "next_limit_kmh", "next_limit_m", "switch_ahead", "hold_m", "hold_reason", "signal_ahead", "guard_kind", "guard_m", "guard_open", "insulator_m", "on_board", "capacity", "waiting", "boarding"]:
+	for part: String in ["limit_kmh", "next_limit_kmh", "next_limit_m", "switch_ahead", "hold_m", "hold_reason", "signal_ahead", "guard_kind", "guard_m", "guard_open", "priority", "insulator_m", "on_board", "capacity", "waiting", "boarding"]:
 		out.set(part, guidance.get(part))
 	out.destination = "IBIS: nicht angemeldet"
 	return out

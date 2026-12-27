@@ -1,6 +1,6 @@
 {
  "format": "tramverse.signals",
- "format_version": "1.9.0",
+ "format_version": "1.10.0",
  "package_id": "brandenburg-havel-current",
  "rulebook_id": "de-bostrab-1987",
  "placements": [],
@@ -22,7 +22,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 4
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -40,7 +42,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 4
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -55,7 +59,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 4
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -73,7 +79,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 4
    },
    "meta": "mt-signal-steuerung-angenommen"
   }

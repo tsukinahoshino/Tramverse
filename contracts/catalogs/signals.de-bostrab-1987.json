@@ -39,6 +39,7 @@
     {"code": "A 1", "group": "A", "form": "light", "effect": "close_doors", "image": "leuchtendes T in Weiß oder Gelb", "meaning": "Türen schließen", "glyph": "letter_t", "value": null},
     {"code": "A 2 a", "group": "A", "form": "light_or_sound", "effect": "depart", "image": "kurzes akustisches oder optisches Zeichen", "meaning": "Abfahren", "glyph": "lamp_white", "value": null},
     {"code": "A 2 b", "group": "A", "form": "light", "effect": "depart", "image": "leuchtender Ring in Weiß oder Grün", "meaning": "Abfahren", "glyph": "ring", "value": null},
+    {"code": "A 5", "group": "A", "form": "light", "effect": "none", "image": "leuchtendes A in Weiß oder Gelb über oder unter den F-Signalen", "meaning": "Fahrtbegehren gespeichert", "glyph": "letter_a", "value": null},
     {"code": "Z 1", "group": "Z", "form": "light", "effect": "none", "image": "drei weiße Lichter an der Zugspitze", "meaning": "Spitzensignal", "value": null},
     {"code": "Z 2", "group": "Z", "form": "light", "effect": "none", "image": "zwei rote Lichter am Zugschluss", "meaning": "Schlusssignal", "value": null},
     {"code": "Z 3", "group": "Z", "form": "light", "effect": "none", "image": "zwei rote Lichter am Zugschluss", "meaning": "Bremssignal", "value": null},

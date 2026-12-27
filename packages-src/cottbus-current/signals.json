@@ -1,6 +1,6 @@
 {
  "format": "tramverse.signals",
- "format_version": "1.9.0",
+ "format_version": "1.10.0",
  "package_id": "cottbus-current",
  "rulebook_id": "de-bostrab-1987",
  "placements": [
@@ -2094,9 +2094,11 @@
    "program_claim": "generic",
    "program": {
     "mode": "priority",
-    "min_green_s": 5,
+    "min_green_s": 15,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -2111,9 +2113,11 @@
    "program_claim": "generic",
    "program": {
     "mode": "priority",
-    "min_green_s": 5,
+    "min_green_s": 4,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -2131,9 +2135,11 @@
    "program_claim": "generic",
    "program": {
     "mode": "priority",
-    "min_green_s": 5,
+    "min_green_s": 8,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -2151,9 +2157,11 @@
    "program_claim": "generic",
    "program": {
     "mode": "priority",
-    "min_green_s": 5,
+    "min_green_s": 4,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -2168,9 +2176,11 @@
    "program_claim": "generic",
    "program": {
     "mode": "priority",
-    "min_green_s": 5,
+    "min_green_s": 8,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -2185,9 +2195,11 @@
    "program_claim": "generic",
    "program": {
     "mode": "priority",
-    "min_green_s": 5,
+    "min_green_s": 15,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -2205,9 +2217,11 @@
    "program_claim": "generic",
    "program": {
     "mode": "priority",
-    "min_green_s": 5,
+    "min_green_s": 15,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -2225,9 +2239,11 @@
    "program_claim": "generic",
    "program": {
     "mode": "priority",
-    "min_green_s": 5,
+    "min_green_s": 4,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },

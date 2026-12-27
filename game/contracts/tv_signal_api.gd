@@ -45,7 +45,8 @@ signal switch_trailed(switch_id: StringName, side: StringName, course_id: String
 ## Ein anderer Kurs, dem das Element gehört, sonst leer.
 @abstract func holder(course_id: StringName, id: StringName) -> StringName
 ## Meldet den Kurs bei der Steuerung eines Signals an, bis er daran vorbei ist oder release() es zurücknimmt.
-@abstract func request_signal(signal_id: StringName, course_id: StringName) -> void
+## turn (left, right, straight) wählt das passende Fahrsignal, doors_open lässt das T-Feld leuchten.
+@abstract func request_signal(signal_id: StringName, course_id: StringName, turn := &"", doors_open := false) -> void
 ## Die Abfahrtszeit am Bahnsteig ist erreicht: Abfahrtsignale dort zeigen „Abfahrt“, bis der Kurs losgefahren ist.
 @abstract func report_departure(platform_id: StringName, course_id: StringName) -> void
 ## Querverkehr je gesteuertem Übergang: go, amber oder stop. Neues Dictionary nur bei Änderung.

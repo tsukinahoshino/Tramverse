@@ -1,4 +1,5 @@
 {
+  "signal_profile": {"min_green_choices": [4, 8, 15]},
  "package": {
   "title": "Cottbus – Innenstadt",
   "version": "0.1.0"

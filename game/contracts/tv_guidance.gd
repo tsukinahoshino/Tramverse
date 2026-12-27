@@ -24,6 +24,8 @@ var signal_ahead: TvSignalView
 var guard_kind: StringName
 var guard_m := 0.0
 var guard_open := false
+## Anmeldung an Ampeln: stored (gespeichert, „A“), open (Fahrt) oder leer.
+var priority: StringName
 ## Abstand zum nächsten Streckentrenner, -1 ohne Tafel in Sicht.
 var insulator_m := -1.0
 ## Fahrt laut Fahrplan, line leer bei freier Fahrt. call_index ist der nächste Halt darin.

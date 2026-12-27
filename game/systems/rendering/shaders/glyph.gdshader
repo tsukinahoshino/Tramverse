@@ -48,6 +48,8 @@ void fragment() {
 		float b = step(length(p - vec2(0.0, -0.42)), 0.28);
 		lamp = max(a, b);
 		colour = a > 0.0 ? vec3(0.10, 1.0, 0.45) : vec3(1.0, 0.75, 0.10);
+	} else if (glyph == 17) {                           // Buchstabe A
+		lamp = max(step(min(tv_segment(p, vec2(-0.40, -0.55), vec2(0.0, 0.50)), tv_segment(p, vec2(0.40, -0.55), vec2(0.0, 0.50))), 0.11), step(tv_segment(p, vec2(-0.21, -0.12), vec2(0.21, -0.12)), 0.10));
 	}
 	if (glyph >= 112) {                                 // Winkel mit Balken: verschlossene Weiche
 		int base = glyph - 100;

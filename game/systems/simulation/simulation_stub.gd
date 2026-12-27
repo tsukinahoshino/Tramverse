@@ -87,6 +87,10 @@ func change_route(_trip_id: StringName, _only_check := false) -> bool:
 	return false
 
 
+func set_priority_radio(_enabled: bool) -> void:
+	pass
+
+
 func set_auto_switches(_enabled: bool) -> void:
 	pass
 

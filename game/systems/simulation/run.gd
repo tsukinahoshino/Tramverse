@@ -17,8 +17,19 @@ const LOOK_MAX_M := 150.0
 const GAP_M := 8.0
 ## So nah vor einem Bahnsignal an einer Straßenkreuzung meldet sich der Kurs an.
 const REQUEST_M := 80.0
+## So weit hinter einem Halt darf eine Ampel liegen, damit sie schon mit der Abfertigung angefordert wird.
+const DISPATCH_M := 60.0
+## Richtungswechsel, ab dem ein Kurs als abbiegend gilt, gemessen über TURN_M hinter dem Signal.
+const TURN_DEG := 25.0
+const TURN_M := 45.0
 
 var course: StringName
+## IBIS angemeldet: Voranmeldung an Ampeln möglich.
+var radio := true
+## Am Halt, Abfahrtszeit erreicht.
+var dispatch := false
+## Anmeldung an Ampeln für die Anzeige, siehe TvGuidance.priority.
+var priority: StringName
 var handle := -1
 var ai := true
 var length_m := 0.0
@@ -194,9 +205,12 @@ func stops(now: TvVehicleState) -> Array:
 func reserve(signals: TvSignalApi, now: TvVehicleState, active: bool) -> void:
 	var path_sides := sides(signals)
 	var distance := minf(now.speed_mps * now.speed_mps / (2.0 * RESERVE_MPS2) + RESERVE_MARGIN_M, LOOK_MAX_M) if active else 0.0
+	# Ampeln erfahren früher von der Bahn als Weichen: per IBIS voraus, bei der Abfertigung auch vom Halt aus.
+	var road_distance := maxf(distance, DISPATCH_M) if dispatch else distance
+	var look := maxf(road_distance + length_m + GAP_M + 40.0, LOOK_MAX_M + 150.0 if radio and active else 0.0)
 	var elements: Array[TvRouteElement] = []
-	if distance > 0.0:
-		elements = signals.elements_ahead(now.front, distance + length_m + GAP_M + 40.0, path_sides)
+	if road_distance > 0.0:
+		elements = signals.elements_ahead(now.front, look, path_sides)
 	var roads: Array[TvRouteElement] = []
 	var ids := {}
 	for item in elements:
@@ -211,7 +225,7 @@ func reserve(signals: TvSignalApi, now: TvVehicleState, active: bool) -> void:
 			gone.append(id)
 	_give_back(signals, gone)
 	_reserve_rails(signals, now, elements, distance)
-	_reserve_roads(signals, now, roads, distance)
+	_reserve_roads(signals, now, roads, road_distance)
 
 
 func _give_back(signals: TvSignalApi, gone: Array[StringName]) -> void:
@@ -269,11 +283,14 @@ func _reserve_roads(signals: TvSignalApi, now: TvVehicleState, roads: Array[TvRo
 	var last := &""
 	var wanted_roads := {}
 	var limit_at := minf(hold_at, _stop_ahead_at(now))
+	priority = &""
 	for item in roads:
 		var at := now.travelled_m + item.from_m
 		if distance <= 0.0:
 			break
-		if item.from_m > 0.0 and (at >= limit_at or item.from_m > distance and item.entry != last):
+		var early := item.from_m > distance and item.entry != last
+		var announced := early and radio and not dispatch and item.from_m <= item.announce_m and at < limit_at
+		if item.from_m > 0.0 and (at >= limit_at or early and not announced):
 			# Hinter dem nächsten Halt: noch keine Anmeldung, aber wer durchfährt, soll rechtzeitig bremsen.
 			if at >= limit_at and item.from_m <= distance and at < hold_at:
 				if not item.signalled and guard.is_empty():
@@ -287,7 +304,10 @@ func _reserve_roads(signals: TvSignalApi, now: TvVehicleState, roads: Array[TvRo
 		if not held.has(item.id):
 			held.append(item.id)
 		var open := signals.reserve(course, [item.id] as Array[StringName], {})
-		if item.from_m < -0.5:
+		if priority != &"stored":
+			priority = &"open" if open else &"stored"
+		# Voranmeldung: noch kein Haltepunkt, der Anhalteweg reicht noch nicht bis dorthin.
+		if item.from_m < -0.5 or announced:
 			continue
 		if not item.signalled and (guard.is_empty() or guard[1] > at):
 			guard = [&"road", at, open]
@@ -303,7 +323,8 @@ func _reserve_roads(signals: TvSignalApi, now: TvVehicleState, roads: Array[TvRo
 
 
 ## Signale voraus: Anmeldung an Kreuzungen und Haltepunkt vor einem Halt zeigenden Signal.
-func read_signals(signals: TvSignalApi, now: TvVehicleState, waiting_at_stop: bool) -> void:
+func read_signals(signals: TvSignalApi, now: TvVehicleState, waiting_at_stop: bool, track: TvTrackApi = null) -> void:
+	view.priority = priority
 	signal_hold_at = INF
 	view.signal_ahead = null
 	view.insulator_m = -1.0
@@ -320,8 +341,9 @@ func read_signals(signals: TvSignalApi, now: TvVehicleState, waiting_at_stop: bo
 			continue
 		if view.signal_ahead == null:
 			view.signal_ahead = item
-		if not waiting_at_stop and item.distance_m < REQUEST_M and now.travelled_m + item.distance_m < limit_at and (item.controller_kind == &"road_intersection" or item.controller_kind == &"level_crossing"):
-			signals.request_signal(item.signal_id, course)
+		var reach := DISPATCH_M if waiting_at_stop else LOOK_MAX_M if radio else REQUEST_M
+		if (not waiting_at_stop or dispatch) and item.distance_m < reach and now.travelled_m + item.distance_m < limit_at and (item.controller_kind == &"road_intersection" or item.controller_kind == &"level_crossing"):
+			signals.request_signal(item.signal_id, course, _turn(track, signals, now, item.distance_m), waiting_at_stop and now.doors_open)
 			asks.append(item.signal_id)
 		# "Halt erwarten": anhalten nur, wenn es noch ohne Gefahrbremsung geht.
 		if item.effects.has("stop") or item.effects.has("expect_stop") and item.distance_m > now.speed_mps * now.speed_mps / 2.0:
@@ -335,9 +357,25 @@ func read_signals(signals: TvSignalApi, now: TvVehicleState, waiting_at_stop: bo
 	asked = asks
 
 
+## Wohin der Kurs hinter einem Signal in distance_m fährt: left, right oder straight.
+func _turn(track: TvTrackApi, signals: TvSignalApi, now: TvVehicleState, distance_m: float) -> StringName:
+	if track == null:
+		return &""
+	var path_sides := sides(signals)
+	var headings: Array[float] = []
+	for at_m: float in [distance_m, distance_m + TURN_M]:
+		var at := track.advance(now.front, at_m, path_sides)
+		var row := track.sample(PackedFloat64Array([at.segment, at.offset_m]))
+		headings.append(row[3] + (0.0 if at.facing_forward else 180.0))
+	var change := wrapf(headings[1] - headings[0], -180.0, 180.0)
+	return &"right" if change > TURN_DEG else &"left" if change < -TURN_DEG else &"straight"
+
+
 ## Weg bis zum Halt, der noch bevorsteht, sonst INF. Wer von Hand etwas zu weit gerollt ist, hat ihn hinter sich und muss
 ## sich vor der Kreuzung trotzdem anmelden können. Die KI hält genau, sie steht innerhalb der Toleranz noch am Halt.
 func _stop_ahead_at(now: TvVehicleState) -> float:
+	if dispatch and arrived:
+		return INF
 	if target == &"" or arrived or target_at - now.travelled_m < (-STOP_LATE_M if ai else -0.3):
 		return INF
 	return target_at

@@ -261,3 +261,27 @@ func test_skew_crossing_keeps_cars_apart() -> void:
 	for part: Array in reach:
 		assert_between(part[1], 85.0, 87.0, "Anfang")
 		assert_between(part[2], 113.0, 115.0, "Ende")
+
+
+## Leuchtfelder A und T sowie „Halt erwarten“ auch dann, wenn die Anforderung zurückgenommen wird.
+func test_lamps_and_transition() -> void:
+	var junctions := preload("res://systems/signals/junctions.gd").new()
+	junctions.setup({})
+	junctions.add(&"ct-a", [&"cx-a"], [&"sl-a"], {"mode": "priority", "min_green_s": 2.0, "amber_s": 1.0, "clearance_s": 1.0, "transition_s": 4.0})
+	junctions.request(&"ct-a", &"k1", &"sl-a", &"", &"left", true)
+	var lamps := junctions.lamps(&"ct-a", &"sl-a")
+	assert_eq([lamps.request, lamps.doors, lamps.turn], [true, false, &"left"], "Gespeichert, der Querverkehr hat noch Grün")
+	for i in 30:
+		junctions.tick(0.1)
+	lamps = junctions.lamps(&"ct-a", &"sl-a")
+	assert_eq([lamps.request, lamps.doors], [true, true], "Während der Räumzeit: A und T")
+	for i in 30:
+		junctions.tick(0.1)
+	assert_eq(junctions.signal_state(&"ct-a", &"sl-a"), &"proceed")
+	assert_false(junctions.lamps(&"ct-a", &"sl-a").request, "A erlischt mit der Fahrt")
+	junctions.withdraw(&"ct-a", &"k1", &"sl-a", &"")
+	junctions.tick(0.1)
+	assert_eq(junctions.signal_state(&"ct-a", &"sl-a"), &"expect_stop", "F 4 vor F 0")
+	for i in 45:
+		junctions.tick(0.1)
+	assert_eq(junctions.signal_state(&"ct-a", &"sl-a"), &"stop")

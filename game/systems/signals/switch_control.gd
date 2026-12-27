@@ -12,6 +12,8 @@ const MAX_FOUL_M := 40.0
 
 const PROCEED := ["proceed", "proceed_straight", "proceed_right", "proceed_left", "proceed_limited"]
 const STOP := ["stop"]
+## Köpfe mit eigenem Leuchtfeld neben dem Fahrsignal: Kopf -> Schlüssel aus Junctions.lamps(). Was darin leuchtet, sagen die Daten.
+const LAMPS := {"anforderung": "request", "abfertigung": "doors"}
 
 const SingleTrack := preload("res://systems/signals/single_track.gd")
 const Junctions := preload("res://systems/signals/junctions.gd")
@@ -350,7 +352,13 @@ func _update() -> void:
 				if phase.is_empty():
 					for signal_id: StringName in c.signals:
 						var state_of := _junctions.signal_state(id, signal_id)
-						_show(signal_id, PROCEED if state_of == &"proceed" else ["expect_stop", "stop"] if state_of == &"expect_stop" else STOP)
+						var lamp := _junctions.lamps(id, signal_id)
+						var way: Array = PROCEED if lamp.turn == &"" else ["proceed_" + String(lamp.turn)] + PROCEED
+						_show(signal_id, way if state_of == &"proceed" else ["expect_stop", "stop"] if state_of == &"expect_stop" else STOP)
+						for head: String in LAMPS:
+							for code: String in _heads.get(String(signal_id), {}).get(head, []):
+								if code != "dunkel":
+									_set_aspect(StringName("%s/%s" % [signal_id, head]), code if lamp[LAMPS[head]] else "dunkel")
 			&"switch":
 				if _switches.has(c.target):
 					var side: StringName = _sides[c.target]
@@ -458,6 +466,8 @@ func elements_ahead(from: TvTrackPosition, distance_m: float, sides: Dictionary[
 			item = TvRouteElement.new()
 			item.id = id
 			item.kind = kind
+			if kind == &"road":
+				item.announce_m = _controllers[_guarded[id]].program.get("announce_m", 0.0)
 			item.from_m = passed + near
 			item.to_m = passed + far
 			if kind == &"section":
@@ -567,7 +577,7 @@ func holder(course_id: StringName, id: StringName) -> StringName:
 	return &"" if other == course_id else other
 
 
-func request_signal(signal_id: StringName, course_id: StringName) -> void:
+func request_signal(signal_id: StringName, course_id: StringName, turn := &"", doors_open := false) -> void:
 	for id: StringName in _controllers:
 		var c: Dictionary = _controllers[id]
 		if not c.signals.has(signal_id):
@@ -575,7 +585,7 @@ func request_signal(signal_id: StringName, course_id: StringName) -> void:
 		if c.kind == &"single_track" and c.entry_of.has(signal_id):
 			reserve(course_id, [c.target] as Array[StringName], {c.target: c.entry_of[signal_id]})
 		elif c.kind == &"road_intersection" or c.kind == &"level_crossing":
-			_junctions.request(id, course_id, signal_id)
+			_junctions.request(id, course_id, signal_id, &"", turn, doors_open)
 
 
 func report_departure(platform_id: StringName, course_id: StringName) -> void:

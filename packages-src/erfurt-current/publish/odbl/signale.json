@@ -141,6 +141,22 @@
       "F 2"
      ],
      "initial": "F 0"
+    },
+    {
+     "id": "anforderung",
+     "aspects": [
+      "dunkel",
+      "A 5"
+     ],
+     "initial": "dunkel"
+    },
+    {
+     "id": "abfertigung",
+     "aspects": [
+      "dunkel",
+      "A 1"
+     ],
+     "initial": "dunkel"
     }
    ],
    "value_kmh": null,
@@ -485,7 +501,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -510,7 +528,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -528,7 +548,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -546,7 +568,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -561,7 +585,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -576,7 +602,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -591,7 +619,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -606,7 +636,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -621,7 +653,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   },
@@ -639,7 +673,9 @@
     "mode": "priority",
     "min_green_s": 5,
     "amber_s": 3,
-    "clearance_s": 3
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 3
    },
    "meta": "mt-signal-steuerung-angenommen"
   }

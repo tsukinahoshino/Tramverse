@@ -1,6 +1,6 @@
 {
  "format": "tramverse.timetable",
- "format_version": "1.9.0",
+ "format_version": "1.10.0",
  "package_id": "cottbus-current",
  "timezone": "Europe/Berlin",
  "services": [

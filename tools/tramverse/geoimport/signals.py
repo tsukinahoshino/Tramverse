@@ -26,7 +26,10 @@ OFFSET_M, HEIGHT_M, HEAD_M = 2.2, 2.5, 0.36
 OVERHEAD_M = 5.9       # über dem Fahrdraht
 # Eine Geschwindigkeitstafel gilt bis zur nächsten, höchstens aber so weit. Wo die Beschränkung endet, nennt OSM oft nicht.
 POSTED_M = 100.0
-PRIORITY = {"mode": "priority", "min_green_s": 5, "amber_s": 3, "clearance_s": 3}
+PRIORITY = {"mode": "priority", "min_green_s": 5, "amber_s": 3, "clearance_s": 3, "announce_m": 200, "transition_s": 3}
+# request: Feld „A 5“ am Fahrsignal, doors: Feld „T“. min_green_choices: je Anlage ein anderer Wert.
+PROFILE = {"program": {}, "request": False, "doors": False, "min_green_choices": []}
+LAMPS = (("request", "anforderung", "A 5"), ("doors", "abfertigung", "A 1"))
 CROSSINGS = ("road", "pedestrian")
 # Feste Tafeln: OSM-Gruppe -> Anhang der Kennung, wenn am selben Punkt schon etwas steht
 BOARDS = {"electricity": "-e", "speed_limit": "-g", "speed_limit_distant": "-gv", "stop": "-h", "crossing_distant": "-bv", "switch": "-k",
@@ -40,7 +43,9 @@ def has_lights(tags):
 
 
 class Builder:
-    def __init__(self, tracks, track, paths, rulebook_id, roads, prov, report):
+    def __init__(self, tracks, track, paths, rulebook_id, roads, prov, report, profile=None):
+        # Ampelprofil der Stadt aus der Importbeschreibung. Alle Werte sind Simulationswerte.
+        self.profile = {**PROFILE, **(profile or {})}
         self.t, self.track, self.paths, self.report = tracks, track, paths, report
         self.types = contracts.signal_types(rulebook_id)
         self.codes = {re.sub(r"\s", "", code).lower(): code for code in self.types}
@@ -208,6 +213,7 @@ class Builder:
             self.boards(node, tags, groups, spot, mount, placed)
         self.post_speeds(placed)
         controllers += self.junctions(near, placed)
+        self.lamps(placed)
         placed.sort(key=lambda s: s["id"])
         self.report.stats["Signale aus OSM (Standort unbestätigt)"] = len(placed)
         self.report.stats["Übergänge mit Ampelsteuerung"] = sum(1 + len(c.get("crossing_ids", [])) for c in controllers if c["target_id"].startswith("cx-"))
@@ -337,6 +343,19 @@ class Builder:
         known["signal_ids"].append(name)
         placed.append(self.placement(node, "-w", spot, mount, [{"id": "weiche", "aspects": aspects, "initial": aspects[0]}], known["id"]))
 
+    def program(self, key):
+        out = {**PRIORITY, **self.profile["program"]}
+        if choices := self.profile["min_green_choices"]:
+            out["min_green_s"] = choices[int(self.node_of[key]) % len(choices)]
+        return out
+
+    def lamps(self, placed):
+        """Zusatzfelder A und T an Fahrsignalen mit Ampelsteuerung, soweit das Stadtprofil sie vorsieht. Annahme je Mast."""
+        for s in placed:
+            if s["controller_id"] and s["heads"][0]["id"] == "fahrt" and str(s["controller_id"]).startswith("ct-"):
+                s["heads"] += [{"id": head, "aspects": [DARK, code], "initial": DARK} for wanted, head, code in LAMPS
+                               if self.profile[wanted] and code in self.types]
+
     def junctions(self, near, placed):
         """Übergänge zu Kreuzungen zusammenfassen: was ein Signal gemeinsam sichert und was an derselben Straße liegt."""
         root = {}
@@ -375,7 +394,7 @@ class Builder:
                     s["controller_id"] = name
             level = all(self.t.x.nodes[self.node_of[k]][2].get("railway") == "level_crossing" for k in keys if k in self.lit) and any(k in self.lit for k in keys)
             out.append({"id": name, "kind": "level_crossing" if level else "road_intersection", "target_id": keys[0], **({"crossing_ids": keys[1:]} if keys[1:] else {}),
-                        "signal_ids": signals, "detector_ids": [], "program_claim": "generic", "program": dict(PRIORITY), "meta": self.m_program()})
+                        "signal_ids": signals, "detector_ids": [], "program_claim": "generic", "program": self.program(first), "meta": self.m_program()})
             self.report.note(f"Ampel {name}: {', '.join(keys)}, " + (f"Signale {', '.join(signals)}" if signals else "Bahnsignale nicht belegt, die Simulation sichert unsichtbar"))
         for node, (_, _, tags) in sorted(self.t.x.nodes.items()):
             if has_lights(tags) and self.t.inside(node) and node in self.t.place and f"cx-{self.t.label(node)}" not in root:
@@ -383,5 +402,5 @@ class Builder:
         return out
 
 
-def build(tracks, track, paths, rulebook_id, roads, prov, report):
-    return Builder(tracks, track, paths, rulebook_id, roads, prov, report).build()
+def build(tracks, track, paths, rulebook_id, roads, prov, report, profile=None):
+    return Builder(tracks, track, paths, rulebook_id, roads, prov, report, profile).build()

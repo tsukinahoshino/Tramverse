@@ -4,10 +4,11 @@ extends RefCounted
 ##
 ## Beim Vorrang meldet sich ein Kurs für Signale oder für einzelne Übergänge an. Alle Übergänge einer Steuerung öffnen
 ## gemeinsam. Ein Signal zeigt nur Fahrt, wenn sich ein Kurs genau dafür angemeldet hat.
+## Jedes Ende einer Fahrt läuft über „Halt erwarten“ (F 4) nach Halt (F 0).
 
 ## Nach Bahnfahrt bleibt der Querverkehr so lange stehen, vor ihr bekommt er so lange Gelb. Annahme beim festen Takt.
 const CLEAR_S := 3.0
-## So lange zeigt ein Signal nach der Vorbeifahrt „Halt erwarten“, bevor es auf Halt fällt. Annahme.
+## So lange zeigt ein Signal „Halt erwarten“, bevor es auf Halt fällt, wenn das Programm kein transition_s nennt. Simulationswert.
 const FADE_S := 3.0
 ## Hat ein Kurs das Signal passiert, aber nach dieser Zeit keinen Übergang erreicht, ist er abgebogen.
 const LOST_S := 60.0
@@ -26,10 +27,14 @@ class Junction:
 	var busy := {}
 	## Signal -> restliche Zeit mit „Halt erwarten“.
 	var fading := {}
+	## Signal -> true, solange es im letzten Tick Fahrt zeigte.
+	var shown := {}
 
 
 class Request:
-	## Signale voraus, für die der Kurs Fahrt braucht.
+	## Der Kurs steht noch mit offenen Türen am Halt davor: „Türen schließen“ (T).
+	var doors := false
+	## Signale voraus, für die der Kurs Fahrt braucht, mit seiner Richtung: left, right, straight oder leer.
 	var signals := {}
 	## Übergang -> true, sobald der Kurs ihn berührt hat.
 	var needs := {}
@@ -61,7 +66,7 @@ func add(id: StringName, crossings: Array[StringName], signals: Array[StringName
 
 
 ## Anmeldung für ein Signal, einen Übergang oder, ohne beides, über einen Meldepunkt. true, wenn die Bahn schon fahren darf.
-func request(id: StringName, course: StringName, signal_id := &"", crossing := &"") -> bool:
+func request(id: StringName, course: StringName, signal_id := &"", crossing := &"", turn := &"", doors := false) -> bool:
 	var j: Junction = junctions.get(id)
 	if j == null or j.program.mode != "priority":
 		return true
@@ -69,7 +74,8 @@ func request(id: StringName, course: StringName, signal_id := &"", crossing := &
 		j.requests[course] = Request.new()
 	var r: Request = j.requests[course]
 	if signal_id != &"":
-		r.signals[signal_id] = true
+		r.signals[signal_id] = turn
+		r.doors = doors
 	elif crossing == &"":
 		r.fixed = true
 	elif not r.needs.has(crossing):
@@ -113,7 +119,8 @@ func pass_signal(id: StringName, course: StringName, signal_id: StringName) -> v
 	r.signals.erase(signal_id)
 	r.passed = 0.0
 	if j.state == &"tram":
-		j.fading[signal_id] = FADE_S
+		j.fading[signal_id] = _transition(j)
+	j.shown.erase(signal_id)
 
 
 func forget(course: StringName) -> void:
@@ -155,6 +162,15 @@ func tick(delta_s: float) -> void:
 	for j: Junction in junctions.values():
 		if j.program.mode != "priority":
 			continue
+		for signal_id: StringName in j.signals:
+			var open := _proceeds(j, signal_id)
+			if not open and j.shown.has(signal_id) and not j.fading.has(signal_id):
+				j.fading[signal_id] = _transition(j)
+			if open:
+				j.shown[signal_id] = true
+				j.fading.erase(signal_id)
+			else:
+				j.shown.erase(signal_id)
 		for signal_id: StringName in j.fading.keys():
 			j.fading[signal_id] -= delta_s
 			if j.fading[signal_id] <= 0.0:
@@ -245,9 +261,31 @@ func tram_open(id: StringName, course: StringName) -> bool:
 ## Beim Vorrang: proceed, expect_stop oder stop für ein Signal.
 func signal_state(id: StringName, signal_id: StringName) -> StringName:
 	var j := junctions[id]
-	if j.state == &"tram" and j.requests.values().any(func(r: Request) -> bool: return r.signals.has(signal_id)):
+	if _proceeds(j, signal_id):
 		return &"proceed"
 	return &"expect_stop" if j.fading.has(signal_id) else &"stop"
+
+
+func _proceeds(j: Junction, signal_id: StringName) -> bool:
+	return j.state == &"tram" and j.requests.values().any(func(r: Request) -> bool: return r.signals.has(signal_id))
+
+
+func _transition(j: Junction) -> float:
+	return j.program.get("transition_s", FADE_S)
+
+
+## Leuchtfelder neben dem Fahrsignal. request: Anforderung gespeichert, Fahrt folgt noch. doors: Türen schließen.
+## turn: Richtung des Kurses, der hier angemeldet ist.
+func lamps(id: StringName, signal_id: StringName) -> Dictionary:
+	var j := junctions[id]
+	var out := {"request": false, "doors": false, "turn": &""}
+	for r: Request in j.requests.values():
+		if r.signals.has(signal_id):
+			out.request = out.request or j.state != &"tram"
+			out.doors = out.doors or r.doors and j.state != &"road"
+			if out.turn == &"":
+				out.turn = r.signals[signal_id]
+	return out
 
 
 func reset() -> void:
@@ -257,6 +295,7 @@ func reset() -> void:
 		j.requests.clear()
 		j.busy.clear()
 		j.fading.clear()
+		j.shown.clear()
 
 
 func save() -> Dictionary:
@@ -266,8 +305,8 @@ func save() -> Dictionary:
 		var requests := {}
 		for course: StringName in j.requests:
 			var r: Request = j.requests[course]
-			requests[course] = {"signals": r.signals.keys(), "needs": r.needs.duplicate(), "on": r.on, "passed": r.passed, "fixed": r.fixed}
-		out[String(id)] = {"state": String(j.state), "timer": j.timer, "requests": requests, "fading": j.fading.duplicate()}
+			requests[course] = {"signals": r.signals.duplicate(), "doors": r.doors, "needs": r.needs.duplicate(), "on": r.on, "passed": r.passed, "fixed": r.fixed}
+		out[String(id)] = {"state": String(j.state), "timer": j.timer, "requests": requests, "fading": j.fading.duplicate(), "shown": j.shown.keys()}
 	return out
 
 
@@ -281,11 +320,15 @@ func restore(data: Dictionary) -> Error:
 		j.timer = data[key].timer
 		for signal_id: String in data[key].fading:
 			j.fading[StringName(signal_id)] = data[key].fading[signal_id]
+		for signal_id: String in data[key].get("shown", []):
+			j.shown[StringName(signal_id)] = true
 		for course: String in data[key].requests:
 			var saved: Dictionary = data[key].requests[course]
 			var r := Request.new()
 			for signal_id: String in saved.signals:
-				r.signals[StringName(signal_id)] = true
+				# Ältere Spielstände kennen nur die Namen ohne Richtung.
+				r.signals[StringName(signal_id)] = StringName(saved.signals[signal_id]) if saved.signals is Dictionary else &""
+			r.doors = saved.get("doors", false)
 			for crossing: String in saved.needs:
 				r.needs[StringName(crossing)] = bool(saved.needs[crossing])
 			r.on = saved.on

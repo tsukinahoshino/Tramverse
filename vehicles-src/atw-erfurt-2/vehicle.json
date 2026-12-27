@@ -1,0 +1,395 @@
+{
+ "format": "tramverse.vehicle",
+ "format_version": "1.4.0",
+ "id": "vh-atw-erfurt-2",
+ "type_name": "T2D Tw 2 (Platzhalter)",
+ "manufacturer": "ČKD Tatra",
+ "build_years": null,
+ "reconstruction": {
+  "level": 5,
+  "license_id": "lic-projekt",
+  "rights_holder": null,
+  "permission_reference": null,
+  "meta": "mt-erfurt2-angenommen"
+ },
+ "gauge_mm": {
+  "value": 1000,
+  "meta": "mt-erfurt2-wagenpark"
+ },
+ "length_m": {
+  "value": 10.9,
+  "meta": "mt-erfurt2-bauart"
+ },
+ "width_m": {
+  "value": 2.2,
+  "meta": "mt-erfurt2-bauart"
+ },
+ "height_m": {
+  "value": 3.115,
+  "meta": "mt-erfurt2-bauart"
+ },
+ "mass_empty_kg": {
+  "value": 12500,
+  "meta": "mt-erfurt2-bauart"
+ },
+ "mass_max_kg": {
+  "value": 14500,
+  "meta": "mt-erfurt2-angenommen"
+ },
+ "rotating_mass_factor": {
+  "value": 1.1,
+  "meta": "mt-erfurt2-angenommen"
+ },
+ "capacity": {
+  "seated": {
+   "value": 0,
+   "meta": "mt-erfurt2-angenommen"
+  },
+  "standing": {
+   "value": 0,
+   "meta": "mt-erfurt2-angenommen"
+  }
+ },
+ "max_speed_kmh": {
+  "value": 50,
+  "meta": "mt-erfurt2-bauart"
+ },
+ "work": {
+  "fleet_number": "2",
+  "home": "Erfurt",
+  "designation": "Werkstattwagen mit Schneepflug und Schienenschmieranlage",
+  "tasks": [
+   "snow_clearing",
+   "rail_lubrication",
+   "service_run"
+  ],
+  "meta": "mt-erfurt2-wagenpark"
+ },
+ "bodies": [
+  {
+   "id": "a",
+   "length_m": {
+    "value": 10.9,
+    "meta": "mt-erfurt2-bauart"
+   },
+   "mass_share": 1
+  }
+ ],
+ "bogies": [
+  {
+   "id": "d1",
+   "body_id": "a",
+   "offset_m": {
+    "value": 5.45,
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "wheelbase_m": {
+    "value": 3.2,
+    "meta": "mt-erfurt2-bauart"
+   },
+   "wheel_diameter_mm": {
+    "value": 760,
+    "meta": "mt-erfurt2-bauart"
+   },
+   "powered": true,
+   "load_share": 1
+  }
+ ],
+ "joints": [],
+ "traction": {
+  "control": "resistor",
+  "power_continuous_kw": {
+   "value": 120,
+   "meta": "mt-erfurt2-bauart"
+  },
+  "effort": {
+   "points": [
+    [
+     0,
+     15.8
+    ],
+    [
+     27,
+     15.8
+    ],
+    [
+     30,
+     14.2
+    ],
+    [
+     40,
+     10.7
+    ],
+    [
+     50,
+     8.5
+    ]
+   ],
+   "meta": "mt-erfurt2-angenommen"
+  },
+  "auxiliary_kw": {
+   "value": 10,
+   "meta": "mt-erfurt2-angenommen"
+  }
+ },
+ "brakes": [
+  {
+   "id": "eb",
+   "kind": "electrodynamic",
+   "effort": {
+    "points": [
+     [
+      0,
+      0.0
+     ],
+     [
+      2,
+      0.0
+     ],
+     [
+      7,
+      17.9
+     ],
+     [
+      40,
+      17.9
+     ],
+     [
+      50,
+      14.3
+     ]
+    ],
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "response_s": {
+    "value": 0.35,
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "used_in": [
+    "service",
+    "emergency"
+   ]
+  },
+  {
+   "id": "sb",
+   "kind": "friction",
+   "effort": {
+    "points": [
+     [
+      0,
+      20.1
+     ],
+     [
+      50,
+      20.1
+     ]
+    ],
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "response_s": {
+    "value": 0.5,
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "used_in": [
+    "service",
+    "emergency"
+   ]
+  },
+  {
+   "id": "mg",
+   "kind": "magnetic_track",
+   "effort": {
+    "points": [
+     [
+      0,
+      29.1
+     ],
+     [
+      10,
+      25.0
+     ],
+     [
+      20,
+      22.4
+     ],
+     [
+      40,
+      19.2
+     ],
+     [
+      50,
+      18.2
+     ]
+    ],
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "response_s": {
+    "value": 0.2,
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "used_in": [
+    "emergency"
+   ]
+  },
+  {
+   "id": "fs",
+   "kind": "spring_applied",
+   "effort": {
+    "points": [
+     [
+      0,
+      15.2
+     ],
+     [
+      50,
+      15.2
+     ]
+    ],
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "response_s": {
+    "value": 1.0,
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "used_in": [
+    "parking"
+   ]
+  }
+ ],
+ "brake_control": {
+  "service_deceleration_mps2": {
+   "value": 1.2,
+   "meta": "mt-erfurt2-angenommen"
+  },
+  "emergency_wheel_deceleration_mps2": {
+   "value": 1.9,
+   "meta": "mt-erfurt2-angenommen"
+  },
+  "jerk_mps3": {
+   "value": 1.2,
+   "meta": "mt-erfurt2-angenommen"
+  },
+  "door_release_max_kmh": {
+   "value": 3,
+   "meta": "mt-erfurt2-angenommen"
+  }
+ },
+ "resistance": {
+  "a_n": {
+   "value": 738,
+   "meta": "mt-erfurt2-angenommen"
+  },
+  "b_n_per_kmh": {
+   "value": 4.9,
+   "meta": "mt-erfurt2-angenommen"
+  },
+  "c_n_per_kmh2": {
+   "value": 0.35,
+   "meta": "mt-erfurt2-angenommen"
+  },
+  "curve_n_m_per_kg": {
+   "value": 3.5,
+   "meta": "mt-erfurt2-angenommen"
+  }
+ },
+ "pantographs": [
+  {
+   "id": "sa",
+   "offset_m": {
+    "value": 4.6,
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "working_height_min_m": {
+    "value": 4.0,
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "working_height_max_m": {
+    "value": 6.2,
+    "meta": "mt-erfurt2-angenommen"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "id": "t1",
+   "body_id": "a",
+   "side": "right",
+   "offset_m": {
+    "value": 1.5,
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "width_m": {
+    "value": 0.976,
+    "meta": "mt-erfurt2-angenommen"
+   }
+  },
+  {
+   "id": "t2",
+   "body_id": "a",
+   "side": "right",
+   "offset_m": {
+    "value": 9.4,
+    "meta": "mt-erfurt2-angenommen"
+   },
+   "width_m": {
+    "value": 0.976,
+    "meta": "mt-erfurt2-angenommen"
+   }
+  }
+ ],
+ "cabs": [
+  {
+   "cab_id": "cb-atw-erfurt-2-a",
+   "position": "front"
+  }
+ ],
+ "visual": {
+  "scene": "vehicles/vh-atw-erfurt-2/model.scn",
+  "body_nodes": {
+   "a": "WagenA"
+  },
+  "bogie_nodes": {
+   "d1": "DrehgestellD1"
+  },
+  "part_nodes": {
+   "doors": {
+    "t1": [
+     "WagenA/TuerT1A",
+     "WagenA/TuerT1B"
+    ],
+    "t2": [
+     "WagenA/TuerT2A",
+     "WagenA/TuerT2B"
+    ]
+   },
+   "wheelsets": {
+    "d1": [
+     "DrehgestellD1/Achse1",
+     "DrehgestellD1/Achse2"
+    ]
+   },
+   "pantograph_raised": [
+    "WagenA/StromabnehmerOben"
+   ],
+   "pantograph_lowered": [
+    "WagenA/StromabnehmerUnten"
+   ],
+   "headlights": [
+    "WagenA/Scheinwerfer"
+   ],
+   "taillights": [
+    "WagenA/Schlusslicht"
+   ],
+   "brakelights": [
+    "WagenA/Bremslicht"
+   ],
+   "indicators_left": [
+    "WagenA/BlinkerLinks"
+   ],
+   "indicators_right": [
+    "WagenA/BlinkerRechts"
+   ]
+  }
+ },
+ "meta": "mt-erfurt2-wagenpark"
+}

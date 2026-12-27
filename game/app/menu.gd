@@ -9,6 +9,8 @@ signal restart_pressed
 signal quit_pressed
 signal settings_changed
 signal view_pressed
+## Andere Stadt laden, danach then zeigen (leer: Startseite).
+signal city_pressed(package_id: String, then: Callable)
 
 const PackagePage := preload("res://app/package_page.gd")
 
@@ -39,6 +41,8 @@ var packages: TvPackageApi
 var licenses := ""
 ## Angaben aus dem Paket für die Hinweise: city, lines, timetable_by, flat, assumed_buildings, signals, unconfirmed_signals, roads.
 var facts := {}
+## Arbeitswagen aller Städte: id, name, home, guest, package, designation, tasks, from.
+var works: Array = []
 var shifts := TvShiftPages.new(self)
 ## Dienst der Karriere -> bester Punktestand.
 var scores := {}
@@ -48,7 +52,7 @@ var _paused := false
 var _inner := false
 var _free_course := 0
 var _car := ""       # Kennung des gewählten Wagens
-var _work_car := 0
+var _work_car := ""   # Kennung des gewählten Arbeitswagens
 var _work_task := &""
 var _tt_day := ""
 var _tt_line := ""
@@ -74,7 +78,44 @@ func _ready() -> void:
 	add_child(_center)
 
 
-func _page(title: String, subtitle: String, columns: Array[Control]) -> void:
+## Neue Stadt: Was für die alte gewählt war, gilt nicht mehr.
+func enter_city(entry: Dictionary) -> void:
+	package = entry
+	_free_course = 0
+	_car = ""
+	_tt_day = ""
+	_tt_line = ""
+	_tt_way = ""
+	_tt_course = ""
+	_tt_trip = &""
+
+
+## Heutige Städte, dazu das laufende Paket, wenn es keine ist.
+func _cities() -> Array:
+	return packages.installed().filter(func(entry: Dictionary) -> bool: return entry.epoch == "heute" and not entry.fictional or entry.package_id == package.get("package_id", ""))
+
+
+## Reihe zum Wechseln der Stadt. then: Seite, die danach wieder erscheint.
+func _city_row(then: Callable) -> Control:
+	var cities := _cities()
+	if cities.size() < 2:
+		return null
+	var at := -1
+	for i in cities.size():
+		if cities[i].package_id == package.get("package_id", ""):
+			at = i
+	var row := TvLook.choice(cities.map(func(entry: Dictionary) -> String: return entry.city), at, func(i: int) -> void:
+		if i != at:
+			city_pressed.emit(cities[i].package_id, then))
+	row.name = "Stadtwahl"
+	for button: Button in row.get_children():
+		button.add_theme_font_size_override("font_size", 17)
+		button.custom_minimum_size = Vector2(0, 50)
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	return row
+
+
+func _page(title: String, subtitle: String, columns: Array[Control], header: Control = null) -> void:
 	for child in _center.get_children():
 		_center.remove_child(child)
 		child.queue_free()
@@ -84,6 +125,8 @@ func _page(title: String, subtitle: String, columns: Array[Control]) -> void:
 	body.add_child(TvLook.label(title, 30))
 	if subtitle != "":
 		body.add_child(TvLook.label(subtitle, 17, TvLook.SOFT))
+	if header:
+		body.add_child(header)
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_theme_constant_override("separation", 22)
@@ -123,8 +166,8 @@ func _note(content: String) -> Label:
 
 
 ## Seite eines Spielmodus mit „Zurück“ als letztem Knopf der ersten Spalte. Eine Spalte ist eine Liste oder ein
-## fertiges Control.
-func _mode_page(title: String, subtitle: String, columns: Array) -> void:
+## fertiges Control. again: die Seite selbst, wenn darauf die Stadt wählbar ist.
+func _mode_page(title: String, subtitle: String, columns: Array, again := Callable()) -> void:
 	if columns[0] is Array:
 		columns[0].append(TvLook.button("Zurück", show_start))
 	else:
@@ -133,7 +176,7 @@ func _mode_page(title: String, subtitle: String, columns: Array) -> void:
 	for column: Variant in columns:
 		made.append(_column(column) if column is Array else column)
 	_shade.color.a = 1.0
-	_page(title, subtitle, made)
+	_page(title, subtitle, made, _city_row(again) if again.is_valid() else null)
 	_inner = true
 
 
@@ -154,12 +197,11 @@ func show_start() -> void:
 	var second: VBoxContainer = modes.call([["Schichtdienst", "Aufrüsten, fahren, abgelöst werden", show_shift], ["Arbeitswagen", _works_hint(), show_works],
 		["Erkundung", "Freie Kamera über der Stadt", show_explore], ["Stadtpakete", "Laden, prüfen, entfernen", show_packages]])
 	var third := _column([TvLook.button("Einstellungen", _show_settings), TvLook.button("Hinweise und Lizenzen", _show_info), _note(_notice())])
-	_page("Tramverse", package.get("title", ""), [first, second, third])
+	_page("Tramverse", "In welcher Stadt möchtest du fahren?", [first, second, third], _city_row(Callable()))
 
 
 func _works_hint() -> String:
-	var count: int = facts.get("works", []).size()
-	return "%d Wagen: schleifen, räumen, enteisen" % count if count > 0 else "In diesem Paket keine"
+	return "%d Wagen aus allen Städten" % works.size() if not works.is_empty() else "In diesem Paket keine"
 
 
 ## „Linie 6“ oder „Linien 91, 92 und 96“, leer ohne Fahrplan.
@@ -211,10 +253,10 @@ func _change(action: Callable) -> void:
 	settings_changed.emit()
 
 
-## Bedingungen einer Fahrt. daytime und traffic schalten die passenden Felder ein.
-func _conditions(daytime: bool, traffic: bool, switches: bool, weather := true) -> Array:
+## Bedingungen einer Fahrt. daytime und traffic schalten die passenden Felder ein, car die Wahl des Fahrgastwagens.
+func _conditions(daytime: bool, traffic: bool, switches: bool, weather := true, car := switches) -> Array:
 	var out := []
-	if switches and shifts.pool.size() > 1:
+	if car and shifts.pool.size() > 1:
 		var picker := OptionButton.new()
 		picker.name = "Wagenwahl"
 		picker.add_theme_font_size_override("font_size", 18)
@@ -318,7 +360,7 @@ func show_free() -> void:
 	scroll.add_child(routes)
 	var picker := _column([_heading("Fahrweg"), scroll, TvLook.button("Losfahren", func() -> void: start_pressed.emit(free_session(courses[_free_course])), true)])
 	picker.set_meta(OWN_SCROLL, true)
-	_mode_page("Freie Fahrt", "Kein Fahrplan. Betriebstag für den Verkehr: %s" % _date(day), [picker, _conditions(true, true, true)])
+	_mode_page("Freie Fahrt", "Kein Fahrplan. Betriebstag für den Verkehr: %s" % _date(day), [picker, _conditions(true, true, true)], show_free)
 	if group.get_pressed_button():
 		_reveal(scroll, group.get_pressed_button())
 
@@ -329,7 +371,7 @@ func show_timetable() -> void:
 	timetable.open_day(_tt_day)
 	var trips := timetable.trips()
 	if trips.is_empty():
-		_mode_page("Fahrplan", _date(_tt_day), [[_note("Für diesen Tag enthält das Paket keinen Fahrplan.")]])
+		_mode_page("Fahrplan", _date(_tt_day), [[_note("Für diesen Tag enthält das Paket keinen Fahrplan.")]], show_timetable)
 		return
 	var lines := PackedStringArray()
 	for trip in trips:
@@ -444,7 +486,15 @@ func show_timetable() -> void:
 		if trip.course_id == chosen.course_id and trip.start_s >= chosen.end_s:
 			stops.append(_note("Danach %s nach %s" % [_clock(trip.start_s), trip.destination]))
 			break
-	stops.append(TvLook.button("Dienst beginnen", func() -> void: start_pressed.emit(trip_session(chosen, _tt_day)), true))
+	# Nur die Halte rollen, „Dienst beginnen“ bleibt sichtbar.
+	var way := ScrollContainer.new()
+	way.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	way.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var halts := _column(stops)
+	halts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	way.add_child(halts)
+	var plan := _column([way, TvLook.button("Dienst beginnen", func() -> void: start_pressed.emit(trip_session(chosen, _tt_day)), true)])
+	plan.set_meta(OWN_SCROLL, true)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -452,7 +502,7 @@ func show_timetable() -> void:
 	var picker := _column([steps, choice, selection, scroll])
 	picker.set_meta(OWN_SCROLL, true)
 	_mode_page("Fahrplan – Linie %s" % _tt_line, "Zeiten: %s. Kurse sind daraus abgeleitet, Fahrzeug und Umläufe nicht belegt." % facts.timetable_by,
-		[picker, stops, _conditions(false, true, true)])
+		[picker, plan, _conditions(false, true, true)], show_timetable)
 	if pressed:
 		_reveal(scroll, pressed)
 
@@ -516,7 +566,7 @@ func show_historic() -> void:
 	else:
 		for entry: Dictionary in found:
 			parts.append(TvLook.label("%s (%s)" % [entry.title, entry.epoch], 21))
-		parts.append(_note("Ausgewählt wird unter „Stadtpakete“; danach die App neu starten."))
+		parts.append(_note("Ausgewählt wird unter „Stadtpakete“."))
 	_mode_page("Historisch", "", [parts])
 
 
@@ -544,38 +594,22 @@ func realism(shift := true) -> Array:
 
 
 func show_works() -> void:
-	var works: Array = facts.get("works", [])
 	if works.is_empty():
-		_mode_page("Arbeitswagen", "", [[TvLook.label("Dieses Stadtpaket enthält keinen Arbeitswagen.", 19)]])
+		_mode_page("Arbeitswagen", "", [[TvLook.label("Kein Stadtpaket enthält einen Arbeitswagen.", 19)]])
 		return
-	_work_car = clampi(_work_car, 0, works.size() - 1)
-	var car: Dictionary = works[_work_car]
+	var here: Array = works.filter(func(entry: Dictionary) -> bool: return entry.package == package.package_id)
+	var chosen := here.filter(func(entry: Dictionary) -> bool: return entry.id == _work_car)
+	if chosen.is_empty():
+		chosen = here
+	if chosen.is_empty():
+		_mode_page("Arbeitswagen", "", [_work_list(""), [_note("Für %s ist kein Arbeitswagen belegt. Ein Wagen aus einer anderen Stadt lädt deren Netz." % package.city)]])
+		return
+	var car: Dictionary = chosen[0]
+	_work_car = car.id
 	var tasks: Array = car.tasks
 	if not tasks.has(_work_task):
 		_work_task = tasks[0]
-	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var group := ButtonGroup.new()
-	var pressed: Button = null
-	for i in works.size():
-		var made := TvLook.button("%s\n%s" % [works[i].name, ("Gast aus " if works[i].guest else "") + works[i].home], func() -> void:
-			_work_car = i
-			show_works())
-		made.toggle_mode = true
-		made.button_group = group
-		made.button_pressed = i == _work_car
-		made.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		made.add_theme_font_size_override("font_size", 17)
-		made.custom_minimum_size = Vector2(0, 58)
-		if i == _work_car:
-			pressed = made
-		list.add_child(made)
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
-	var cars := _column([_heading("Wagen"), scroll])
-	cars.set_meta(OWN_SCROLL, true)
+	var cars := _work_list(_work_car)
 
 	var ways := _ways()
 	var way := OptionButton.new()
@@ -599,9 +633,43 @@ func show_works() -> void:
 	if car.guest:
 		info.append(TvLook.label("Dieser Wagen gehört nach %s und fuhr hier nie. Er ist als Gast dabei, weil es für seine Stadt noch kein Gleisnetz im Spiel gibt." % car.home, 17, TvLook.SOFT))
 	info.append(_note("Wagen, Nummer und Verwendung sind belegt. Aussehen, Geräte und Kennlinien sind Platzhalter, Aufträge und Tempobereiche eine Spielregel."))
-	_mode_page("Arbeitswagen", "", [cars, _column(job), _column(info + (_conditions(true, false, true, _work_task != &"snow_clearing")))])
-	if pressed:
-		_reveal(scroll, pressed)
+	_mode_page("Arbeitswagen", "Ein Wagen aus einer anderen Stadt lädt deren Netz.", [cars, _column(job), _column(info + (_conditions(true, false, true, _work_task != &"snow_clearing", false)))])
+	var scroll: ScrollContainer = cars.get_node("Liste")
+	for button: Button in scroll.get_child(0).get_children().filter(func(node: Node) -> bool: return node is Button and node.button_pressed):
+		_reveal(scroll, button)
+
+
+## Alle Arbeitswagen, nach Städten geordnet. Einer aus einer anderen Stadt wechselt dorthin.
+func _work_list(chosen: String) -> VBoxContainer:
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var group := ButtonGroup.new()
+	var home := ""
+	for entry: Dictionary in works:
+		if entry.home != home:
+			home = entry.home
+			list.add_child(_heading(home))
+		var made := TvLook.button(entry.name, func() -> void:
+			_work_car = entry.id
+			if entry.package == package.package_id:
+				show_works()
+			else:
+				city_pressed.emit(entry.package, show_works))
+		made.toggle_mode = true
+		made.button_group = group
+		made.button_pressed = entry.id == chosen
+		made.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		made.add_theme_font_size_override("font_size", 17)
+		made.custom_minimum_size = Vector2(0, 50)
+		list.add_child(made)
+	var scroll := ScrollContainer.new()
+	scroll.name = "Liste"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	var cars := _column([scroll])
+	cars.set_meta(OWN_SCROLL, true)
+	return cars
 
 
 ## Fahrwege der freien Fahrt ohne Doppelte, als [Nummer in free_courses(), Beschriftung].
@@ -633,12 +701,13 @@ func show_explore() -> void:
 		[[TvLook.label("Die Bahnen nach Fahrplan, Straßenverkehr und Fahrgäste laufen weiter, ohne dass du ein Fahrzeug führst.", 19),
 			_note("Ziehen dreht den Blick. Mausrad oder zwei Finger bewegen die Kamera vor, zurück und seitwärts."),
 			TvLook.button("Erkunden", func() -> void: start_pressed.emit({"mode": &"explore", "course": "", "date": day, "second": start_second()}), true)],
-		_conditions(true, true, false)])
+		_conditions(true, true, false)], show_explore)
 
 
 func show_packages() -> void:
 	var page := PackagePage.new()
 	page.build(packages, settings, package.get("package_id", ""))
+	page.chosen.connect(func(id: String) -> void: city_pressed.emit(id, Callable()))
 	_shade.color.a = 1.0
 	_page("Stadtpakete", "Heruntergeladene Pakete laufen ohne Netz und ohne Konto.", [page, _column([page.sidebar, TvLook.button("Zurück", show_start)])])
 	_inner = true

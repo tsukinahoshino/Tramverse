@@ -41,6 +41,7 @@ func _run() -> void:
 			await _offline()
 		"entfernen":
 			_remove()
+			_updated(work.path_join("fassungen"))
 	print("%d Prüfungen, %d Fehler" % [_checks, _failures])
 	quit(1 if _failures else 0)
 
@@ -143,3 +144,24 @@ func _remove() -> void:
 	_check(_packages.remove(ID) == OK, "Entfernen")
 	_check(_packages.installed().is_empty(), "danach ist nichts mehr installiert")
 	_check(_packages.verify(ID) != "", "Prüfung schlägt nach dem Entfernen fehl")
+
+
+## Nach einem Update der App liegt im Datenordner noch die alte Fassung. Die Wagenliste muss trotzdem die neue zeigen.
+func _updated(work: String) -> void:
+	var made := PACKAGES.new()
+	made.bundled_root = work.path_join("app")
+	made.installed_root = work.path_join("daten")
+	var put := func(root: String, version: String, signature: String, car: String) -> void:
+		var folder := root.path_join(ID)
+		DirAccess.make_dir_recursive_absolute(folder.path_join("vehicles"))
+		FileAccess.open(folder.path_join("manifest.json"), FileAccess.WRITE).store_string(JSON.stringify(
+			{"package_id": ID, "version": version, "files": [{"path": "vehicles/%s.json" % car}]}))
+		FileAccess.open(folder.path_join("manifest.sig"), FileAccess.WRITE).store_string(signature)
+		FileAccess.open(folder.path_join("vehicles/%s.json" % car), FileAccess.WRITE).store_string(JSON.stringify({"id": car}))
+	var shown := func() -> String: return ",".join(made.vehicles(ID).map(func(v: Dictionary) -> String: return v.id))
+	put.call(made.bundled_root, "0.2.0", "neu", "vh-neu")
+	_check(shown.call() == "vh-neu", "ohne Kopie zählt das mitgelieferte Paket: %s" % shown.call())
+	put.call(made.installed_root, "0.2.0", "alt", "vh-alt")
+	_check(shown.call() == "vh-neu", "gleiche Version, andere Signatur: Es zählt das mitgelieferte Paket: %s" % shown.call())
+	put.call(made.installed_root, "0.3.0", "alt", "vh-alt")
+	_check(shown.call() == "vh-alt", "eine neuere geladene Fassung gilt: %s" % shown.call())

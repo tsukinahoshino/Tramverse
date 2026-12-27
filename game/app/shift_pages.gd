@@ -38,7 +38,7 @@ func show_choice() -> void:
 	var settings := _menu.settings
 	var lines := _lines()
 	if lines.is_empty() or pool.is_empty():
-		_menu._mode_page("Schichtdienst", "", [[_menu._note("Ohne Fahrplan am Bezugstag gibt es keinen Dienst."), TvLook.button("Nur Abfahrtkontrolle", _menu.start_inspection)]])
+		_menu._mode_page("Schichtdienst", "", [[_menu._note("Ohne Fahrplan am Bezugstag gibt es keinen Dienst."), TvLook.button("Nur Abfahrtkontrolle", _menu.start_inspection)]], show_choice)
 		return
 	if not lines.has(_line):
 		_line = lines[0]
@@ -54,7 +54,7 @@ func show_choice() -> void:
 		_menu._heading("Dienstlänge"), TvLook.choice(TvShift.LENGTH_NAMES, settings.shift_length, func(i: int) -> void: _menu._change(func() -> void: settings.shift_length = i)),
 		_menu._note("Kurz: zwei Fahrten. Mittel: etwa zwei Stunden. Voll: bis acht Stunden mit Pause. An jedem Endhalt wird gespeichert."),
 		TvLook.button("Dienst antreten", new_shift, not saved), TvLook.button("Nur Abfahrtkontrolle", _menu.start_inspection)])
-	_menu._mode_page("Schichtdienst", "Wagen aufrüsten, fahren, abgelöst werden", [left, _menu.realism() + _menu._conditions(false, true, true)])
+	_menu._mode_page("Schichtdienst", "Wagen aufrüsten, fahren, abgelöst werden", [left, _menu.realism() + _menu._conditions(false, true, true)], show_choice)
 
 
 func new_shift() -> void:

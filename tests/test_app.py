@@ -34,3 +34,16 @@ def test_whole_shift(city):
     assert run.returncode == 0, output[-3000:]
     assert "SCRIPT ERROR" not in output, output[-3000:]
     print(run.stdout.strip().splitlines()[-1])
+
+
+@pytest.mark.skipif(not os.environ.get("GODOT"), reason="GODOT nicht gesetzt")
+def test_switching_between_all_cities():
+    """Stadtwahl, Fahrplanfahrt und Arbeitswagen aller Städte in einem Programmlauf, Ablauf in game/tests/city_tests.gd."""
+    if not all((GAME / "packages" / city).is_dir() for city in CITIES):
+        pytest.skip("Nicht alle fünf Pakete sind gebaut")
+    subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--import"], capture_output=True, text=True, timeout=300)
+    run = subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--script", "res://tests/city_tests.gd"], capture_output=True, text=True, timeout=500)
+    output = run.stdout + run.stderr
+    assert run.returncode == 0, output[-3000:]
+    assert "SCRIPT ERROR" not in output, output[-3000:]
+    print(run.stdout.strip().splitlines()[-1])

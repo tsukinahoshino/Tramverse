@@ -44,7 +44,7 @@ Das Skript baut 24 Fahrzeuge, mit `TRAMVERSE_NUR=<Namensanfang>` nur einen Teil.
 
 ## Stand
 
-Eingebaut sind 13 Fahrzeuge für Fahrgäste und zehn Arbeitstriebwagen (`atw-*`, siehe `docs/prototyp.md`). Alle bleiben bei Rekonstruktionsstufe 5 und tragen die Aufschrift „PLATZHALTERMODELL · kein Original“, weil Kopfform, Innenraum und Pult Annahmen sind.
+Eingebaut sind 13 Fahrzeuge für Fahrgäste und 13 Arbeitstriebwagen (`atw-*`, siehe `docs/prototyp.md`). Alle bleiben bei Rekonstruktionsstufe 5 und tragen die Aufschrift „PLATZHALTERMODELL · kein Original“, weil Kopfform, Innenraum und Pult Annahmen sind.
 
 | Fahrzeug | Paket | Belegt | Angenommen |
 | --- | --- | --- | --- |

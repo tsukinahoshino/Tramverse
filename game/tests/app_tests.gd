@@ -14,7 +14,7 @@ const CITIES := {
 }
 
 ## Arbeitswagen je Stadtpaket, Gäste eingeschlossen.
-const WORKS := {"brandenburg-havel-current": 3, "potsdam-current": 2, "frankfurt-oder-current": 2, "cottbus-current": 3, "erfurt-current": 0}
+const WORKS := {"brandenburg-havel-current": 3, "potsdam-current": 2, "frankfurt-oder-current": 2, "cottbus-current": 3, "erfurt-current": 3}
 
 var _checks := 0
 var _failures := 0
@@ -136,10 +136,10 @@ func _run() -> void:
 		_app.menu.call(page[0])
 		await process_frame
 		_check(_app.menu.visible and _texts(_app.menu).contains(page[1]), "Seite %s zeigt „%s“" % [page[0], page[1]])
-		if page[0] == "show_free":
+		if page[0] in ["show_free", "show_timetable"]:
 			await process_frame
-			var starts: Array = _app.menu._center.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Losfahren")
-			_check(starts.size() == 1 and root.get_visible_rect().encloses(starts[0].get_global_rect()), "„Losfahren“ ist ohne Rollen erreichbar")
+			var starts: Array = _app.menu._center.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == page[1])
+			_check(starts.size() == 1 and root.get_visible_rect().grow(-20.0).encloses(starts[0].get_global_rect()), "„%s“ ist ohne Rollen erreichbar" % page[1])
 
 	_check(await _start(_app.menu.free_session(_want[0])), "Die Fahrt beginnt, wenn die Kacheln geladen sind")
 	_check(_app.systems.map.is_ready() and _app._world.get_child_count() > 20, "Stadt und Fahrzeug stehen in der Szene")
@@ -254,10 +254,10 @@ func _works() -> void:
 	await process_frame
 	# Pakete vor Vertrag 1.4.0 kennen keine Arbeitswagen.
 	if int(_app._city.rows("PRAGMA user_version")[0].user_version) < 10400:
-		_check(cars.is_empty() and _texts(_app.menu).contains("keinen Arbeitswagen"), "Ein älteres Paket sagt, dass es keinen Arbeitswagen hat")
+		_check(cars.is_empty() and _app.menu.facts.works.is_empty(), "Ein älteres Paket hat keinen Arbeitswagen")
 		return
 	if WORKS[_city] == 0:
-		_check(cars.is_empty() and _texts(_app.menu).contains("keinen Arbeitswagen"), "Eine Stadt ohne Arbeitswagen sagt das")
+		_check(cars.is_empty() and _texts(_app.menu).contains("kein Arbeitswagen belegt"), "Eine Stadt ohne Arbeitswagen sagt das")
 		return
 	_check(_texts(_app.menu).contains("eine Spielregel") and _texts(_app.menu).contains("Losfahren"), "Die Seite nennt Wagen und Auftrag")
 	_check(cars.size() == WORKS[_city], "%d Arbeitswagen im Paket" % WORKS[_city])

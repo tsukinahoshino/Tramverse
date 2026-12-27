@@ -56,19 +56,38 @@ func _ready() -> void:
 	for entry in found:
 		if entry.package_id == settings.package:
 			chosen = entry
-	menu.package = chosen
 	menu.packages = systems.packages
-	menu.show_loading("Stadtpaket wird geprüft …")
+	menu.works = _all_works(found)
+	menu.city_pressed.connect(_switch_city)
+	await _open_city(chosen)
+
+
+## Bindet ein Stadtpaket ein und zeigt then oder die Startseite. Die Stadt lässt sich jederzeit wechseln.
+func _open_city(chosen: Dictionary, then := Callable()) -> void:
+	menu.show_loading("%s wird geladen …" % chosen.city)
 	await get_tree().process_frame
 	await get_tree().process_frame
-	_city = systems.packages.mount(chosen.package_id)
-	if _city == null:
+	var city := systems.packages.mount(chosen.package_id)
+	if city == null:
 		menu.show_error("Das Stadtpaket ist unvollständig oder verändert: %s" % systems.packages.verify(chosen.package_id))
 		return
+	_city = city
+	menu.enter_city(chosen)
 	menu.licenses = _licenses(chosen.attribution)
 	menu.facts = _facts()
 	menu.shifts.pool = _pool()
 	_to_start()
+	if then.is_valid() and menu.timetable != null:
+		then.call()
+
+
+func _switch_city(package_id: String, then: Callable) -> void:
+	for entry in systems.packages.installed():
+		if entry.package_id == package_id:
+			settings.package = package_id
+			settings.save_file()
+			await _open_city(entry, then)
+			return
 
 
 ## Was die Hinweise über dieses Paket sagen dürfen, aus dem Paket selbst gelesen.
@@ -109,10 +128,35 @@ func _works() -> Array:
 	for id in _city.vehicle_ids():
 		var profile := _city.vehicle(StringName(id))
 		if profile.has("work"):
-			out.append({"id": id, "name": profile.type_name.trim_suffix(" (Platzhalter)"), "home": profile.work.home, "guest": profile.work.home != city,
-				"designation": profile.work.designation, "tasks": profile.work.tasks.map(func(task: String) -> StringName: return StringName(task)), "from": profile.build_years.from if profile.build_years else ""})
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return [int(a.guest), a.home, a.name] < [int(b.guest), b.home, b.name])
+			out.append(_work_entry(profile, city, menu.package.package_id))
+	_sort_works(out)
 	return out
+
+
+## Arbeitswagen aller vorhandenen Städte, jeder einmal und möglichst in seiner Heimatstadt.
+func _all_works(found: Array[Dictionary]) -> Array:
+	var best := {}
+	for entry in found:
+		if entry.epoch != "heute" or entry.fictional:
+			continue
+		for profile in systems.packages.vehicles(entry.package_id):
+			if profile.has("work"):
+				var made := _work_entry(profile, entry.city, entry.package_id)
+				if not best.has(made.id) or best[made.id].guest:
+					best[made.id] = made
+	var out := best.values()
+	_sort_works(out)
+	return out
+
+
+func _work_entry(profile: Dictionary, city: String, package_id: String) -> Dictionary:
+	return {"id": profile.id, "name": profile.type_name.trim_suffix(" (Platzhalter)"), "home": profile.work.home, "guest": profile.work.home != city, "package": package_id,
+		"designation": profile.work.designation, "tasks": profile.work.tasks.map(func(task: String) -> StringName: return StringName(task)),
+		"from": profile.build_years.from if profile.build_years else ""}
+
+
+func _sort_works(list: Array) -> void:
+	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return [int(a.guest), a.home, a.name] < [int(b.guest), b.home, b.name])
 
 
 func _licenses(attribution: Array) -> String:

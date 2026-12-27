@@ -1408,6 +1408,16 @@ ATW = {
         zusatz=[(0, 'schleifgeraet', 6.0), (0, 'rundumleuchte', 0.9), (1, 'rundumleuchte', 0.9), (1, 'unterflurkasten', 5.4)]),
     "ATW_Potsdam_400": dict(COMBINO_PROTOTYP, nummern=("400",), nummer_stirn=(0.0, 0.70, 0.11, 'weiss'),
                             nummer_seite=(3.0, 2.60, 0.13, 'schwarz')),
+    "ATW_Erfurt_1": dict(
+        KT4D, nummern=("1",), tuerfarbe='rot', buegel=[(0, 4.605), (1, 4.605)],
+        farben=FARBEN_ROT_WEISS + [('stirn', 2.36, 2.68, 'schwarz')],
+        zusatz=[(0, 'raeumschild', 0), (1, 'schmiergeraet', 6.2), (0, 'rundumleuchte', 2.4), (1, 'rundumleuchte', 1.6)]),
+    "ATW_Erfurt_2": dict(
+        T57, zweirichter=False, einbahnlicht=False, tuerseiten='R', nummern=("2",), farben=FARBEN_ORANGE,
+        zusatz=[(0, 'raeumschild', 0), (0, 'schmiergeraet', 2.60), (0, 'rundumleuchte', 1.2), (1, 'rundumleuchte', 1.2)]),
+    "ATW_Erfurt_4": dict(
+        KT4D, nummern=("4",), tuerfarbe='rot', farben=FARBEN_ROT_WEISS + [('stirn', 2.36, 2.68, 'schwarz')],
+        zusatz=[(1, 'schmiergeraet', 6.2), (1, 'unterflurkasten', 2.7), (0, 'rundumleuchte', 2.4), (1, 'rundumleuchte', 1.6)]),
 }
 
 FUHRPARK = {

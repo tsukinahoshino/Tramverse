@@ -1,6 +1,6 @@
 # Prototyp: Brandenburg an der Havel, Potsdam, Frankfurt (Oder), Cottbus, Erfurt
 
-Stand 26. Dezember 2026, App 0.1.0-rc3, Vertrag 1.5.0. In Brandenburg fahren die Linien 1 und 6 auf ganzer Länge, dazu der Ring um den Hauptbahnhof. Potsdam, Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
+Stand 27. Dezember 2026, App 0.1.0-rc4, Vertrag 1.5.0. In Brandenburg fahren die Linien 1 und 6 auf ganzer Länge, dazu der Ring um den Hauptbahnhof. Potsdam, Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
@@ -15,6 +15,8 @@ Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Sign
 
 ## Spielmodi
 
+Die Stadt wählst du oben auf der Startseite, ebenso bei Freier Fahrt, Fahrplan, Schichtdienst und Erkundung. Der Wechsel wirkt sofort, ohne Neustart. Beim ersten Öffnen einer Stadt prüft und kopiert die App ihr Paket.
+
 | Modus | Inhalt |
 | --- | --- |
 | Freie Fahrt | Ohne Zeiten. Fahrweg, Tageszeit, Wetter, Verkehr, Fahrgäste und Weichenautomatik sind wählbar. |
@@ -22,7 +24,7 @@ Beim ersten Start kopiert die App das Paket in ihren Datenordner und prüft Sign
 | Karriere | Fünf Dienste, ab 60 Punkten ist der nächste offen. |
 | Historisch | Es gibt noch kein historisches Paket. Die Seite erklärt, was dafür belegt sein muss. |
 | Schichtdienst | Dienst antreten, zugeteilten Wagen prüfen und aufrüsten, nach Fahrplan fahren, abgelöst werden. Ersetzt den Betriebshof, die Abfahrtkontrolle gibt es dort auch einzeln. Siehe unten. |
-| Arbeitswagen | Zehn Arbeitstriebwagen: drei in Brandenburg, drei in Cottbus, zwei in Frankfurt (Oder), zwei in Potsdam. Für Erfurt ist keiner eingebaut. Wagen, Auftrag und Fahrweg wählen, Gerät einschalten und die Strecke im Tempobereich abfahren. Siehe unten. |
+| Arbeitswagen | 13 Arbeitstriebwagen: je drei in Brandenburg, Cottbus und Erfurt, je zwei in Frankfurt (Oder) und Potsdam. Die Seite listet alle Städte, ein Wagen aus einer anderen Stadt lädt deren Netz. Wagen, Auftrag und Fahrweg wählen, Gerät einschalten und die Strecke im Tempobereich abfahren. Siehe unten. |
 | Abfahrtstafeln | Abfahrten offline für Brandenburg, Potsdam, Cottbus, Frankfurt (Oder) und Erfurt. |
 | Erkundung | Freie Kamera über der Stadt, Bahnen und Straßenverkehr laufen. |
 | Stadtpakete | Pakete laden, prüfen und entfernen. |
@@ -119,15 +121,17 @@ Je Bahnsteig stehen ein Mast mit Zeichen 224, Namensschild, Linien und beleuchte
 | --- | --- | --- | --- |
 | Brandenburg 154, 174, 306 | KT4D, KT4DMC, T57 | enteisen, räumen, Dienstfahrt | Brandenburg |
 | Cottbus 65, 92, 901 | KT4D, T57, T57 | enteisen, schleifen, schmieren, räumen, Dienstfahrt | Cottbus |
+| Erfurt 1, 2, 4 | KT4D-C, T2D, KT4D | schmieren, enteisen, räumen, Fahrschule, Dienstfahrt | Erfurt |
 | Frankfurt (Oder) 2, 501 | T57, T6A2M | räumen, schleifen, schmieren, Fahrleitung beobachten, enteisen | Frankfurt (Oder) |
 | Potsdam 303, 400 | Windhoff SPF60, Combino-Prototyp | schleifen, Fahrschule, Fahrleitung beobachten | Potsdam |
 
 - **Belegt:** Nummer, Bauart, Baujahr und Verwendung nach Wagenparklisten, dazu Hauptmaße der Bauart. Quellen stehen in `vehicles-src/atw-*/provenance.json`.
-- **Angenommen:** Aussehen, Zubehör wie Pflug und Schleifgerät, Türen, Kennlinien. Beim Windhoff SPF60 stammen Maße und Masse vom ähnlichen SF60 der BVG, beim Combino-Prototyp ist die Länge nicht belegt.
+- **Angenommen:** Aussehen, Zubehör wie Pflug und Schleifgerät, Türen, Kennlinien. Beim Windhoff SPF60 stammen Maße und Masse vom ähnlichen SF60 der BVG, beim Combino-Prototyp ist die Länge nicht belegt. Beim Erfurter Wagen 4 sind auch die Farben angenommen.
+- **Offen:** Beim Erfurter Wagen 2 widersprechen sich die Quellen zum Baujahr, deshalb fehlt es im Profil. Der Erfurter Turmwagen 21 (abgestellt) ist nicht gebaut.
 - **Gäste:** Das Paketformat kann Wagen aus anderen Städten als Gast kennzeichnen. Seit alle Arbeitswagen ein eigenes Netz haben, nutzt das kein Paket mehr.
 - **Spielregel:** Tempobereiche, Länge der Aufträge und Wirkung der Geräte. Betriebliche Vorgaben sind nicht belegt.
 
-Neu erzeugen: Modelle mit `vehicles-src/blender/build_tramverse_fleet.py` (`TRAMVERSE_NUR=ATW` baut nur diese), danach `python tools/vehicle_profiles.py <Exportordner>` und den Import beider Städte.
+Neu erzeugen: Modelle mit `vehicles-src/blender/build_tramverse_fleet.py` (`TRAMVERSE_NUR=ATW` baut nur diese), danach `python tools/vehicle_profiles.py <Exportordner>` und den Import der betroffenen Stadt.
 
 ## Stadtpakete
 
@@ -275,6 +279,17 @@ Dabei behoben: Blick beim senkrechten Wischen verkehrt herum, Bahnen streiften s
 Bekannt ist: Einsatzfahrzeuge und Busse in engen Kurven können sich mit anderen Fahrzeugen kurz optisch überschneiden. Auf einem künstlichen Straßengitter, das nur zum Testen dient, gab es in einem von drei Läufen einen Unfall mit Stau.
 
 Die Städte laufen im Test mit einer vereinfachten Karte und Darstellung. `test_app` scheitert im Projektordner weiter an einem Knotennamen der Abfahrtstafel, der Test sucht ihn in der Testkopie anders.
+
+### Stadtwahl und Erfurter Arbeitswagen (rc4), 27. Dezember 2026
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `city_tests.gd`: alle fünf Städte in einem Programmlauf wechseln, je eine Fahrplanfahrt beginnen, alle 13 Arbeitswagen von einer Seite aus starten | 103 Prüfungen, kein Fehler |
+| `app_tests.gd` | Brandenburg 121, Potsdam 117, Frankfurt (Oder) 116, Cottbus 121, Erfurt 120 Prüfungen, kein Fehler |
+| `shift_tests.gd` | je Stadt 59 Prüfungen, kein Fehler |
+| Vertrag, Fahrdynamik, Fahrzeugmodelle, Import, Fahrplanwerkzeug, Paket-Manager, GUT (71) | alle Tests bestanden |
+
+Dabei behoben: Die App startete immer in Brandenburg, eine andere Stadt gab es nur unter „Stadtpakete“ und erst nach einem Neustart. Nach einem Update zeigte die Wagenliste bis zum ersten Öffnen einer Stadt noch das alte Paket.
 
 **Nicht geprüft:** ein echtes Android-Gerät, ein echter Windows-PC, eine echte Grafikkarte, Bildrate, Speicherbedarf und Wärme auf einem Gerät, Ton. Alle Bilder stammen von einem Software-Renderer.
 

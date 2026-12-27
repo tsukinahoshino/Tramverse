@@ -30,6 +30,9 @@ SOURCES = {
     "wiki-combino": ("Siemens Combino", "Wikipedia", "https://de.wikipedia.org/wiki/Siemens_Combino"),
     "wiki-variobahn": ("Variobahn", "Wikipedia", "https://de.wikipedia.org/wiki/Variobahn"),
     "traminfo-erfurt": ("Wagenpark Erfurt", "tram-info.de", "https://www.tram-info.de/wagenp/erfurt.php"),
+    "bahn-erfurt": ("Wagenpark Arbeitswagen", "strassenbahn-erfurt.de", "https://www.strassenbahn-erfurt.de/wagenpark/arbeitswagen/"),
+    "wiki-erfurt": ("Straßenbahn Erfurt", "Wikipedia", "https://de.wikipedia.org/wiki/Straßenbahn_Erfurt"),
+    "wiki-t262": ("Gothawagen T2-62", "Wikipedia", "https://de.wikipedia.org/wiki/Gothawagen_T2-62"),
     "wiki-forcity": ("Škoda ForCity", "Wikipedia", "https://de.wikipedia.org/wiki/Škoda_ForCity"),
     "wiki-cottbus": ("Straßenbahn Cottbus", "Wikipedia", "https://de.wikipedia.org/wiki/Straßenbahn_Cottbus"),
     "wiki-frankfurt": ("Straßenbahn Frankfurt (Oder)", "Wikipedia", "https://de.wikipedia.org/wiki/Straßenbahn_Frankfurt_(Oder)"),
@@ -43,6 +46,9 @@ SOURCES = {
 TYPES = {
     "T57": dict(source="wiki-t57", maker="VEB Waggonbau Gotha", mass=12700, speed=50, power=120, height=3.115, control="resistor", offen=("power",),
                 note="Bauart T57: Länge 10,90 m, Breite 2,20 m, Höhe 3,115 m, Achsstand 3,20 m, Raddurchmesser 760 mm, 50 km/h, leer 12,0 bis 13,5 t, hier die Mitte. Der Umbau zum Arbeitswagen kann abweichen."),
+    "T2D": dict(source="wiki-t262", maker="ČKD Tatra", mass=12500, speed=50, power=120, height=3.115, control="resistor", offen=(),
+                note="Bauart T2-62/T2D: Länge 10,90 m, Breite 2,20 m, Höhe 3,115 m, Achsstand 3,20 m, Raddurchmesser 760 mm, 50 km/h, 120 kW, leer 12,5 t, Einrichtungswagen. "
+                     "Der Umbau zum Arbeitswagen kann abweichen."),
     "KT4D": dict(source="wiki-kt4d", maker="ČKD Tatra", mass=20300, speed=55, power=160, height=3.10, control="chopper", offen=("control",),
                  note="Bauart KT4D: Länge 18,11 m, Breite 2,20 m, Höhe 3,10 m, Drehzapfenabstand 8,90 m, Achsstand 1,90 m, leer 20,3 t, 160 kW. Die Quellen nennen 55 bis 65 km/h, hier der kleinere Wert. Der Umbau zum Arbeitswagen kann abweichen."),
     "T6A2": dict(source="wiki-t6a2", maker="ČKD Tatra", mass=18300, speed=55, power=180, height=3.11, control="chopper", offen=("control",),
@@ -150,6 +156,15 @@ CARS = {
                         ["rail_grinding"], ["traminfo-potsdam", "wiki-potsdam"], "Orange, vierachsig, Fahrerstand an beiden Enden."),
     "atw-potsdam-400": ("ATW_Potsdam_400", "Combino", "Combino-Prototyp Tw 400", "1996", "Potsdam", "400", "Fahrschule und Beobachtung der Fahrleitung",
                         ["driver_training", "wire_inspection"], ["traminfo-potsdam", "wiki-potsdam"], "Weiß-grün, seit März 2026 Arbeitswagen."),
+    "atw-erfurt-1": ("ATW_Erfurt_1", "KT4D", "KT4D-C Tw 1", "1979", "Erfurt", "1", "Mess-, Fahrschul- und Schmierwagen",
+                     ["rail_lubrication", "wire_deicing", "snow_clearing", "driver_training"], ["bahn-erfurt", "wiki-erfurt"],
+                     "Rot-weiß, mit Schienenschmieranlage, Enteisungsbügel und Vorrichtung für einen Schneepflug, bis 2010 Arbeitswagen 430."),
+    "atw-erfurt-2": ("ATW_Erfurt_2", "T2D", "T2D Tw 2", None, "Erfurt", "2", "Werkstattwagen mit Schneepflug und Schienenschmieranlage",
+                     ["snow_clearing", "rail_lubrication", "service_run"], ["bahn-erfurt", "wiki-erfurt"],
+                     "Orange, ex Halle 827, seit 1989 ex Erfurt 140. Die Liste nennt Baujahr 1976, die Bauart wurde aber nur bis 1968 gebaut, deshalb bleibt es offen."),
+    "atw-erfurt-4": ("ATW_Erfurt_4", "KT4D", "KT4D Tw 4", "1987", "Erfurt", "4", "Mess-, Fahrschul-, Schienenreinigungs- und Schmierwagen",
+                     ["rail_lubrication", "driver_training", "service_run"], ["wiki-erfurt"],
+                     "Bis 2014 Sonderfahrtswagen 520, von 2014 bis 2022 umgebaut. Lackierung und Zubehör sind angenommen."),
 }
 
 
@@ -258,7 +273,7 @@ def write(folder, exports):
     bodies[-1]["mass_share"] = round(1 - sum(b["mass_share"] for b in bodies[:-1]), 4)
     many = {w: sum(b["wagen"] == w for b in bogies) for w in carried}
     axles = [{"id": f"d{i + 1}", "body_id": body_of[b["wagen"]], "offset_m": num(round(b["offset_m"], 4), assumed), "wheelbase_m": num(b["achsstand_m"], fact("length")),
-              "wheel_diameter_mm": num(round(b["raddurchmesser_m"] * 1000), build if kind == "T57" else assumed), "powered": i in t["powered"] if "powered" in t else b["angetrieben"],
+              "wheel_diameter_mm": num(round(b["raddurchmesser_m"] * 1000), build if kind in ("T57", "T2D") else assumed), "powered": i in t["powered"] if "powered" in t else b["angetrieben"],
               "load_share": round(load[b["wagen"]] / many[b["wagen"]], 4)} for i, b in enumerate(bogies)]
     axles[-1]["load_share"] = round(1 - sum(b["load_share"] for b in axles[:-1]), 4)
     hung = [f"Wagon_{i + 1:02d}" not in carried for i in range(len(wagons))]
@@ -293,7 +308,7 @@ def write(folder, exports):
     drag = t["mass"] / 55900
     vehicle = {
         "format": "tramverse.vehicle", "format_version": "1.5.0" if guest else "1.4.0", "id": f"vh-{folder}", "type_name": f"{name} (Platzhalter)", "manufacturer": t["maker"],
-        "build_years": guest["years"] if guest else {"from": year, "to": year},
+        "build_years": guest["years"] if guest else {"from": year, "to": year} if year else None,
         "reconstruction": {"level": 5, "license_id": "lic-projekt", "rights_holder": None, "permission_reference": None, "meta": assumed},
         "gauge_mm": num(car["spurweite_mm"], fleet), "length_m": num(length, fact("length")), "width_m": num(car["breite_m"], fact("width")),
         "height_m": num(t["height"], fact("height")), "mass_empty_kg": num(t["mass"], fact("mass")), "mass_max_kg": num(t["mass"] + (75 * (t["seated"] + t["standing"]) if guest else 2000), assumed),
@@ -321,7 +336,7 @@ def write(folder, exports):
                      licence("lic-fakten", "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen")],
         "sources": [{"id": f"src-{s}", "kind": "web", "title": SOURCES[s][0], "publisher": SOURCES[s][1], "reference": SOURCES[s][2], "license_id": "lic-fakten",
                      "source_date": None, "retrieved_on": DAY, "crs": None} for s in dict.fromkeys(used)],
-        "metas": [entry(fleet, sources, "single_source", 3, f"{name}, {home}: {note}" if guest else f"{name}, Baujahr {year}, {home}: {use}. {note}"),
+        "metas": [entry(fleet, sources, "single_source", 3, f"{name}, {home}: {note}" if guest else f"{name}, " + (f"Baujahr {year}, " if year else "") + f"{home}: {use}. {note}"),
                   entry(build, [t["source"], *t.get("more", ())], "single_source", 4, t["note"]),
                   entry(assumed, [], "assumed", 5, "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, "
                         "Kennlinien und Zuladung." + (f" Dazu {t['guess']}" if guest else " Fahrgäste befördert der Wagen im Spiel nicht.")),

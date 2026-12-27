@@ -1,0 +1,113 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "erfurt-current",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-bahn-erfurt",
+   "kind": "web",
+   "title": "Wagenpark Arbeitswagen",
+   "publisher": "strassenbahn-erfurt.de",
+   "reference": "https://www.strassenbahn-erfurt.de/wagenpark/arbeitswagen/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-erfurt",
+   "kind": "web",
+   "title": "Straßenbahn Erfurt",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Straßenbahn_Erfurt",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-t262",
+   "kind": "web",
+   "title": "Gothawagen T2-62",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Gothawagen_T2-62",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-erfurt2-wagenpark",
+   "source_ids": [
+    "src-bahn-erfurt",
+    "src-wiki-erfurt"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "T2D Tw 2, Erfurt: Werkstattwagen mit Schneepflug und Schienenschmieranlage. Orange, ex Halle 827, seit 1989 ex Erfurt 140. Die Liste nennt Baujahr 1976, die Bauart wurde aber nur bis 1968 gebaut, deshalb bleibt es offen."
+  },
+  {
+   "id": "mt-erfurt2-bauart",
+   "source_ids": [
+    "src-wiki-t262"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Bauart T2-62/T2D: Länge 10,90 m, Breite 2,20 m, Höhe 3,115 m, Achsstand 3,20 m, Raddurchmesser 760 mm, 50 km/h, 120 kW, leer 12,5 t, Einrichtungswagen. Der Umbau zum Arbeitswagen kann abweichen."
+  },
+  {
+   "id": "mt-erfurt2-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Fahrgäste befördert der Wagen im Spiel nicht."
+  },
+  {
+   "id": "mt-erfurt2-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

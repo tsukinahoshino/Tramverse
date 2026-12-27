@@ -105,7 +105,10 @@
  "vehicles": [
   "tramlink-erfurt",
   "combino-advanced-erfurt",
-  "combino-classic-erfurt"
+  "combino-classic-erfurt",
+  "atw-erfurt-1",
+  "atw-erfurt-2",
+  "atw-erfurt-4"
  ],
  "timetable": {
   "source": {

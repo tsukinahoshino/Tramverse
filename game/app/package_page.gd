@@ -1,6 +1,9 @@
 extends VBoxContainer
 ## Seite „Stadtpakete“: vorhandene prüfen, wählen und entfernen; aus einem Verzeichnis laden, fortsetzen und aktualisieren.
 
+## Ein vorhandenes Paket soll geladen werden.
+signal chosen(package_id: String)
+
 var sidebar := VBoxContainer.new()
 var _packages: TvPackageApi
 var _settings: TvSettings
@@ -69,14 +72,11 @@ static func _empty(box: Container) -> void:
 
 func _fill() -> void:
 	_empty(_installed)
-	var chosen := _settings.package if _settings.package != "" else _active
 	for entry in _packages.installed():
 		var id := StringName(entry.package_id)
 		var states := PackedStringArray(["Version %s" % entry.version, entry.epoch, _size(entry.bytes), entry.source])
 		if entry.package_id == _active:
 			states.append("aktiv")
-		elif entry.package_id == chosen:
-			states.append("ab dem nächsten Start")
 		if entry.fictional:
 			states.append("frei erfunden")
 		_installed.add_child(TvLook.label(entry.title, 20))
@@ -84,12 +84,8 @@ func _fill() -> void:
 		var buttons := [TvLook.button("Prüfen", func() -> void:
 			var problem := _packages.verify(id)
 			_message.text = "%s: Signatur und Prüfsummen stimmen." % id if problem == "" else "%s: %s" % [id, problem])]
-		if entry.package_id != chosen:
-			buttons.append(TvLook.button("Wählen", func() -> void:
-				_settings.package = String(id)
-				_settings.save_file()
-				_message.text = "Wird beim nächsten Start der App verwendet."
-				_fill()))
+		if entry.package_id != _active:
+			buttons.append(TvLook.button("Wählen", func() -> void: chosen.emit(String(id))))
 		if entry.source == "geladen" and entry.package_id != _active:
 			buttons.append(TvLook.button("Wirklich entfernen" if _confirm == id else "Entfernen", func() -> void:
 				if _confirm != id:

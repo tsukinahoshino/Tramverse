@@ -26,6 +26,10 @@ func partial_bytes(_package_id: String) -> int:
 	return 0
 
 
+func vehicles(_package_id: StringName) -> Array[Dictionary]:
+	return []
+
+
 func verify(_package_id: StringName) -> String:
 	return "Platzhalter kennt keine Pakete"
 

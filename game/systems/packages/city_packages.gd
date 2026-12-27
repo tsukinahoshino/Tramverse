@@ -21,7 +21,8 @@ var installed_root := INSTALLED
 var downloads_root := DOWNLOADS
 var public_key_path := PUBLIC_KEY
 
-var _mounted := &""
+## Seit dem Programmstart eingebundene Pakete. Godot kann ein Asset-Pack nicht wieder lösen, jedes hat aber eigene Pfade.
+var _mounted: Dictionary[StringName, bool] = {}
 var _thread: Thread
 var _job: Downloader
 var _loading := &""
@@ -75,6 +76,31 @@ static func _manifest(folder: String) -> Dictionary:
 		return {}
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	return data if data is Dictionary and data.has("package_id") and data.has("version") else {}
+
+
+## Fahrzeugprofile eines Pakets, ohne es einzubinden.
+func vehicles(package_id: StringName) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var folder := (installed_root if _current(package_id) else bundled_root).path_join(package_id)
+	for entry: Dictionary in _manifest(folder).get("files", []):
+		if (entry.path as String).begins_with("vehicles/") and (entry.path as String).ends_with(".json"):
+			var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join(entry.path)))
+			if data is Dictionary:
+				out.append(data)
+	return out
+
+
+## Wahr, wenn das Paket im Datenordner gilt: Es ist neuer als das mitgelieferte oder dieselbe Fassung.
+## Nach einem Update der App liegt dort noch das alte Paket, bis die Stadt geöffnet wird.
+func _current(package_id: StringName) -> bool:
+	var from := bundled_root.path_join(package_id)
+	var to := installed_root.path_join(package_id)
+	var shipped := _manifest(from)
+	var local := _manifest(to)
+	if local.is_empty() or shipped.is_empty():
+		return not local.is_empty()
+	return TvPackageVerifier.older(shipped.version, local.version) or (local.version == shipped.version
+		and FileAccess.get_file_as_bytes(to.path_join("manifest.sig")) == FileAccess.get_file_as_bytes(from.path_join("manifest.sig")))
 
 
 func _key() -> CryptoKey:
@@ -302,7 +328,7 @@ func _apply_pending() -> void:
 		if not name.ends_with(".bereit"):
 			continue
 		var id := name.trim_suffix(".bereit")
-		if not _valid_id(id) or StringName(id) == _mounted or StringName(id) == _loading:
+		if not _valid_id(id) or _mounted.has(StringName(id)) or StringName(id) == _loading:
 			continue
 		var from := downloads_root.path_join(id)
 		var to := installed_root.path_join(id)
@@ -316,7 +342,7 @@ func _apply_pending() -> void:
 
 ## true, wenn eine neue Fassung bereitliegt und auf den nächsten Start wartet.
 func waits_for_restart(package_id: StringName) -> bool:
-	return package_id == _mounted and FileAccess.file_exists(downloads_root.path_join(String(package_id) + ".bereit"))
+	return _mounted.has(package_id) and FileAccess.file_exists(downloads_root.path_join(String(package_id) + ".bereit"))
 
 
 # --- Prüfen, Einbinden, Entfernen ---------------------------------------------------------------------------------------
@@ -330,9 +356,6 @@ func verify(package_id: StringName) -> String:
 
 
 func mount(package_id: StringName) -> TvCityPackage:
-	if _mounted != &"" and _mounted != package_id:
-		push_error("Je Programmstart lässt sich nur ein Paket einbinden")
-		return null
 	_apply_pending()
 	var problem := verify(package_id)
 	if problem != "":
@@ -340,17 +363,17 @@ func mount(package_id: StringName) -> TvCityPackage:
 		finished.emit(package_id, problem)
 		return null
 	var folder := installed_root.path_join(package_id)
-	if _mounted == &"":
+	if not _mounted.has(package_id):
 		for entry: Dictionary in _manifest(folder).files:
 			if entry.role == TvPackageVerifier.ROLE_ASSETS and entry.platform == platform():
 				if not ProjectSettings.load_resource_pack(folder.path_join(entry.path), false):
 					finished.emit(package_id, "%s lässt sich nicht einbinden" % entry.path)
 					return null
+		_mounted[package_id] = true
 	var city := TvCityPackage.new()
 	if city.open(folder, "res://city/%s/" % package_id) != OK:
 		finished.emit(package_id, "Datenbank lässt sich nicht öffnen")
 		return null
-	_mounted = package_id
 	finished.emit(package_id, "")
 	return city
 
@@ -361,14 +384,10 @@ func _unpack(package_id: StringName) -> String:
 	var from := bundled_root.path_join(package_id)
 	var to := installed_root.path_join(package_id)
 	var manifest := _manifest(from)
-	var local := _manifest(to)
+	if _current(package_id):
+		return ""
 	if manifest.is_empty():
-		return "" if not local.is_empty() else "Paket ist nicht vorhanden"
-	if not local.is_empty():
-		if TvPackageVerifier.older(manifest.version, local.version):
-			return ""
-		if local.version == manifest.version and FileAccess.get_file_as_bytes(to.path_join("manifest.sig")) == FileAccess.get_file_as_bytes(from.path_join("manifest.sig")):
-			return ""
+		return "Paket ist nicht vorhanden"
 	_clear(to)
 	var files: Array = manifest.files.filter(func(f: Dictionary) -> bool: return f.platform in ["all", platform()])
 	var total := int(manifest.sizes["%s_bytes" % platform()])
@@ -410,7 +429,7 @@ static func _clear(folder: String) -> void:
 
 
 func remove(package_id: StringName) -> Error:
-	if package_id == _mounted or package_id == _loading:
+	if _mounted.has(package_id) or package_id == _loading:
 		return ERR_BUSY
 	if not _valid_id(package_id):
 		return ERR_INVALID_PARAMETER

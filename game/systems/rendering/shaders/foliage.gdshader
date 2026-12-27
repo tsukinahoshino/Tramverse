@@ -18,7 +18,7 @@ void vertex() {
 	VERTEX.x += gust * sway_m * COLOR.a;
 	VERTEX.z += gust * sway_m * 0.6 * COLOR.a;
 	float own = tv_hash(floor(root.xz * 3.0));
-	tone = mix(vec3(0.80, 0.86, 0.62), vec3(1.12, 1.04, 0.86), own) * COLOR.r * (0.85 + 0.3 * tv_hash(floor(root.zx * 5.0)));
+	tone = mix(vec3(0.98, 1.02, 0.80), vec3(1.30, 1.18, 1.00), own) * mix(COLOR.r, 1.0, 0.25) * (0.85 + 0.3 * tv_hash(floor(root.zx * 5.0)));
 }
 
 void fragment() {
@@ -32,6 +32,6 @@ void fragment() {
 	ALPHA_SCISSOR_THRESHOLD = 0.42;
 	ROUGHNESS = mix(0.72, 0.4, tv_wetness);
 	SPECULAR = 0.2;
-	BACKLIGHT = colour * 0.55;
+	BACKLIGHT = colour * 0.75;
 	NORMAL = normalize((VIEW_MATRIX * vec4(world_normal, 0.0)).xyz);
 }

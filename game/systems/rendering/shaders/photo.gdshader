@@ -21,7 +21,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 colour = texture(photo, UV).rgb * 0.60;
+	vec3 colour = texture(photo, UV).rgb * 0.66;
 	// Im Luftbild sind die Schatten vom Aufnahmetag eingebrannt. Sie werden aufgehellt und entbläut, sonst
 	// liegen sie doppelt unter den gerechneten Schatten.
 	float luma = dot(colour, vec3(0.2126, 0.7152, 0.0722));
@@ -32,10 +32,13 @@ void fragment() {
 	float flat_ground = smoothstep(0.93, 0.98, n.y);
 	float green = smoothstep(0.0, 0.016, colour.g - max(colour.r * 1.02, colour.b * 1.05));
 	float water = smoothstep(-0.15, -0.35, world_pos.y) * smoothstep(0.075, 0.035, luma) * (1.0 - smoothstep(0.004, 0.02, colour.g - colour.r)) * flat_ground;
-	colour = mix(colour, vec3(luma), 0.45 * shaded) * (1.0 + 2.2 * shaded * (1.0 - water));
+	colour = mix(colour, vec3(luma), 0.45 * shaded) * (1.0 + 3.0 * shaded * (1.0 - water));
+	// Tonwerte zusammenrücken: Boden liegt in Wirklichkeit selten unter 8 % Rückstrahlung. Ohne das wirken dunkle Stellen
+	// des Bildes wie Löcher, erst recht unter den gerechneten Schatten.
+	colour = mix(pow(colour, vec3(0.78)) * 0.72, colour, water);
 	luma = dot(colour, vec3(0.2126, 0.7152, 0.0722));
 	// Das Bild hat einen Stich ins Violette. Wege und Plätze werden fast grau, Grünes bekommt die Farbe echten Rasens.
-	vec3 paved = mix(colour, luma * vec3(1.0, 1.0, 0.965), 0.92);
+	vec3 paved = mix(colour, luma * vec3(0.97, 1.02, 0.9), 0.94);
 	// Dächer behalten ihr Rot.
 	paved = mix(paved, colour, smoothstep(1.35, 1.8, colour.r / max(colour.g, 0.001)) * (1.0 - flat_ground * 0.4));
 	vec3 lawn = mix(colour, luma * vec3(0.94, 1.12, 0.42), 0.55) * 0.92;

@@ -1290,10 +1290,13 @@ ERFURT_5 = dict(COMBINO, laenge=31.48, spur=1.000, module=[6.50, 7.04, 4.40, 7.0
                 buegel=(2, 2.20), farben=FARBEN_ERFURT, tuerfarbe='karminrot', ziel="5 Zoopark",
                 tueren=[COMBINO_TUER_KOPF, COMBINO_TUER_MITTE, [], COMBINO_TUER_MITTE,
                         COMBINO_TUER_KOPF])
+# Teilung, Türen und Fahrwerke aus der Zeichnung in der Siemens-Broschüre MOUT-B10032-00-00AT gemessen, Genauigkeit etwa 5 cm.
+POTSDAM_TUER_KOPF = [(1.62, 0.80, 1)]
+POTSDAM_TUER_MITTE = [(2.03, 1.30, 2), (5.27, 1.30, 2)]
 POTSDAM_COMBINO = dict(
-    COMBINO, laenge=30.52, spur=1.435, module=[6.10, 7.05, 4.22, 7.05, 6.10],
-    fahrwerke=[[(3.92, 2)], [], [(2.11, 2)], [], [(3.92, 2)]], laufwerke=(2,), buegel=(2, 2.11),
-    tueren=[COMBINO_TUER_KOPF, COMBINO_TUER_MITTE, [], COMBINO_TUER_MITTE, COMBINO_TUER_KOPF],
+    COMBINO, laenge=30.52, spur=1.435, module=[5.90, 7.30, 4.12, 7.30, 5.90],
+    fahrwerke=[[(3.82, 2)], [], [(2.06, 2)], [], [(3.82, 2)]], laufwerke=(2,), buegel=(2, 1.90),
+    tueren=[POTSDAM_TUER_KOPF, POTSDAM_TUER_MITTE, [], POTSDAM_TUER_MITTE, POTSDAM_TUER_KOPF],
     tuerfarbe='vipgruen', ziel="99 Fontanestr.",
     farben=[('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 0.62, 'hellgrau'),
             ('seite', 1.00, 2.40, 'schwarz'), ('kopf', 1.00, 2.40, 'schwarz'),
@@ -1302,6 +1305,13 @@ POTSDAM_COMBINO = dict(
     schnitte=[(art, (0, 2.95, 1.00), (0, -1.0, 0.55), 'weiss', 'vipgruen',
                lambda x, u, z: abs(x) > 0.95 and 1.4 < u < 4.2 and z < 2.81)
               for art in ('bug', 'heck')])
+# Combino XL: hinter dem Fahrwerksteil mit dem Stromabnehmer sitzen zwei Teile des Avenio M, die etwa 16 cm höher sind.
+AVENIO_M = dict(NIEDERFLUR, fenster_o=2.50, traufe=2.96, dach=3.28, geraete=3.66)
+POTSDAM_COMBINO_XL = dict(
+    POTSDAM_COMBINO, laenge=41.63, module=[5.90, 7.30, 4.12, 6.89, 4.22, 7.30, 5.90], hoehen_teil={3: AVENIO_M, 4: AVENIO_M},
+    fahrwerke=[[(3.82, 2)], [], [(2.06, 2)], [], [(2.11, 2)], [], [(3.82, 2)]], laufwerke=(2, 3),
+    tueren=[POTSDAM_TUER_KOPF, POTSDAM_TUER_MITTE, [], [(1.60, 1.30, 2), (5.29, 1.30, 2)], [], POTSDAM_TUER_MITTE, POTSDAM_TUER_KOPF],
+    ziel="96 Campus Jungfernsee")
 
 # --- Gruppe 3: weitere Niederflurbahnen ----------------------------------------
 MGT6D = dict(
@@ -1466,6 +1476,7 @@ ATW = {
         T6A2, nummern=("501",), farben=FARBEN_ORANGE_TATRA,
         zusatz=[(0, 'kanzel', 4.10), (0, 'schleifgeraet', 7.0), (1, 'schmiergeraet', 6.2), (0, 'rundumleuchte', 1.6),
                 (1, 'rundumleuchte', 1.6)]),
+    "ATW_Potsdam_301": dict(KT4DM, nummern=("301",), ziel="Fahrschule", zusatz=[(0, 'kanzel', 6.60), (0, 'rundumleuchte', 2.4), (1, 'rundumleuchte', 1.6)]),
     "ATW_Potsdam_303": dict(
         SPF60, nummern=("303",), farben=[('alles', 0.0, 9.0, 'orange'), ('alles', 0.0, 0.80, 'dunkelgrau'), ('alles', 2.85, 9.0, 'dach')],
         nummer_stirn=(0.0, 1.18, 0.15, 'schwarz'), nummer_seite=(3.60, 1.60, 0.24, 'schwarz'),
@@ -1492,6 +1503,7 @@ FUHRPARK = {
     "CB_Skoda_47T": dict(FCB, breite=2.40, farben=farben_fcb('weiss', 'rot', 'schwarz'),
                          tuerfarbe='rot', ziel="4 Sachsendorf"),
     "Potsdam_Combino_5Teilig": POTSDAM_COMBINO,
+    "Potsdam_Combino_XL": POTSDAM_COMBINO_XL,
     "Erfurt_Combino_Classic_3Teilig": ERFURT_3,
     "Erfurt_Combino_Classic_5Teilig": ERFURT_5,
     "Erfurt_Combino_Advanced_5Teilig": dict(ERFURT_5, kopf=KOPF_ADVANCED),
@@ -1546,7 +1558,7 @@ def baue_fahrzeug(name, d):
             wagen = dict(art=art, laenge=l, s0=s, tueren=d['tueren'][i], fahrwerke=d['fahrwerke'][i],
                          fenster=d['fenster'][i] if 'fenster' in d else None,
                          kopf=d['kopf'] if art != 'mitte' else None, erster=i == 0 and zug == 0,
-                         hoehen=d.get('hoehen_mitte', d['hoehen']) if art == 'mitte' else d['hoehen'],
+                         hoehen=d.get('hoehen_teil', {}).get(i) or (d.get('hoehen_mitte', d['hoehen']) if art == 'mitte' else d['hoehen']),
                          buegel=[u for m, u in ([d['buegel']] if isinstance(d['buegel'], tuple)
                                                 else d['buegel']) if m == i],
                          zusatz=[(a, u) for m, a, u in d.get('zusatz', ()) if m == i],

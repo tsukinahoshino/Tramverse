@@ -1,0 +1,2752 @@
+{
+ "format": "tramverse.fleet",
+ "format_version": "1.0.0",
+ "city": "Potsdam",
+ "operator": "ViP Verkehrsbetrieb Potsdam GmbH",
+ "as_of": "2026-12-27",
+ "gauge_mm": 1435,
+ "voltage_v": {
+  "value": 750,
+  "estimated": false,
+  "sources": [
+   "stadler-tlvip"
+  ]
+ },
+ "note": "Erzeugt von tools/fleet_database.py, nicht von Hand ändern. estimated: Schätzung oder unbekannt (value null).",
+ "vehicles": [
+  {
+   "id": "potsdam_combino_5",
+   "type_name": "Siemens Combino",
+   "manufacturer": "Siemens (Duewag)",
+   "category": "passenger",
+   "status": "in_service",
+   "fleet_numbers": [
+    "401",
+    "402",
+    "403",
+    "404",
+    "405",
+    "406",
+    "407",
+    "408"
+   ],
+   "build_years": [
+    1998,
+    1999
+   ],
+   "gauge_mm": 1435,
+   "energy": "overhead",
+   "bidirectional": false,
+   "profile": "vehicles-src/combino-potsdam",
+   "length_m": {
+    "value": 30.52,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "wiki-combino",
+     "potsdam-combino"
+    ]
+   },
+   "width_m": {
+    "value": 2.3,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "wiki-combino",
+     "potsdam-combino"
+    ]
+   },
+   "height_m": {
+    "value": 3.51,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "wiki-combino",
+     "potsdam-combino"
+    ]
+   },
+   "mass_empty_kg": {
+    "value": 35000,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "wiki-combino",
+     "potsdam-combino"
+    ]
+   },
+   "seated": {
+    "value": 68,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "wiki-combino",
+     "potsdam-combino"
+    ]
+   },
+   "standing": {
+    "value": 108,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "wiki-combino",
+     "potsdam-combino"
+    ]
+   },
+   "max_speed_kmh": {
+    "value": 70,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "wiki-combino",
+     "potsdam-combino"
+    ]
+   },
+   "power_kw": {
+    "value": 480,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "wiki-combino",
+     "potsdam-combino"
+    ]
+   },
+   "service_deceleration_mps2": {
+    "value": 1.25,
+    "estimated": true,
+    "sources": []
+   },
+   "emergency_deceleration_mps2": {
+    "value": 1.9,
+    "estimated": true,
+    "sources": []
+   },
+   "bodies": [
+    {
+     "length_m": {
+      "value": 5.9,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 7.3,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 4.12,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 7.3,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 5.9,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    }
+   ],
+   "bogies": [
+    {
+     "offset_m": {
+      "value": 3.82,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "powered": true
+    },
+    {
+     "offset_m": {
+      "value": 15.26,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "powered": false
+    },
+    {
+     "offset_m": {
+      "value": 26.7,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "powered": true
+    }
+   ],
+   "pantographs": [
+    {
+     "offset_m": {
+      "value": 15.1,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    }
+   ],
+   "doors": [
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 1.62,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 7.93,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 11.17,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 19.35,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 22.59,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 28.9,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "equipment": {
+    "snowplow": false,
+    "rail_grinder": false,
+    "catenary_observation": false,
+    "driving_school": false,
+    "two_way_shunter": false
+   },
+   "attachments": [],
+   "sources": [
+    "potsdam-combino",
+    "siemens-combino",
+    "traminfo-potsdam",
+    "wiki-combino"
+   ],
+   "note": "Fünfteilig, Einrichtungswagen, drei Fahrwerke."
+  },
+  {
+   "id": "potsdam_combino_xl_7",
+   "type_name": "Siemens Combino XL",
+   "manufacturer": "Siemens",
+   "category": "passenger",
+   "status": "in_service",
+   "fleet_numbers": [
+    "409",
+    "410",
+    "411",
+    "412",
+    "413",
+    "414",
+    "415",
+    "416"
+   ],
+   "build_years": [
+    2000,
+    2001
+   ],
+   "gauge_mm": 1435,
+   "energy": "overhead",
+   "bidirectional": false,
+   "profile": "vehicles-src/combino-xl-potsdam",
+   "length_m": {
+    "value": 41.63,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "potsdam-combino"
+    ]
+   },
+   "width_m": {
+    "value": 2.3,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "potsdam-combino"
+    ]
+   },
+   "height_m": {
+    "value": 3.51,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "potsdam-combino"
+    ]
+   },
+   "mass_empty_kg": {
+    "value": 45000,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "potsdam-combino"
+    ]
+   },
+   "seated": {
+    "value": 77,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "potsdam-combino"
+    ]
+   },
+   "standing": {
+    "value": 169,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "potsdam-combino"
+    ]
+   },
+   "max_speed_kmh": {
+    "value": 70,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "potsdam-combino"
+    ]
+   },
+   "power_kw": {
+    "value": 480,
+    "estimated": false,
+    "sources": [
+     "siemens-combino",
+     "potsdam-combino"
+    ]
+   },
+   "service_deceleration_mps2": {
+    "value": 1.25,
+    "estimated": true,
+    "sources": []
+   },
+   "emergency_deceleration_mps2": {
+    "value": 1.9,
+    "estimated": true,
+    "sources": []
+   },
+   "bodies": [
+    {
+     "length_m": {
+      "value": 5.9,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 7.3,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 4.12,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 6.89,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 4.22,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 7.3,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 5.9,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    }
+   ],
+   "bogies": [
+    {
+     "offset_m": {
+      "value": 3.82,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "powered": true
+    },
+    {
+     "offset_m": {
+      "value": 15.26,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "powered": false
+    },
+    {
+     "offset_m": {
+      "value": 26.32,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "powered": false
+    },
+    {
+     "offset_m": {
+      "value": 37.81,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "powered": true
+    }
+   ],
+   "pantographs": [
+    {
+     "offset_m": {
+      "value": 15.1,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     }
+    }
+   ],
+   "doors": [
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 1.62,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 7.93,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 11.17,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 18.92,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 22.61,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 30.46,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 33.7,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 40.01,
+      "estimated": false,
+      "sources": [
+       "siemens-combino"
+      ]
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "equipment": {
+    "snowplow": false,
+    "rail_grinder": false,
+    "catenary_observation": false,
+    "driving_school": false,
+    "two_way_shunter": false
+   },
+   "attachments": [],
+   "sources": [
+    "potsdam-combino",
+    "siemens-combino",
+    "traminfo-potsdam"
+   ],
+   "note": "Siebenteilig, Einrichtungswagen, vier Fahrwerke. Wagenteil 4 (Sänfte) und 5 (Fahrwerk) kamen beim Umbau 2017 bis 2018 dazu."
+  },
+  {
+   "id": "potsdam_combino_prototype_400",
+   "type_name": "Combino-Prototyp Tw 400",
+   "manufacturer": "DUEWAG",
+   "category": "special",
+   "status": "in_service",
+   "fleet_numbers": [
+    "400"
+   ],
+   "build_years": [
+    1996,
+    1996
+   ],
+   "gauge_mm": 1435,
+   "energy": "overhead",
+   "bidirectional": true,
+   "profile": "vehicles-src/atw-potsdam-400",
+   "length_m": {
+    "value": 24.37,
+    "estimated": true,
+    "sources": []
+   },
+   "width_m": {
+    "value": 2.3,
+    "estimated": false,
+    "sources": [
+     "wiki-potsdam"
+    ]
+   },
+   "height_m": {
+    "value": 3.55,
+    "estimated": true,
+    "sources": []
+   },
+   "mass_empty_kg": {
+    "value": 27000,
+    "estimated": true,
+    "sources": []
+   },
+   "seated": {
+    "value": 0,
+    "estimated": true,
+    "sources": []
+   },
+   "standing": {
+    "value": 0,
+    "estimated": true,
+    "sources": []
+   },
+   "max_speed_kmh": {
+    "value": 70,
+    "estimated": true,
+    "sources": []
+   },
+   "power_kw": {
+    "value": 400,
+    "estimated": true,
+    "sources": []
+   },
+   "service_deceleration_mps2": {
+    "value": 1.2,
+    "estimated": true,
+    "sources": []
+   },
+   "emergency_deceleration_mps2": {
+    "value": 1.9,
+    "estimated": true,
+    "sources": []
+   },
+   "bodies": [
+    {
+     "length_m": {
+      "value": 6.1,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "length_m": {
+      "value": 7.05,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "length_m": {
+      "value": 4.22,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "length_m": {
+      "value": 7.0,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "bogies": [
+    {
+     "offset_m": {
+      "value": 3.92,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": true,
+      "sources": []
+     },
+     "powered": true
+    },
+    {
+     "offset_m": {
+      "value": 15.26,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": true,
+      "sources": []
+     },
+     "powered": true
+    },
+    {
+     "offset_m": {
+      "value": 20.45,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 0.0,
+      "estimated": true,
+      "sources": []
+     },
+     "powered": false
+    }
+   ],
+   "pantographs": [
+    {
+     "offset_m": {
+      "value": 15.26,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "doors": [
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 2.12,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 7.82,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 11.42,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 18.62,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 22.25,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "left",
+     "offset_m": {
+      "value": 2.12,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "left",
+     "offset_m": {
+      "value": 7.82,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "left",
+     "offset_m": {
+      "value": 11.42,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "left",
+     "offset_m": {
+      "value": 18.62,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "left",
+     "offset_m": {
+      "value": 22.25,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "equipment": {
+    "snowplow": true,
+    "rail_grinder": false,
+    "catenary_observation": true,
+    "driving_school": true,
+    "two_way_shunter": false
+   },
+   "attachments": [
+    "312"
+   ],
+   "sources": [
+    "tram2000-potsdam",
+    "traminfo-potsdam",
+    "wiki-potsdam"
+   ],
+   "note": "Zweirichtungswagen, Türen beidseitig. Seit März 2026 Arbeitswagen für Fahrschule und Fahrleitungsbeobachtung, früher Versuchswagen für autonomes Fahren."
+  },
+  {
+   "id": "potsdam_variobahn",
+   "type_name": "Stadler Variobahn",
+   "manufacturer": "Stadler Pankow",
+   "category": "passenger",
+   "status": "in_service",
+   "fleet_numbers": [
+    "421",
+    "422",
+    "423",
+    "424",
+    "425",
+    "426",
+    "427",
+    "428",
+    "429",
+    "430",
+    "431",
+    "432",
+    "433",
+    "434",
+    "435",
+    "436",
+    "437",
+    "438"
+   ],
+   "build_years": [
+    2011,
+    2014
+   ],
+   "gauge_mm": 1435,
+   "energy": "overhead",
+   "bidirectional": false,
+   "profile": "vehicles-src/variobahn-potsdam",
+   "length_m": {
+    "value": 29.97,
+    "estimated": true,
+    "sources": []
+   },
+   "width_m": {
+    "value": 2.3,
+    "estimated": false,
+    "sources": [
+     "wiki-variobahn"
+    ]
+   },
+   "height_m": {
+    "value": 3.5,
+    "estimated": true,
+    "sources": []
+   },
+   "mass_empty_kg": {
+    "value": 39000,
+    "estimated": true,
+    "sources": []
+   },
+   "seated": {
+    "value": 61,
+    "estimated": true,
+    "sources": []
+   },
+   "standing": {
+    "value": 115,
+    "estimated": true,
+    "sources": []
+   },
+   "max_speed_kmh": {
+    "value": 70,
+    "estimated": true,
+    "sources": []
+   },
+   "power_kw": {
+    "value": 360,
+    "estimated": true,
+    "sources": []
+   },
+   "service_deceleration_mps2": {
+    "value": 1.2,
+    "estimated": true,
+    "sources": []
+   },
+   "emergency_deceleration_mps2": {
+    "value": 1.9,
+    "estimated": true,
+    "sources": []
+   },
+   "bodies": [
+    {
+     "length_m": {
+      "value": 6.35,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "length_m": {
+      "value": 6.5,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "length_m": {
+      "value": 4.27,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "length_m": {
+      "value": 6.5,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "length_m": {
+      "value": 6.35,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "bogies": [
+    {
+     "offset_m": {
+      "value": 4.1,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": true,
+      "sources": []
+     },
+     "powered": true
+    },
+    {
+     "offset_m": {
+      "value": 14.985,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": true,
+      "sources": []
+     },
+     "powered": false
+    },
+    {
+     "offset_m": {
+      "value": 25.87,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": true,
+      "sources": []
+     },
+     "powered": true
+    }
+   ],
+   "pantographs": [
+    {
+     "offset_m": {
+      "value": 14.985,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "doors": [
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 2.05,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 7.95,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 11.25,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 18.72,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 22.02,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 27.92,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "equipment": {
+    "snowplow": false,
+    "rail_grinder": false,
+    "catenary_observation": false,
+    "driving_school": false,
+    "two_way_shunter": false
+   },
+   "attachments": [],
+   "sources": [
+    "traminfo-potsdam",
+    "wiki-variobahn"
+   ],
+   "note": "Fünfteilig, Einrichtungswagen."
+  },
+  {
+   "id": "potsdam_tramlink",
+   "type_name": "Stadler Tramlink Potsdam",
+   "manufacturer": "Stadler Rail",
+   "category": "passenger",
+   "status": "in_service",
+   "fleet_numbers": [
+    "441",
+    "442",
+    "443",
+    "444",
+    "445",
+    "446",
+    "447",
+    "448",
+    "449",
+    "450",
+    "451",
+    "452",
+    "453"
+   ],
+   "build_years": null,
+   "gauge_mm": 1435,
+   "energy": "overhead",
+   "bidirectional": false,
+   "profile": "vehicles-src/tramlink-potsdam",
+   "length_m": {
+    "value": 42.0,
+    "estimated": false,
+    "sources": [
+     "stadler-tlvip"
+    ]
+   },
+   "width_m": {
+    "value": 2.3,
+    "estimated": false,
+    "sources": [
+     "stadler-tlvip"
+    ]
+   },
+   "height_m": {
+    "value": 3.61,
+    "estimated": false,
+    "sources": [
+     "stadler-tlvip"
+    ]
+   },
+   "mass_empty_kg": {
+    "value": 55900,
+    "estimated": false,
+    "sources": [
+     "utm-tlvip"
+    ]
+   },
+   "seated": {
+    "value": 74,
+    "estimated": false,
+    "sources": [
+     "stadler-tlvip"
+    ]
+   },
+   "standing": {
+    "value": 172,
+    "estimated": false,
+    "sources": [
+     "stadler-tlvip",
+     "utm-tlvip"
+    ]
+   },
+   "max_speed_kmh": {
+    "value": 70,
+    "estimated": false,
+    "sources": [
+     "stadler-tlvip"
+    ]
+   },
+   "power_kw": {
+    "value": 600,
+    "estimated": false,
+    "sources": [
+     "stadler-tlvip"
+    ]
+   },
+   "service_deceleration_mps2": {
+    "value": 1.2,
+    "estimated": true,
+    "sources": []
+   },
+   "emergency_deceleration_mps2": {
+    "value": 1.9,
+    "estimated": true,
+    "sources": []
+   },
+   "bodies": [
+    {
+     "length_m": {
+      "value": 7.31,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 6.1,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 4.54,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 6.1,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 4.54,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 6.1,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 7.31,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    }
+   ],
+   "bogies": [
+    {
+     "offset_m": {
+      "value": 5.04,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "wheelbase_m": {
+      "value": 1.76,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "powered": true
+    },
+    {
+     "offset_m": {
+      "value": 15.68,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "wheelbase_m": {
+      "value": 1.76,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "powered": true
+    },
+    {
+     "offset_m": {
+      "value": 26.32,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "wheelbase_m": {
+      "value": 1.76,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "powered": false
+    },
+    {
+     "offset_m": {
+      "value": 36.96,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "wheelbase_m": {
+      "value": 1.76,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "powered": true
+    }
+   ],
+   "pantographs": [
+    {
+     "offset_m": {
+      "value": 15.68,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    }
+   ],
+   "doors": [
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 2.49,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 8.93,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "width_m": {
+      "value": 1.3,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 11.79,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "width_m": {
+      "value": 1.3,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 19.57,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "width_m": {
+      "value": 1.3,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 22.43,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "width_m": {
+      "value": 1.3,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 30.21,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "width_m": {
+      "value": 1.3,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 33.07,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "width_m": {
+      "value": 1.3,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 39.51,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": false,
+      "sources": [
+       "stadler-tlvip"
+      ]
+     }
+    }
+   ],
+   "equipment": {
+    "snowplow": false,
+    "rail_grinder": false,
+    "catenary_observation": false,
+    "driving_school": false,
+    "two_way_shunter": false
+   },
+   "attachments": [],
+   "sources": [
+    "stadler-tlvip",
+    "utm-tlvip"
+   ],
+   "note": "13 Wagen bestellt (441 bis 453), am 13. Dezember 2026 fahren 441 und 442."
+  },
+  {
+   "id": "potsdam_kt4dm",
+   "type_name": "Tatra KT4DM",
+   "manufacturer": "ČKD Tatra, modernisiert",
+   "category": "passenger",
+   "status": "in_service",
+   "fleet_numbers": [
+    "148",
+    "149",
+    "152",
+    "153",
+    "156",
+    "157",
+    "159",
+    "161",
+    "248",
+    "249",
+    "251",
+    "252",
+    "253",
+    "256"
+   ],
+   "build_years": null,
+   "gauge_mm": 1435,
+   "energy": "overhead",
+   "bidirectional": false,
+   "profile": "vehicles-src/kt4dm-potsdam",
+   "length_m": {
+    "value": 18.11,
+    "estimated": false,
+    "sources": [
+     "wiki-kt4d"
+    ]
+   },
+   "width_m": {
+    "value": 2.2,
+    "estimated": false,
+    "sources": [
+     "wiki-kt4d"
+    ]
+   },
+   "height_m": {
+    "value": 3.1,
+    "estimated": false,
+    "sources": [
+     "wiki-kt4d"
+    ]
+   },
+   "mass_empty_kg": {
+    "value": 20300,
+    "estimated": false,
+    "sources": [
+     "wiki-kt4d"
+    ]
+   },
+   "seated": {
+    "value": 38,
+    "estimated": true,
+    "sources": []
+   },
+   "standing": {
+    "value": 61,
+    "estimated": true,
+    "sources": []
+   },
+   "max_speed_kmh": {
+    "value": 55,
+    "estimated": true,
+    "sources": []
+   },
+   "power_kw": {
+    "value": 160,
+    "estimated": false,
+    "sources": [
+     "wiki-kt4d"
+    ]
+   },
+   "service_deceleration_mps2": {
+    "value": 1.3,
+    "estimated": true,
+    "sources": []
+   },
+   "emergency_deceleration_mps2": {
+    "value": 1.9,
+    "estimated": true,
+    "sources": []
+   },
+   "bodies": [
+    {
+     "length_m": {
+      "value": 9.055,
+      "estimated": false,
+      "sources": [
+       "wiki-kt4d"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 9.055,
+      "estimated": false,
+      "sources": [
+       "wiki-kt4d"
+      ]
+     }
+    }
+   ],
+   "bogies": [
+    {
+     "offset_m": {
+      "value": 4.6,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 1.9,
+      "estimated": false,
+      "sources": [
+       "wiki-kt4d"
+      ]
+     },
+     "powered": true
+    },
+    {
+     "offset_m": {
+      "value": 13.51,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 1.9,
+      "estimated": false,
+      "sources": [
+       "wiki-kt4d"
+      ]
+     },
+     "powered": true
+    }
+   ],
+   "pantographs": [
+    {
+     "offset_m": {
+      "value": 4.6,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "doors": [
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 2.55,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 6.95,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 11.16,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 15.56,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "equipment": {
+    "snowplow": false,
+    "rail_grinder": false,
+    "catenary_observation": false,
+    "driving_school": false,
+    "two_way_shunter": false
+   },
+   "attachments": [],
+   "sources": [
+    "traminfo-potsdam",
+    "wiki-kt4d",
+    "wiki-potsdam"
+   ],
+   "note": "Verstärker im Berufs- und Schülerverkehr, meist zu zweit gekuppelt."
+  },
+  {
+   "id": "potsdam_driving_school_301",
+   "type_name": "KT4DMF Tw 301",
+   "manufacturer": "ČKD Tatra",
+   "category": "historical",
+   "status": "museum",
+   "fleet_numbers": [
+    "301"
+   ],
+   "build_years": [
+    1987,
+    1987
+   ],
+   "gauge_mm": 1435,
+   "energy": "overhead",
+   "bidirectional": false,
+   "profile": "vehicles-src/atw-potsdam-301",
+   "length_m": {
+    "value": 18.11,
+    "estimated": false,
+    "sources": [
+     "wiki-kt4d"
+    ]
+   },
+   "width_m": {
+    "value": 2.2,
+    "estimated": false,
+    "sources": [
+     "wiki-kt4d"
+    ]
+   },
+   "height_m": {
+    "value": 3.1,
+    "estimated": false,
+    "sources": [
+     "wiki-kt4d"
+    ]
+   },
+   "mass_empty_kg": {
+    "value": 20300,
+    "estimated": false,
+    "sources": [
+     "wiki-kt4d"
+    ]
+   },
+   "seated": {
+    "value": 0,
+    "estimated": true,
+    "sources": []
+   },
+   "standing": {
+    "value": 0,
+    "estimated": true,
+    "sources": []
+   },
+   "max_speed_kmh": {
+    "value": 55,
+    "estimated": false,
+    "sources": [
+     "wiki-kt4d"
+    ]
+   },
+   "power_kw": {
+    "value": 160,
+    "estimated": false,
+    "sources": [
+     "wiki-kt4d"
+    ]
+   },
+   "service_deceleration_mps2": {
+    "value": 1.2,
+    "estimated": true,
+    "sources": []
+   },
+   "emergency_deceleration_mps2": {
+    "value": 1.9,
+    "estimated": true,
+    "sources": []
+   },
+   "bodies": [
+    {
+     "length_m": {
+      "value": 9.055,
+      "estimated": false,
+      "sources": [
+       "wiki-kt4d"
+      ]
+     }
+    },
+    {
+     "length_m": {
+      "value": 9.055,
+      "estimated": false,
+      "sources": [
+       "wiki-kt4d"
+      ]
+     }
+    }
+   ],
+   "bogies": [
+    {
+     "offset_m": {
+      "value": 4.6,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 1.9,
+      "estimated": false,
+      "sources": [
+       "wiki-kt4d"
+      ]
+     },
+     "powered": true
+    },
+    {
+     "offset_m": {
+      "value": 13.51,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 1.9,
+      "estimated": false,
+      "sources": [
+       "wiki-kt4d"
+      ]
+     },
+     "powered": true
+    }
+   ],
+   "pantographs": [
+    {
+     "offset_m": {
+      "value": 4.6,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "doors": [
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 2.55,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 6.95,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 11.16,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 15.56,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 1.276,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "equipment": {
+    "snowplow": false,
+    "rail_grinder": false,
+    "catenary_observation": true,
+    "driving_school": true,
+    "two_way_shunter": false
+   },
+   "attachments": [],
+   "sources": [
+    "tram2000-potsdam",
+    "traminfo-potsdam",
+    "wiki-kt4d"
+   ],
+   "note": "Fahrschul- und Beobachtungswagen bis 2023, heute Eisenbahnmuseum Weimar."
+  },
+  {
+   "id": "potsdam_rail_grinder_303",
+   "type_name": "Windhoff SPF60 Tw 303",
+   "manufacturer": "Windhoff",
+   "category": "service",
+   "status": "in_service",
+   "fleet_numbers": [
+    "303"
+   ],
+   "build_years": [
+    1997,
+    1997
+   ],
+   "gauge_mm": 1435,
+   "energy": "overhead",
+   "bidirectional": true,
+   "profile": "vehicles-src/atw-potsdam-303",
+   "length_m": {
+    "value": 12.5,
+    "estimated": true,
+    "sources": [
+     "bahninfo-sf60"
+    ]
+   },
+   "width_m": {
+    "value": 2.3,
+    "estimated": true,
+    "sources": [
+     "bahninfo-sf60"
+    ]
+   },
+   "height_m": {
+    "value": 3.4,
+    "estimated": true,
+    "sources": []
+   },
+   "mass_empty_kg": {
+    "value": 29500,
+    "estimated": true,
+    "sources": [
+     "bahninfo-sf60"
+    ]
+   },
+   "seated": {
+    "value": 0,
+    "estimated": true,
+    "sources": []
+   },
+   "standing": {
+    "value": 0,
+    "estimated": true,
+    "sources": []
+   },
+   "max_speed_kmh": {
+    "value": 60,
+    "estimated": true,
+    "sources": [
+     "bahninfo-sf60"
+    ]
+   },
+   "power_kw": {
+    "value": 200,
+    "estimated": true,
+    "sources": []
+   },
+   "service_deceleration_mps2": {
+    "value": 1.2,
+    "estimated": true,
+    "sources": []
+   },
+   "emergency_deceleration_mps2": {
+    "value": 1.9,
+    "estimated": true,
+    "sources": []
+   },
+   "bodies": [
+    {
+     "length_m": {
+      "value": 12.5,
+      "estimated": true,
+      "sources": [
+       "bahninfo-sf60"
+      ]
+     }
+    }
+   ],
+   "bogies": [
+    {
+     "offset_m": {
+      "value": 3.05,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": true,
+      "sources": [
+       "bahninfo-sf60"
+      ]
+     },
+     "powered": true
+    },
+    {
+     "offset_m": {
+      "value": 9.45,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": true,
+      "sources": [
+       "bahninfo-sf60"
+      ]
+     },
+     "powered": true
+    }
+   ],
+   "pantographs": [
+    {
+     "offset_m": {
+      "value": 4.7,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "doors": [
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 1.15,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "right",
+     "offset_m": {
+      "value": 11.35,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "left",
+     "offset_m": {
+      "value": 1.15,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    },
+    {
+     "side": "left",
+     "offset_m": {
+      "value": 11.35,
+      "estimated": true,
+      "sources": []
+     },
+     "width_m": {
+      "value": 0.8,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "equipment": {
+    "snowplow": true,
+    "rail_grinder": true,
+    "catenary_observation": false,
+    "driving_school": false,
+    "two_way_shunter": false
+   },
+   "attachments": [
+    "312"
+   ],
+   "sources": [
+    "bahninfo-sf60",
+    "tram2000-potsdam",
+    "traminfo-potsdam",
+    "wiki-potsdam"
+   ],
+   "note": "Alle Maße und Leistungen stammen vom Schwestertyp SF60 der BVG und gelten hier als Schätzung. Nimmt den Schneepflug 312 auf."
+  },
+  {
+   "id": "potsdam_shunter_333",
+   "type_name": "Windhoff Tele-Trac ZRW 15 AEM",
+   "manufacturer": "Windhoff",
+   "category": "service",
+   "status": "transferred",
+   "fleet_numbers": [
+    "333"
+   ],
+   "build_years": [
+    2001,
+    2001
+   ],
+   "gauge_mm": 1435,
+   "energy": "battery",
+   "bidirectional": true,
+   "profile": null,
+   "length_m": {
+    "value": 3.6,
+    "estimated": true,
+    "sources": []
+   },
+   "width_m": {
+    "value": 1.9,
+    "estimated": true,
+    "sources": []
+   },
+   "height_m": {
+    "value": 2.3,
+    "estimated": true,
+    "sources": []
+   },
+   "mass_empty_kg": {
+    "value": 7500,
+    "estimated": true,
+    "sources": []
+   },
+   "seated": {
+    "value": 0,
+    "estimated": false,
+    "sources": [
+     "tram2000-potsdam"
+    ]
+   },
+   "standing": {
+    "value": 0,
+    "estimated": false,
+    "sources": [
+     "tram2000-potsdam"
+    ]
+   },
+   "max_speed_kmh": {
+    "value": 6,
+    "estimated": true,
+    "sources": []
+   },
+   "power_kw": {
+    "value": 7.5,
+    "estimated": true,
+    "sources": []
+   },
+   "service_deceleration_mps2": {
+    "value": null,
+    "estimated": true,
+    "sources": []
+   },
+   "emergency_deceleration_mps2": {
+    "value": null,
+    "estimated": true,
+    "sources": []
+   },
+   "bodies": [
+    {
+     "length_m": {
+      "value": 3.6,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "bogies": [
+    {
+     "offset_m": {
+      "value": 1.8,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 1.8,
+      "estimated": true,
+      "sources": []
+     },
+     "powered": true
+    }
+   ],
+   "pantographs": [],
+   "doors": [],
+   "equipment": {
+    "snowplow": false,
+    "rail_grinder": false,
+    "catenary_observation": false,
+    "driving_school": false,
+    "two_way_shunter": true
+   },
+   "attachments": [],
+   "sources": [
+    "leipzig-rw15",
+    "tram2000-potsdam",
+    "transphoto-333",
+    "windhoff-zrw"
+   ],
+   "note": "Windhoff ZRW 15 AEM: akku-elektrischer Zweiwege-Rangierwagen, nur im Betriebshof. Laut Transphoto Ende November 2026 nach Chemnitz abgegeben. Leermasse und Leistung vom Leipziger Schwestertyp RW 15 AEM."
+  },
+  {
+   "id": "potsdam_flatbed_313",
+   "type_name": "Lore 313",
+   "manufacturer": null,
+   "category": "service",
+   "status": "unconfirmed",
+   "fleet_numbers": [
+    "313"
+   ],
+   "build_years": [
+    1965,
+    1965
+   ],
+   "gauge_mm": 1435,
+   "energy": "none",
+   "bidirectional": true,
+   "profile": null,
+   "length_m": {
+    "value": 6.0,
+    "estimated": true,
+    "sources": []
+   },
+   "width_m": {
+    "value": 2.1,
+    "estimated": true,
+    "sources": []
+   },
+   "height_m": {
+    "value": 1.0,
+    "estimated": true,
+    "sources": []
+   },
+   "mass_empty_kg": {
+    "value": null,
+    "estimated": true,
+    "sources": []
+   },
+   "seated": {
+    "value": 0,
+    "estimated": false,
+    "sources": [
+     "tram2000-potsdam"
+    ]
+   },
+   "standing": {
+    "value": 0,
+    "estimated": false,
+    "sources": [
+     "tram2000-potsdam"
+    ]
+   },
+   "max_speed_kmh": {
+    "value": null,
+    "estimated": true,
+    "sources": []
+   },
+   "power_kw": {
+    "value": 0,
+    "estimated": false,
+    "sources": [
+     "tram2000-potsdam"
+    ]
+   },
+   "service_deceleration_mps2": {
+    "value": null,
+    "estimated": true,
+    "sources": []
+   },
+   "emergency_deceleration_mps2": {
+    "value": null,
+    "estimated": true,
+    "sources": []
+   },
+   "bodies": [
+    {
+     "length_m": {
+      "value": 6.0,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "bogies": [
+    {
+     "offset_m": {
+      "value": 3.0,
+      "estimated": true,
+      "sources": []
+     },
+     "wheelbase_m": {
+      "value": 2.4,
+      "estimated": true,
+      "sources": []
+     },
+     "powered": false
+    }
+   ],
+   "pantographs": [],
+   "doors": [],
+   "equipment": {
+    "snowplow": false,
+    "rail_grinder": false,
+    "catenary_observation": false,
+    "driving_school": false,
+    "two_way_shunter": false
+   },
+   "attachments": [],
+   "sources": [
+    "tram2000-potsdam"
+   ],
+   "note": "Antriebslose Transportlore, 1965 für die BVB gebaut, seit 2007 in Potsdam. Die Quelle trägt den Stand 2009 bis 2019. Maße sind nicht gefunden und geschätzt."
+  },
+  {
+   "id": "potsdam_snowplow_312",
+   "type_name": "Anbau-Schneepflug 312",
+   "manufacturer": "BVG",
+   "category": "service",
+   "status": "unconfirmed",
+   "fleet_numbers": [
+    "312"
+   ],
+   "build_years": [
+    1992,
+    1992
+   ],
+   "gauge_mm": 1435,
+   "energy": "none",
+   "bidirectional": false,
+   "profile": null,
+   "length_m": {
+    "value": 0.6,
+    "estimated": true,
+    "sources": []
+   },
+   "width_m": {
+    "value": 2.12,
+    "estimated": true,
+    "sources": []
+   },
+   "height_m": {
+    "value": 0.9,
+    "estimated": true,
+    "sources": []
+   },
+   "mass_empty_kg": {
+    "value": null,
+    "estimated": true,
+    "sources": []
+   },
+   "seated": {
+    "value": 0,
+    "estimated": false,
+    "sources": [
+     "tram2000-potsdam"
+    ]
+   },
+   "standing": {
+    "value": 0,
+    "estimated": false,
+    "sources": [
+     "tram2000-potsdam"
+    ]
+   },
+   "max_speed_kmh": {
+    "value": null,
+    "estimated": true,
+    "sources": []
+   },
+   "power_kw": {
+    "value": 0,
+    "estimated": false,
+    "sources": [
+     "tram2000-potsdam"
+    ]
+   },
+   "service_deceleration_mps2": {
+    "value": null,
+    "estimated": true,
+    "sources": []
+   },
+   "emergency_deceleration_mps2": {
+    "value": null,
+    "estimated": true,
+    "sources": []
+   },
+   "bodies": [
+    {
+     "length_m": {
+      "value": 0.6,
+      "estimated": true,
+      "sources": []
+     }
+    }
+   ],
+   "bogies": [],
+   "pantographs": [],
+   "doors": [],
+   "equipment": {
+    "snowplow": true,
+    "rail_grinder": false,
+    "catenary_observation": false,
+    "driving_school": false,
+    "two_way_shunter": false
+   },
+   "attachments": [],
+   "sources": [
+    "tram2000-potsdam"
+   ],
+   "note": "Anbaugerät ohne Räder und Antrieb, meist am Tw 303 oder Tw 400. Die Quelle trägt den Stand 2009 bis 2019. Maße sind nicht gefunden und geschätzt."
+  }
+ ],
+ "differences": [
+  {
+   "vehicle": "potsdam_combino_xl_7",
+   "field": "Länge",
+   "given": "rund 40,0 m",
+   "found": "41,63 m",
+   "source": "siemens-combino"
+  },
+  {
+   "vehicle": "potsdam_combino_5",
+   "field": "Baujahre 401 bis 408",
+   "given": "1998 bis 2001",
+   "found": "1998 bis 1999, bis 2001 kamen 409 bis 416",
+   "source": "traminfo-potsdam"
+  },
+  {
+   "vehicle": "potsdam_combino_prototype_400",
+   "field": "Aufbau und Farbe",
+   "given": "fünfteilig, 30,5 m, rot-blau",
+   "found": "vier Wagenteile auf fünf Achsen, weiß-grün, Länge nicht belegt",
+   "source": "traminfo-potsdam"
+  },
+  {
+   "vehicle": "potsdam_tramlink",
+   "field": "Türen",
+   "given": "8 Doppeltüren",
+   "found": "2 Einzel- und 6 Doppeltüren",
+   "source": "stadler-tlvip"
+  },
+  {
+   "vehicle": "potsdam_kt4dm",
+   "field": "Nummern",
+   "given": "zum Beispiel 176",
+   "found": "148 bis 161 und 248 bis 256, eine 176 gibt es in Potsdam nicht",
+   "source": "traminfo-potsdam"
+  },
+  {
+   "vehicle": "potsdam_driving_school_301",
+   "field": "Verbleib",
+   "given": "im Bestand",
+   "found": "seit 2023 im Eisenbahnmuseum Weimar",
+   "source": "traminfo-potsdam"
+  },
+  {
+   "vehicle": "potsdam_shunter_333",
+   "field": "Verbleib",
+   "given": "im Bestand",
+   "found": "laut Transphoto Ende November 2026 nach Chemnitz abgegeben",
+   "source": "transphoto-333"
+  },
+  {
+   "vehicle": null,
+   "field": "Fahrspannung",
+   "given": "600 V Gleichspannung",
+   "found": "750 V Gleichspannung im Datenblatt des Tramlink",
+   "source": "stadler-tlvip"
+  }
+ ],
+ "sources": {
+  "bahninfo-sf60": {
+   "title": "Beitrag zum Windhoff SF60 der BVG",
+   "reference": "https://bahninfo-forum.de/read.php?9%2C384426%2C384431="
+  },
+  "leipzig-rw15": {
+   "title": "Rangierwagen in Leipzig",
+   "reference": "https://l-nv.info/pages/nahverkehr/strassenbahn/sonstige-fahrzeuge/rangierwagen.php"
+  },
+  "potsdam-combino": {
+   "title": "Die Verlängerung der Combino",
+   "reference": "https://strassenbahn-potsdam.de/beschreibungen/combino/combino-verlaengerung.php"
+  },
+  "siemens-combino": {
+   "title": "Combino Potsdam, Verlängerung, Broschüre MOUT-B10032-00-00AT",
+   "reference": "https://assets.new.siemens.com/siemens/assets/api/uuid:a4fbdcdfeb2f996950fde697aba74c98ce679b89/combino-potsdam-brochure-de.pdf"
+  },
+  "stadler-tlvip": {
+   "title": "TRAMLINK Niederflurstraßenbahn, ViP Verkehrsbetrieb Potsdam GmbH, Datenblatt TLViP0325d",
+   "reference": "https://stadlerrail.com/api/docs/x/1b8db7ffa0/tlvip0325d.pdf"
+  },
+  "tram2000-potsdam": {
+   "title": "Arbeitswagen der Potsdamer Straßenbahn",
+   "reference": "https://www.tram2000.de/wagenpark/arbeitswagen/"
+  },
+  "traminfo-potsdam": {
+   "title": "Wagenpark Potsdam",
+   "reference": "https://www.tram-info.de/wagenp/potsdam.php"
+  },
+  "transphoto-333": {
+   "title": "Potsdam 333",
+   "reference": "https://transphoto.org/vehicle/218826/?lang=en"
+  },
+  "utm-tlvip": {
+   "title": "First Tramlink tram presented in Potsdam",
+   "reference": "https://www.urban-transport-magazine.com/en/first-tramlink-tram-presented-in-potsdam/"
+  },
+  "video-tramlink-442": {
+   "title": "Videoaufnahme des Tramlink 442 an einer Haltestelle in Potsdam",
+   "reference": "Aufnahme vor Ort, nicht im Repository"
+  },
+  "video-variobahn-435": {
+   "title": "Videoaufnahme der Variobahn 435 an einer Haltestelle in Potsdam",
+   "reference": "Aufnahme vor Ort, nicht im Repository"
+  },
+  "wiki-combino": {
+   "title": "Siemens Combino",
+   "reference": "https://de.wikipedia.org/wiki/Siemens_Combino"
+  },
+  "wiki-kt4d": {
+   "title": "Tatra KT4",
+   "reference": "https://de.wikipedia.org/wiki/Tatra_KT4"
+  },
+  "wiki-potsdam": {
+   "title": "Straßenbahn Potsdam",
+   "reference": "https://de.wikipedia.org/wiki/Straßenbahn_Potsdam"
+  },
+  "wiki-variobahn": {
+   "title": "Variobahn",
+   "reference": "https://de.wikipedia.org/wiki/Variobahn"
+  },
+  "windhoff-zrw": {
+   "title": "Zweiwege-Rangierfahrzeuge",
+   "reference": "https://windhoffsg.com/index.php/fahrzeuge/zweiwege-rangierfahrzeuge/"
+  }
+ }
+}

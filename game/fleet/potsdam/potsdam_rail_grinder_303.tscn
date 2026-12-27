@@ -1,0 +1,209 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="farbe1"]
+albedo_color = Color(0.84705883, 0.39215687, 0.10980392, 1)
+metallic_specular = 0.0
+
+[sub_resource type="BoxMesh" id="netz1"]
+material = SubResource("farbe1")
+size = Vector3(2.3, 3.1, 12.5)
+
+[sub_resource type="BoxShape3D" id="form1"]
+size = Vector3(2.3, 3.1, 12.5)
+
+[sub_resource type="StandardMaterial3D" id="farbe2"]
+albedo_color = Color(0.22745098, 0.23921569, 0.2509804, 1)
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="netz2"]
+material = SubResource("farbe2")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="farbe3"]
+albedo_color = Color(0.22745098, 0.23921569, 0.2509804, 1)
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="netz3"]
+material = SubResource("farbe3")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="farbe4"]
+albedo_color = Color(0.22745098, 0.23921569, 0.2509804, 1)
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="netz4"]
+material = SubResource("farbe4")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="farbe5"]
+albedo_color = Color(0.22745098, 0.23921569, 0.2509804, 1)
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="netz5"]
+material = SubResource("farbe5")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="farbe6"]
+albedo_color = Color(0.22745098, 0.23921569, 0.2509804, 1)
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="netz6"]
+material = SubResource("farbe6")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="farbe7"]
+albedo_color = Color(0.22745098, 0.23921569, 0.2509804, 1)
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="netz7"]
+material = SubResource("farbe7")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="farbe8"]
+albedo_color = Color(0.22745098, 0.23921569, 0.2509804, 1)
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="netz8"]
+material = SubResource("farbe8")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="farbe9"]
+albedo_color = Color(0.22745098, 0.23921569, 0.2509804, 1)
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="netz9"]
+material = SubResource("farbe9")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="farbe10"]
+albedo_color = Color(0.22745098, 0.23921569, 0.2509804, 1)
+metallic_specular = 0.0
+
+[sub_resource type="BoxMesh" id="netz10"]
+material = SubResource("farbe10")
+size = Vector3(1.6, 0.18, 1.1)
+
+[node name="PotsdamRailGrinder303" type="Node3D"]
+metadata/fleet_id = "potsdam_rail_grinder_303"
+metadata/fleet_numbers = PackedStringArray("303")
+metadata/estimated = PackedStringArray("length_m", "width_m", "height_m", "mass_empty_kg", "max_speed_kmh", "power_kw", "service_deceleration_mps2", "emergency_deceleration_mps2", "seated", "standing", "bodies", "bogies", "pantographs", "doors")
+
+[node name="Wagenteil1" type="Node3D" parent="."]
+
+[node name="Huelle" type="Node3D" parent="Wagenteil1"]
+
+[node name="Kasten" type="MeshInstance3D" parent="Wagenteil1/Huelle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 6.25)
+mesh = SubResource("netz1")
+
+[node name="Begrenzung" type="Area3D" parent="Wagenteil1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 6.25)
+monitoring = false
+
+[node name="Form" type="CollisionShape3D" parent="Wagenteil1/Begrenzung"]
+shape = SubResource("form1")
+
+[node name="Drehzapfen1" type="Node3D" parent="Wagenteil1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 3.05)
+metadata/powered = true
+
+[node name="Achse1" type="Node3D" parent="Wagenteil1/Drehzapfen1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9)
+
+[node name="RadLinks" type="MeshInstance3D" parent="Wagenteil1/Drehzapfen1/Achse1"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.7175, 0, 0)
+mesh = SubResource("netz2")
+
+[node name="RadRechts" type="MeshInstance3D" parent="Wagenteil1/Drehzapfen1/Achse1"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.7175, 0, 0)
+mesh = SubResource("netz3")
+
+[node name="Achse2" type="Node3D" parent="Wagenteil1/Drehzapfen1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+
+[node name="RadLinks" type="MeshInstance3D" parent="Wagenteil1/Drehzapfen1/Achse2"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.7175, 0, 0)
+mesh = SubResource("netz4")
+
+[node name="RadRechts" type="MeshInstance3D" parent="Wagenteil1/Drehzapfen1/Achse2"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.7175, 0, 0)
+mesh = SubResource("netz5")
+
+[node name="Drehzapfen2" type="Node3D" parent="Wagenteil1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 9.45)
+metadata/powered = true
+
+[node name="Achse1" type="Node3D" parent="Wagenteil1/Drehzapfen2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9)
+
+[node name="RadLinks" type="MeshInstance3D" parent="Wagenteil1/Drehzapfen2/Achse1"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.7175, 0, 0)
+mesh = SubResource("netz6")
+
+[node name="RadRechts" type="MeshInstance3D" parent="Wagenteil1/Drehzapfen2/Achse1"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.7175, 0, 0)
+mesh = SubResource("netz7")
+
+[node name="Achse2" type="Node3D" parent="Wagenteil1/Drehzapfen2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+
+[node name="RadLinks" type="MeshInstance3D" parent="Wagenteil1/Drehzapfen2/Achse2"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.7175, 0, 0)
+mesh = SubResource("netz8")
+
+[node name="RadRechts" type="MeshInstance3D" parent="Wagenteil1/Drehzapfen2/Achse2"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.7175, 0, 0)
+mesh = SubResource("netz9")
+
+[node name="Tuer1" type="Marker3D" parent="Wagenteil1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.3, 1.15)
+metadata/width_m = 0.8
+
+[node name="Tuer2" type="Marker3D" parent="Wagenteil1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.3, 11.35)
+metadata/width_m = 0.8
+
+[node name="Tuer3" type="Marker3D" parent="Wagenteil1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.3, 1.15)
+metadata/width_m = 0.8
+
+[node name="Tuer4" type="Marker3D" parent="Wagenteil1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.3, 11.35)
+metadata/width_m = 0.8
+
+[node name="Stromabnehmer1" type="Marker3D" parent="Wagenteil1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 4.7)
+
+[node name="Schleifgeraet" type="Node3D" parent="Wagenteil1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.25)
+
+[node name="Rahmen" type="MeshInstance3D" parent="Wagenteil1/Schleifgeraet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("netz10")
+
+[node name="AnbaupunktSchneepflug" type="Marker3D" parent="Wagenteil1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)

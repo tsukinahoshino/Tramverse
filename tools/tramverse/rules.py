@@ -622,6 +622,9 @@ class Checker:
                     self.error("V7", vid, "Arbeitswagen hat eine andere Spurweite als das Netz")
                 if v["work"]["home"] != self.d["package"]["city"]["name"]:
                     self.policy("V7", vid, f"Gast aus {v['work']['home']}, gehört nicht zu dieser Stadt, die App zeigt das an")
+                for tool in v["work"].get("attachments", []):
+                    for task in set(tool["tasks"]) - set(v["work"]["tasks"]):
+                        self.error("V9", vid, f"Anbaugerät {tool['id']} gehört zur Aufgabe {task}, die der Wagen nicht hat")
             for name in v.get("operation", {}).get("failures", []):
                 if name not in faults:
                     self.error("V8", vid, f"Störung {name} steht nicht im Katalog")

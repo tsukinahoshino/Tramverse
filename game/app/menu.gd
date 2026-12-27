@@ -868,6 +868,8 @@ func show_work_report(work: Dictionary, report: Dictionary, can_continue: bool) 
 		TvLook.label("%d von %d m bearbeitet" % [roundi(work.covered_m), roundi(work.target_m)], 19),
 		TvLook.label("%s wegen zu hohem Tempo unterbrochen: %d-mal" % [work.tool, work.lifted], 19), TvLook.label("Verstöße: %d" % broken, 19),
 		_note("Aufträge und Tempobereiche sind eine Spielregel, keine Dienstvorschrift.")]
+	if work.passed + work.missed > 0:
+		result.insert(3, TvLook.label("Übungen des Fahrlehrerpults: %d bestanden, %d nicht" % [work.passed, work.missed], 19))
 	var buttons: Array = []
 	if can_continue:
 		buttons.append(TvLook.button("Weiterarbeiten", func() -> void: resume_pressed.emit(), true))

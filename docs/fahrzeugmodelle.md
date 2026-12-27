@@ -44,11 +44,11 @@ Den Innenraum des Fahrerstands baut `tools/godot/build_assets.gd` beim Paketbau:
 
 Für die Arbeitstriebwagen schreibt `tools/vehicle_profiles.py <Exportordner>` Modell, Profil, Fahrerstand und Nachweise in einem Zug.
 
-Das Skript baut 24 Fahrzeuge, mit `TRAMVERSE_NUR=<Namensanfang>` nur einen Teil. Neben jeder GLB-Datei liegt `<Name>_config.txt` mit allen Lagen ab Fahrzeugspitze, daraus lassen sich `bodies`, `bogies`, `doors` und `pantographs` eines neuen Profils füllen.
+Das Skript baut 26 Fahrzeuge, mit `TRAMVERSE_NUR=<Namensanfang>` nur einen Teil. Neben jeder GLB-Datei liegt `<Name>_config.txt` mit allen Lagen ab Fahrzeugspitze, daraus lassen sich `bodies`, `bogies`, `doors` und `pantographs` eines neuen Profils füllen.
 
 ## Stand
 
-Eingebaut sind 13 Fahrzeuge für Fahrgäste und 13 Arbeitstriebwagen (`atw-*`, siehe `docs/prototyp.md`). Alle bleiben bei Rekonstruktionsstufe 5 und tragen die Aufschrift „PLATZHALTERMODELL · kein Original“, weil Kopfform, Innenraum und Pult Annahmen sind.
+Eingebaut sind 14 Fahrzeuge für Fahrgäste und 13 Arbeitstriebwagen (`atw-*`, siehe `docs/prototyp.md`). Alle bleiben bei Rekonstruktionsstufe 5 und tragen die Aufschrift „PLATZHALTERMODELL · kein Original“, weil Kopfform, Innenraum und Pult Annahmen sind.
 
 | Fahrzeug | Paket | Belegt | Angenommen |
 | --- | --- | --- | --- |
@@ -57,7 +57,8 @@ Eingebaut sind 13 Fahrzeuge für Fahrgäste und 13 Arbeitstriebwagen (`atw-*`, s
 | Stadler Tramlink Potsdam | `potsdam-current` | Hauptmaße, Türzahl, Raddurchmesser, Leistung und Höchstgeschwindigkeit laut Datenblatt TLViP0325d; Lage von Modulen, Türen, Fahrwerken und Stromabnehmer aus dessen Seitenansicht gemessen (etwa 2 cm genau) | Kennlinien, Fahrwiderstand, welches Fahrwerk antriebslos ist, Farbtöne, Pult |
 | Duewag MGT6D | `brandenburg-havel-current` | Bestand (100–105), Länge 28,62 m, Breite, Höhe, Leermasse, Leistung, 70 km/h, Plätze | Türen, Lage und Antrieb der Fahrwerke, Kennlinien, Pult |
 | Tatra KTNF6 | `brandenburg-havel-current` | Bestand, Umbau aus dem KT4D: rund 8 m länger, etwa 10 t schwerer, Motoren 50 bis 54 kW | Länge 26 m und Leermasse daraus, Höhe, Tempo, Plätze, Pedale |
-| Siemens Combino | `potsdam-current` | Bestand (401–408), fünf Wagenteile, 30,5 m | Leermasse, Leistung, Tempo, Plätze, Höhe, Pult |
+| Siemens Combino | `potsdam-current` | Bestand (401–408), 30,52 m, 35 t, 4 x 120 kW, 176 Plätze laut Siemens-Broschüre MOUT-B10032-00-00AT; Lage von Wagenteilen, Türen, Fahrwerken und Stromabnehmer aus deren Seitenansicht gemessen (etwa 5 cm genau) | Kennlinien, Türbreiten, Pult |
+| Siemens Combino XL | `potsdam-current` | Bestand (409–416), 41,63 m, 45 t, 4 x 120 kW, 246 Plätze laut derselben Broschüre; Lagen ebenso gemessen. Die Teile 4 und 5 stammen vom Avenio M und sind höher | Kennlinien, genaue Höhe der neuen Teile, Türbreiten, Pult |
 | Stadler Variobahn | `potsdam-current` | Bestand (421–438), Breite 2,30 m, Fußboden 350 mm. Die Quelle nennt 29,62 m Länge, das Modell hat 29,97 m | Leermasse, Leistung, Tempo, Plätze, Höhe, Pult |
 | Tatra KT4DM | `potsdam-current` | Bestand, Maße, Leermasse und Leistung der Bauart KT4D | Plätze, Pedale, Kennlinien |
 | Škoda 46T | `frankfurt-oder-current` | Bestand (311–323), Länge 28,96 m, Breite 2,30 m, 80 km/h | Leermasse, Leistung und Plätze vom 48T, Höhe, Türen, Pult |
@@ -68,3 +69,21 @@ Eingebaut sind 13 Fahrzeuge für Fahrgäste und 13 Arbeitstriebwagen (`atw-*`, s
 | Siemens Combino Classic | `erfurt-current` | Bestand (713–724), dreiteilig, 20 m, 2,30 m breit, 70 km/h, 37 Sitz- und 68 Stehplätze | Leermasse, Leistung, Höhe |
 
 Der Zieltext steckt fest im Modell: Der 48T zeigt immer „6 Hauptbahnhof“, die Tramlink „Potsdam“, der KT4DM „92 Kirschallee“. Der Schritt „Linie und Ziel einstellen“ im Schichtdienst ändert deshalb nur die Aufgabe, nicht die Anzeige außen am Wagen.
+
+## Fuhrparkliste Potsdam
+
+`game/fleet/vehicles_potsdam.json` nennt alle elf Potsdamer Fahrzeuge und Geräte mit Nummern, Maßen, Fahrwerken, Gelenken, Türen, Leistung und Ausrüstung. Jeder Wert trägt `estimated` und seine Quellen, unter `differences` steht, wo der Auftrag von den Quellen abweicht. Die Liste entsteht aus den Profilen und wird nicht von Hand geändert:
+
+```sh
+python tools/fleet_database.py
+godot --headless --path game --script res://fleet/build_placeholders.gd
+```
+
+Der zweite Schritt baut je Fahrzeug eine Szene nach `game/fleet/potsdam/`: Wagenteile als Gelenkkette mit dem Ursprung im Gelenkpunkt, Drehzapfen, Türpunkte und Hüllkörper. Ein Blender-Modell ersetzt später nur die Kinder von `Huelle`. Das Spiel lädt diese Szenen nicht, sie bleiben aus den Apps heraus.
+
+| Klasse | Aufgabe |
+| --- | --- |
+| `TramVehicleProfile` | Fahrzeugdaten als Godot-Resource, aus der Liste oder aus dem Profil eines Stadtpakets |
+| `ServiceEquipmentController` | Schleifgerät, Schneepflug, Übungen des Fahrlehrerpults, Zweiwegebetrieb. Die App nutzt ihn für jeden Arbeitswagen |
+
+Nicht im Potsdamer Paket mit Stand 2026: der Fahrschulwagen 301 (seit 2023 im Museum, Profil und Modell liegen in `vehicles-src/atw-potsdam-301`), der Rangierwagen 333 (laut Transphoto Ende November 2026 abgegeben) und die Lore 313 (kein Beleg nach 2019). Vom Zweiwegebetrieb gibt es deshalb nur die Logik.

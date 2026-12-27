@@ -1,6 +1,6 @@
 {
  "format": "tramverse.package-manifest",
- "format_version": "1.8.0",
+ "format_version": "1.9.0",
  "package_id": "frankfurt-oder-current",
  "version": "0.1.0",
  "channel": "dev",
@@ -38,7 +38,7 @@
   }
  },
  "compatibility": {
-  "contract": "1.8.0",
+  "contract": "1.9.0",
   "app_min": "0.1.0",
   "app_max_exclusive": null,
   "godot": "4.8"
@@ -234,7 +234,7 @@
    "role": "network",
    "platform": "all",
    "bytes": 1794048,
-   "sha256": "df10104e8124478b0ed572feb3f198db63a7be9083744b41695f74b464c907ca"
+   "sha256": "cc86d2c80fb93bcc92fc909aa2b125ed715a3834596741b81faab8aefc6a62f8"
   },
   {
    "path": "vehicles/vh-atw-frankfurt-2.json",
@@ -270,6 +270,6 @@
  "build": {
   "tool_version": "1.0.0",
   "source_commit": "b9b6e64f935a79ec61e7730ad34725552da8ee07",
-  "built_at": "2026-12-27T13:38:47Z"
+  "built_at": "2026-12-27T14:43:55Z"
  }
 }

@@ -13,6 +13,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DAY = "2026-12-26"
+# Quellen, die erst später dazukamen
+LATER = dict.fromkeys(("siemens-combino", "potsdam-combino", "tram2000-potsdam"), "2026-12-27")
 CAB = ROOT / "vehicles-src" / "skoda-48t" / "cab.json"
 
 SOURCES = {
@@ -22,6 +24,10 @@ SOURCES = {
     "tram-cottbus": ("Arbeitstriebwagen der Straßenbahn Cottbus", "tram-cottbus.de", "https://tram-cottbus.de/index.php?banner=tram&content=tram-tabelle-atw&files=tram"),
     "tram-ff": ("Wagenpark der Straßenbahn Frankfurt (Oder)", "tram-ff.de", "https://fahrzeuge.tram-ff.de/wagenparkdate.php?id=2025"),
     "tram2000": ("Arbeitswagen der Straßenbahn Brandenburg", "tram2000.de", "https://www.tram2000.de/wagenpark/arbeitswagen/"),
+    "tram2000-potsdam": ("Arbeitswagen der Potsdamer Straßenbahn", "tram2000.de", "https://www.tram2000.de/wagenpark/arbeitswagen/"),
+    "siemens-combino": ("Combino Potsdam, Verlängerung, Broschüre MOUT-B10032-00-00AT", "Siemens AG",
+                        "https://assets.new.siemens.com/siemens/assets/api/uuid:a4fbdcdfeb2f996950fde697aba74c98ce679b89/combino-potsdam-brochure-de.pdf"),
+    "potsdam-combino": ("Die Verlängerung der Combino", "strassenbahn-potsdam.de", "https://strassenbahn-potsdam.de/beschreibungen/combino/combino-verlaengerung.php"),
     "wiki-potsdam": ("Straßenbahn Potsdam", "Wikipedia", "https://de.wikipedia.org/wiki/Straßenbahn_Potsdam"),
     "wiki-t57": ("Gothawagen", "Wikipedia", "https://de.wikipedia.org/wiki/Gothawagen"),
     "wiki-kt4d": ("Tatra KT4", "Wikipedia", "https://de.wikipedia.org/wiki/Tatra_KT4"),
@@ -70,10 +76,16 @@ TYPES |= {
                   note="Umbau des KT4D mit niederflurigem Mittelteil: rund 8 m länger und etwa 10 t schwerer als der KT4D (18,11 m, 20,3 t), Motoren mit 50 bis 54 kW statt 45 kW, 17 Sitzplätze im Mittelteil.",
                   guess="Leermasse aus KT4D plus 10 t, Leistung aus vier Motoren mit 50 kW, Höhe und Höchstgeschwindigkeit wie beim KT4D, die übrigen Plätze und die Lage der Fahrwerke. "
                         "Pedale statt Fahrhebel sind von der Grundbauart Tatra übernommen."),
-    "Combino5": dict(source="wiki-combino", maker="Siemens (Duewag)", mass=36000, speed=70, power=400, height=3.50, control="inverter",
-                     offen=("mass", "speed", "power", "height", "length", "seated", "standing", "control", "width"), seated=60, standing=110, deadman="lever", auxiliary=30, service=1.25,
-                     note="Potsdamer Combino in der kurzen Ausführung: fünf Wagenteile, 30,5 m, gebaut 1998 bis 1999, acht Wagen nicht verlängert.",
-                     guess="Leermasse, Leistung, Höchstgeschwindigkeit, Plätze, Höhe und die genaue Länge von 30,52 m."),
+    "Combino5": dict(source="siemens-combino", more=("wiki-combino", "potsdam-combino"), maker="Siemens (Duewag)", mass=35000, speed=70, power=480, height=3.51, control="inverter",
+                     offen=("control",), seated=68, standing=108, deadman="lever", auxiliary=30, service=1.25,
+                     note="Siemens-Broschüre zum fünfteiligen Wagen: Achsfolge Bo' 2' Bo', 30.520 mm lang, 2.300 mm breit, 4 x 120 kW, 176 Plätze, davon 68 Sitze, leer rund 35 t. "
+                          "Höhe 3.510 mm und 70 km/h nach den Seiten zur Potsdamer Straßenbahn. Eine von ihnen nennt 4 x 100 kW und 31 t, hier gilt der Hersteller.",
+                     guess="die Bauart der Antriebssteuerung."),
+    "Combino7": dict(source="siemens-combino", more=("potsdam-combino",), maker="Siemens", mass=45000, speed=70, power=480, height=3.51, control="inverter",
+                     offen=("control",), seated=77, standing=169, deadman="lever", auxiliary=45, service=1.25,
+                     note="Siemens-Broschüre zum siebenteiligen Wagen: Achsfolge Bo' 2' 2' Bo', 41.630 mm lang, 2.300 mm breit, 4 x 120 kW, 246 Plätze, davon 77 Sitze, leer rund 45 t. Die beiden "
+                          "neuen Teile stammen vom Avenio M. Höhe 3.510 mm und 70 km/h nach einer Seite zur Potsdamer Straßenbahn, die neuen Teile sind höher.",
+                     guess="die Bauart der Antriebssteuerung und die genaue Höhe der beiden neuen Teile."),
     "Variobahn": dict(source="wiki-variobahn", maker="Stadler Pankow", mass=39000, speed=70, power=360, height=3.50, control="inverter",
                       offen=("mass", "speed", "power", "height", "length", "seated", "standing", "control"), seated=61, standing=115, deadman="lever", auxiliary=35, jerk=1.0,
                       note="Potsdamer Variobahn: Breite 2,30 m, Fußboden 350 mm, durchgehend niederflurig, getriebelose Radnabenmotoren, gebaut 2011 bis 2014. Die Quelle nennt 29,62 m Länge, das Modell hat 29,97 m.",
@@ -106,7 +118,9 @@ TYPES |= {
                      note="Combino Classic in Erfurt: dreiteiliger Einrichtungswagen, 20,0 m lang, 2,30 m breit, 70 km/h, 37 Sitz- und 68 Stehplätze, gebaut 2011 bis 2012.",
                      guess="Leermasse, Leistung, Höhe und die Länge von 20,04 m im Modell. Im Spiel fährt der Wagen allein."),
 }
-# Ordner: Daten eines Fahrgastwagens. numbers: Wagen, die laut Liste vom Dezember 2026 im Linienverkehr und nicht abgestellt sind.
+COMBINO_DRAWING = ("siemens-combino", "Aus der Seitenansicht in der Broschüre gemessen, Maßstab über die Gesamtlänge von 41,63 m, Genauigkeit etwa 5 cm: Länge der Wagenteile, Lage der Fahrwerke, Türen und des "
+                   "Stromabnehmers. Die Lagen sind symmetrisch gerundet.")
+# Ordner: Daten eines Fahrgastwagens. drawing: Quelle und Text, wenn Lagen aus einer Zeichnung gemessen sind. numbers: Wagen, die laut Liste vom Dezember 2026 im Linienverkehr und nicht abgestellt sind.
 PASSENGER = {
     "mgt6d-brandenburg": dict(model="BRB_DUEWAG_MGT6D", kind="MGT6D", name="Duewag MGT6D", home="Brandenburg an der Havel", years=None, numbers=[*range(100, 106)],
                               sources=["traminfo-brandenburg"], note="sechs Wagen im Linienverkehr, Nummern 100 bis 105, Stand 9. Dezember 2026."),
@@ -126,7 +140,10 @@ PASSENGER = {
     "combino-classic-erfurt": dict(model="Erfurt_Combino_Classic_3Teilig", kind="Combino3", name="Siemens Combino Classic", home="Erfurt", years={"from": "2011", "to": "2012"}, numbers=[*range(713, 725)],
                                    sources=["traminfo-erfurt", "wiki-combino"], note="dreiteilig, Nummern 713 bis 724, Stand Dezember 2026."),
     "combino-potsdam": dict(model="Potsdam_Combino_5Teilig", kind="Combino5", name="Siemens Combino", home="Potsdam", years={"from": "1998", "to": "1999"}, numbers=[*range(401, 409)],
-                            sources=["traminfo-potsdam"], note="Wagen 401 bis 408, Stand 13. Dezember 2026. Die Wagen 409 bis 416 sind verlängert und fehlen im Spiel."),
+                            sources=["traminfo-potsdam"], note="Wagen 401 bis 408, Stand 13. Dezember 2026. Die Wagen 409 bis 416 sind verlängert, siehe Combino XL.", drawing=COMBINO_DRAWING),
+    "combino-xl-potsdam": dict(model="Potsdam_Combino_XL", kind="Combino7", name="Siemens Combino XL", home="Potsdam", years={"from": "2000", "to": "2001"}, numbers=[*range(409, 417)],
+                               sources=["traminfo-potsdam"], note="Wagen 409 bis 416, gebaut 2000 bis 2001, 2017 bis 2018 um zwei Wagenteile verlängert, siebenteilig und achtachsig, Stand 13. Dezember 2026.",
+                               drawing=COMBINO_DRAWING),
     "variobahn-potsdam": dict(model="Potsdam_Stadler_Variobahn", kind="Variobahn", name="Stadler Variobahn", home="Potsdam", years={"from": "2011", "to": "2014"}, numbers=[*range(421, 439)],
                               sources=["traminfo-potsdam"], note="18 Wagen im Linienverkehr, Nummern 421 bis 438, Stand 13. Dezember 2026.",
                               tone=(3985, "video-variobahn-435", "Videoaufnahme der Variobahn 435 an einer Haltestelle in Potsdam", "2026-12-27",
@@ -154,10 +171,13 @@ CARS = {
     "atw-frankfurt-501": ("ATW_Frankfurt_501", "T6A2", "T6A2M Tw 501", "1988", "Frankfurt (Oder)", "501", "Schmier- und Schleifwagen mit Kanzel für die Fahrleitung",
                           ["rail_grinding", "rail_lubrication", "wire_inspection", "wire_deicing"], ["tram-ff"],
                           "Ex Berlin 5118, 2012 in Gera umgebaut, hinterer Stromabnehmer trägt Glycerin auf."),
+    "atw-potsdam-301": ("ATW_Potsdam_301", "KT4D", "KT4DMF Tw 301", "1987", "Potsdam", "301", "Fahrschule und Beobachtung der Fahrleitung",
+                        ["driver_training", "wire_inspection"], ["traminfo-potsdam", "tram2000-potsdam"],
+                        "1990 aus Tw 067 umgebaut, seit 2023 im Eisenbahnmuseum Weimar. Er steht deshalb in keinem Stadtpaket mit Stand 2026. Form und Lage der Kanzel sind angenommen."),
     "atw-potsdam-303": ("ATW_Potsdam_303", "SPF60", "Windhoff SPF60 Tw 303", "1997", "Potsdam", "303", "Schienenpflege- und Schleifwagen",
-                        ["rail_grinding"], ["traminfo-potsdam", "wiki-potsdam"], "Orange, vierachsig, Fahrerstand an beiden Enden."),
+                        ["rail_grinding", "snow_clearing"], ["traminfo-potsdam", "wiki-potsdam", "tram2000-potsdam"], "Orange, vierachsig, Fahrerstand an beiden Enden."),
     "atw-potsdam-400": ("ATW_Potsdam_400", "Combino", "Combino-Prototyp Tw 400", "1996", "Potsdam", "400", "Fahrschule und Beobachtung der Fahrleitung",
-                        ["driver_training", "wire_inspection"], ["traminfo-potsdam", "wiki-potsdam"], "Weiß-grün, seit März 2026 Arbeitswagen."),
+                        ["driver_training", "wire_inspection", "snow_clearing"], ["traminfo-potsdam", "wiki-potsdam", "tram2000-potsdam"], "Weiß-grün, seit März 2026 Arbeitswagen."),
     "atw-erfurt-1": ("ATW_Erfurt_1", "KT4D", "KT4D-C Tw 1", "1979", "Erfurt", "1", "Mess-, Fahrschul- und Schmierwagen",
                      ["rail_lubrication", "wire_deicing", "snow_clearing", "driver_training"], ["bahn-erfurt", "wiki-erfurt"],
                      "Rot-weiß, mit Schienenschmieranlage, Enteisungsbügel und Vorrichtung für einen Schneepflug, bis 2010 Arbeitswagen 430."),
@@ -170,11 +190,19 @@ CARS = {
 }
 
 
+# Anbaugeräte: Nummer, Quelle und Anmerkung. Sichtbar nur bei den genannten Aufgaben.
+ATTACHMENTS = {folder: [{"id": "schneepflug-312", "kind": "snowplow", "fleet_number": "312", "end": "front", "tasks": ["snow_clearing"]}] for folder in ("atw-potsdam-303", "atw-potsdam-400")}
+ATTACHMENT_NOTE = ("tram2000-potsdam", "Anbau-Schneepflug 312, 1992 bei der BVG gebaut, meist am Schleifwagen 303 oder am Combino-Prototyp 400. Die Seite trägt den Stand 2009 bis 2019, ob der Pflug noch da ist, "
+                   "ist nicht belegt. Form und Lage im Spiel sind angenommen.")
 # Störungen, die jede Bauart treffen können. Häufigkeit und Auswahl sind Spielregel.
 FAILURES = ["door-jam", "door-sensor", "sand-empty", "headlight-out", "indicator-out", "bell-out", "wiper-out", "battery-weak", "motor-out", "brake-weak",
             "flat-wheel", "pantograph-worn", "deadman-out", "converter-out"]
 # Wagen mit Lichtleisten an den Türen, nach Angabe eines Fahrgasts. Lage und Form sind angenommen.
 DOOR_LIGHTS = {"skoda-46t-frankfurt", "skoda-47t-cottbus", "tramlink-erfurt"}
+
+
+# Bedienelemente des Aufrüstens, siehe _desk(). Die Vorlage bringt sie mit, Arbeitswagen haben sie nicht.
+PREPARE = {"deadman", "battery", "cab-key", "door-front", "interior-light", "fault"}
 
 
 def _desk(cab, t, meta):
@@ -185,9 +213,8 @@ def _desk(cab, t, meta):
         "id": name, "function": function, "element": element, "node": f"Pult/{name}", "motion": motion, "positions": [], "returns_to": back,
         "mapping": [[0, 0], [1, 1]], "touch": touch, "keys": keys, "meta": meta}
     at = lambda widget, zone, order: {"widget": widget, "zone": zone, "order": order}
-    new = {"deadman", "battery", "cab-key", "door-front", "interior-light", "fault"}
-    controls = cab["controls"] = [c for c in cab["controls"] if c["function"] not in new]
-    cab["instruments"] = [i for i in cab["instruments"] if i["function"] not in new]
+    controls = cab["controls"] = [c for c in cab["controls"] if c["function"] not in PREPARE]
+    cab["instruments"] = [i for i in cab["instruments"] if i["function"] not in PREPARE]
     if t["deadman"] == "pedal":
         tread = {"kind": "rotate", "axis": "x", "min": 0, "max": -22}
         controls[0:1] = [row("fahrpedal", "drive", "pedal", tread, 0, at("slider_vertical", "right", 0), {"increase": "W"}),
@@ -258,6 +285,7 @@ def write(folder, exports):
     key = folder.removeprefix("atw-").replace("-", "")
     fleet, build, assumed, unknown = (f"mt-{key}-{x}" for x in ("wagenpark", "bauart", "angenommen", "unbekannt"))
     num = lambda value, meta: {"value": value, "meta": meta}
+    drawn = f"mt-{key}-zeichnung" if guest and "drawing" in guest else assumed
     fact = lambda field: assumed if field in t["offen"] else build
     letters = "abcdefgh"
     wagons = [p for n, p in parts.items() if re.fullmatch(r"Wagon_\d+", n)]
@@ -272,11 +300,11 @@ def write(folder, exports):
         own = f"Wagon_{i + 1:02d}"
         for target in [own] if own in carried else [f"Wagon_{i:02d}", f"Wagon_{i + 2:02d}"]:
             load[target] = load.get(target, 0) + (share if own in carried else share / 2)
-    bodies = [{"id": letters[i], "length_m": num(round(w["modul_laenge_m"], 4), assumed if len(wagons) > 2 else fact("length")),
+    bodies = [{"id": letters[i], "length_m": num(round(w["modul_laenge_m"], 4), drawn if len(wagons) > 2 else fact("length")),
                "mass_share": round(w["modul_laenge_m"] / length, 4)} for i, w in enumerate(wagons)]
     bodies[-1]["mass_share"] = round(1 - sum(b["mass_share"] for b in bodies[:-1]), 4)
     many = {w: sum(b["wagen"] == w for b in bogies) for w in carried}
-    axles = [{"id": f"d{i + 1}", "body_id": body_of[b["wagen"]], "offset_m": num(round(b["offset_m"], 4), assumed), "wheelbase_m": num(b["achsstand_m"], fact("length")),
+    axles = [{"id": f"d{i + 1}", "body_id": body_of[b["wagen"]], "offset_m": num(round(b["offset_m"], 4), drawn), "wheelbase_m": num(b["achsstand_m"], drawn if drawn != assumed else fact("length")),
               "wheel_diameter_mm": num(round(b["raddurchmesser_m"] * 1000), build if kind in ("T57", "T2D") else assumed), "powered": i in t["powered"] if "powered" in t else b["angetrieben"],
               "load_share": round(load[b["wagen"]] / many[b["wagen"]], 4)} for i, b in enumerate(bogies)]
     axles[-1]["load_share"] = round(1 - sum(b["load_share"] for b in axles[:-1]), 4)
@@ -292,7 +320,7 @@ def write(folder, exports):
     half = length / 2
     for i, ((wagon, side, _), found) in enumerate(sorted(leaves.items(), key=lambda x: (x[0][1] != "rechts", min(p["offset_m"] for p in x[1])))):
         doors.append({"id": f"t{i + 1}", "body_id": body_of[wagon], "side": "right" if side == "rechts" else "left",
-                      "offset_m": num(round(half - found[0]["tuermitte_godot"][2], 3), assumed),
+                      "offset_m": num(round(half - found[0]["tuermitte_godot"][2], 3), drawn),
                       "width_m": num(round(sum(p["blattbreite_m"] for p in found) + (0.012 if len(found) == 1 else 0.0), 3), assumed)})
         door_nodes[f"t{i + 1}"] = [f"{node(wagon)}/TuerT{i + 1}{'AB'[k]}" for k in range(len(found))]
     bars = [p for n, p in parts.items() if n.startswith("Pantograph_Base")]
@@ -311,7 +339,7 @@ def write(folder, exports):
         visual["part_nodes"].pop("doors")
     drag = t["mass"] / 55900
     vehicle = {
-        "format": "tramverse.vehicle", "format_version": "1.7.0", "id": f"vh-{folder}", "type_name": f"{name} (Platzhalter)", "manufacturer": t["maker"],
+        "format": "tramverse.vehicle", "format_version": "1.9.0" if folder in ATTACHMENTS else "1.7.0", "id": f"vh-{folder}", "type_name": f"{name} (Platzhalter)", "manufacturer": t["maker"],
         "build_years": guest["years"] if guest else {"from": year, "to": year} if year else None,
         "reconstruction": {"level": 5, "license_id": "lic-projekt", "rights_holder": None, "permission_reference": None, "meta": assumed},
         "gauge_mm": num(car["spurweite_mm"], fleet), "length_m": num(length, fact("length")), "width_m": num(car["breite_m"], fact("width")),
@@ -319,20 +347,27 @@ def write(folder, exports):
         "rotating_mass_factor": num(1.1, assumed), "capacity": {"seated": num(t["seated"], fact("seated")), "standing": num(t["standing"], fact("standing"))} if guest else {"seated": num(0, assumed), "standing": num(0, assumed)}, "max_speed_kmh": num(t["speed"], fact("speed")),
         **({"operation": {"deadman": t["deadman"], "doors": "request", "failures": FAILURES, "fleet_numbers": {"value": guest["numbers"], "meta": fleet},
                          **({"converter_tone_hz": num(guest["tone"][0], f"mt-{key}-umrichter")} if "tone" in guest else {}), "meta": assumed}} if guest else
-           {"work": {"fleet_number": number, "home": home, "designation": use, "tasks": tasks, "meta": fleet}}),
+           {"work": {"fleet_number": number, "home": home, "designation": use, "tasks": tasks, "meta": fleet,
+                      **({"attachments": [{**a, "meta": f"mt-{key}-anbau"} for a in ATTACHMENTS[folder]]} if folder in ATTACHMENTS else {})}}),
         "bodies": bodies, "bogies": axles, "joints": joints,
         "traction": {"control": t["control"], "power_continuous_kw": num(t["power"], fact("power")),
                      "effort": {"points": _effort(t["mass"], t["power"], t["speed"]), "meta": assumed}, "auxiliary_kw": num(t.get("auxiliary", 10), assumed)},
         "brakes": _brakes(t["mass"], t["speed"], assumed, t["mass"] + 75 * (t["seated"] + t["standing"]) if guest else 0),
         "brake_control": {"service_deceleration_mps2": num(t.get("service", 1.2), assumed), "emergency_wheel_deceleration_mps2": num(1.9, assumed), "jerk_mps3": num(t.get("jerk", 1.2), assumed), "door_release_max_kmh": num(3, assumed)},
         "resistance": {"a_n": num(round(3300 * drag), assumed), "b_n_per_kmh": num(round(22 * drag, 1), assumed), "c_n_per_kmh2": num(0.35, assumed), "curve_n_m_per_kg": num(3.5, assumed)},
-        "pantographs": [{"id": "sa" if len(bars) == 1 else f"sa{i + 1}", "offset_m": num(round(p["offset_m"], 3), assumed), "working_height_min_m": num(4.0, assumed), "working_height_max_m": num(6.2, assumed)} for i, p in enumerate(bars)],
+        "pantographs": [{"id": "sa" if len(bars) == 1 else f"sa{i + 1}", "offset_m": num(round(p["offset_m"], 3), drawn), "working_height_min_m": num(4.0, assumed), "working_height_max_m": num(6.2, assumed)} for i, p in enumerate(bars)],
         "doors": doors, "cabs": [{"cab_id": f"cb-{folder}-a", "position": "front"}], "visual": visual, "meta": fleet}
     cab = json.loads(CAB.read_text(encoding="utf-8").replace("mt-48t-angenommen", assumed).replace("skoda-48t", folder))
+    if kind not in ("46T", "47T"):      # das Pult der ForCity-Plus-Wagen gehört nur dorthin
+        cab.pop("desk", None)
     if guest:
         _desk(cab, t, assumed)
+    else:
+        cab["format_version"] = "1.1.0"
+        cab["controls"] = [c for c in cab["controls"] if c["function"] not in PREPARE]
+        cab["instruments"] = [i for i in cab["instruments"] if i["function"] not in PREPARE]
     used = [*sources, t["source"], *t.get("more", ())]
-    entry = lambda i, src, evidence, quality, text: {"id": i, "source_ids": [f"src-{s}" for s in src], "evidence": evidence, "captured_on": DAY, "valid_from": None,
+    entry = lambda i, src, evidence, quality, text: {"id": i, "source_ids": [f"src-{s}" for s in src], "evidence": evidence, "captured_on": max([DAY, *(LATER.get(s, DAY) for s in src)]), "valid_from": None,
                                                      "valid_to": None, "quality": quality, "workflow": "raw", "note": text}
     licence = lambda i, text: {"id": i, "spdx": None, "name": text, "url": None, "attribution": "", "share_alike": False, "redistribution": "allowed", "commercial_use": "allowed"}
     provenance = {
@@ -340,12 +375,16 @@ def write(folder, exports):
         "licenses": [licence("lic-projekt", "Eigene Projektdaten"),
                      licence("lic-fakten", "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen")],
         "sources": [{"id": f"src-{s}", "kind": "web", "title": SOURCES[s][0], "publisher": SOURCES[s][1], "reference": SOURCES[s][2], "license_id": "lic-fakten",
-                     "source_date": None, "retrieved_on": DAY, "crs": None} for s in dict.fromkeys(used)],
+                     "source_date": None, "retrieved_on": LATER.get(s, DAY), "crs": None} for s in dict.fromkeys(used)],
         "metas": [entry(fleet, sources, "single_source", 3, f"{name}, {home}: {note}" if guest else f"{name}, " + (f"Baujahr {year}, " if year else "") + f"{home}: {use}. {note}"),
                   entry(build, [t["source"], *t.get("more", ())], "single_source", 4, t["note"]),
                   entry(assumed, [], "assumed", 5, "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, "
                         "Kennlinien und Zuladung." + (f" Dazu {t['guess']}" if guest else " Fahrgäste befördert der Wagen im Spiel nicht.")),
                   entry(unknown, [], "unknown", 5, "Wert nicht gefunden.")]}
+    if drawn != assumed:
+        provenance["metas"].append(entry(drawn, [guest["drawing"][0]], "derived", 4, guest["drawing"][1]))
+    if folder in ATTACHMENTS:
+        provenance["metas"].append(entry(f"mt-{key}-anbau", [ATTACHMENT_NOTE[0]], "single_source", 4, ATTACHMENT_NOTE[1]))
     if guest and "tone" in guest:
         _, source, title, day, text = guest["tone"]
         provenance["sources"].append({"id": f"src-{source}", "kind": "photo", "title": title, "publisher": "Tramverse", "reference": "Aufnahme vor Ort, nicht im Repository",

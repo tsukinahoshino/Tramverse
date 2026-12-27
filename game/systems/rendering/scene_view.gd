@@ -501,6 +501,11 @@ func set_work(task: StringName) -> void:
 	_work.task = task
 
 
+func show_attachment(kind: StringName, drop: float) -> void:
+	_work.attachment = kind
+	_work.drop = drop
+
+
 func show_hall(place: StringName) -> void:
 	_hall_place = place
 

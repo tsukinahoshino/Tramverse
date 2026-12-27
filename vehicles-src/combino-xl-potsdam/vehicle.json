@@ -1,0 +1,748 @@
+{
+ "format": "tramverse.vehicle",
+ "format_version": "1.7.0",
+ "id": "vh-combino-xl-potsdam",
+ "type_name": "Siemens Combino XL (Platzhalter)",
+ "manufacturer": "Siemens",
+ "build_years": {
+  "from": "2000",
+  "to": "2001"
+ },
+ "reconstruction": {
+  "level": 5,
+  "license_id": "lic-projekt",
+  "rights_holder": null,
+  "permission_reference": null,
+  "meta": "mt-combinoxlpotsdam-angenommen"
+ },
+ "gauge_mm": {
+  "value": 1435,
+  "meta": "mt-combinoxlpotsdam-wagenpark"
+ },
+ "length_m": {
+  "value": 41.63,
+  "meta": "mt-combinoxlpotsdam-bauart"
+ },
+ "width_m": {
+  "value": 2.3,
+  "meta": "mt-combinoxlpotsdam-bauart"
+ },
+ "height_m": {
+  "value": 3.51,
+  "meta": "mt-combinoxlpotsdam-bauart"
+ },
+ "mass_empty_kg": {
+  "value": 45000,
+  "meta": "mt-combinoxlpotsdam-bauart"
+ },
+ "mass_max_kg": {
+  "value": 63450,
+  "meta": "mt-combinoxlpotsdam-angenommen"
+ },
+ "rotating_mass_factor": {
+  "value": 1.1,
+  "meta": "mt-combinoxlpotsdam-angenommen"
+ },
+ "capacity": {
+  "seated": {
+   "value": 77,
+   "meta": "mt-combinoxlpotsdam-bauart"
+  },
+  "standing": {
+   "value": 169,
+   "meta": "mt-combinoxlpotsdam-bauart"
+  }
+ },
+ "max_speed_kmh": {
+  "value": 70,
+  "meta": "mt-combinoxlpotsdam-bauart"
+ },
+ "operation": {
+  "deadman": "lever",
+  "doors": "request",
+  "failures": [
+   "door-jam",
+   "door-sensor",
+   "sand-empty",
+   "headlight-out",
+   "indicator-out",
+   "bell-out",
+   "wiper-out",
+   "battery-weak",
+   "motor-out",
+   "brake-weak",
+   "flat-wheel",
+   "pantograph-worn",
+   "deadman-out",
+   "converter-out"
+  ],
+  "fleet_numbers": {
+   "value": [
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416
+   ],
+   "meta": "mt-combinoxlpotsdam-wagenpark"
+  },
+  "meta": "mt-combinoxlpotsdam-angenommen"
+ },
+ "bodies": [
+  {
+   "id": "a",
+   "length_m": {
+    "value": 5.9,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "mass_share": 0.1417
+  },
+  {
+   "id": "b",
+   "length_m": {
+    "value": 7.3,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "mass_share": 0.1754
+  },
+  {
+   "id": "c",
+   "length_m": {
+    "value": 4.12,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "mass_share": 0.099
+  },
+  {
+   "id": "d",
+   "length_m": {
+    "value": 6.89,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "mass_share": 0.1655
+  },
+  {
+   "id": "e",
+   "length_m": {
+    "value": 4.22,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "mass_share": 0.1014
+  },
+  {
+   "id": "f",
+   "length_m": {
+    "value": 7.3,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "mass_share": 0.1754
+  },
+  {
+   "id": "g",
+   "length_m": {
+    "value": 5.9,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "mass_share": 0.1416
+  }
+ ],
+ "bogies": [
+  {
+   "id": "d1",
+   "body_id": "a",
+   "offset_m": {
+    "value": 3.82,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "wheel_diameter_mm": {
+    "value": 600,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "powered": true,
+   "load_share": 0.2294
+  },
+  {
+   "id": "d2",
+   "body_id": "c",
+   "offset_m": {
+    "value": 15.26,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "wheel_diameter_mm": {
+    "value": 600,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "powered": false,
+   "load_share": 0.2694
+  },
+  {
+   "id": "d3",
+   "body_id": "e",
+   "offset_m": {
+    "value": 26.32,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "wheel_diameter_mm": {
+    "value": 600,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "powered": false,
+   "load_share": 0.2718
+  },
+  {
+   "id": "d4",
+   "body_id": "g",
+   "offset_m": {
+    "value": 37.81,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "wheel_diameter_mm": {
+    "value": 600,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "powered": true,
+   "load_share": 0.2294
+  }
+ ],
+ "joints": [
+  {
+   "id": "g1",
+   "front_body_id": "a",
+   "rear_body_id": "b",
+   "kind": "suspended",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoxlpotsdam-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoxlpotsdam-unbekannt"
+   }
+  },
+  {
+   "id": "g2",
+   "front_body_id": "b",
+   "rear_body_id": "c",
+   "kind": "suspended",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoxlpotsdam-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoxlpotsdam-unbekannt"
+   }
+  },
+  {
+   "id": "g3",
+   "front_body_id": "c",
+   "rear_body_id": "d",
+   "kind": "suspended",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoxlpotsdam-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoxlpotsdam-unbekannt"
+   }
+  },
+  {
+   "id": "g4",
+   "front_body_id": "d",
+   "rear_body_id": "e",
+   "kind": "suspended",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoxlpotsdam-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoxlpotsdam-unbekannt"
+   }
+  },
+  {
+   "id": "g5",
+   "front_body_id": "e",
+   "rear_body_id": "f",
+   "kind": "suspended",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoxlpotsdam-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoxlpotsdam-unbekannt"
+   }
+  },
+  {
+   "id": "g6",
+   "front_body_id": "f",
+   "rear_body_id": "g",
+   "kind": "suspended",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoxlpotsdam-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoxlpotsdam-unbekannt"
+   }
+  }
+ ],
+ "traction": {
+  "control": "inverter",
+  "power_continuous_kw": {
+   "value": 480,
+   "meta": "mt-combinoxlpotsdam-bauart"
+  },
+  "effort": {
+   "points": [
+    [
+     0,
+     56.9
+    ],
+    [
+     30,
+     56.9
+    ],
+    [
+     40,
+     42.7
+    ],
+    [
+     50,
+     34.1
+    ],
+    [
+     60,
+     28.4
+    ],
+    [
+     70,
+     24.4
+    ]
+   ],
+   "meta": "mt-combinoxlpotsdam-angenommen"
+  },
+  "auxiliary_kw": {
+   "value": 45,
+   "meta": "mt-combinoxlpotsdam-angenommen"
+  }
+ },
+ "brakes": [
+  {
+   "id": "eb",
+   "kind": "electrodynamic",
+   "effort": {
+    "points": [
+     [
+      0,
+      0.0
+     ],
+     [
+      2,
+      0.0
+     ],
+     [
+      7,
+      68.3
+     ],
+     [
+      40,
+      68.3
+     ],
+     [
+      50,
+      54.6
+     ],
+     [
+      60,
+      45.5
+     ],
+     [
+      70,
+      39.0
+     ]
+    ],
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "response_s": {
+    "value": 0.35,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "used_in": [
+    "service",
+    "emergency"
+   ]
+  },
+  {
+   "id": "sb",
+   "kind": "friction",
+   "effort": {
+    "points": [
+     [
+      0,
+      76.8
+     ],
+     [
+      70,
+      76.8
+     ]
+    ],
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "response_s": {
+    "value": 0.5,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "used_in": [
+    "service",
+    "emergency"
+   ]
+  },
+  {
+   "id": "mg",
+   "kind": "magnetic_track",
+   "effort": {
+    "points": [
+     [
+      0,
+      110.9
+     ],
+     [
+      10,
+      95.6
+     ],
+     [
+      20,
+      85.3
+     ],
+     [
+      40,
+      73.4
+     ],
+     [
+      60,
+      65.7
+     ],
+     [
+      70,
+      63.2
+     ]
+    ],
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "response_s": {
+    "value": 0.2,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "used_in": [
+    "emergency"
+   ]
+  },
+  {
+   "id": "fs",
+   "kind": "spring_applied",
+   "effort": {
+    "points": [
+     [
+      0,
+      58.0
+     ],
+     [
+      70,
+      58.0
+     ]
+    ],
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "response_s": {
+    "value": 1.0,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "used_in": [
+    "parking"
+   ]
+  }
+ ],
+ "brake_control": {
+  "service_deceleration_mps2": {
+   "value": 1.25,
+   "meta": "mt-combinoxlpotsdam-angenommen"
+  },
+  "emergency_wheel_deceleration_mps2": {
+   "value": 1.9,
+   "meta": "mt-combinoxlpotsdam-angenommen"
+  },
+  "jerk_mps3": {
+   "value": 1.2,
+   "meta": "mt-combinoxlpotsdam-angenommen"
+  },
+  "door_release_max_kmh": {
+   "value": 3,
+   "meta": "mt-combinoxlpotsdam-angenommen"
+  }
+ },
+ "resistance": {
+  "a_n": {
+   "value": 2657,
+   "meta": "mt-combinoxlpotsdam-angenommen"
+  },
+  "b_n_per_kmh": {
+   "value": 17.7,
+   "meta": "mt-combinoxlpotsdam-angenommen"
+  },
+  "c_n_per_kmh2": {
+   "value": 0.35,
+   "meta": "mt-combinoxlpotsdam-angenommen"
+  },
+  "curve_n_m_per_kg": {
+   "value": 3.5,
+   "meta": "mt-combinoxlpotsdam-angenommen"
+  }
+ },
+ "pantographs": [
+  {
+   "id": "sa",
+   "offset_m": {
+    "value": 15.1,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "working_height_min_m": {
+    "value": 4.0,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   },
+   "working_height_max_m": {
+    "value": 6.2,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "id": "t1",
+   "body_id": "a",
+   "side": "right",
+   "offset_m": {
+    "value": 1.62,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "width_m": {
+    "value": 0.8,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   }
+  },
+  {
+   "id": "t2",
+   "body_id": "b",
+   "side": "right",
+   "offset_m": {
+    "value": 7.93,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "width_m": {
+    "value": 1.276,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   }
+  },
+  {
+   "id": "t3",
+   "body_id": "b",
+   "side": "right",
+   "offset_m": {
+    "value": 11.17,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "width_m": {
+    "value": 1.276,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   }
+  },
+  {
+   "id": "t4",
+   "body_id": "d",
+   "side": "right",
+   "offset_m": {
+    "value": 18.92,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "width_m": {
+    "value": 1.276,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   }
+  },
+  {
+   "id": "t5",
+   "body_id": "d",
+   "side": "right",
+   "offset_m": {
+    "value": 22.61,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "width_m": {
+    "value": 1.276,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   }
+  },
+  {
+   "id": "t6",
+   "body_id": "f",
+   "side": "right",
+   "offset_m": {
+    "value": 30.46,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "width_m": {
+    "value": 1.276,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   }
+  },
+  {
+   "id": "t7",
+   "body_id": "f",
+   "side": "right",
+   "offset_m": {
+    "value": 33.7,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "width_m": {
+    "value": 1.276,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   }
+  },
+  {
+   "id": "t8",
+   "body_id": "g",
+   "side": "right",
+   "offset_m": {
+    "value": 40.01,
+    "meta": "mt-combinoxlpotsdam-zeichnung"
+   },
+   "width_m": {
+    "value": 0.8,
+    "meta": "mt-combinoxlpotsdam-angenommen"
+   }
+  }
+ ],
+ "cabs": [
+  {
+   "cab_id": "cb-combino-xl-potsdam-a",
+   "position": "front"
+  }
+ ],
+ "visual": {
+  "scene": "vehicles/vh-combino-xl-potsdam/model.scn",
+  "body_nodes": {
+   "a": "WagenA",
+   "b": "WagenB",
+   "c": "WagenC",
+   "d": "WagenD",
+   "e": "WagenE",
+   "f": "WagenF",
+   "g": "WagenG"
+  },
+  "bogie_nodes": {
+   "d1": "DrehgestellD1",
+   "d2": "DrehgestellD2",
+   "d3": "DrehgestellD3",
+   "d4": "DrehgestellD4"
+  },
+  "part_nodes": {
+   "doors": {
+    "t1": [
+     "WagenA/TuerT1A"
+    ],
+    "t2": [
+     "WagenB/TuerT2A",
+     "WagenB/TuerT2B"
+    ],
+    "t3": [
+     "WagenB/TuerT3A",
+     "WagenB/TuerT3B"
+    ],
+    "t4": [
+     "WagenD/TuerT4A",
+     "WagenD/TuerT4B"
+    ],
+    "t5": [
+     "WagenD/TuerT5A",
+     "WagenD/TuerT5B"
+    ],
+    "t6": [
+     "WagenF/TuerT6A",
+     "WagenF/TuerT6B"
+    ],
+    "t7": [
+     "WagenF/TuerT7A",
+     "WagenF/TuerT7B"
+    ],
+    "t8": [
+     "WagenG/TuerT8A"
+    ]
+   },
+   "wheelsets": {
+    "d1": [
+     "DrehgestellD1/Achse1",
+     "DrehgestellD1/Achse2"
+    ],
+    "d2": [
+     "DrehgestellD2/Achse1",
+     "DrehgestellD2/Achse2"
+    ],
+    "d3": [
+     "DrehgestellD3/Achse1",
+     "DrehgestellD3/Achse2"
+    ],
+    "d4": [
+     "DrehgestellD4/Achse1",
+     "DrehgestellD4/Achse2"
+    ]
+   },
+   "pantographs": [
+    [
+     "WagenC/Unterarm",
+     "WagenC/Oberarm",
+     "WagenC/Wippe"
+    ]
+   ],
+   "headlights": [
+    "WagenA/Scheinwerfer"
+   ],
+   "taillights": [
+    "WagenG/Schlusslicht"
+   ],
+   "brakelights": [
+    "WagenG/Bremslicht"
+   ],
+   "indicators_left": [
+    "WagenA/BlinkerLinks",
+    "WagenG/BlinkerLinks"
+   ],
+   "indicators_right": [
+    "WagenA/BlinkerRechts",
+    "WagenG/BlinkerRechts"
+   ]
+  }
+ },
+ "meta": "mt-combinoxlpotsdam-wagenpark"
+}

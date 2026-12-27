@@ -44,6 +44,10 @@ func set_work(_task: StringName) -> void:
 	pass
 
 
+func show_attachment(_kind: StringName, _drop: float) -> void:
+	pass
+
+
 func show_hall(_place: StringName) -> void:
 	pass
 

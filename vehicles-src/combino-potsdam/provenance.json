@@ -37,6 +37,17 @@
    "crs": null
   },
   {
+   "id": "src-siemens-combino",
+   "kind": "web",
+   "title": "Combino Potsdam, Verlängerung, Broschüre MOUT-B10032-00-00AT",
+   "publisher": "Siemens AG",
+   "reference": "https://assets.new.siemens.com/siemens/assets/api/uuid:a4fbdcdfeb2f996950fde697aba74c98ce679b89/combino-potsdam-brochure-de.pdf",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-27",
+   "crs": null
+  },
+  {
    "id": "src-wiki-combino",
    "kind": "web",
    "title": "Siemens Combino",
@@ -45,6 +56,17 @@
    "license_id": "lic-fakten",
    "source_date": null,
    "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-potsdam-combino",
+   "kind": "web",
+   "title": "Die Verlängerung der Combino",
+   "publisher": "strassenbahn-potsdam.de",
+   "reference": "https://strassenbahn-potsdam.de/beschreibungen/combino/combino-verlaengerung.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-27",
    "crs": null
   }
  ],
@@ -60,20 +82,22 @@
    "valid_to": null,
    "quality": 3,
    "workflow": "raw",
-   "note": "Siemens Combino, Potsdam: Wagen 401 bis 408, Stand 13. Dezember 2026. Die Wagen 409 bis 416 sind verlängert und fehlen im Spiel."
+   "note": "Siemens Combino, Potsdam: Wagen 401 bis 408, Stand 13. Dezember 2026. Die Wagen 409 bis 416 sind verlängert, siehe Combino XL."
   },
   {
    "id": "mt-combinopotsdam-bauart",
    "source_ids": [
-    "src-wiki-combino"
+    "src-siemens-combino",
+    "src-wiki-combino",
+    "src-potsdam-combino"
    ],
    "evidence": "single_source",
-   "captured_on": "2026-12-26",
+   "captured_on": "2026-12-27",
    "valid_from": null,
    "valid_to": null,
    "quality": 4,
    "workflow": "raw",
-   "note": "Potsdamer Combino in der kurzen Ausführung: fünf Wagenteile, 30,5 m, gebaut 1998 bis 1999, acht Wagen nicht verlängert."
+   "note": "Siemens-Broschüre zum fünfteiligen Wagen: Achsfolge Bo' 2' Bo', 30.520 mm lang, 2.300 mm breit, 4 x 120 kW, 176 Plätze, davon 68 Sitze, leer rund 35 t. Höhe 3.510 mm und 70 km/h nach den Seiten zur Potsdamer Straßenbahn. Eine von ihnen nennt 4 x 100 kW und 31 t, hier gilt der Hersteller."
   },
   {
    "id": "mt-combinopotsdam-angenommen",
@@ -84,7 +108,7 @@
    "valid_to": null,
    "quality": 5,
    "workflow": "raw",
-   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Dazu Leermasse, Leistung, Höchstgeschwindigkeit, Plätze, Höhe und die genaue Länge von 30,52 m."
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Dazu die Bauart der Antriebssteuerung."
   },
   {
    "id": "mt-combinopotsdam-unbekannt",
@@ -96,6 +120,19 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Wert nicht gefunden."
+  },
+  {
+   "id": "mt-combinopotsdam-zeichnung",
+   "source_ids": [
+    "src-siemens-combino"
+   ],
+   "evidence": "derived",
+   "captured_on": "2026-12-27",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Aus der Seitenansicht in der Broschüre gemessen, Maßstab über die Gesamtlänge von 41,63 m, Genauigkeit etwa 5 cm: Länge der Wagenteile, Lage der Fahrwerke, Türen und des Stromabnehmers. Die Lagen sind symmetrisch gerundet."
   }
  ]
 }

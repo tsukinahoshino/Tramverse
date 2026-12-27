@@ -264,12 +264,14 @@ func _doors(wagon: String, body: Dictionary, origin: Vector3) -> void:
 			var lamps: Array = _profile.visual.get("part_nodes", {}).get("door_lights", {}).get(door.id, []).filter(func(item: String) -> bool: return item.begins_with(path + "/"))
 			if lamps:
 				# Schließkante: beim vorderen von zwei Blättern hinten, sonst vorn. Die schwarze Fassung gehört zum Türblatt.
+				# Mit durchgehender Leiste sitzt sie an einer Einzeltür hinten und der Taster vorn, so zeigt es die Aufnahme des Tw 442.
 				var shape := part.mesh
-				var rows := _edge(shape, side, leaves.size() > 1 and i == 0)
 				var whole: bool = _profile.visual.get("door_light_form", "split") == "single"
+				var at_rear := i == 0 if leaves.size() > 1 else whole
+				var rows := _edge(shape, side, at_rear)
 				_ribbon(kit, "farbe", rows, side, 0.004, STRIP_FRAME_M, STRIP_FRAME)
 				var light := Builder.new()
-				var spot := _push_spot(shape, side, (leaves.size() > 1 and i == 0) != whole)
+				var spot := _push_spot(shape, side, at_rear != whole)
 				if spot != Vector3.INF:
 					_disc(kit, "farbe", spot, side, 0.004, 0.0, 0.066, STRIP_FRAME)
 					_disc(kit, "farbe", spot, side, 0.010, 0.036, 0.052, Color("8d9091") if not whole else Color("e0b400"))

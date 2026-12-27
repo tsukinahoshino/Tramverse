@@ -18,7 +18,7 @@ from tramverse.geoimport import run as importer  # noqa: E402
 
 LIBRARY = ROOT / "vehicles-src"
 CITIES = {"brandenburg-havel-current": ["skoda-48t", "mgt6d-brandenburg", "ktnf6-brandenburg"],
-          "potsdam-current": ["tramlink-potsdam", "combino-potsdam", "variobahn-potsdam", "kt4dm-potsdam"],
+          "potsdam-current": ["tramlink-potsdam", "combino-potsdam", "combino-xl-potsdam", "variobahn-potsdam", "kt4dm-potsdam"],
           "frankfurt-oder-current": ["skoda-46t-frankfurt"], "cottbus-current": ["skoda-47t-cottbus", "ktnf6-cottbus"],
           "erfurt-current": ["tramlink-erfurt", "combino-advanced-erfurt", "combino-classic-erfurt"]}
 VEHICLES = {name: f"vh-{name}" for names in CITIES.values() for name in names}
@@ -92,3 +92,16 @@ def test_model_becomes_the_scene_of_the_profile(tmp_path, name):
 def test_wrong_model_stops_the_build(tmp_path, change, message):
     with pytest.raises(package.BuildError, match=message):
         build(tmp_path, change)
+
+
+def test_fleet_list_follows_the_profiles():
+    import fleet_database
+    text = fleet_database.OUT.read_text(encoding="utf-8")
+    fresh = fleet_database.fleet()
+    assert json.loads(text) == json.loads(json.dumps(fresh)), "python tools/fleet_database.py laufen lassen"
+    scenes = {file.stem for file in (ROOT / "game" / "fleet" / "potsdam").glob("*.tscn")}
+    assert scenes == {vehicle["id"] for vehicle in fresh["vehicles"]}
+    for vehicle in fresh["vehicles"]:
+        assert set(vehicle["sources"]) <= set(fresh["sources"]), vehicle["id"]
+        assert vehicle["category"] in ("passenger", "service", "special", "historical")
+    assert {row["source"] for row in fresh["differences"]} <= set(fresh["sources"])

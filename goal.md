@@ -29,7 +29,7 @@ JSON bleibt ein nachvollziehbares **Quell- und Austauschformat** für Geodaten, 
 
 - **Tatra Potsdam (KT4DM):** Aufnahmen fehlen noch: Anfahren, Bremsen, Türen mit Warnton, Klingel. Danach Töne und Türen des Wagens daran anpassen.
 - **Klang im Fahrgastraum für alle Straßenbahnen:** je Bauart eigene Töne innen (Fahren, Bremsen, Türen, Ansagegong) statt der heutigen gemeinsamen Platzhalter. Aufnahmen aus dem Wagen fehlen noch für alle Bauarten außer kurzen Stücken aus dem 48T.
-- **Schon ausgewertet:** 48T (Türleiste, Warnton, Gong), Tramlink 442 (Türleiste, Taster), Variobahn 435 (Umrichterton). Der verlängerte Combino 412 war für eine Auswertung zu weit weg, seine Bauform fehlt im Spiel.
+- **Schon ausgewertet:** 48T (Türleiste, Warnton, Gong), Tramlink 442 (Türleiste, Taster), Variobahn 435 (Umrichterton). Der verlängerte Combino 412 war für eine Auswertung zu weit weg, seine Bauform ist seit rc5.2 im Spiel.
 - Regeln: Aufnahmen kommen nicht ins Repository. Gemessenes wird als Quelle im Nachweis eingetragen, alles andere bleibt als Annahme gekennzeichnet.
 
 ## 4. Abnahme

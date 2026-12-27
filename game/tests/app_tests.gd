@@ -279,6 +279,8 @@ func _works() -> void:
 		_app._cab.command_changed.emit(_go(1.0))
 		_check(await _wait(func() -> bool: return _state().travelled_m > from + 3.0, 15.0), "%s fährt an" % car.name)
 		_check(not _state().derailed, "%s bleibt im Gleis" % car.name)
+	await _equipment(cars)
+	_check(await _start(_app.menu.work_session(cars[-1], cars[-1].tasks[0], _want[0])), "Der letzte Wagen lässt sich noch einmal übernehmen")
 	var order: TvWorkOrder = _app._order
 	_check(not order.working(_state()) and order.covered_m() == 0.0, "Ohne eingeschaltetes Gerät zählt nichts")
 	_app.toggle_tool()
@@ -291,6 +293,35 @@ func _works() -> void:
 	_check(await _wait(func() -> bool: return paused and _texts(_app.menu).contains("Auftrag erledigt"), 15.0), "Nach dem Anhalten kommt der Bericht")
 	_app._to_start()
 	await process_frame
+
+
+## Anbau-Schneepflug und Fahrlehrerpult, wo ein Wagen der Stadt sie hat.
+func _equipment(cars: Array) -> void:
+	for car: Dictionary in cars:
+		var profile: Dictionary = _app._city.vehicle(StringName(car.id))
+		if profile.is_empty():
+			continue        # ein Gast aus einem anderen Paket
+		if profile.work.has("attachments"):
+			_check(await _start(_app.menu.work_session(car, &"snow_clearing", _want[0])), "%s fährt mit Schneepflug vor" % car.name)
+			await create_timer(0.2).timeout
+			var plow: Node3D = _app._world.find_child("Anbauschneepflug", true, false)
+			var lifted := plow.position.y if plow else 0.0
+			_check(lifted > 0.1, "Der Pflug hängt gehoben am Wagen")
+			_app.toggle_tool()
+			_check(await _wait(func() -> bool: return plow.position.y < 0.01, 6.0), "und senkt sich")
+		if car.tasks.has(&"driver_training"):
+			_check(await _start(_app.menu.work_session(car, &"driver_training", _want[0])), "%s beginnt die Fahrschule" % car.name)
+			_app.toggle_tool()
+			var tool: ServiceEquipmentController = _app._equipment
+			_app._cab.command_changed.emit(_go(1.0))
+			await _wait(func() -> bool: return absf(_state().speed_mps) > 3.0, 20.0)
+			_check(tool.trigger_fault(&"converter-out") and await _wait(func() -> bool: return _state().faults.size() == 1, 1.0), "Die Übungsstörung kommt im Wagen an")
+			_app._cab.command_changed.emit(_go(-1.0))
+			_check(await _wait(func() -> bool: return tool.passed == 1 and _state().faults.is_empty(), 25.0), "Anhalten besteht die Übung")
+			_app._cab.command_changed.emit(_go(1.0))
+			await _wait(func() -> bool: return absf(_state().speed_mps) > 3.0, 20.0)
+			_check(tool.trigger_brake() and await _wait(func() -> bool: return _state().emergency_brake, 1.0), "Das Pult zieht die Gefahrbremse gegen den Hebel")
+			_check(await _wait(func() -> bool: return not tool.brake_pulled and absf(_state().speed_mps) < 0.5, 20.0), "Sie hält bis zum Stand und löst dann")
 
 
 func _go(lever: float) -> TvDriveCommand:

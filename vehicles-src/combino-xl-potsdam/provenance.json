@@ -1,0 +1,126 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "fahrzeugvorlage",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-traminfo-potsdam",
+   "kind": "web",
+   "title": "Wagenpark Potsdam",
+   "publisher": "tram-info.de",
+   "reference": "https://www.tram-info.de/wagenp/potsdam.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-siemens-combino",
+   "kind": "web",
+   "title": "Combino Potsdam, Verlängerung, Broschüre MOUT-B10032-00-00AT",
+   "publisher": "Siemens AG",
+   "reference": "https://assets.new.siemens.com/siemens/assets/api/uuid:a4fbdcdfeb2f996950fde697aba74c98ce679b89/combino-potsdam-brochure-de.pdf",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-27",
+   "crs": null
+  },
+  {
+   "id": "src-potsdam-combino",
+   "kind": "web",
+   "title": "Die Verlängerung der Combino",
+   "publisher": "strassenbahn-potsdam.de",
+   "reference": "https://strassenbahn-potsdam.de/beschreibungen/combino/combino-verlaengerung.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-27",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-combinoxlpotsdam-wagenpark",
+   "source_ids": [
+    "src-traminfo-potsdam"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Siemens Combino XL, Potsdam: Wagen 409 bis 416, gebaut 2000 bis 2001, 2017 bis 2018 um zwei Wagenteile verlängert, siebenteilig und achtachsig, Stand 13. Dezember 2026."
+  },
+  {
+   "id": "mt-combinoxlpotsdam-bauart",
+   "source_ids": [
+    "src-siemens-combino",
+    "src-potsdam-combino"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-27",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Siemens-Broschüre zum siebenteiligen Wagen: Achsfolge Bo' 2' 2' Bo', 41.630 mm lang, 2.300 mm breit, 4 x 120 kW, 246 Plätze, davon 77 Sitze, leer rund 45 t. Die beiden neuen Teile stammen vom Avenio M. Höhe 3.510 mm und 70 km/h nach einer Seite zur Potsdamer Straßenbahn, die neuen Teile sind höher."
+  },
+  {
+   "id": "mt-combinoxlpotsdam-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Dazu die Bauart der Antriebssteuerung und die genaue Höhe der beiden neuen Teile."
+  },
+  {
+   "id": "mt-combinoxlpotsdam-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  },
+  {
+   "id": "mt-combinoxlpotsdam-zeichnung",
+   "source_ids": [
+    "src-siemens-combino"
+   ],
+   "evidence": "derived",
+   "captured_on": "2026-12-27",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Aus der Seitenansicht in der Broschüre gemessen, Maßstab über die Gesamtlänge von 41,63 m, Genauigkeit etwa 5 cm: Länge der Wagenteile, Lage der Fahrwerke, Türen und des Stromabnehmers. Die Lagen sind symmetrisch gerundet."
+  }
+ ]
+}

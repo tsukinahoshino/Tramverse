@@ -1,6 +1,6 @@
 # Prototyp: Brandenburg an der Havel, Potsdam, Frankfurt (Oder), Cottbus, Erfurt
 
-Stand 27. Dezember 2026, App 0.1.0-rc5.1, Vertrag 1.8.0. In Potsdam fahren alle Linien (91, 92, 93, 94, 96, 98, 99) von Endstelle zu Endstelle, in Brandenburg die Linien 1 und 6, dazu der Ring um den Hauptbahnhof. Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
+Stand 27. Dezember 2026, App 0.1.0-rc5.2, Vertrag 1.9.0. In Potsdam fahren alle Linien (91, 92, 93, 94, 96, 98, 99) von Endstelle zu Endstelle, in Brandenburg die Linien 1 und 6, dazu der Ring um den Hauptbahnhof. Frankfurt (Oder), Cottbus und Erfurt sind Ausschnitte der Innenstadt: Die Linien beginnen und enden dort am Kartenrand.
 
 ![Fahrerstand vor einer Weiche, die Tafel oben zeigt die Wege und die jetzige Lage](img/prototyp-weiche.jpg)
 
@@ -141,6 +141,7 @@ Störungen, Pannen und Krankmeldungen stehen auf „Keine“, „Normal“ oder 
 | Tatra KTNF6 | Brandenburg | Pedale | 170, 176–178, 181–185 |
 | Stadler Tramlink | Potsdam | Fahr-Brems-Hebel | – |
 | Siemens Combino, kurz | Potsdam | Fahr-Brems-Hebel | 401–408 |
+| Siemens Combino XL, siebenteilig | Potsdam | Fahr-Brems-Hebel | 409–416 |
 | Stadler Variobahn | Potsdam | Fahr-Brems-Hebel | 421–438 |
 | Tatra KT4DM, Solowagen | Potsdam | Pedale | 14 Wagen zwischen 148 und 256 |
 | Škoda 46T | Frankfurt (Oder) | Fahr-Brems-Hebel | 311–323 |
@@ -164,11 +165,13 @@ Je Bahnsteig stehen ein Mast mit Zeichen 224, Namensschild, Linien und beleuchte
 | Cottbus 65, 92, 901 | KT4D, T57, T57 | enteisen, schleifen, schmieren, räumen, Dienstfahrt | Cottbus |
 | Erfurt 1, 2, 4 | KT4D-C, T2D, KT4D | schmieren, enteisen, räumen, Fahrschule, Dienstfahrt | Erfurt |
 | Frankfurt (Oder) 2, 501 | T57, T6A2M | räumen, schleifen, schmieren, Fahrleitung beobachten, enteisen | Frankfurt (Oder) |
-| Potsdam 303, 400 | Windhoff SPF60, Combino-Prototyp | schleifen, Fahrschule, Fahrleitung beobachten | Potsdam |
+| Potsdam 303, 400 | Windhoff SPF60, Combino-Prototyp | schleifen, Schnee räumen, Fahrschule, Fahrleitung beobachten | Potsdam |
 
 - **Belegt:** Nummer, Bauart, Baujahr und Verwendung nach Wagenparklisten, dazu Hauptmaße der Bauart. Quellen stehen in `vehicles-src/atw-*/provenance.json`.
 - **Angenommen:** Aussehen, Zubehör wie Pflug und Schleifgerät, Türen, Kennlinien. Beim Windhoff SPF60 stammen Maße und Masse vom ähnlichen SF60 der BVG, beim Combino-Prototyp ist die Länge nicht belegt. Beim Erfurter Wagen 4 sind auch die Farben angenommen.
 - **Offen:** Beim Erfurter Wagen 2 widersprechen sich die Quellen zum Baujahr, deshalb fehlt es im Profil. Der Erfurter Turmwagen 21 (abgestellt) ist nicht gebaut.
+- **Schneepflug 312 in Potsdam:** Er hängt bei „Schnee räumen“ am Tw 303 oder Tw 400 und senkt sich unter 15 km/h mit E. Tempo und Dauer sind Spielregel.
+- **Fahrschule:** Das Fahrlehrerpult löst unterwegs Störungen und Gefahrbremsungen aus. Wer nach einer Störung innerhalb von 45 Sekunden hält, besteht die Übung.
 - **Gäste:** Das Paketformat kann Wagen aus anderen Städten als Gast kennzeichnen. Seit alle Arbeitswagen ein eigenes Netz haben, nutzt das kein Paket mehr.
 - **Spielregel:** Tempobereiche, Länge der Aufträge und Wirkung der Geräte. Betriebliche Vorgaben sind nicht belegt.
 
@@ -315,6 +318,17 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | Windows-Export unter Wine, ohne Grafikkarte | Dienst antreten, Halle und freie Fahrt in Potsdam laufen, kein Skriptfehler |
 | Android-Export | gebaut, Signatur gültig, auf keinem Gerät gestartet |
 
+### Potsdamer Fuhrpark (rc5.2), 27. Dezember 2026
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Vertrag, Import, Fahrplanwerkzeug, Fahrzeugmodelle, Fahrdynamik, Paket-Manager und Updater | alle Python-Tests bestanden |
+| GUT-Tests mit Fuhrparkliste, Platzhalter-Szenen und Gerätesteuerung | 96 von 96 bestanden |
+| `app_tests.gd`: Brandenburg 132, Potsdam 139, Frankfurt 123, Cottbus 132, Erfurt 141 | kein Fehler |
+| `shift_tests.gd`: Potsdam 594, Erfurt 379 | kein Fehler, die anderen Städte zuletzt mit rc5.1 geprüft |
+| `drive_tests.gd` mit dem Combino XL | 212.321 Prüfungen, kein Fehler |
+| `city_tests.gd` | 103 Prüfungen, kein Fehler |
+
 ### Schlanke App, Updater, IBIS (rc5.1), 27. Dezember 2026
 
 | Prüfung | Ergebnis |
@@ -446,6 +460,8 @@ Der Ablauf „Release bauen“ (`.github/workflows/release.yml`) baut aus `main`
 Mit anderen Schlüsseln nehmen installierte Apps weder Updates noch Stadtpakete an. Der Bau bricht deshalb ab, wenn ein Schlüssel nicht der bisherige ist. Dieselben Schritte laufen unter Linux auch ohne GitHub mit `tools/release/bauen.sh`.
 
 ## Änderungen am Vertrag
+
+**1.9.0** (Anbaugeräte): Das Fahrzeugprofil kennt `work.attachments`, das sind Geräte ohne eigenen Antrieb wie der Schneepflug 312. Ihre Aufgaben müssen auch in `work.tasks` stehen (V9). Neu in `TvRenderApi` ist `show_attachment`. Ältere Pakete bleiben lesbar.
 
 **1.8.0** (Städte zum Herunterladen): Ein Dateieintrag im Manifest kann mit `part: luftbild` als weglassbar gekennzeichnet sein. Fehlt so eine Datei, ist das Paket trotzdem gültig, ist sie da, muss sie stimmen. Das Fahrzeugprofil kennt `visual.door_light_form` (Leiste geteilt oder durchgehend) und `operation.converter_tone_hz` (fester Umrichterton, gemessen an der Variobahn 435). Das Verzeichnis hat das Format 2.0.0 mit einem Archiv je Plattform. Ältere Pakete bleiben lesbar, Apps bis 0.1.0-rc5 lesen das neue Verzeichnis nicht.
 

@@ -21,22 +21,22 @@
  },
  "length_m": {
   "value": 30.52,
-  "meta": "mt-combinopotsdam-angenommen"
+  "meta": "mt-combinopotsdam-bauart"
  },
  "width_m": {
   "value": 2.3,
-  "meta": "mt-combinopotsdam-angenommen"
+  "meta": "mt-combinopotsdam-bauart"
  },
  "height_m": {
-  "value": 3.5,
-  "meta": "mt-combinopotsdam-angenommen"
+  "value": 3.51,
+  "meta": "mt-combinopotsdam-bauart"
  },
  "mass_empty_kg": {
-  "value": 36000,
-  "meta": "mt-combinopotsdam-angenommen"
+  "value": 35000,
+  "meta": "mt-combinopotsdam-bauart"
  },
  "mass_max_kg": {
-  "value": 48750,
+  "value": 48200,
   "meta": "mt-combinopotsdam-angenommen"
  },
  "rotating_mass_factor": {
@@ -45,17 +45,17 @@
  },
  "capacity": {
   "seated": {
-   "value": 60,
-   "meta": "mt-combinopotsdam-angenommen"
+   "value": 68,
+   "meta": "mt-combinopotsdam-bauart"
   },
   "standing": {
-   "value": 110,
-   "meta": "mt-combinopotsdam-angenommen"
+   "value": 108,
+   "meta": "mt-combinopotsdam-bauart"
   }
  },
  "max_speed_kmh": {
   "value": 70,
-  "meta": "mt-combinopotsdam-angenommen"
+  "meta": "mt-combinopotsdam-bauart"
  },
  "operation": {
   "deadman": "lever",
@@ -95,42 +95,42 @@
   {
    "id": "a",
    "length_m": {
-    "value": 6.1,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 5.9,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
-   "mass_share": 0.1999
+   "mass_share": 0.1933
   },
   {
    "id": "b",
    "length_m": {
-    "value": 7.05,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 7.3,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
-   "mass_share": 0.231
+   "mass_share": 0.2392
   },
   {
    "id": "c",
    "length_m": {
-    "value": 4.22,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 4.12,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
-   "mass_share": 0.1383
+   "mass_share": 0.135
   },
   {
    "id": "d",
    "length_m": {
-    "value": 7.05,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 7.3,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
-   "mass_share": 0.231
+   "mass_share": 0.2392
   },
   {
    "id": "e",
    "length_m": {
-    "value": 6.1,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 5.9,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
-   "mass_share": 0.1998
+   "mass_share": 0.1933
   }
  ],
  "bogies": [
@@ -138,55 +138,55 @@
    "id": "d1",
    "body_id": "a",
    "offset_m": {
-    "value": 3.92,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 3.82,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "wheelbase_m": {
     "value": 1.8,
-    "meta": "mt-combinopotsdam-angenommen"
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "wheel_diameter_mm": {
     "value": 600,
     "meta": "mt-combinopotsdam-angenommen"
    },
    "powered": true,
-   "load_share": 0.3154
+   "load_share": 0.3129
   },
   {
    "id": "d2",
    "body_id": "c",
    "offset_m": {
     "value": 15.26,
-    "meta": "mt-combinopotsdam-angenommen"
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "wheelbase_m": {
     "value": 1.8,
-    "meta": "mt-combinopotsdam-angenommen"
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "wheel_diameter_mm": {
     "value": 600,
     "meta": "mt-combinopotsdam-angenommen"
    },
    "powered": false,
-   "load_share": 0.3693
+   "load_share": 0.3742
   },
   {
    "id": "d3",
    "body_id": "e",
    "offset_m": {
-    "value": 26.6,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 26.7,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "wheelbase_m": {
     "value": 1.8,
-    "meta": "mt-combinopotsdam-angenommen"
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "wheel_diameter_mm": {
     "value": 600,
     "meta": "mt-combinopotsdam-angenommen"
    },
    "powered": true,
-   "load_share": 0.3153
+   "load_share": 0.3129
   }
  ],
  "joints": [
@@ -250,34 +250,34 @@
  "traction": {
   "control": "inverter",
   "power_continuous_kw": {
-   "value": 400,
-   "meta": "mt-combinopotsdam-angenommen"
+   "value": 480,
+   "meta": "mt-combinopotsdam-bauart"
   },
   "effort": {
    "points": [
     [
      0,
-     45.5
+     44.3
     ],
     [
-     32,
-     45.5
+     39,
+     44.3
     ],
     [
      40,
-     36.4
+     43.2
     ],
     [
      50,
-     29.1
+     34.6
     ],
     [
      60,
-     24.3
+     28.8
     ],
     [
      70,
-     20.8
+     24.7
     ]
    ],
    "meta": "mt-combinopotsdam-angenommen"
@@ -303,23 +303,23 @@
      ],
      [
       7,
-      52.5
+      51.9
      ],
      [
       40,
-      52.5
+      51.9
      ],
      [
       50,
-      42.0
+      41.5
      ],
      [
       60,
-      34.9
+      34.6
      ],
      [
       70,
-      30.0
+      29.6
      ]
     ],
     "meta": "mt-combinopotsdam-angenommen"
@@ -340,11 +340,11 @@
     "points": [
      [
       0,
-      59.0
+      58.3
      ],
      [
       70,
-      59.0
+      58.3
      ]
     ],
     "meta": "mt-combinopotsdam-angenommen"
@@ -365,27 +365,27 @@
     "points": [
      [
       0,
-      85.2
+      84.3
      ],
      [
       10,
-      73.4
+      72.6
      ],
      [
       20,
-      65.6
+      64.8
      ],
      [
       40,
-      56.4
+      55.8
      ],
      [
       60,
-      50.5
+      49.9
      ],
      [
       70,
-      48.5
+      48.0
      ]
     ],
     "meta": "mt-combinopotsdam-angenommen"
@@ -405,11 +405,11 @@
     "points": [
      [
       0,
-      44.6
+      44.1
      ],
      [
       70,
-      44.6
+      44.1
      ]
     ],
     "meta": "mt-combinopotsdam-angenommen"
@@ -443,11 +443,11 @@
  },
  "resistance": {
   "a_n": {
-   "value": 2125,
+   "value": 2066,
    "meta": "mt-combinopotsdam-angenommen"
   },
   "b_n_per_kmh": {
-   "value": 14.2,
+   "value": 13.8,
    "meta": "mt-combinopotsdam-angenommen"
   },
   "c_n_per_kmh2": {
@@ -463,8 +463,8 @@
   {
    "id": "sa",
    "offset_m": {
-    "value": 15.26,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 15.1,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "working_height_min_m": {
     "value": 4.0,
@@ -482,8 +482,8 @@
    "body_id": "a",
    "side": "right",
    "offset_m": {
-    "value": 2.12,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 1.62,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "width_m": {
     "value": 0.8,
@@ -495,8 +495,8 @@
    "body_id": "b",
    "side": "right",
    "offset_m": {
-    "value": 7.82,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 7.93,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "width_m": {
     "value": 1.276,
@@ -508,8 +508,8 @@
    "body_id": "b",
    "side": "right",
    "offset_m": {
-    "value": 11.42,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 11.17,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "width_m": {
     "value": 1.276,
@@ -521,8 +521,8 @@
    "body_id": "d",
    "side": "right",
    "offset_m": {
-    "value": 19.09,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 19.35,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "width_m": {
     "value": 1.276,
@@ -534,8 +534,8 @@
    "body_id": "d",
    "side": "right",
    "offset_m": {
-    "value": 22.69,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 22.59,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "width_m": {
     "value": 1.276,
@@ -547,8 +547,8 @@
    "body_id": "e",
    "side": "right",
    "offset_m": {
-    "value": 28.4,
-    "meta": "mt-combinopotsdam-angenommen"
+    "value": 28.9,
+    "meta": "mt-combinopotsdam-zeichnung"
    },
    "width_m": {
     "value": 0.8,
@@ -615,6 +615,13 @@
      "DrehgestellD3/Achse2"
     ]
    },
+   "pantographs": [
+    [
+     "WagenC/Unterarm",
+     "WagenC/Oberarm",
+     "WagenC/Wippe"
+    ]
+   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -631,13 +638,6 @@
    "indicators_right": [
     "WagenA/BlinkerRechts",
     "WagenE/BlinkerRechts"
-   ],
-   "pantographs": [
-    [
-     "WagenC/Unterarm",
-     "WagenC/Oberarm",
-     "WagenC/Wippe"
-    ]
    ]
   }
  },

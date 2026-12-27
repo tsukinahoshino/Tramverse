@@ -25,6 +25,10 @@ var _sent: TvDriveCommand
 var _ice_told_s := -1.0
 ## Auftrag im Modus „Arbeitswagen“, sonst null.
 var _order: TvWorkOrder
+## Geräte des Arbeitswagens, null in jeder anderen Fahrt.
+var _equipment: ServiceEquipmentController
+var _attachment := &""
+var _braked := false
 ## Laufender Dienst, solange eine Fahrt oder die Halle dazu gehört.
 var _shift: TvShift
 var _hall: TvHallPanel
@@ -313,7 +317,7 @@ func start(next: Dictionary) -> void:
 		else:
 			_cab.command_changed.connect(func(command: TvDriveCommand) -> void:
 				_sent = command
-				simulation.player_command(command))
+				_drive())
 		systems.rendering.set_cab(StringName(session.course), _cab)
 	view = &"free" if exploring else &"cab"
 	if exploring:
@@ -336,7 +340,9 @@ func start(next: Dictionary) -> void:
 	_apply_settings()
 	hud.set_mode(session.mode)
 	_order = TvWorkOrder.new(StringName(session.task)) if session.has("task") else null
+	_equipment = null
 	if _order:
+		_equip(_current.vehicles[_current.player].vehicle_id)
 		hud.set_work(_order)
 		hud.guest = session.get("guest", "")
 	if _cab and _order == null:
@@ -489,16 +495,50 @@ func _strand(report: Dictionary, text: String) -> void:
 	menu.shifts.show_stranded(text)
 
 
+## Geräte des übernommenen Arbeitswagens anlegen.
+func _equip(vehicle_id: StringName) -> void:
+	var data: Dictionary = _city.vehicle(vehicle_id)
+	_equipment = ServiceEquipmentController.new(TramVehicleProfile.from_vehicle(data))
+	_equipment.told.connect(func(text: String) -> void: hud.toast(text, 5.0))
+	_equipment.faults_changed.connect(func(faults: Array[TvFault]) -> void: systems.simulation.set_faults(faults))
+	_attachment = &""
+	_braked = false
+	for item: Dictionary in data.work.get("attachments", []):
+		if item.tasks.has(String(_order.task)):
+			_attachment = StringName(item.kind)
+	systems.rendering.show_attachment(_attachment, 0.0)
+
+
+## Befehl an den Wagen. Zieht das Fahrlehrerpult die Bremse, gilt sie vor dem Hebel.
+func _drive() -> void:
+	var command := _sent if _sent else TvDriveCommand.new()
+	if _equipment and _equipment.brake_pulled:
+		command = command.copy()
+		command.emergency_brake = true
+	systems.simulation.player_command(command)
+
+
 ## Schaltet das Gerät des Arbeitswagens.
 func toggle_tool() -> void:
 	if _order and driving:
-		_order.active = not _order.active
+		var on := not _order.active
+		var state := _current.vehicles[_current.player]
+		if _attachment == &"snowplow" and not _equipment.set_snowplow(on, state) or _order.task == &"driver_training" and not _equipment.set_instructor(on, state) \
+				or _order.task == &"rail_grinding" and not _equipment.set_grinder(on):
+			return
+		_order.active = on
 		hud.toast("%s %s" % [_order.tool_name, "ein" if _order.active else "aus"], 1.6)
 
 
 ## Auftrag mitschreiben. Ist er fertig und der Wagen steht, folgt der Bericht.
 func _work() -> void:
 	var state := _current.vehicles[_current.player]
+	_equipment.step(state, 1.0 / Engine.physics_ticks_per_second)
+	if _braked != _equipment.brake_pulled:
+		_braked = _equipment.brake_pulled
+		_drive()
+	if _attachment:
+		systems.rendering.show_attachment(_attachment, _equipment.plow_drop)
 	if _order.step(state):
 		hud.toast("%s: Auftrag erledigt. Anhalten beendet ihn." % _order.title, 5.0)
 	if _order.task == &"wire_deicing" and _sent:
@@ -570,7 +610,7 @@ func _finish_trip(report: Dictionary) -> void:
 	var more: bool = session.mode != &"career" and systems.timetable.duty(StringName(session.course), floori(_current.service_second)) != null
 	get_tree().paused = true
 	if _order:
-		menu.show_work_report(_order.report(), report, more and not _order.finished())
+		menu.show_work_report(_order.report().merged(_equipment.report()), report, more and not _order.finished())
 		return
 	menu.show_report(report, more, session.mode)
 

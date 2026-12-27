@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.8.0",
+ "format_version": "1.9.0",
  "id": "vh-testbahn",
  "type_name": "Testbahn (Platzhalter)",
  "manufacturer": null,

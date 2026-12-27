@@ -171,7 +171,7 @@ func _update(base: String, work: String, key: String) -> void:
 		await until.call(made, TvUpdater.State.CHECKING)
 		return made
 	var found: TvUpdater = await look.call("neu.json")
-	_check(found.state == TvUpdater.State.FOUND and found.offer.version == "0.1.0-rc5.1", "neue Fassung gefunden: %s %s" % [found.offer, found.message])
+	_check(found.state == TvUpdater.State.FOUND and found.offer.version == "99.0.0", "neue Fassung gefunden: %s %s" % [found.offer, found.message])
 	found.load_file()
 	await until.call(found, TvUpdater.State.LOADING)
 	_check(found.state == TvUpdater.State.READY and FileAccess.file_exists(found.path()), "geladen und geprüft: %s" % found.message)

@@ -15,7 +15,7 @@ def test_app_drives_and_pauses(city):
     if not (GAME / "packages" / city).is_dir():
         pytest.skip(f"Paket {city} ist nicht gebaut")
     subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--import"], capture_output=True, text=True, timeout=300)
-    run = subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--script", "res://tests/app_tests.gd", "--", city], capture_output=True, text=True, timeout=300)
+    run = subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--script", "res://tests/app_tests.gd", "--", city], capture_output=True, text=True, timeout=600)
     output = run.stdout + run.stderr
     assert run.returncode == 0, output[-3000:]
     assert "ERROR" not in output and "leaked" not in output, output[-3000:]

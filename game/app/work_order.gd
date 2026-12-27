@@ -10,7 +10,7 @@ const TASKS := {
 	&"wire_deicing": ["Fahrleitung enteisen", "Enteisung", 5.0, 30.0, 1000.0, "Mittel auf den Fahrdraht auftragen, bevor er vereist."],
 	&"wire_inspection": ["Fahrleitung beobachten", "Beobachtung", 3.0, 20.0, 800.0, "Langsam fahren, damit die Kanzel den Fahrdraht im Blick behält."],
 	&"snow_clearing": ["Schnee räumen", "Schneepflug", 10.0, 35.0, 1000.0, "Pflug senken und mit Schwung räumen."],
-	&"driver_training": ["Fahrschule", "Bewertung", 5.0, 50.0, 1500.0, "Ruhig fahren, Geschwindigkeiten und Halte einhalten."],
+	&"driver_training": ["Fahrschule", "Bewertung", 5.0, 50.0, 1500.0, "Ruhig fahren. Bei einer Übung vom Fahrlehrerpult sicher anhalten."],
 	&"service_run": ["Dienstfahrt", "Einsatz", 3.0, 50.0, 1000.0, "Wagen und Mannschaft zur Einsatzstelle bringen."],
 }
 ## Abgearbeitete Strecke zählt in Stücken dieser Länge, jedes nur einmal.

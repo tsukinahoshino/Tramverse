@@ -46,6 +46,17 @@
    "source_date": null,
    "retrieved_on": "2026-12-26",
    "crs": null
+  },
+  {
+   "id": "src-tram2000-potsdam",
+   "kind": "web",
+   "title": "Arbeitswagen der Potsdamer Straßenbahn",
+   "publisher": "tram2000.de",
+   "reference": "https://www.tram2000.de/wagenpark/arbeitswagen/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-27",
+   "crs": null
   }
  ],
  "metas": [
@@ -53,10 +64,11 @@
    "id": "mt-potsdam400-wagenpark",
    "source_ids": [
     "src-traminfo-potsdam",
-    "src-wiki-potsdam"
+    "src-wiki-potsdam",
+    "src-tram2000-potsdam"
    ],
    "evidence": "single_source",
-   "captured_on": "2026-12-26",
+   "captured_on": "2026-12-27",
    "valid_from": null,
    "valid_to": null,
    "quality": 3,
@@ -97,6 +109,19 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Wert nicht gefunden."
+  },
+  {
+   "id": "mt-potsdam400-anbau",
+   "source_ids": [
+    "src-tram2000-potsdam"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2026-12-27",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Anbau-Schneepflug 312, 1992 bei der BVG gebaut, meist am Schleifwagen 303 oder am Combino-Prototyp 400. Die Seite trägt den Stand 2009 bis 2019, ob der Pflug noch da ist, ist nicht belegt. Form und Lage im Spiel sind angenommen."
   }
  ]
 }

@@ -143,11 +143,11 @@ def test_app_update(tmp_path):
         for file in app["files"].values():
             file["sha256"] = "0" * 64
 
-    new = _release(served / "neu", "0.1.0-rc5.1", key)
+    new = _release(served / "neu", "99.0.0", key)
     old = _release(served / "alt", "0.1.0-rc4", key)
     lists = {"neu.json": [old, new], "alt.json": [old], "leer.json": [], "ohne.json": [{"tag_name": "v0.2.0", "assets": [{"name": "x.apk", "browser_download_url": "x"}]}],
-             "gefaelscht.json": [_release(served / "gefaelscht", "0.1.0-rc6", other)],
-             "falsche-summe.json": [_release(served / "summe", "0.1.0-rc6", key, change=wrong_sum)]}
+             "gefaelscht.json": [_release(served / "gefaelscht", "99.0.0", other)],
+             "falsche-summe.json": [_release(served / "summe", "99.0.0", key, change=wrong_sum)]}
     server = catalog.server(served, 0, "127.0.0.1")
     base = f"http://127.0.0.1:{server.server_address[1]}/"
     for name, content in lists.items():

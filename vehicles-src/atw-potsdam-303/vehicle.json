@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.7.0",
+ "format_version": "1.9.0",
  "id": "vh-atw-potsdam-303",
  "type_name": "Windhoff SPF60 Tw 303 (Platzhalter)",
  "manufacturer": "Windhoff",
@@ -62,9 +62,22 @@
   "home": "Potsdam",
   "designation": "Schienenpflege- und Schleifwagen",
   "tasks": [
-   "rail_grinding"
+   "rail_grinding",
+   "snow_clearing"
   ],
-  "meta": "mt-potsdam303-wagenpark"
+  "meta": "mt-potsdam303-wagenpark",
+  "attachments": [
+   {
+    "id": "schneepflug-312",
+    "kind": "snowplow",
+    "fleet_number": "312",
+    "end": "front",
+    "tasks": [
+     "snow_clearing"
+    ],
+    "meta": "mt-potsdam303-anbau"
+   }
+  ]
  },
  "bodies": [
   {
@@ -434,6 +447,13 @@
      "DrehgestellD2/Achse2"
     ]
    },
+   "pantographs": [
+    [
+     "WagenA/Unterarm",
+     "WagenA/Oberarm",
+     "WagenA/Wippe"
+    ]
+   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -448,13 +468,6 @@
    ],
    "indicators_right": [
     "WagenA/BlinkerRechts"
-   ],
-   "pantographs": [
-    [
-     "WagenA/Unterarm",
-     "WagenA/Oberarm",
-     "WagenA/Wippe"
-    ]
    ]
   }
  },

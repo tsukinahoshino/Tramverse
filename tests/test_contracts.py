@@ -211,6 +211,7 @@ MUTATIONS = [
     ("F8", E, "fährt keinen Fahrgastkurs", lambda d: (work_car(d), d["timetable"]["courses"][0]["vehicle_ids"].append("vh-zwei"))),
     ("V7", E, "andere Spurweite", lambda d: work_car(d).update(gauge_mm={**d["vehicles"][VEH]["gauge_mm"], "value": 1435})),
     ("V7", W, "Gast aus Cottbus", lambda d: work_car(d, home="Cottbus")),
+    ("V9", E, "die der Wagen nicht hat", lambda d: work_car(d, attachments=[{"id": "pflug", "kind": "snowplow", "fleet_number": "8", "end": "front", "tasks": ["snow_clearing"], "meta": "mt-testfeld"}])),
     ("V6", W, "Kraftschluss", lambda d: d["vehicles"][VEH]["traction"]["effort"]["points"][0].__setitem__(1, 200)),
     ("C1", E, "Glocke fehlt", lambda d: d["cabs"][CAB]["controls"].remove(control(d, "glocke"))),
     ("C1", E, "nicht im Katalog", lambda d: control(d, "blinker-l").update(function="gibt-es-nicht")),

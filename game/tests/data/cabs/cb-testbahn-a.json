@@ -1,6 +1,6 @@
 {
  "format": "tramverse.cab",
- "format_version": "1.8.0",
+ "format_version": "1.9.0",
  "id": "cb-testbahn-a",
  "vehicle_id": "vh-testbahn",
  "scene": "vehicles/vh-testbahn/cab.scn",

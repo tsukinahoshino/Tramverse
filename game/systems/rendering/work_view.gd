@@ -11,10 +11,20 @@ const LOOKS := {
 }
 ## Unter dieser Geschwindigkeit ruht das Gerät sichtbar.
 const MOVING_MPS := 0.8
+## So hoch hängt der gehobene Pflug. Farbe wie bei den fest gebauten Pflügen der anderen Arbeitswagen.
+const PLOW_LIFT_M := 0.22
+## So weit vor dem Wagen sitzt der Pflug, damit die Kupplung dahinter Platz hat.
+const PLOW_REACH_M := 0.28
+const PLOW_COLOR := Color("d8641c")
 
 var task := &""
+## Anbaugerät nach work.attachments im Fahrzeugprofil und seine Stellung, 0 gehoben bis 1 gesenkt.
+var attachment := &""
+var drop := 0.0
 var _shown := &""
 var _body: Node3D
+var _tools: Array[Node3D] = []
+var _hung := &""
 var _emitters: Array[CPUParticles3D] = []
 
 
@@ -24,6 +34,7 @@ func follow(bodies: Array, profile: Dictionary, state: TvVehicleState) -> void:
 		_clear()
 		return
 	var first: Node3D = bodies[0]
+	_hang(bodies, profile)
 	if task != _shown or first != _body or (_body and not is_instance_valid(_body)):
 		_clear()
 		_shown = task
@@ -44,6 +55,54 @@ func _clear() -> void:
 	_body = null
 
 
+## Anbaugerät bauen, wechseln und bewegen. Gehoben hängt der Pflug höher über der Schiene.
+func _hang(bodies: Array, profile: Dictionary) -> void:
+	if attachment != _hung or not _tools.is_empty() and not is_instance_valid(_tools[0]):
+		for tool in _tools:
+			if is_instance_valid(tool):
+				tool.queue_free()
+		_tools.clear()
+		_hung = attachment
+		for item: Dictionary in profile.get("work", {}).get("attachments", []):
+			if StringName(item.kind) != attachment:
+				continue
+			if item.end != "rear":
+				_tools.append(_plow(bodies[0], 0.0, -1.0))
+			if item.end != "front":
+				_tools.append(_plow(bodies[-1], profile.bodies[-1].length_m.value, 1.0))
+	for tool in _tools:
+		tool.position.y = lerpf(PLOW_LIFT_M, 0.0, drop)
+
+
+## Räumschild aus Tafeln, Trägern und Kantenstäben. way: -1 vorn, 1 hinten.
+func _plow(body: Node3D, at_m: float, way: float) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Anbauschneepflug"
+	root.position = Vector3(0, PLOW_LIFT_M, at_m)
+	var part := func(size: Vector3, place: Vector3, color: Color, tilt := 0.0) -> void:
+		var shape := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = size
+		var skin := StandardMaterial3D.new()
+		skin.albedo_color = color
+		skin.roughness = 0.7
+		skin.metallic_specular = 0.2
+		box.material = skin
+		shape.mesh = box
+		shape.position = Vector3(place.x, place.y, (place.z + PLOW_REACH_M) * way)
+		shape.rotation.x = tilt * way
+		root.add_child(shape)
+	part.call(Vector3(2.12, 0.22, 0.05), Vector3(0, 0.17, 0.44), PLOW_COLOR, 0.35)
+	part.call(Vector3(2.12, 0.26, 0.05), Vector3(0, 0.38, 0.47), PLOW_COLOR, -0.10)
+	part.call(Vector3(2.12, 0.12, 0.05), Vector3(0, 0.54, 0.52), PLOW_COLOR, 0.55)
+	part.call(Vector3(2.12, 0.07, 0.03), Vector3(0, 0.07, 0.40), Color("2c2e30"), 0.35)
+	for side: float in [-1.0, 1.0]:
+		part.call(Vector3(0.09, 0.09, 0.50 + PLOW_REACH_M), Vector3(side * 0.55, 0.36, 0.20 - PLOW_REACH_M / 2.0), Color("2c2e30"))
+		part.call(Vector3(0.02, 0.42, 0.02), Vector3(side * 1.03, 0.80, 0.47), Color("c8281e"))
+	body.add_child(root)
+	return root
+
+
 func _make(bodies: Array, profile: Dictionary) -> void:
 	var length: float = profile.bodies[0].length_m.value
 	match task:
@@ -52,7 +111,7 @@ func _make(bodies: Array, profile: Dictionary) -> void:
 				_emit(bodies[0], Vector3(side * 0.60, 0.06, length * 0.5), Vector3(side * 0.25, 0.25, 1.0), Vector3(0.03, 0.01, 0.25))
 		&"snow_clearing":
 			for side: float in [-1.0, 1.0]:
-				_emit(bodies[0], Vector3(side * 0.75, 0.18, -0.25), Vector3(side * 1.0, 0.8, -0.35), Vector3(0.30, 0.08, 0.10))
+				_emit(bodies[0], Vector3(side * 0.75, 0.18, -0.80 if attachment == &"snowplow" else -0.25), Vector3(side * 1.0, 0.8, -0.35), Vector3(0.30, 0.08, 0.10))
 		&"wire_deicing":
 			# Der hintere Stromabnehmer trägt das Mittel auf.
 			var at: float = profile.pantographs[-1].offset_m.value

@@ -201,7 +201,16 @@ Ein Archiv besteht aus der Kennung `TVPAKET1`, zwei Längen (je 4 Byte), Manifes
 
 Beim Start fragt die App über HTTPS bei GitHub nach einer neuen Fassung, höchstens alle sechs Stunden und abschaltbar. Geladen und installiert wird nur, wenn du es auslöst. Das Verzeichnis im Release (`verzeichnis.json`) trägt dieselbe Signatur wie die Stadtpakete, die Datei selbst muss in Größe und SHA-256 dazu passen, geprüft wird vor dem Öffnen noch einmal. Unter Windows beginnt dann das Setup, unter Android fragt das System nach der Erlaubnis. Städte, Einstellungen und Spielstände bleiben liegen.
 
-Beides funktioniert erst, wenn ein Release mit `verzeichnis.json`, `verzeichnis.sig` und den Stadtarchiven veröffentlicht ist.
+App und Städte liegen getrennt:
+
+| Veröffentlichung | Inhalt |
+| --- | --- |
+| `v<Version>` | EXE, MSI, APK, `verzeichnis.json` und `verzeichnis.sig` für den App-Updater, Prüfsummen |
+| `stadtdaten` (fest, für alle Versionen) | Stadtarchive für Android und Windows und das signierte `stadtverzeichnis.json` |
+
+Die App holt die Städteliste immer aus `stadtdaten`. Archive heißen nach Version und Inhalt und werden nie überschrieben, ältere Einträge bleiben für ältere Apps. Je Stadt gilt die neueste Fassung, die zur App passt. Die zuletzt geprüfte Liste bleibt auf dem Gerät und gilt, wenn keine neue zu holen ist. Beim Übernehmen eines Downloads bleibt die alte Fassung liegen, bis die neue an ihrem Platz ist. Ein eigenes Verzeichnis (Feld in der App) darf wie bisher unsigniert sein, die Pakete darin nicht.
+
+Beides funktioniert erst, wenn veröffentlicht ist.
 
 ## Was belegt ist und was nicht
 
@@ -451,7 +460,7 @@ Bilder aufnehmen: `game/tests/app_bilder.gd`.
 
 ### Automatischer Bau auf GitHub
 
-Der Ablauf „Release bauen“ (`.github/workflows/release.yml`) baut aus `main` alle fünf Städte, führt die Tests aus und erzeugt APK, Setup-EXE, MSI, die Stadtarchive und das signierte Verzeichnis. Er startet nur von Hand unter „Actions“. Mit dem Haken „Als Release veröffentlichen“ legt er den Tag `v<Version>` und das Release mit dem Text aus `docs/releases/<Version>.md` an, sonst liegen die Dateien sieben Tage beim Lauf.
+Der Ablauf „Release bauen“ (`.github/workflows/release.yml`) baut aus `main` alle fünf Städte, führt die Tests aus und erzeugt APK, Setup-EXE, MSI, die Stadtarchive und die signierten Verzeichnisse; `tools/release/veroeffentlichen.sh` lädt erst die Städte hoch, prüft sie, ersetzt dann das Stadtverzeichnis und legt zuletzt die App an. Er startet nur von Hand unter „Actions“. Mit dem Haken „Als Release veröffentlichen“ legt er den Tag `v<Version>` und das Release mit dem Text aus `docs/releases/<Version>.md` an, sonst liegen die Dateien sieben Tage beim Lauf.
 
 | Secret | Inhalt |
 | --- | --- |

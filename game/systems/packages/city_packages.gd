@@ -4,6 +4,9 @@ extends TvPackageApi
 ## Die App bringt keine Stadt mit. Eine Stadt kommt als Archiv .tvpaket aus dem Netz oder aus einer Datei, Aufbau siehe
 ## tools/tramverse/catalog.py. Geholt wird nur, was der vorhandenen Fassung fehlt. Downloads landen zuerst in user://downloads/<Paket>/ und werden erst nach vollständiger Prüfung
 ## übernommen. Vor jedem Einbinden prüft der TvPackageVerifier Signatur und Prüfsummen.
+##
+## Das offizielle Stadtverzeichnis ist signiert. Die zuletzt geprüfte Fassung bleibt liegen und gilt, wenn keine neue zu holen ist.
+## Beim Übernehmen eines Downloads wartet die alte Fassung unter downloads/<Paket>.alt, bis die neue an ihrem Platz ist.
 
 const Downloader := preload("res://systems/packages/downloader.gd")
 const ReleaseSource := preload("res://systems/packages/release_source.gd")
@@ -12,6 +15,8 @@ const BUNDLED := "res://packages"
 const LIST := "res://packages/pakete.txt"
 const INSTALLED := "user://packages"
 const DOWNLOADS := "user://downloads"
+const CATALOG_CACHE := "user://stadtverzeichnis.json"
+const BACKUP := ".alt"
 const PUBLIC_KEY := "res://core/paket-schluessel.pub"
 const COPY_BLOCK := 1 << 20
 const MAGIC := "TVPAKET1"
@@ -29,6 +34,9 @@ var bundled_root := BUNDLED
 var installed_root := INSTALLED
 var downloads_root := DOWNLOADS
 var public_key_path := PUBLIC_KEY
+var official_url := ReleaseSource.CITY_CATALOG
+var official_https := true
+var catalog_cache := CATALOG_CACHE
 
 ## Seit dem Programmstart eingebundene Pakete. Godot kann ein Asset-Pack nicht wieder lösen, jedes hat aber eigene Pfade.
 var _mounted: Dictionary[StringName, bool] = {}
@@ -37,6 +45,8 @@ var _job: Downloader
 var _loading := &""
 ## Wartende Downloads: [Kennung, Adresse, Umfang]
 var _queue: Array[Array] = []
+## In diesem Programmlauf vollständig geprüfte Downloads.
+var _checked: Dictionary[String, bool] = {}
 
 
 static func platform() -> String:
@@ -179,7 +189,7 @@ func fetch_catalog(url: String) -> void:
 		catalog_received.emit([] as Array[Dictionary], "Es läuft schon ein Download")
 		return
 	var job := Downloader.new()
-	_start(job, _catalog.bind(job, url, installed(), platform()))
+	_start(job, _catalog.bind(job, url, installed(), platform(), _key()))
 
 
 func install(package_id: StringName, source_url: String, full := true) -> void:
@@ -207,6 +217,7 @@ func _next() -> void:
 		finished.emit(entry[0], "Der Prüfschlüssel der App fehlt")
 		return
 	_loading = entry[0] if entry[0] != &"" else &"datei"
+	_checked.erase(String(entry[0]))
 	var present := {}
 	for item in installed():
 		present[item.package_id] = item.version
@@ -250,35 +261,90 @@ func wait() -> void:
 		_thread = null
 
 
-## Läuft im Faden. Ohne url zählt das Verzeichnis der offiziellen Veröffentlichungen.
-func _catalog(job: Downloader, url: String, present: Array[Dictionary], system: String) -> void:
-	var out: Array[Dictionary] = []
-	var answer := job.fetch(url) if url != "" else ReleaseSource.city_catalog(job)
-	var base: String = answer.get("url", url)
-	var error: String = answer.error
-	if error == "":
-		var data: Variant = JSON.parse_string((answer.data as PackedByteArray).get_string_from_utf8())
-		if not data is Dictionary or data.get("format") != "tramverse.catalog" or not data.get("packages") is Array:
-			error = "Das ist kein Tramverse-Paketverzeichnis"
+## Läuft im Faden. Ohne url zählt das offizielle Verzeichnis.
+func _catalog(job: Downloader, url: String, present: Array[Dictionary], system: String, key: CryptoKey) -> void:
+	var official := url == ""
+	var base := official_url if official else url
+	if official:
+		job.https_only = official_https
+	var answer := job.fetch(base)
+	var read := {"packages": [], "error": answer.error}
+	if answer.error == "":
+		read = _read_catalog(answer.data, key, official)
+	var error: String = read.error
+	if official:
+		if error == "":
+			_keep(answer.data)
 		else:
-			for item: Variant in data.packages:
-				if not item is Dictionary or not _valid_id(String(item.get("package_id", ""))) or not item.get("archives") is Dictionary or not item.archives.get(system) is Dictionary:
-					continue
-				var id := String(item.package_id)
-				var file: Dictionary = item.archives[system]
-				var needs: Variant = item.get("compatibility")
-				var problem := TvPackageVerifier.compatible(needs) if needs is Dictionary else "Angaben zur Verträglichkeit fehlen"
-				var had: Array = present.filter(func(entry: Dictionary) -> bool: return entry.package_id == id)
-				out.append({"package_id": id, "version": String(item.get("version", "")), "title": String(item.get("title", id)),
-					"city": String(item.get("city", "")), "epoch": String(item.get("epoch", "")), "bytes": int(file.get("bytes", 0)), "base_bytes": int(file.get("base_bytes", 0)),
-					"url": Downloader.resolve(base, String(file.get("url", ""))), "content": String(file.get("content", "")),
-					"installed": had[0].version if had else "", "current": not had.is_empty() and had[0].content == file.get("content", ""),
-					"partial_bytes": partial_bytes(id), "problem": problem})
-	_report_catalog.call_deferred(out, error)
+			if job.last_code == 404:
+				error = "Auf GitHub sind noch keine Städte zum Laden veröffentlicht. Eine Stadtdatei (.tvpaket) lässt sich trotzdem öffnen"
+			var saved := _read_catalog(FileAccess.get_file_as_bytes(catalog_cache), key, true) if FileAccess.file_exists(catalog_cache) else {"error": "keins"}
+			if saved.error == "":
+				read = saved
+				error += ". Angezeigt wird die zuletzt geladene Liste"
+	_report_catalog.call_deferred(_entries(read.get("packages", []), present, system, base), error)
+
+
+## {packages, error} aus den Bytes eines Verzeichnisses. Ein eigenes Verzeichnis darf unsigniert sein, seine Pakete sind es nie.
+static func _read_catalog(raw: PackedByteArray, key: CryptoKey, signed_only: bool) -> Dictionary:
+	var parser := JSON.new()
+	var data: Variant = parser.data if parser.parse(raw.get_string_from_utf8()) == OK else null
+	if data is Dictionary and (signed_only or data.get("format") == ReleaseSource.ENVELOPE):
+		var opened := ReleaseSource.open_signed(data, key)
+		if opened.error != "":
+			return {"packages": [], "error": opened.error}
+		data = opened.data
+	if not data is Dictionary or data.get("format") != "tramverse.catalog" or not data.get("packages") is Array:
+		return {"packages": [], "error": "Das ist kein Tramverse-Paketverzeichnis"}
+	return {"packages": data.packages, "error": ""}
+
+
+## Merkt sich ein geprüftes Verzeichnis. Erst vollständig schreiben, dann an seinen Platz schieben.
+func _keep(raw: PackedByteArray) -> void:
+	DirAccess.make_dir_recursive_absolute(catalog_cache.get_base_dir())
+	var file := FileAccess.open(catalog_cache + ".neu", FileAccess.WRITE)
+	if file == null:
+		return
+	file.store_buffer(raw)
+	var whole := file.get_error() == OK
+	file.close()
+	if whole:
+		DirAccess.rename_absolute(catalog_cache + ".neu", catalog_cache)
+
+
+## Je Paket die beste Fassung für diese App und dieses Gerät: die neueste passende, sonst die neueste mit Begründung.
+static func _entries(packages: Array, present: Array[Dictionary], system: String, base: String) -> Array[Dictionary]:
+	var best := {}
+	for item: Variant in packages:
+		if not item is Dictionary or not _valid_id(String(item.get("package_id", ""))) or not item.get("archives") is Dictionary or not item.archives.get(system) is Dictionary:
+			continue
+		var needs: Variant = item.get("compatibility")
+		var complete: bool = needs is Dictionary and needs.has_all(["contract", "app_min", "app_max_exclusive", "godot"])
+		var found := {"item": item, "version": String(item.get("version", "")), "problem": TvPackageVerifier.compatible(needs) if complete else "Angaben zur Verträglichkeit fehlen"}
+		var id := String(item.package_id)
+		var had: Dictionary = best.get(id, {})
+		var fits: bool = found.problem == ""
+		if had.is_empty() or (fits and had.problem != "") or (fits == (had.problem == "") and not TvPackageVerifier.older(found.version, had.version)):
+			best[id] = found
+	var out: Array[Dictionary] = []
+	for id: String in best:
+		var item: Dictionary = best[id].item
+		var file: Dictionary = item.archives[system]
+		var had: Array = present.filter(func(entry: Dictionary) -> bool: return entry.package_id == id)
+		var installed: String = had[0].version if had else ""
+		# Eine vorhandene neuere Fassung, etwa aus einer Datei, ist kein Anlass für ein Update.
+		var current: bool = not had.is_empty() and (had[0].content == file.get("content", "") or TvPackageVerifier.older(best[id].version, installed))
+		out.append({"package_id": id, "version": best[id].version, "title": String(item.get("title", id)),
+			"city": String(item.get("city", "")), "epoch": String(item.get("epoch", "")), "bytes": int(file.get("bytes", 0)), "base_bytes": int(file.get("base_bytes", 0)),
+			"url": Downloader.resolve(base, String(file.get("url", ""))), "content": String(file.get("content", "")),
+			"installed": installed, "current": current, "partial_bytes": 0, "problem": best[id].problem})
+	return out
 
 
 func _report_catalog(entries: Array[Dictionary], error: String) -> void:
 	_finish_thread()
+	for entry in entries:
+		entry.partial_bytes = partial_bytes(entry.package_id)
 	catalog_received.emit(entries, error)
 	_next()
 
@@ -492,16 +558,21 @@ func _finish_thread() -> void:
 func _report(package_id: String, error: String) -> void:
 	_finish_thread()
 	_loading = &""
-	if error == "":
-		_apply_pending()
+	if error == "" and package_id != "":
+		_checked[package_id] = true
+		var problem := _apply_pending()
+		error = problem.get(package_id, "")
 	finished.emit(StringName(package_id), error)
 	_next()
 
 
 ## Fertig geprüfte Downloads übernehmen. Ein eingebundenes Paket wird erst beim nächsten Start ersetzt.
-func _apply_pending() -> void:
+## Ergebnis: je Paket, das nicht übernommen werden konnte, der Grund. Die vorhandene Fassung bleibt dann.
+func _apply_pending() -> Dictionary:
+	var problems := {}
 	if not DirAccess.dir_exists_absolute(downloads_root):
-		return
+		return problems
+	_restore()
 	for name in DirAccess.get_files_at(downloads_root):
 		if name.ends_with(REMOVE_LATER):
 			var gone := name.trim_suffix(REMOVE_LATER)
@@ -514,13 +585,53 @@ func _apply_pending() -> void:
 		if not _valid_id(id) or _mounted.has(StringName(id)) or StringName(id) == _loading:
 			continue
 		var from := downloads_root.path_join(id)
-		var to := installed_root.path_join(id)
 		if DirAccess.dir_exists_absolute(from):
-			_clear(to)
-			DirAccess.remove_absolute(to)
-			DirAccess.make_dir_recursive_absolute(installed_root)
-			DirAccess.rename_absolute(from, to)
+			# Liegt der Download seit einem früheren Programmlauf da, wird er vor dem Übernehmen noch einmal ganz geprüft.
+			var key := _key()
+			var damage := "" if _checked.has(id) or key == null else TvPackageVerifier.verify(from, key, platform())
+			if damage != "":
+				problems[id] = "Die neue Fassung ist beschädigt (%s), die bisherige bleibt" % damage
+				_clear(from)
+				DirAccess.remove_absolute(from)
+			elif not _swap(id):
+				problems[id] = "Die neue Fassung lässt sich nicht übernehmen, die bisherige bleibt"
+				continue
+		_checked.erase(id)
 		DirAccess.remove_absolute(downloads_root.path_join(name))
+	return problems
+
+
+## Tauscht die installierte Fassung gegen den Download. Misslingt das, kommt die alte an ihren Platz zurück.
+func _swap(id: String) -> bool:
+	var from := downloads_root.path_join(id)
+	var to := installed_root.path_join(id)
+	var backup := downloads_root.path_join(id + BACKUP)
+	DirAccess.make_dir_recursive_absolute(installed_root)
+	var had := DirAccess.dir_exists_absolute(to)
+	if had and DirAccess.rename_absolute(to, backup) != OK:
+		return false
+	if DirAccess.rename_absolute(from, to) != OK:
+		if had:
+			DirAccess.rename_absolute(backup, to)
+		return false
+	_clear(backup)
+	DirAccess.remove_absolute(backup)
+	return true
+
+
+## Nach einem Abbruch mitten im Tausch: die gesicherte Fassung zurückholen oder wegräumen.
+func _restore() -> void:
+	for name in DirAccess.get_directories_at(downloads_root):
+		if not name.ends_with(BACKUP) or not _valid_id(name.trim_suffix(BACKUP)):
+			continue
+		var backup := downloads_root.path_join(name)
+		var to := installed_root.path_join(name.trim_suffix(BACKUP))
+		if not DirAccess.dir_exists_absolute(to):
+			DirAccess.make_dir_recursive_absolute(installed_root)
+			DirAccess.rename_absolute(backup, to)
+		else:
+			_clear(backup)
+			DirAccess.remove_absolute(backup)
 
 
 ## true, wenn eine neue Fassung bereitliegt und auf den nächsten Start wartet.
@@ -628,7 +739,7 @@ func remove(package_id: StringName) -> Error:
 		FileAccess.open(downloads_root.path_join(String(package_id) + REMOVE_LATER), FileAccess.WRITE).store_string("")
 	if _mounted.has(package_id) or package_id == _loading:
 		return ERR_BUSY
-	for folder: String in [installed_root.path_join(package_id), downloads_root.path_join(package_id)]:
+	for folder: String in [installed_root.path_join(package_id), downloads_root.path_join(package_id), downloads_root.path_join(String(package_id) + BACKUP)]:
 		_clear(folder)
 		DirAccess.remove_absolute(folder)
 	for ending: String in [".bereit", REMOVE_LATER]:

@@ -55,7 +55,11 @@ def write_catalog(args):
             return 1
         presets = (contracts.ROOT / "game" / "export_presets.cfg").read_text(encoding="utf-8")
         app = catalog.app_entry(args.app, re.search(r'version/name="([^"]+)"', presets)[1], int(re.search(r"version/code=([0-9]+)", presets)[1]))
-    print(catalog.write(args.dist, args.out, app, args.key))
+    previous = None
+    if args.previous:
+        # Nur ein Verzeichnis mit gültiger Signatur wird fortgeschrieben, sonst ginge Fremdes mit unserer Unterschrift hinaus.
+        previous = catalog.opened(pathlib.Path(args.previous).read_bytes(), args.public_key)["packages"]
+    print(catalog.write(args.dist, args.out, app, args.key, args.cities_url, args.cities_out, previous))
 
 
 def main():
@@ -82,6 +86,11 @@ def main():
     p.add_argument("--out", help="Zielordner, sonst dist")
     p.add_argument("--app", help="Ordner mit APK, Setup und MSI: nimmt diese App-Fassung als Update auf")
     p.add_argument("--key", help="privater Schlüssel (PEM) für verzeichnis.sig, nötig mit --app")
+    p.add_argument("--cities-url", default="", help="Adresse der Städteablage; erzeugt dazu das signierte stadtverzeichnis.json")
+    p.add_argument("--cities-out", help="Ordner für Stadtarchive und stadtverzeichnis.json, sonst --out")
+    p.add_argument("--previous", help="bisheriges stadtverzeichnis.json, dessen Einträge erhalten bleiben")
+    p.add_argument("--public-key", default=str(pathlib.Path(__file__).resolve().parents[1] / "game/core/paket-schluessel.pub"),
+                   help="Prüfschlüssel für --previous")
     p.set_defaults(run=write_catalog)
     p = commands.add_parser("serve", help="Ordner mit Paketen über HTTP anbieten")
     p.add_argument("dist")

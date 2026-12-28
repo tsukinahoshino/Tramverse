@@ -4,7 +4,12 @@ Je Stadt und Plattform entsteht eine Datei .tvpaket: Kopf, Manifest, Signatur, d
 ordered(). Was man weglassen darf, steht am Ende. Die App liest den Anfang und holt per HTTP-Range nur, was ihr fehlt.
 
 Pakete schützt ihr signiertes Manifest. Den Teil über die App schützt verzeichnis.sig, ohne sie nimmt die App kein Update an.
+
+Die offiziellen Städte liegen in der festen Veröffentlichung "stadtdaten", unabhängig von der App-Version. Ihr Verzeichnis
+stadtverzeichnis.json trägt Inhalt und Signatur in einer Datei, damit sich beides nur gemeinsam ändern kann. Archive heißen
+dort nach Version und Inhalt und werden nie überschrieben; ältere Einträge bleiben für ältere Apps stehen.
 """
+import base64
 import functools
 import hashlib
 import http.server
@@ -18,6 +23,7 @@ from . import package
 
 FILE_NAME = "verzeichnis.json"
 SIGNATURE_NAME = "verzeichnis.sig"
+CITY_NAME = "stadtverzeichnis.json"
 MAGIC = b"TVPAKET1"
 PLATFORMS = ("android", "windows")
 
@@ -51,10 +57,47 @@ def archive(folder, platform, target):
     return target
 
 
-def write(dist, out=None, app=None, key=None):
+def _stamp(manifest, platform):
+    """Kurze Kennung für den Archivnamen: ändert sich mit dem Inhalt oder den Anforderungen an die App."""
+    needs = json.dumps(manifest["compatibility"], sort_keys=True)
+    return hashlib.sha256((content(manifest, platform) + needs).encode()).hexdigest()[:10]
+
+
+def signed(catalog, key):
+    """Inhalt und Signatur in einer Datei."""
+    raw = json.dumps(catalog, ensure_ascii=False, indent=1).encode()
+    return json.dumps({"format": "tramverse.signed-catalog", "catalog": base64.b64encode(raw).decode(),
+                       "signature": base64.b64encode(package.sign(raw, key)).decode()}).encode()
+
+
+def opened(envelope, public_key):
+    """Inhalt eines signierten Verzeichnisses. ValueError, wenn die Signatur nicht passt."""
+    try:
+        data = json.loads(envelope)
+        raw, signature = (base64.b64decode(data[name], validate=True) for name in ("catalog", "signature"))
+    except (KeyError, TypeError, json.JSONDecodeError, ValueError) as error:
+        raise ValueError(f"kein signiertes Verzeichnis: {error}") from error
+    if data.get("format") != "tramverse.signed-catalog" or not package.verify_signature(raw, signature, public_key):
+        raise ValueError("die Signatur des Verzeichnisses stimmt nicht")
+    return json.loads(raw)
+
+
+def merge(old, new):
+    """Neue Einträge zu den vorhandenen: Je Paket, Version und Anforderungen gilt der neue, alles andere bleibt."""
+    def which(entry):
+        return entry["package_id"], entry["version"], json.dumps(entry["compatibility"], sort_keys=True)
+    replaced = {which(entry) for entry in new}
+    kept = [entry for entry in old if which(entry) not in replaced]
+    return sorted(kept + new, key=lambda entry: (entry["package_id"], _order(entry["version"])))
+
+
+def write(dist, out=None, app=None, key=None, base="", archives_to=None, previous=None):
     """Schreibt Archive und Verzeichnis über alle Pakete unter dist nach out. Je Paket zählt die neueste Version.
 
     app: Angaben zur App-Fassung (siehe app_entry), key: privater Schlüssel für verzeichnis.sig.
+    base: Adresse der Städteablage (endet mit /). Dann heißen die Archive nach ihrem Inhalt, liegen unter archives_to und
+    das Verzeichnis nennt ihre volle Adresse. Zusätzlich entsteht dort stadtverzeichnis.json; previous sind die Pakete des
+    bisherigen Verzeichnisses, die erhalten bleiben.
     """
     dist = pathlib.Path(dist)
     out = pathlib.Path(out) if out else dist
@@ -65,6 +108,8 @@ def write(dist, out=None, app=None, key=None):
         name = manifest["package_id"]
         if name not in newest or _order(manifest["version"]) > _order(newest[name][0]["version"]):
             newest[name] = (manifest, path.parent)
+    store = pathlib.Path(archives_to) if archives_to else out
+    store.mkdir(parents=True, exist_ok=True)
     packages = []
     for name, (manifest, folder) in sorted(newest.items()):
         archives = {}
@@ -72,8 +117,9 @@ def write(dist, out=None, app=None, key=None):
             files = ordered(manifest, platform)
             if not any(f["platform"] == platform for f in files):
                 continue
-            target = archive(folder, platform, out / f"Tramverse-Stadt-{name}-{manifest['version']}-{platform}.tvpaket")
-            archives[platform] = {"url": target.name, "bytes": sum(f["bytes"] for f in files), "base_bytes": sum(f["bytes"] for f in files if "part" not in f),
+            stamp = f"-{_stamp(manifest, platform)}" if base else ""
+            target = archive(folder, platform, store / f"Tramverse-Stadt-{name}-{manifest['version']}-{platform}{stamp}.tvpaket")
+            archives[platform] = {"url": base + target.name, "bytes": sum(f["bytes"] for f in files), "base_bytes": sum(f["bytes"] for f in files if "part" not in f),
                                   "content": content(manifest, platform)}
         packages.append({
             "package_id": name, "version": manifest["version"], "title": manifest["title"], "city": manifest["city"]["name"],
@@ -83,6 +129,9 @@ def write(dist, out=None, app=None, key=None):
     target.write_bytes(raw)
     if key:
         (out / SIGNATURE_NAME).write_bytes(package.sign(raw, key))
+        if base:
+            cities = {"format": "tramverse.catalog", "format_version": "2.0.0", "packages": merge(previous or [], packages)}
+            (store / CITY_NAME).write_bytes(signed(cities, key))
     return target
 
 

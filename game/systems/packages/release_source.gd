@@ -1,13 +1,18 @@
 extends RefCounted
-## Findet das Verzeichnis der offiziellen Veröffentlichungen auf GitHub. Alles läuft über HTTPS und ohne Konto.
+## Adressen der offiziellen Veröffentlichungen auf GitHub. Alles läuft über HTTPS und ohne Konto.
+##
+## Die App und die Städte liegen getrennt: Neue Fassungen der App stehen als v<Version> mit verzeichnis.json, die Städte in der
+## festen Veröffentlichung "stadtdaten", deren Adresse sich mit der App-Version nicht ändert.
 
 const PROJECT := "tsukinahoshino/Tramverse"
 const PAGE := "https://github.com/%s/releases" % PROJECT
 const LIST := "https://api.github.com/repos/%s/releases?per_page=10" % PROJECT
 const CATALOG := "verzeichnis.json"
 const SIGNATURE := "verzeichnis.sig"
-
-const Downloader := preload("res://systems/packages/downloader.gd")
+## Name der Städteablage. Sie ist nie ein App-Update.
+const DATA_TAG := "stadtdaten"
+const CITY_CATALOG := "https://github.com/%s/releases/download/stadtdaten/stadtverzeichnis.json" % PROJECT
+const ENVELOPE := "tramverse.signed-catalog"
 
 
 static func app_version() -> String:
@@ -47,7 +52,7 @@ static func releases(text: String) -> Array[Dictionary]:
 	if not data is Array:
 		return out
 	for item: Variant in data:
-		if not item is Dictionary or item.get("draft", false) or not item.get("assets") is Array:
+		if not item is Dictionary or item.get("draft", false) or String(item.get("tag_name", "")) == DATA_TAG or not item.get("assets") is Array:
 			continue
 		var links := {}
 		for asset: Variant in item.assets:
@@ -59,20 +64,12 @@ static func releases(text: String) -> Array[Dictionary]:
 	return out
 
 
-## Verzeichnis der Städte für diese App: das ihrer eigenen Fassung, sonst das neueste. {url, data, error}. Läuft im Faden.
-static func city_catalog(job: Downloader) -> Dictionary:
-	job.https_only = true
-	var own := "%s/download/v%s/%s" % [PAGE, app_version(), CATALOG]
-	var answer := job.fetch(own)
-	if answer.error == "":
-		return {"url": own, "data": answer.data, "error": ""}
-	if job.last_code != 404:
-		return {"url": own, "data": PackedByteArray(), "error": answer.error}
-	answer = job.fetch(LIST)
-	if answer.error != "":
-		return {"url": LIST, "data": PackedByteArray(), "error": answer.error}
-	var found := releases((answer.data as PackedByteArray).get_string_from_utf8())
-	if found.is_empty():
-		return {"url": LIST, "data": PackedByteArray(), "error": "Auf GitHub sind noch keine Städte zum Laden veröffentlicht. Eine Stadtdatei (.tvpaket) lässt sich trotzdem öffnen"}
-	answer = job.fetch(found[0].catalog)
-	return {"url": found[0].catalog, "data": answer.data, "error": answer.error}
+## Öffnet ein signiertes Verzeichnis: {data, error}. data ist der geprüfte Inhalt.
+static func open_signed(envelope: Variant, key: CryptoKey) -> Dictionary:
+	if not envelope is Dictionary or envelope.get("format") != ENVELOPE or not envelope.get("catalog") is String or not envelope.get("signature") is String:
+		return {"data": null, "error": "Das Stadtverzeichnis ist unvollständig oder kein Verzeichnis"}
+	var raw := Marshalls.base64_to_raw(envelope.catalog)
+	var signature := Marshalls.base64_to_raw(envelope.signature)
+	if raw.is_empty() or signature.is_empty() or key == null or not TvPackageVerifier.signed(raw, signature, key):
+		return {"data": null, "error": "Das Stadtverzeichnis trägt keine gültige Signatur"}
+	return {"data": JSON.parse_string(raw.get_string_from_utf8()), "error": ""}

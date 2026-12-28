@@ -20,7 +20,8 @@ signal finished(package_id: StringName, error: String)
 ## Je Paket: package_id, version, title, city, epoch, bytes (belegt), extra_bytes (weglassbarer Teil), full (Teil vorhanden), content,
 ## fictional, attribution und source (mitgeliefert oder geladen).
 @abstract func installed() -> Array[Dictionary]
-## Lädt das Verzeichnis (verzeichnis.json) von url, ohne Adresse das der offiziellen Veröffentlichungen.
+## Lädt das Verzeichnis von url, ohne Adresse das signierte offizielle. Scheitert das, kommen die Einträge des zuletzt geprüften
+## zusammen mit dem Fehlertext.
 @abstract func fetch_catalog(url: String) -> void
 ## Lädt ein Paket aus dem Archiv source_url (.tvpaket). Läuft schon ein Download, wartet es. Begonnene werden fortgesetzt.
 ## full: mit scharfem Luftbild. Ohne wird ein vorhandenes entfernt.

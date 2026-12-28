@@ -59,10 +59,22 @@ exportieren() {
 	rm -f "$target/Tramverse-$version.apk.idsig"
 }
 
-# Stadtarchive und das unterschriebene Verzeichnis, aus dem App-Updater und Städte-Seite lesen.
+# Stadtarchive und die unterschriebenen Verzeichnisse. <Ziel> wird die Veröffentlichung der App: EXE, MSI, APK und verzeichnis.json für
+# den App-Updater. Die Städte kommen nach <Ziel>/staedte und in die feste Veröffentlichung "stadtdaten", deren signiertes Verzeichnis
+# die bisherigen Einträge behält. Schlägt das Holen des bisherigen fehl, bricht der Bau ab, damit nichts verloren geht.
 verzeichnis() {
+	local url old code previous=()
 	schluessel_pruefen "$2"
-	python tools/tv.py catalog game/packages --out "$1" --app "$1" --key "$2"
+	url=https://github.com/${GITHUB_REPOSITORY:-tsukinahoshino/Tramverse}/releases/download/stadtdaten/
+	old=$(mktemp)
+	code=$(curl -sSL --retry 3 -o "$old" -w '%{http_code}' "${STADTVERZEICHNIS:-${url}stadtverzeichnis.json}") || { echo "Das bisherige Stadtverzeichnis ist nicht erreichbar" >&2; exit 1; }
+	case $code in
+		200 | 000) previous=(--previous "$old") ;;   # 000: eine Datei (STADTVERZEICHNIS=file://…)
+		404) echo "Noch kein Stadtverzeichnis, es wird neu angelegt" ;;
+		*) echo "Das bisherige Stadtverzeichnis antwortet mit $code" >&2; exit 1 ;;
+	esac
+	python tools/tv.py catalog game/packages --out "$1" --app "$1" --key "$2" --cities-url "$url" --cities-out "$1/staedte" "${previous[@]}"
+	rm -f "$old"
 	(cd "$1" && sha256sum Tramverse-* verzeichnis.json verzeichnis.sig > SHA256SUMS.txt && cat SHA256SUMS.txt)
 }
 

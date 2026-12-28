@@ -3,7 +3,7 @@ extends SceneTree
 ## tests/test_paketmanager.py, das auch die beschädigten Fassungen bereitstellt.
 ##
 ## godot --headless --path game --script res://tests/package_tests.gd -- <Abschnitt> <Basisadresse> <Arbeitsordner> <Prüfschlüssel>
-## Abschnitte: laden und update (brauchen den Server), datei, offline und entfernen (ohne Server).
+## Abschnitte: laden, zentral und update (brauchen den Server), datei, offline und entfernen (ohne Server).
 
 const PACKAGES := preload("res://systems/packages/city_packages.gd")
 const ID := &"testfeld-synthetic"
@@ -39,6 +39,8 @@ func _run() -> void:
 			await _load(base)
 		"datei":
 			await _file(base)
+		"zentral":
+			await _central(base, work)
 		"update":
 			await _update(base, work, args[3])
 		"offline":
@@ -188,7 +190,7 @@ func _update(base: String, work: String, key: String) -> void:
 	_check(wrong.state == TvUpdater.State.FAILED and "Prüfsumme" in wrong.message, "falsche Prüfsumme: %s" % wrong.message)
 	var forged: TvUpdater = await look.call("gefaelscht.json")
 	_check(forged.state == TvUpdater.State.FAILED and "Signatur" in forged.message, "fremde Signatur: %s" % forged.message)
-	for name: String in ["alt.json", "leer.json", "ohne.json"]:
+	for name: String in ["alt.json", "leer.json", "ohne.json", "daten.json"]:
 		var none: TvUpdater = await look.call(name)
 		_check(none.state == TvUpdater.State.CURRENT, "%s: kein Update, %s" % [name, none.message])
 	var gone: TvUpdater = await look.call("fehlt.json")
@@ -198,6 +200,102 @@ func _update(base: String, work: String, key: String) -> void:
 	secure.check()
 	await until.call(secure, TvUpdater.State.CHECKING)
 	_check(secure.state == TvUpdater.State.FAILED and "HTTPS" in secure.message, "ohne HTTPS wird nichts geladen: %s" % secure.message)
+
+
+## Das offizielle Stadtverzeichnis: Signatur, gemerkte Fassung, neuere Stadt, gescheitertes Übernehmen.
+func _central(base: String, work: String) -> void:
+	var made := _packages as PACKAGES
+	made.official_https = false
+	made.catalog_cache = work.path_join("gemerkt/stadtverzeichnis.json")
+	var look := func(name: String) -> Array:
+		made.official_url = base + "daten/" + name
+		return await _catalog("")
+
+	var forged: Array = await look.call("fremd.json")
+	_check(forged[0].is_empty() and "Signatur" in forged[1], "fremde Signatur ohne gemerkte Liste: %s" % [forged])
+	_check(not FileAccess.file_exists(made.catalog_cache), "Ungeprüftes wird nicht gemerkt")
+
+	var first: Array = await look.call("stadtverzeichnis.json")
+	_check(first[1] == "" and first[0].size() == 1 and first[0][0].version == "0.2.0", "signiertes Verzeichnis: %s" % [first])
+	if first[0].size() != 1:
+		return
+	var old_url: String = first[0][0].url
+	_check(FileAccess.file_exists(made.catalog_cache), "die geprüfte Liste wird gemerkt")
+	_check((await _install(old_url))[0] == "", "Laden aus der Städteablage")
+
+	var newer: Array = await look.call("neu.json")
+	_check(newer[1] == "" and newer[0].size() == 1, "ergänztes Verzeichnis: %s" % [newer])
+	var entry: Dictionary = newer[0][0]
+	_check(entry.version == "0.3.0" and entry.problem == "" and entry.installed == "0.2.0" and not entry.current,
+		"neuere Stadt unabhängig von der App-Version, unpassende 9.0.0 übergangen: %s" % [entry])
+	var kept := FileAccess.get_file_as_bytes(made.catalog_cache)
+
+	for pair: Array in [["fremd.json", "Signatur"], ["halb.json", "kein Tramverse"], ["veraendert.json", "Signatur"], ["ohne-signatur.json", "Verzeichnis"], ["fehlt.json", "noch keine Städte"]]:
+		var bad: Array = await look.call(pair[0])
+		_check(bad[0].size() == 1 and bad[0][0].version == "0.3.0" and pair[1] in bad[1] and "zuletzt geladene" in bad[1], "%s: die gemerkte Liste bleibt: %s" % [pair[0], bad[1]])
+		_check(FileAccess.get_file_as_bytes(made.catalog_cache) == kept, "%s überschreibt die gemerkte Liste nicht" % pair[0])
+	made.official_url = "http://127.0.0.1:1/stadtverzeichnis.json"
+	var offline: Array = await _catalog("")
+	_check(offline[0].size() == 1 and "zuletzt geladene" in offline[1], "ohne Netz gilt die gemerkte Liste: %s" % [offline])
+	made.official_https = true
+	var plain: Array = await look.call("neu.json")
+	_check("HTTPS" in plain[1], "das offizielle Verzeichnis nur über HTTPS: %s" % plain[1])
+	made.official_https = false
+
+	# Die Seite „Städte“: Ein Fehler leert die Liste nicht, ein gescheiterter Download bietet den nächsten Versuch an.
+	var page: VBoxContainer = load("res://app/package_page.gd").new()
+	page.set("_packages", _packages)
+	page.set("_settings", TvSettings.new())
+	page.set("_go", Button.new())
+	page.call("_on_catalog", newer[0], "")
+	page.call("_on_catalog", [] as Array[Dictionary], "Keine Verbindung")
+	_check(page.get("_entries").size() == 1, "die Liste auf der Seite bleibt")
+	page.call("_on_finished", ID, "Der Download ist unvollständig")
+	await process_frame
+	_check(_buttons(page.get("_list")).has("Erneut versuchen"), "nach einem Fehler gibt es „Erneut versuchen“: %s" % [_buttons(page.get("_list"))])
+	(page.get("_go") as Button).free()
+	page.sidebar.free()
+	(page.get("_list") as Node).free()
+	page.free()
+
+	var both := JSON.parse_string((Marshalls.base64_to_raw(JSON.parse_string(kept.get_string_from_utf8()).catalog)).get_string_from_utf8()) as Dictionary
+	for system: String in ["android", "windows"]:
+		var chosen := PACKAGES._entries(both.packages, [] as Array[Dictionary], system, base)
+		_check(chosen.size() == 1 and ("-%s-" % system) in chosen[0].url and chosen[0].version == "0.3.0", "%s bekommt sein Archiv: %s" % [system, chosen])
+
+	# Die Sicherung lässt sich nicht anlegen: Der Tausch scheitert, die alte Fassung bleibt benutzbar.
+	var block := made.downloads_root.path_join(String(ID) + ".alt")
+	FileAccess.open(block, FileAccess.WRITE).store_string("im Weg")
+	var failed: Array = await _install(entry.url)
+	_check("nicht übernehmen" in failed[0], "gescheitertes Übernehmen wird gemeldet: %s" % failed[0])
+	_check(_packages.installed()[0].version == "0.2.0" and _packages.verify(ID) == "", "die bisherige Fassung bleibt ganz")
+	DirAccess.remove_absolute(block)
+	var again: Array = await _install(entry.url)
+	_check(again[0] == "" and _packages.installed()[0].version == "0.3.0" and _packages.verify(ID) == "", "der nächste Versuch klappt: %s" % again[0])
+	_check(not DirAccess.dir_exists_absolute(block), "keine Sicherung bleibt liegen")
+
+	var older: Array = await look.call("stadtverzeichnis.json")
+	_check(older[0][0].current, "eine neuere vorhandene Fassung ist kein Update: %s" % [older[0][0]])
+
+	# Ein beschädigter Download aus einem früheren Programmlauf ersetzt nichts.
+	var pending := made.downloads_root.path_join(ID)
+	DirAccess.make_dir_recursive_absolute(pending)
+	DirAccess.copy_absolute(made.installed_root.path_join(ID).path_join("manifest.json"), pending.path_join("manifest.json"))
+	FileAccess.open(made.downloads_root.path_join(String(ID) + ".bereit"), FileAccess.WRITE).store_string("0.3.0")
+	_check(_packages.installed()[0].version == "0.3.0" and _packages.verify(ID) == "", "beschädigter Download wird verworfen: %s" % _packages.verify(ID))
+	_check(not DirAccess.dir_exists_absolute(pending), "und weggeräumt")
+
+	# Abbruch mitten im Tausch: Die gesicherte Fassung kommt beim nächsten Start zurück.
+	DirAccess.rename_absolute(made.installed_root.path_join(ID), block)
+	_check(_packages.installed().size() == 1 and _packages.verify(ID) == "", "nach dem Abbruch ist die Stadt wieder da")
+	made_wait()
+
+
+static func _buttons(node: Node) -> Array:
+	var out := [(node as Button).text] if node is Button else []
+	for child in node.get_children():
+		out.append_array(_buttons(child))
+	return out
 
 
 func made_wait() -> void:

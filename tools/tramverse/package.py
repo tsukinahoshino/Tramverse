@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 
+from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 
@@ -45,6 +46,15 @@ def public_pem(private_pem):
 def sign(data, private_pem):
     key = serialization.load_pem_private_key(pathlib.Path(private_pem).read_bytes(), password=None)
     return key.sign(data, padding.PKCS1v15(), hashes.SHA256())
+
+
+def verify_signature(data, signature, public_pem_path):
+    key = serialization.load_pem_public_key(pathlib.Path(public_pem_path).read_bytes())
+    try:
+        key.verify(signature, data, padding.PKCS1v15(), hashes.SHA256())
+    except InvalidSignature:
+        return False
+    return True
 
 
 def _assets(source, target, godot, platform):

@@ -20,6 +20,8 @@ var _again: Button
 var _entries: Array[Dictionary] = []
 ## Gewünschte Größe je Stadt. Fehlt sie, gilt die vorhandene.
 var _wish := {}
+## Fehlgeschlagene Downloads mit ihrem Grund, bis zum nächsten Versuch.
+var _failed := {}
 var _bars := {}
 var _confirm := &""
 
@@ -170,6 +172,10 @@ func _city(id: String, had: Dictionary, offer: Dictionary) -> void:
 			_packages.cancel(name_of)
 			_fill())]))
 		return
+	if _failed.has(id):
+		_list.add_child(TvLook.label(_failed[id], 15, TvLook.ACCENT))
+		if offer and offer.problem == "":
+			_list.add_child(_row([TvLook.button("Erneut versuchen", _retry.bind(offer, had))]))
 	if offer and offer.problem == "":
 		var names := ["Kompakt %s" % TvLook.megabytes(offer.base_bytes), "Voll %s" % TvLook.megabytes(offer.bytes)] if offer.bytes > offer.base_bytes else ["Laden %s" % TvLook.megabytes(offer.bytes)]
 		if had.is_empty():
@@ -193,6 +199,14 @@ func _city(id: String, had: Dictionary, offer: Dictionary) -> void:
 	if had.source == "geladen":
 		buttons.append(TvLook.button("Wirklich entfernen" if _confirm == name_of else "Entfernen", _remove.bind(name_of, had.city)))
 	_list.add_child(_row(buttons))
+
+
+func _retry(offer: Dictionary, had: Dictionary) -> void:
+	var wish: int = _wish.get(offer.package_id, _size_of(had))
+	_failed.erase(offer.package_id)
+	_packages.install(StringName(offer.package_id), offer.url, wish == FULL or offer.bytes == offer.base_bytes)
+	_message.text = "Wird noch einmal versucht."
+	_fill()
 
 
 func _remove(id: StringName, city: String) -> void:
@@ -272,6 +286,10 @@ func _on_finished(package_id: StringName, error: String) -> void:
 		if entry.package_id == String(package_id):
 			entry.partial_bytes = 0 if error == "" else _packages.partial_bytes(entry.package_id)
 			entry.current = not had.is_empty() and had.content == entry.content
+	if error != "" and error != "Angehalten" and package_id != &"":
+		_failed[String(package_id)] = error
+	else:
+		_failed.erase(String(package_id))
 	if error == "":
 		_wish.erase(String(package_id))
 		_message.text = "%s ist geladen und geprüft." % had.get("city", package_id)
@@ -285,6 +303,8 @@ func _on_finished(package_id: StringName, error: String) -> void:
 
 
 func _on_catalog(entries: Array[Dictionary], error: String) -> void:
-	_entries = entries
+	# Eine gescheiterte Abfrage leert die vorhandene Liste nicht.
+	if error == "" or not entries.is_empty():
+		_entries = entries
 	_message.text = error if error != "" else "Das Verzeichnis ist leer." if entries.is_empty() else ""
 	_fill()

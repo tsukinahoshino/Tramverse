@@ -297,7 +297,7 @@ func _on_finished(package_id: StringName, error: String) -> void:
 			_message.text += " Die neue Fassung gilt ab dem nächsten Start."
 			_again.visible = true
 	else:
-		_message.text = "%s: %s" % [had.get("city", package_id), error] if package_id != &"" else error
+		_message.text = "%s: %s" % [had.get("city", _offer(String(package_id)).get("city", package_id)), error] if package_id != &"" else error
 	# Der nächste wartende Download beginnt erst nach diesem Signal.
 	_fill.call_deferred()
 

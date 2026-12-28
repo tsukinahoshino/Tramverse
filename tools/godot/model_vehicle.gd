@@ -230,9 +230,6 @@ func _body(i: int, front: float) -> void:
 	_doors(wagon, body, origin)
 	_lights(wagon, path, origin)
 	_pantographs(wagon, body, origin)
-	if _profile.reconstruction.level == 5:
-		for side: float in [-1.0, 1.0]:
-			_attach.call(_root, path + ("/HinweisRechts" if side > 0.0 else "/HinweisLinks"), PlaceholderVehicle.hint(Vector3(side * (half + 0.012), 2.60, length / 2.0), side))
 
 
 ## Türblätter nach Lage und Seite zuordnen, das vordere zuerst.

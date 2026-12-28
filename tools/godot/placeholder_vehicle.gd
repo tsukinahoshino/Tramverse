@@ -5,7 +5,6 @@ extends RefCounted
 ##
 ## Örtliche Achsen: x rechts, y über Schienenoberkante, z nach hinten. Der Ursprung eines Wagenkastens liegt an seinem vorderen Ende.
 
-const LABEL := "PLATZHALTERMODELL · kein Original"
 const PAINT := Color("e9e7ea")
 const ACCENT := Color("d98aa8")
 const TRIM := Color("4a4650")
@@ -49,19 +48,6 @@ func build(profile: Dictionary, material: Callable, attach: Callable) -> Node3D:
 	for bogie: Dictionary in profile.bogies:
 		_bogie(root, bogie, parts)
 	return root
-
-
-## Aufschrift an der Seitenwand. Jedes Fahrzeug mit Rekonstruktionsstufe 5 trägt sie.
-static func hint(at: Vector3, side: float) -> Label3D:
-	var label := Label3D.new()
-	label.text = LABEL
-	label.font_size = 48
-	label.pixel_size = 0.0036
-	label.modulate = Color("5b4a55")
-	label.outline_size = 0
-	label.position = at
-	label.rotation.y = side * PI / 2.0
-	return label
 
 
 func _mesh(kit: MeshKit) -> MeshInstance3D:
@@ -116,8 +102,6 @@ func _body(root: Node3D, body: Dictionary, front: float, first: bool, last: bool
 	for side: float in [-1.0, 1.0]:
 		for entry: Array in doors[side]:
 			_door(root, entry, side, parts.get("doors", {}).get(entry[2].id, []))
-		var label := hint(Vector3(side * (_half + 0.012), 2.74, length / 2.0), side)
-		_attach.call(root, path + ("/HinweisRechts" if side > 0.0 else "/HinweisLinks"), label)
 	if first:
 		_lamps(root, parts.get("headlights", []), "licht-weiss", 0.13, 0.76, 0.62, Vector2(0.24, 0.15))
 	if last:

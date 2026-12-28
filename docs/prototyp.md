@@ -88,7 +88,7 @@ Der Mobile-Renderer, den Android nimmt, kann weder SSAO noch SSIL. Asphalt, Kopf
 
 - **Fahrleitung:** Masten als abgesetztes Rohr, Vieleck oder Schleuderbeton mit Ausleger, Isolatoren, Zugseil und Seitenhalter oder mit Querseilen, dazu Leuchten. Weiter weg steht eine einfachere Fassung.
 - **Signale:** Köpfe mit Linsenring und Schute, Tafeln in Form und Farbe nach BOStrab Anlage 4. Die Maße sind angenommen.
-- **Außenspiegel:** Im mobilen Renderer von Godot 4.8 stören Lampen, die nur eine zweite Ansicht sieht, das Hauptbild. Dort sieht der Spiegel deshalb keine Punktlampen und bekommt nachts mehr Grundlicht.
+- **Außenspiegel:** Im mobilen Renderer von Godot 4.8 stört eine zweite Ansicht das Hauptbild. Am Handy bleibt der Live-Spiegel deshalb nachts aus; am Tag sieht er keine Punktlampen.
 - **Gleis:** Im Schotter offene Schienen mit Klemmen auf jeder Schwelle, sonst Rillenschienen. Schienen mit Kopf, Steg und Fuß, Borde und Schotterbett als durchgehende Profile, Schwellen und Schotter mit Relief.
 - **Boden:** Das Luftbild bekommt aus der Nähe Asphalt-, Rasen- und Ziegelstruktur nach seiner Farbe. Diese Zuordnung ist geschätzt.
 - **Grün:** Bäume und Sträucher aus Stamm und Blattkarten, die sich im Wind bewegen, Grasbüschel ab der Stufe Hoch. Art und Standort sind frei gesetzt.

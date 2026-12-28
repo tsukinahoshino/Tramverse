@@ -445,10 +445,13 @@ class Checker:
         if not shows:
             return
         if c["kind"] == "switch":
+            # Ein Signal, das auch dunkel sein kann und wenigstens eine Lage anzeigt, lässt die andere dunkel.
+            partial = any("dunkel" in h["aspects"] for s in c["signal_ids"] for h in self.signal[s]["heads"]) and any(
+                e.startswith("switch_") for effects in shows.values() for e in effects)
             for sw in (w for w in self.d["track"]["switches"] if w["id"] == c["target_id"]):
                 for side in (b["side"] for b in sw["branches"]):
                     wanted = {f"switch_{side}{end}" for end, locked in (("", False), ("_locked", True)) if sw["locked"] in (locked, None)}
-                    if not any(wanted & effects for effects in shows.values()):
+                    if not partial and not any(wanted & effects for effects in shows.values()):
                         self.error("S8", c["id"], f"kein Signalbegriff passt zur Lage {side} und zum Verschluss von {sw['id']}")
         elif c["kind"] == "departure":
             if not any("depart" in effects for effects in shows.values()):

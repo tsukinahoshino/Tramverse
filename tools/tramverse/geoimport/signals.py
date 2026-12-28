@@ -29,6 +29,9 @@ POSTED_M = 100.0
 PRIORITY = {"mode": "priority", "min_green_s": 5, "amber_s": 3, "clearance_s": 3, "announce_m": 200, "transition_s": 3}
 # request: Feld „A 5“ am Fahrsignal, doors: Feld „T“. min_green_choices: je Anlage ein anderer Wert.
 PROFILE = {"program": {}, "request": False, "doors": False, "min_green_choices": []}
+# Ein Fahrsignal ohne bekannte Bilder bekommt die Richtungen, in die es binnen TURN_M weitergeht. Ab TURN_DEG gilt das als Abbiegen.
+TURN_M, TURN_DEG = 60.0, 25.0
+WAYS = ("left", "straight", "right")
 LAMPS = (("request", "anforderung", "A 5"), ("doors", "abfertigung", "A 1"))
 CROSSINGS = ("road", "pedestrian")
 # Feste Tafeln: OSM-Gruppe -> Anhang der Kennung, wenn am selben Punkt schon etwas steht
@@ -158,6 +161,43 @@ class Builder:
                 self.report.note(f"Signal {node}: Begriff {key} steht nicht im Signalkatalog, weggelassen")
         return out
 
+    def turns(self, spot):
+        """In welche Richtungen es hinter dieser Stelle weitergeht: Teilmenge von left, straight, right."""
+        sid, at, travel = spot
+        heading = lambda s, m, way: self.t.point(s, m)[2] + (0 if way == "forward" else 180)
+        first = heading(sid, at, travel)
+        found, queue = set(), [(sid, travel, at, TURN_M)]
+        while queue:
+            here, way, start, left = queue.pop()
+            forward = way == "forward"
+            room = self.t.length[here] - start if forward else start
+            onward = [s for s in self.paths.next((here, way)) if self.paths.allowed(*s)]
+            if left <= room or not onward:
+                end = start + min(left, room) if forward else start - min(left, room)
+                change = (heading(here, end, way) - first + 180) % 360 - 180
+                found.add("right" if change > TURN_DEG else "left" if change < -TURN_DEG else "straight")
+                continue
+            queue += [(*s, 0.0 if s[1] == "forward" else self.t.length[s[0]], left - room) for s in onward]
+        return found
+
+    def drive_heads(self, node, tags, spot):
+        """Signalgeber eines Fahrsignals. Fehlen Bilder in OSM, ergänzt der Import Halt, Halt erwarten und die Richtungen voraus."""
+        known = self.aspects(node, "main", tags)
+        code = {self.types[c]["effect"]: c for c in self.types if self.types[c]["group"] == "F"}
+        stop, expect = code["stop"], code["expect_stop"]
+        go = [c for c in known if self.types[c]["effect"].startswith("proceed")]
+        split = "pro Abbiegerichtung" in tags.get("note", "")
+        unknown = stop not in known or not go
+        if unknown or split:
+            ahead = self.turns(spot)
+            go += [code[f"proceed_{way}"] for way in WAYS if way in ahead and code[f"proceed_{way}"] not in go]
+            self.report.note(f"Fahrsignal {node}: Signalbilder unvollständig in OSM, nach dem Gleisverlauf angenommen: {', '.join([stop, expect, *go])}")
+        go.sort(key=lambda c: WAYS.index(self.types[c]["effect"].removeprefix("proceed_")) if self.types[c]["effect"].removeprefix("proceed_") in WAYS else 1)
+        if split and len(go) > 1:       # je Richtung ein eigener Geber
+            return [{"id": f"fahrt-{i + 1}" if i else "fahrt", "aspects": [stop, expect, c], "initial": stop} for i, c in enumerate(go)]
+        aspects = [stop, expect, *go] if unknown else known
+        return [{"id": "fahrt", "aspects": aspects, "initial": stop}]
+
     def placement(self, node, suffix, spot, mount, heads, controller=None):
         kind, side, offset, height = mount
         return {"id": f"sl-{self.t.label(node)}{suffix}", "segment_id": spot[0], "at_m": round(spot[1], 4), "applies_to": spot[2], "mount": kind, "side": side,
@@ -172,6 +212,10 @@ class Builder:
             # Manche Tafeln stehen ohne Regelwerk als railway:signal:tram=st7 in OSM.
             if re.fullmatch(r"(st|sh|so|g) ?\d+ ?a?", bare := tags.get("railway:signal:tram", "")):
                 groups["tram"] = RULES + bare
+            # Tempotafeln der Verkehrsbetriebe stehen teils ohne Signalcode in OSM. Welche Tafel es ist, ist angenommen.
+            if not groups and "Verkehrsbetriebe" in tags.get("operator", "") and tags.get("railway:signal:speed_limit:speed", "").isdigit():
+                groups["speed_limit"] = RULES + "g2a"
+                self.report.note(f"Signal {node}: Tempotafel ohne Signalcode, als G 2 a angenommen")
             if not groups:
                 self.report.note(f"Signal {node}: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen")
                 continue
@@ -195,18 +239,12 @@ class Builder:
             mount = self.place_board(tags, spot, self.mast(*spot))
             name = f"sl-{self.t.label(node)}"
             if "main" in groups:
-                aspects = self.aspects(node, "main", tags)
-                effects = {self.types[a]["effect"] for a in aspects}
-                stop = next((a for a in aspects if self.types[a]["effect"] == "stop"), None)
-                if stop is None or not any(e.startswith("proceed") for e in effects):
-                    self.report.warn(f"Signal {node}: OSM nennt nicht Halt und Fahrt, übersprungen")
-                else:
-                    near[name] = self.guards(node, spot)
-                    head = {"id": "fahrt", "aspects": aspects, "initial": stop}
-                    if not near[name]:
-                        head = {"id": "fahrt", "aspects": [DARK, *aspects], "initial": DARK}
-                        self.report.note(f"Fahrsignal {node}: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel")
-                    placed.append(self.placement(node, "", spot, mount, [head]))
+                near[name] = self.guards(node, spot)
+                heads = self.drive_heads(node, tags, spot)
+                if not near[name]:
+                    heads = [{**head, "aspects": [DARK, *head["aspects"]], "initial": DARK} for head in heads]
+                    self.report.note(f"Fahrsignal {node}: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel")
+                placed.append(self.placement(node, "", spot, mount, heads))
             if "switch" in groups and not self.contact(groups["switch"]):
                 above = (*mount[:3], mount[3] + HEAD_M) if "main" in groups else mount
                 self.points_signal(node, tags, spot, above, placed, controllers)
@@ -322,13 +360,15 @@ class Builder:
         name = f"sl-{self.t.label(node)}-w"
         shown = {re.sub(r"^switch_|_locked$", "", self.types[a]["effect"]) for a in aspects}
         switch = next((w for w in self.track["switches"] if w["id"] == key), None)
-        if switch is None or len(shown) != len(switch["branches"]):
+        if switch is not None and shown and len(shown) < len(switch["branches"]) and shown <= {b["side"] for b in switch["branches"]}:
+            aspects = [DARK, *aspects]       # die andere Lage zeigt das Signal nicht an
+        elif switch is None or len(shown) != len(switch["branches"]):
             if aspects:
                 self.report.note(f"Weichensignal {node}: {'keine Weiche voraus' if switch is None else 'passt nicht zur nächsten Weiche ' + key}, das Signal bleibt dunkel")
                 placed.append(self.placement(node, "-w", spot, mount, [{"id": "weiche", "aspects": [DARK, *aspects], "initial": DARK}]))
             return
         sides = [b["side"] for b in switch["branches"]]
-        if set(sides) != shown:
+        if not shown <= set(sides):
             # Die Zweige stehen von links nach rechts. Das Signal sagt, wie die Fahrtrichtungen dort heißen.
             order = [s for s in ("left", "straight", "right") if s in shown]
             for branch, side in zip(switch["branches"], order):
@@ -355,6 +395,12 @@ class Builder:
             if s["controller_id"] and s["heads"][0]["id"] == "fahrt" and str(s["controller_id"]).startswith("ct-"):
                 s["heads"] += [{"id": head, "aspects": [DARK, code], "initial": DARK} for wanted, head, code in LAMPS
                                if self.profile[wanted] and code in self.types]
+        # Ein Weichensignal am selben Punkt hängt über allen Gebern.
+        by_id = {s["id"]: s for s in placed}
+        for s in placed:
+            points = by_id.get(s["id"] + "-w")
+            if points and s["heads"][0]["id"] == "fahrt" and s["mount"] == "overhead":
+                points["height_m"]["value"] = round(s["height_m"]["value"] + HEAD_M * len(s["heads"]), 2)
 
     def junctions(self, near, placed):
         """Übergänge zu Kreuzungen zusammenfassen: was ein Signal gemeinsam sichert und was an derselben Straße liegt."""

@@ -33,7 +33,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Straßennetz km: 9.8
 - Straßen- und Wegstücke an Querungen (angenommen): 0
 - Geschwindigkeitstafeln mit Wirkung auf das Tempo: 12
-- Signale aus OSM (Standort unbestätigt): 70
+- Signale aus OSM (Standort unbestätigt): 71
 - Übergänge mit Ampelsteuerung: 13
 - Fahrweg Hauptbahnhof – Stadtpromenade – Bonnaskenplatz m: 2574
 - Fahrweg Goethestraße – Altmarkt – Hauptbahnhof m: 2257
@@ -58,7 +58,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Signal 12527558095: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o5820769585-o5820769590. Fahrtrichtung oder Signal prüfen
 - Signal 12527558097: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o3202160467-o12527558097. Fahrtrichtung oder Signal prüfen
 - Signal 12630714965: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-p4-o3201785661. Fahrtrichtung oder Signal prüfen
-- 70 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
+- 71 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
 
 ## Hinweise
 
@@ -101,7 +101,6 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Weichensignal 13571352137: passt nicht zur nächsten Weiche sw-o3202318369, das Signal bleibt dunkel
 - Signal 14020273596: Tafel DE-BOStrab:st25 steht nicht im Signalkatalog, übersprungen
 - Signal 14020314839: Tafel DE-BOStrab:st25 steht nicht im Signalkatalog, übersprungen
-- Signal 14020314840: Tafel DE-BOStrab:st24a steht nicht im Signalkatalog, übersprungen
 - Ampel ct-o1324905551: cx-o1324905551, cx-o3202160761, Signale sl-o12023011411
 - Ampel ct-o1325055357: cx-o1325055357, Signale sl-o3202206761
 - Ampel ct-o3202151368: cx-o3202151368, cx-o3202232961, Signale sl-o10629600603

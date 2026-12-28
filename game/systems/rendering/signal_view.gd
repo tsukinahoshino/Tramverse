@@ -22,12 +22,17 @@ const SIGN_BLUE := Color(0.03, 0.17, 0.52, 0.0)
 const SIGN_YELLOW := Color(0.96, 0.70, 0.04, 0.0)
 const SIGN_WHITE := Color(0.90, 0.90, 0.88, 0.0)
 const SIGN_BLACK := Color(0.05, 0.05, 0.055, 0.0)
+## So weit rechts neben dem Fahrdraht hängt ein Signal über dem Gleis, damit der Draht seine Leuchten nicht verdeckt. Annahme.
+const BESIDE_WIRE_M := 0.45
+const SIGN_RED := Color(0.66, 0.05, 0.04, 0.0)
+const SIGN_GREEN := Color(0.02, 0.36, 0.14, 0.0)
 ## Bild der Tafel laut Signalkatalog -> [Breite, Höhe, Grund, Rand oder null, Schriftfarbe, Aufschrift oder leer für die Kennziffer].
 ## Farben und Bilder nach BOStrab Anlage 4, die Maße sind angenommen.
 const PLATES := {"sign_yellow_value": [0.30, 0.36, SIGN_YELLOW, null, Color.BLACK, ""], "sign_white_e": [0.30, 0.36, SIGN_WHITE, null, Color.BLACK, "E"],
 	"sign_framed_value": [0.30, 0.36, SIGN_WHITE, SIGN_BLACK, Color.BLACK, ""], "sign_framed_h": [0.30, 0.36, SIGN_WHITE, SIGN_BLACK, Color.BLACK, "H"],
 	"sign_blue_s": [0.30, 0.30, SIGN_BLUE, null, Color.WHITE, "S"], "sign_blue_w": [0.30, 0.30, SIGN_BLUE, null, Color.WHITE, "W"],
 	"sign_blue_t": [0.30, 0.30, SIGN_BLUE, null, Color.WHITE, "T"], "chevron_down_bar": [0.30, 0.30, SIGN_BLACK, null, Color.WHITE, ""],
+	"sign_give_way": [0.34, 0.34, SIGN_YELLOW, SIGN_RED, Color.BLACK, ""], "sign_priority_tram": [0.34, 0.34, SIGN_YELLOW, SIGN_GREEN, Color.BLACK, ""],
 	"sign_diamonds": [0.20, 0.72, SIGN_BLACK, null, Color.WHITE, ""], "sign_triangle_value": [0.0, 0.0, SIGN_YELLOW, null, Color.BLACK, ""]}
 
 var _faces := {}          # "Signal/Kopf" -> [Material, angezeigter Begriff]
@@ -45,13 +50,19 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 			list[row.head_id] = row.code
 	var housing := surfaces.shader("furniture")
 	var noted: Array[Vector3] = []
+	# Oberkante aller Signale einer Stelle: Der Hinweis steht über dem höchsten und verdeckt keins.
+	var tops := {}
+	for row in city.rows("SELECT segment_id, at_m, applies_to, side, height_m, id FROM signal"):
+		var spot_key := [row.segment_id, row.at_m, row.applies_to]
+		var base: float = (4.6 if row.side == "above" else 2.5) if row.height_m == null else row.height_m
+		tops[spot_key] = maxf(tops.get(spot_key, 0.0), base + HEAD_M * heads.get(row.id, {}).size())
 	for row in city.rows("SELECT id, segment_id, at_m, applies_to, mount, side, offset_m, height_m, value_kmh, position_claim FROM signal ORDER BY height_m DESC, id"):
 		var spot := track.sample(PackedFloat64Array([track.segment_index(row.segment_id), row.at_m]))
 		var a := deg_to_rad(spot[3]) + (0.0 if row.applies_to == "forward" else PI)
 		var travel := Vector2(sin(a), cos(a))
 		var right := Vector2(travel.y, -travel.x)
 		var offset: float = 2.2 if row.offset_m == null else row.offset_m
-		var sideways := 0.0 if row.side == "above" else (offset if row.side == "right" else -offset)
+		var sideways := BESIDE_WIRE_M if row.side == "above" else (offset if row.side == "right" else -offset)
 		var at := Vector2(spot[0], spot[1]) + right * sideways
 		var height: float = (4.6 if row.side == "above" else 2.5) if row.height_m == null else row.height_m
 		var foot := map.to_world(at.x, at.y, spot[2])
@@ -68,7 +79,7 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 		var kit := MeshTools.new()
 		if row.side == "above":
 			for side: float in [-0.09, 0.09]:
-				kit.rod(Vector3(side, height - 0.10, -0.03), Vector3(side * 0.3, WIRE_M + 0.02, -0.13), 0.007, POLE, 5)      # Klemme am Fahrdraht
+				kit.rod(Vector3(side, height - 0.10, -0.03), Vector3(side * 0.3 - BESIDE_WIRE_M, WIRE_M + 0.02, -0.13), 0.007, POLE, 5)      # Klemme am Fahrdraht
 				kit.rod(Vector3(side, height + 0.10, -0.03), Vector3(side, height + HEAD_M * (names.size() - 0.5) + 0.12, -0.10), 0.008, POLE, 5)
 		else:
 			_pole(kit, height + HEAD_M * names.size())
@@ -108,7 +119,7 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 			note.pixel_size = 0.0028
 			note.modulate = Color(1.0, 0.85, 0.9)
 			note.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			note.position = Vector3(0, height + HEAD_M * names.size() + 0.2, 0)
+			note.position = Vector3(0, tops[[row.segment_id, row.at_m, row.applies_to]] + 0.2, 0)
 			note.visibility_range_end = 22.0
 			node.add_child(note)
 		count += 1
@@ -171,6 +182,18 @@ func _board(node: Node3D, kit: MeshTools, centre: Vector3, code: String, type: A
 			_stroke(kit, front, Vector2(-0.095, 0.075), Vector2(0.095, 0.075))
 			_stroke(kit, front, Vector2(-0.092, 0.020), Vector2(0.006, -0.086))
 			_stroke(kit, front, Vector2(0.092, 0.020), Vector2(-0.006, -0.086))
+			return
+		"sign_give_way":         # rot umrandetes Dreieck auf der Spitze
+			var top := front.z + 0.001
+			for layer: Array in [[1.0, 0.0, SIGN_RED], [0.6, 0.001, SIGN_YELLOW]]:
+				var scale: float = layer[0]
+				kit.triangle(centre + Vector3(-0.11 * scale, 0.065 * scale, top + layer[1]), centre + Vector3(0.11 * scale, 0.065 * scale, top + layer[1]), centre + Vector3(0, -0.125 * scale, top + layer[1]), Vector3.BACK, layer[2])
+			return
+		"sign_priority_tram":    # grünes Quadrat auf der Spitze, davor ein Wagen
+			var at := front + Vector3(0, 0, 0.001)
+			kit.quad(at + Vector3(-0.115, 0, 0), at + Vector3(0, -0.115, 0), at + Vector3(0.115, 0, 0), at + Vector3(0, 0.115, 0), Vector3.BACK, SIGN_GREEN)
+			kit.box(centre + Vector3(0, -0.005, at.z + 0.001), Vector3(0.085, 0.075, 0.002), SIGN_BLACK)
+			_stroke(kit, front + Vector3(0, 0, 0.003), Vector2(-0.030, 0.050), Vector2(0.030, 0.050), 0.010)
 			return
 		"sign_blue_t":
 			_stroke(kit, front, Vector2(-0.09, 0.075), Vector2(0.09, 0.075), 0.040)

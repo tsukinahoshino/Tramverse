@@ -355,6 +355,9 @@ func _update() -> void:
 						var lamp := _junctions.lamps(id, signal_id)
 						var way: Array = PROCEED if lamp.turn == &"" else ["proceed_" + String(lamp.turn)] + PROCEED
 						_show(signal_id, way if state_of == &"proceed" else ["expect_stop", "stop"] if state_of == &"expect_stop" else STOP)
+						# Ein Geber je Richtung: Nur der passende zeigt Fahrt, die anderen Halt.
+						if state_of == &"proceed" and lamp.turn != &"":
+							_stop_other_ways(signal_id, "proceed_" + String(lamp.turn))
 						for head: String in LAMPS:
 							for code: String in _heads.get(String(signal_id), {}).get(head, []):
 								if code != "dunkel":
@@ -368,6 +371,11 @@ func _update() -> void:
 						wanted.reverse()
 					for signal_id: StringName in c.signals:
 						_show(signal_id, wanted)
+						# Zeigt das Signal nicht jede Lage an, bleibt es sonst dunkel.
+						for head: String in _heads.get(String(signal_id), {}):
+							var codes: PackedStringArray = _heads[String(signal_id)][head]
+							if codes.has("dunkel") and not Array(codes).any(func(code: String) -> bool: return wanted.has(_effects.get(code, ""))):
+								_set_aspect(StringName("%s/%s" % [signal_id, head]), "dunkel")
 			&"departure":
 				for signal_id: StringName in c.signals:
 					if _departures.has(id):
@@ -378,6 +386,23 @@ func _update() -> void:
 							_set_aspect(key, _initial[key])
 	if road != _road:
 		_road = road
+
+
+## Hat ein Signal mehrere Fahrtgeber, zeigen die ohne die gewünschte Richtung Halt, sofern einer sie hat.
+func _stop_other_ways(signal_id: StringName, wanted: String) -> void:
+	var heads: Dictionary = _heads.get(String(signal_id), {})
+	var other: Array[String] = []
+	var found := false
+	for head: String in heads:
+		var effects := Array(heads[head]).map(func(code: String) -> String: return _effects.get(code, ""))
+		if effects.has(wanted):
+			found = true
+		elif effects.has("stop"):
+			other.append(head)
+	for head in other if found else ([] as Array[String]):
+		for code: String in heads[head]:
+			if _effects.get(code, "") == "stop":
+				_set_aspect(StringName("%s/%s" % [signal_id, head]), code)
 
 
 ## Je Kopf der erste Begriff, dessen Wirkung in wanted zuerst vorkommt. Hat der Kopf keinen, bleibt er.
@@ -424,6 +449,11 @@ func ahead(from: TvTrackPosition, distance_m: float) -> Array[TvSignalView]:
 					var code: String = _aspects[StringName("%s/%s" % [row.id, head])]
 					view.aspects.append(code)
 					view.effects.append(_effects.get(code, ""))
+				# Zeigt ein Geber Fahrt, gilt das Halt der Geber für andere Richtungen diesem Kurs nicht.
+				if Array(view.effects).any(func(effect: String) -> bool: return effect.begins_with("proceed")):
+					for i in view.effects.size():
+						if view.effects[i] == "stop":
+							view.effects[i] = "none"
 				out.append(view)
 		var room := _track.segment_length_m(at.segment) - at.offset_m if at.facing_forward else at.offset_m
 		var next := _track.advance(at, room + 1e-6, _sides)

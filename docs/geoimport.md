@@ -138,13 +138,16 @@ Nach jedem Lauf `review/vorschau.png` und `review/import-report.md` ansehen.
 | `g1a`, `g2a`, `g3`, `g4` | Geschwindigkeitstafeln. Hinter `g2a` und `g4` sinkt das Tempo auf den Wert der Tafel, bis zur nächsten Tafel, höchstens 100 m weit |
 | `sh7`, `bü2` | Haltetafel und Überwachungssignal |
 | Übergang mit Ampel, aber ohne Signal davor | Steuerung ohne Mast, die Anzeige nennt sie „Simulationshilfe“ |
+| Fahrsignal ohne oder mit unvollständigen Signalbildern | Halt, Halt erwarten und die Richtungen, in die das Gleis weiterführt (angenommen). Nennt OSM einen Geber je Abbiegerichtung, entsteht je Richtung einer |
+| `st23`, `st24a` | Vorfahrtstafeln, Bild nach der Erfurter Signalordnung (F 6, F 7) |
+| Tempotafel der Verkehrsbetriebe ohne Signalcode | als `g2a` angenommen |
 | Fahrsignal ohne erkennbaren Übergang | Signal ohne Aufgabe, bleibt dunkel, steht im Bericht |
 
 Aus OSM stammen Lage, Fahrtrichtung und Begriffe. Nennt OSM die Seite (`position`), gilt sie; steht dort ein anderes Gleis im Weg, hängt die Tafel über dem Gleis. Angenommen sind sonst Mastseite, Abstand, Höhe, Zuordnung und Schaltzeiten (Vorrang für die Bahn, Straße mindestens 5 s grün, 3 s gelb, 3 s Räumzeit, 3 s „Halt erwarten“, Voranmeldung 200 m). Je Stadt weicht `signal_profile` in der Importbeschreibung davon ab: `program` überschreibt Werte, `min_green_choices` verteilt verschiedene Grünzeiten auf die Anlagen, `request` und `doors` geben Fahrsignalen mit Ampelsteuerung die Felder „A 5“ und „A 1“. Auch das sind Simulationswerte; belegt ist nur, dass die Erfurter Signalordnung „A 5“ kennt. Der Begriff `w0` steht weder in der BOStrab noch im OSM-Wiki und wird weggelassen.
 
 | | Potsdam | Cottbus | Erfurt | Brandenburg |
 |---|---|---|---|---|
-| Fahrsignale | 129 | 11 | 1 | – |
+| Fahrsignale | 129 | 11 | 2 | – |
 | Weichensignale | 15 | 16 | 1 | – |
 | Tafeln für Tempo | – | 18 | 6 | – |
 | Tafeln der Fahrleitung | 19 | 25 | 1 | – |

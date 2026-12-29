@@ -46,9 +46,49 @@
    "meta": "mt-signal-steuerung-angenommen"
   },
   {
+   "id": "ct-o1507720622",
+   "kind": "road_intersection",
+   "target_id": "cx-o1507720622",
+   "crossing_ids": [
+    "cx-o469441593"
+   ],
+   "signal_ids": [],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 4
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
    "id": "ct-o3659420952",
    "kind": "level_crossing",
    "target_id": "cx-o3659420952",
+   "signal_ids": [],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 4
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
+  {
+   "id": "ct-o4386029567",
+   "kind": "road_intersection",
+   "target_id": "cx-o4386029567",
+   "crossing_ids": [
+    "cx-o4386029568"
+   ],
    "signal_ids": [],
    "detector_ids": [],
    "program_claim": "generic",

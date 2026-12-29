@@ -205,7 +205,7 @@ Ein Archiv besteht aus der Kennung `TVPAKET1`, zwei Längen (je 4 Byte), Manifes
 
 ## Haltestellen in Brandenburg
 
-Nach Fotos vom Dezember 2026: hohes Schild mit runden Ecken am grünen Mast (Zeichen 224, Name der Haltestelle, je Zeile Linie und „Richtung …“, Ziele in Hohenstücken zusammengefasst) und zwei Bauarten von Wartehäuschen, eine mit silbernem Rahmen und gelben Glasstreifen, eine dunkle mit gewölbtem Dach und Leuchtkästen. Maße, Farben und welche Bauart an welchem Halt steht, sind angenommen. Werbung, Logos und Telefonnummern fehlen bewusst.
+Nach Fotos vom Dezember 2026: hohes Schild mit runden Ecken am grünen Mast (Zeichen 224, Name der Haltestelle, je Zeile Linie und „Richtung …“, Ziele in Hohenstücken zusammengefasst) und zwei Bauarten von Wartehäuschen, eine mit silbernem Rahmen und gelben Glasstreifen, eine dunkle mit gewölbtem Dach und Leuchtkästen. Maße, Farben und welche Bauart an welchem Halt steht, sind angenommen. Die Liniennummern sind gelb (1) und grün (6) wie auf den Aushängen, Fahrten in den Betriebshof stehen nicht auf dem Schild. Werbung, Logos und Telefonnummern fehlen bewusst.
 
 ## Updates
 

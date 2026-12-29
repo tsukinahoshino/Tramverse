@@ -15,7 +15,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Segmente: 211
 - Gleislänge m: 32269.4
 - Weichen: 93
-- Kreuzungen: 122
+- Kreuzungen: 126
 - Haltestellen: 34
 - Bahnsteige: 71
 - größte Abweichung von der OSM-Linie m: 0.85
@@ -31,9 +31,9 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Straßen aus OSM: 70
 - Straßenknoten: 22
 - Straßennetz km: 17.5
-- Straßen- und Wegstücke an Querungen (angenommen): 23
+- Straßen- und Wegstücke an Querungen (angenommen): 25
 - Signale aus OSM (Standort unbestätigt): 0
-- Übergänge mit Ampelsteuerung: 9
+- Übergänge mit Ampelsteuerung: 13
 - Fahrweg Ring im Uhrzeigersinn m: 2352
 - Fahrweg Ring gegen den Uhrzeigersinn m: 2373
 - Fahrweg Linie 1, ganze Strecke m: 9021
@@ -86,7 +86,9 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
 - Ampel ct-o11543687184: cx-o11543687184, cx-o12186787351, cx-o12186787352, cx-o12186787353, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
 - Ampel ct-o12556134700: cx-o12556134700, cx-o12556136401, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel ct-o1507720622: cx-o1507720622, cx-o469441593, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
 - Ampel ct-o3659420952: cx-o3659420952, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
+- Ampel ct-o4386029567: cx-o4386029567, cx-o4386029568, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
 - Ampel ct-o8712276027: cx-o8712276027, cx-o8712276028, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
 
 ## Quellen und Lizenzen
@@ -255,7 +257,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - src-lod2-334-5808-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 12ac02435d8291f5…
 - src-lod2-334-5809-ausschnitt: 3D-Gebäudemodelle LoD2 Brandenburg (Landesvermessung und Geobasisinformation Brandenburg (LGB)), abgerufen 2026-12-26, Lizenz lic-dl-de-by-lgb, SHA-256 40bb5c4e0657a05d…
 - src-masten: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 9205311abcec8445…
-- src-netz-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 3f4e681669cc34eb…
+- src-netz-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 d3f4f2486b1e7977…
 - src-strassen-osm: OpenStreetMap-Auszug (OpenStreetMap-Mitwirkende), abgerufen 2026-12-26, Lizenz lic-odbl-osm, SHA-256 1f5717b1db4efccc…
 
 ## Namensnennung für die App

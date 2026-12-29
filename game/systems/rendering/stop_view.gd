@@ -30,6 +30,8 @@ const BB_WIDE := 0.62
 const BB_X := -0.40            # Mitte des Schilds neben dem Mast, vom Gleis weg
 const BB_ROWS := 3
 const BB_ROW_M := 0.22
+## Farben der Liniennummern nach den Aushängen in Brandenburg.
+const BB_LINE_COLOURS := {"1": Color("e6b400"), "6": Color("006600")}
 
 ## Ein Bahnsteig: Lage der Teile in Weltkoordinaten, x zum Gleis, z entlang der Kante.
 class Place:
@@ -50,6 +52,7 @@ class Front:
 	var names: Array[Label3D] = []
 	var lines: Array[Label3D] = []
 	var targets: Array[Label3D] = []       # Ziele auf dem Brandenburger Schild
+	var numbers: Array[Array] = []         # je Seite die farbigen Liniennummern dort
 	var plans: Array[Label3D] = []
 	var columns: Array[Array] = []        # je Seite [Linie, Ziel, Minuten]
 	var clocks: Array[Label3D] = []
@@ -96,6 +99,10 @@ func _front(world: Node3D) -> Front:
 		made.lines.append(_label(made.root, 56, 0.0021, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER))
 		made.plans.append(_label(made.root, 32, 0.00095, INK, HORIZONTAL_ALIGNMENT_LEFT))
 		made.targets.append(_label(made.root, 30, 0.0019, INK, HORIZONTAL_ALIGNMENT_LEFT))
+		var digits: Array[Label3D] = []
+		for slot in BB_ROWS:
+			digits.append(_label(made.root, 64, 0.0019, INK, HORIZONTAL_ALIGNMENT_LEFT))
+		made.numbers.append(digits)
 		var row: Array[Label3D] = []
 		for column in 3:
 			row.append(_label(made.root, 44, 0.0019, LED, HORIZONTAL_ALIGNMENT_RIGHT if column == 2 else HORIZONTAL_ALIGNMENT_LEFT))
@@ -191,7 +198,7 @@ func _write_sign(front: Front, i: int, place: Place, turn: Basis, face: float) -
 	var numbers := PackedStringArray()
 	var targets := PackedStringArray()
 	var shown := {}
-	for way: Array in place.ways:
+	for way: Array in posted(place.ways):
 		var row := [way[0], direction_of(way[1])]
 		if shown.size() < BB_ROWS and not shown.has(row):
 			shown[row] = true
@@ -202,19 +209,28 @@ func _write_sign(front: Front, i: int, place: Place, turn: Basis, face: float) -
 	for text in targets:
 		for line in text.split("\n"):
 			wide = maxf(wide, ThemeDB.fallback_font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x)
-	for label: Label3D in [front.lines[i], front.targets[i]]:
-		label.modulate = INK
-		var number: bool = label == front.lines[i]
-		label.font_size = 64 if number else 40
-		label.pixel_size = 0.0019 if number else minf(0.0019, (BB_WIDE - 0.18) / wide)
-		# Eine Nummer je Zeile des Schilds, beim Ziel zwei Schriftzeilen.
-		label.line_spacing = BB_ROW_M / (1.0 if number else 2.0) / label.pixel_size - ThemeDB.fallback_font.get_height(label.font_size)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	front.lines[i].text = "\n".join(numbers)
-	front.targets[i].text = "\n".join(targets)
-	_lay(front.lines[i], place.mast * Transform3D(turn, Vector3(BB_X - face * (BB_WIDE / 2.0 - 0.04), 2.68, face * 0.030)))
-	_lay(front.targets[i], place.mast * Transform3D(turn, Vector3(BB_X - face * (BB_WIDE / 2.0 - 0.15), 2.68, face * 0.030)))
+	var label := front.targets[i]
+	label.font_size = 40
+	label.pixel_size = minf(0.0019, (BB_WIDE - 0.18) / wide)
+	# Je Zeile des Schilds zwei Schriftzeilen.
+	label.line_spacing = BB_ROW_M / 2.0 / label.pixel_size - ThemeDB.fallback_font.get_height(label.font_size)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	label.text = "\n".join(targets)
+	_lay(label, place.mast * Transform3D(turn, Vector3(BB_X - face * (BB_WIDE / 2.0 - 0.15), 2.68, face * 0.030)))
+	front.lines[i].text = "\n".join(numbers)      # nur noch zum Nachlesen, die Nummern stehen einzeln und farbig
+	front.lines[i].visible = false
+	for slot in BB_ROWS:
+		var digit: Label3D = front.numbers[i][slot]
+		digit.text = numbers[slot] if slot < numbers.size() else ""
+		digit.modulate = BB_LINE_COLOURS.get(digit.text, INK)
+		digit.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_lay(digit, place.mast * Transform3D(turn, Vector3(BB_X - face * (BB_WIDE / 2.0 - 0.04), 2.68 - BB_ROW_M * (slot + 0.5), face * 0.030)))
+
+
+## Fahrten in den Betriebshof stehen nicht auf den Aushängen, außer es ist an dem Steig die einzige Richtung der Linie.
+static func posted(ways: Array) -> Array:
+	return ways.filter(func(way: Array) -> bool:
+		return not "Betriebshof" in way[1] or not ways.any(func(other: Array) -> bool: return other[0] == way[0] and not "Betriebshof" in other[1]))
 
 
 ## Wie die Richtung auf dem Schild steht: Was in Hohenstücken endet, heißt einfach so.

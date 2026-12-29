@@ -60983,6 +60983,19 @@
    "meta": "mt-gleis-osm"
   },
   {
+   "id": "cx-o469441593",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o4922612132-o469441544",
+     "from_m": 498.4329,
+     "to_m": 508.4329
+    }
+   ],
+   "protection": "signals",
+   "meta": "mt-gleis-osm"
+  },
+  {
    "id": "cx-o612555558",
    "kind": "road",
    "tracks": [
@@ -61019,6 +61032,19 @@
     }
    ],
    "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o1507720622",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o11541681875-o1507720626",
+     "from_m": 179.444,
+     "to_m": 189.444
+    }
+   ],
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {
@@ -61253,6 +61279,32 @@
     }
    ],
    "protection": "unknown",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o4386029567",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o4922612126-o11541681883",
+     "from_m": 487.8942,
+     "to_m": 497.8942
+    }
+   ],
+   "protection": "signals",
+   "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-o4386029568",
+   "kind": "pedestrian",
+   "tracks": [
+    {
+     "segment_id": "sg-o469441686-o469441892",
+     "from_m": 226.8171,
+     "to_m": 236.8171
+    }
+   ],
+   "protection": "signals",
    "meta": "mt-gleis-osm"
   },
   {

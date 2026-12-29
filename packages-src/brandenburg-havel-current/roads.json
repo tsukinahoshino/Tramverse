@@ -9377,6 +9377,38 @@
    "kind": "foot",
    "points": [
     [
+     -1569.04,
+     1497.1,
+     2.14
+    ],
+    [
+     -1629.99,
+     1462.66,
+     2.14
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o469441593",
+     "from_m": 29.7,
+     "to_m": 37.7
+    },
+    {
+     "crossing_id": "cx-o1507720622",
+     "from_m": 32.3,
+     "to_m": 40.3
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-079",
+   "kind": "foot",
+   "points": [
+    [
      536.04,
      -385.0,
      2.41
@@ -9405,7 +9437,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-079",
+   "id": "rd-080",
    "kind": "foot",
    "points": [
     [
@@ -9437,7 +9469,39 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-080",
+   "id": "rd-081",
+   "kind": "foot",
+   "points": [
+    [
+     -1730.95,
+     2833.28,
+     1.25
+    ],
+    [
+     -1790.9,
+     2797.14,
+     1.25
+    ]
+   ],
+   "speed_kmh": null,
+   "both_ways": true,
+   "crossings": [
+    {
+     "crossing_id": "cx-o4386029568",
+     "from_m": 28.7,
+     "to_m": 36.7
+    },
+    {
+     "crossing_id": "cx-o4386029567",
+     "from_m": 33.3,
+     "to_m": 41.3
+    }
+   ],
+   "claim": "assumed",
+   "meta": "mt-querungen"
+  },
+  {
+   "id": "rd-082",
    "kind": "foot",
    "points": [
     [
@@ -9464,7 +9528,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-081",
+   "id": "rd-083",
    "kind": "foot",
    "points": [
     [
@@ -9491,7 +9555,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-082",
+   "id": "rd-084",
    "kind": "foot",
    "points": [
     [
@@ -9523,7 +9587,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-083",
+   "id": "rd-085",
    "kind": "foot",
    "points": [
     [
@@ -9550,7 +9614,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-084",
+   "id": "rd-086",
    "kind": "foot",
    "points": [
     [
@@ -9577,7 +9641,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-085",
+   "id": "rd-087",
    "kind": "foot",
    "points": [
     [
@@ -9609,7 +9673,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-086",
+   "id": "rd-088",
    "kind": "foot",
    "points": [
     [
@@ -9636,7 +9700,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-087",
+   "id": "rd-089",
    "kind": "foot",
    "points": [
     [
@@ -9668,7 +9732,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-088",
+   "id": "rd-090",
    "kind": "car",
    "points": [
     [
@@ -9695,7 +9759,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-089",
+   "id": "rd-091",
    "kind": "car",
    "points": [
     [
@@ -9727,7 +9791,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-090",
+   "id": "rd-092",
    "kind": "car",
    "points": [
     [
@@ -9764,7 +9828,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-091",
+   "id": "rd-093",
    "kind": "car",
    "points": [
     [
@@ -9796,7 +9860,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-092",
+   "id": "rd-094",
    "kind": "car",
    "points": [
     [
@@ -9828,7 +9892,7 @@
    "meta": "mt-querungen"
   },
   {
-   "id": "rd-093",
+   "id": "rd-095",
    "kind": "car",
    "points": [
     [

@@ -1,10 +1,15 @@
-# Baut APK, Setup-EXE, MSI und die Stadtarchive aus main, prüft sie und veröffentlicht sie auf Wunsch als Vorabversion.
+# Baut APK, Setup-EXE, MSI und die Stadtarchive aus main, prüft sie und veröffentlicht sie als Vorabversion: von selbst nach jedem Push,
+# der die App, die Städte oder den Bau ändert, wenn alle Tests bestehen. "[kein release]" in der Commit-Nachricht lässt das aus.
+# Ist die Version aus export_presets.cfg schon veröffentlicht, bekommt der Bau die nächste freie (tools/release/version.py).
 # Die Städte kommen in die feste Veröffentlichung "stadtdaten" (stadtverzeichnis.json), die App in die Veröffentlichung v<Version>.
 # Der App-Updater liest verzeichnis.json und verzeichnis.sig aus der Veröffentlichung der App.
-# Start: Actions → Release bauen → Run workflow. Braucht die Secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD und PAKET_SCHLUESSEL.
+# Von Hand: Actions → Release bauen → Run workflow. Braucht die Secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD und PAKET_SCHLUESSEL.
 name: Release bauen
 
 on:
+  push:
+    branches: [main]
+    paths: ["game/**", "native/**", "contracts/**", "configs/**", "data/**", "packages-src/**", "vehicles-src/**", "tools/**", ".github/workflows/release.yml"]
   workflow_dispatch:
     inputs:
       veroeffentlichen:
@@ -26,7 +31,7 @@ env:
 
 jobs:
   bauen:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message || '', '[kein release]')
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     outputs:
@@ -37,7 +42,12 @@ jobs:
           persist-credentials: false
 
       - id: version
-        run: echo "version=$(sed -n 's/^version\/name="\(.*\)"/\1/p' game/export_presets.cfg | head -1)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v" --jq '.[].ref')
+          version=$(python3 tools/release/version.py <<< "$tags")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Werkzeuge
         run: |
@@ -111,7 +121,7 @@ jobs:
           retention-days: 7
 
   veroeffentlichen:
-    if: inputs.veroeffentlichen
+    if: github.event_name == 'push' || inputs.veroeffentlichen
     needs: bauen
     runs-on: ubuntu-24.04
     permissions:

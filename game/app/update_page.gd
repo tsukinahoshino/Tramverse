@@ -14,7 +14,7 @@ func build(updater: TvUpdater, settings: TvSettings) -> void:
 	add_child(TvLook.choice(["Aus", "An"], int(settings.auto_update), func(i: int) -> void:
 		settings.auto_update = i == 1
 		settings.save_file()))
-	add_child(TvLook.label("Die App fragt dafür höchstens alle sechs Stunden über HTTPS bei GitHub nach. Sie überträgt keine Angaben über dich. Geladen und installiert wird nur, wenn du es auslöst. Städte, Einstellungen und Spielstände bleiben erhalten.", 16, TvLook.SOFT))
+	add_child(TvLook.label("Die App fragt dafür beim Start, höchstens alle 15 Minuten, über HTTPS bei GitHub nach und lädt eine neue Fassung gleich herunter, auch im Mobilfunknetz. Sie überträgt keine Angaben über dich. Installiert wird nur, wenn du es auslöst. Städte, Einstellungen und Spielstände bleiben erhalten.", 16, TvLook.SOFT))
 	updater.changed.connect(_fill)
 	_fill()
 

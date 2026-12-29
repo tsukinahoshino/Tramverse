@@ -3,6 +3,7 @@
 Gebaut wird das erfundene Testfeld mit einem Wegwerfschlüssel. Die Prüfungen selbst stehen in
 game/tests/package_tests.gd; hier läuft der Server, auch mit absichtlich beschädigten Fassungen.
 """
+import importlib.util
 import functools
 import hashlib
 import http.server
@@ -203,6 +204,20 @@ elif args[1] == "upload":
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="bash")
+def test_release_version(tmp_path):
+    """Jeder Bau bekommt eine neue Version, sonst sähe keine installierte App den Fix."""
+    spec = importlib.util.spec_from_file_location("version", ROOT / "tools" / "release" / "version.py")
+    version = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(version)
+    (tmp_path / "game").mkdir()
+    (tmp_path / "game" / "export_presets.cfg").write_text('version/code=11\nversion/name="0.1.1"\n', encoding="utf-8")
+    (tmp_path / "game" / "project.godot").write_text('config/version="0.1.1"\n', encoding="utf-8")
+    assert version.stamp(tmp_path, ["refs/tags/v0.1.0-rc5"]) == "0.1.1"
+    assert version.stamp(tmp_path, ["refs/tags/v0.1.1", "refs/tags/v0.1.9", "refs/tags/v0.2.0"]) == "0.1.10"
+    assert 'version/code=1010\nversion/name="0.1.10"' in (tmp_path / "game" / "export_presets.cfg").read_text(encoding="utf-8")
+    assert 'config/version="0.1.10"' in (tmp_path / "game" / "project.godot").read_text(encoding="utf-8")
+
+
 def test_publish_order(tmp_path):
     # Der Suchpfad enthält nur diese Werkzeuge und die Attrappe: Das echte gh ist für das Skript nicht erreichbar, und
     # die Umgebung trägt keine Zugangsdaten. So kann der Test nie etwas veröffentlichen.

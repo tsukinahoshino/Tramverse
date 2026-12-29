@@ -2,8 +2,8 @@ class_name TvUpdater
 extends RefCounted
 ## Sucht über HTTPS auf GitHub nach einer neueren App, lädt sie und übergibt sie dem Installationsprogramm des Systems.
 ##
-## Angenommen wird nur, was im signierten Verzeichnis der Veröffentlichung steht und dessen SHA-256 stimmt. Installiert wird
-## nie von selbst: Unter Windows öffnet sich das Setup, unter Android die Nachfrage des Systems.
+## Angenommen wird nur, was im signierten Verzeichnis der Veröffentlichung steht und dessen SHA-256 stimmt. Die Suche beim Start
+## lädt eine neue Fassung gleich mit. Installiert wird nie von selbst: Unter Windows öffnet sich das Setup, unter Android die Nachfrage des Systems.
 
 signal changed()
 ## Das Installationsprogramm läuft, die App soll sich beenden.
@@ -13,8 +13,8 @@ const Downloader := preload("res://systems/packages/downloader.gd")
 const ReleaseSource := preload("res://systems/packages/release_source.gd")
 const PUBLIC_KEY := "res://core/paket-schluessel.pub"
 const FOLDER := "user://update"
-## Von selbst wird höchstens alle sechs Stunden gefragt.
-const PAUSE_S := 6 * 3600
+## Von selbst wird höchstens alle 15 Minuten gefragt.
+const PAUSE_S := 15 * 60
 const UNINSTALLER := "Deinstallieren.exe"
 
 enum State { IDLE, CHECKING, CURRENT, FOUND, LOADING, READY, FAILED }
@@ -36,6 +36,7 @@ var kind := own_kind()
 
 var _thread: Thread
 var _job: Downloader
+var _by_itself := false       # Die laufende Suche kam vom Start, ein Fund wird gleich geladen.
 
 
 ## Welche Datei zu dieser Installation gehört, leer wenn es keine gibt.
@@ -58,11 +59,13 @@ func check_now_and_then() -> void:
 	var now := int(Time.get_unix_time_from_system())
 	if settings.auto_update and kind != "" and absi(now - settings.update_checked) > PAUSE_S:
 		check()
+		_by_itself = true
 
 
 func check() -> void:
 	if _thread:
 		return
+	_by_itself = false
 	state = State.CHECKING
 	message = ""
 	offer = {}
@@ -72,6 +75,7 @@ func check() -> void:
 func load_file() -> void:
 	if _thread or offer.is_empty() or offer.file.is_empty():
 		return
+	_clean(path().get_file())
 	state = State.LOADING
 	done = 0
 	message = ""
@@ -180,6 +184,8 @@ func _looked(result: Dictionary) -> void:
 	else:
 		state = State.READY if not offer.file.is_empty() and Downloader.matches(path(), offer.file.sha256) else State.FOUND
 	changed.emit()
+	if _by_itself and state == State.FOUND:
+		load_file()
 
 
 ## Läuft im Faden.
@@ -216,8 +222,9 @@ func _loaded(error: String) -> void:
 		changed.emit()
 
 
-## Räumt ältere Installationsdateien weg.
-func _clean() -> void:
+## Räumt ältere Installationsdateien weg, die angefangene Datei keep bleibt.
+func _clean(keep := "") -> void:
 	if DirAccess.dir_exists_absolute(folder):
 		for name in DirAccess.get_files_at(folder):
-			DirAccess.remove_absolute(folder.path_join(name))
+			if keep == "" or not name.begins_with(keep):
+				DirAccess.remove_absolute(folder.path_join(name))

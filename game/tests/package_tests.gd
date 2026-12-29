@@ -195,6 +195,13 @@ func _update(base: String, work: String, key: String) -> void:
 		_check(none.state == TvUpdater.State.CURRENT, "%s: kein Update, %s" % [name, none.message])
 	var gone: TvUpdater = await look.call("fehlt.json")
 	_check(gone.state == TvUpdater.State.FAILED and "404" in gone.message, "fehlende Liste: %s" % gone.message)
+	DirAccess.remove_absolute(found.path())
+	settings.update_checked = 0
+	var itself: TvUpdater = make.call("neu.json")
+	itself.check_now_and_then()
+	await until.call(itself, TvUpdater.State.CHECKING)
+	await until.call(itself, TvUpdater.State.LOADING)
+	_check(itself.state == TvUpdater.State.READY, "beim Start gefunden und gleich geladen: %s" % itself.message)
 	var secure: TvUpdater = make.call("neu.json")
 	secure.https_only = true
 	secure.check()

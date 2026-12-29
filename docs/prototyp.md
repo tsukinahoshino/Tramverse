@@ -205,7 +205,7 @@ Ein Archiv besteht aus der Kennung `TVPAKET1`, zwei Längen (je 4 Byte), Manifes
 
 ## Updates
 
-Beim Start fragt die App über HTTPS bei GitHub nach einer neuen Fassung, höchstens alle sechs Stunden und abschaltbar. Geladen und installiert wird nur, wenn du es auslöst. Das Verzeichnis im Release (`verzeichnis.json`) trägt dieselbe Signatur wie die Stadtpakete, die Datei selbst muss in Größe und SHA-256 dazu passen, geprüft wird vor dem Öffnen noch einmal. Unter Windows beginnt dann das Setup, unter Android fragt das System nach der Erlaubnis. Städte, Einstellungen und Spielstände bleiben liegen.
+Beim Start fragt die App über HTTPS bei GitHub nach einer neuen Fassung, höchstens alle 15 Minuten und abschaltbar, und lädt sie gleich herunter. Installiert wird nur, wenn du es auslöst. Das Verzeichnis im Release (`verzeichnis.json`) trägt dieselbe Signatur wie die Stadtpakete, die Datei selbst muss in Größe und SHA-256 dazu passen, geprüft wird vor dem Öffnen noch einmal. Unter Windows beginnt dann das Setup, unter Android fragt das System nach der Erlaubnis. Städte, Einstellungen und Spielstände bleiben liegen.
 
 App und Städte liegen getrennt:
 
@@ -466,7 +466,7 @@ Bilder aufnehmen: `game/tests/app_bilder.gd`.
 
 ### Automatischer Bau auf GitHub
 
-Der Ablauf „Release bauen“ (`.github/workflows/release.yml`) baut aus `main` alle fünf Städte, führt die Tests aus und erzeugt APK, Setup-EXE, MSI, die Stadtarchive und die signierten Verzeichnisse; `tools/release/veroeffentlichen.sh` lädt erst die Städte hoch, prüft sie, ersetzt dann das Stadtverzeichnis und legt zuletzt die App an. Er startet nur von Hand unter „Actions“. Mit dem Haken „Als Release veröffentlichen“ legt er den Tag `v<Version>` und das Release mit dem Text aus `docs/releases/<Version>.md` an, sonst liegen die Dateien sieben Tage beim Lauf.
+Der Ablauf „Release bauen“ (`.github/workflows/release.yml`) baut aus `main` alle fünf Städte, führt die Tests aus und erzeugt APK, Setup-EXE, MSI, die Stadtarchive und die signierten Verzeichnisse; `tools/release/veroeffentlichen.sh` lädt erst die Städte hoch, prüft sie, ersetzt dann das Stadtverzeichnis und legt zuletzt die App an. Er startet nach jedem Push auf `main`, der App, Städte oder Bau ändert, und veröffentlicht, wenn alle Tests bestehen. `[kein release]` in der Commit-Nachricht lässt das aus. Ist die Version schon veröffentlicht, zählt `tools/release/version.py` die letzte Stelle hoch. Er legt den Tag `v<Version>` und das Release an, mit dem Text aus `docs/releases/<Version>.md`, sonst mit den Commits. Von Hand unter „Actions“ geht es auch, ohne Haken „Als Release veröffentlichen“ liegen die Dateien dann nur sieben Tage beim Lauf.
 
 | Secret | Inhalt |
 | --- | --- |

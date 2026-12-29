@@ -21,7 +21,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - größte Abweichung von der OSM-Linie m: 0.85
 - kleinster rekonstruierter Radius m: 14.8
 - Steilste Gleisneigung Promille: 59.7
-- Segmente mit angeglichener Höhe: 20
+- Segmente mit angeglichener Höhe: 25
 - Fahrleitungsmasten aus OSM (Standort unbestätigt): 56
 - davon mit Querseil: 0
 - Kacheln mit Luftbild: 115
@@ -81,7 +81,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - pf-hauptbahnhof-2: Kante laut OSM 0.6 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-steinstrasse-kino-2: Kante laut OSM 3.1 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-neustaedtischer-markt-3: Kante laut OSM 3.7 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
-- 20 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 2.3 m. Grenze 60 Promille angenommen
+- 25 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 2.4 m. Grenze 60 Promille angenommen
 - 4 Masten lagen laut OSM näher als 1.65 m an der Gleisachse und sind bis zu 0.19 m nach außen gerückt
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
 - Ampel ct-o11543687184: cx-o11543687184, cx-o12186787351, cx-o12186787352, cx-o12186787353, Bahnsignale nicht belegt, die Simulation sichert unsichtbar

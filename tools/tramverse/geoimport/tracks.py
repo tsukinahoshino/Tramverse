@@ -20,6 +20,10 @@ STRAIGHT_DEG = 8.0               # … wenn auch an ihren Enden kaum geknickt wi
 PLATFORM_M = 30.0                # angenommene Bahnsteiglänge, nur für die Lage der Spanne
 STOP_SNAP_M = 10.0
 GRADIENT_STEP_M = 10.0
+LEVEL_M, FREE_M = 2.0, 3.5       # bis zum ersten Achsabstand liegen zwei Gleise gleich hoch, ab dem zweiten jedes für sich
+LEVEL_STEP_M = 2.0
+LEVEL_KEEP_M = 0.005             # so genau bildet das gespeicherte Profil die angeglichenen Höhen ab
+LEVEL_MOST_M = 0.5               # mehr Höhenunterschied heißt: zwei Ebenen, nicht angleichen
 SWITCH_SPEED_KMH = 15            # Annahme, passend zu nicht verschlossenen Weichen nach Regel T7
 
 
@@ -111,6 +115,72 @@ STOP_PART = re.compile(r"\s*\((?:Einstieg|Ausstieg|Ankunft|Abfahrt)\)$")
 
 # Kürzere Reste bis zum Kartenrand entfallen.
 EDGE_MIN_M = 2.0
+
+
+def _thin_profile(stations, heights, tolerance):
+    """Kennungen der Stützstellen, die ein Höhenprofil auf tolerance genau halten (Douglas-Peucker)."""
+    keep, open_spans = {0, len(stations) - 1}, [(0, len(stations) - 1)]
+    while open_spans:
+        i, k = open_spans.pop()
+        worst, at = tolerance, None
+        for j in range(i + 1, k):
+            line = heights[i] + (heights[k] - heights[i]) * (stations[j] - stations[i]) / (stations[k] - stations[i])
+            if abs(heights[j] - line) > worst:
+                worst, at = abs(heights[j] - line), j
+        if at is not None:
+            keep.add(at)
+            open_spans += [(i, at), (at, k)]
+    return sorted(keep)
+
+
+def level_tracks(segments, position, fixed=()):
+    """Gleise, deren Schotterbetten sich überlappen, auf eine Höhe bringen, vor allem an Weichen.
+
+    Jedes Segment folgt für sich dem Geländemodell, nebeneinander liegen sie dadurch um Zentimeter versetzt, und das höhere Bett
+    verdeckt die Schienen des tieferen. Das längere Segment gibt die Höhe vor, Knotenhöhen bleiben, Brücken (fixed) auch."""
+    cells = defaultdict(list)             # 4-m-Raster -> [(Ost, Nord, Höhe)] der schon festen Gleise
+    for segment in sorted(segments, key=lambda s: (-geo.alignment_length(s["alignment"]), s["id"])):
+        length = geo.alignment_length(segment["alignment"])
+        start = position[segment["from_node"]]
+        parts = segment["gradient"]
+        base = lambda m: start[2] + geo.height_change(parts, m)
+        stations = sorted({p["from_m"] for p in parts} | {length} | {float(m) for m in np.arange(0.0, length, LEVEL_STEP_M)})
+        stations = [m for i, m in enumerate(stations) if i == 0 or m - stations[i - 1] > 0.01]
+        stations[-1] = length
+        points = [geo.sample(tuple(start[:2]), segment["start_azimuth_deg"], segment["alignment"], m)[:2] for m in stations]
+        heights = [base(m) for m in stations]
+        changed = False
+        for i in range(1, len(stations) - 1):
+            x, y = points[i]
+            own, nearest, total, weight = heights[i], FREE_M, 0.0, 0.0
+            for cx in (-1, 0, 1):
+                for cy in (-1, 0, 1):
+                    for ox, oy, oh in cells.get((int(x // 4) + cx, int(y // 4) + cy), ()):
+                        d = math.hypot(x - ox, y - oy)
+                        if d < FREE_M and abs(oh - own) < LEVEL_MOST_M:
+                            nearest = min(nearest, d)
+                            w = 1.0 / (d + 0.2) ** 2
+                            total, weight = total + oh * w, weight + w
+            if weight and segment["id"] not in fixed:
+                pull = min(1.0, (FREE_M - nearest) / (FREE_M - LEVEL_M))
+                heights[i] = own + pull * (total / weight - own)
+                changed = changed or abs(heights[i] - own) > 0.002
+        if changed:
+            segment["gradient"] = []
+            keep = _thin_profile(stations, heights, LEVEL_KEEP_M)
+            for i, k in zip(keep, keep[1:]):
+                a, b = stations[i], stations[k]
+                g = round((heights[k] - heights[i]) / (b - a) * 1000, 6)
+                segment["gradient"].append({"from_m": round(a, 6), "to_m": round(b, 6), "start_permille": g, "end_permille": g})
+            # Was weiter unten gilt, ist das vereinfachte Profil, das im Paket steht.
+            heights = [float(h) for h in np.interp(stations, [stations[i] for i in keep], [heights[i] for i in keep])]
+        # Auch die Stützstellen dazwischen eintragen, damit ein schräg kreuzendes Gleis sie findet.
+        for i in range(len(stations) - 1):
+            for t in (0.0, 0.5):
+                x, y = (points[i][k] + t * (points[i + 1][k] - points[i][k]) for k in (0, 1))
+                cells[int(x // 4), int(y // 4)].append((x, y, heights[i] + t * (heights[i + 1] - heights[i])))
+        x, y = points[-1]
+        cells[int(x // 4), int(y // 4)].append((x, y, heights[-1]))
 
 
 def single_track_groups(segments):
@@ -608,6 +678,7 @@ class TrackBuilder:
                     self.place[self.osm_id(v)].append((sid, min(s, length), v))
             self.segment_end[chain[0], chain[1]] = (sid, "start")
             self.segment_end[chain[-1], chain[-2]] = (sid, "end")
+        level_tracks(segments, position, self.structures)
         self.segments_out = segments
         self.length = {s["id"]: geo.alignment_length(s["alignment"]) for s in segments}
         self.by_id = {s["id"]: s for s in segments}

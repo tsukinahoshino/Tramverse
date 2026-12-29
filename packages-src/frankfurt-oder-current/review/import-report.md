@@ -21,8 +21,8 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Bahnsteige: 29
 - größte Abweichung von der OSM-Linie m: 0.77
 - kleinster rekonstruierter Radius m: 13.5
-- Steilste Gleisneigung Promille: 59.7
-- Segmente mit angeglichener Höhe: 8
+- Steilste Gleisneigung Promille: 59.8
+- Segmente mit angeglichener Höhe: 14
 - Fahrleitungsmasten aus OSM (Standort unbestätigt): 4
 - davon mit Querseil: 0
 - Kacheln mit Luftbild: 33
@@ -59,7 +59,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - sg-o1705535626-o790912030: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - sg-o1705535628-o1705535637: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - Unterführung Bahnanlagen am Bahnhof: Gleishöhe gerade verbunden, das Bauwerk darüber fehlt
-- 8 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 4.6 m. Grenze 60 Promille angenommen
+- 14 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 4.6 m. Grenze 60 Promille angenommen
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
 
 ## Quellen und Lizenzen

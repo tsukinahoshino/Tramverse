@@ -2,7 +2,7 @@
  "format": "tramverse.package-source",
  "format_version": "1.10.0",
  "package_id": "brandenburg-havel-current",
- "version": "0.4.2",
+ "version": "0.4.3",
  "channel": "dev",
  "title": "Brandenburg an der Havel – Linien 1 und 6",
  "city": {

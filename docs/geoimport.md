@@ -4,6 +4,10 @@ Das Werkzeug liest vorhandene Dateien und schreibt eine Paketquelle nach dem Ver
 
 In Brandenburg stammen die Ampelangaben an vier Gleisquerungen (OSM-Knoten 469441593, 1507720622, 4386029567, 4386029568) aus einem erweiterten Export mit Datenstand 28.12.2026. Straßenbahnsignale nennt auch er keine.
 
+## Gleishöhen nebeneinander
+
+Jeder Gleisabschnitt folgt für sich dem Geländemodell. Liegen zwei Gleise so nah, dass sich ihre Schotterbetten überlappen (vor allem an Weichen), übernimmt das kürzere ab 2 m Achsabstand die Höhe des längeren, mit Übergang bis 3,5 m. Sonst verdeckt das höhere Bett die Schienen des tieferen. Brücken bleiben unverändert. Wo ein fester Knoten den Höhenunterschied vorgibt, kann ein Rest bleiben.
+
 ## Tempo und Signale ohne Angabe am Gleis
 
 - **Tempo:** Nennt OSM am Gleis keines, gilt das belegte Tempo der Straße, wenn das Gleis auf mindestens 60 % seiner Länge höchstens 4 m neben deren Achse parallel läuft. Der Wert ist als angenommen geführt. Sonst gelten `speed_zones` oder `default_speed_kmh`. Tempotafeln entstehen daraus nicht.

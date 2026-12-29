@@ -22,7 +22,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - größte Abweichung von der OSM-Linie m: 0.67
 - kleinster rekonstruierter Radius m: 13.9
 - Steilste Gleisneigung Promille: 59.7
-- Segmente mit angeglichener Höhe: 1
+- Segmente mit angeglichener Höhe: 6
 - Fahrleitungsmasten aus OSM (Standort unbestätigt): 42
 - davon mit Querseil: 12
 - Kacheln mit Luftbild: 41
@@ -68,7 +68,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - sg-o1039621967-o12520408138: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - sg-o3213272171-o7541675715: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - sg-o3366212193-o12520408139: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
-- 1 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 0.0 m. Grenze 60 Promille angenommen
+- 6 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 0.3 m. Grenze 60 Promille angenommen
 - Mast 11849867341: weiter als 8 m vom nächsten Gleis mit Fahrdraht, weggelassen
 - Mast 12992016194: weiter als 8 m vom nächsten Gleis mit Fahrdraht, weggelassen
 - Mast 12992016195: weiter als 8 m vom nächsten Gleis mit Fahrdraht, weggelassen
@@ -77,6 +77,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Masten mit Querseil ohne kartierten Partner: 13798086714, 13798086758. Die App zeigt sie mit Ausleger
 - 6 Masten lagen laut OSM näher als 1.65 m an der Gleisachse und sind bis zu 0.68 m nach außen gerückt
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
+- ch-1815-22938: Mittelbereich vereinfacht auf Rechtecke der größten Gebäude
 - Signal 13571352136: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
 - Fahrsignal 3201759580: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
 - Fahrsignal 3202147663: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel

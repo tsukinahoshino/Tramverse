@@ -1938,7 +1938,13 @@
    ],
    "speed_kmh": 50,
    "both_ways": false,
-   "crossings": [],
+   "crossings": [
+    {
+     "crossing_id": "cx-o1321522505",
+     "from_m": 523.95,
+     "to_m": 529.48
+    }
+   ],
    "claim": "derived",
    "meta": "mt-strassen",
    "links": [
@@ -4353,7 +4359,13 @@
    ],
    "speed_kmh": 50,
    "both_ways": true,
-   "crossings": [],
+   "crossings": [
+    {
+     "crossing_id": "cx-o3213268753",
+     "from_m": 0.0,
+     "to_m": 6.26
+    }
+   ],
    "claim": "derived",
    "meta": "mt-strassen",
    "links": [
@@ -4649,6 +4661,11 @@
    "speed_kmh": 50,
    "both_ways": true,
    "crossings": [
+    {
+     "crossing_id": "cx-o3366212002",
+     "from_m": 0.0,
+     "to_m": 5.89
+    },
     {
      "crossing_id": "cx-o3366212201",
      "from_m": 4.07,
@@ -5599,6 +5616,11 @@
      "crossing_id": "cx-o7796653956",
      "from_m": 403.62,
      "to_m": 411.62
+    },
+    {
+     "crossing_id": "cx-o7796616544",
+     "from_m": 412.36,
+     "to_m": 420.36
     },
     {
      "crossing_id": "cx-o9641316955",

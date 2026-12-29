@@ -303,7 +303,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1311-23244/terrain0.res",
-     "triangles": 6030,
+     "triangles": 5994,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -315,7 +315,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1311-23244/terrain1.res",
-     "triangles": 1512,
+     "triangles": 1476,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -339,7 +339,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1311-23244/gleis.res",
-     "triangles": 2002,
+     "triangles": 1918,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -350,7 +350,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1311-23244/gleis-fern.res",
-     "triangles": 600,
+     "triangles": 564,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -601,7 +601,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1312-23245/terrain0.res",
-     "triangles": 5688,
+     "triangles": 5622,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -613,7 +613,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1312-23245/terrain1.res",
-     "triangles": 1248,
+     "triangles": 1182,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -637,7 +637,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1312-23245/gleis.res",
-     "triangles": 756,
+     "triangles": 602,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -648,7 +648,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1312-23245/gleis-fern.res",
-     "triangles": 288,
+     "triangles": 222,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -1083,13 +1083,13 @@
   {
    "id": "ch-1314-23246",
    "height_min_m": -3.91,
-   "height_max_m": 8.737,
+   "height_max_m": 8.734,
    "assets": [
     {
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1314-23246/terrain0.res",
-     "triangles": 5970,
+     "triangles": 5940,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -1101,7 +1101,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1314-23246/terrain1.res",
-     "triangles": 1476,
+     "triangles": 1446,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -1125,7 +1125,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1314-23246/gleis.res",
-     "triangles": 1834,
+     "triangles": 1764,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -1136,7 +1136,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1314-23246/gleis-fern.res",
-     "triangles": 546,
+     "triangles": 516,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -2046,7 +2046,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1319-23246/terrain0.res",
-     "triangles": 6300,
+     "triangles": 6252,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -2058,7 +2058,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1319-23246/terrain1.res",
-     "triangles": 1752,
+     "triangles": 1704,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -2082,7 +2082,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1319-23246/gleis.res",
-     "triangles": 2912,
+     "triangles": 2800,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -2093,7 +2093,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1319-23246/gleis-fern.res",
-     "triangles": 858,
+     "triangles": 810,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -2171,14 +2171,14 @@
   },
   {
    "id": "ch-1320-23245",
-   "height_min_m": -3.982,
+   "height_min_m": -3.981,
    "height_max_m": 14.16,
    "assets": [
     {
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1320-23245/terrain0.res",
-     "triangles": 5604,
+     "triangles": 5580,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -2190,7 +2190,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1320-23245/terrain1.res",
-     "triangles": 1158,
+     "triangles": 1134,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -2214,7 +2214,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1320-23245/gleis.res",
-     "triangles": 490,
+     "triangles": 434,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -2225,7 +2225,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1320-23245/gleis-fern.res",
-     "triangles": 198,
+     "triangles": 174,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -2314,7 +2314,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1320-23246/terrain0.res",
-     "triangles": 5832,
+     "triangles": 5754,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -2326,7 +2326,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1320-23246/terrain1.res",
-     "triangles": 1392,
+     "triangles": 1314,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -2350,7 +2350,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1320-23246/gleis.res",
-     "triangles": 1008,
+     "triangles": 826,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -2361,7 +2361,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1320-23246/gleis-fern.res",
-     "triangles": 432,
+     "triangles": 354,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -2424,7 +2424,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1321-23245/terrain0.res",
-     "triangles": 6126,
+     "triangles": 6054,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -2436,7 +2436,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1321-23245/terrain1.res",
-     "triangles": 1656,
+     "triangles": 1584,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -2460,7 +2460,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1321-23245/gleis.res",
-     "triangles": 2044,
+     "triangles": 1876,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -2471,7 +2471,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1321-23245/gleis-fern.res",
-     "triangles": 708,
+     "triangles": 636,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -2732,7 +2732,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1322-23245/terrain0.res",
-     "triangles": 6054,
+     "triangles": 5952,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -2744,7 +2744,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1322-23245/terrain1.res",
-     "triangles": 1614,
+     "triangles": 1512,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -2768,7 +2768,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1322-23245/gleis.res",
-     "triangles": 1582,
+     "triangles": 1344,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -2779,7 +2779,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1322-23245/gleis-fern.res",
-     "triangles": 654,
+     "triangles": 552,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -2945,7 +2945,7 @@
   },
   {
    "id": "ch-1323-23244",
-   "height_min_m": -3.957,
+   "height_min_m": -3.956,
    "height_max_m": 14.597,
    "assets": [
     {
@@ -3040,7 +3040,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1323-23245/terrain0.res",
-     "triangles": 6006,
+     "triangles": 5916,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -3052,7 +3052,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1323-23245/terrain1.res",
-     "triangles": 1566,
+     "triangles": 1476,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -3076,7 +3076,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1323-23245/gleis.res",
-     "triangles": 1470,
+     "triangles": 1260,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -3087,7 +3087,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1323-23245/gleis-fern.res",
-     "triangles": 606,
+     "triangles": 516,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -3165,14 +3165,14 @@
   },
   {
    "id": "ch-1324-23244",
-   "height_min_m": -3.957,
+   "height_min_m": -3.956,
    "height_max_m": 14.468,
    "assets": [
     {
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1324-23244/terrain0.res",
-     "triangles": 5730,
+     "triangles": 5676,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -3184,7 +3184,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1324-23244/terrain1.res",
-     "triangles": 1290,
+     "triangles": 1236,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -3208,7 +3208,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1324-23244/gleis.res",
-     "triangles": 770,
+     "triangles": 644,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -3219,7 +3219,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1324-23244/gleis-fern.res",
-     "triangles": 330,
+     "triangles": 276,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -3286,7 +3286,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1324-23245/terrain0.res",
-     "triangles": 5682,
+     "triangles": 5628,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -3298,7 +3298,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1324-23245/terrain1.res",
-     "triangles": 1242,
+     "triangles": 1188,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -3322,7 +3322,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1324-23245/gleis.res",
-     "triangles": 658,
+     "triangles": 532,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -3333,7 +3333,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1324-23245/gleis-fern.res",
-     "triangles": 282,
+     "triangles": 228,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -3488,7 +3488,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1324-23250/terrain0.res",
-     "triangles": 6330,
+     "triangles": 6252,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -3500,7 +3500,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1324-23250/terrain1.res",
-     "triangles": 1716,
+     "triangles": 1638,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -3524,7 +3524,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1324-23250/gleis.res",
-     "triangles": 3206,
+     "triangles": 3024,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -3535,7 +3535,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1324-23250/gleis-fern.res",
-     "triangles": 876,
+     "triangles": 798,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -3547,14 +3547,14 @@
   },
   {
    "id": "ch-1324-23251",
-   "height_min_m": -3.298,
+   "height_min_m": -3.297,
    "height_max_m": 7.1,
    "assets": [
     {
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1324-23251/terrain0.res",
-     "triangles": 5850,
+     "triangles": 5820,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -3566,7 +3566,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1324-23251/terrain1.res",
-     "triangles": 1266,
+     "triangles": 1236,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -3590,7 +3590,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1324-23251/gleis.res",
-     "triangles": 1848,
+     "triangles": 1778,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -3601,7 +3601,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1324-23251/gleis-fern.res",
-     "triangles": 390,
+     "triangles": 360,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -3653,7 +3653,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1325-23244/terrain0.res",
-     "triangles": 6042,
+     "triangles": 5946,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -3665,7 +3665,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1325-23244/terrain1.res",
-     "triangles": 1602,
+     "triangles": 1506,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -3689,7 +3689,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1325-23244/gleis.res",
-     "triangles": 1512,
+     "triangles": 1288,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -3700,7 +3700,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1325-23244/gleis-fern.res",
-     "triangles": 642,
+     "triangles": 546,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4053,7 +4053,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1325-23249/terrain0.res",
-     "triangles": 6294,
+     "triangles": 6228,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -4065,7 +4065,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1325-23249/terrain1.res",
-     "triangles": 1758,
+     "triangles": 1692,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -4089,7 +4089,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1325-23249/gleis.res",
-     "triangles": 2968,
+     "triangles": 2842,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -4100,7 +4100,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1325-23249/gleis-fern.res",
-     "triangles": 858,
+     "triangles": 792,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4163,7 +4163,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1325-23250/terrain0.res",
-     "triangles": 6072,
+     "triangles": 6000,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -4175,7 +4175,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1325-23250/terrain1.res",
-     "triangles": 1548,
+     "triangles": 1476,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -4199,7 +4199,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1325-23250/gleis.res",
-     "triangles": 2184,
+     "triangles": 1988,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -4210,7 +4210,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1325-23250/gleis-fern.res",
-     "triangles": 624,
+     "triangles": 552,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4288,14 +4288,14 @@
   },
   {
    "id": "ch-1325-23251",
-   "height_min_m": -3.298,
+   "height_min_m": -3.297,
    "height_max_m": 23.806,
    "assets": [
     {
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1325-23251/terrain0.res",
-     "triangles": 5580,
+     "triangles": 5550,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -4307,7 +4307,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1325-23251/terrain1.res",
-     "triangles": 1074,
+     "triangles": 1044,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -4331,7 +4331,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1325-23251/gleis.res",
-     "triangles": 812,
+     "triangles": 742,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -4342,7 +4342,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1325-23251/gleis-fern.res",
-     "triangles": 174,
+     "triangles": 144,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4493,7 +4493,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1326-23244/terrain0.res",
-     "triangles": 6168,
+     "triangles": 6090,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -4505,7 +4505,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1326-23244/terrain1.res",
-     "triangles": 1686,
+     "triangles": 1608,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -4529,7 +4529,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1326-23244/gleis.res",
-     "triangles": 2156,
+     "triangles": 1974,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -4540,7 +4540,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1326-23244/gleis-fern.res",
-     "triangles": 744,
+     "triangles": 666,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4717,7 +4717,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1326-23247/terrain0.res",
-     "triangles": 6378,
+     "triangles": 6354,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -4729,7 +4729,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1326-23247/terrain1.res",
-     "triangles": 1728,
+     "triangles": 1704,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -4753,7 +4753,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1326-23247/gleis.res",
-     "triangles": 3556,
+     "triangles": 3500,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -4764,7 +4764,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1326-23247/gleis-fern.res",
-     "triangles": 930,
+     "triangles": 906,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4849,7 +4849,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1326-23248/terrain0.res",
-     "triangles": 6234,
+     "triangles": 6174,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -4861,7 +4861,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1326-23248/terrain1.res",
-     "triangles": 1698,
+     "triangles": 1638,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -4885,7 +4885,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1326-23248/gleis.res",
-     "triangles": 2674,
+     "triangles": 2534,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -4896,7 +4896,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1326-23248/gleis-fern.res",
-     "triangles": 768,
+     "triangles": 708,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4978,7 +4978,7 @@
   },
   {
    "id": "ch-1326-23249",
-   "height_min_m": -3.113,
+   "height_min_m": -3.109,
    "height_max_m": 22.414,
    "assets": [
     {
@@ -5205,7 +5205,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1327-23244/terrain0.res",
-     "triangles": 6300,
+     "triangles": 6228,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -5217,7 +5217,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1327-23244/terrain1.res",
-     "triangles": 1716,
+     "triangles": 1644,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -5241,7 +5241,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1327-23244/gleis.res",
-     "triangles": 3066,
+     "triangles": 2898,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -5252,7 +5252,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1327-23244/gleis-fern.res",
-     "triangles": 840,
+     "triangles": 768,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -5337,7 +5337,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1327-23247/terrain0.res",
-     "triangles": 6036,
+     "triangles": 5952,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -5349,7 +5349,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1327-23247/terrain1.res",
-     "triangles": 1584,
+     "triangles": 1500,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -5373,7 +5373,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1327-23247/gleis.res",
-     "triangles": 1624,
+     "triangles": 1428,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -5384,7 +5384,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1327-23247/gleis-fern.res",
-     "triangles": 630,
+     "triangles": 546,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -5627,7 +5627,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1328-23243/terrain0.res",
-     "triangles": 6276,
+     "triangles": 6318,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -5639,7 +5639,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1328-23243/terrain1.res",
-     "triangles": 1758,
+     "triangles": 1800,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -5663,7 +5663,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1328-23243/gleis.res",
-     "triangles": 2786,
+     "triangles": 2884,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -5674,7 +5674,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1328-23243/gleis-fern.res",
-     "triangles": 840,
+     "triangles": 882,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -5763,7 +5763,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1328-23244/terrain0.res",
-     "triangles": 8614,
+     "triangles": 8710,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -5776,7 +5776,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1328-23244/terrain1.res",
-     "triangles": 3694,
+     "triangles": 3796,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -5802,7 +5802,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1328-23244/gleis.res",
-     "triangles": 9450,
+     "triangles": 9688,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -5813,7 +5813,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1328-23244/gleis-fern.res",
-     "triangles": 2532,
+     "triangles": 2628,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -5865,7 +5865,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1328-23245/terrain0.res",
-     "triangles": 7686,
+     "triangles": 7710,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -5877,7 +5877,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1328-23245/terrain1.res",
-     "triangles": 2748,
+     "triangles": 2772,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -5901,7 +5901,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1328-23245/gleis.res",
-     "triangles": 8512,
+     "triangles": 8568,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -5912,7 +5912,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1328-23245/gleis-fern.res",
-     "triangles": 2076,
+     "triangles": 2106,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -6001,7 +6001,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1328-23246/terrain0.res",
-     "triangles": 7308,
+     "triangles": 7200,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -6013,7 +6013,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1328-23246/terrain1.res",
-     "triangles": 2376,
+     "triangles": 2268,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -6037,7 +6037,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1328-23246/gleis.res",
-     "triangles": 7070,
+     "triangles": 6818,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -6048,7 +6048,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1328-23246/gleis-fern.res",
-     "triangles": 1680,
+     "triangles": 1566,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -6111,7 +6111,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1328-23247/terrain0.res",
-     "triangles": 6474,
+     "triangles": 6408,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -6123,7 +6123,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1328-23247/terrain1.res",
-     "triangles": 1842,
+     "triangles": 1776,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -6147,7 +6147,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1328-23247/gleis.res",
-     "triangles": 3696,
+     "triangles": 3542,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -6158,7 +6158,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1328-23247/gleis-fern.res",
-     "triangles": 984,
+     "triangles": 918,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -6515,7 +6515,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1329-23240/terrain0.res",
-     "triangles": 5880,
+     "triangles": 5832,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -6527,7 +6527,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1329-23240/terrain1.res",
-     "triangles": 1380,
+     "triangles": 1332,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -6551,7 +6551,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1329-23240/gleis.res",
-     "triangles": 1610,
+     "triangles": 1498,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -6562,7 +6562,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1329-23240/gleis-fern.res",
-     "triangles": 456,
+     "triangles": 408,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -6629,7 +6629,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1329-23241/terrain0.res",
-     "triangles": 6252,
+     "triangles": 6204,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -6641,7 +6641,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1329-23241/terrain1.res",
-     "triangles": 1752,
+     "triangles": 1704,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -6665,7 +6665,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1329-23241/gleis.res",
-     "triangles": 3066,
+     "triangles": 2954,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -6676,7 +6676,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1329-23241/gleis-fern.res",
-     "triangles": 798,
+     "triangles": 750,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -6761,7 +6761,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1329-23242/terrain0.res",
-     "triangles": 6246,
+     "triangles": 6222,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -6773,7 +6773,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1329-23242/terrain1.res",
-     "triangles": 1752,
+     "triangles": 1728,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -6797,7 +6797,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1329-23242/gleis.res",
-     "triangles": 2506,
+     "triangles": 2450,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -6808,7 +6808,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1329-23242/gleis-fern.res",
-     "triangles": 798,
+     "triangles": 774,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -6981,7 +6981,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1329-23244/terrain0.res",
-     "triangles": 5646,
+     "triangles": 5634,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -6993,7 +6993,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1329-23244/terrain1.res",
-     "triangles": 1122,
+     "triangles": 1104,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -7017,7 +7017,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1329-23244/gleis.res",
-     "triangles": 1064,
+     "triangles": 1022,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -7028,7 +7028,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1329-23244/gleis-fern.res",
-     "triangles": 234,
+     "triangles": 222,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7139,7 +7139,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1329-23246/terrain0.res",
-     "triangles": 8892,
+     "triangles": 8976,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -7151,7 +7151,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1329-23246/terrain1.res",
-     "triangles": 3684,
+     "triangles": 3768,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -7175,7 +7175,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1329-23246/gleis.res",
-     "triangles": 13020,
+     "triangles": 13216,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -7186,7 +7186,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1329-23246/gleis-fern.res",
-     "triangles": 3258,
+     "triangles": 3342,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7249,7 +7249,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1329-23247/terrain0.res",
-     "triangles": 5610,
+     "triangles": 5592,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -7261,7 +7261,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1329-23247/terrain1.res",
-     "triangles": 1116,
+     "triangles": 1098,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -7285,7 +7285,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1329-23247/gleis.res",
-     "triangles": 826,
+     "triangles": 784,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -7296,7 +7296,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1329-23247/gleis-fern.res",
-     "triangles": 186,
+     "triangles": 168,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7359,7 +7359,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1330-23238/terrain0.res",
-     "triangles": 5910,
+     "triangles": 5838,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -7371,7 +7371,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1330-23238/terrain1.res",
-     "triangles": 1434,
+     "triangles": 1362,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -7395,7 +7395,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1330-23238/gleis.res",
-     "triangles": 1470,
+     "triangles": 1302,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -7406,7 +7406,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1330-23238/gleis-fern.res",
-     "triangles": 504,
+     "triangles": 432,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7491,7 +7491,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1330-23239/terrain0.res",
-     "triangles": 6510,
+     "triangles": 6348,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -7503,7 +7503,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1330-23239/terrain1.res",
-     "triangles": 1884,
+     "triangles": 1716,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -7527,7 +7527,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1330-23239/gleis.res",
-     "triangles": 4074,
+     "triangles": 3682,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -7538,7 +7538,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1330-23239/gleis-fern.res",
-     "triangles": 1056,
+     "triangles": 888,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7594,14 +7594,14 @@
   },
   {
    "id": "ch-1330-23240",
-   "height_min_m": -3.316,
+   "height_min_m": -3.303,
    "height_max_m": 20.553,
    "assets": [
     {
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1330-23240/terrain0.res",
-     "triangles": 5850,
+     "triangles": 5814,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -7613,7 +7613,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1330-23240/terrain1.res",
-     "triangles": 1332,
+     "triangles": 1302,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -7637,7 +7637,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1330-23240/gleis.res",
-     "triangles": 1610,
+     "triangles": 1540,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -7648,7 +7648,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1330-23240/gleis-fern.res",
-     "triangles": 414,
+     "triangles": 384,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7730,7 +7730,7 @@
   },
   {
    "id": "ch-1330-23241",
-   "height_min_m": -3.242,
+   "height_min_m": -3.26,
    "height_max_m": 21.539,
    "assets": [
     {
@@ -8001,7 +8001,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1330-23246/terrain0.res",
-     "triangles": 7092,
+     "triangles": 7218,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -8013,7 +8013,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1330-23246/terrain1.res",
-     "triangles": 2244,
+     "triangles": 2370,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -8037,7 +8037,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1330-23246/gleis.res",
-     "triangles": 6692,
+     "triangles": 6986,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -8048,7 +8048,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1330-23246/gleis-fern.res",
-     "triangles": 1554,
+     "triangles": 1680,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -8104,14 +8104,14 @@
   },
   {
    "id": "ch-1331-23238",
-   "height_min_m": -2.804,
+   "height_min_m": -2.806,
    "height_max_m": 46.91,
    "assets": [
     {
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1331-23238/terrain0.res",
-     "triangles": 6138,
+     "triangles": 6036,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -8123,7 +8123,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1331-23238/terrain1.res",
-     "triangles": 1644,
+     "triangles": 1542,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -8147,7 +8147,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1331-23238/gleis.res",
-     "triangles": 2086,
+     "triangles": 1848,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -8158,7 +8158,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1331-23238/gleis-fern.res",
-     "triangles": 702,
+     "triangles": 600,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -8236,7 +8236,7 @@
   },
   {
    "id": "ch-1331-23239",
-   "height_min_m": -2.803,
+   "height_min_m": -2.806,
    "height_max_m": 29.275,
    "assets": [
     {
@@ -8419,7 +8419,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1332-23237/terrain0.res",
-     "triangles": 5934,
+     "triangles": 5928,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -8431,7 +8431,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1332-23237/terrain1.res",
-     "triangles": 1362,
+     "triangles": 1356,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -8455,7 +8455,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1332-23237/gleis.res",
-     "triangles": 2114,
+     "triangles": 2100,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -8466,7 +8466,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1332-23237/gleis-fern.res",
-     "triangles": 474,
+     "triangles": 468,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -8551,7 +8551,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1332-23238/terrain0.res",
-     "triangles": 6072,
+     "triangles": 5982,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -8563,7 +8563,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1332-23238/terrain1.res",
-     "triangles": 1626,
+     "triangles": 1536,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -8587,7 +8587,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1332-23238/gleis.res",
-     "triangles": 1736,
+     "triangles": 1526,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -8598,7 +8598,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1332-23238/gleis-fern.res",
-     "triangles": 672,
+     "triangles": 582,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -8863,7 +8863,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1333-23236/terrain0.res",
-     "triangles": 7442,
+     "triangles": 7562,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -8876,7 +8876,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1333-23236/terrain1.res",
-     "triangles": 2864,
+     "triangles": 2984,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -8902,7 +8902,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1333-23236/gleis.res",
-     "triangles": 3080,
+     "triangles": 3360,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -8913,7 +8913,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1333-23236/gleis-fern.res",
-     "triangles": 882,
+     "triangles": 1002,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -9002,7 +9002,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1333-23237/terrain0.res",
-     "triangles": 6374,
+     "triangles": 6362,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -9015,7 +9015,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1333-23237/terrain1.res",
-     "triangles": 1826,
+     "triangles": 1814,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -9041,7 +9041,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1333-23237/gleis.res",
-     "triangles": 2758,
+     "triangles": 2730,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -9052,7 +9052,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1333-23237/gleis-fern.res",
-     "triangles": 810,
+     "triangles": 798,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -9137,7 +9137,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1333-23238/terrain0.res",
-     "triangles": 7302,
+     "triangles": 7338,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -9149,7 +9149,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1333-23238/terrain1.res",
-     "triangles": 2472,
+     "triangles": 2508,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -9173,7 +9173,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1333-23238/gleis.res",
-     "triangles": 6972,
+     "triangles": 7070,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -9184,7 +9184,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1333-23238/gleis-fern.res",
-     "triangles": 1794,
+     "triangles": 1830,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -9448,7 +9448,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1334-23235/terrain0.res",
-     "triangles": 6192,
+     "triangles": 6060,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -9460,7 +9460,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1334-23235/terrain1.res",
-     "triangles": 1722,
+     "triangles": 1590,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -9484,7 +9484,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1334-23235/gleis.res",
-     "triangles": 2254,
+     "triangles": 1946,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -9495,7 +9495,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1334-23235/gleis-fern.res",
-     "triangles": 780,
+     "triangles": 648,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -9580,7 +9580,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1334-23236/terrain0.res",
-     "triangles": 5568,
+     "triangles": 5550,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -9592,7 +9592,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1334-23236/terrain1.res",
-     "triangles": 1128,
+     "triangles": 1110,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -9616,7 +9616,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1334-23236/gleis.res",
-     "triangles": 392,
+     "triangles": 350,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -9627,7 +9627,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1334-23236/gleis-fern.res",
-     "triangles": 168,
+     "triangles": 150,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -9694,7 +9694,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1334-23238/terrain0.res",
-     "triangles": 6036,
+     "triangles": 6132,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -9706,7 +9706,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1334-23238/terrain1.res",
-     "triangles": 1506,
+     "triangles": 1602,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -9730,7 +9730,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1334-23238/gleis.res",
-     "triangles": 2142,
+     "triangles": 2352,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -9741,7 +9741,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1334-23238/gleis-fern.res",
-     "triangles": 570,
+     "triangles": 666,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -9804,7 +9804,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1334-23239/terrain0.res",
-     "triangles": 6030,
+     "triangles": 6000,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -9816,7 +9816,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1334-23239/terrain1.res",
-     "triangles": 1488,
+     "triangles": 1458,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -9840,7 +9840,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1334-23239/gleis.res",
-     "triangles": 2436,
+     "triangles": 2366,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -9851,7 +9851,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1334-23239/gleis-fern.res",
-     "triangles": 594,
+     "triangles": 564,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10024,7 +10024,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1335-23235/terrain0.res",
-     "triangles": 8586,
+     "triangles": 8604,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -10037,7 +10037,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1335-23235/terrain1.res",
-     "triangles": 3552,
+     "triangles": 3570,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -10063,7 +10063,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1335-23235/gleis.res",
-     "triangles": 9954,
+     "triangles": 9996,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -10074,7 +10074,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1335-23235/gleis-fern.res",
-     "triangles": 2346,
+     "triangles": 2364,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10159,7 +10159,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1335-23236/terrain0.res",
-     "triangles": 5670,
+     "triangles": 5652,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -10171,7 +10171,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1335-23236/terrain1.res",
-     "triangles": 1230,
+     "triangles": 1212,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -10195,7 +10195,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1335-23236/gleis.res",
-     "triangles": 672,
+     "triangles": 630,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -10206,7 +10206,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1335-23236/gleis-fern.res",
-     "triangles": 270,
+     "triangles": 252,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10295,7 +10295,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1335-23237/terrain0.res",
-     "triangles": 5622,
+     "triangles": 5646,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -10307,7 +10307,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1335-23237/terrain1.res",
-     "triangles": 1152,
+     "triangles": 1176,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -10331,7 +10331,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1335-23237/gleis.res",
-     "triangles": 826,
+     "triangles": 896,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -10342,7 +10342,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1335-23237/gleis-fern.res",
-     "triangles": 216,
+     "triangles": 240,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10405,7 +10405,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1335-23238/terrain0.res",
-     "triangles": 6734,
+     "triangles": 6818,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -10418,7 +10418,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1335-23238/terrain1.res",
-     "triangles": 2252,
+     "triangles": 2336,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -10444,7 +10444,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1335-23238/gleis.res",
-     "triangles": 2352,
+     "triangles": 2534,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -10455,7 +10455,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1335-23238/gleis-fern.res",
-     "triangles": 768,
+     "triangles": 852,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10716,7 +10716,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1336-23234/terrain0.res",
-     "triangles": 6204,
+     "triangles": 6108,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -10728,7 +10728,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1336-23234/terrain1.res",
-     "triangles": 1764,
+     "triangles": 1668,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -10752,7 +10752,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1336-23234/gleis.res",
-     "triangles": 1974,
+     "triangles": 1750,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -10763,7 +10763,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1336-23234/gleis-fern.res",
-     "triangles": 804,
+     "triangles": 708,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10852,7 +10852,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1336-23235/terrain0.res",
-     "triangles": 5448,
+     "triangles": 5442,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -10864,7 +10864,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1336-23235/terrain1.res",
-     "triangles": 1008,
+     "triangles": 1002,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -10888,7 +10888,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1336-23235/gleis.res",
-     "triangles": 112,
+     "triangles": 98,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -10899,7 +10899,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1336-23235/gleis-fern.res",
-     "triangles": 48,
+     "triangles": 42,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10966,7 +10966,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1336-23236/terrain0.res",
-     "triangles": 6096,
+     "triangles": 5994,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -10978,7 +10978,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1336-23236/terrain1.res",
-     "triangles": 1656,
+     "triangles": 1554,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -11002,7 +11002,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1336-23236/gleis.res",
-     "triangles": 1876,
+     "triangles": 1638,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -11013,7 +11013,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1336-23236/gleis-fern.res",
-     "triangles": 696,
+     "triangles": 594,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -11106,7 +11106,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1336-23237/terrain0.res",
-     "triangles": 7122,
+     "triangles": 7176,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -11118,7 +11118,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1336-23237/terrain1.res",
-     "triangles": 2388,
+     "triangles": 2442,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -11142,7 +11142,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1336-23237/gleis.res",
-     "triangles": 6244,
+     "triangles": 6370,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -11153,7 +11153,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1336-23237/gleis-fern.res",
-     "triangles": 1590,
+     "triangles": 1644,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -11334,7 +11334,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1337-23233/terrain0.res",
-     "triangles": 6402,
+     "triangles": 6348,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -11346,7 +11346,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1337-23233/terrain1.res",
-     "triangles": 1752,
+     "triangles": 1698,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -11370,7 +11370,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1337-23233/gleis.res",
-     "triangles": 3808,
+     "triangles": 3682,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -11381,7 +11381,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1337-23233/gleis-fern.res",
-     "triangles": 930,
+     "triangles": 876,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -11466,7 +11466,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1337-23234/terrain0.res",
-     "triangles": 6060,
+     "triangles": 6078,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -11478,7 +11478,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1337-23234/terrain1.res",
-     "triangles": 1542,
+     "triangles": 1560,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -11502,7 +11502,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1337-23234/gleis.res",
-     "triangles": 2296,
+     "triangles": 2338,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -11513,7 +11513,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1337-23234/gleis-fern.res",
-     "triangles": 624,
+     "triangles": 642,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -11686,7 +11686,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1337-23236/terrain0.res",
-     "triangles": 6096,
+     "triangles": 6054,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -11698,7 +11698,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1337-23236/terrain1.res",
-     "triangles": 1626,
+     "triangles": 1584,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -11722,7 +11722,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1337-23236/gleis.res",
-     "triangles": 1918,
+     "triangles": 1820,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -11733,7 +11733,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1337-23236/gleis-fern.res",
-     "triangles": 672,
+     "triangles": 630,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -11822,7 +11822,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1337-23237/terrain0.res",
-     "triangles": 5820,
+     "triangles": 5910,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -11834,7 +11834,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1337-23237/terrain1.res",
-     "triangles": 1302,
+     "triangles": 1392,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -11858,7 +11858,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1337-23237/gleis.res",
-     "triangles": 1512,
+     "triangles": 1722,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -11869,7 +11869,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1337-23237/gleis-fern.res",
-     "triangles": 366,
+     "triangles": 456,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -12042,7 +12042,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1338-23234/terrain0.res",
-     "triangles": 6408,
+     "triangles": 6342,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -12054,7 +12054,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1338-23234/terrain1.res",
-     "triangles": 1728,
+     "triangles": 1662,
      "surfaces": 1,
      "texture_bytes": 535256,
      "metas": [
@@ -12078,7 +12078,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1338-23234/gleis.res",
-     "triangles": 3752,
+     "triangles": 3598,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -12089,7 +12089,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1338-23234/gleis-fern.res",
-     "triangles": 930,
+     "triangles": 864,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -12187,7 +12187,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1338-23235/terrain1.res",
-     "triangles": 1864,
+     "triangles": 1870,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -12213,7 +12213,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1338-23235/gleis.res",
-     "triangles": 3010,
+     "triangles": 3024,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -12224,7 +12224,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1338-23235/gleis-fern.res",
-     "triangles": 864,
+     "triangles": 870,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -12287,7 +12287,7 @@
      "kind": "terrain",
      "lod": 0,
      "path": "chunks/ch-1338-23236/terrain0.res",
-     "triangles": 6314,
+     "triangles": 6368,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -12300,7 +12300,7 @@
      "kind": "terrain",
      "lod": 1,
      "path": "chunks/ch-1338-23236/terrain1.res",
-     "triangles": 1808,
+     "triangles": 1856,
      "surfaces": 2,
      "texture_bytes": 535256,
      "metas": [
@@ -12326,7 +12326,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1338-23236/gleis.res",
-     "triangles": 1414,
+     "triangles": 1526,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -12337,7 +12337,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-1338-23236/gleis-fern.res",
-     "triangles": 384,
+     "triangles": 432,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [

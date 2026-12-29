@@ -65,7 +65,7 @@ def build(track, footprints, meta, reach_m=REACH_M):
             s = segments[part["segment_id"]]
             at = (part["from_m"] + part["to_m"]) / 2
             x, y, azimuth = geometry.sample(tuple(positions[s["from_node"]][:2]), s["start_azimuth_deg"], s["alignment"], at)[:3]
-            height = positions[s["from_node"]][2]
+            height = positions[s["from_node"]][2] + geometry.height_change(s["gradient"], at)      # an der Querung, nicht am Segmentanfang
             points.append({"id": crossing["id"], "kind": crossing["kind"], "x": x, "y": y, "h": height, "azimuth": azimuth % 180.0})
     groups = []
     for point in points:
@@ -450,8 +450,9 @@ def _attach(roads, track):
         best = {}
         for part in crossing["tracks"]:
             s = segments[part["segment_id"]]
-            x, y = geometry.sample(tuple(positions[s["from_node"]][:2]), s["start_azimuth_deg"], s["alignment"], (part["from_m"] + part["to_m"]) / 2)[:2]
-            level = positions[s["from_node"]][2]
+            at = (part["from_m"] + part["to_m"]) / 2
+            x, y = geometry.sample(tuple(positions[s["from_node"]][:2]), s["start_azimuth_deg"], s["alignment"], at)[:2]
+            level = positions[s["from_node"]][2] + geometry.height_change(s["gradient"], at)
             nearest = None
             for road in roads:
                 along = 0.0

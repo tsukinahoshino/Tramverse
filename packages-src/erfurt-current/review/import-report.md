@@ -21,7 +21,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - größte Abweichung von der OSM-Linie m: 1.75
 - kleinster rekonstruierter Radius m: 6.3
 - Steilste Gleisneigung Promille: 59.7
-- Segmente mit angeglichener Höhe: 38
+- Segmente mit angeglichener Höhe: 74
 - Gebäude aus sich überschneidenden Dateien, nur einmal übernommen: 41
 - Kacheln mit Luftbild: 334
 - Kacheln: 334
@@ -139,11 +139,10 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - sg-o5628267560-o142013523: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - sg-o976008258-o976008255: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - Bergstraße: Halt am Gegengleis angenommen, OSM nennt nur eine Richtung
-- 38 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 3.8 m. Grenze 60 Promille angenommen
+- 74 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 3.8 m. Grenze 60 Promille angenommen
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
 - ch-2563-22604: Mittelbereich vereinfacht auf Rechtecke der größten Gebäude
 - ch-2571-22596: Mittelbereich vereinfacht auf Rechtecke der größten Gebäude
-- ch-2589-22585: Mittelbereich vereinfacht auf Rechtecke der größten Gebäude
 - ch-2589-22586: Mittelbereich vereinfacht auf Rechtecke der größten Gebäude
 - Signal 2416049466: DE-ESO:ne5 als ne5 geführt
 - Signal 3077328677: DE-ESO:ne5 als ne5 geführt

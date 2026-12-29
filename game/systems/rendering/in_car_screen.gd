@@ -3,7 +3,8 @@ extends RefCounted
 ## Zeichen des Betriebs aus dem Foto fehlen, an ihrer Stelle steht die Uhrzeit. Ort im Wagen ist angenommen, „Stopp“ leuchtet ab
 ## 220 m vor dem Halt, einen Haltewunsch rechnet die App nicht.
 
-const Patterns := preload("res://systems/timetable/patterns.gd")
+## So beginnt im Fahrplan die Kennung einer freien Fahrt, danach folgt der Fahrweg.
+const FREE := "frei/"
 const SIZE := Vector2i(1280, 360)
 const WIDE_M := 1.06
 const HIGH_M := WIDE_M * SIZE.y / SIZE.x
@@ -71,7 +72,7 @@ func _trip(trip_id: StringName) -> Dictionary:
 	if _trips.has(trip_id):
 		return _trips[trip_id]
 	var id := String(trip_id)
-	var pattern := id.trim_prefix(Patterns.FREE)
+	var pattern := id.trim_prefix(FREE)
 	var times := []
 	for row in _city.rows("SELECT pattern_id FROM trip WHERE id = ?", [id]):
 		pattern = row.pattern_id

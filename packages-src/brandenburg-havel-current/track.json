@@ -28407,38 +28407,6 @@
    "speed": [
     {
      "from_m": 0,
-     "to_m": 107.0029,
-     "direction": "forward",
-     "limit_kmh": 50.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 107.0029,
-     "to_m": 114.0031,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 114.0031,
-     "to_m": 115.0032,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 115.0032,
-     "to_m": 121.0033,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 121.0033,
      "to_m": 122.0034,
      "direction": "forward",
      "limit_kmh": 30.0,
@@ -28503,70 +28471,6 @@
     },
     {
      "from_m": 179.0049,
-     "to_m": 181.005,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 181.005,
-     "to_m": 183.005,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 183.005,
-     "to_m": 184.0051,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 184.0051,
-     "to_m": 185.0051,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 185.0051,
-     "to_m": 220.0061,
-     "direction": "forward",
-     "limit_kmh": 50.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 220.0061,
-     "to_m": 222.0061,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 222.0061,
-     "to_m": 252.0069,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 252.0069,
-     "to_m": 280.0077,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 280.0077,
      "to_m": 283.0078,
      "direction": "forward",
      "limit_kmh": 30.0,
@@ -29547,38 +29451,6 @@
    "speed": [
     {
      "from_m": 0,
-     "to_m": 38.0328,
-     "direction": "forward",
-     "limit_kmh": 50.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 38.0328,
-     "to_m": 39.0336,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 39.0336,
-     "to_m": 40.0345,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 40.0345,
-     "to_m": 41.0354,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 41.0354,
      "to_m": 42.0362,
      "direction": "forward",
      "limit_kmh": 30.0,
@@ -29627,70 +29499,6 @@
     },
     {
      "from_m": 94.0811,
-     "to_m": 97.0837,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 97.0837,
-     "to_m": 99.0854,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 99.0854,
-     "to_m": 107.0923,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 107.0923,
-     "to_m": 109.094,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 109.094,
-     "to_m": 177.1527,
-     "direction": "forward",
-     "limit_kmh": 50.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 177.1527,
-     "to_m": 178.1536,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 178.1536,
-     "to_m": 179.1544,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 179.1544,
-     "to_m": 180.1553,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 180.1553,
      "to_m": 181.1562,
      "direction": "forward",
      "limit_kmh": 30.0,
@@ -29755,33 +29563,9 @@
     },
     {
      "from_m": 232.2002,
-     "to_m": 233.201,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 233.201,
-     "to_m": 234.2019,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 234.2019,
-     "to_m": 235.2028,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 235.2028,
      "to_m": 353.304574,
      "direction": "forward",
-     "limit_kmh": 50.0,
+     "limit_kmh": 30.0,
      "basis": "assumed",
      "meta": "mt-tempo-angenommen"
     }
@@ -32871,150 +32655,6 @@
    "speed": [
     {
      "from_m": 0,
-     "to_m": 73.0803,
-     "direction": "forward",
-     "limit_kmh": 50.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 73.0803,
-     "to_m": 74.0814,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 74.0814,
-     "to_m": 75.0825,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 75.0825,
-     "to_m": 77.0847,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 77.0847,
-     "to_m": 79.0869,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 79.0869,
-     "to_m": 95.1045,
-     "direction": "forward",
-     "limit_kmh": 25.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 95.1045,
-     "to_m": 98.1078,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 98.1078,
-     "to_m": 118.1298,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 118.1298,
-     "to_m": 125.1375,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 125.1375,
-     "to_m": 128.1408,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 128.1408,
-     "to_m": 241.2652,
-     "direction": "forward",
-     "limit_kmh": 50.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 241.2652,
-     "to_m": 242.2663,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 242.2663,
-     "to_m": 245.2696,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 245.2696,
-     "to_m": 258.2839,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 258.2839,
-     "to_m": 274.3015,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 274.3015,
-     "to_m": 277.3048,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 277.3048,
-     "to_m": 281.3092,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 281.3092,
-     "to_m": 282.3103,
-     "direction": "forward",
-     "limit_kmh": 25.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 282.3103,
      "to_m": 285.3136,
      "direction": "forward",
      "limit_kmh": 20.0,
@@ -33047,57 +32687,9 @@
     },
     {
      "from_m": 320.3521,
-     "to_m": 323.3554,
-     "direction": "forward",
-     "limit_kmh": 20.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 323.3554,
-     "to_m": 329.362,
-     "direction": "forward",
-     "limit_kmh": 25.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 329.362,
-     "to_m": 331.3642,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 331.3642,
-     "to_m": 332.3653,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 332.3653,
-     "to_m": 333.3664,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 333.3664,
-     "to_m": 334.3675,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 334.3675,
      "to_m": 397.439,
      "direction": "forward",
-     "limit_kmh": 50.0,
+     "limit_kmh": 20.0,
      "basis": "assumed",
      "meta": "mt-tempo-angenommen"
     },
@@ -47639,41 +47231,9 @@
     },
     {
      "from_m": 40.22,
-     "to_m": 42.231,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 42.231,
-     "to_m": 43.2365,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 43.2365,
-     "to_m": 44.242,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 44.242,
-     "to_m": 45.2475,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 45.2475,
      "to_m": 60.329952,
      "direction": "forward",
-     "limit_kmh": 50.0,
+     "limit_kmh": 30.0,
      "basis": "assumed",
      "meta": "mt-tempo-angenommen"
     }
@@ -56878,62 +56438,6 @@
     },
     {
      "from_m": 10.0,
-     "to_m": 15.0118,
-     "direction": "forward",
-     "limit_kmh": 50.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 15.0118,
-     "to_m": 53.0417,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 53.0417,
-     "to_m": 101.0795,
-     "direction": "forward",
-     "limit_kmh": 50.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 101.0795,
-     "to_m": 102.0802,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 102.0802,
-     "to_m": 103.081,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 103.081,
-     "to_m": 104.0818,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 104.0818,
-     "to_m": 106.0834,
-     "direction": "forward",
-     "limit_kmh": 25.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 106.0834,
      "to_m": 108.085,
      "direction": "forward",
      "limit_kmh": 20.0,
@@ -56966,153 +56470,9 @@
     },
     {
      "from_m": 140.1101,
-     "to_m": 142.1117,
-     "direction": "forward",
-     "limit_kmh": 20.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 142.1117,
-     "to_m": 143.1125,
-     "direction": "forward",
-     "limit_kmh": 25.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 143.1125,
-     "to_m": 146.1149,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 146.1149,
-     "to_m": 149.1172,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 149.1172,
-     "to_m": 153.1204,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 153.1204,
-     "to_m": 169.1329,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 169.1329,
-     "to_m": 180.1416,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 180.1416,
-     "to_m": 184.1447,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 184.1447,
-     "to_m": 316.2486,
-     "direction": "forward",
-     "limit_kmh": 50.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 316.2486,
-     "to_m": 318.2502,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 318.2502,
-     "to_m": 321.2525,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 321.2525,
-     "to_m": 324.2549,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 324.2549,
-     "to_m": 329.2588,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 329.2588,
-     "to_m": 348.2738,
-     "direction": "forward",
-     "limit_kmh": 25.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 348.2738,
-     "to_m": 350.2753,
-     "direction": "forward",
-     "limit_kmh": 30.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 350.2753,
-     "to_m": 352.2769,
-     "direction": "forward",
-     "limit_kmh": 35.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 352.2769,
-     "to_m": 353.2777,
-     "direction": "forward",
-     "limit_kmh": 40.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 353.2777,
-     "to_m": 354.2785,
-     "direction": "forward",
-     "limit_kmh": 45.0,
-     "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
-    },
-    {
-     "from_m": 354.2785,
      "to_m": 420.332,
      "direction": "forward",
-     "limit_kmh": 50.0,
+     "limit_kmh": 20.0,
      "basis": "assumed",
      "meta": "mt-tempo-angenommen"
     },

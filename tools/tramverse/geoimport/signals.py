@@ -36,8 +36,12 @@ LAMPS = (("request", "anforderung", "A 5"), ("doors", "abfertigung", "A 1"))
 CROSSINGS = ("road", "pedestrian")
 # Feste Tafeln: OSM-Gruppe -> Anhang der Kennung, wenn am selben Punkt schon etwas steht
 BOARDS = {"electricity": "-e", "speed_limit": "-g", "speed_limit_distant": "-gv", "stop": "-h", "crossing_distant": "-bv", "switch": "-k",
-          "minor": "-n", "tram": "-t"}
-GROUPS = ("main", *BOARDS)
+          "minor": "-n", "tram": "-t", "traversable": "-v", "passing": "-p"}
+# Leuchten, deren Schaltung die Simulation nicht kennt. Sie stehen am Ort, bleiben aber dunkel.
+UNLIT = {"crossing": "-ue", "departure": "-a"}
+GROUPS = ("main", *BOARDS, *UNLIT)
+# Kennungen anderer Regelwerke in OSM. So 5a ist eine Potsdamer Abwandlung von So 5.
+ALIASES = {"DE-ESO:ne5": RULES + "ne5", "DE-ESO:lf7": RULES + "lf7", "DE-ViP:so5a": RULES + "so5"}
 
 
 def has_lights(tags):
@@ -208,6 +212,10 @@ class Builder:
         placed, moving, points = [], [], []
         for item in self.t.candidates:
             node, tags = item["osm_node"], item["tags"]
+            for key, value in sorted(tags.items()):
+                if value in ALIASES:
+                    self.report.note(f"Signal {node}: {value} als {ALIASES[value].removeprefix(RULES)} geführt")
+                    tags = {**tags, key: ALIASES[value]}
             groups = {g: v for g in GROUPS if (v := tags.get(f"railway:signal:{g}", "")).startswith(RULES)}
             # Manche Tafeln stehen ohne Regelwerk als railway:signal:tram=st7 in OSM.
             if re.fullmatch(r"(st|sh|so|g) ?\d+ ?a?", bare := tags.get("railway:signal:tram", "")):
@@ -248,6 +256,7 @@ class Builder:
             if "switch" in groups and not self.contact(groups["switch"]):
                 above = (*mount[:3], mount[3] + HEAD_M) if "main" in groups else mount
                 self.points_signal(node, tags, spot, above, placed, controllers)
+            self.unlit(node, tags, groups, spot, mount, placed)
             self.boards(node, tags, groups, spot, mount, placed)
         self.post_speeds(placed)
         controllers += self.junctions(near, placed)
@@ -263,7 +272,7 @@ class Builder:
 
     def boards(self, node, tags, groups, spot, mount, placed):
         """Feste Tafeln: Fahrleitung, Geschwindigkeit, Haltetafel, Überwachungssignal. Mehrere am selben Punkt hängen untereinander."""
-        lights = [g for g in ("main", "switch") if g in groups and any(p["id"].startswith(f"sl-{self.t.label(node)}") for p in placed)]
+        lights = [g for g in ("main", "switch", *UNLIT) if g in groups and any(p["id"].startswith(f"sl-{self.t.label(node)}") for p in placed)]
         hung = len(lights)
         for group, suffix in BOARDS.items():
             if group not in groups or group == "switch" and not self.contact(groups[group]):
@@ -284,6 +293,21 @@ class Builder:
             drop = at[3] - (HEAD_M * hung if at[0] == "mast" else -HEAD_M * hung)
             placed.append({**self.placement(node, suffix if len(groups) > 1 else "", spot, (*at[:3], drop), [{"id": "tafel", "aspects": [code], "initial": code}]), "value_kmh": value})
             hung += 1
+
+    def unlit(self, node, tags, groups, spot, mount, placed):
+        """Überwachungssignal am Bahnübergang und Abfahrsignal: dunkel aufgestellt, weil ihre Schaltung nicht belegt ist."""
+        for group, suffix in UNLIT.items():
+            if group not in groups:
+                continue
+            code = self.codes.get(re.sub(r"\s", "", groups[group].removeprefix(RULES)).lower())
+            found = self.aspects(node, group, tags)
+            aspects = list(dict.fromkeys([DARK, *([code] if code else []), *found]))
+            aspects = [a for a in aspects if a == DARK or self.types[a]["form"] != "board"]
+            if len(aspects) == 1:
+                self.report.note(f"Signal {node}: {groups[group]} ohne bekanntes Leuchtbild, übersprungen")
+                continue
+            self.report.note(f"Signal {node}: {groups[group]} steht dunkel da, die Schaltung ist nicht belegt")
+            placed.append(self.placement(node, suffix if len(groups) > 1 else "", spot, mount, [{"id": group, "aspects": aspects, "initial": DARK}]))
 
     def post_speeds(self, placed):
         """Das Tempo hinter einer Tafel G 2 a oder G 4 sinkt auf ihren Wert, damit Schild und Anzeige im Fahrerstand zusammenpassen."""

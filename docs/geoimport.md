@@ -2,6 +2,11 @@
 
 Das Werkzeug liest vorhandene Dateien und schreibt eine Paketquelle nach dem Vertrag des Projekts. Es lädt nichts herunter.
 
+## Tempo und Signale ohne Angabe am Gleis
+
+- **Tempo:** Nennt OSM am Gleis keines, gilt das belegte Tempo der Straße, wenn das Gleis auf mindestens 60 % seiner Länge höchstens 4 m neben deren Achse parallel läuft. Der Wert ist als angenommen geführt. Sonst gelten `speed_zones` oder `default_speed_kmh`. Tempotafeln entstehen daraus nicht.
+- **Signale:** Aufgestellt wird nur, was OSM als Knoten am Gleis nennt. Überwachungssignale am Bahnübergang und Abfahrsignale stehen dunkel, weil ihre Schaltung nicht belegt ist. `DE-ESO:ne5` und `lf7` stehen als Ne 5 und Lf 7 im Katalog, `DE-ViP:so5a` wird als So 5 geführt. St 25 fehlt, seine Bedeutung ist nicht belegt.
+
 ## Stand der Prüfung
 
 Mit echten Daten gelaufen, dargestellt mit einem Software-Renderer:

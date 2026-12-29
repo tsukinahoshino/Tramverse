@@ -1500,6 +1500,19 @@
    "note": "Geschwindigkeit angenommen, kein Nachweis."
   },
   {
+   "id": "mt-tempo-strasse",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Am Gleis nennt OSM kein Tempo. Übernommen ist das der Straße, in der es liegt. Dass es dort liegt, folgt aus dem Abstand und ist angenommen."
+  },
+  {
    "id": "mt-umlaeufe",
    "source_ids": [
     "src-linie1-anger-dresdener-plat",

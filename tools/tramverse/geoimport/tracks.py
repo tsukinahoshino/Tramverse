@@ -156,6 +156,7 @@ class TrackBuilder:
             self.world = {i: (float(e), float(n)) for i, e, n in zip(ids, east, north)}
         else:
             self.world = {}
+        self.street_speed = config.get("street_speed")
         self.speed_zones = []
         for zone in config.get("speed_zones", []):
             (w, e), (s, n) = projector.wgs84([zone["bbox"][0], zone["bbox"][2]], [zone["bbox"][1], zone["bbox"][3]])
@@ -521,6 +522,7 @@ class TrackBuilder:
                          "Wie gleis-osm. Die Fahrtrichtung steht nicht in OSM, sie ist aus der Lage zum Gegengleis abgeleitet (Rechtsverkehr).", captured)
         m_unknown = meta("unbekannt", [], "unknown", 5, "Wert nicht belegt.")
         m_speed = meta("tempo-angenommen", [], "assumed", 5, "Geschwindigkeit angenommen, kein Nachweis.")
+        m_street = meta("tempo-strasse", osm_sources, "assumed", 4, "Am Gleis nennt OSM kein Tempo. Übernommen ist das der Straße, in der es liegt. Dass es dort liegt, folgt aus dem Abstand und ist angenommen.", captured)
         m_switch = meta("weiche-angenommen", osm_sources, "assumed", 4, "Weichenlage aus OSM, Antrieb, Verschluss und Weichentempo nicht belegt.", captured)
         m_single = meta("richtung-offen", [], "assumed", 5, "Fahrtrichtung nicht in der Quelle, als zweirichtig übernommen.")
 
@@ -571,8 +573,15 @@ class TrackBuilder:
             limit = _number(maxspeed) if maxspeed else None
             if not limit or limit > 120:
                 east, north, _, _ = geo.sample(start_world, azimuth, alignment, length / 2)
-                limit = next((kmh for w, s, e, n, kmh in self.speed_zones if w <= east <= e and s <= north <= n), self.config["default_speed_kmh"])
-                speed_meta, limit = m_speed, float(limit)
+                zone = next((kmh for w, s, e, n, kmh in self.speed_zones if w <= east <= e and s <= north <= n), None)
+                street = None
+                if zone is None and self.street_speed:
+                    street = self.street_speed([geo.sample(start_world, azimuth, alignment, float(s))[:2]
+                                                for s in np.linspace(0.0, length, max(3, int(length / 5) + 1))])
+                limit = zone or street or self.config["default_speed_kmh"]
+                speed_meta, limit = m_street if street else m_speed, float(limit)
+                if street:
+                    self.report.count("Segmente mit Tempo der Straße daneben (angenommen)")
             else:
                 speed_meta = m_track
             sections = operation.speed_sections(alignment, limit)

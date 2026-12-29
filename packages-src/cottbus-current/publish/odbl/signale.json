@@ -715,6 +715,36 @@
    "meta": "mt-signal-osm"
   },
   {
+   "id": "sl-o12023011424",
+   "segment_id": "sg-o3202232665-o12531645976",
+   "at_m": 338.6542,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "departure",
+     "aspects": [
+      "dunkel",
+      "A 1"
+     ],
+     "initial": "dunkel"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": null,
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-osm"
+  },
+  {
    "id": "sl-o12023011425",
    "segment_id": "sg-o1325055357-o3202206562",
    "at_m": 879.163,

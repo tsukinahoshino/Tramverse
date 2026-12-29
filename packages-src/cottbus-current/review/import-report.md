@@ -11,6 +11,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Rechtsfahrregel an Wegen mit bekannter Richtung bestätigt: 4 von 4
 - Glättung: größte Verschiebung eines OSM-Punkts m: 0.39
 - Glättung: mittlere Verschiebung m: 0.03
+- Segmente mit Tempo der Straße daneben (angenommen): 5
 - Bahnsteige mit Kante aus OSM: 0
 - Segmente: 87
 - Gleislänge m: 13236.2
@@ -33,7 +34,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Straßennetz km: 9.8
 - Straßen- und Wegstücke an Querungen (angenommen): 0
 - Geschwindigkeitstafeln mit Wirkung auf das Tempo: 12
-- Signale aus OSM (Standort unbestätigt): 71
+- Signale aus OSM (Standort unbestätigt): 72
 - Übergänge mit Ampelsteuerung: 13
 - Fahrweg Hauptbahnhof – Stadtpromenade – Bonnaskenplatz m: 2574
 - Fahrweg Goethestraße – Altmarkt – Hauptbahnhof m: 2257
@@ -58,7 +59,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Signal 12527558095: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o5820769585-o5820769590. Fahrtrichtung oder Signal prüfen
 - Signal 12527558097: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o3202160467-o12527558097. Fahrtrichtung oder Signal prüfen
 - Signal 12630714965: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-p4-o3201785661. Fahrtrichtung oder Signal prüfen
-- 71 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
+- 72 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
 
 ## Hinweise
 
@@ -76,7 +77,6 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Masten mit Querseil ohne kartierten Partner: 13798086714, 13798086758. Die App zeigt sie mit Ausleger
 - 6 Masten lagen laut OSM näher als 1.65 m an der Gleisachse und sind bis zu 0.68 m nach außen gerückt
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
-- Signal 12023011424: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
 - Signal 13571352136: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
 - Fahrsignal 3201759580: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
 - Fahrsignal 3202147663: kein Übergang bis zum nächsten Halt oder Signal. Aufgabe unbekannt, das Signal bleibt dunkel
@@ -96,6 +96,9 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Weichensignal 12023011410: gehört nach der Lage zu sw-o3202160464, 18 m voraus
 - Fahrsignal 12023011411: OSM nennt voraus keine Ampel. Angenommen ist, dass es cx-o3202160761 sichert
 - Fahrsignal 12023011423: OSM nennt voraus keine Ampel. Angenommen ist, dass es cx-o3202232763 sichert
+- Signal 12023011424: Begriff a2 steht nicht im Signalkatalog, weggelassen
+- Signal 12023011424: Begriff off steht nicht im Signalkatalog, weggelassen
+- Signal 12023011424: DE-BOStrab:a1 steht dunkel da, die Schaltung ist nicht belegt
 - Weichensignal 12023011432: passt nicht zur nächsten Weiche sw-o1325316765, das Signal bleibt dunkel
 - Fahrsignal 12023011434: OSM nennt voraus keine Ampel. Angenommen ist, dass es cx-o3213268753 sichert
 - Weichensignal 13571352137: passt nicht zur nächsten Weiche sw-o3202318369, das Signal bleibt dunkel

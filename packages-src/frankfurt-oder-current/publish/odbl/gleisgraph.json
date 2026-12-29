@@ -1048,6 +1048,30 @@
    "speed": [
     {
      "from_m": 0,
+     "to_m": 92.1775,
+     "direction": "forward",
+     "limit_kmh": 50.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 92.1775,
+     "to_m": 93.1794,
+     "direction": "forward",
+     "limit_kmh": 40.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 93.1794,
+     "to_m": 94.1814,
+     "direction": "forward",
+     "limit_kmh": 35.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 94.1814,
      "to_m": 96.1852,
      "direction": "forward",
      "limit_kmh": 30.0,
@@ -1080,6 +1104,62 @@
     },
     {
      "from_m": 114.22,
+     "to_m": 116.2238,
+     "direction": "forward",
+     "limit_kmh": 30.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 116.2238,
+     "to_m": 117.2257,
+     "direction": "forward",
+     "limit_kmh": 35.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 117.2257,
+     "to_m": 118.2277,
+     "direction": "forward",
+     "limit_kmh": 40.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 118.2277,
+     "to_m": 166.3203,
+     "direction": "forward",
+     "limit_kmh": 50.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 166.3203,
+     "to_m": 168.3242,
+     "direction": "forward",
+     "limit_kmh": 45.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 168.3242,
+     "to_m": 169.3261,
+     "direction": "forward",
+     "limit_kmh": 40.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 169.3261,
+     "to_m": 173.3338,
+     "direction": "forward",
+     "limit_kmh": 35.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 173.3338,
      "to_m": 179.345377,
      "direction": "forward",
      "limit_kmh": 30.0,
@@ -4435,7 +4515,7 @@
      "direction": "forward",
      "limit_kmh": 15.0,
      "basis": "assumed",
-     "meta": "mt-tempo-angenommen"
+     "meta": "mt-tempo-strasse"
     }
    ],
    "overhead": [
@@ -7201,6 +7281,54 @@
    "speed": [
     {
      "from_m": 0,
+     "to_m": 10.0019,
+     "direction": "forward",
+     "limit_kmh": 35.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 10.0019,
+     "to_m": 12.0022,
+     "direction": "forward",
+     "limit_kmh": 40.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 12.0022,
+     "to_m": 13.0024,
+     "direction": "forward",
+     "limit_kmh": 45.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 13.0024,
+     "to_m": 62.0116,
+     "direction": "forward",
+     "limit_kmh": 50.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 62.0116,
+     "to_m": 63.0117,
+     "direction": "forward",
+     "limit_kmh": 40.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 63.0117,
+     "to_m": 64.0119,
+     "direction": "forward",
+     "limit_kmh": 35.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 64.0119,
      "to_m": 66.0123,
      "direction": "forward",
      "limit_kmh": 30.0,
@@ -7233,9 +7361,33 @@
     },
     {
      "from_m": 84.0156,
-     "to_m": 179.033348,
+     "to_m": 86.016,
      "direction": "forward",
      "limit_kmh": 30.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 86.016,
+     "to_m": 87.0162,
+     "direction": "forward",
+     "limit_kmh": 35.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 87.0162,
+     "to_m": 88.0164,
+     "direction": "forward",
+     "limit_kmh": 40.0,
+     "basis": "assumed",
+     "meta": "mt-tempo-angenommen"
+    },
+    {
+     "from_m": 88.0164,
+     "to_m": 179.033348,
+     "direction": "forward",
+     "limit_kmh": 50.0,
      "basis": "assumed",
      "meta": "mt-tempo-angenommen"
     }

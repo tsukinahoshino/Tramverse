@@ -10,6 +10,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Rechtsfahrregel an Wegen mit bekannter Richtung bestätigt: 4 von 4
 - Glättung: größte Verschiebung eines OSM-Punkts m: 0.39
 - Glättung: mittlere Verschiebung m: 0.04
+- Segmente mit Tempo der Straße daneben (angenommen): 4
 - Segmente ohne Richtungsangabe: 1
 - Bahnsteige mit Kante aus OSM: 0
 - Segmente: 38

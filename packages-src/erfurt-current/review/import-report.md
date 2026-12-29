@@ -10,6 +10,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Glättung: größte Verschiebung eines OSM-Punkts m: 1.35
 - Glättung: mittlere Verschiebung m: 0.04
 - Segmente ohne Richtungsangabe: 5
+- Segmente mit Tempo der Straße daneben (angenommen): 2
 - Bahnsteige mit Kante aus OSM: 0
 - Segmente: 475
 - Gleislänge m: 98393.9
@@ -30,8 +31,8 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Straßenknoten: 23
 - Straßennetz km: 19.6
 - Straßen- und Wegstücke an Querungen (angenommen): 88
-- Geschwindigkeitstafeln mit Wirkung auf das Tempo: 8
-- Signale aus OSM (Standort unbestätigt): 22
+- Geschwindigkeitstafeln mit Wirkung auf das Tempo: 9
+- Signale aus OSM (Standort unbestätigt): 25
 - Übergänge mit Ampelsteuerung: 20
 - Linie 1 nach Rieth m: 6712
 - Linie 1 nach Thüringenhalle m: 8302
@@ -95,7 +96,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Signal 3797408083: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o1438362520-o3797408083. Fahrtrichtung oder Signal prüfen
 - Signal 3797408108: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o428564129-o3797408108. Fahrtrichtung oder Signal prüfen
 - Signal 3992083960: gilt laut OSM gegen die angenommene Fahrtrichtung von sg-o3992083960-o1223091044. Fahrtrichtung oder Signal prüfen
-- 22 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
+- 25 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
 
 ## Hinweise
 
@@ -144,11 +145,11 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - ch-2571-22596: Mittelbereich vereinfacht auf Rechtecke der größten Gebäude
 - ch-2589-22585: Mittelbereich vereinfacht auf Rechtecke der größten Gebäude
 - ch-2589-22586: Mittelbereich vereinfacht auf Rechtecke der größten Gebäude
-- Signal 2416049466: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
-- Signal 3077328677: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 2416049466: DE-ESO:ne5 als ne5 geführt
+- Signal 3077328677: DE-ESO:ne5 als ne5 geführt
 - Signal 3077328678: Tempotafel ohne Signalcode, als G 2 a angenommen
 - Signal 3077328679: Tempotafel ohne Signalcode, als G 2 a angenommen
-- Signal 3077328680: kein Straßenbahnsignal der übernommenen Gruppen, übersprungen
+- Signal 3077328680: DE-ESO:lf7 als lf7 geführt
 - Fahrsignal 13602978933: OSM nennt voraus keine Ampel. Angenommen ist, dass es cx-o1224123074 sichert
 - Fahrsignal 13602978933: Signalbilder unvollständig in OSM, nach dem Gleisverlauf angenommen: F 0, F 4, F 2
 - Fahrsignal 13645762710: OSM nennt voraus keine Ampel. Angenommen ist, dass es cx-o2501213223 sichert

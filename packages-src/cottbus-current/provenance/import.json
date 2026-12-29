@@ -1905,6 +1905,19 @@
    "note": "Geschwindigkeit angenommen, kein Nachweis."
   },
   {
+   "id": "mt-tempo-strasse",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Am Gleis nennt OSM kein Tempo. Übernommen ist das der Straße, in der es liegt. Dass es dort liegt, folgt aus dem Abstand und ist angenommen."
+  },
+  {
    "id": "mt-tempo-tafel",
    "source_ids": [],
    "evidence": "assumed",

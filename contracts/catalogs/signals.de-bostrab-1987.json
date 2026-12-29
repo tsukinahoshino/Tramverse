@@ -21,7 +21,7 @@
     "St": "Schaltsignale",
     "W": "Weichensignale",
     "Bü": "Überwachungssignale für Bahnübergänge",
-    "So": "Sondersignale"
+    "So": "Sondersignale", "Ne": "Nebensignale der Eisenbahn-Signalordnung", "Lf": "Langsamfahrsignale der Eisenbahn-Signalordnung"
   },
   "signals": [
     {"code": "H 0", "group": "H", "form": "light", "effect": "stop", "image": "rotes Licht", "meaning": "Halt", "glyph": "lamp_red", "value": null},
@@ -88,6 +88,8 @@
     {"code": "So 2", "group": "So", "form": "board", "effect": "none", "image": "wie So 1 mit rotem Diagonalstreifen", "meaning": "Ende einer Strecke mit Zugsicherung", "value": null},
     {"code": "So 3", "group": "So", "form": "board", "effect": "none", "image": "schwarz-weißer Streifen", "meaning": "Standort eines Hauptsignals", "value": null},
     {"code": "So 4", "group": "So", "form": "board", "effect": "none", "image": "gelb-weißes Mastschild", "meaning": "Auftragsschild, Vorbeifahrt an H 0 nach besonderer Anordnung", "value": null},
+    {"code": "Ne 5", "group": "Ne", "form": "board", "effect": "stop_point", "image": "weiße Tafel mit schwarzem H", "meaning": "Haltetafel nach Eisenbahn-Signalordnung", "glyph": "sign_framed_h", "value": null},
+    {"code": "Lf 7", "group": "Lf", "form": "board", "effect": "speed", "image": "rechteckige weiße Tafel mit schwarzem Rand und Kennziffer", "meaning": "Anfangsscheibe einer Langsamfahrstelle nach Eisenbahn-Signalordnung", "glyph": "sign_framed_value", "value": "speed_kmh"},
     {"code": "So 5", "group": "So", "form": "board", "effect": "no_meeting_begin", "image": "quadratische gelbe Tafel mit grünem Diagonalkreuz", "meaning": "Begegnungsverbot, Anfang", "value": null},
     {"code": "So 6", "group": "So", "form": "board", "effect": "no_meeting_end", "image": "quadratische gelbe Tafel mit grünem Rand", "meaning": "Begegnungsverbot, Ende", "value": null}
   ]

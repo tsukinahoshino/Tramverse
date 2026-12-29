@@ -148,6 +148,57 @@ def _speed(tags, report):
     return SPEED_KMH.get(tags["highway"].removesuffix("_link"), 50), False
 
 
+# Bis hierher neben der Straßenachse und höchstens so schräg dazu liegt ein Gleis in derselben Fahrbahn. Beides angenommen.
+SHARED_M, SHARED_DEG, SHARED_SHARE = 4.0, 20.0, 0.6
+
+
+def shared_speed(extract, projector):
+    """Sucht das belegte Straßentempo neben einem Gleis. Die Funktion nimmt Punkte in Projektionskoordinaten und gibt km/h oder None."""
+    a, b, kmh = [], [], []
+    for _, (nodes, tags) in sorted(extract.ways.items()):
+        if tags.get("highway", "").removesuffix("_link") not in RANK or tags.get("tunnel") == "yes" or tags.get("bridge", "no") != "no" or not tags.get("maxspeed"):
+            continue
+        value, known = _speed(tags, _Quiet)
+        line = [extract.nodes[n] for n in nodes if n in extract.nodes]
+        if not known or len(line) < 2:
+            continue
+        x, y = projector.wgs84([p[0] for p in line], [p[1] for p in line])
+        a += list(zip(x[:-1], y[:-1]))
+        b += list(zip(x[1:], y[1:]))
+        kmh += [value] * (len(line) - 1)
+    a, b, kmh = np.array(a, float).reshape(-1, 2), np.array(b, float).reshape(-1, 2), np.array(kmh)
+    along = b - a
+    size = np.hypot(along[:, 0], along[:, 1])
+    a, along, kmh, size = a[size > 0], along[size > 0], kmh[size > 0], size[size > 0]
+    aligned = math.cos(math.radians(SHARED_DEG))
+
+    def look(points):
+        found = []
+        for i, p in enumerate(points):
+            ahead = np.subtract(points[min(i + 1, len(points) - 1)], points[max(i - 1, 0)])
+            length = math.hypot(*ahead)
+            if not length or not len(a):
+                continue
+            to = np.array(p) - a
+            t = np.clip((to * along).sum(1) / size ** 2, 0.0, 1.0)
+            gap = np.hypot(*(to - along * t[:, None]).T)
+            gap[np.abs(along @ ahead) / (size * length) < aligned] = np.inf
+            best = int(gap.argmin())
+            if gap[best] <= SHARED_M:
+                found.append(int(kmh[best]))
+        if len(found) < SHARED_SHARE * len(points):
+            return None
+        return max(sorted(set(found)), key=found.count)
+
+    return look
+
+
+class _Quiet:
+    @staticmethod
+    def note(_text):
+        pass
+
+
 def _clip(points, area):
     """Zusammenhängende Teile eines Linienzugs im Rechteck, an der Grenze abgeschnitten."""
     west, south, east, north = area

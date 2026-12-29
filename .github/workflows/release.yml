@@ -9,7 +9,7 @@ name: Release bauen
 on:
   push:
     branches: [main]
-    paths: ["game/**", "native/**", "contracts/**", "configs/**", "data/**", "packages-src/**", "vehicles-src/**", "tools/**", ".github/workflows/release.yml"]
+    paths: ["game/**", "tests/**", "native/**", "contracts/**", "configs/**", "data/**", "packages-src/**", "vehicles-src/**", "tools/**", ".github/workflows/release.yml"]
   workflow_dispatch:
     inputs:
       veroeffentlichen:

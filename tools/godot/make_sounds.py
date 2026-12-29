@@ -202,8 +202,14 @@ def arc():
     return 0.85 * bursts * noise(seconds, band(1400, 9000)) + 0.12 * noise(seconds, band(3000, 11000))
 
 
+def drive_tone():
+    # Fahrton des 48T: 400 Hz bei Tonhöhe 1, zweite und dritte Oberwelle 20 und 30 dB leiser. Gemessen an einer Fahrt in Brandenburg
+    # (Video von 2026); die Aufnahme selbst liegt nicht im Projekt.
+    return hum(2.0, [(400, 1.0), (800, 0.1), (1200, 0.03)], 0.15)
+
+
 NEW = {"totmann": alarm, "martinshorn": siren, "aufprall": crash, "flachstelle": flat, "schuetz": click, "lichtbogen": arc, "taster": push, "umrichter": converter,
-       "buegel": lift_drive, "anschlag": lift_stop}
+       "buegel": lift_drive, "anschlag": lift_stop, "fahrton": drive_tone}
 SOUNDS = {
     "rollen_tief": roll_low, "rollen_hoch": roll_high, "motor": motor, "getriebe": gear, "quietschen": squeal,
     "schlag_1": lambda: knock(0), "schlag_2": lambda: knock(1), "schlag_3": lambda: knock(2), "glocke": bell, "tuer": door,

@@ -4,7 +4,11 @@ extends Node
 ## Dauertöne laufen als Schleife, ihre Lautstärke und Tonhöhe folgen dem Zustand des Wagens. Kurze Töne werden angestoßen.
 
 const FOLDER := "res://systems/rendering/sounds/"
-const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn", "lichtbogen", "umrichter", "buegel"]
+const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn", "lichtbogen", "umrichter", "buegel", "fahrton", "umrichter_oben"]
+## Schleifen, die den Ton einer anderen mitbenutzen.
+const SAME_FILE := {"umrichter_oben": "umrichter"}
+## Am 48T neben dem Fahrton zwei leise Töne um diese Höhe, die mit dem Tempo auseinanderlaufen (gemessen).
+const CARRIER_HZ := 4190.0
 const SILENT_DB := -60.0
 ## Enge Bögen quietschen, trocken und oberhalb von Schritttempo.
 const SQUEAL_RADIUS_M := 42.0
@@ -32,6 +36,8 @@ var _siren_m := 0.0
 var _siren_pitch := 1.0
 ## Fester Ton des Umrichters in Hz aus dem Fahrzeugprofil, 0 ohne Angabe.
 var converter_hz := 0.0
+## Fahrton in Hz je m/s, 0 ohne Messung. Ersetzt dann den gestuften Motorton.
+var drive_hz_per_mps := 0.0
 ## Türpieptöne (Warnton beim Schließen, Quittung am Türtaster). Tatra-Wagen klingen anders, ihr Ton ist nicht belegt.
 var door_beeps := true
 ## Laufendes Gerät eines Arbeitswagens, siehe work_view.gd.
@@ -40,7 +46,7 @@ var work := &""
 
 func _init() -> void:
 	for name: String in LOOPS:
-		var stream: AudioStreamWAV = load(FOLDER + name + ".wav").duplicate()
+		var stream: AudioStreamWAV = load(FOLDER + SAME_FILE.get(name, name) + ".wav").duplicate()
 		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		stream.loop_end = int(stream.get_length() * stream.mix_rate)
 		_loops[name] = _player(stream)
@@ -148,10 +154,21 @@ func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
 	for edge: float in [2.4, 5.2, 9.0]:
 		if speed > edge:
 			step *= 0.72
-	_loop("motor", going * effort * 0.34 * muffled, (0.55 + speed * 0.34) * step)
-	# Fester Ton nach Aufnahme, nur wo das Profil ihn nennt. Die Lautstärke ist angenommen.
-	_loop("umrichter", going * (0.03 + effort * 0.05) * muffled if converter_hz > 0.0 and state.line_voltage_v > 0.0 else 0.0, converter_hz / 4000.0)
-	_loop("getriebe", going * (0.015 + effort * 0.10) * muffled, 0.16 + speed * 0.105)
+	var measured := drive_hz_per_mps > 0.0
+	var powered := state.line_voltage_v > 0.0
+	var tone := speed * drive_hz_per_mps
+	_loop("motor", 0.0 if measured else going * effort * 0.34 * muffled, (0.55 + speed * 0.34) * step)
+	# Gleitender Ton: unter Zug und Strombremse deutlich, beim Rollen leise. Die Lautstärke ist nach Gehör angenommen.
+	_loop("fahrton", going * (0.015 + effort * 0.08) * muffled if measured and powered else 0.0, tone / 400.0)
+	if measured:
+		var faint := going * (0.012 + effort * 0.018) * muffled if powered else 0.0
+		_loop("umrichter", faint, (CARRIER_HZ - tone / 3.0) / 4000.0)
+		_loop("umrichter_oben", faint, (CARRIER_HZ + tone / 3.0) / 4000.0)
+	else:
+		# Fester Ton nach Aufnahme, nur wo das Profil ihn nennt. Die Lautstärke ist angenommen.
+		_loop("umrichter", going * (0.03 + effort * 0.05) * muffled if converter_hz > 0.0 and powered else 0.0, converter_hz / 4000.0)
+		_loop("umrichter_oben", 0.0)
+	_loop("getriebe", going * (0.015 + effort * 0.10) * muffled * (0.3 if measured else 1.0), 0.16 + speed * 0.105)
 	var radius := speed * speed / maxf(absf(state.lateral_mps2), 0.001)
 	var tight := smoothstep(SQUEAL_RADIUS_M, SQUEAL_RADIUS_M * 0.55, radius) * smoothstep(1.2, 3.5, speed)
 	_loop("quietschen", tight * (0.02 if wet else 0.13) * muffled, 0.94 + speed * 0.012)

@@ -398,6 +398,7 @@ func _start_ibis() -> void:
 	hud.add_child(_ibis_panel)
 	_ibis_panel.begin(ibis)
 	_ibis_panel.set_classic(_current.vehicles[_current.player].vehicle_id == &"vh-combino-advanced-erfurt")
+	_ibis_panel.set_tiles(_current.vehicles[_current.player].vehicle_id == &"vh-skoda-48t")
 	_cab.show_device(_ibis_panel.picture())
 	hud.offer_device(by_hand)
 	hud.device_pressed.connect(_toggle_ibis)

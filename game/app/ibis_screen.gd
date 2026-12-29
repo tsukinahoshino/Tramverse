@@ -24,6 +24,19 @@ var classic := false:
 		classic = value
 		queue_redraw()
 
+## Gerät des 48T nach einem Foto aus einem Brandenburger Wagen: schiefergrauer Bildschirm, zwei grüne Felder oben, Pfeile unten, rechts
+## eine grüne, eine rote und zwei dunkle Tasten. Die Schrift ist auf dem Foto nicht lesbar, Aufschriften und Tastenbelegung sind angenommen.
+var tiles := false:
+	set(value):
+		tiles = value
+		queue_redraw()
+
+const SLATE := Color("47597a")
+const SLATE_DEEP := Color("344463")
+const TILE := Color("2fb653")
+const CYAN := Color("62c8ee")
+## [Taste, Farbe] von oben nach unten.
+const TILE_BUTTONS := [["ok", Color("1f9d55")], ["clear", Color("c8323a")], ["up", Color("2c2e33")], ["down", Color("2c2e33")]]
 const GLASS := Color("7f9a2c")
 const INK := Color("17220a")
 ## [Taste, Aufschrift, Spalte, Zeile, Farbe]
@@ -66,19 +79,25 @@ func _draw() -> void:
 	if classic:
 		_classic()
 		return
-	for entry: Array in BUTTONS:
-		_round(entry[0], entry[1])
+	for i in BUTTONS.size():
+		if tiles:
+			_round(TILE_BUTTONS[i][0], BUTTONS[i][1], TILE_BUTTONS[i][1])
+		else:
+			_round(BUTTONS[i][0], BUTTONS[i][1])
 	if ibis == null or ibis.state == TvIbis.OFF:
 		draw_rect(SCREEN, Color("08090c"))
 		return
-	draw_rect(SCREEN, BLUE)
+	draw_rect(SCREEN, SLATE if tiles else BLUE)
 	match ibis.state:
 		TvIbis.LOGIN:
 			_login()
 		TvIbis.ROUTE:
 			_route()
 		TvIbis.RUN:
-			_run()
+			if tiles:
+				_run_tiles()
+			else:
+				_run()
 	if ibis.note != "":
 		var bar := Rect2(SCREEN.position.x, 172, SCREEN.size.x, 40)
 		draw_rect(bar, BAD)
@@ -123,12 +142,12 @@ func _classic() -> void:
 			_spots.append([area, lines[i][1]])
 
 
-func _round(key: String, y: float) -> void:
+func _round(key: String, y: float, fill := Color("c9ccd2")) -> void:
 	var at := Vector2(731, y)
 	var down := _held == key
 	draw_circle(at, 33, Color("33353b"), true, -1.0, true)
-	draw_circle(at, 28, Color("c9ccd2") if not down else Color("8f939c"), true, -1.0, true)
-	var ink := Color("1b1c20")
+	draw_circle(at, 28, fill if not down else fill.darkened(0.3), true, -1.0, true)
+	var ink := Color("1b1c20") if fill.get_luminance() > 0.5 else WHITE
 	match key:
 		"up":
 			draw_colored_polygon([at + Vector2(-11, 7), at + Vector2(11, 7), at + Vector2(0, -10)], ink)
@@ -227,3 +246,49 @@ func _run() -> void:
 	_soft(Rect2(42, 366, 192, 46), "Ansage", "announce")
 	_soft(Rect2(248, 366, 192, 46), "Route", "route")
 	_soft(Rect2(454, 366, 192, 46), "Abmelden", "sign_off")
+
+
+func _tile_key(area: Rect2, title: String, key: String, points := 22.0) -> void:
+	plate(area, SLATE_DEEP.lightened(0.25) if _held == key else SLATE_DEEP, Color(PALE, 0.35), 6.0, 1.5)
+	text(area.get_center(), title, points, WHITE)
+	_spots.append([area, key])
+
+
+## Fahrtseite des 48T: oben Kurs, nächster Halt und Verspätung, darunter die folgenden Halte, unten die Pfeile.
+func _run_tiles() -> void:
+	var late := ibis.delay_s
+	@warning_ignore("integer_division")
+	var state := "frei" if not ibis.scheduled else "%s%d:%02d" % ["+" if late > 0 else "−" if late < 0 else "±", absi(late) / 60, absi(late) % 60]
+	var tint := TILE if not ibis.scheduled or late >= -30 and late <= 60 else LATE if late > -60 and late <= 180 else BAD
+	draw_rect(Rect2(30, 30, 138, 98), TILE)
+	fitted(Vector2(99, 54), "Kurs %02d" % ibis.course.to_int(), 24, 126, WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	for i in 3:
+		draw_circle(Vector2(64 + i * 35, 98), 14.0, WHITE, true, -1.0, true)
+	draw_rect(Rect2(520, 30, 138, 98), tint)
+	fitted(Vector2(589, 54), "Linie %s" % ibis.line, 24, 126, WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	fitted(Vector2(589, 98), state, 34, 126, WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	var ahead: Array = []
+	for i in range(ibis.scroll, ibis.stops.size()):
+		if not ibis.stops[i][2]:
+			ahead.append(ibis.stops[i])
+	draw_rect(Rect2(174, 30, 340, 98), Color("6f8fc4"))
+	if not ahead.is_empty():
+		fitted(Vector2(344, 62), ahead[0][0], 30, 326, WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+		if ahead[0][1] >= 0:
+			text(Vector2(344, 104), _hm(ahead[0][1]), 30, Color("d5f1ff"))
+	else:
+		fitted(Vector2(344, 78), ibis.destination, 30, 326, WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	for row in mini(ahead.size() - 1, 4):
+		var stop: Array = ahead[row + 1]
+		var y := 162.0 + row * 52.0
+		draw_line(Vector2(42, y + 25), Vector2(646, y + 25), Color(PALE, 0.25), 1.5)
+		draw_circle(Vector2(60, y), 10.0, WHITE, true, -1.0, true)
+		fitted(Vector2(92, y), stop[0], 27, 430, WHITE, HORIZONTAL_ALIGNMENT_LEFT)
+		if stop[1] >= 0:
+			text(Vector2(640, y), _hm(stop[1]), 27, CYAN, HORIZONTAL_ALIGNMENT_RIGHT)
+	_tile_key(Rect2(32, 366, 84, 52), "◀", "up", 28)
+	_tile_key(Rect2(122, 366, 148, 52), "Ansage", "announce")
+	_tile_key(Rect2(276, 366, 136, 52), "Route", "route")
+	_tile_key(Rect2(418, 366, 148, 52), "Abmelden", "sign_off")
+	_tile_key(Rect2(572, 366, 84, 52), "▶", "down", 28)
+

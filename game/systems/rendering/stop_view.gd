@@ -17,6 +17,9 @@ const INK := Color("14181c")
 const REACH_M := 70.0
 const ROWS := 3
 const NAME_WIDE := 1.25
+const RAILING_M := 2.0
+const RAILING_RAILS: Array[float] = [0.46, 1.00]
+const RAILING_DARK := Color(0.13, 0.14, 0.15, 0.0)
 
 ## Ein Bahnsteig: Lage der Teile in Weltkoordinaten, x zum Gleis, z entlang der Kante.
 class Place:
@@ -307,6 +310,29 @@ static func glass_mesh(material: Material) -> ArrayMesh:
 static func _pane(kit: MeshTools, centre: Vector3, wide: Vector3, high: float, normal: Vector3, colour: Color) -> void:
 	var up := Vector3(0, high / 2.0, 0)
 	kit.quad(centre - wide / 2.0 - up, centre + wide / 2.0 - up, centre + wide / 2.0 + up, centre - wide / 2.0 + up, normal, colour)
+
+
+## Geländer hinter dem Bahnsteig nach einem Foto aus Brandenburg: zwei dunkle Rohre, Pfosten mit grauen Muffen. Ein Feld ist 2 m lang
+## und hat seinen Pfosten am Anfang, railing_end_mesh() schließt eine Reihe ab. An welchen Halten eines steht, ist angenommen.
+static func railing_mesh(material: Material) -> ArrayMesh:
+	var kit := MeshTools.new()
+	_post(kit, -RAILING_M / 2.0)
+	for high: float in RAILING_RAILS:
+		kit.rod(Vector3(0, high, -RAILING_M / 2.0), Vector3(0, high, RAILING_M / 2.0), 0.030, RAILING_DARK, 10)
+	return kit.build(material)
+
+
+static func railing_end_mesh(material: Material) -> ArrayMesh:
+	var kit := MeshTools.new()
+	_post(kit, RAILING_M / 2.0)
+	return kit.build(material)
+
+
+static func _post(kit: MeshTools, z: float) -> void:
+	kit.rod(Vector3(0, 0, z), Vector3(0, RAILING_RAILS[1], z), 0.032, RAILING_DARK, 10)
+	for high: float in RAILING_RAILS:
+		kit.rod(Vector3(0, high - 0.055, z), Vector3(0, high + 0.045, z), 0.042, LIGHT_STEEL, 10)
+		kit.rod(Vector3(0, high, z - 0.075), Vector3(0, high, z + 0.075), 0.039, LIGHT_STEEL, 10)
 
 
 ## Leitstreifen aus weißen Rippenplatten 60 cm hinter der Kante, dazu die helle Warnlinie. x ab Gleisachse, height über der Achse.

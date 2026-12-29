@@ -59,6 +59,14 @@ func set_classic(on: bool) -> void:
 		_refresh()
 
 
+## Gerät des 48T, siehe TvIbisScreen.tiles.
+func set_tiles(on: bool) -> void:
+	_screen.tiles = on
+	_small.tiles = on
+	if ibis:
+		_refresh()
+
+
 func picture() -> Texture2D:
 	return _view.get_texture()
 

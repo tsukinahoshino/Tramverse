@@ -15,6 +15,7 @@ const Hall := preload("res://systems/rendering/depot_hall.gd")
 const StopView := preload("res://systems/rendering/stop_view.gd")
 const Mirror := preload("res://systems/rendering/mirror.gd")
 const Arc := preload("res://systems/rendering/arc_flash.gd")
+const InCarScreen := preload("res://systems/rendering/in_car_screen.gd")
 
 const ARROW_COLOR := Color("e58fae")
 ## Blinktakt beim Öffnen und Schließen, gemessen am 48T in Brandenburg.
@@ -64,6 +65,7 @@ var _work := Work.new()
 ## Paketkoordinaten des Weltursprungs, negativ.
 var _zero := Vector2.ZERO
 var _stop_view := StopView.new()
+var _screen := InCarScreen.new()
 var _mirror: Mirror
 var _arc: Arc
 var _door_looks := {}
@@ -110,6 +112,7 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D)
 	_switches()
 	_details.build(city, track, map, world, _surfaces)
 	_stop_view.setup(city, _details.stop_places, world)
+	_screen.setup(city)
 	_vegetation.setup(_details, _surfaces)
 	_cameras.blocked = func(point: Vector3) -> bool:
 		var from: Vector3 = point - _map.to_world(0.0, 0.0, 0.0)
@@ -250,8 +253,8 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	var own: Tram = _trams.get(player.course_id) if player else null
 	_sounds.door_beeps = own == null or not String(own.profile.get("manufacturer", "")).contains("Tatra")
 	_sounds.converter_hz = own.profile.get("operation", {}).get("converter_tone_hz", {}).get("value", 0.0) if own else 0.0
-	# Nur am 48T gemessen. 31 Hz je m/s setzt voraus, dass die Aufnahme etwa 50 km/h zeigt.
-	_sounds.drive_hz_per_mps = 31.0 if own and own.profile.get("id", "") == "vh-skoda-48t" else 0.0
+	# Nur am 48T gemessen. 43 Hz je m/s setzt voraus, dass rund 600 Hz in der zweiten Aufnahme etwa 50 km/h sind (Angabe geschätzt).
+	_sounds.drive_hz_per_mps = 43.0 if own and own.profile.get("id", "") == "vh-skoda-48t" else 0.0
 	_sounds.follow(player, _cameras.view, current.weather)
 	var ear := _cameras.camera.global_position
 	_sounds.siren(current.agents, Vector2(ear.x, -ear.z) - _zero, _cameras.view == &"cab" or _cameras.view == &"passenger", _cameras.camera.get_process_delta_time())
@@ -259,6 +262,7 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	_mirror.follow(own.bodies[0] if own else null, own.profile if own else {}, player, _quality >= 1 and _cameras.view == &"cab", _atmosphere.night)
 	_lights(player)
 	_power_loss(own, player)
+	_screen.follow(own, player, current.guidance, current.service_second)
 	_stop_view.update(current, _cameras.camera.global_position, _atmosphere.night, _quality)
 	_atmosphere.follow(_cameras.camera, _cameras.view)
 	_windshield.update(current.weather, player != null and player.wiper, _cameras.view, _desk_line())

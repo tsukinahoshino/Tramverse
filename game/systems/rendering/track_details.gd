@@ -17,6 +17,8 @@ const OWN_REACH_M := 20.0
 const NEAR_OF := {"mast_far": "mast", "own_far": "own_near"}
 const KERB_OUT_M := 1.35
 const PLATFORM_EDGE_M := 1.25
+## Abstand des Geländers hinter der Bahnsteigkante, hinter Unterstand und Papierkorb.
+const RAILING_BEHIND_M := 2.45
 ## Schotterbett auf besonderem Bahnkörper: halbe Breite und Höhe über der Achse. Die Oberfläche kennt OSM dort meist nicht.
 const BED_HALF_M := 1.42
 const BED_LIFT_M := 0.017
@@ -438,6 +440,7 @@ func _stops(platforms: Array[Dictionary]) -> void:
 		var segment := _track.segment_index(row.segment_id)
 		var height: float = 0.2 if row.height_mm == null else row.height_mm / 1000.0
 		_guide(segment, row, height)
+		_railing(segment, row, height)
 		if done.has(row.id):
 			if row.segment_id == row.stop_segment and not done[row.id].has("mast"):
 				_mast_at_stop(row, segment, height, done[row.id])
@@ -509,6 +512,29 @@ func _guide(segment: int, row: Dictionary, height: float) -> void:
 		_sweep("guide", spine[i], spine[i + 1], 0.0, side, StopView.guide_profile(PLATFORM_EDGE_M, height), metres[i], metres[i + 1])
 
 
+## Geländerfelder von 2 m hinter dem Bahnsteig. Wo ein Haus, ein Gleis oder ein Überweg im Weg ist, bleibt eine Lücke.
+func _railing(segment: int, row: Dictionary, height: float) -> void:
+	var count := floori((row.to_m - row.from_m) / StopView.RAILING_M)
+	var last: Variant = null
+	for i in count:
+		var metre: float = row.from_m + (i + 0.5) * StopView.RAILING_M
+		var foot: Variant = null
+		if not _crossed.get(segment, []).any(func(span: Array) -> bool: return metre > span[0] - 1.5 and metre < span[1] + 1.5):
+			foot = _stand_at(segment, metre, row, RAILING_BEHIND_M, height, 0.2)
+		if foot != null:
+			_add("railing", foot.origin, foot)
+		elif last != null:
+			_add("railing_end", last.origin, _railing_end(last, row))
+		last = foot
+	if last != null:
+		_add("railing_end", last.origin, _railing_end(last, row))
+
+
+## Der Schlusspfosten gehört ans Ende in Fahrtrichtung des Segments, egal auf welcher Seite der Bahnsteig liegt.
+func _railing_end(foot: Transform3D, row: Dictionary) -> Transform3D:
+	return foot if _platform_side(row) > 0.0 else foot * Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
+
+
 func _commit(surfaces: Surfaces) -> void:
 	var furniture := surfaces.shader("furniture")
 	var steel := surfaces.shader("rail")
@@ -531,7 +557,8 @@ func _commit(surfaces: Surfaces) -> void:
 		_world.add_child(strip)
 		_groups.get_or_add(key[0], []).append(strip)
 	_kits.clear()
-	var meshes := {"mast": _mast_mesh(furniture, true), "mast_far": _mast_mesh(furniture, false), "clip": _clip_mesh(furniture), "shelter": StopView.shelter_mesh(furniture), "shelter_glass": StopView.glass_mesh(glass), "stop_mast": StopView.mast_mesh(furniture), "board": StopView.board_mesh(furniture), "pool": pool}
+	var meshes := {"mast": _mast_mesh(furniture, true), "mast_far": _mast_mesh(furniture, false), "clip": _clip_mesh(furniture), "shelter": StopView.shelter_mesh(furniture), "shelter_glass": StopView.glass_mesh(glass), "stop_mast": StopView.mast_mesh(furniture), "board": StopView.board_mesh(furniture), "pool": pool,
+		"railing": StopView.railing_mesh(furniture), "railing_end": StopView.railing_end_mesh(furniture)}
 	for key: Array in _instances:
 		var kind: String = key[0]
 		var cell: Vector2i = key[1]
@@ -577,7 +604,8 @@ func _commit(surfaces: Surfaces) -> void:
 ## Sichtweiten je Grafikstufe. Die flachen Schienenstreifen der Kacheln bleiben dahinter stehen.
 func set_quality(level: int) -> void:
 	var ranges := {"rail": [0.0, 200.0, 320.0, 500.0], "bed": [0.0, 200.0, 320.0, 500.0], "clip": [0.0, 0.0, 100.0, 130.0], "mast": [0.0, 100.0, 150.0, 220.0],
-		"mast_far": [220.0, 350.0, 500.0, 800.0], "own_near": [30.0, 50.0, 90.0, 140.0], "own_far": [220.0, 350.0, 500.0, 800.0], "kerb": [0.0, 160.0, 250.0, 400.0], "stop_mast": [160.0, 250.0, 400.0, 600.0], "board": [160.0, 250.0, 400.0, 600.0], "guide": [60.0, 110.0, 180.0, 260.0], "shelter": [220.0, 320.0, 450.0, 700.0], "shelter_glass": [120.0, 200.0, 300.0, 500.0], "pool": [120.0, 220.0, 320.0, 500.0]}
+		"mast_far": [220.0, 350.0, 500.0, 800.0], "own_near": [30.0, 50.0, 90.0, 140.0], "own_far": [220.0, 350.0, 500.0, 800.0], "kerb": [0.0, 160.0, 250.0, 400.0], "stop_mast": [160.0, 250.0, 400.0, 600.0], "board": [160.0, 250.0, 400.0, 600.0], "guide": [60.0, 110.0, 180.0, 260.0], "shelter": [220.0, 320.0, 450.0, 700.0], "shelter_glass": [120.0, 200.0, 300.0, 500.0], "pool": [120.0, 220.0, 320.0, 500.0], "railing": [90.0, 160.0, 260.0, 400.0],
+		"railing_end": [90.0, 160.0, 260.0, 400.0]}
 	for kind: String in _groups:
 		var reach: float = ranges[kind][level]
 		for node: GeometryInstance3D in _groups[kind]:

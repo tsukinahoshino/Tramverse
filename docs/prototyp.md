@@ -203,6 +203,10 @@ python tools/tv.py serve angebot --port 8000
 
 Ein Archiv besteht aus der Kennung `TVPAKET1`, zwei Längen (je 4 Byte), Manifest, Signatur und den Dateien in fester Reihenfolge, Weglassbares am Ende. So reicht für Kompakt der vordere Teil.
 
+## Haltestellen in Brandenburg
+
+Nach Fotos vom Dezember 2026: hohes Schild mit runden Ecken am grünen Mast (Zeichen 224, Name der Haltestelle, je Zeile Linie und „Richtung …“, Ziele in Hohenstücken zusammengefasst) und zwei Bauarten von Wartehäuschen, eine mit silbernem Rahmen und gelben Glasstreifen, eine dunkle mit gewölbtem Dach und Leuchtkästen. Maße, Farben und welche Bauart an welchem Halt steht, sind angenommen. Werbung, Logos und Telefonnummern fehlen bewusst.
+
 ## Updates
 
 Beim Start fragt die App über HTTPS bei GitHub nach einer neuen Fassung, höchstens alle 15 Minuten und abschaltbar, und lädt sie gleich herunter. Installiert wird nur, wenn du es auslöst. Das Verzeichnis im Release (`verzeichnis.json`) trägt dieselbe Signatur wie die Stadtpakete, die Datei selbst muss in Größe und SHA-256 dazu passen, geprüft wird vor dem Öffnen noch einmal. Unter Windows beginnt dann das Setup, unter Android fragt das System nach der Erlaubnis. Städte, Einstellungen und Spielstände bleiben liegen.

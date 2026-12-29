@@ -44,6 +44,7 @@ var _kits := {}             # [Art, Feld] -> MeshTools, durchgehende Profile
 var _groups := {}           # Art -> Array[GeometryInstance3D]
 var _gauge := 1.435
 var _ballast := {}          # Segmente mit Schotterbett
+var _brandenburg := false
 ## Haltestellen mit Mast, für stop_view.gd.
 var stop_places: Array[StopView.Place] = []
 
@@ -52,6 +53,7 @@ func build(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 	_track = track
 	_map = map
 	_world = world
+	_brandenburg = StopView.is_brandenburg(city)
 	for row in city.rows("SELECT gauge_mm FROM track_info"):
 		_gauge = row.gauge_mm / 1000.0
 	var segments := city.rows("SELECT id, track_body, surface FROM segment ORDER BY idx")
@@ -453,8 +455,10 @@ func _stops(platforms: Array[Dictionary]) -> void:
 		for share: float in [0.5, 0.3, 0.75]:
 			var foot: Variant = _stand_at(segment, lerpf(row.from_m, row.to_m, share), row, 1.45, height, 0.8)
 			if foot != null:
-				_add("shelter", foot.origin, foot)
-				_add("shelter_glass", foot.origin, foot)
+				# Welche der beiden Brandenburger Bauarten wo steht, ist angenommen.
+				var kind: String = "shelter" if not _brandenburg else "shelter_bb_dark" if String(row.id).hash() % 2 == 0 else "shelter_bb"
+				_add(kind, foot.origin, foot)
+				_add(kind + "_glass", foot.origin, foot)
 				place.shelter = foot
 				place.has_shelter = true
 				parts.share = share
@@ -484,7 +488,7 @@ func _mast_at_stop(row: Dictionary, segment: int, height: float, parts: Dictiona
 			var at: float = row.stop_at_m + back * away
 			var foot: Variant = _stand_at(segment, clampf(at, row.from_m, row.to_m), row, out_m, height, 0.1, 1.55)
 			if foot != null and (not parts.place.has_shelter or foot.origin.distance_to(parts.place.shelter.origin) > 3.2) and foot.origin.distance_to(parts.place.board.origin) > 1.6:
-				_add("stop_mast", foot.origin, foot)
+				_add("stop_mast_bb" if _brandenburg else "stop_mast", foot.origin, foot)
 				parts.place.mast = foot
 				parts.mast = true
 				return
@@ -559,6 +563,10 @@ func _commit(surfaces: Surfaces) -> void:
 	_kits.clear()
 	var meshes := {"mast": _mast_mesh(furniture, true), "mast_far": _mast_mesh(furniture, false), "clip": _clip_mesh(furniture), "shelter": StopView.shelter_mesh(furniture), "shelter_glass": StopView.glass_mesh(glass), "stop_mast": StopView.mast_mesh(furniture), "board": StopView.board_mesh(furniture), "pool": pool,
 		"railing": StopView.railing_mesh(furniture), "railing_end": StopView.railing_end_mesh(furniture)}
+	if _brandenburg:
+		meshes.merge({"stop_mast_bb": StopView.bb_mast_mesh(furniture),
+			"shelter_bb": StopView.bb_shelter_mesh(furniture, false), "shelter_bb_glass": StopView.bb_glass_mesh(glass, false),
+			"shelter_bb_dark": StopView.bb_shelter_mesh(furniture, true), "shelter_bb_dark_glass": StopView.bb_glass_mesh(glass, true)})
 	for key: Array in _instances:
 		var kind: String = key[0]
 		var cell: Vector2i = key[1]
@@ -575,7 +583,7 @@ func _commit(surfaces: Surfaces) -> void:
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = multi
 		node.position = centre
-		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if kind in ["mast", "mast_far", "shelter", "stop_mast", "board"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if kind in ["mast", "mast_far", "shelter", "shelter_bb", "shelter_bb_dark", "stop_mast", "stop_mast_bb", "board"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_world.add_child(node)
 		_groups.get_or_add(kind, []).append(node)
 	_instances.clear()
@@ -606,6 +614,10 @@ func set_quality(level: int) -> void:
 	var ranges := {"rail": [0.0, 200.0, 320.0, 500.0], "bed": [0.0, 200.0, 320.0, 500.0], "clip": [0.0, 0.0, 100.0, 130.0], "mast": [0.0, 100.0, 150.0, 220.0],
 		"mast_far": [220.0, 350.0, 500.0, 800.0], "own_near": [30.0, 50.0, 90.0, 140.0], "own_far": [220.0, 350.0, 500.0, 800.0], "kerb": [0.0, 160.0, 250.0, 400.0], "stop_mast": [160.0, 250.0, 400.0, 600.0], "board": [160.0, 250.0, 400.0, 600.0], "guide": [60.0, 110.0, 180.0, 260.0], "shelter": [220.0, 320.0, 450.0, 700.0], "shelter_glass": [120.0, 200.0, 300.0, 500.0], "pool": [120.0, 220.0, 320.0, 500.0], "railing": [90.0, 160.0, 260.0, 400.0],
 		"railing_end": [90.0, 160.0, 260.0, 400.0]}
+	for kind: String in ["shelter_bb", "shelter_bb_dark"]:
+		ranges[kind] = ranges.shelter
+		ranges[kind + "_glass"] = ranges.shelter_glass
+	ranges["stop_mast_bb"] = ranges.stop_mast
 	for kind: String in _groups:
 		var reach: float = ranges[kind][level]
 		for node: GeometryInstance3D in _groups[kind]:

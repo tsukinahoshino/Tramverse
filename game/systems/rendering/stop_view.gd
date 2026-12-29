@@ -20,12 +20,23 @@ const NAME_WIDE := 1.25
 const RAILING_M := 2.0
 const RAILING_RAILS: Array[float] = [0.46, 1.00]
 const RAILING_DARK := Color(0.13, 0.14, 0.15, 0.0)
+# Brandenburg nach Fotos vom Dezember 2026. Maße, Farben und welches Häuschen an welchem Halt steht, sind angenommen.
+const BB_GREEN := Color(0.07, 0.32, 0.25, 0.0)
+const BB_FRAME := Color(0.64, 0.66, 0.60, 0.0)
+const BB_WHITE := Color(0.90, 0.90, 0.88, 0.0)
+const BB_SILVER := Color(0.50, 0.52, 0.53, 0.0)
+const BB_DARK := Color(0.045, 0.055, 0.085, 0.0)
+const BB_WIDE := 0.62
+const BB_X := -0.40            # Mitte des Schilds neben dem Mast, vom Gleis weg
+const BB_ROWS := 5
+const BB_ROW_M := 0.135
 
 ## Ein Bahnsteig: Lage der Teile in Weltkoordinaten, x zum Gleis, z entlang der Kante.
 class Place:
 	var id := &""
 	var name := ""
 	var lines := ""
+	var ways: Array = []            # [Linie, Ziel] für das Brandenburger Schild
 	var mast := Transform3D()
 	var board := Transform3D()
 	var shelter := Transform3D()
@@ -38,6 +49,7 @@ class Front:
 	var root := Node3D.new()
 	var names: Array[Label3D] = []
 	var lines: Array[Label3D] = []
+	var targets: Array[Label3D] = []       # Ziele auf dem Brandenburger Schild
 	var plans: Array[Label3D] = []
 	var columns: Array[Array] = []        # je Seite [Linie, Ziel, Minuten]
 	var clocks: Array[Label3D] = []
@@ -48,10 +60,20 @@ var places: Array[Place] = []
 var _fronts: Array[Front] = []
 var _minute := -1
 var _shown := {}
+var _brandenburg := false
+
+
+## Brandenburg hat eigene Schilder und Wartehäuschen.
+static func is_brandenburg(city: TvCityPackage) -> bool:
+	return city.rows("SELECT value FROM package WHERE key = 'package_id'").any(func(row: Dictionary) -> bool: return String(row.value).begins_with("brandenburg-havel"))
 
 
 func setup(city: TvCityPackage, made: Array[Place], world: Node3D) -> void:
 	places = made
+	_brandenburg = is_brandenburg(city)
+	var ways := {}
+	for row in city.rows("SELECT DISTINCT p.platform_id, l.number, t.destination FROM pattern_platform p JOIN pattern t ON t.id = p.pattern_id JOIN line l ON l.id = t.line_id WHERE EXISTS (SELECT 1 FROM trip x WHERE x.pattern_id = t.id) AND p.seq < (SELECT max(q.seq) FROM pattern_platform q WHERE q.pattern_id = t.id) ORDER BY length(l.number), l.number, t.destination"):
+		ways.get_or_add(row.platform_id, []).append([row.number, row.destination])
 	var lines := {}
 	for row in city.rows("SELECT DISTINCT p.platform_id, l.number FROM pattern_platform p JOIN pattern t ON t.id = p.pattern_id JOIN line l ON l.id = t.line_id WHERE EXISTS (SELECT 1 FROM trip x WHERE x.pattern_id = t.id) ORDER BY length(l.number), l.number"):
 		lines.get_or_add(row.platform_id, PackedStringArray()).append(row.number)
@@ -60,6 +82,7 @@ func setup(city: TvCityPackage, made: Array[Place], world: Node3D) -> void:
 			if place.id == StringName(row.id):
 				place.name = row.name
 				var list: PackedStringArray = lines.get(row.id, PackedStringArray())
+				place.ways = ways.get(row.id, [])
 				place.lines = "  ".join(list.slice(0, 7)) + ("  …" if list.size() > 7 else "") if not list.is_empty() else "Straßenbahn"
 	for i in 3:
 		_fronts.append(_front(world))
@@ -72,6 +95,7 @@ func _front(world: Node3D) -> Front:
 		made.names.append(_label(made.root, 64, 0.0021, INK, HORIZONTAL_ALIGNMENT_CENTER))
 		made.lines.append(_label(made.root, 56, 0.0021, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER))
 		made.plans.append(_label(made.root, 32, 0.00095, INK, HORIZONTAL_ALIGNMENT_LEFT))
+		made.targets.append(_label(made.root, 30, 0.0019, INK, HORIZONTAL_ALIGNMENT_LEFT))
 		var row: Array[Label3D] = []
 		for column in 3:
 			row.append(_label(made.root, 44, 0.0019, LED, HORIZONTAL_ALIGNMENT_RIGHT if column == 2 else HORIZONTAL_ALIGNMENT_LEFT))
@@ -141,18 +165,58 @@ func _move(front: Front, place: Place) -> void:
 	for i in 2:
 		var face := -1.0 if i == 0 else 1.0
 		var turn := Basis(Vector3.UP, 0.0 if face > 0.0 else PI)
-		_lay(front.names[i], place.mast * Transform3D(turn, Vector3(-NAME_WIDE / 2.0 - 0.06, 2.60, face * 0.021)))
-		front.names[i].text = place.name
-		_fit(front.names[i], NAME_WIDE - 0.10)
-		front.names[i].vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		_lay(front.lines[i], place.mast * Transform3D(turn, Vector3(-NAME_WIDE / 2.0 - 0.06, 2.38, face * 0.021)))
-		front.lines[i].text = place.lines
-		_fit(front.lines[i], NAME_WIDE - 0.12)
-		front.lines[i].vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		if _brandenburg:
+			_write_sign(front, i, place, turn, face)
+		else:
+			_lay(front.names[i], place.mast * Transform3D(turn, Vector3(-NAME_WIDE / 2.0 - 0.06, 2.60, face * 0.021)))
+			front.names[i].text = place.name
+			_fit(front.names[i], NAME_WIDE - 0.10)
+			front.names[i].vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			_lay(front.lines[i], place.mast * Transform3D(turn, Vector3(-NAME_WIDE / 2.0 - 0.06, 2.38, face * 0.021)))
+			front.lines[i].text = place.lines
+			_fit(front.lines[i], NAME_WIDE - 0.12)
+			front.lines[i].vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_lay(front.plans[i], place.mast * Transform3D(turn, Vector3(-0.33 - face * 0.205, 1.80, face * 0.046)))
 		for column in 3:
 			_lay(front.columns[i][column], place.board * Transform3D(turn, Vector3(face * [-0.70, -0.44, 0.70][column], 3.085, face * 0.087)))
 		_lay(front.clocks[i], place.board * Transform3D(turn, Vector3(face * 0.70, 2.695, face * 0.087)))
+
+
+## Brandenburger Schild: Name, darunter je Zeile Linie und Ziel.
+func _write_sign(front: Front, i: int, place: Place, turn: Basis, face: float) -> void:
+	_lay(front.names[i], place.mast * Transform3D(turn, Vector3(BB_X, 2.79, face * 0.030)))
+	front.names[i].text = place.name
+	_fit(front.names[i], BB_WIDE - 0.08)
+	front.names[i].vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var numbers := PackedStringArray()
+	var targets := PackedStringArray()
+	var shown := {}
+	for way: Array in place.ways:
+		var row := [way[0], direction_of(way[1])]
+		if shown.size() < BB_ROWS and not shown.has(row):
+			shown[row] = true
+			numbers.append(row[0])
+			targets.append(row[1])
+	# Die längste Zeile bestimmt die Schriftgröße, der Zeilenabstand bleibt bei den Strichen des Schilds.
+	var wide := 1.0
+	for text in targets:
+		wide = maxf(wide, ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x)
+	for label: Label3D in [front.lines[i], front.targets[i]]:
+		label.modulate = INK
+		label.font_size = 34
+		label.pixel_size = 0.0019 if label == front.lines[i] else minf(0.0019, (BB_WIDE - 0.19) / wide)
+		label.line_spacing = BB_ROW_M / label.pixel_size - ThemeDB.fallback_font.get_height(label.font_size)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	front.lines[i].text = "\n".join(numbers)
+	front.targets[i].text = "\n".join(targets)
+	_lay(front.lines[i], place.mast * Transform3D(turn, Vector3(BB_X - face * (BB_WIDE / 2.0 - 0.04), 2.68, face * 0.030)))
+	_lay(front.targets[i], place.mast * Transform3D(turn, Vector3(BB_X - face * (BB_WIDE / 2.0 - 0.15), 2.68, face * 0.030)))
+
+
+## Wie die Richtung auf dem Schild steht: Was in Hohenstücken endet, heißt einfach so.
+static func direction_of(destination: String) -> String:
+	return "Richtung " + ("Hohenstücken" if "Hohenstücken" in destination else destination)
 
 
 ## Lange Texte werden kleiner statt über das Schild zu laufen.
@@ -236,6 +300,104 @@ static func mast_mesh(material: Material) -> ArrayMesh:
 		kit.box(Vector3(-0.33, 1.44, face * 0.0415), Vector3(0.45, 0.70, 0.004), PLATE)
 		kit.box(Vector3(-0.33, 1.822, face * 0.046), Vector3(0.45, 0.018, 0.012), Color(0.95, 0.95, 0.88, 0.5))
 	kit.rod(Vector3(-0.60, 0, 0), Vector3(-0.60, 1.86, 0), 0.022, LIGHT_STEEL, 8)
+	return kit.build(material)
+
+
+## Brandenburg: grüner Mast, daneben ein hohes Schild mit runden Ecken, oben Zeichen 224, darunter Name und Linien. Unten der Fahrplankasten.
+static func bb_mast_mesh(material: Material) -> ArrayMesh:
+	var kit := MeshTools.new()
+	kit.rod(Vector3.ZERO, Vector3(0, 3.45, 0), 0.048, BB_GREEN, 14)
+	_rounded(kit, Vector3(BB_X, 2.675, 0), Vector2(BB_WIDE + 0.04, 1.49), 0.09, 0.050, BB_FRAME)
+	_rounded(kit, Vector3(BB_X, 2.675, 0), Vector2(BB_WIDE, 1.45), 0.075, 0.053, BB_WHITE)
+	for high: float in [2.10, 2.75, 3.30]:
+		kit.box(Vector3(BB_X / 4.0 + 0.01, high, 0), Vector3(0.09, 0.05, 0.035), BB_SILVER)
+	var centre := Vector3(BB_X, 3.15, 0)
+	kit.rod(centre - Vector3(0, 0, 0.028), centre + Vector3(0, 0, 0.028), 0.19, SIGN_GREEN, 36)
+	kit.rod(centre - Vector3(0, 0, 0.029), centre + Vector3(0, 0, 0.029), 0.16, SIGN_YELLOW, 36)
+	for face: float in [-1.0, 1.0]:
+		var at := centre + Vector3(0, 0, face * 0.0295)
+		for side: float in [-1.0, 1.0]:
+			kit.box(at + Vector3(side * 0.057, 0, 0), Vector3(0.038, 0.19, 0.002), SIGN_GREEN)
+		kit.box(at, Vector3(0.08, 0.036, 0.002), SIGN_GREEN)
+		kit.box(Vector3(BB_X, 2.885, face * 0.027), Vector3(BB_WIDE, 0.020, 0.002), INK)
+		for row in BB_ROWS:
+			kit.box(Vector3(BB_X, 2.695 - BB_ROW_M * row, face * 0.027), Vector3(BB_WIDE - 0.04, 0.006, 0.002), INK)
+	# Fahrplankasten am selben Mast
+	kit.box(Vector3(-0.33, 1.46, 0), Vector3(0.52, 0.80, 0.080), BB_FRAME)
+	for face: float in [-1.0, 1.0]:
+		kit.box(Vector3(-0.33, 1.44, face * 0.0415), Vector3(0.45, 0.70, 0.004), PLATE)
+		kit.box(Vector3(-0.33, 1.822, face * 0.046), Vector3(0.45, 0.018, 0.012), Color(0.95, 0.95, 0.88, 0.5))
+	for high: float in [1.15, 1.75]:
+		kit.box(Vector3(-0.055, high, 0), Vector3(0.05, 0.04, 0.035), BB_SILVER)
+	return kit.build(material)
+
+
+static func _rounded(kit: MeshTools, centre: Vector3, size: Vector2, radius: float, depth: float, colour: Color) -> void:
+	kit.box(centre, Vector3(size.x - 2.0 * radius, size.y, depth), colour)
+	kit.box(centre, Vector3(size.x, size.y - 2.0 * radius, depth), colour)
+	for x: float in [-1.0, 1.0]:
+		for y: float in [-1.0, 1.0]:
+			var at := centre + Vector3(x * (size.x / 2.0 - radius), y * (size.y / 2.0 - radius), 0)
+			kit.rod(at - Vector3(0, 0, depth / 2.0), at + Vector3(0, 0, depth / 2.0), radius, colour, 16)
+
+
+## Brandenburger Wartehäuschen, gleiche Grundfläche wie shelter_mesh(). dark: dunkler Rahmen, gewölbtes Dach, drei Leuchtkästen.
+## Sonst silberner Rahmen, flaches Dach und ein Infokasten am Ende. Die Leuchtkästen zeigen Farbflächen, keine Werbung.
+static func bb_shelter_mesh(material: Material, dark: bool) -> ArrayMesh:
+	var kit := MeshTools.new()
+	var frame := BB_DARK if dark else BB_SILVER
+	for z: float in [-2.0, -0.67, 0.67, 2.0]:
+		kit.box(Vector3(-0.72, 1.22, z), Vector3(0.06, 2.44, 0.05), frame)
+	for z: float in [-2.0, 2.0]:
+		kit.box(Vector3(0.52, 1.22, z), Vector3(0.05, 2.44, 0.05), frame)
+		kit.box(Vector3(-0.10, 2.40, z), Vector3(1.24, 0.05, 0.04), frame)
+	for high: float in [0.20, 2.36]:
+		kit.box(Vector3(-0.72, high, 0), Vector3(0.04, 0.05, 4.0), frame)
+	if dark:
+		# Gewölbtes Dach aus drei Feldern
+		kit.box(Vector3(-0.02, 2.55, 0), Vector3(0.90, 0.07, 4.40), frame)
+		for side: float in [-1.0, 1.0]:
+			var tilt := Basis(Vector3(0, 0, 1), -side * 0.16)
+			kit.box(Vector3(-0.02 + side * 0.64, 2.51, 0), Vector3(0.42, 0.07, 4.40), frame, tilt)
+		kit.box(Vector3(0.05, 2.49, 0), Vector3(0.10, 0.02, 3.4), Color(0.85, 0.90, 1.0, 0.5))
+		var panels := [[-1.34, Color(0.45, 0.62, 0.95, 0.5), Color(0.95, 0.62, 0.45, 0.5)], [0.92, Color(0.75, 0.85, 1.0, 0.5), Color(0.40, 0.75, 0.80, 0.5)], [1.62, Color(0.55, 0.70, 0.98, 0.5), Color(0.90, 0.80, 0.55, 0.5)]]
+		for panel: Array in panels:
+			kit.box(Vector3(-0.69, 1.32, panel[0]), Vector3(0.09, 1.78, 0.66), frame)
+			for face: float in [-1.0, 1.0]:
+				kit.box(Vector3(-0.69 + face * 0.047, 1.32, panel[0]), Vector3(0.004, 1.64, 0.56), panel[1])
+				kit.box(Vector3(-0.69 + face * 0.050, 1.45, panel[0] + 0.06), Vector3(0.004, 0.72, 0.30), panel[2])
+	else:
+		kit.box(Vector3(-0.02, 2.49, 0), Vector3(1.60, 0.09, 4.36), frame)
+		kit.box(Vector3(-0.02, 2.44, 0), Vector3(1.48, 0.02, 4.22), BB_WHITE)
+		kit.box(Vector3(0.05, 2.425, 0), Vector3(0.10, 0.02, 3.4), Color(0.98, 0.96, 0.90, 0.5))
+		# Infokasten am Ende, quer zum Gleis
+		kit.box(Vector3(-0.22, 1.22, 1.90), Vector3(0.74, 1.62, 0.09), frame)
+		for face: float in [-1.0, 1.0]:
+			kit.box(Vector3(-0.22, 1.24, 1.90 + face * 0.047), Vector3(0.62, 1.40, 0.004), Color(0.86, 0.88, 0.90, 0.5))
+			for i in 10:
+				kit.box(Vector3(-0.22, 1.80 - 0.11 * i, 1.90 + face * 0.050), Vector3(0.50 if i % 3 else 0.36, 0.022, 0.002), Color(0.40, 0.42, 0.46, 0.0))
+	# Bank auf zwei Böcken und Papierkorb
+	for i in 3:
+		kit.box(Vector3(-0.58 + 0.12 * i, 0.47, 0.0), Vector3(0.095, 0.030, 1.6), frame if dark else BB_SILVER)
+	for z: float in [-0.6, 0.6]:
+		kit.box(Vector3(-0.46, 0.23, z), Vector3(0.30, 0.44, 0.045), frame)
+	kit.rod(Vector3(0.20, 0.28, -2.36), Vector3(0.20, 0.82, -2.36), 0.16, BB_DARK, 16)
+	kit.rod(Vector3(0.20, 0.0, -2.36), Vector3(0.20, 0.28, -2.36), 0.03, frame, 8)
+	return kit.build(material)
+
+
+## Glas dazu. Das helle Häuschen hat zwei gelbe Streifen an der Rückwand, das dunkle Glas nur in der Mitte und an den Seiten.
+static func bb_glass_mesh(material: Material, dark: bool) -> ArrayMesh:
+	var kit := MeshTools.new()
+	var clear := Color(0.55, 0.66, 0.68, 0.14)
+	var yellow := Color(0.95, 0.66, 0.05, 0.92)
+	for z: float in [0.0] if dark else [-1.335, 0.0, 1.335]:
+		_pane(kit, Vector3(-0.72, 1.28, z), Vector3(0, 0, 1.24), 2.08, Vector3.RIGHT, clear)
+		if not dark:
+			for high: float in [1.02, 1.12]:
+				_pane(kit, Vector3(-0.716, high, z), Vector3(0, 0, 1.10), 0.035, Vector3.RIGHT, yellow)
+	for z: float in [-2.0, 2.0]:
+		_pane(kit, Vector3(-0.10, 1.28, z), Vector3(1.16, 0, 0), 2.08, Vector3(0, 0, -signf(z)), clear)
 	return kit.build(material)
 
 

@@ -28,8 +28,8 @@ const BB_SILVER := Color(0.50, 0.52, 0.53, 0.0)
 const BB_DARK := Color(0.045, 0.055, 0.085, 0.0)
 const BB_WIDE := 0.62
 const BB_X := -0.40            # Mitte des Schilds neben dem Mast, vom Gleis weg
-const BB_ROWS := 5
-const BB_ROW_M := 0.135
+const BB_ROWS := 3
+const BB_ROW_M := 0.22
 
 ## Ein Bahnsteig: Lage der Teile in Weltkoordinaten, x zum Gleis, z entlang der Kante.
 class Place:
@@ -196,16 +196,19 @@ func _write_sign(front: Front, i: int, place: Place, turn: Basis, face: float) -
 		if shown.size() < BB_ROWS and not shown.has(row):
 			shown[row] = true
 			numbers.append(row[0])
-			targets.append(row[1])
+			targets.append(row[1].replace("Richtung ", "Richtung\n"))
 	# Die längste Zeile bestimmt die Schriftgröße, der Zeilenabstand bleibt bei den Strichen des Schilds.
 	var wide := 1.0
 	for text in targets:
-		wide = maxf(wide, ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x)
+		for line in text.split("\n"):
+			wide = maxf(wide, ThemeDB.fallback_font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x)
 	for label: Label3D in [front.lines[i], front.targets[i]]:
 		label.modulate = INK
-		label.font_size = 34
-		label.pixel_size = 0.0019 if label == front.lines[i] else minf(0.0019, (BB_WIDE - 0.19) / wide)
-		label.line_spacing = BB_ROW_M / label.pixel_size - ThemeDB.fallback_font.get_height(label.font_size)
+		var number: bool = label == front.lines[i]
+		label.font_size = 64 if number else 40
+		label.pixel_size = 0.0019 if number else minf(0.0019, (BB_WIDE - 0.18) / wide)
+		# Eine Nummer je Zeile des Schilds, beim Ziel zwei Schriftzeilen.
+		label.line_spacing = BB_ROW_M / (1.0 if number else 2.0) / label.pixel_size - ThemeDB.fallback_font.get_height(label.font_size)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	front.lines[i].text = "\n".join(numbers)

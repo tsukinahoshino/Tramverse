@@ -252,6 +252,7 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	_sounds.work = _work.task
 	var own: Tram = _trams.get(player.course_id) if player else null
 	_sounds.door_beeps = own == null or not String(own.profile.get("manufacturer", "")).contains("Tatra")
+	_sounds.tatra = own != null and String(own.profile.get("manufacturer", "")).contains("Tatra")
 	_sounds.converter_hz = own.profile.get("operation", {}).get("converter_tone_hz", {}).get("value", 0.0) if own else 0.0
 	# Am 48T gemessen, für die Schwestern 46T und 47T übernommen (angenommen). 43 Hz je m/s setzt voraus, dass rund 600 Hz in der
 	# zweiten Aufnahme etwa 50 km/h sind (Angabe geschätzt).

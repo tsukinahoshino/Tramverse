@@ -4,7 +4,7 @@ extends Node
 ## Dauertöne laufen als Schleife, ihre Lautstärke und Tonhöhe folgen dem Zustand des Wagens. Kurze Töne werden angestoßen.
 
 const FOLDER := "res://systems/rendering/sounds/"
-const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn", "lichtbogen", "umrichter", "buegel", "fahrton", "umrichter_oben", "rollen_skoda"]
+const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn", "lichtbogen", "umrichter", "buegel", "fahrton", "umrichter_oben", "rollen_skoda", "rollen_tatra"]
 ## Schleifen, die den Ton einer anderen mitbenutzen.
 const SAME_FILE := {"umrichter_oben": "umrichter"}
 ## Am 48T neben dem Fahrton zwei leise Töne um diese Höhe, die mit dem Tempo auseinanderlaufen (gemessen).
@@ -40,6 +40,8 @@ var converter_hz := 0.0
 var drive_hz_per_mps := 0.0
 ## Türpieptöne (Warnton beim Schließen, Quittung am Türtaster). Tatra-Wagen klingen anders, ihr Ton ist nicht belegt.
 var door_beeps := true
+## Tatra-Wagen: draußen klingt das Rollen nach einer Aufnahme von der Straße. Innen ist es nicht belegt.
+var tatra := false
 ## Laufendes Gerät eines Arbeitswagens, siehe work_view.gd.
 var work := &""
 
@@ -147,9 +149,11 @@ func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
 	var measured := drive_hz_per_mps > 0.0
 	# Gemessenes Rollgeräusch: schon langsam deutlich, mit dem Tempo etwas lauter und heller.
 	_loop("rollen_skoda", going * (0.55 + minf(speed / 12.0, 1.0) * 0.45) * (1.0 if inside else 0.8) if measured else 0.0, 0.88 + speed * 0.014)
-	_loop("rollen_tief", 0.0 if measured else going * (0.10 + minf(speed / 16.0, 1.0) * 0.42) * (1.0 if inside else 0.7), 0.72 + speed * 0.022)
-	_loop("rollen_hoch", 0.0 if measured else going * minf(speed / 15.0, 1.0) ** 1.3 * 0.40 * muffled, 0.70 + speed * 0.026)
-	_loop("wind", 0.0 if measured else minf(speed / 18.0, 1.0) ** 2 * (0.10 if inside else 0.05))
+	var street := tatra and not inside and not measured
+	_loop("rollen_tatra", going * (0.40 + minf(speed / 12.0, 1.0) * 0.55) if street else 0.0, 0.86 + speed * 0.015)
+	_loop("rollen_tief", 0.0 if measured or street else going * (0.10 + minf(speed / 16.0, 1.0) * 0.42) * (1.0 if inside else 0.7), 0.72 + speed * 0.022)
+	_loop("rollen_hoch", 0.0 if measured or street else going * minf(speed / 15.0, 1.0) ** 1.3 * 0.40 * muffled, 0.70 + speed * 0.026)
+	_loop("wind", 0.0 if measured or street else minf(speed / 18.0, 1.0) ** 2 * (0.10 if inside else 0.05))
 	_loop("buegel", (0.14 if inside else 0.30) if state.pantograph_lift > 0.0 and state.pantograph_lift < 1.0 else 0.0)
 	var effort := clampf((absf(state.traction_n) + state.brake_electric_n) / 55000.0, 0.0, 1.0)
 	# Umrichter: beim Anfahren steigt der Ton in Gängen, wie es Schaltmuster tun. Reine Klangwahl.

@@ -6,7 +6,7 @@ extends RefCounted
 const MeshTools := preload("res://systems/rendering/mesh_tools.gd")
 const Surfaces := preload("res://systems/rendering/surfaces.gd")
 
-const NOTES := {"unconfirmed": "laut OSM, unbestätigt", "fictional": "frei erfunden"}
+const NOTES := {"unconfirmed": "unbestätigt", "fictional": "frei erfunden"}
 const GLYPHS := {"bar_horizontal": 1, "bar_vertical": 2, "bar_right": 3, "bar_left": 4, "dot": 5, "triangle_down": 6, "letter_t": 7, "letter_a": 17,
 	"lamp_white": 8, "ring": 9, "lamp_red": 10, "lamp_green": 11, "chevron_up": 12, "chevron_right": 13, "chevron_left": 14, "chevron_down": 15,
 	"lamps_green_over_yellow": 16, "lamps_yellow_rising": 16, "lamps_green_rising": 16, "lamps_green_yellow_rising": 16,

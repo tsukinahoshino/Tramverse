@@ -7094,6 +7094,11 @@
      "crossing_id": "cx-o4828485558",
      "from_m": 227.78,
      "to_m": 235.78
+    },
+    {
+     "crossing_id": "cx-neuendorfer-luckenberger-2",
+     "from_m": 232.12,
+     "to_m": 239.9
     }
    ],
    "claim": "derived",

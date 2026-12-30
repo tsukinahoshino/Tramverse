@@ -60639,6 +60639,32 @@
    ],
    "protection": "unknown",
    "meta": "mt-gleis-osm"
+  },
+  {
+   "id": "cx-neuendorfer-luckenberger-1",
+   "kind": "road",
+   "protection": "signals",
+   "meta": "mt-uebergang-gesehen",
+   "tracks": [
+    {
+     "segment_id": "sg-o1530433041-o7288803318",
+     "from_m": 140.7069,
+     "to_m": 150.7069
+    }
+   ]
+  },
+  {
+   "id": "cx-neuendorfer-luckenberger-2",
+   "kind": "road",
+   "protection": "signals",
+   "meta": "mt-uebergang-gesehen",
+   "tracks": [
+    {
+     "segment_id": "sg-o2612608328-o4828485583",
+     "from_m": 198.9645,
+     "to_m": 208.9645
+    }
+   ]
   }
  ],
  "single_track_sections": [

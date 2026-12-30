@@ -172,6 +172,8 @@ Aus OSM stammen Lage, Fahrtrichtung und Begriffe. Nennt OSM die Seite (`position
 | Tafeln der Fahrleitung | 19 | 25 | 1 | – |
 | Gesteuerte Übergänge | 32 | 13 | 6 | 9 |
 
+Was vor Ort oder auf einem Bild gesehen wurde und in OSM fehlt, steht unter `seen_signals` in der Importbeschreibung: die Kreuzung mit ihrem Punkt und je Fahrsignal ein Punkt auf der Zufahrt (`from`), der Abstand davor (`before_m`) und eine Notiz. Daraus werden Übergänge, eine Ampelsteuerung mit Vorrang und das Signal. Standort und Schaltung gelten als angenommen. In Brandenburg ist das bisher das Fahrsignal an der Neuendorfer Straße vor der Luckenberger Straße.
+
 Für Brandenburg und Frankfurt (Oder) kennt OSM kein Straßenbahnsignal (Stand 26.12.2026). Eingleisige Abschnitte und Weichen sichert dort die Simulation wie bisher. Signale der Gruppen Abfahrt, Bahnübergang und Schalten, deren Bild im Katalog fehlt, übergeht der Import mit einer Notiz im Bericht.
 
 ## Fahrleitungsmasten

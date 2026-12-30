@@ -171,6 +171,9 @@ def run(config_path, data_dir, out_dir):
     head = lambda name: {"format": f"tramverse.{name}", "format_version": FORMAT, "package_id": package_id}
     city = scene.build(package_id, track, found(), terrain, origin, area, prov, out, report, FORMAT, Ortho(photos) if photos else None, builder.platform_width, keep, corridor.cells(along, NEAR_TRACK_M), config.get("platform_back", "slab"))
 
+    paths = operation.Paths(track, builder.length)
+    seen = signals_mod.seen_crossings(builder, track, config.get("seen_signals", []), projector,
+                                      prov.meta("uebergang-gesehen", [], "assumed", 5, "Ampelkreuzung nach einem Bild, in OSM kein Übergang. Ausdehnung angenommen."))
     stubs = []
     if config.get("roads"):
         sources = {s for c in track["crossings"] for s in prov.metas.get(c["meta"], {}).get("source_ids", [])}
@@ -184,8 +187,7 @@ def run(config_path, data_dir, out_dir):
             stubs = network + walks
         report.stats["Straßen- und Wegstücke an Querungen (angenommen)"] = len(stubs) - len(network)
     routes = []
-    paths = operation.Paths(track, builder.length)
-    signals = signals_mod.build(builder, track, paths, config["epoch"]["rulebook_id"], stubs, prov, report, config.get("signal_profile"))
+    signals = signals_mod.build(builder, track, paths, config["epoch"]["rulebook_id"], stubs, prov, report, config.get("signal_profile"), seen)
     for wanted in config.get("routes", []):
         found_route = operation.named_route(track, paths, wanted["via"], report)
         if found_route:

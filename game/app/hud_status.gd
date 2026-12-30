@@ -8,7 +8,7 @@ const EFFECTS := {"stop": "Halt", "proceed": "Fahrt", "proceed_straight": "Fahrt
 	"switch_left": "Weiche links", "switch_right": "Weiche rechts"}
 const REASONS := {&"section": "eingleisiger Abschnitt belegt", &"switch": "Weiche belegt", &"crossing": "Kreuzung noch nicht frei", &"vehicle": "Fahrzeug voraus",
 	&"signal": "Signal zeigt Halt"}
-const CLAIMS := {&"fictional": "frei erfunden", &"unconfirmed": "laut OSM"}
+const CLAIMS := {&"fictional": "frei erfunden", &"unconfirmed": "unbestätigt"}
 const GUARDS := {&"road": "Ampel", &"section": "Eingleisiger Abschnitt"}
 ## So weit voraus nennt die Anzeige den nächsten Streckentrenner.
 const INSULATOR_M := 60.0

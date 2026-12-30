@@ -208,7 +208,7 @@ class Builder:
                 "offset_m": {"value": offset, "meta": self.m_mast()}, "height_m": {"value": round(height, 2), "meta": self.m_mast()},
                 "heads": heads, "value_kmh": None, "controller_id": controller, "position_claim": "unconfirmed", "meta": self.m_signal()}
 
-    def build(self):
+    def build(self, seen=()):
         placed, moving, points = [], [], []
         for item in self.t.candidates:
             node, tags = item["osm_node"], item["tags"]
@@ -259,6 +259,12 @@ class Builder:
             self.unlit(node, tags, groups, spot, mount, placed)
             self.boards(node, tags, groups, spot, mount, placed)
         self.post_speeds(placed)
+        for name, spot, keys, signal in seen:
+            name = f"sl-{name}"
+            near[name] = keys
+            meta = self.t.prov.meta("signal-gesehen", [], "assumed", 5, signal["note"])
+            heads = self.drive_heads(name, {}, spot)
+            placed.append({**self.placement(0, "", spot, self.mast(*spot), heads), "id": name, "meta": meta})
         controllers += self.junctions(near, placed)
         self.lamps(placed)
         placed.sort(key=lambda s: s["id"])
@@ -472,5 +478,46 @@ class Builder:
         return out
 
 
-def build(tracks, track, paths, rulebook_id, roads, prov, report, profile=None):
-    return Builder(tracks, track, paths, rulebook_id, roads, prov, report, profile).build()
+def build(tracks, track, paths, rulebook_id, roads, prov, report, profile=None, seen=()):
+    return Builder(tracks, track, paths, rulebook_id, roads, prov, report, profile).build(seen)
+
+
+# Ein gesehener Übergang umfasst jedes Gleis, das so nah am genannten Punkt vorbeiführt.
+SEEN_REACH_M = 14.0
+
+
+def seen_crossings(tracks, track, junctions, projector, meta):
+    """Vor Ort oder auf einem Bild gesehene Ampelkreuzungen, die OSM nicht als Übergang führt (Importbeschreibung,
+    seen_signals). Trägt die Übergänge in track ein und gibt je Signal (Kennung, Gleislage, Übergänge, Angaben) zurück."""
+    def local(lat, lon):
+        x, y = (float(np.ravel(v)[0]) for v in projector.wgs84([lon], [lat]))
+        return np.array((x, y))
+
+    out = []
+    for junction in junctions:
+        centre = local(junction["lat"], junction["lon"])
+        keys, through = [], {}
+        for sid, length in sorted(tracks.length.items()):
+            steps = np.linspace(0, length, max(2, int(length * 2)))
+            points = np.array([tracks.point(sid, float(a))[:2] for a in steps])
+            gaps = np.hypot(*(points - centre).T)
+            best = int(gaps.argmin())
+            if gaps[best] > SEEN_REACH_M:
+                continue
+            at = float(steps[best])
+            key = f"cx-{junction['id']}-{len(keys) + 1}"
+            track["crossings"].append({"id": key, "kind": "road", "protection": "signals", "meta": meta,
+                                       "tracks": [{"segment_id": sid, "from_m": round(max(0.0, at - 5.0), 4), "to_m": round(min(length, at + 5.0), 4)}]})
+            keys.append(key)
+            through[sid] = (at, steps, points)
+        if not keys:
+            raise ValueError(f"seen_signals {junction['id']}: am Punkt liegt kein Gleis")
+        for signal in junction["signals"]:
+            start = local(*signal["from"])
+            sid, gap = min(((sid, float(np.hypot(*(points - start).T).min())) for sid, (_, _, points) in through.items()), key=lambda v: v[1])
+            at, steps, points = through[sid]
+            before = float(steps[int(np.hypot(*(points - start).T).argmin())])
+            travel = "forward" if before < at else "backward"
+            here = at - signal["before_m"] if travel == "forward" else at + signal["before_m"]
+            out.append((signal["id"], (sid, min(tracks.length[sid], max(0.0, here)), travel), keys, signal))
+    return out

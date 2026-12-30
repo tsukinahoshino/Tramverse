@@ -422,7 +422,7 @@ func _takeover() -> void:
 func _signals() -> void:
 	var placed: int = _app._city.rows("SELECT count(*) AS n FROM signal")[0].n
 	var unconfirmed: int = _app._city.rows("SELECT count(*) AS n FROM signal WHERE position_claim = 'unconfirmed'")[0].n
-	var signs := root.find_children("*", "Label3D", true, false).filter(func(n: Label3D) -> bool: return n.text == "laut OSM, unbestätigt")
+	var signs := root.find_children("*", "Label3D", true, false).filter(func(n: Label3D) -> bool: return n.text == "unbestätigt")
 	_check((signs.size() > 0) == (unconfirmed > 0), "Unbestätigte Signale sind beschriftet (%d Schilder, %d Signale)" % [signs.size(), unconfirmed])
 	_check(_app.menu._notice().contains("Signale stehen nach OpenStreetMap") == (unconfirmed > 0), "Der Hinweis nennt unbestätigte Signale")
 	_check(_app.menu._notice().contains("Fahrleitungsmasten stehen nach OpenStreetMap") == (_app.menu.facts.masts > 0), "Der Hinweis nennt kartierte Masten")

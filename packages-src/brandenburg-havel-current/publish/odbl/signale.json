@@ -1,8 +1,63 @@
 {
  "package_id": "brandenburg-havel-current",
- "placements": [],
+ "placements": [
+  {
+   "id": "sl-neuendorfer-6",
+   "segment_id": "sg-o2612608328-o4828485583",
+   "at_m": 189.9645,
+   "applies_to": "forward",
+   "mount": "mast",
+   "side": "right",
+   "offset_m": {
+    "value": 2.2,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "height_m": {
+    "value": 2.5,
+    "meta": "mt-signal-mast-angenommen"
+   },
+   "heads": [
+    {
+     "id": "fahrt",
+     "aspects": [
+      "F 0",
+      "F 4",
+      "F 3"
+     ],
+     "initial": "F 0"
+    }
+   ],
+   "value_kmh": null,
+   "controller_id": "ct-neuendorfer-luckenberger-1",
+   "position_claim": "unconfirmed",
+   "meta": "mt-signal-gesehen"
+  }
+ ],
  "detectors": [],
  "controllers": [
+  {
+   "id": "ct-neuendorfer-luckenberger-1",
+   "kind": "road_intersection",
+   "target_id": "cx-neuendorfer-luckenberger-1",
+   "crossing_ids": [
+    "cx-neuendorfer-luckenberger-2",
+    "cx-o4828485558"
+   ],
+   "signal_ids": [
+    "sl-neuendorfer-6"
+   ],
+   "detector_ids": [],
+   "program_claim": "generic",
+   "program": {
+    "mode": "priority",
+    "min_green_s": 5,
+    "amber_s": 3,
+    "clearance_s": 3,
+    "announce_m": 200,
+    "transition_s": 4
+   },
+   "meta": "mt-signal-steuerung-angenommen"
+  },
   {
    "id": "ct-o11543687184",
    "kind": "road_intersection",

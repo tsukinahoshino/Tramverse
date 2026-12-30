@@ -1794,7 +1794,7 @@
    "line_id": "ln-1",
    "destination": "Thüringenhalle",
    "platform_ids": [
-    "pf-zoopark",
+    "pf-zoopark-3",
     "pf-roter-berg",
     "pf-august-froelich-strasse",
     "pf-bunsenstrasse",
@@ -1816,7 +1816,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o1439387268-o12484479200",
+     "segment_id": "sg-o1439387268-o12484479199",
      "travel": "forward"
     },
     {
@@ -2038,6 +2038,10 @@
     },
     {
      "segment_id": "sg-o1438333341-o9594525624",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1933378336-o1438333278",
      "travel": "forward"
     }
    ],
@@ -2525,7 +2529,7 @@
    "line_id": "ln-2",
    "destination": "P+R-Platz Messe",
    "platform_ids": [
-    "pf-wiesenhuegel",
+    "pf-wiesenhuegel-2",
     "pf-faerberwaidweg-2",
     "pf-abzweig-wiesenhuegel-2",
     "pf-bluecherstrasse-2",
@@ -2548,11 +2552,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o1038469125-o259515283",
-     "travel": "forward"
-    },
-    {
-     "segment_id": "sg-o259515361-o1203519940",
+     "segment_id": "sg-o1038469125-o1038469253",
      "travel": "forward"
     },
     {
@@ -2691,7 +2691,7 @@
    "line_id": "ln-3",
    "destination": "Urbicher Kreuz",
    "platform_ids": [
-    "pf-anger-3",
+    "pf-anger-2",
     "pf-hauptbahnhof",
     "pf-robert-koch-strasse",
     "pf-tschaikowskistrasse-2",
@@ -2709,11 +2709,11 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o1438333218-o4262868313",
+     "segment_id": "sg-o319924530-o9594525623",
      "travel": "forward"
     },
     {
-     "segment_id": "sg-o3072572947-o3072572943",
+     "segment_id": "sg-o313465792-o3941098300",
      "travel": "forward"
     },
     {
@@ -4281,7 +4281,7 @@
    "line_id": "ln-3",
    "destination": "Urbicher Kreuz",
    "platform_ids": [
-    "pf-wiesenhuegel",
+    "pf-wiesenhuegel-2",
     "pf-faerberwaidweg-2",
     "pf-melchendorf-2",
     "pf-melchendorfer-markt-2",
@@ -4292,11 +4292,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o1038469125-o259515283",
-     "travel": "forward"
-    },
-    {
-     "segment_id": "sg-o259515361-o1203519940",
+     "segment_id": "sg-o1038469125-o1038469253",
      "travel": "forward"
     },
     {
@@ -4364,10 +4360,6 @@
     "pf-bindersleben"
    ],
    "route": [
-    {
-     "segment_id": "sg-o1438349937-o1438349944",
-     "travel": "forward"
-    },
     {
      "segment_id": "sg-o319924530-o9594525623",
      "travel": "forward"
@@ -4491,10 +4483,6 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o1438333341-o9594525624",
-     "travel": "forward"
-    },
-    {
      "segment_id": "sg-o1933378336-o1438333278",
      "travel": "forward"
     },
@@ -4590,10 +4578,6 @@
     "pf-bindersleben"
    ],
    "route": [
-    {
-     "segment_id": "sg-o1438333341-o9594525624",
-     "travel": "forward"
-    },
     {
      "segment_id": "sg-o1933378336-o1438333278",
      "travel": "forward"
@@ -4993,6 +4977,10 @@
     {
      "segment_id": "sg-o1438349937-o1438349944",
      "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o319924530-o9594525623",
+     "travel": "forward"
     }
    ],
    "meta": "mt-fahrplan-4-bindersleben-anger"
@@ -5269,6 +5257,10 @@
     {
      "segment_id": "sg-o1438333341-o9594525624",
      "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o1933378336-o1438333278",
+     "travel": "forward"
     }
    ],
    "meta": "mt-fahrplan-4-hauptfriedhof-anger"
@@ -5480,6 +5472,10 @@
     },
     {
      "segment_id": "sg-o1438349937-o1438349944",
+     "travel": "forward"
+    },
+    {
+     "segment_id": "sg-o319924530-o9594525623",
      "travel": "forward"
     }
    ],
@@ -7859,7 +7855,7 @@
    "line_id": "ln-5",
    "destination": "Lutherkirche/SWE",
    "platform_ids": [
-    "pf-zoopark",
+    "pf-zoopark-3",
     "pf-roter-berg",
     "pf-august-froelich-strasse",
     "pf-bunsenstrasse",
@@ -7872,7 +7868,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o1439387268-o12484479200",
+     "segment_id": "sg-o1439387268-o12484479199",
      "travel": "forward"
     },
     {
@@ -7931,7 +7927,7 @@
    "line_id": "ln-5",
    "destination": "Anger",
    "platform_ids": [
-    "pf-zoopark",
+    "pf-zoopark-3",
     "pf-roter-berg",
     "pf-august-froelich-strasse",
     "pf-bunsenstrasse",
@@ -7948,7 +7944,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o1439387268-o12484479200",
+     "segment_id": "sg-o1439387268-o12484479199",
      "travel": "forward"
     },
     {
@@ -8035,7 +8031,7 @@
    "line_id": "ln-5",
    "destination": "Brühler Garten/Lutherstraße",
    "platform_ids": [
-    "pf-zoopark",
+    "pf-zoopark-3",
     "pf-roter-berg",
     "pf-august-froelich-strasse",
     "pf-bunsenstrasse",
@@ -8055,7 +8051,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o1439387268-o12484479200",
+     "segment_id": "sg-o1439387268-o12484479199",
      "travel": "forward"
     },
     {
@@ -8166,7 +8162,7 @@
    "line_id": "ln-5",
    "destination": "Hauptbahnhof",
    "platform_ids": [
-    "pf-zoopark",
+    "pf-zoopark-3",
     "pf-roter-berg",
     "pf-august-froelich-strasse",
     "pf-bunsenstrasse",
@@ -8184,7 +8180,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o1439387268-o12484479200",
+     "segment_id": "sg-o1439387268-o12484479199",
      "travel": "forward"
     },
     {
@@ -8301,10 +8297,6 @@
     "pf-rieth-2"
    ],
    "route": [
-    {
-     "segment_id": "sg-o1438333341-o9594525624",
-     "travel": "forward"
-    },
     {
      "segment_id": "sg-o1933378336-o1438333278",
      "travel": "forward"
@@ -10007,7 +9999,7 @@
    "line_id": "ln-n3",
    "destination": "Urbicher Kreuz",
    "platform_ids": [
-    "pf-anger-3",
+    "pf-anger-2",
     "pf-hauptbahnhof",
     "pf-robert-koch-strasse",
     "pf-tschaikowskistrasse-2",
@@ -10028,11 +10020,11 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o1438333218-o4262868313",
+     "segment_id": "sg-o319924530-o9594525623",
      "travel": "forward"
     },
     {
-     "segment_id": "sg-o3072572947-o3072572943",
+     "segment_id": "sg-o313465792-o3941098300",
      "travel": "forward"
     },
     {

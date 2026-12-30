@@ -8230,6 +8230,32 @@
    "note": "Platzhalter: Bahnsteigplatte mit angenommener Höhe und angenommenem Kantenabstand."
   },
   {
+   "id": "mt-bahnsteig-hoehe",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Laut EVAG-Niederflurplan 24 oder 25 cm, welcher Steig welchen Wert hat ist nicht zugeordnet."
+  },
+  {
+   "id": "mt-bahnsteig-osm",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "derived",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Bahnsteigkante aus OSM auf das Gleis bezogen. Der Haltepunkt der Wagenspitze ist angenommen: 1,5 m vor dem Bahnsteigende."
+  },
+  {
    "id": "mt-betriebstage",
    "source_ids": [
     "src-linie1-anger-rieth",

@@ -2,7 +2,7 @@
   "signal_profile": {"request": true, "program": {"announce_m": 300, "min_green_s": 2}},
  "package": {
   "title": "Potsdam – ganzes Straßenbahnnetz",
-  "version": "0.2.2"
+  "version": "0.2.3"
  },
  "city": {
   "slug": "potsdam",
@@ -28,6 +28,7 @@
   "northing_m": 5807000,
   "height_m": 30.0
  },
+ "platform_length_m": 45,
  "bbox": [
   13.008,
   52.354,

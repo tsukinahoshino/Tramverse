@@ -17,7 +17,8 @@ from .common import GeoImportError, slug, unique
 THREE_WAY_DEG, THREE_WAY_M = 35.0, 2.0      # Öffnung und angenommener Abstand der beiden Zungen einer Dreiwegeweiche
 LONG_M = 25.0                    # ab dieser Länge kann eine OSM-Kante als Gerade gelten
 STRAIGHT_DEG = 8.0               # … wenn auch an ihren Enden kaum geknickt wird
-PLATFORM_M = 30.0                # angenommene Bahnsteiglänge, nur für die Lage der Spanne
+PLATFORM_M = 30.0                # angenommene Bahnsteiglänge ohne Kante in OSM, je Stadt über platform_length_m änderbar
+PLATFORM_TURN_DEG = 20.0         # weiter wird ein Bahnsteig nicht um die Ecke ins Gleis davor verlängert
 STOP_SNAP_M = 10.0
 GRADIENT_STEP_M = 10.0
 LEVEL_M, FREE_M = 2.0, 3.5       # bis zum ersten Achsabstand liegen zwei Gleise gleich hoch, ab dem zweiten jedes für sich
@@ -873,26 +874,63 @@ class TrackBuilder:
                 side, spans, (stop_sid, stop_at), length, offset, width, _ = match
                 platforms.append({"id": pid, "stop_id": stops[name]["id"], "label": label,
                                   "spans": [{"segment_id": s, "from_m": round(a, 4), "to_m": round(z, 4)} for s, a, z in spans], "side": side, "travel": travel,
-                                  "usable_length_m": {"value": round(length, 1), "meta": mapped()}, "height_mm": {"value": None, "meta": m_unknown},
+                                  "usable_length_m": {"value": round(length, 1), "meta": mapped()}, "height_mm": self._known_height(name, label, osm_sources, captured, m_unknown),
                                   "stop_point": {"segment_id": stop_sid, "at_m": round(stop_at, 4)}, "meta": mapped()})
                 self.platform_width[pid] = max(1.5, min(6.0, width))
                 if offset < 1.0 or offset > 3.0:
                     self.report.note(f"{pid}: Kante laut OSM {offset:.1f} m neben der Gleisachse, gezeichnet wird sie bei 1,25 m")
                 continue
-            length = self.length[sid]
-            if travel == "both":
-                lo, hi = max(0.0, at - PLATFORM_M / 2), min(length, at + PLATFORM_M / 2)
-            elif at < 1.0:
-                lo, hi = 0.0, min(length, PLATFORM_M)
-            else:
-                lo, hi = max(0.0, at - PLATFORM_M), at
-            lo, hi = round(lo, 4), round(hi, 4)
+            spans, stop_sid, stop_at = self._assumed_platform(sid, at, travel)
+            height = self._known_height(name, label, osm_sources, captured, m_unknown)
             platforms.append({"id": pid, "stop_id": stops[name]["id"], "label": label,
-                              "spans": [{"segment_id": sid, "from_m": lo, "to_m": hi}], "side": "right", "travel": travel,
-                              "usable_length_m": {"value": None, "meta": m_unknown}, "height_mm": {"value": None, "meta": m_unknown},
-                              "stop_point": {"segment_id": sid, "at_m": round(min(max(at, lo), hi), 4)}, "meta": assumed()})
+                              "spans": [{"segment_id": s, "from_m": round(a, 4), "to_m": round(z, 4)} for s, a, z in spans], "side": "right", "travel": travel,
+                              "usable_length_m": {"value": None, "meta": m_unknown}, "height_mm": height,
+                              "stop_point": {"segment_id": stop_sid, "at_m": round(stop_at, 4)}, "meta": assumed()})
         self.report.stats["Bahnsteige mit Kante aus OSM"] = len(self.platform_width)
         return list(stops.values()), platforms
+
+    def _before(self, sid):
+        """Das Gleis, das möglichst gerade in den Anfang von sid führt, oder None."""
+        segment = self.by_id[sid]
+        fits = []
+        for other in self.segments_out:
+            if other["to_node"] != segment["from_node"] or other["id"] == sid:
+                continue
+            end = geo.sample((0.0, 0.0), other["start_azimuth_deg"], other["alignment"], self.length[other["id"]])[2]
+            turn = abs((end - segment["start_azimuth_deg"] + 180.0) % 360.0 - 180.0)
+            if turn <= PLATFORM_TURN_DEG:
+                fits.append((turn, other["id"]))
+        return min(fits)[1] if fits else None
+
+    def _known_height(self, name, label, sources, captured, m_unknown):
+        value = self.config.get("platforms", {}).get(name, {}).get(label, {}).get("height_mm")
+        if value is None:
+            return {"value": None, "meta": m_unknown}
+        return {"value": value, "meta": self.prov.meta("bahnsteig-hoehe", sources, "assumed", 4,
+                                                       "Laut EVAG-Niederflurplan 24 oder 25 cm, welcher Steig welchen Wert hat ist nicht zugeordnet.", captured)}
+
+    def _assumed_platform(self, sid, at, travel):
+        """Spannen (längste zuerst) und Halteplatz eines Bahnsteigs ohne Kante in OSM. Er endet am Halt und reicht zurück."""
+        wanted, length = self.config.get("platform_m") or PLATFORM_M, self.length[sid]
+        if travel == "both":
+            lo, hi = max(0.0, at - wanted / 2), min(length, at + wanted / 2)
+            return [(sid, lo, hi)], sid, min(max(at, lo), hi)
+        before = self._before(sid)
+        if at < 1.0:                        # Halt am Abschnittsanfang: dahinter liegt das Gleis davor, falls es eines gibt
+            if not before:
+                return [(sid, 0.0, min(length, wanted))], sid, at
+            sid, at = before, self.length[before]
+        stop_sid, stop_at, rest, spans, seen = sid, at, wanted, [], set()
+        while True:
+            seen.add(sid)
+            lo = max(0.0, at - rest)
+            spans.append((sid, lo, at))
+            rest -= at - lo
+            sid = self._before(sid) if rest > 0.5 else None
+            if not sid or sid in seen:
+                break
+            at = self.length[sid]
+        return sorted(spans, key=lambda s: s[1] - s[2]), stop_sid, stop_at
 
     def _signal_candidates(self):
         """Alle Signalpunkte aus OSM. Was davon ins Paket kommt, entscheidet signals.py, die ganze Liste liegt im Prüfordner."""

@@ -2,7 +2,7 @@
   "signal_profile": {"program": {"transition_s": 4}},
  "package": {
   "title": "Brandenburg an der Havel – Linien 1 und 6",
-  "version": "0.4.3"
+  "version": "0.4.4"
  },
  "city": {
   "slug": "brandenburg-havel",
@@ -28,6 +28,7 @@
   "northing_m": 5809000,
   "height_m": 30.0
  },
+ "platform_length_m": 32,
  "bbox": [
   12.45,
   52.399,

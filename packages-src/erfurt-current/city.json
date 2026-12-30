@@ -240,7 +240,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2549-22593/bahnsteige.res",
-     "triangles": 58,
+     "triangles": 154,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -251,7 +251,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2549-22593/bahnsteige.res",
-     "triangles": 58,
+     "triangles": 154,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -372,7 +372,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2549-22594/bahnsteige.res",
-     "triangles": 42,
+     "triangles": 82,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -383,7 +383,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2549-22594/bahnsteige.res",
-     "triangles": 42,
+     "triangles": 82,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -702,7 +702,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2550-22594/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 296,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -713,7 +713,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2550-22594/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 296,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -834,7 +834,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2550-22595/bahnsteige.res",
-     "triangles": 142,
+     "triangles": 468,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -845,7 +845,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2550-22595/bahnsteige.res",
-     "triangles": 142,
+     "triangles": 468,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -1051,6 +1051,28 @@
      ]
     },
     {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2551-22594/bahnsteige.res",
+     "triangles": 60,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2551-22594/bahnsteige.res",
+     "triangles": 60,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
      "kind": "buildings",
      "lod": 0,
      "path": "chunks/ch-2551-22594/gebaeude.res",
@@ -1164,7 +1186,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2551-22595/bahnsteige.res",
-     "triangles": 58,
+     "triangles": 68,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -1175,7 +1197,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2551-22595/bahnsteige.res",
-     "triangles": 58,
+     "triangles": 68,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -1296,7 +1318,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2552-22594/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 524,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -1307,7 +1329,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2552-22594/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 524,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -1604,7 +1626,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2553-22594/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 472,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -1615,7 +1637,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2553-22594/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 472,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -2352,7 +2374,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2556-22594/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 480,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -2363,7 +2385,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2556-22594/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 480,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -2594,7 +2616,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2557-22588/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 296,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -2605,7 +2627,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2557-22588/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 296,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -3078,7 +3100,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2558-22589/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 456,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -3089,7 +3111,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2558-22589/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 456,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -3672,7 +3694,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2558-22612/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 448,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -3683,7 +3705,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2558-22612/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 448,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4112,7 +4134,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2559-22594/bahnsteige.res",
-     "triangles": 300,
+     "triangles": 732,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4123,7 +4145,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2559-22594/bahnsteige.res",
-     "triangles": 300,
+     "triangles": 732,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4420,7 +4442,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2559-22610/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 318,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4431,7 +4453,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2559-22610/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 318,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4552,7 +4574,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2559-22611/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 122,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4563,7 +4585,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2559-22611/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 122,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4970,7 +4992,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2560-22590/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 456,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4981,7 +5003,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2560-22590/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 456,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -5304,7 +5326,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2560-22594/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 196,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -5315,7 +5337,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2560-22594/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 196,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -5549,7 +5571,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2560-22609/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 228,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -5560,7 +5582,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2560-22609/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 228,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -5971,7 +5993,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2561-22591/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 456,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -5982,7 +6004,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2561-22591/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 456,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -6378,7 +6400,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2561-22595/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 304,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -6389,7 +6411,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2561-22595/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 304,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -6715,7 +6737,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2561-22609/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 220,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -6726,7 +6748,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2561-22609/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 220,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7334,7 +7356,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2562-22595/bahnsteige.res",
-     "triangles": 292,
+     "triangles": 456,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7345,7 +7367,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2562-22595/bahnsteige.res",
-     "triangles": 292,
+     "triangles": 456,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7994,7 +8016,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2562-22608/bahnsteige.res",
-     "triangles": 408,
+     "triangles": 836,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -8005,7 +8027,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2562-22608/bahnsteige.res",
-     "triangles": 408,
+     "triangles": 836,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -8812,7 +8834,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2563-22604/bahnsteige.res",
-     "triangles": 80,
+     "triangles": 280,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -8823,7 +8845,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2563-22604/bahnsteige.res",
-     "triangles": 80,
+     "triangles": 280,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -9043,7 +9065,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2563-22606/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 456,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -9054,7 +9076,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2563-22606/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 456,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -9257,6 +9279,28 @@
      "texture_bytes": 0,
      "metas": [
       "mt-gleis-osm"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2563-22608/bahnsteige.res",
+     "triangles": 36,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2563-22608/bahnsteige.res",
+     "triangles": 36,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
      ]
     },
     {
@@ -9704,28 +9748,6 @@
      ]
     },
     {
-     "kind": "street",
-     "lod": 0,
-     "path": "chunks/ch-2564-22595/bahnsteige.res",
-     "triangles": 34,
-     "surfaces": 2,
-     "texture_bytes": 0,
-     "metas": [
-      "mt-bahnsteig-darstellung"
-     ]
-    },
-    {
-     "kind": "street",
-     "lod": 1,
-     "path": "chunks/ch-2564-22595/bahnsteige.res",
-     "triangles": 34,
-     "surfaces": 2,
-     "texture_bytes": 0,
-     "metas": [
-      "mt-bahnsteig-darstellung"
-     ]
-    },
-    {
      "kind": "buildings",
      "lod": 0,
      "path": "chunks/ch-2564-22595/gebaeude.res",
@@ -9839,7 +9861,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2564-22596/bahnsteige.res",
-     "triangles": 300,
+     "triangles": 556,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -9850,7 +9872,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2564-22596/bahnsteige.res",
-     "triangles": 300,
+     "triangles": 556,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10144,6 +10166,28 @@
      ]
     },
     {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2564-22602/bahnsteige.res",
+     "triangles": 26,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2564-22602/bahnsteige.res",
+     "triangles": 26,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
      "kind": "buildings",
      "lod": 0,
      "path": "chunks/ch-2564-22602/gebaeude.res",
@@ -10257,7 +10301,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2564-22603/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 350,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10268,7 +10312,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2564-22603/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 350,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10499,7 +10543,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2564-22605/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 148,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10510,7 +10554,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2564-22605/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 148,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10810,7 +10854,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2564-22609/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 448,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -10821,7 +10865,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2564-22609/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 448,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -11030,7 +11074,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2565-22594/bahnsteige.res",
-     "triangles": 310,
+     "triangles": 396,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -11041,7 +11085,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2565-22594/bahnsteige.res",
-     "triangles": 310,
+     "triangles": 396,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -11162,7 +11206,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2565-22595/bahnsteige.res",
-     "triangles": 166,
+     "triangles": 192,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -11173,7 +11217,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2565-22595/bahnsteige.res",
-     "triangles": 166,
+     "triangles": 192,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -11580,7 +11624,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2565-22601/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 118,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -11591,7 +11635,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2565-22601/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 118,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -12288,7 +12332,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2565-22609/bahnsteige.res",
-     "triangles": 308,
+     "triangles": 676,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -12299,7 +12343,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2565-22609/bahnsteige.res",
-     "triangles": 308,
+     "triangles": 676,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -12618,7 +12662,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2566-22591/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 164,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -12629,7 +12673,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2566-22591/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 164,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -12929,7 +12973,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2566-22594/bahnsteige.res",
-     "triangles": 290,
+     "triangles": 664,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -12940,7 +12984,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2566-22594/bahnsteige.res",
-     "triangles": 290,
+     "triangles": 664,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -13061,7 +13105,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2566-22595/bahnsteige.res",
-     "triangles": 116,
+     "triangles": 258,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -13072,7 +13116,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2566-22595/bahnsteige.res",
-     "triangles": 116,
+     "triangles": 258,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -13278,6 +13322,28 @@
      ]
     },
     {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2566-22599/bahnsteige.res",
+     "triangles": 26,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2566-22599/bahnsteige.res",
+     "triangles": 26,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
      "kind": "buildings",
      "lod": 0,
      "path": "chunks/ch-2566-22599/gebaeude.res",
@@ -13391,7 +13457,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2566-22600/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 296,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -13402,7 +13468,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2566-22600/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 296,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -13527,7 +13593,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2566-22601/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 138,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -13538,7 +13604,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2566-22601/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 138,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -13769,7 +13835,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2566-22608/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 424,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -13780,7 +13846,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2566-22608/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 424,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -13993,7 +14059,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2567-22590/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 140,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -14004,7 +14070,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2567-22590/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 140,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -14125,7 +14191,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2567-22591/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 160,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -14136,7 +14202,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2567-22591/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 160,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -14355,7 +14421,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2567-22594/bahnsteige.res",
-     "triangles": 42,
+     "triangles": 10,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -14366,7 +14432,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2567-22594/bahnsteige.res",
-     "triangles": 42,
+     "triangles": 10,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -14487,7 +14553,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2567-22595/bahnsteige.res",
-     "triangles": 242,
+     "triangles": 508,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -14498,7 +14564,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2567-22595/bahnsteige.res",
-     "triangles": 242,
+     "triangles": 508,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -14817,7 +14883,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2567-22598/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 320,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -14828,7 +14894,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2567-22598/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 320,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -14949,7 +15015,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2567-22599/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 270,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -14960,7 +15026,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2567-22599/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 270,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -15260,7 +15326,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2567-22608/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 472,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -15271,7 +15337,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2567-22608/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 472,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -15594,7 +15660,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2567-22614/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 468,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -15605,7 +15671,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2567-22614/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 468,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -15726,7 +15792,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2567-22615/bahnsteige.res",
-     "triangles": 42,
+     "triangles": 246,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -15737,7 +15803,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2567-22615/bahnsteige.res",
-     "triangles": 42,
+     "triangles": 246,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -15858,7 +15924,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2567-22616/bahnsteige.res",
-     "triangles": 258,
+     "triangles": 390,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -15869,7 +15935,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2567-22616/bahnsteige.res",
-     "triangles": 258,
+     "triangles": 390,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -16100,7 +16166,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2568-22592/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 368,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -16111,7 +16177,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2568-22592/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 368,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -16236,7 +16302,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2568-22594/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 108,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -16247,7 +16313,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2568-22594/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 108,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -16372,7 +16438,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2568-22595/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 148,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -16383,7 +16449,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2568-22595/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 148,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -16504,7 +16570,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2568-22596/bahnsteige.res",
-     "triangles": 300,
+     "triangles": 508,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -16515,7 +16581,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2568-22596/bahnsteige.res",
-     "triangles": 300,
+     "triangles": 508,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -16640,7 +16706,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2568-22597/bahnsteige.res",
-     "triangles": 208,
+     "triangles": 280,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -16651,7 +16717,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2568-22597/bahnsteige.res",
-     "triangles": 208,
+     "triangles": 280,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -17072,7 +17138,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2568-22602/bahnsteige.res",
-     "triangles": 190,
+     "triangles": 212,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -17083,7 +17149,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2568-22602/bahnsteige.res",
-     "triangles": 190,
+     "triangles": 212,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -17204,7 +17270,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2568-22603/bahnsteige.res",
-     "triangles": 10,
+     "triangles": 58,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -17215,7 +17281,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2568-22603/bahnsteige.res",
-     "triangles": 10,
+     "triangles": 58,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -17336,7 +17402,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2568-22604/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 472,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -17347,7 +17413,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2568-22604/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 472,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -17578,7 +17644,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2568-22606/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 348,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -17589,7 +17655,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2568-22606/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 348,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -18152,7 +18218,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2568-22613/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 472,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -18163,7 +18229,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2568-22613/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 472,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -18843,6 +18909,28 @@
      ]
     },
     {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2569-22594/bahnsteige.res",
+     "triangles": 10,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2569-22594/bahnsteige.res",
+     "triangles": 10,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
      "kind": "buildings",
      "lod": 0,
      "path": "chunks/ch-2569-22594/gebaeude.res",
@@ -18956,7 +19044,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2569-22595/bahnsteige.res",
-     "triangles": 300,
+     "triangles": 280,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -18967,7 +19055,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2569-22595/bahnsteige.res",
-     "triangles": 300,
+     "triangles": 280,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -19198,7 +19286,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2569-22597/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 296,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -19209,7 +19297,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2569-22597/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 296,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -19531,7 +19619,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2569-22600/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 424,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -19542,7 +19630,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2569-22600/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 424,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -19770,6 +19858,28 @@
      "texture_bytes": 0,
      "metas": [
       "mt-gleis-osm"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2569-22602/bahnsteige.res",
+     "triangles": 26,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2569-22602/bahnsteige.res",
+     "triangles": 26,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
      ]
     },
     {
@@ -20285,7 +20395,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2569-22607/bahnsteige.res",
-     "triangles": 400,
+     "triangles": 592,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -20296,7 +20406,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2569-22607/bahnsteige.res",
-     "triangles": 400,
+     "triangles": 592,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -21156,7 +21266,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2570-22593/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 416,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -21167,7 +21277,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2570-22593/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 416,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -21376,7 +21486,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2570-22595/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 190,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -21387,7 +21497,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2570-22595/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 190,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -21819,7 +21929,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2570-22599/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 360,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -21830,7 +21940,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2570-22599/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 360,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -22163,7 +22273,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2570-22609/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 336,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -22174,7 +22284,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2570-22609/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 336,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -22405,7 +22515,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2570-22611/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 440,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -22416,7 +22526,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2570-22611/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 440,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -22537,7 +22647,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2570-22612/bahnsteige.res",
-     "triangles": 208,
+     "triangles": 520,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -22548,7 +22658,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2570-22612/bahnsteige.res",
-     "triangles": 208,
+     "triangles": 520,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -22845,7 +22955,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2571-22588/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 376,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -22856,7 +22966,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2571-22588/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 376,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -22977,7 +23087,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2571-22589/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 384,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -22988,7 +23098,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2571-22589/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 384,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -23109,7 +23219,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2571-22590/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 270,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -23120,7 +23230,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2571-22590/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 270,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -23235,6 +23345,28 @@
      "texture_bytes": 0,
      "metas": [
       "mt-gleis-osm"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2571-22591/bahnsteige.res",
+     "triangles": 26,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2571-22591/bahnsteige.res",
+     "triangles": 26,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
      ]
     },
     {
@@ -23553,7 +23685,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2571-22594/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 68,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -23564,7 +23696,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2571-22594/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 68,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -23795,7 +23927,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2571-22596/bahnsteige.res",
-     "triangles": 408,
+     "triangles": 568,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -23806,7 +23938,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2571-22596/bahnsteige.res",
-     "triangles": 408,
+     "triangles": 568,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -24037,7 +24169,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2571-22598/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 296,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -24048,7 +24180,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2571-22598/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 296,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -24795,7 +24927,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2572-22594/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 420,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -24806,7 +24938,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2572-22594/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 420,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -24921,6 +25053,28 @@
      "texture_bytes": 0,
      "metas": [
       "mt-gleis-osm"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2572-22595/bahnsteige.res",
+     "triangles": 28,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2572-22595/bahnsteige.res",
+     "triangles": 28,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
      ]
     },
     {
@@ -25125,7 +25279,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2572-22597/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 464,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -25136,7 +25290,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2572-22597/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 464,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -25260,7 +25414,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2572-22598/bahnsteige.res",
-     "triangles": 18,
+     "triangles": 92,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -25271,7 +25425,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2572-22598/bahnsteige.res",
-     "triangles": 18,
+     "triangles": 92,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -25700,7 +25854,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2573-22591/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 352,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -25711,7 +25865,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2573-22591/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 352,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -25946,7 +26100,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2573-22593/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 264,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -25957,7 +26111,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2573-22593/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 264,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -26188,7 +26342,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2573-22598/bahnsteige.res",
-     "triangles": 182,
+     "triangles": 458,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -26199,7 +26353,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2573-22598/bahnsteige.res",
-     "triangles": 182,
+     "triangles": 458,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -26314,6 +26468,28 @@
      "texture_bytes": 0,
      "metas": [
       "mt-gleis-osm"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2573-22599/bahnsteige.res",
+     "triangles": 10,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2573-22599/bahnsteige.res",
+     "triangles": 10,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
      ]
     },
     {
@@ -26544,7 +26720,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2574-22589/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 424,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -26555,7 +26731,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2574-22589/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 424,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -26852,7 +27028,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2574-22600/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 296,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -26863,7 +27039,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2574-22600/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 296,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -27557,6 +27733,28 @@
      ]
     },
     {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2575-22600/bahnsteige.res",
+     "triangles": 42,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2575-22600/bahnsteige.res",
+     "triangles": 42,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
      "kind": "buildings",
      "lod": 0,
      "path": "chunks/ch-2575-22600/gebaeude.res",
@@ -27670,7 +27868,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2575-22601/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 566,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -27681,7 +27879,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2575-22601/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 566,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -28000,7 +28198,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2576-22589/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 376,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -28011,7 +28209,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2576-22589/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 376,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -28434,7 +28632,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2576-22602/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 480,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -28445,7 +28643,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2576-22602/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 480,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -28746,7 +28944,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2577-22588/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 464,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -28757,7 +28955,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2577-22588/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 464,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -29076,7 +29274,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2577-22603/bahnsteige.res",
-     "triangles": 68,
+     "triangles": 204,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -29087,7 +29285,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2577-22603/bahnsteige.res",
-     "triangles": 68,
+     "triangles": 204,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -29813,7 +30011,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2578-22603/bahnsteige.res",
-     "triangles": 132,
+     "triangles": 268,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -29824,7 +30022,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2578-22603/bahnsteige.res",
-     "triangles": 132,
+     "triangles": 268,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -30143,7 +30341,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2579-22585/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 508,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -30154,7 +30352,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2579-22585/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 508,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -30275,7 +30473,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2579-22587/bahnsteige.res",
-     "triangles": 208,
+     "triangles": 440,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -30286,7 +30484,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2579-22587/bahnsteige.res",
-     "triangles": 208,
+     "triangles": 440,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -30605,7 +30803,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2579-22601/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 472,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -30616,7 +30814,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2579-22601/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 472,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -31111,7 +31309,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2580-22585/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 376,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -31122,7 +31320,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2580-22585/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 376,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -31947,7 +32145,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2580-22605/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 440,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -31958,7 +32156,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2580-22605/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 440,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -32299,7 +32497,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2581-22587/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 400,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -32310,7 +32508,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2581-22587/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 400,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -32519,7 +32717,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2581-22602/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 432,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -32530,7 +32728,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2581-22602/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 432,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -33047,7 +33245,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2582-22586/bahnsteige.res",
-     "triangles": 108,
+     "triangles": 180,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -33058,7 +33256,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2582-22586/bahnsteige.res",
-     "triangles": 108,
+     "triangles": 180,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -33264,6 +33462,28 @@
      ]
     },
     {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2583-22583/bahnsteige.res",
+     "triangles": 26,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2583-22583/bahnsteige.res",
+     "triangles": 26,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
      "kind": "buildings",
      "lod": 0,
      "path": "chunks/ch-2583-22583/gebaeude.res",
@@ -33371,6 +33591,28 @@
      "texture_bytes": 0,
      "metas": [
       "mt-gleis-osm"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2583-22584/bahnsteige.res",
+     "triangles": 18,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2583-22584/bahnsteige.res",
+     "triangles": 18,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
      ]
     },
     {
@@ -33487,7 +33729,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2583-22585/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 458,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -33498,7 +33740,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2583-22585/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 458,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -33619,7 +33861,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2583-22586/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 130,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -33630,7 +33872,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2583-22586/bahnsteige.res",
-     "triangles": 100,
+     "triangles": 130,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -33842,7 +34084,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2584-22583/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 372,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -33853,7 +34095,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2584-22583/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 372,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -34268,7 +34510,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2585-22583/bahnsteige.res",
-     "triangles": 60,
+     "triangles": 204,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -34279,7 +34521,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2585-22583/bahnsteige.res",
-     "triangles": 60,
+     "triangles": 204,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -34488,7 +34730,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2586-22583/bahnsteige.res",
-     "triangles": 140,
+     "triangles": 332,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -34499,7 +34741,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2586-22583/bahnsteige.res",
-     "triangles": 140,
+     "triangles": 332,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -34614,6 +34856,28 @@
      "texture_bytes": 0,
      "metas": [
       "mt-gleis-osm"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 0,
+     "path": "chunks/ch-2586-22584/bahnsteige.res",
+     "triangles": 52,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
+     ]
+    },
+    {
+     "kind": "street",
+     "lod": 1,
+     "path": "chunks/ch-2586-22584/bahnsteige.res",
+     "triangles": 52,
+     "surfaces": 2,
+     "texture_bytes": 0,
+     "metas": [
+      "mt-bahnsteig-darstellung"
      ]
     },
     {
@@ -34818,7 +35082,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2587-22584/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 448,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -34829,7 +35093,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2587-22584/bahnsteige.res",
-     "triangles": 200,
+     "triangles": 448,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -34948,28 +35212,6 @@
      "texture_bytes": 0,
      "metas": [
       "mt-gleis-osm"
-     ]
-    },
-    {
-     "kind": "street",
-     "lod": 0,
-     "path": "chunks/ch-2587-22585/bahnsteige.res",
-     "triangles": 26,
-     "surfaces": 2,
-     "texture_bytes": 0,
-     "metas": [
-      "mt-bahnsteig-darstellung"
-     ]
-    },
-    {
-     "kind": "street",
-     "lod": 1,
-     "path": "chunks/ch-2587-22585/bahnsteige.res",
-     "triangles": 26,
-     "surfaces": 2,
-     "texture_bytes": 0,
-     "metas": [
-      "mt-bahnsteig-darstellung"
      ]
     },
     {
@@ -35262,7 +35504,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-2588-22585/bahnsteige.res",
-     "triangles": 374,
+     "triangles": 924,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -35273,7 +35515,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-2588-22585/bahnsteige.res",
-     "triangles": 374,
+     "triangles": 924,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [

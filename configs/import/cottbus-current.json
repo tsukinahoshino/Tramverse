@@ -2,7 +2,7 @@
   "signal_profile": {"min_green_choices": [4, 8, 15]},
  "package": {
   "title": "Cottbus – Innenstadt",
-  "version": "0.1.2"
+  "version": "0.1.3"
  },
  "city": {
   "slug": "cottbus",
@@ -28,6 +28,7 @@
   "northing_m": 5734000,
   "height_m": 70.0
  },
+ "platform_length_m": 32,
  "bbox": [
   14.3235,
   51.7478,

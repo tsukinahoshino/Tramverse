@@ -141,6 +141,7 @@ def run(config_path, data_dir, out_dir):
     builder = TrackBuilder(extract, projector, config["bbox"], terrain, prov, origin,
                            {"dgm_sources": dgm_sources, "default_speed_kmh": config.get("default_speed_kmh", 30), "speed_zones": config.get("speed_zones", []),
                             "street_speed": roads_mod.shared_speed(streets[0], projector) if streets else None, "opposite_stops": config.get("opposite_stops", []), "gauge_mm": config.get("gauge_mm"),
+                            "platform_m": config.get("platform_length_m"), "platforms": config.get("platforms", {}),
                             "infer_directions": config.get("infer_directions", True), "track_to_edge": config.get("track_to_edge", False), "smooth": config.get("smooth_track")}, report)
     track = builder.build()
     if terrain:

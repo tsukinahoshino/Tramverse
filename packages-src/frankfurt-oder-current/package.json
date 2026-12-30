@@ -2,7 +2,7 @@
  "format": "tramverse.package-source",
  "format_version": "1.10.0",
  "package_id": "frankfurt-oder-current",
- "version": "0.1.2",
+ "version": "0.1.3",
  "channel": "dev",
  "title": "Frankfurt (Oder) – Innenstadt",
  "city": {

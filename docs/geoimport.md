@@ -4,6 +4,10 @@ Das Werkzeug liest vorhandene Dateien und schreibt eine Paketquelle nach dem Ver
 
 In Brandenburg stammen die Ampelangaben an vier Gleisquerungen (OSM-Knoten 469441593, 1507720622, 4386029567, 4386029568) aus einem erweiterten Export mit Datenstand 28.12.2026. Straßenbahnsignale nennt auch er keine.
 
+## Bahnsteige
+
+Nennt OSM eine Bahnsteigfläche oder -kante neben dem Gleis, gelten Lage, Seite und Länge von dort. Erfurt liest sie aus `data/erfurt/osm/bahnsteige.osm.json` (OpenStreetMap, ODbL 1.0, Datenstand 28.12.2026, 197 Bahnsteig-Ways; die Steignummer am Namen ist entfernt). Ohne Angabe ist der Bahnsteig angenommen: Er endet am Halt, reicht notfalls ins Gleis davor und ist je Stadt so lang wie `platform_length_m` (Erfurt und Potsdam 45 m, sonst 32 m), passend zum längsten Wagen. Die Höhe von 24 cm am Urbicher Kreuz ist angenommen, der EVAG-Niederflurplan nennt dort 24 und 25 cm.
+
 ## Gleishöhen nebeneinander
 
 Jeder Gleisabschnitt folgt für sich dem Geländemodell. Liegen zwei Gleise so nah, dass sich ihre Schotterbetten überlappen (vor allem an Weichen), übernimmt das kürzere ab 2 m Achsabstand die Höhe des längeren, mit Übergang bis 3,5 m. Sonst verdeckt das höhere Bett die Schienen des tieferen. Brücken bleiben unverändert. Wo ein fester Knoten den Höhenunterschied vorgibt, kann ein Rest bleiben.

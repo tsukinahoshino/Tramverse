@@ -60665,6 +60665,32 @@
      "to_m": 208.9645
     }
    ]
+  },
+  {
+   "id": "cx-bauhofstrasse-jacobstrasse-1",
+   "kind": "road",
+   "protection": "signals",
+   "meta": "mt-uebergang-gesehen",
+   "tracks": [
+    {
+     "segment_id": "sg-o11543687181-o1094449922",
+     "from_m": 424.717,
+     "to_m": 434.717
+    }
+   ]
+  },
+  {
+   "id": "cx-bauhofstrasse-jacobstrasse-2",
+   "kind": "road",
+   "protection": "signals",
+   "meta": "mt-uebergang-gesehen",
+   "tracks": [
+    {
+     "segment_id": "sg-o4828486222-o10833769540",
+     "from_m": 71.1266,
+     "to_m": 81.1266
+    }
+   ]
   }
  ],
  "single_track_sections": [

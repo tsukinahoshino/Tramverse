@@ -261,6 +261,8 @@ class Builder:
         self.post_speeds(placed)
         for name, spot, keys, signal in seen:
             name = f"sl-{name}"
+            # dazu die Übergänge aus OSM, die zwischen Signal und Kreuzung liegen
+            keys = list(dict.fromkeys([*keys, *(key for _, kind, key in self.ahead(*spot, signal["before_m"] + SEEN_REACH_M) if kind == "crossing")]))
             near[name] = keys
             meta = self.t.prov.meta("signal-gesehen", [], "assumed", 5, signal["note"])
             heads = self.drive_heads(name, {}, spot)

@@ -2,7 +2,7 @@
   "signal_profile": {"program": {"transition_s": 4}},
  "package": {
   "title": "Brandenburg an der Havel – Linien 1 und 6",
-  "version": "0.4.6"
+  "version": "0.4.7"
  },
  "city": {
   "slug": "brandenburg-havel",
@@ -42,6 +42,19 @@
           "from": [52.40933, 12.548401],
           "before_m": 14,
           "note": "Fahrsignal an der Ampel Neuendorfer Straße 6 nach einem Bild von August 2023. Standort, Gleisabstand und Schaltzeiten angenommen."
+        }
+      ]
+    },
+    {
+      "id": "bauhofstrasse-jacobstrasse",
+      "lat": 52.404012,
+      "lon": 12.556216,
+      "signals": [
+        {
+          "id": "bauhofstrasse",
+          "from": [52.404184, 12.555892],
+          "before_m": 24.5,
+          "note": "Fahrsignal an der Zufahrt aus der Bauhofstraße, Richtung Innenstadt, nach Angabe vor Ort. Mast nicht vermessen, Standort und Schaltzeiten angenommen."
         }
       ]
     }

@@ -34,8 +34,8 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Straßenknoten: 22
 - Straßennetz km: 17.5
 - Straßen- und Wegstücke an Querungen (angenommen): 25
-- Signale aus OSM (Standort unbestätigt): 1
-- Übergänge mit Ampelsteuerung: 16
+- Signale aus OSM (Standort unbestätigt): 2
+- Übergänge mit Ampelsteuerung: 25
 - Fahrweg Ring im Uhrzeigersinn m: 2352
 - Fahrweg Ring gegen den Uhrzeigersinn m: 2373
 - Fahrweg Linie 1, ganze Strecke m: 9021
@@ -51,7 +51,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - 9 Gebäude ragen näher als 1.6 m an eine Gleisachse und fehlen im Paket – Durchfahrten und Brücken prüfen
 - 16 Gebäude ohne brauchbaren Grundriss oder ohne Höhe übersprungen
 - Geländemodell hat 2 Lücken im 5-m-Raster; dort steht die mittlere Gleishöhe
-- 1 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
+- 2 Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise
 
 ## Hinweise
 
@@ -88,7 +88,9 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - 4 Masten lagen laut OSM näher als 1.65 m an der Gleisachse und sind bis zu 0.19 m nach außen gerückt
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
 - Fahrsignal sl-neuendorfer-6: Signalbilder unvollständig in OSM, nach dem Gleisverlauf angenommen: F 0, F 4, F 3
-- Ampel ct-neuendorfer-luckenberger-1: cx-neuendorfer-luckenberger-1, cx-neuendorfer-luckenberger-2, cx-o4828485558, Signale sl-neuendorfer-6
+- Fahrsignal sl-bauhofstrasse: Signalbilder unvollständig in OSM, nach dem Gleisverlauf angenommen: F 0, F 4, F 3
+- Ampel ct-bauhofstrasse-jacobstrasse-1: cx-bauhofstrasse-jacobstrasse-1, cx-bauhofstrasse-jacobstrasse-2, cx-o12610053045, cx-o12610053046, cx-o12610053257, cx-o8931269658, cx-o8931269664, cx-o8931269668, Signale sl-bauhofstrasse
+- Ampel ct-neuendorfer-luckenberger-1: cx-neuendorfer-luckenberger-1, cx-neuendorfer-luckenberger-2, cx-o4828485558, cx-o7288803320, Signale sl-neuendorfer-6
 - Ampel ct-o11543687184: cx-o11543687184, cx-o12186787351, cx-o12186787352, cx-o12186787353, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
 - Ampel ct-o12556134700: cx-o12556134700, cx-o12556136401, Bahnsignale nicht belegt, die Simulation sichert unsichtbar
 - Ampel ct-o1507720622: cx-o1507720622, cx-o469441593, Bahnsignale nicht belegt, die Simulation sichert unsichtbar

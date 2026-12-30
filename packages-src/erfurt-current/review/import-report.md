@@ -11,7 +11,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Glättung: mittlere Verschiebung m: 0.04
 - Segmente ohne Richtungsangabe: 5
 - Segmente mit Tempo der Straße daneben (angenommen): 2
-- Bahnsteige mit Kante aus OSM: 154
+- Bahnsteige mit Kante aus OSM: 176
 - Segmente: 475
 - Gleislänge m: 98393.9
 - Weichen: 209
@@ -37,10 +37,10 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Linie 1 nach Rieth m: 6722
 - Linie 1 nach Thüringenhalle m: 8283
 - Linie 1 nach Europaplatz m: 9080
-- Linie 1 nach Lutherkirche/SWE m: 3929
-- Linie 2 nach Anger m: 4656
+- Linie 1 nach Lutherkirche/SWE m: 3953
+- Linie 2 nach Anger m: 4642
 - Linie 2 nach Wiesenhügel m: 3335
-- Linie 2 nach P+R-Platz Messe m: 9731
+- Linie 2 nach P+R-Platz Messe m: 9733
 - Linie 3 nach Urbicher Kreuz m: 3130
 - Linie 3 nach Klinikum m: 2617
 - Linie 3 nach Domplatz Nord m: 4822
@@ -53,14 +53,14 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Linie 4 nach Anger m: 2470
 - Linie 4 nach Hauptbahnhof m: 5046
 - Linie 4 nach Brühler Garten/Lutherstraße m: 5503
-- Linie 5 nach Lutherkirche/SWE m: 3995
+- Linie 5 nach Lutherkirche/SWE m: 4001
 - Linie 5 nach Zoopark m: 8123
-- Linie 5 nach Grubenstraße m: 1815
+- Linie 5 nach Grubenstraße m: 1791
 - Linie 5 nach Brühler Garten/Lutherstraße m: 6760
 - Linie 5 nach Hauptbahnhof m: 6303
 - Linie 5 nach Anger m: 5788
 - Linie 6 nach Rieth m: 7411
-- Linie 6 nach Universität m: 5994
+- Linie 6 nach Universität m: 5980
 - Linie 6 nach Steigerstraße m: 4846
 - Linie 6 nach Klinikum m: 1902
 - Linie 6 nach Anger m: 2470
@@ -68,7 +68,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Linie 6 nach Hauptbahnhof m: 3013
 - Linie N1 nach Europaplatz m: 6771
 - Linie N1 nach Anger m: 7709
-- Linie N3 nach Urbicher Kreuz m: 13339
+- Linie N3 nach Urbicher Kreuz m: 13325
 - Linie N3 nach Anger m: 8497
 - Linie N3 nach Europaplatz m: 16119
 
@@ -140,27 +140,27 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - sg-o976008258-o976008255: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - Bergstraße: Halt am Gegengleis angenommen, OSM nennt nur eine Richtung
 - pf-lange-bruecke: Kante laut OSM 3.1 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
-- pf-bunsenstrasse: Kante laut OSM 4.9 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
-- pf-nibelungenweg: Kante laut OSM 3.9 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
+- pf-bunsenstrasse: Kante laut OSM 6.2 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-messe: Kante laut OSM 0.9 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-august-froelich-strasse: Kante laut OSM 3.3 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-roter-berg: Kante laut OSM 3.0 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-baumerstrasse: Kante laut OSM 0.9 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-klinikum: Kante laut OSM 0.9 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-universitaet: Kante laut OSM 3.0 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
+- pf-robert-koch-strasse-2: Kante laut OSM 7.2 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-urbicher-kreuz: Kante laut OSM 3.8 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-drosselberg-2: Kante laut OSM 3.3 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-windischholzhausen-x-fab-2: Kante laut OSM 3.1 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-am-schwemmbach: Kante laut OSM 3.3 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-leipziger-platz-2: Kante laut OSM 0.9 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-tschaikowskistrasse: Kante laut OSM 0.9 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
-- pf-mdr-kinderkanal-2: Kante laut OSM 4.9 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-justizzentrum: Kante laut OSM 1.0 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-orionstrasse-2: Kante laut OSM 3.1 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
+- pf-salinenstrasse-2: Kante laut OSM 5.5 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
+- pf-ilversgehofener-platz-2: Kante laut OSM 4.4 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-urbicher-kreuz-2: Kante laut OSM 4.6 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-urbicher-kreuz-3: Kante laut OSM 3.3 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-urbicher-kreuz-4: Kante laut OSM 3.1 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
-- pf-webergasse-andreaskirche-2: Kante laut OSM 3.3 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - 74 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 3.8 m. Grenze 60 Promille angenommen
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
 - ch-2563-22604: Mittelbereich vereinfacht auf Rechtecke der größten Gebäude

@@ -185429,25 +185429,30 @@
    "spans": [
     {
      "segment_id": "sg-o196138822-o7834975581",
-     "from_m": 20.8969,
-     "to_m": 65.8969
+     "from_m": 12.8969,
+     "to_m": 65.3969
+    },
+    {
+     "segment_id": "sg-o196138704-o9591608736",
+     "from_m": 0.0,
+     "to_m": 19.5
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 72.0,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
     "meta": "mt-unbekannt"
    },
    "stop_point": {
-    "segment_id": "sg-o196138822-o7834975581",
-    "at_m": 65.8969
+    "segment_id": "sg-o196138704-o9591608736",
+    "at_m": 18.0
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-warschauer-strasse",
@@ -185537,14 +185542,14 @@
    "spans": [
     {
      "segment_id": "sg-o3286820852-o270614171",
-     "from_m": 489.9559,
-     "to_m": 568.9559
+     "from_m": 490.9559,
+     "to_m": 563.9559
     }
    ],
-   "side": "left",
+   "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": 79.0,
+    "value": 73.0,
     "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
@@ -185553,7 +185558,7 @@
    },
    "stop_point": {
     "segment_id": "sg-o3286820852-o270614171",
-    "at_m": 567.4559
+    "at_m": 562.4559
    },
    "meta": "mt-bahnsteig-osm"
   },
@@ -185838,15 +185843,20 @@
    "label": null,
    "spans": [
     {
+     "segment_id": "sg-o265228757-o318910441",
+     "from_m": 26.0713,
+     "to_m": 35.5713
+    },
+    {
      "segment_id": "sg-o318910441-o1584583899",
-     "from_m": 70.1384,
-     "to_m": 95.6384
+     "from_m": 0.1384,
+     "to_m": 52.6384
     }
    ],
-   "side": "left",
+   "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": 25.5,
+    "value": 62.0,
     "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
@@ -185855,7 +185865,7 @@
    },
    "stop_point": {
     "segment_id": "sg-o318910441-o1584583899",
-    "at_m": 94.1384
+    "at_m": 51.1384
    },
    "meta": "mt-bahnsteig-osm"
   },
@@ -186168,15 +186178,15 @@
    "spans": [
     {
      "segment_id": "sg-o331399828-o1587744468",
-     "from_m": 61.3661,
-     "to_m": 106.3661
+     "from_m": 52.8661,
+     "to_m": 122.8661
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 70.0,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -186184,9 +186194,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o331399828-o1587744468",
-    "at_m": 106.3661
+    "at_m": 121.3661
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-mdr-kinderkanal",
@@ -186281,14 +186291,14 @@
    "spans": [
     {
      "segment_id": "sg-o5628267559-o1206251836",
-     "from_m": 70.3087,
+     "from_m": 53.8087,
      "to_m": 151.3087
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": 81.0,
+    "value": 97.5,
     "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
@@ -186389,15 +186399,15 @@
    "spans": [
     {
      "segment_id": "sg-o5628267559-o1206251836",
-     "from_m": 566.5898,
-     "to_m": 611.5898
+     "from_m": 548.5898,
+     "to_m": 632.0898
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 83.5,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -186405,9 +186415,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o5628267559-o1206251836",
-    "at_m": 611.5898
+    "at_m": 630.5898
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-hanseplatz-fachhochschule-2",
@@ -186416,15 +186426,15 @@
    "spans": [
     {
      "segment_id": "sg-o271736530-o6444790183",
-     "from_m": 3296.2669,
-     "to_m": 3341.2669
+     "from_m": 3285.7669,
+     "to_m": 3368.7669
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 83.0,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -186432,9 +186442,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o271736530-o6444790183",
-    "at_m": 3341.2669
+    "at_m": 3367.2669
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-kraempfertor",
@@ -186470,14 +186480,14 @@
    "spans": [
     {
      "segment_id": "sg-o5628267559-o1206251836",
-     "from_m": 863.6126,
+     "from_m": 841.6126,
      "to_m": 957.6126
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": 94.0,
+    "value": 116.0,
     "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
@@ -186497,14 +186507,14 @@
    "spans": [
     {
      "segment_id": "sg-o271736530-o6444790183",
-     "from_m": 2984.2779,
+     "from_m": 2960.2779,
      "to_m": 3075.7779
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": 91.5,
+    "value": 115.5,
     "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
@@ -186524,15 +186534,15 @@
    "spans": [
     {
      "segment_id": "sg-o299462248-o7858116967",
-     "from_m": 283.5438,
-     "to_m": 328.5438
+     "from_m": 280.5438,
+     "to_m": 363.5438
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 83.0,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -186540,9 +186550,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o299462248-o7858116967",
-    "at_m": 328.5438
+    "at_m": 362.0438
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-vilniuser-strasse",
@@ -186885,14 +186895,19 @@
    "spans": [
     {
      "segment_id": "sg-o1440193038-o334666224",
-     "from_m": 0.1946,
-     "to_m": 39.6946
+     "from_m": 0.0,
+     "to_m": 38.1946
+    },
+    {
+     "segment_id": "sg-o428564133-o1440192979",
+     "from_m": 24.4023,
+     "to_m": 59.5523
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": 39.5,
+    "value": 73.3,
     "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
@@ -187025,15 +187040,15 @@
    "spans": [
     {
      "segment_id": "sg-o1211992534-o4547277001",
-     "from_m": 1086.2946,
-     "to_m": 1131.2946
+     "from_m": 1108.2946,
+     "to_m": 1133.2946
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 25.0,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -187041,9 +187056,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o1211992534-o4547277001",
-    "at_m": 1131.2946
+    "at_m": 1131.7946
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-milchinselstrasse",
@@ -187079,15 +187094,15 @@
    "spans": [
     {
      "segment_id": "sg-o1439270252-o2046644235",
-     "from_m": 837.9902,
-     "to_m": 882.9902
+     "from_m": 824.4902,
+     "to_m": 890.4902
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 66.0,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -187095,9 +187110,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o1439270252-o2046644235",
-    "at_m": 882.9902
+    "at_m": 888.9902
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-lutherkirche-swe-2",
@@ -187106,15 +187121,15 @@
    "spans": [
     {
      "segment_id": "sg-o3134983783-o441550864",
-     "from_m": 276.5875,
-     "to_m": 321.5875
+     "from_m": 279.5875,
+     "to_m": 347.0875
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 67.5,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -187122,9 +187137,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o3134983783-o441550864",
-    "at_m": 321.5875
+    "at_m": 345.5875
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-bindersleben",
@@ -187602,14 +187617,14 @@
    "spans": [
     {
      "segment_id": "sg-o1203554136-o1204343986",
-     "from_m": 14.5875,
+     "from_m": 32.5875,
      "to_m": 70.5875
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": 56.0,
+    "value": 38.0,
     "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
@@ -187791,14 +187806,14 @@
    "spans": [
     {
      "segment_id": "sg-o271736530-o6444790183",
-     "from_m": 3774.9246,
+     "from_m": 3764.4246,
      "to_m": 3864.4246
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": 89.5,
+    "value": 100.0,
     "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
@@ -187899,15 +187914,15 @@
    "spans": [
     {
      "segment_id": "sg-o2317922959-o9302330944",
-     "from_m": 526.4841,
-     "to_m": 571.4841
+     "from_m": 514.4841,
+     "to_m": 581.4841
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 67.0,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -187915,9 +187930,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o2317922959-o9302330944",
-    "at_m": 571.4841
+    "at_m": 579.9841
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-landtag-ihk-stadion-nord-2",
@@ -187926,15 +187941,15 @@
    "spans": [
     {
      "segment_id": "sg-o1212253164-o8526490371",
-     "from_m": 505.6306,
-     "to_m": 550.6306
+     "from_m": 509.1306,
+     "to_m": 574.6306
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 65.5,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -187942,9 +187957,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o1212253164-o8526490371",
-    "at_m": 550.6306
+    "at_m": 573.1306
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-humboldtstrasse",
@@ -188432,25 +188447,30 @@
    "spans": [
     {
      "segment_id": "sg-o1438753671-o1438753668",
-     "from_m": 196.0516,
+     "from_m": 190.5516,
      "to_m": 241.0516
+    },
+    {
+     "segment_id": "sg-o1438753697-o7834975582",
+     "from_m": 0.5,
+     "to_m": 22.0
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 72.0,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
     "meta": "mt-unbekannt"
    },
    "stop_point": {
-    "segment_id": "sg-o1438753671-o1438753668",
-    "at_m": 241.0516
+    "segment_id": "sg-o1438753697-o7834975582",
+    "at_m": 20.5
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-gorkistrasse-2",
@@ -188491,14 +188511,14 @@
    "spans": [
     {
      "segment_id": "sg-o1439166447-o1439166475",
-     "from_m": 277.5825,
+     "from_m": 277.0825,
      "to_m": 346.0825
     }
    ],
-   "side": "left",
+   "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": 68.5,
+    "value": 69.0,
     "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
@@ -188842,15 +188862,15 @@
    "spans": [
     {
      "segment_id": "sg-o1439228319-o1439228359",
-     "from_m": 56.8909,
-     "to_m": 101.8909
+     "from_m": 65.3909,
+     "to_m": 123.8909
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 58.5,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -188858,9 +188878,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o1439228319-o1439228359",
-    "at_m": 101.8909
+    "at_m": 122.3909
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-bueropark-airfurt-2",
@@ -188869,15 +188889,15 @@
    "spans": [
     {
      "segment_id": "sg-o1439228347-o1439228337",
-     "from_m": 283.7915,
-     "to_m": 328.7915
+     "from_m": 306.7915,
+     "to_m": 366.2915
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 59.5,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -188885,9 +188905,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o1439228347-o1439228337",
-    "at_m": 328.7915
+    "at_m": 364.7915
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-augustinerkloster",
@@ -188923,15 +188943,15 @@
    "spans": [
     {
      "segment_id": "sg-o1439774358-o1439250030",
-     "from_m": 118.1181,
-     "to_m": 163.1181
+     "from_m": 147.1181,
+     "to_m": 169.1181
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 22.0,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -188939,9 +188959,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o1439774358-o1439250030",
-    "at_m": 163.1181
+    "at_m": 167.6181
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-augustinerkloster-2",
@@ -189576,14 +189596,19 @@
    "spans": [
     {
      "segment_id": "sg-o1440192991-o3797408505",
-     "from_m": 0.366,
-     "to_m": 43.366
+     "from_m": 0.0,
+     "to_m": 41.866
+    },
+    {
+     "segment_id": "sg-o1476691462-o1440192829",
+     "from_m": 777.5766,
+     "to_m": 802.1526
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": 43.0,
+    "value": 66.4,
     "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
@@ -189905,15 +189930,15 @@
    "spans": [
     {
      "segment_id": "sg-o1439316859-o2995503773",
-     "from_m": 31.0788,
-     "to_m": 76.0788
+     "from_m": 35.0788,
+     "to_m": 85.5788
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 50.5,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -189921,9 +189946,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o1439316859-o2995503773",
-    "at_m": 76.0788
+    "at_m": 84.0788
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-salinenstrasse-2",
@@ -189932,15 +189957,15 @@
    "spans": [
     {
      "segment_id": "sg-o2046497253-o2046497250",
-     "from_m": 20.8316,
-     "to_m": 65.8316
+     "from_m": 36.3316,
+     "to_m": 80.8316
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 44.5,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -189948,9 +189973,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o2046497253-o2046497250",
-    "at_m": 65.8316
+    "at_m": 79.3316
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-salinenstrasse-3",
@@ -189959,15 +189984,15 @@
    "spans": [
     {
      "segment_id": "sg-o1439316820-o1439316793",
-     "from_m": 594.1198,
-     "to_m": 639.1198
+     "from_m": 582.6198,
+     "to_m": 650.6198
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 68.0,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -189975,9 +190000,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o1439316820-o1439316793",
-    "at_m": 639.1198
+    "at_m": 649.1198
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-salinenstrasse-4",
@@ -189986,25 +190011,30 @@
    "spans": [
     {
      "segment_id": "sg-o2046504932-o2046504922",
-     "from_m": 1.9943,
-     "to_m": 46.9943
+     "from_m": 0.4943,
+     "to_m": 46.4943
+    },
+    {
+     "segment_id": "sg-o2046504922-o12572100318",
+     "from_m": 0.0,
+     "to_m": 12.5
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 58.5,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
     "meta": "mt-unbekannt"
    },
    "stop_point": {
-    "segment_id": "sg-o2046504932-o2046504922",
-    "at_m": 46.9943
+    "segment_id": "sg-o2046504922-o12572100318",
+    "at_m": 11.0
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-ilversgehofener-platz-2",
@@ -190013,15 +190043,15 @@
    "spans": [
     {
      "segment_id": "sg-o2046497252-o2046531005",
-     "from_m": 160.1373,
-     "to_m": 205.1373
+     "from_m": 158.1373,
+     "to_m": 214.6373
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 56.5,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -190029,9 +190059,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o2046497252-o2046531005",
-    "at_m": 205.1373
+    "at_m": 213.1373
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-fischmarkt-rathaus",
@@ -190040,25 +190070,30 @@
    "spans": [
     {
      "segment_id": "sg-o1447965979-o11050428383",
-     "from_m": 80.0881,
+     "from_m": 106.0881,
      "to_m": 125.0881
+    },
+    {
+     "segment_id": "sg-o2517459617-o3803227087",
+     "from_m": 0.5,
+     "to_m": 5.0
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 23.5,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
     "meta": "mt-unbekannt"
    },
    "stop_point": {
-    "segment_id": "sg-o1447965979-o11050428383",
-    "at_m": 125.0881
+    "segment_id": "sg-o2517459617-o3803227087",
+    "at_m": 3.5
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-fischmarkt-rathaus-2",
@@ -190067,25 +190102,30 @@
    "spans": [
     {
      "segment_id": "sg-o1438349940-o2134558773",
-     "from_m": 266.9163,
+     "from_m": 291.4163,
      "to_m": 311.9163
+    },
+    {
+     "segment_id": "sg-o2517459618-o3803245718",
+     "from_m": 0.5,
+     "to_m": 4.0
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 24.0,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
     "meta": "mt-unbekannt"
    },
    "stop_point": {
-    "segment_id": "sg-o1438349940-o2134558773",
-    "at_m": 311.9163
+    "segment_id": "sg-o2517459618-o3803245718",
+    "at_m": 2.5
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-europaplatz-2",
@@ -190337,15 +190377,15 @@
    "spans": [
     {
      "segment_id": "sg-o1538548034-o1439270237",
-     "from_m": 875.0153,
-     "to_m": 920.0153
+     "from_m": 904.5153,
+     "to_m": 938.0153
     }
    ],
    "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": null,
-    "meta": "mt-unbekannt"
+    "value": 33.5,
+    "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
     "value": null,
@@ -190353,9 +190393,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o1538548034-o1439270237",
-    "at_m": 920.0153
+    "at_m": 936.5153
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-osm"
   },
   {
    "id": "pf-domplatz-sued-abfahrt-stadtrundfahrten",
@@ -190391,14 +190431,14 @@
    "spans": [
     {
      "segment_id": "sg-o332005027-o6398641931",
-     "from_m": 369.4325,
-     "to_m": 393.4325
+     "from_m": 404.4325,
+     "to_m": 452.4325
     }
    ],
-   "side": "left",
+   "side": "right",
    "travel": "forward",
    "usable_length_m": {
-    "value": 24.0,
+    "value": 48.0,
     "meta": "mt-bahnsteig-osm"
    },
    "height_mm": {
@@ -190407,7 +190447,7 @@
    },
    "stop_point": {
     "segment_id": "sg-o332005027-o6398641931",
-    "at_m": 391.9325
+    "at_m": 450.9325
    },
    "meta": "mt-bahnsteig-osm"
   },

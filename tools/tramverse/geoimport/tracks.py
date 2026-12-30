@@ -853,7 +853,15 @@ class TrackBuilder:
         for sid, at, node, tags in marks:
             name = STOP_PART.sub("", tags.get("name") or "") or f"Haltestelle {node}"
             travel = self.by_id[sid]["direction"]
-            match = operation.match_platform(paths, locate, shapes, name, sid, at, "forward" if travel == "both" else travel)
+            # Nennt die Quelle zu diesem Haltepunkt eine Bahnsteigfläche, gilt nur sie, auch unter anderem Namen und über 70 m Länge.
+            own = [(None, t, points) for _, t, points in shapes if str(node) in t.get("tramverse:halte", "").split(";")]
+            match = operation.match_platform(paths, locate, own or shapes, name, sid, at, "forward" if travel == "both" else travel, 140.0 if own else 70.0, 9.0 if own else 5.5)
+            if own and match:
+                # Der Weg zur Zuordnung endet an Weichen. Fehlt dadurch ein großes Stück, reicht der Bahnsteig ins gerade Gleis davor.
+                whole = max(operation.shape_length(points) for _, _, points in own)
+                if match[3] < 0.8 * whole:
+                    spans, stop_sid, stop_at = self._assumed_platform(match[2][0], match[2][1], travel, whole)
+                    match = (match[0], spans, (stop_sid, stop_at), sum(z - a for _, a, z in spans), *match[4:])
             dhid = tags.get("ref:IFOPT") or (match and match[6].get("ref:IFOPT"))
             if name not in stops:
                 stops[name] = {"id": unique(f"hs-{slug(name)}", stop_ids), "name": name, "external_ids": {"dhid": None, "gtfs": []}, "meta": m_track}
@@ -909,9 +917,9 @@ class TrackBuilder:
         return {"value": value, "meta": self.prov.meta("bahnsteig-hoehe", sources, "assumed", 4,
                                                        "Laut EVAG-Niederflurplan 24 oder 25 cm, welcher Steig welchen Wert hat ist nicht zugeordnet.", captured)}
 
-    def _assumed_platform(self, sid, at, travel):
+    def _assumed_platform(self, sid, at, travel, length_m=None):
         """Spannen (längste zuerst) und Halteplatz eines Bahnsteigs ohne Kante in OSM. Er endet am Halt und reicht zurück."""
-        wanted, length = self.config.get("platform_m") or PLATFORM_M, self.length[sid]
+        wanted, length = length_m or self.config.get("platform_m") or PLATFORM_M, self.length[sid]
         if travel == "both":
             lo, hi = max(0.0, at - wanted / 2), min(length, at + wanted / 2)
             return [(sid, lo, hi)], sid, min(max(at, lo), hi)

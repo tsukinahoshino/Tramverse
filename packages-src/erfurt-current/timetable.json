@@ -1955,7 +1955,7 @@
    "line_id": "ln-2",
    "destination": "Anger",
    "platform_ids": [
-    "pf-p-r-platz-messe-2",
+    "pf-p-r-platz-messe",
     "pf-messe",
     "pf-mdr-kinderkanal-2",
     "pf-egapark-2",
@@ -1969,7 +1969,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o331399828-o1587744461",
+     "segment_id": "sg-o331399828-o1587744468",
      "travel": "forward"
     },
     {
@@ -2052,7 +2052,7 @@
    "line_id": "ln-2",
    "destination": "Wiesenhügel",
    "platform_ids": [
-    "pf-p-r-platz-messe-2",
+    "pf-p-r-platz-messe",
     "pf-messe",
     "pf-mdr-kinderkanal-2",
     "pf-egapark-2",
@@ -2075,7 +2075,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o331399828-o1587744461",
+     "segment_id": "sg-o331399828-o1587744468",
      "travel": "forward"
     },
     {
@@ -2238,7 +2238,7 @@
     "pf-egapark",
     "pf-mdr-kinderkanal",
     "pf-messe-2",
-    "pf-p-r-platz-messe"
+    "pf-p-r-platz-messe-2"
    ],
    "route": [
     {
@@ -2286,7 +2286,7 @@
      "travel": "forward"
     },
     {
-     "segment_id": "sg-o331399828-o1587744468",
+     "segment_id": "sg-o331399828-o1587744461",
      "travel": "forward"
     }
    ],
@@ -2320,7 +2320,7 @@
     "pf-egapark",
     "pf-mdr-kinderkanal",
     "pf-messe-2",
-    "pf-p-r-platz-messe"
+    "pf-p-r-platz-messe-2"
    ],
    "route": [
     {
@@ -2464,7 +2464,7 @@
      "travel": "forward"
     },
     {
-     "segment_id": "sg-o331399828-o1587744468",
+     "segment_id": "sg-o331399828-o1587744461",
      "travel": "forward"
     }
    ],
@@ -2548,7 +2548,7 @@
     "pf-egapark",
     "pf-mdr-kinderkanal",
     "pf-messe-2",
-    "pf-p-r-platz-messe"
+    "pf-p-r-platz-messe-2"
    ],
    "route": [
     {
@@ -2680,7 +2680,7 @@
      "travel": "forward"
     },
     {
-     "segment_id": "sg-o331399828-o1587744468",
+     "segment_id": "sg-o331399828-o1587744461",
      "travel": "forward"
     }
    ],
@@ -3363,7 +3363,7 @@
    "line_id": "ln-3",
    "destination": "Urbicher Kreuz",
    "platform_ids": [
-    "pf-p-r-platz-messe-2",
+    "pf-p-r-platz-messe",
     "pf-messe",
     "pf-mdr-kinderkanal-2",
     "pf-egapark-2",
@@ -3390,7 +3390,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o331399828-o1587744461",
+     "segment_id": "sg-o331399828-o1587744468",
      "travel": "forward"
     },
     {
@@ -3922,7 +3922,7 @@
     "pf-fischmarkt-rathaus",
     "pf-domplatz-nord",
     "pf-webergasse-andreaskirche-2",
-    "pf-bergstrasse",
+    "pf-bergstrasse-4",
     "pf-baumerstrasse",
     "pf-universitaet",
     "pf-klinikum",
@@ -8798,7 +8798,7 @@
    "line_id": "ln-6",
    "destination": "Universität",
    "platform_ids": [
-    "pf-p-r-platz-messe-2",
+    "pf-p-r-platz-messe",
     "pf-messe",
     "pf-mdr-kinderkanal-2",
     "pf-egapark-2",
@@ -8814,7 +8814,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o331399828-o1587744461",
+     "segment_id": "sg-o331399828-o1587744468",
      "travel": "forward"
     },
     {
@@ -10408,7 +10408,7 @@
    "line_id": "ln-n3",
    "destination": "Urbicher Kreuz",
    "platform_ids": [
-    "pf-p-r-platz-messe-2",
+    "pf-p-r-platz-messe",
     "pf-messe",
     "pf-mdr-kinderkanal-2",
     "pf-egapark-2",
@@ -10438,7 +10438,7 @@
    ],
    "route": [
     {
-     "segment_id": "sg-o331399828-o1587744461",
+     "segment_id": "sg-o331399828-o1587744468",
      "travel": "forward"
     },
     {

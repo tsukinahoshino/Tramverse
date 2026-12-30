@@ -339,9 +339,16 @@ def platform_shapes(extract, world):
     return out
 
 
-def match_platform(paths, locate, shapes, name, sid, at, travel):
+def shape_length(points):
+    """Länge eines Bahnsteigs: offene Linie entlang gemessen, Fläche nach ihrer größten Ausdehnung."""
+    if np.hypot(*(points[0] - points[-1])) < 0.5:
+        return float(max(np.hypot(*(points - p).T).max() for p in points[::4]))
+    return float(np.hypot(*np.diff(points, axis=0).T).sum())
+
+
+def match_platform(paths, locate, shapes, name, sid, at, travel, reach_m=70.0, aside_m=5.5):
     """Bahnsteig an einer Haltestelle: (Seite, [(Segment, von, bis)], Haltepunkt, Länge, Kantenabstand, Tags) oder None. Rechts hat Vorrang."""
-    line = paths.around(sid, at, travel, 70.0)
+    line = paths.around(sid, at, travel, reach_m)
     pose = np.array([locate(s, m) for _, s, m, _ in line])
     azimuth = np.radians(pose[:, 2] + np.array([0.0 if t == "forward" else 180.0 for *_, t in line]))
     along = np.stack((np.sin(azimuth), np.cos(azimuth)), axis=1)
@@ -355,7 +362,7 @@ def match_platform(paths, locate, shapes, name, sid, at, travel):
         lengthwise = (picked * along[nearest]).sum(axis=1)
         aside = _cross(along[nearest], picked)
         for side, sign in (("right", -1), ("left", 1)):
-            good = (np.abs(lengthwise) < 0.6) & (aside * sign > 0.6) & (aside * sign < 5.5)
+            good = (np.abs(lengthwise) < 0.6) & (aside * sign > 0.6) & (aside * sign < aside_m)
             if good.sum() >= 8:
                 s = np.array([line[i][0] for i in nearest[good]])
                 pieces[side].append((float(s.min()), float(s.max()), float(np.abs(aside[good]).min()), float(np.abs(aside[good]).max()), tags))

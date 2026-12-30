@@ -9,6 +9,7 @@ const Details := preload("res://systems/rendering/track_details.gd")
 const Vegetation := preload("res://systems/rendering/vegetation.gd")
 const Traffic := preload("res://systems/rendering/traffic_view.gd")
 const Signals := preload("res://systems/rendering/signal_view.gd")
+const LineSigns := preload("res://systems/rendering/line_signs.gd")
 const Windshield := preload("res://systems/rendering/windshield.gd")
 const Work := preload("res://systems/rendering/work_view.gd")
 const Hall := preload("res://systems/rendering/depot_hall.gd")
@@ -41,6 +42,9 @@ class Tram:
 	## Je Stromabnehmer: [Unterarm, Oberarm, Wippe, Fuß, Länge unten, Länge oben, Wippe abgesenkt, Wippe gehoben, Ruhe-Knie]
 	var arms: Array[Array] = []
 	var lift := -1.0
+	## Leuchtfelder für Linie und Ziel und was gerade darauf steht.
+	var signs: Array = []
+	var sign_text := ["", ""]
 	## Leuchten je Tür in der Reihenfolge des Profils.
 	var lamps: Array[Array] = []
 	var frames := PackedFloat64Array()
@@ -60,6 +64,7 @@ var _details := Details.new()
 var _vegetation := Vegetation.new()
 var _traffic := Traffic.new()
 var _signals := Signals.new()
+var _line_signs := LineSigns.new()
 var _windshield := Windshield.new()
 var _work := Work.new()
 ## Paketkoordinaten des Weltursprungs, negativ.
@@ -121,6 +126,7 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D)
 	var zero := map.to_world(0.0, 0.0, 0.0)
 	_zero = Vector2(zero.x, -zero.z)
 	_signals.setup(city, track, map, world, _surfaces)
+	_line_signs.setup(city)
 	map.chunk_ready.connect(_on_chunk)
 	set_quality(_quality)
 	return OK
@@ -242,6 +248,10 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 				and previous.vehicles[i].tier == now.tier:
 			before = previous.vehicles[i]
 		_pose(tram, before, now, alpha)
+		var told := [current.guidance.line, current.guidance.destination] if i == current.player and current.guidance else _line_signs.of_course(now.course_id, current.service_second)
+		if told != tram.sign_text:
+			tram.sign_text = told
+			_line_signs.show(tram.signs, told[0], told[1])
 	for course: StringName in _trams.keys():
 		if not seen.has(course):
 			_trams[course].scene.queue_free()
@@ -337,6 +347,7 @@ func _tram(vehicle_id: StringName) -> Tram:
 	tram.scene = (load(_city.asset_root + visual.scene) as PackedScene).instantiate()
 	_world.add_child(tram.scene)
 	_surfaces.adopt(tram.scene, false)
+	tram.signs = _line_signs.fields(tram.scene)
 	for body: Dictionary in tram.profile.bodies:
 		tram.bodies.append(tram.scene.get_node(visual.body_nodes[body.id]))
 	var parts: Dictionary = visual.get("part_nodes", {})

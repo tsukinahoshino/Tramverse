@@ -87,3 +87,7 @@ Der zweite Schritt baut je Fahrzeug eine Szene nach `game/fleet/potsdam/`: Wagen
 | `ServiceEquipmentController` | Schleifgerät, Schneepflug, Übungen des Fahrlehrerpults, Zweiwegebetrieb. Die App nutzt ihn für jeden Arbeitswagen |
 
 Nicht im Potsdamer Paket mit Stand 2026: der Fahrschulwagen 301 (seit 2023 im Museum, Profil und Modell liegen in `vehicles-src/atw-potsdam-301`), der Rangierwagen 333 (laut Transphoto Ende November 2026 abgegeben) und die Lore 313 (kein Beleg nach 2019). Vom Zweiwegebetrieb gibt es deshalb nur die Logik.
+
+## Liniennummer und Ziel
+
+Die Beschriftung der Leuchtfelder im Modell (Material `LED_Bernstein`, im gebauten Paket die Fläche `anzeige`) gilt nur ohne Linie. Fährt der Wagen eine Linie, schreibt `game/systems/rendering/line_signs.gd` Linie und Ziel der Fahrt darüber, hinten nur die Nummer.

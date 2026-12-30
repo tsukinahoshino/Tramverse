@@ -435,6 +435,9 @@ func _career_depot_explore() -> void:
 	var career: Dictionary = _app.menu.career_session(TvMenu.CAREER[0])
 	_check(not career.is_empty() and await _start(career), "Erster Karrieredienst beginnt")
 	_check(_app._current.guidance.line == _want[3] and _app._current.weather == &"clear" and _app._current.vehicles.size() == 1, "Einweisung ohne andere Bahnen")
+	await process_frame
+	var shown := root.find_children("*", "Label3D", true, false).filter(func(n: Label3D) -> bool: return n.visible and n.text.begins_with(_want[3] + "  "))
+	_check(shown.size() >= 1, "Vorn am Wagen stehen Linie %s und das Ziel" % _want[3])
 	_app._to_start()
 	await process_frame
 

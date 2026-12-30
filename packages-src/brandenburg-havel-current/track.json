@@ -10195,7 +10195,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "concrete",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {
@@ -27062,7 +27062,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "unknown",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {
@@ -27259,7 +27259,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "unknown",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {
@@ -27384,7 +27384,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "concrete",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {
@@ -33559,7 +33559,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "concrete",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {
@@ -33746,7 +33746,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "unknown",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {
@@ -33933,7 +33933,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "unknown",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {
@@ -34072,7 +34072,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "unknown",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {
@@ -39487,7 +39487,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "concrete",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {
@@ -41775,7 +41775,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "concrete",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {
@@ -42300,7 +42300,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "concrete",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {
@@ -43811,7 +43811,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "unknown",
+   "surface": "paving",
    "status": "in_service",
    "speed": [
     {

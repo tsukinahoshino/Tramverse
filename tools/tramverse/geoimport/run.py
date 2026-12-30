@@ -139,7 +139,7 @@ def run(config_path, data_dir, out_dir):
             report.stats[f"Brücke {bridge.name}, Höhe an den Widerlagern m"] = " und ".join(f"{h:.1f}" for h in bridge.levels)
 
     paved = []
-    for spot in config.get("paved_spots", []):
+    for spot in config.get("paved_areas", []):
         x, y = projector.wgs84([spot["lon"]], [spot["lat"]])
         paved.append((float(x[0]), float(y[0]), spot["radius_m"], spot["surface"]))
     builder = TrackBuilder(extract, projector, config["bbox"], terrain, prov, origin,

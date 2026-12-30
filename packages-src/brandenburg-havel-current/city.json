@@ -8924,7 +8924,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1333-23236/gleis.res",
-     "triangles": 5872,
+     "triangles": 5016,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -9506,7 +9506,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1334-23235/gleis.res",
-     "triangles": 5746,
+     "triangles": 1946,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -9638,7 +9638,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1334-23236/gleis.res",
-     "triangles": 1270,
+     "triangles": 350,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -10085,7 +10085,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-1335-23235/gleis.res",
-     "triangles": 13324,
+     "triangles": 10940,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [

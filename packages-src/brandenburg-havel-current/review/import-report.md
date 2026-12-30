@@ -12,6 +12,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Segmente ohne Richtungsangabe: 20
 - Segmente mit Tempo der Straße daneben (angenommen): 13
 - Segmente in der Fahrbahn, Belag angenommen: 24
+- Segmente mit vor Ort gesehenem Belag: 12
 - Bahnsteige mit Kante aus OSM: 16
 - Segmente: 211
 - Gleislänge m: 32269.4

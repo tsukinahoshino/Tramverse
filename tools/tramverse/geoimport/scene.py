@@ -19,6 +19,7 @@ VIEW_M, NEAR_M, MID_M = 900.0, 150.0, 450.0
 STOREY_M = 3.0                          # Raster der Platzhalterfassade
 # Querschnitt des Gleises, Maße sind Darstellung, keine Vermessung
 BED_HALF_M, BED_LIFT_M = 1.05, 0.012
+PAVED_HALF_M = 1.9                       # Pflaster reicht weiter, benachbarte Gleise schließen sich damit zur Fläche
 RAIL_HEAD_M, GROOVE_M, RAIL_LIFT_M = 0.060, 0.036, 0.024
 CLEAR_HALF_M = 1.6                      # so weit links und rechts der Achse darf kein Gebäude stehen
 # Mit Geländemodell liegt das Gleis auf einem schmalen Band in Gleishöhe. Das gröbere Geländeraster bleibt knapp darunter.
@@ -469,13 +470,14 @@ def build_track(track, origin, gauge_m, near=True):
         wired = next((o for o in s["overhead"] if o["kind"] != "none"), None)
         wire = ((wired["contact_wire_height_m"] or {}).get("value") or WIRE_HEIGHT_M) if wired else None
         color = BED[s["surface"]]
+        half = PAVED_HALF_M if s["surface"] == "paving" else BED_HALF_M
         previous = at(s["id"], stations[0])
         for metre in stations[1:]:
             here = at(s["id"], metre)
             key = _tile((previous[0] + here[0]) / 2, origin)
             corner = np.array((key[0] * CHUNK, key[1] * CHUNK)) - offset
             model = out[key]
-            add_strip(model["belag"], previous, here, -BED_HALF_M, BED_HALF_M, BED_LIFT_M, corner, color)
+            add_strip(model["belag"], previous, here, -half, half, BED_LIFT_M, corner, color)
             for side in (-1.0, 1.0):
                 inner = side * gauge_m / 2           # Fahrkante
                 add_strip(model["schiene"], previous, here, inner, inner + side * RAIL_HEAD_M, RAIL_LIFT_M, corner, STEEL)
@@ -558,6 +560,10 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
         rows = [at(sid, float(m)) for sid, length in lengths.items() for m in np.linspace(0.0, length, max(2, int(length) + 1))]
         levels = np.array([(*p, h) for p, _, h in rows])
         rail_points = np.array([(*(p + left * side), h) for p, left, h in rows for side in (-RAIL_REACH_M, 0.0, RAIL_REACH_M)])
+        # Unter breiter Pflasterung taucht das Gelände weiter ab, sonst deckt das Luftbild sie zu.
+        wide = [at(s["id"], float(m)) for s in track["segments"] if s["surface"] == "paving" for m in np.linspace(0.0, lengths[s["id"]], max(2, int(lengths[s["id"]]) + 1))]
+        if wide:
+            rail_points = np.vstack((rail_points, np.array([(*(p + left * side), h) for p, left, h in wide for side in (-PAVED_HALF_M, PAVED_HALF_M)])))
         plates = {lod: [bridge_plate(b, terrain, origin, rail_points, BELOW_RAIL_M.get(lod, BELOW_RAIL_M[1])) for b in terrain.bridges] for lod in STEPS}
         levels[~np.isnan(terrain.deck(*(levels[:, :2] + offset).T)), 2] = np.nan
     ground = Ground(terrain, origin, float(np.median(node_heights)), report, levels)

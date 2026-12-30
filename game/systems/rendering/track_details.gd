@@ -77,7 +77,7 @@ func build(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D,
 		var index := track.segment_index(row.id)
 		if wired.has(row.id):
 			_mast_row(index, row.id)
-		if row.track_body == "separate" or row.surface == "grass":
+		if (row.track_body == "separate" or row.surface == "grass") and not row.surface in ["paving", "concrete"]:
 			_kerb_row(index, row.id)
 		if _ballast.has(row.id):
 			_bed_row(index, row.id)
@@ -561,7 +561,7 @@ func _commit(surfaces: Surfaces) -> void:
 		_world.add_child(strip)
 		_groups.get_or_add(key[0], []).append(strip)
 	_kits.clear()
-	var meshes := {"mast": _mast_mesh(furniture, true), "mast_far": _mast_mesh(furniture, false), "clip": _clip_mesh(furniture), "shelter": StopView.shelter_mesh(furniture), "shelter_glass": StopView.glass_mesh(glass), "stop_mast": StopView.mast_mesh(furniture), "board": StopView.board_mesh(furniture), "pool": pool,
+	var meshes := {"mast": _mast_mesh(furniture, true), "mast_far": _mast_mesh(furniture, false), "clip": _clip_mesh(furniture), "shelter": StopView.shelter_mesh(furniture), "shelter_glass": StopView.glass_mesh(glass), "stop_mast": StopView.mast_mesh(furniture), "board": StopView.board_mesh(furniture, _brandenburg), "pool": pool,
 		"railing": StopView.railing_mesh(furniture), "railing_end": StopView.railing_end_mesh(furniture)}
 	if _brandenburg:
 		meshes.merge({"stop_mast_bb": StopView.bb_mast_mesh(furniture),

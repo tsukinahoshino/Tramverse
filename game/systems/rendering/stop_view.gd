@@ -56,6 +56,7 @@ class Front:
 	var plans: Array[Label3D] = []
 	var columns: Array[Array] = []        # je Seite [Linie, Ziel, Minuten]
 	var clocks: Array[Label3D] = []
+	var heads: Array[Array] = []          # je Seite [Name, Spaltentitel links, Spaltentitel rechts] der Brandenburger Anzeige
 	var lamp := OmniLight3D.new()
 
 
@@ -108,6 +109,10 @@ func _front(world: Node3D) -> Front:
 			row.append(_label(made.root, 44, 0.0019, LED, HORIZONTAL_ALIGNMENT_RIGHT if column == 2 else HORIZONTAL_ALIGNMENT_LEFT))
 		made.columns.append(row)
 		made.clocks.append(_label(made.root, 30, 0.0019, LED, HORIZONTAL_ALIGNMENT_RIGHT))
+		var head: Array[Label3D] = []
+		for slot in 3:
+			head.append(_label(made.root, 44 if slot == 0 else 30, 0.0019, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT if slot == 2 else HORIZONTAL_ALIGNMENT_LEFT))
+		made.heads.append(head)
 	made.lamp.omni_range = 6.5
 	made.lamp.light_color = Color(1.0, 0.95, 0.86)
 	made.lamp.shadow_enabled = false
@@ -184,8 +189,16 @@ func _move(front: Front, place: Place) -> void:
 			_fit(front.lines[i], NAME_WIDE - 0.12)
 			front.lines[i].vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_lay(front.plans[i], place.mast * Transform3D(turn, Vector3(-0.33 - face * 0.205, 1.80, face * 0.046)))
+		# Brandenburg: Name und Spaltentitel stehen über den Zeilen, die Uhr fehlt (Foto Jacobstraße).
+		var top := 2.975 if _brandenburg else 3.085
 		for column in 3:
-			_lay(front.columns[i][column], place.board * Transform3D(turn, Vector3(face * [-0.70, -0.44, 0.70][column], 3.085, face * 0.087)))
+			_lay(front.columns[i][column], place.board * Transform3D(turn, Vector3(face * [-0.70, -0.44, 0.70][column], top, face * 0.087)))
+		for slot in 3:
+			var head: Label3D = front.heads[i][slot]
+			head.visible = _brandenburg
+			head.text = [place.name, "Linie  Ziel", "Abfahrt"][slot]
+			_lay(head, place.board * Transform3D(turn, Vector3(face * [-0.70, -0.70, 0.70][slot], [3.165, 3.055, 3.055][slot], face * 0.087)))
+		front.clocks[i].visible = not _brandenburg
 		_lay(front.clocks[i], place.board * Transform3D(turn, Vector3(face * 0.70, 2.695, face * 0.087)))
 
 
@@ -257,7 +270,7 @@ func _write(front: Front, list: Array, second: float) -> void:
 		var minutes := floori((entry[2] + maxi(entry[3], 0) - second) / 60.0)
 		texts[0] += "%s\n" % entry[0]
 		texts[1] += "%s\n" % shorten(entry[1], 17 if not entry[4] else 13)
-		texts[2] += "%s\n" % ("fällt aus" if entry[4] else "sofort" if minutes < 1 else "%d min" % minutes if minutes < 60 else clock(entry[2]))
+		texts[2] += "%s\n" % ("fällt aus" if entry[4] else "sofort" if minutes < 1 else ("%d'" if _brandenburg else "%d min") % minutes if minutes < 60 else clock(entry[2]))
 	if ordered.is_empty():
 		texts[1] = "Zurzeit keine Abfahrt"
 	var ways := {}
@@ -421,14 +434,16 @@ static func bb_glass_mesh(material: Material, dark: bool) -> ArrayMesh:
 
 
 ## Zweiseitige Abfahrtsanzeige auf einem Mast.
-static func board_mesh(material: Material) -> ArrayMesh:
+## brandenburg: grüner Mast und höheres Feld mit Platz für den Namen.
+static func board_mesh(material: Material, brandenburg := false) -> ArrayMesh:
 	var kit := MeshTools.new()
-	kit.rod(Vector3(-0.92, 0, 0), Vector3(-0.92, 3.20, 0), 0.055, STEEL, 12)
+	var more := 0.16 if brandenburg else 0.0
+	kit.rod(Vector3(-0.92, 0, 0), Vector3(-0.92, 3.30 if brandenburg else 3.20, 0), 0.055, Color(0.13, 0.42, 0.20, 0.0) if brandenburg else STEEL, 12)
 	kit.box(Vector3(-0.86, 2.86, 0), Vector3(0.14, 0.10, 0.09), STEEL)
-	kit.box(Vector3(0, 2.86, 0), Vector3(1.62, 0.60, 0.15), STEEL)
-	kit.box(Vector3(0, 3.175, 0), Vector3(1.68, 0.035, 0.24), Color(0.17, 0.18, 0.20, 0.0))
+	kit.box(Vector3(0, 2.86, 0), Vector3(1.62, 0.60 + more, 0.15), STEEL)
+	kit.box(Vector3(0, 3.175 + more / 2.0, 0), Vector3(1.68, 0.035, 0.24), Color(0.17, 0.18, 0.20, 0.0))
 	for face: float in [-1.0, 1.0]:
-		kit.box(Vector3(0, 2.85, face * 0.078), Vector3(1.50, 0.50, 0.008), Color(0.02, 0.021, 0.024, 0.0))
+		kit.box(Vector3(0, 2.85, face * 0.078), Vector3(1.50, 0.50 + more, 0.008), Color(0.02, 0.021, 0.024, 0.0))
 	return kit.build(material)
 
 

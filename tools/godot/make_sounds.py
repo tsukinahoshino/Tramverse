@@ -63,6 +63,19 @@ def roll_high():
     return noise(3.0, ring) * (1 + 0.25 * noise(3.0, band(0.5, 7)))
 
 
+# Rollgeräusch im Wagen, Energie je Terzband in dB, gemessen an zwei Fahrten in Brandenburger 48T (Videos 2026): tief und dumpf.
+# Das Band um 400 Hz ist ohne den Fahrton eingesetzt. Die Aufnahmen selbst liegen nicht im Projekt.
+ROLL_SKODA_HZ = [31, 39, 49, 62, 78, 98, 124, 156, 197, 248, 312, 394, 496, 625, 787, 992, 1250, 1575, 2000, 2500, 3150, 4000, 5000, 6300]
+ROLL_SKODA_DB = [-19, -13, -13.6, -15.4, -12.8, -5.1, -6.4, -6.8, -13.1, -23, -25.8, -26.5, -27, -30.6, -32, -36, -39, -40, -41, -43, -44, -44, -46, -46]
+
+
+def roll_skoda():
+    def shape(f):
+        level = np.interp(np.log2(f), np.log2(ROLL_SKODA_HZ), ROLL_SKODA_DB, left=-40.0, right=-60.0)
+        return 10 ** (level / 20) / np.sqrt(f) * (f > 25)       # Terzbänder werden nach oben breiter
+    return noise(4.0, shape)
+
+
 def motor():
     # Grundton 100 Hz bei Tonhöhe 1, Oberwellen und Seitenbänder des Umrichters
     return hum(2.0, [(100, 0.50), (200, 0.42), (300, 0.12), (600, 0.22), (612, 0.12), (588, 0.12), (1200, 0.10), (1212, 0.05)], 0.12)
@@ -203,13 +216,13 @@ def arc():
 
 
 def drive_tone():
-    # Fahrton des 48T: 400 Hz bei Tonhöhe 1, zweite und dritte Oberwelle 20 und 30 dB leiser. Gemessen an einer Fahrt in Brandenburg
+    # Fahrton des 48T: 400 Hz bei Tonhöhe 1, zweite und dritte Oberwelle 14 und 23 dB leiser. Gemessen an zwei Fahrten in Brandenburg
     # (Video von 2026); die Aufnahme selbst liegt nicht im Projekt.
-    return hum(2.0, [(400, 1.0), (800, 0.1), (1200, 0.03)], 0.15)
+    return hum(2.0, [(400, 1.0), (800, 0.2), (1200, 0.07)], 0.15)
 
 
 NEW = {"totmann": alarm, "martinshorn": siren, "aufprall": crash, "flachstelle": flat, "schuetz": click, "lichtbogen": arc, "taster": push, "umrichter": converter,
-       "buegel": lift_drive, "anschlag": lift_stop, "fahrton": drive_tone}
+       "buegel": lift_drive, "anschlag": lift_stop, "fahrton": drive_tone, "rollen_skoda": roll_skoda}
 SOUNDS = {
     "rollen_tief": roll_low, "rollen_hoch": roll_high, "motor": motor, "getriebe": gear, "quietschen": squeal,
     "schlag_1": lambda: knock(0), "schlag_2": lambda: knock(1), "schlag_3": lambda: knock(2), "glocke": bell, "tuer": door,

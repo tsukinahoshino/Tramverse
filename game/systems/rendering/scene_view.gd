@@ -253,8 +253,9 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	var own: Tram = _trams.get(player.course_id) if player else null
 	_sounds.door_beeps = own == null or not String(own.profile.get("manufacturer", "")).contains("Tatra")
 	_sounds.converter_hz = own.profile.get("operation", {}).get("converter_tone_hz", {}).get("value", 0.0) if own else 0.0
-	# Nur am 48T gemessen. 43 Hz je m/s setzt voraus, dass rund 600 Hz in der zweiten Aufnahme etwa 50 km/h sind (Angabe geschätzt).
-	_sounds.drive_hz_per_mps = 43.0 if own and own.profile.get("id", "") == "vh-skoda-48t" else 0.0
+	# Am 48T gemessen, für die Schwestern 46T und 47T übernommen (angenommen). 43 Hz je m/s setzt voraus, dass rund 600 Hz in der
+	# zweiten Aufnahme etwa 50 km/h sind (Angabe geschätzt).
+	_sounds.drive_hz_per_mps = 43.0 if own and String(own.profile.get("id", "")).begins_with("vh-skoda-4") else 0.0
 	_sounds.follow(player, _cameras.view, current.weather)
 	var ear := _cameras.camera.global_position
 	_sounds.siren(current.agents, Vector2(ear.x, -ear.z) - _zero, _cameras.view == &"cab" or _cameras.view == &"passenger", _cameras.camera.get_process_delta_time())

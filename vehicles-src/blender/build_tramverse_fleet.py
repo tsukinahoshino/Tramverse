@@ -824,18 +824,19 @@ def baue_stirn(fz, k, bvh, w, zug):
             netz.loft([[m @ Vector((x, y, z)) for x, y in rechteck(*form, 0.03)]
                        for z in (-0.02, dicke)], mat)
 
-    # Rollen: vorn = Scheinwerfer, hinten = Schlusslicht, brems, blink = Fahrtrichtung
+    # Rollen: vorn = Scheinwerfer, spitze = drittes Spitzenlicht oben, hinten = Schlusslicht, brems, blink = Fahrtrichtung
     # Das Spiel schaltet Scheinwerfer und Schlusslicht gemeinsam. Mit einbahnlicht trägt jedes Ende nur eins davon.
     beide = fz.d.get('zweirichter') and not fz.d.get('einbahnlicht')
     for rolle, x, z, form in kopf.lampen:
         zeigt = {'vorn': bug or beide, 'hinten': not bug or beide,
-                 'brems': not bug or beide, 'blink': True}[rolle]
+                 'brems': not bug or beide, 'blink': True, 'spitze': bug or beide}[rolle]
         if not zeigt:
             continue
         licht, mat = {'vorn': ("Light_Front", 'licht_weiss'), 'hinten': ("Light_Rear", 'licht_rot'),
                       'brems': ("Light_Brake", 'licht_rot'),
-                      'blink': ("Light_Blinker", 'licht_orange')}[rolle]
-        for s in (-1, 1):
+                      'blink': ("Light_Blinker", 'licht_orange'), 'spitze': ("Light_Front", 'licht_weiss')}[rolle]
+        # Ein Licht in der Mitte gibt es einmal
+        for s in ((1,) if abs(x) < 1e-6 else (-1, 1)):
             ort, n = strahl(bvh, (s * x, front, z), blick)
             linse(k, ort, n, tuple(g + 0.03 for g in form), 'schwarz', 0.006)
             linse(k, ort, n, form, 'linse', 0.012)
@@ -1215,7 +1216,7 @@ KOPF_FCB = Kopf(1.70, [(0.22, 0.10), (0.62, 0.0), (1.18, 0.0), (2.80, 0.34)], (1
                 dach=0.80, anzeige=(2.60, 0.15, 1.15), lampen=lampen(
                     0.66, 0.86, vorn1=(0, 0, (0.068,)), vorn2=(0, 0.20, (0.068,)),
                     hinten=(0, 0, (0.062,)), brems=(0, 0.20, (0.062,)),
-                    blink=(0.16, 0.10, (0.05, 0.16))))
+                    blink=(0.16, 0.10, (0.05, 0.16))) + [('spitze', 0.0, 2.74, (0.052,))])
 KOPF_CLASSIC = Kopf(1.45, [(0.22, 0.12), (0.58, 0.0), (0.98, 0.03), (2.80, 0.44)], (1.12, 2.80),
                     p=2.8, q=2.4, dach=0.55, anzeige=(2.58, 0.15, 1.10), lampen=lampen(
                         0.62, 0.80, vorn1=(0, 0, (0.075,)), vorn2=(-0.17, 0, (0.055,)),

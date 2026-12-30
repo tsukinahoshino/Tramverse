@@ -1,8 +1,8 @@
 {
  "format": "tramverse.package-manifest",
- "format_version": "1.9.0",
+ "format_version": "1.10.0",
  "package_id": "frankfurt-oder-current",
- "version": "0.1.0",
+ "version": "0.1.4",
  "channel": "dev",
  "title": "Frankfurt (Oder) – Innenstadt",
  "city": {
@@ -38,7 +38,7 @@
   }
  },
  "compatibility": {
-  "contract": "1.9.0",
+  "contract": "1.10.0",
   "app_min": "0.1.0",
   "app_max_exclusive": null,
   "godot": "4.8"
@@ -56,8 +56,8 @@
    "path": "assets.android.cl-468-5798.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 1099416,
-   "sha256": "21c2a760d43b40ba180c8322058964dfc2f180521bb1ea3cd77b7692d90b35b5"
+   "bytes": 1102232,
+   "sha256": "979f352fce6bd1634e26ce8806dbec1b74a1a1b5f0a8c869bf5a554987420ec8"
   },
   {
    "path": "assets.android.cl-468-5799-luftbild.pck",
@@ -71,8 +71,8 @@
    "path": "assets.android.cl-468-5799.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 1337048,
-   "sha256": "f9eca9924a74ef1d913aa9149a4469bfb2d1613d01ca157a43b07ac345cd3783"
+   "bytes": 1379512,
+   "sha256": "d081cf7417c5b42a2f83cd80f80afa73a383b5057a43a345ad15a30c4bb9053b"
   },
   {
    "path": "assets.android.cl-469-5798-luftbild.pck",
@@ -86,8 +86,8 @@
    "path": "assets.android.cl-469-5798.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 2301432,
-   "sha256": "295621382bb03d755cab2870394389f0a3f044fd1e9d70a49168666b94342966"
+   "bytes": 2300792,
+   "sha256": "100dfedfa9182aeed9ee387a8508771791aecd583efd698573c2d3d604dad6cf"
   },
   {
    "path": "assets.android.cl-469-5799-luftbild.pck",
@@ -101,8 +101,8 @@
    "path": "assets.android.cl-469-5799.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 3187180,
-   "sha256": "3a963bd3cd86b534b0bde4380a7f5347bfbcfef0374a240c10bb6b854b17daf5"
+   "bytes": 3154092,
+   "sha256": "3af730f70136995c54715101394891998ed075ccc0a2539a6a56178840a30c03"
   },
   {
    "path": "assets.android.cl-469-5800-luftbild.pck",
@@ -116,15 +116,15 @@
    "path": "assets.android.cl-469-5800.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 323548,
-   "sha256": "5d4714be76125f7f9f9f24ea9465903e10b143acdf4af9cbfd38e924a6e4a7cc"
+   "bytes": 321308,
+   "sha256": "f9c791d048d59f3c2a6764097c9ac73a193d585f2a0308575209be845aa352e6"
   },
   {
    "path": "assets.android.pck",
    "role": "assets",
    "platform": "android",
-   "bytes": 1136212,
-   "sha256": "55ddcba4aeb3bc783a63045219be6b1fff7b4805731b580d26070b73448afc99"
+   "bytes": 1143824,
+   "sha256": "79919c09232144e96303c47591aba41bc9d5c770bfc3ccbf346598b70c8cd754"
   },
   {
    "path": "assets.windows.cl-468-5798-luftbild.pck",
@@ -138,8 +138,8 @@
    "path": "assets.windows.cl-468-5798.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 1115832,
-   "sha256": "c84bbacbb4f6113e507eff899a935b5079d9c79873544596a3b15dda09b4c038"
+   "bytes": 1118648,
+   "sha256": "7a066b02942819479f383d9320f2bd64092fefee81ab1dd5dd11ea00c5f120bf"
   },
   {
    "path": "assets.windows.cl-468-5799-luftbild.pck",
@@ -153,8 +153,8 @@
    "path": "assets.windows.cl-468-5799.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 1356280,
-   "sha256": "55bc57bf64103ba668344e94e14baf2ac669b3ba3ed0fb19c35e0fea6ccd02e9"
+   "bytes": 1398744,
+   "sha256": "251e9a446e72baf982d6e50bcce022635a9fc0fd12695b24b2d219a86add896c"
   },
   {
    "path": "assets.windows.cl-469-5798-luftbild.pck",
@@ -168,8 +168,8 @@
    "path": "assets.windows.cl-469-5798.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 2323672,
-   "sha256": "00ce0ec34b50b0be2526ee9d9ad75b3db0e0a795cbcfff8c84d0fe810408bfdb"
+   "bytes": 2323032,
+   "sha256": "7020310c16558a9ec9f70231946bc9a6dfc87f8a00bf756536fb04e649ffee1f"
   },
   {
    "path": "assets.windows.cl-469-5799-luftbild.pck",
@@ -183,8 +183,8 @@
    "path": "assets.windows.cl-469-5799.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 3214476,
-   "sha256": "278e60429c0105d00211d692f7800c368fdb86a33c07f18184389c91388fa80c"
+   "bytes": 3181388,
+   "sha256": "53aa9ff849c5bc52edb4853a3531e8badc4b1c2e4d09b9d1b54caf6a028bfbf4"
   },
   {
    "path": "assets.windows.cl-469-5800-luftbild.pck",
@@ -198,15 +198,15 @@
    "path": "assets.windows.cl-469-5800.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 332508,
-   "sha256": "3c874a92ac0f0dc53c521f8d3241121b98de331ca7deb48ca640ab1a07c81996"
+   "bytes": 330268,
+   "sha256": "2a30abbb0ccc23a989c9732dae25aebfa550e3965ffdc7fbbcb7a86335843e6b"
   },
   {
    "path": "assets.windows.pck",
    "role": "assets",
    "platform": "windows",
-   "bytes": 1150260,
-   "sha256": "ce2f88c11afed802a842303702a5ba7f1b87f2c5e22e159095e24e2b80d72290"
+   "bytes": 1157872,
+   "sha256": "30a86caa8d28f9926d3fb1083ff31b4dbfd6768b27919331e3879b2f89ff526b"
   },
   {
    "path": "cabs/cb-atw-frankfurt-2-a.json",
@@ -234,7 +234,7 @@
    "role": "network",
    "platform": "all",
    "bytes": 1794048,
-   "sha256": "cc86d2c80fb93bcc92fc909aa2b125ed715a3834596741b81faab8aefc6a62f8"
+   "sha256": "1c1580b0bf4813412ed864848668aad42cae352d72f4d68ee720282e96a646da"
   },
   {
    "path": "vehicles/vh-atw-frankfurt-2.json",
@@ -259,8 +259,8 @@
   }
  ],
  "sizes": {
-  "android_bytes": 25014497,
-  "windows_bytes": 26535169
+  "android_bytes": 25031421,
+  "windows_bytes": 26552093
  },
  "attribution": [
   "Fahrplandaten: VBB Verkehrsverbund Berlin-Brandenburg GmbH 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), gefiltert und umgerechnet",
@@ -269,7 +269,7 @@
  ],
  "build": {
   "tool_version": "1.0.0",
-  "source_commit": "b9b6e64f935a79ec61e7730ad34725552da8ee07",
-  "built_at": "2026-12-27T14:43:55Z"
+  "source_commit": "9dd6a88fdd9f542edfa67dd6efd25c6ab26c8f1a",
+  "built_at": "2026-12-30T20:59:38Z"
  }
 }

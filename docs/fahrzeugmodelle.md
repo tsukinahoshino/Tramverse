@@ -68,7 +68,7 @@ Eingebaut sind 14 Fahrzeuge für Fahrgäste und 13 Arbeitstriebwagen (`atw-*`, s
 | Siemens Combino Advanced | `erfurt-current` | Bestand (628–656), fünfteilig, Baujahre | Leermasse, Leistung, Tempo, Plätze, Maße |
 | Siemens Combino Classic | `erfurt-current` | Bestand (713–724), dreiteilig, 20 m, 2,30 m breit, 70 km/h, 37 Sitz- und 68 Stehplätze | Leermasse, Leistung, Höhe |
 
-Der Zieltext steckt fest im Modell: Der 48T zeigt immer „6 Hauptbahnhof“, die Tramlink „Potsdam“, der KT4DM „92 Kirschallee“. Der Schritt „Linie und Ziel einstellen“ im Schichtdienst ändert deshalb nur die Aufgabe, nicht die Anzeige außen am Wagen.
+Die Modelle tragen eine feste Beschriftung am Leuchtfeld. Auf einer Linie deckt das Spiel sie ab, siehe „Liniennummer und Ziel“. Die ForCity Plus haben vorn ein drittes Spitzenlicht über der Zielanzeige; die genaue Lage ist angenommen.
 
 ## Fuhrparkliste Potsdam
 

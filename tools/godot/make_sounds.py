@@ -76,18 +76,6 @@ def roll_skoda():
     return noise(4.0, shape)
 
 
-# Vorbeifahrt eines Brandenburger Tatra-Wagens, von der Straße aus gehört (Video vom 30.12.2026), Energie je Terzband in dB.
-# Verkehrslärm ist darin enthalten. Die Aufnahme selbst liegt nicht im Projekt.
-ROLL_TATRA_DB = [-20, -7.3, -3.2, -2.5, -0.6, -0.5, -2.3, -2.2, 0.0, -2.2, -4.2, -7.3, -7.5, -9.0, -10.1, -13.2, -16.6, -20.2, -20.2, -20.9, -21.4, -26.0, -30.3, -28.6]
-
-
-def roll_tatra():
-    def shape(f):
-        level = np.interp(np.log2(f), np.log2(ROLL_SKODA_HZ), ROLL_TATRA_DB, left=-40.0, right=-50.0)
-        return 10 ** (level / 20) / np.sqrt(f) * (f > 25)
-    return noise(4.0, shape)
-
-
 def motor():
     # Grundton 100 Hz bei Tonhöhe 1, Oberwellen und Seitenbänder des Umrichters
     return hum(2.0, [(100, 0.50), (200, 0.42), (300, 0.12), (600, 0.22), (612, 0.12), (588, 0.12), (1200, 0.10), (1212, 0.05)], 0.12)
@@ -234,7 +222,7 @@ def drive_tone():
 
 
 NEW = {"totmann": alarm, "martinshorn": siren, "aufprall": crash, "flachstelle": flat, "schuetz": click, "lichtbogen": arc, "taster": push, "umrichter": converter,
-       "buegel": lift_drive, "anschlag": lift_stop, "fahrton": drive_tone, "rollen_skoda": roll_skoda, "rollen_tatra": roll_tatra}
+       "buegel": lift_drive, "anschlag": lift_stop, "fahrton": drive_tone, "rollen_skoda": roll_skoda}
 SOUNDS = {
     "rollen_tief": roll_low, "rollen_hoch": roll_high, "motor": motor, "getriebe": gear, "quietschen": squeal,
     "schlag_1": lambda: knock(0), "schlag_2": lambda: knock(1), "schlag_3": lambda: knock(2), "glocke": bell, "tuer": door,

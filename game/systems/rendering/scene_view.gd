@@ -266,6 +266,7 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	# Am 48T gemessen, für die Schwestern 46T und 47T übernommen (angenommen). 43 Hz je m/s setzt voraus, dass rund 600 Hz in der
 	# zweiten Aufnahme etwa 50 km/h sind (Angabe geschätzt).
 	_sounds.drive_hz_per_mps = 43.0 if own and String(own.profile.get("id", "")).begins_with("vh-skoda-4") else 0.0
+	_sounds.tatra_hz_per_mps = 115.0 if own and String(own.profile.get("id", "")).begins_with("vh-ktnf6") else 0.0
 	_sounds.follow(player, _cameras.view, current.weather)
 	var ear := _cameras.camera.global_position
 	_sounds.siren(current.agents, Vector2(ear.x, -ear.z) - _zero, _cameras.view == &"cab" or _cameras.view == &"passenger", _cameras.camera.get_process_delta_time())

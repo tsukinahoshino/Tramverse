@@ -221,8 +221,26 @@ def drive_tone():
     return hum(2.0, [(400, 1.0), (800, 0.2), (1200, 0.07)], 0.15)
 
 
+# Rollgeräusch des KTNF6, Energie je Terzband in dB, gemessen an einer Aufnahme von Tw 178 in Brandenburg (YouTube). Von der
+# Aufnahme liegt nichts im Projekt, nur diese Messwerte.
+ROLL_TATRA_DB = [-20.5, -15.0, -8.7, -5.0, -17.5, -23.6, -20.6, -16.9, -16.6, -20.9, -19.2, -19.9, -21.4, -26.5, -28.6, -28.8, -31.5, -31.7, -33.5, -36.5, -36.5, -39.0, -42.2, -45.6]
+
+
+def roll_tatra():
+    def shape(f):
+        level = np.interp(np.log2(f), np.log2(ROLL_SKODA_HZ), ROLL_TATRA_DB, left=-40.0, right=-60.0)
+        return 10 ** (level / 20) / np.sqrt(f) * (f > 25)
+    return noise(4.0, shape)
+
+
+def tatra_gear():
+    # Pfeifton des KTNF6: 400 Hz bei Tonhöhe 1, zwei leisere Töne beim 1,28- und 1,35-Fachen (dieselbe Aufnahme)
+    return hum(2.0, [(400, 1.0), (512, 0.3), (540, 0.25), (800, 0.06)], 0.15)
+
+
 NEW = {"totmann": alarm, "martinshorn": siren, "aufprall": crash, "flachstelle": flat, "schuetz": click, "lichtbogen": arc, "taster": push, "umrichter": converter,
-       "buegel": lift_drive, "anschlag": lift_stop, "fahrton": drive_tone, "rollen_skoda": roll_skoda}
+       "buegel": lift_drive, "anschlag": lift_stop, "fahrton": drive_tone, "rollen_skoda": roll_skoda,
+       "getriebe_tatra": tatra_gear, "rollen_tatra": roll_tatra}
 SOUNDS = {
     "rollen_tief": roll_low, "rollen_hoch": roll_high, "motor": motor, "getriebe": gear, "quietschen": squeal,
     "schlag_1": lambda: knock(0), "schlag_2": lambda: knock(1), "schlag_3": lambda: knock(2), "glocke": bell, "tuer": door,

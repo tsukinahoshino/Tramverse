@@ -4,7 +4,7 @@ extends Node
 ## Dauertöne laufen als Schleife, ihre Lautstärke und Tonhöhe folgen dem Zustand des Wagens. Kurze Töne werden angestoßen.
 
 const FOLDER := "res://systems/rendering/sounds/"
-const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn", "lichtbogen", "umrichter", "buegel", "fahrton", "umrichter_oben", "rollen_skoda"]
+const LOOPS := ["rollen_tief", "rollen_hoch", "motor", "getriebe", "quietschen", "sand", "schleifen", "wind", "regen", "flachstelle", "martinshorn", "lichtbogen", "umrichter", "buegel", "fahrton", "umrichter_oben", "rollen_skoda", "getriebe_tatra", "rollen_tatra"]
 ## Schleifen, die den Ton einer anderen mitbenutzen.
 const SAME_FILE := {"umrichter_oben": "umrichter"}
 ## Am 48T neben dem Fahrton zwei leise Töne um diese Höhe, die mit dem Tempo auseinanderlaufen (gemessen).
@@ -38,6 +38,8 @@ var _siren_pitch := 1.0
 var converter_hz := 0.0
 ## Fahrton in Hz je m/s, 0 ohne Messung. Wagen mit Messung klingen nach ihr: eigenes Rollgeräusch, kein Motor- und Getriebeton.
 var drive_hz_per_mps := 0.0
+## Pfeifton der Tatra KTNF6 in Hz je m/s, 0 bei anderen Wagen. Gemessen am Verlauf, die Zuordnung zum Tempo ist angenommen.
+var tatra_hz_per_mps := 0.0
 ## Türpieptöne (Warnton beim Schließen, Quittung am Türtaster). Tatra-Wagen klingen anders, ihr Ton ist nicht belegt.
 var door_beeps := true
 ## Laufendes Gerät eines Arbeitswagens, siehe work_view.gd.
@@ -145,11 +147,14 @@ func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
 	var muffled := 0.7 if inside else 1.0
 	# Draußen sind die Räder heller zu hören, drinnen dröhnt der Wagenkasten.
 	var measured := drive_hz_per_mps > 0.0
+	var tatra := tatra_hz_per_mps > 0.0
+	# Eigenes Rollgeräusch und eigener Ton statt der gerechneten Grundtöne.
+	var own := measured or tatra
 	# Gemessenes Rollgeräusch: schon langsam deutlich, mit dem Tempo etwas lauter und heller.
 	_loop("rollen_skoda", going * (0.55 + minf(speed / 12.0, 1.0) * 0.45) * (1.0 if inside else 0.8) if measured else 0.0, 0.88 + speed * 0.014)
-	_loop("rollen_tief", 0.0 if measured else going * (0.10 + minf(speed / 16.0, 1.0) * 0.42) * (1.0 if inside else 0.7), 0.72 + speed * 0.022)
-	_loop("rollen_hoch", 0.0 if measured else going * minf(speed / 15.0, 1.0) ** 1.3 * 0.40 * muffled, 0.70 + speed * 0.026)
-	_loop("wind", 0.0 if measured else minf(speed / 18.0, 1.0) ** 2 * (0.10 if inside else 0.05))
+	_loop("rollen_tief", 0.0 if own else going * (0.10 + minf(speed / 16.0, 1.0) * 0.42) * (1.0 if inside else 0.7), 0.72 + speed * 0.022)
+	_loop("rollen_hoch", 0.0 if own else going * minf(speed / 15.0, 1.0) ** 1.3 * 0.40 * muffled, 0.70 + speed * 0.026)
+	_loop("wind", 0.0 if own else minf(speed / 18.0, 1.0) ** 2 * (0.10 if inside else 0.05))
 	_loop("buegel", (0.14 if inside else 0.30) if state.pantograph_lift > 0.0 and state.pantograph_lift < 1.0 else 0.0)
 	var effort := clampf((absf(state.traction_n) + state.brake_electric_n) / 55000.0, 0.0, 1.0)
 	# Umrichter: beim Anfahren steigt der Ton in Gängen, wie es Schaltmuster tun. Reine Klangwahl.
@@ -159,7 +164,7 @@ func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
 			step *= 0.72
 	var powered := state.line_voltage_v > 0.0
 	var tone := speed * drive_hz_per_mps
-	_loop("motor", 0.0 if measured else going * effort * 0.34 * muffled, (0.55 + speed * 0.34) * step)
+	_loop("motor", 0.0 if own else going * effort * 0.34 * muffled, (0.55 + speed * 0.34) * step)
 	# Gleitender Ton: unter Zug und Strombremse deutlich, beim Rollen leise. Die Lautstärke ist nach Gehör angenommen.
 	_loop("fahrton", going * (0.025 + effort * 0.035) * muffled if measured and powered else 0.0, tone / 400.0)
 	if measured:
@@ -170,7 +175,10 @@ func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
 		# Fester Ton nach Aufnahme, nur wo das Profil ihn nennt. Die Lautstärke ist angenommen.
 		_loop("umrichter", going * (0.03 + effort * 0.05) * muffled if converter_hz > 0.0 and powered else 0.0, converter_hz / 4000.0)
 		_loop("umrichter_oben", 0.0)
-	_loop("getriebe", 0.0 if measured else going * (0.015 + effort * 0.10) * muffled, 0.16 + speed * 0.105)
+	_loop("getriebe", 0.0 if own else going * (0.015 + effort * 0.10) * muffled, 0.16 + speed * 0.105)
+	_loop("rollen_tatra", going * (0.50 + minf(speed / 12.0, 1.0) * 0.45) * (1.0 if inside else 0.8) if tatra else 0.0, 0.88 + speed * 0.014)
+	# Nur unter Zug und Strombremse, beim Rollen ohne Strom still.
+	_loop("getriebe_tatra", going * effort * 0.13 * muffled if tatra and powered else 0.0, speed * tatra_hz_per_mps / 400.0)
 	var radius := speed * speed / maxf(absf(state.lateral_mps2), 0.001)
 	var tight := smoothstep(SQUEAL_RADIUS_M, SQUEAL_RADIUS_M * 0.55, radius) * smoothstep(1.2, 3.5, speed)
 	_loop("quietschen", tight * (0.02 if wet else 0.13) * muffled, 0.94 + speed * 0.012)

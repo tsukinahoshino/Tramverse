@@ -34,6 +34,7 @@ DECK_M, UNDER_DECK_M = 1.2, 0.5         # Dicke des Brückendecks (angenommen), 
 WIRE_HEIGHT_M, WIRE_BAND_M = 5.5, 0.15  # Höhe angenommen, solange die Daten keine nennen. Band mit weichem Rand, der Draht selbst steckt in der Textur
 PLATFORM_EDGE_M, PLATFORM_HEIGHT_M = 1.25, 0.20
 BED = {"asphalt": (92, 92, 94), "concrete": (150, 149, 145), "paving": (126, 120, 114), "grass": (96, 116, 72), "ballast": (112, 106, 100), "unknown": (108, 107, 106)}
+SLAB_M, JOINT_M, JOINT = 1.2, 0.015, (84, 82, 78)
 STEEL, GROOVE, WIRE = (176, 176, 180), (38, 36, 35), (30, 30, 32)
 SLAB, EDGE, KERB = (158, 154, 148), (236, 234, 226), (128, 125, 121)
 OPEN_GROUND = (122, 126, 112)
@@ -483,10 +484,26 @@ def build_track(track, origin, gauge_m, near=True):
             if wire and near:
                 add_wire(model["fahrdraht"], previous, here, wire, corner)
             previous = here
+        if near and s["surface"] == "concrete":
+            _slab_joints(out, at, s["id"], stations[-1], origin, offset, gauge_m)
     return out
 
 
-def build_platforms(track, origin, widths):
+def _slab_joints(out, at, sid, length, origin, offset, gauge_m):
+    """Fugen der Gleisplatten: quer alle SLAB_M, längs neben den Schienen und in der Mitte. Plattenmaß angenommen."""
+    for metre in np.arange(0.0, length, SLAB_M):
+        a, b = at(sid, float(metre)), at(sid, float(min(metre + SLAB_M, length)))
+        key = _tile((a[0] + b[0]) / 2, origin)
+        corner = np.array((key[0] * CHUNK, key[1] * CHUNK)) - offset
+        mesh = out[key]["farbe"]
+        inner = gauge_m / 2 - GROOVE_M
+        add_strip(mesh, a, at(sid, float(min(metre + JOINT_M, length))), -BED_HALF_M, BED_HALF_M, BED_LIFT_M + 0.002, corner, JOINT)
+        for beside in (-gauge_m / 2 - RAIL_HEAD_M - 0.28, 0.0, gauge_m / 2 + RAIL_HEAD_M + 0.28):
+            if abs(beside) < inner or abs(beside) > gauge_m / 2 + RAIL_HEAD_M:
+                add_strip(mesh, a, b, beside - JOINT_M / 2, beside + JOINT_M / 2, BED_LIFT_M + 0.002, corner, JOINT)
+
+
+def build_platforms(track, origin, widths, back="slab"):
     """Bahnsteige als Platten neben dem Gleis. Höhe und Kantenabstand sind angenommen."""
     at, out = _axis(track, origin), defaultdict(Model)
     offset = np.array((origin["easting_m"], origin["northing_m"]))
@@ -505,7 +522,13 @@ def build_platforms(track, origin, widths):
                 mesh, slab = out[key]["farbe"], out[key]["belag"]
                 near, line, far = side * PLATFORM_EDGE_M, side * (PLATFORM_EDGE_M + 0.30), side * (PLATFORM_EDGE_M + width)
                 add_strip(mesh, a, b, near, line, height, corner, EDGE)
-                add_strip(slab, a, b, line, far, height, corner, SLAB)
+                if back == "paving" and width > 1.8:
+                    # Vorn Platten, dahinter Kopfsteinpflaster.
+                    seam = side * (PLATFORM_EDGE_M + 1.5)
+                    add_strip(slab, a, b, line, seam, height, corner, SLAB)
+                    add_strip(slab, a, b, seam, far, height, corner, BED["paving"])
+                else:
+                    add_strip(slab, a, b, line, far, height, corner, SLAB)
                 for reach, sign in ((near, -side), (far, side)):
                     p, q = a[0] + a[1] * reach - corner, b[0] + b[1] * reach - corner
                     mesh.face([(p[0], a[2], -p[1]), (p[0], a[2] + height, -p[1]), (q[0], b[2] + height, -q[1]), (q[0], b[2], -q[1])],
@@ -523,7 +546,7 @@ def chunk_name(key):
     return f"ch-{key[0]}-{key[1]}"
 
 
-def build(package_id, track, found, terrain, origin, area, prov, out, report, format_version, ortho=None, platform_width=None, keep=None, near_track=None):
+def build(package_id, track, found, terrain, origin, area, prov, out, report, format_version, ortho=None, platform_width=None, keep=None, near_track=None, platform_back="slab"):
     """Schreibt die Netze nach <out>/geometry und gibt city.json sowie die benutzten Kacheln zurück."""
     budgets = contracts.read_json(contracts.CONTRACTS / "budgets.android.json")["per_chunk"]
     node_heights = [n["position"][2] for n in track["nodes"]]
@@ -581,7 +604,7 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
         report.note("Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst")
 
     rails, rails_far = (build_track(track, origin, (track["gauge_mm"]["value"] or 1435) / 1000, near) for near in (True, False))
-    decks = build_platforms(track, origin, platform_width or {})
+    decks = build_platforms(track, origin, platform_width or {}, platform_back)
     pieces = formation_pieces(track, origin) if terrain else {}
 
     first = (int(area[0] // CHUNK), int(area[1] // CHUNK))

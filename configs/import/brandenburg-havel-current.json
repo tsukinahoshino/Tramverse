@@ -2,7 +2,7 @@
   "signal_profile": {"program": {"transition_s": 4}},
  "package": {
   "title": "Brandenburg an der Havel – Linien 1 und 6",
-  "version": "0.4.4"
+  "version": "0.4.5"
  },
  "city": {
   "slug": "brandenburg-havel",
@@ -29,6 +29,17 @@
   "height_m": 30.0
  },
  "platform_length_m": 32,
+  "street_track_surface": "concrete",
+  "platform_back": "paving",
+  "paved_areas": [
+    {
+      "name": "Gleisdreieck an der Jacobstraße: dunkles Pflaster zwischen den Schienen (Foto vom 30.12.2026)",
+      "lat": 52.404787,
+      "lon": 12.557398,
+      "radius_m": 45,
+      "surface": "paving"
+    }
+  ],
  "bbox": [
   12.45,
   52.399,

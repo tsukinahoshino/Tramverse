@@ -659,10 +659,20 @@ class TrackBuilder:
             electric = electrified != "no"
             surfaces = {"asphalt": "asphalt", "concrete": "concrete", "paving_stones": "paving", "sett": "paving", "concrete:plates": "concrete", "grass": "grass", "gravel": "ballast"}
             travel = "both" if direction == "both" else "forward"
+            bed = surfaces.get(surface, "unknown")
+            if bed == "unknown" and self.config.get("in_road") and not (bridge or tunnel) and self.config["in_road"](
+                    [geo.sample(start_world, azimuth, alignment, float(s))[:2] for s in np.linspace(0.0, length, max(3, int(length / 5) + 1))]):
+                bed = self.config["street_track_surface"]
+                self.report.count("Segmente in der Fahrbahn, Belag angenommen")
+            for area in self.config.get("paved_areas", []):     # vor Ort gesehener Belag geht vor
+                if any(math.hypot(*_sub(geo.sample(start_world, azimuth, alignment, float(s))[:2], area[:2])) <= area[2]
+                       for s in np.linspace(0.0, length, max(3, int(length / 3) + 1))):
+                    bed = area[3]
+                    self.report.count("Segmente mit vor Ort gesehenem Belag")
             segments.append({
                 "id": sid, "from_node": a, "to_node": b, "start_azimuth_deg": azimuth, "alignment": alignment,
                 "gradient": self.gradient(start_world, azimuth, alignment, length, position[a][2], position[b][2], bool(bridge or tunnel)),
-                "direction": travel, "track_body": "street" if embedded == "yes" or highway else "separate", "surface": surfaces.get(surface, "unknown"), "status": status,
+                "direction": travel, "track_body": "street" if embedded == "yes" or highway else "separate", "surface": bed, "status": status,
                 "speed": sections,
                 "overhead": [{"from_m": 0, "to_m": round(length, 6), "kind": "trolley_wire" if electric else "none",
                               "feeding_section_id": "fd-import" if electric else None,

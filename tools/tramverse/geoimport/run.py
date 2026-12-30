@@ -138,9 +138,15 @@ def run(config_path, data_dir, out_dir):
         for bridge in terrain.bridges[:named]:
             report.stats[f"Brücke {bridge.name}, Höhe an den Widerlagern m"] = " und ".join(f"{h:.1f}" for h in bridge.levels)
 
+    paved = []
+    for spot in config.get("paved_spots", []):
+        x, y = projector.wgs84([spot["lon"]], [spot["lat"]])
+        paved.append((float(x[0]), float(y[0]), spot["radius_m"], spot["surface"]))
     builder = TrackBuilder(extract, projector, config["bbox"], terrain, prov, origin,
                            {"dgm_sources": dgm_sources, "default_speed_kmh": config.get("default_speed_kmh", 30), "speed_zones": config.get("speed_zones", []),
                             "street_speed": roads_mod.shared_speed(streets[0], projector) if streets else None, "opposite_stops": config.get("opposite_stops", []), "gauge_mm": config.get("gauge_mm"),
+                            "in_road": roads_mod.in_road(streets[0], projector) if streets and config.get("street_track_surface") else None,
+                            "street_track_surface": config.get("street_track_surface"), "paved_areas": paved,
                             "platform_m": config.get("platform_length_m"), "platforms": config.get("platforms", {}),
                             "infer_directions": config.get("infer_directions", True), "track_to_edge": config.get("track_to_edge", False), "smooth": config.get("smooth_track")}, report)
     track = builder.build()
@@ -163,7 +169,7 @@ def run(config_path, data_dir, out_dir):
 
     out = _prepare(out_dir)
     head = lambda name: {"format": f"tramverse.{name}", "format_version": FORMAT, "package_id": package_id}
-    city = scene.build(package_id, track, found(), terrain, origin, area, prov, out, report, FORMAT, Ortho(photos) if photos else None, builder.platform_width, keep, corridor.cells(along, NEAR_TRACK_M))
+    city = scene.build(package_id, track, found(), terrain, origin, area, prov, out, report, FORMAT, Ortho(photos) if photos else None, builder.platform_width, keep, corridor.cells(along, NEAR_TRACK_M), config.get("platform_back", "slab"))
 
     stubs = []
     if config.get("roads"):

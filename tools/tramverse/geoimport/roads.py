@@ -149,6 +149,7 @@ def _speed(tags, report):
 
 
 # Bis hierher neben der Straßenachse und höchstens so schräg dazu liegt ein Gleis in derselben Fahrbahn. Beides angenommen.
+IN_ROAD_M, IN_ROAD_SHARE = 3.5, 0.7
 SHARED_M, SHARED_DEG, SHARED_SHARE = 4.0, 20.0, 0.6
 
 
@@ -189,6 +190,41 @@ def shared_speed(extract, projector):
         if len(found) < SHARED_SHARE * len(points):
             return None
         return max(sorted(set(found)), key=found.count)
+
+    return look
+
+
+def in_road(extract, projector):
+    """Liegt ein Gleis in der Fahrbahn? Nimmt Punkte in Projektionskoordinaten: eine Straßenachse läuft höchstens IN_ROAD_M daneben mit. Annahme."""
+    a, b = [], []
+    for _, (nodes, tags) in sorted(extract.ways.items()):
+        if tags.get("highway", "").removesuffix("_link") not in RANK or tags.get("tunnel") == "yes" or tags.get("bridge", "no") != "no":
+            continue
+        line = [extract.nodes[n] for n in nodes if n in extract.nodes]
+        if len(line) < 2:
+            continue
+        x, y = projector.wgs84([p[0] for p in line], [p[1] for p in line])
+        a += list(zip(x[:-1], y[:-1]))
+        b += list(zip(x[1:], y[1:]))
+    a, b = np.array(a, float).reshape(-1, 2), np.array(b, float).reshape(-1, 2)
+    along = b - a
+    size = np.hypot(along[:, 0], along[:, 1])
+    a, along, size = a[size > 0], along[size > 0], size[size > 0]
+    aligned = math.cos(math.radians(SHARED_DEG))
+
+    def look(points):
+        found = 0
+        for i, p in enumerate(points):
+            ahead = np.subtract(points[min(i + 1, len(points) - 1)], points[max(i - 1, 0)])
+            length = math.hypot(*ahead)
+            if not length or not len(a):
+                continue
+            to = np.array(p) - a
+            t = np.clip((to * along).sum(1) / size ** 2, 0.0, 1.0)
+            gap = np.hypot(*(to - along * t[:, None]).T)
+            gap[np.abs(along @ ahead) / (size * length) < aligned] = np.inf
+            found += gap.min() <= IN_ROAD_M
+        return found >= IN_ROAD_SHARE * len(points)
 
     return look
 

@@ -221,11 +221,14 @@ func _stations(segment: int) -> PackedFloat64Array:
 	return metres
 
 
+const SEAL := Color(0.035, 0.033, 0.032, 0.0)
 ## Profil ab der Fahrkante (x = 0), nach außen positiv: Kopf, Rille und Leitlippe. [von, bis, Normale, Farbe]
 const RAIL := [[Vector2(-0.052, 0.012), Vector2(-0.052, 0.036), Vector2(-1, 0), RUST], [Vector2(-0.052, 0.036), Vector2(-0.036, 0.036), Vector2(0, 1), STEEL_WORN],
 	[Vector2(-0.036, 0.036), Vector2(-0.036, 0.024), Vector2(1, 0), RUST], [Vector2(-0.036, 0.024), Vector2(0.0, 0.024), Vector2(0, 1), GROOVE],
 	[Vector2(0.0, 0.024), Vector2(0.0, 0.040), Vector2(-1, 0), STEEL_WORN], [Vector2(0.0, 0.040), Vector2(0.056, 0.040), Vector2(0, 1), STEEL_BRIGHT],
-	[Vector2(0.056, 0.040), Vector2(0.056, 0.012), Vector2(1, 0), RUST]]
+	[Vector2(0.056, 0.040), Vector2(0.056, 0.012), Vector2(1, 0), RUST],
+	# Vergussfuge beidseits der Schiene, knapp über Belag und Plattenfugen
+	[Vector2(-0.090, 0.0155), Vector2(-0.052, 0.0155), Vector2(0, 1), SEAL], [Vector2(0.056, 0.0155), Vector2(0.094, 0.0155), Vector2(0, 1), SEAL]]
 ## Vignolschiene im Schotter: Kopf ohne Rille, darunter der Schienenfuß.
 const RAIL_OPEN := [[Vector2(0.0, 0.020), Vector2(0.0, 0.040), Vector2(-1, 0), STEEL_WORN], [Vector2(0.0, 0.040), Vector2(0.050, 0.040), Vector2(0, 1), STEEL_BRIGHT],
 	[Vector2(0.050, 0.040), Vector2(0.067, 0.036), Vector2(0.2, 1), STEEL_WORN], [Vector2(0.067, 0.036), Vector2(0.067, 0.020), Vector2(1, 0), RUST],

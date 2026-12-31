@@ -470,7 +470,7 @@ def add_wire(mesh, a, b, height, corner):
 
 def visual_grass_spans(track, entries):
     """Prüft bezeugte, nur abschnittsweise grüne Bettungen auf unveränderten Gleisachsen.
-    
+
     Das Segment behält bei gemischtem Belag seinen bisherigen Oberflächenwert.
     Grenzen sind Modellannahmen; kein Einfluss auf Fahrweg, Tempo oder Fahrphysik.
     """

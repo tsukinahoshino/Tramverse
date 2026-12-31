@@ -42,3 +42,32 @@ JSON bleibt ein nachvollziehbares **Quell- und Austauschformat** für Geodaten, 
 ### Messwert als Ausgangspunkt (RC3-Testbuild 0.1.0-rc3, Commit 6cc0e86)
 
 Vollständig gebündelte ARM64-Test-APK: **317,5 MB**. Komprimierte Anteile: Brandenburg 109,0 MB, Erfurt 59,0 MB, Cottbus 42,6 MB, Frankfurt (Oder) 31,7 MB, Potsdam 29,9 MB, Engine/native Bibliotheken 25,3 MB, übrige App 19,8 MB. Daraus folgt ein realistisches Ziel, die Basis-App ohne Stadtpakete im Bereich der App-/Engine-Größe zu halten; exakte Zielgröße messen statt behaupten. Diese Messung ist ein lokaler Testbuild, keine Aussage über finalen Download, installierte Größe oder Geräte-RAM.
+
+## 5. Realismus und Betriebsabläufe bis 1.0 (Ergänzung vom 31.12.2026)
+
+Alle Punkte sind Abnahmekriterien, keine Fertigmeldungen. Die aktuelle Pre-Version muss zunächst stabil bleiben. Echte Betriebswerte stammen aus überprüfbaren Quellen, angenommene Spielwerte sind entsprechend gekennzeichnet.
+
+### Fahrzeuge, Rundgang und Dienstbeginn
+
+- Fahrzeug außen in Ego-Perspektive begehen; Räder, Bremsen, sichtbare Mängel und Pantograf prüfen. Aufrüstung, Stromaufnahme und Bremsverhalten im Führerstand darstellen. Anfahren und Vollbremsprobe als eigener Prüfschritt, nicht mit Gefahrenbremsung verwechseln.
+- Türen am Original orientiert vollständig modellieren und selbstständig öffnen/schließen; Türfreigabe, einzelne Taster, Türschleife und Rollstuhlrampe funktional und visuell prüfen. Einstieg in das Fahrzeug und Rundgang mit realistischen, leicht bedienbaren Interaktionen. Keine bloßen Menüpunkte statt Fahrzeugverhalten.
+- Fahrzeugmodelle und reale Motorgeräusche je Bauart (48T, KTNF6, Combino, Tramlink usw.) unterschiedlich behandeln. Eigene oder autorisiert nutzbare Aufnahmen verwenden, Herkunft und Bearbeitung dokumentieren; reale Geräusche nicht durch ungeprüfte synthetische Ersatzklänge ersetzen.
+
+### Fahrplan, Puffer und Anschlussverkehr
+
+- Startpuffer von drei Minuten im Spiel, klar getrennt von tatsächlicher planmäßiger Abfahrt. Kein künstliches Anwachsen der Verspätung durch Tür-/Passagierablauf vor Planabfahrt. Verspätung über reale Fahr-, Wende- und Haltezeitreserven abbauen können, niemals durch Überschreiten von Tempolimits oder Umgehen der Tür-/Signalregeln.
+- Bedarfshalte datengetrieben ergänzen; Kaltenhausener Weg (VBBr Linie 1 in beiden Richtungen) ist laut [gültigem Aushang](https://www.vbbr.de/fahrplan/Haltestellen-Fahrplan-Dateien/Linien_PDF/1/1_1_KAWE.pdf) belegt. Bei Fahrgastwunsch oder Zustieg anhalten, sonst keine fiktive Pflichtabfertigung; ältere Pakete ohne Kennzeichnung behalten ihre bisherigen Stopps. Funktion und Rückwärtskompatibilität testen.
+- Fontanestraße als Doppelhaltestelle und Umstieg 1/6 modellieren. Die örtlich bestätigte Anschlussbeziehung ist auch in [VBBr 8 vor Ort, Sommer 2015, S. 14](https://www.vbbr.de/images/8vorOrt/2015-8vorOrt-02.pdf#page=14) beschrieben. Die nach Luftbild angenäherten Modellflächen sind 70,5 und 71 m (keine vermessene Nutzlänge). Zwei mögliche Positionen je Richtung, keine feste Doppelbelegung. Zuerst Ankommende fährt nach vorne; zweite Bahn hält nur bei freiem Platz. Anschlusswarten datengetrieben nach tatsächlichem Fahrplan und Ankunft; begrenzte Wartezeit als Spielregel kennzeichnen, keine erfundene reale VBBr-Vorschrift. Ausfall, stark verspäteter Partner, nur Linie 1, nur Linie 6 sowie beide Reihenfolgen prüfen. Abstands-, Signal-, Tür- und Fahrgastregeln bleiben wirksam.
+- Vorhandenen KI-Verkehr behutsam ausbauen, keine zweite Verkehrsengine. Brandenburg zunächst an Fontanestraße prüfen: KI-Straßenbahnen, Autos, Fußgänger, Weichen, Kreuzung, verkehrsabhängige Stopps, Anschluss und Android-FPS. Kein dauerhaft erzwungenes Auftreten zweier Züge.
+
+### Stadtrealismus
+
+- Tatsächliche Gebäudelagen, Straßenräume, Bahnsteige, Haltestellenschilder (Name und Richtung je Steig), digitale Anzeigen, Oberleitung und Signalstandorte anhand geprüfter Quellen. In Brandenburg beispielsweise St.-Annen-Center, Penny und lokale Geschäfte wie Manhattan Burger nach Originalreferenzen detaillieren; reale Werbekästen und Außenschilder als Stadtmöblierung. Keine fiktiven realen Signale oder unbelegten Geschwindigkeiten.
+- Reale Werbemotive und Zeitungsausschnitte nur verwenden, soweit die Nutzungsrechte geklärt sind; andernfalls eigene neutrale, zeitlich passende Motive als Platzhalter. Keine werbliche Partnerschaft suggerieren.
+- Ausmodellierung und Laufzeitkosten gemeinsam abnehmen: mobile FPS, Sichtweite, LOD, kein Verschwinden von Schienen unter Gleisbett oder Bahnsteig.
+
+### Saisonale Sonderfahrten
+
+- **Silvester, fiktives Spielangebot (nur 31.12./01.01.):** Zweirichtungsfahrzeug (Siemens/Duewag), Sonderfahrt Waldcafé Görden → Hohenstücken Nord, dort etwa 10–15 Minuten Wendezeit, weiter Richtung Innenstadt bis Neustädtischer Markt. Abfahrt ab ungefähr 22 Uhr, Fahrplan so austarieren, dass die Bahn um Mitternacht in der Innenstadt ist; genaue Fahrt-/Wendezeiten aus Modellfahrweg prüfen. Rückfahrt nur bis Betriebshof, danach Nachtbusse, spätestens 01:00 Ende der Tram-Sonderfahrt. Anzeige ohne normale Liniennummer, z.B. „Sonderfahrt“ oder „Silvester“. Nur an diesem Anlass freischalten; als fiktiven Zusatzfahrplan kennzeichnen, nicht als echten VBBr-Fahrplan. Sichere Wendemöglichkeit prüfen und keine erfundenen Gleisverbindungen.
+- **Historische Lindner-Bahn:** Sonderfahrt nur am ersten, zweiten und dritten Advent freischalten, nicht am vierten. Dieses von der Projektleitung beschriebene Freischaltmuster vor Umsetzung anhand offizieller Veranstaltungstermine und Fahrzeugbestand prüfen. Keine allgemeine tägliche Freischaltung.
+- Abnahme beider Sonderfahrten: Datum/Tagesübergang, richtige Anzeige, fahrbare Route, regulärer Verkehr unverändert; keine unbeabsichtigte Freischaltung außerhalb des Anlasses.

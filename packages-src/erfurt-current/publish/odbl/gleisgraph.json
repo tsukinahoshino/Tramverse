@@ -33154,7 +33154,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "unknown",
+   "surface": "grass",
    "status": "in_service",
    "speed": [
     {
@@ -80630,7 +80630,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "unknown",
+   "surface": "grass",
    "status": "in_service",
    "speed": [
     {
@@ -126024,7 +126024,7 @@
    ],
    "direction": "forward",
    "track_body": "separate",
-   "surface": "unknown",
+   "surface": "grass",
    "status": "in_service",
    "speed": [
     {

@@ -20,6 +20,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Bahnsteige: 188
 - größte Abweichung von der OSM-Linie m: 1.75
 - kleinster rekonstruierter Radius m: 6.3
+- Segmente mit Rasengleis, Lage angenommen: 3
 - Steilste Gleisneigung Promille: 59.7
 - Segmente mit angeglichener Höhe: 74
 - Gebäude aus sich überschneidenden Dateien, nur einmal übernommen: 41

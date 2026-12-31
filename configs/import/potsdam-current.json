@@ -2,7 +2,7 @@
   "signal_profile": {"request": true, "program": {"announce_m": 300, "min_green_s": 2}},
  "package": {
   "title": "Potsdam – ganzes Straßenbahnnetz",
-  "version": "0.2.5"
+  "version": "0.2.6"
  },
  "city": {
   "slug": "potsdam",
@@ -29,6 +29,9 @@
   "height_m": 30.0
  },
  "platform_length_m": 45,
+ "grass_between": [
+   {"stops": ["Campus Fachhochschule", "Campus Jungfernsee"], "source": "Angabe des Nutzers: Bornstedter Feld. Die ViP-Umwelterklärung 2020 belegt Grüngleise in Potsdam, nennt diese Straßen aber nicht"}
+ ],
  "bbox": [
   13.008,
   52.354,

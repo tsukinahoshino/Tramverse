@@ -1,4 +1,6 @@
 """Ablauf eines Imports: Konfiguration lesen, Daten einlesen, Paketquelle schreiben, Prüfunterlagen ablegen."""
+import heapq
+from collections import defaultdict
 import glob
 import json
 import math
@@ -97,6 +99,35 @@ def _prepare(out):
     return out
 
 
+def _grass(track, lengths, first, last):
+    """Rasen auf dem eigenen Bahnkörper zwischen zwei Haltestellen, je Richtung auf dem kürzesten Weg. Gibt die neuen Segmente zurück."""
+    ids = {s["name"]: s["id"] for s in track["stops"]}
+    segments = {s["id"]: s for s in track["segments"]}
+    near = defaultdict(list)
+    for s in track["segments"]:
+        near[s["from_node"]].append(s)
+        near[s["to_node"]].append(s)
+    at = {name: [p["stop_point"]["segment_id"] for p in track["platforms"] if p["stop_id"] == ids[name]] for name in (first, last)}
+    found = set()
+    for start, goals in [(s, set(at[last])) for s in at[first]] + [(s, set(at[first])) for s in at[last]]:
+        queue, seen = [(0.0, start, [start])], set()
+        while queue:
+            far, sid, path = heapq.heappop(queue)
+            if sid in goals:
+                found.update(path)
+                break
+            if sid in seen:
+                continue
+            seen.add(sid)
+            for node in (segments[sid]["from_node"], segments[sid]["to_node"]):
+                for s in near[node]:
+                    heapq.heappush(queue, (far + lengths[s["id"]], s["id"], path + [s["id"]]))
+    green = [segments[s] for s in found if segments[s]["track_body"] == "separate" and segments[s]["surface"] == "unknown"]
+    for s in green:
+        s["surface"] = "grass"
+    return len(green)
+
+
 def run(config_path, data_dir, out_dir):
     config = load_config(config_path)
     report = Report()
@@ -150,6 +181,8 @@ def run(config_path, data_dir, out_dir):
                             "platform_m": config.get("platform_length_m"), "platforms": config.get("platforms", {}),
                             "infer_directions": config.get("infer_directions", True), "track_to_edge": config.get("track_to_edge", False), "smooth": config.get("smooth_track")}, report)
     track = builder.build()
+    for pair in config.get("grass_between", []):
+        report.count("Segmente mit Rasengleis, Lage angenommen", _grass(track, builder.length, *pair["stops"]))
     if terrain:
         below = []
         for place in config.get("underpasses", []):

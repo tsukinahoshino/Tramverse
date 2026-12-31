@@ -2,7 +2,7 @@
   "signal_profile": {"request": true, "doors": true, "program": {"announce_m": 200}},
  "package": {
   "title": "Erfurt",
-  "version": "0.1.6"
+  "version": "0.1.7"
  },
  "city": {
   "slug": "erfurt",
@@ -35,6 +35,9 @@
    "4": {"height_mm": 240},
    "5": {"height_mm": 240}
  }},
+ "grass_between": [
+   {"stops": ["egapark", "Messe"], "source": "EVAG, Weg zum Erfurt CityTakt 1997-2007: 1.900 m Rasengleis, Ausdehnung angenommen"}
+ ],
  "bbox": [
   10.955,
   50.9445,

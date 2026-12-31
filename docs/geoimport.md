@@ -16,6 +16,10 @@ Mit `street_track_surface` (Brandenburg: `concrete`) bekommt ein Gleis ohne Bela
 
 Jeder Gleisabschnitt folgt für sich dem Geländemodell. Liegen zwei Gleise so nah, dass sich ihre Schotterbetten überlappen (vor allem an Weichen), übernimmt das kürzere ab 2 m Achsabstand die Höhe des längeren, mit Übergang bis 3,5 m. Sonst verdeckt das höhere Bett die Schienen des tieferen. Brücken bleiben unverändert. Wo ein fester Knoten den Höhenunterschied vorgibt, bleibt ein Rest; dort sinkt das Bett des höheren Gleises unter die Schienenköpfe des tieferen (`add_beds`).
 
+## Rasengleis
+
+`grass_between` nennt je zwei Haltestellen und die Quelle. Der Import begrünt auf dem kürzesten Weg dazwischen jedes Gleis auf eigenem Bahnkörper ohne Belagangabe. Der Belag gilt je Gleisabschnitt, deshalb kann der Rasen über die Haltestellen hinausreichen.
+
 ## Tempo und Signale ohne Angabe am Gleis
 
 - **Tempo:** Nennt OSM am Gleis keines, gilt das belegte Tempo der Straße, wenn das Gleis auf mindestens 60 % seiner Länge höchstens 4 m neben deren Achse parallel läuft. Der Wert ist als angenommen geführt. Sonst gelten `speed_zones` oder `default_speed_kmh`. Tempotafeln entstehen daraus nicht.

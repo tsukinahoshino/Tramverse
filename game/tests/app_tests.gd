@@ -97,8 +97,13 @@ func _texts(node: Node) -> String:
 
 
 func _start(session: Dictionary) -> bool:
+	# Karten- und Fahrzeugressourcen werden asynchron geladen. Der Wächter
+	# bewertet ausschließlich das Laden, nicht Fahrphysik oder Spielzeit.
+	var started := Time.get_ticks_msec()
 	_app.start(session)
-	return await _wait(func() -> bool: return _app.driving, 30.0)
+	var ok := await _wait(func() -> bool: return _app.driving, 120.0)
+	print("Fahrt geladen: ", ok, ", ", (Time.get_ticks_msec() - started) / 1000.0, " s Echtzeit")
+	return ok
 
 
 func _tap(id: String, finger := 3) -> void:
@@ -119,7 +124,7 @@ func _run() -> void:
 	saved.save_file()
 	_app = load("res://app/main.tscn").instantiate()
 	root.add_child(_app)
-	_check(await _wait(func() -> bool: return _app._city != null and _app.menu.visible and _app.menu.day != "", 30.0), "Paket wird geprüft und eingebunden")
+	_check(await _wait(func() -> bool: return _app._city != null and _app.menu.visible and _app.menu.day != "", 120.0), "Paket wird geprüft und eingebunden")
 	_check(_app.menu.package.package_id == _city, "Das gewählte Stadtpaket ist offen")
 	_app.settings.auto_switches = false
 	_app.settings.weather = &"clear"

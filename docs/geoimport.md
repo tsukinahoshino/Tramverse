@@ -14,7 +14,7 @@ Mit `street_track_surface` (Brandenburg: `concrete`) bekommt ein Gleis ohne Bela
 
 ## Gleishöhen nebeneinander
 
-Jeder Gleisabschnitt folgt für sich dem Geländemodell. Liegen zwei Gleise so nah, dass sich ihre Schotterbetten überlappen (vor allem an Weichen), übernimmt das kürzere ab 2 m Achsabstand die Höhe des längeren, mit Übergang bis 3,5 m. Sonst verdeckt das höhere Bett die Schienen des tieferen. Brücken bleiben unverändert. Wo ein fester Knoten den Höhenunterschied vorgibt, kann ein Rest bleiben.
+Jeder Gleisabschnitt folgt für sich dem Geländemodell. Liegen zwei Gleise so nah, dass sich ihre Schotterbetten überlappen (vor allem an Weichen), übernimmt das kürzere ab 2 m Achsabstand die Höhe des längeren, mit Übergang bis 3,5 m. Sonst verdeckt das höhere Bett die Schienen des tieferen. Brücken bleiben unverändert. Wo ein fester Knoten den Höhenunterschied vorgibt, bleibt ein Rest; dort sinkt das Bett des höheren Gleises unter die Schienenköpfe des tieferen (`add_beds`).
 
 ## Tempo und Signale ohne Angabe am Gleis
 

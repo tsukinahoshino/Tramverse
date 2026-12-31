@@ -639,3 +639,25 @@ def test_lights_and_bare_boards_as_osm_writes_them():
     assert has_lights({"railway": "tram_level_crossing", "level_crossing": "traffic_signals"})
     assert has_lights({"railway": "tram_level_crossing", "crossing:light": "yes"})
     assert not has_lights({"railway": "tram_crossing", "crossing": "uncontrolled"})
+
+
+def test_bed_stays_below_every_rail_head():
+    import numpy as np
+    from tramverse.geoimport import scene
+
+    out = scene.defaultdict(scene.Model)
+    quad = [(0.0, -1.0, 0.4), (2.0, -1.0, 0.4), (2.0, 1.0, 0.4), (0.0, 1.0, 0.4)]     # höheres Nachbargleis
+    heads = np.array([(1.0, 0.0, 0.0)])
+    scene.add_beds(out, {((0, 0), (1, 2, 3)): [quad]}, heads, np.zeros(2))
+    heights = [v[1] for v in out[0, 0]["belag"].positions]
+    assert max(heights) <= scene.RAIL_LIFT_M - scene.BED_UNDER_RAIL_M + 1e-9
+
+
+def test_platform_stops_before_a_second_track():
+    import numpy as np
+    from tramverse.geoimport import scene
+
+    a, b = (np.array((0.0, 0.0)), np.array((0.0, 1.0)), 0.0), (np.array((2.0, 0.0)), np.array((0.0, 1.0)), 0.0)
+    assert scene.platform_reach(a, b, 1.0, 3.25, np.array([(1.0, 0.5, 0.0)])) == 3.25          # eigene Schiene
+    assert abs(scene.platform_reach(a, b, 1.0, 3.25, np.array([(1.0, 2.5, 0.0)])) - 2.3) < 1e-9
+    assert scene.platform_reach(a, b, 1.0, 3.25, np.array([(1.0, 2.5, 5.0)])) == 3.25          # Gleis auf einer Brücke

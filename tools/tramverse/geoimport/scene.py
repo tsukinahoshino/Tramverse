@@ -28,6 +28,8 @@ CLEARANCE_M = {0: 0.05, 1: 0.12, 2: 0.25}
 # Kein Boden über dem Gleis: geprüft an der Achse und an beiden Schienen, so weit bleiben Raster und Brückenplatte darunter
 RAIL_REACH_M, BELOW_RAIL_M = 0.75, {0: 0.02, 1: 0.05}
 BAND_TOLERANCE_M = 0.012                # so viel darf das Band eines Nachbargleises höher liegen, das Gleisbett deckt es ab
+BED_UNDER_RAIL_M = 0.006                # so weit unter jedem Schienenkopf bleibt das Gleisbett, auch unter fremden
+PLATFORM_CLEAR_M = 0.20                 # Abstand der Bahnsteigplatte zu fremden Schienen
 PLATE_CELL_M = 4.0                      # Feldgröße der Brückenplatten
 # Vor jedem Widerlager läuft die Platte ein Stück weiter und taucht ins Gelände ein. Das grobe Raster ist dort eingedrückt.
 APPROACH_M, APPROACH_SINK_M, APPROACH_DROP_M = 5.0, 0.10, 0.60
@@ -465,6 +467,7 @@ def build_track(track, origin, gauge_m, near=True):
     """Gleis je Kachel: {Kachel: Model}. Aus der Nähe mit feinen Bögen, Rillen und Fahrdraht, sonst nur Bettung und Schienen."""
     at, out = _axis(track, origin), defaultdict(Model)
     offset = np.array((origin["easting_m"], origin["northing_m"]))
+    beds, heads = defaultdict(list), rail_heads(track, origin, gauge_m)      # Bettflächen je Kachel und Farbe
     for s in track["segments"]:
         stations = track_stations(s, 0.004 if near else 0.03)
         wired = next((o for o in s["overhead"] if o["kind"] != "none"), None)
@@ -477,7 +480,8 @@ def build_track(track, origin, gauge_m, near=True):
             key = _tile((previous[0] + here[0]) / 2, origin)
             corner = np.array((key[0] * CHUNK, key[1] * CHUNK)) - offset
             model = out[key]
-            add_strip(model["belag"], previous, here, -half, half, BED_LIFT_M, corner, color)
+            beds[key, color].append([(*(p + left * reach), h + BED_LIFT_M) for (p, left, h), reach in
+                                     ((previous, -half), (here, -half), (here, half), (previous, half))])
             for side in (-1.0, 1.0):
                 inner = side * gauge_m / 2           # Fahrkante
                 add_strip(model["schiene"], previous, here, inner, inner + side * RAIL_HEAD_M, RAIL_LIFT_M, corner, STEEL)
@@ -488,7 +492,44 @@ def build_track(track, origin, gauge_m, near=True):
             previous = here
         if near and s["surface"] == "concrete":
             _slab_joints(out, at, s["id"], stations[-1], origin, offset, gauge_m)
+    add_beds(out, beds, heads, offset)
     return out
+
+
+def rail_heads(track, origin, gauge_m):
+    """Schienenköpfe aller Gleise als (n,3) Ost, Nord, Achshöhe, etwa alle halbe Meter."""
+    at, out = _axis(track, origin), []
+    for s in track["segments"]:
+        length = geo.alignment_length(s["alignment"])
+        for metre in np.linspace(0.0, length, max(2, int(length * 2) + 1)):
+            p, left, h = at(s["id"], float(metre))
+            out += [(*(p + left * side), h) for side in (-(gauge_m + RAIL_HEAD_M) / 2, (gauge_m + RAIL_HEAD_M) / 2)]
+    return np.array(out).reshape(-1, 3)
+
+
+def platform_reach(a, b, side, reach, heads):
+    """So weit darf die Platte von a nach b seitlich reichen, ohne über eine fremde Schiene zu ragen."""
+    along = b[0] - a[0]
+    length = math.hypot(*along) or 1.0
+    q = heads[:, :2] - a[0]
+    on, out = q @ along / length, q @ (a[1] * side)
+    # Ab 0,9 m neben der Achse kann es nur ein zweites Gleis sein. Gleise in anderer Höhe (Brücke) zählen nicht.
+    foreign = (on > -0.3) & (on < length + 0.3) & (out > 0.9) & (out < reach + PLATFORM_CLEAR_M) & (np.abs(heads[:, 2] - a[2]) < 1.0)
+    return min(reach, out[foreign].min() - PLATFORM_CLEAR_M) if foreign.any() else reach
+
+
+def add_beds(out, beds, heads, offset):
+    """Legt das Gleisbett. Wo es über einen Schienenkopf reichte (höheres Nachbargleis an Weichen), sinkt es darunter."""
+    for (key, color), quads in beds.items():
+        corners = np.array(quads).reshape(-1, 3)
+        # Gemeinsame Ecken sinken gemeinsam, sonst reißt das Bett auf.
+        _, first, same = np.unique(corners.round(3), axis=0, return_index=True, return_inverse=True)
+        same = same.reshape(-1, 4)
+        low = lower_below(corners[first], np.concatenate([same[:, [0, 1, 2]], same[:, [0, 2, 3]]]), heads, -(RAIL_LIFT_M - BED_UNDER_RAIL_M))
+        place = np.array((key[0] * CHUNK, key[1] * CHUNK)) - offset
+        for quad in low[same]:
+            points = [(q[0] - place[0], q[2], place[1] - q[1]) for q in quad]
+            out[key]["belag"].face(points, [(0, 1, 2), (0, 2, 3)], (0.0, 1.0, 0.0), color)
 
 
 def _slab_joints(out, at, sid, length, origin, offset, gauge_m):
@@ -505,10 +546,11 @@ def _slab_joints(out, at, sid, length, origin, offset, gauge_m):
                 add_strip(mesh, a, b, beside - JOINT_M / 2, beside + JOINT_M / 2, BED_LIFT_M + 0.002, corner, JOINT)
 
 
-def build_platforms(track, origin, widths, back="slab"):
+def build_platforms(track, origin, widths, back="slab", gauge_m=1.435):
     """Bahnsteige als Platten neben dem Gleis. Höhe und Kantenabstand sind angenommen."""
     at, out = _axis(track, origin), defaultdict(Model)
     offset = np.array((origin["easting_m"], origin["northing_m"]))
+    heads = rail_heads(track, origin, gauge_m)
     for platform in track["platforms"]:
         side = 1.0 if platform["side"] == "left" else -1.0
         if platform["travel"] == "backward":
@@ -522,9 +564,12 @@ def build_platforms(track, origin, widths, back="slab"):
                 key = _tile((a[0] + b[0]) / 2, origin)
                 corner = np.array((key[0] * CHUNK, key[1] * CHUNK)) - offset
                 mesh, slab = out[key]["farbe"], out[key]["belag"]
-                near, line, far = side * PLATFORM_EDGE_M, side * (PLATFORM_EDGE_M + 0.30), side * (PLATFORM_EDGE_M + width)
+                reach = platform_reach(a, b, side, PLATFORM_EDGE_M + width, heads)
+                if reach < PLATFORM_EDGE_M + 0.30:      # kein Platz für eine Platte, hier kreuzt ein Gleis
+                    continue
+                near, line, far = side * PLATFORM_EDGE_M, side * (PLATFORM_EDGE_M + 0.30), side * reach
                 add_strip(mesh, a, b, near, line, height, corner, EDGE)
-                if back == "paving" and width > 1.8:
+                if back == "paving" and reach - PLATFORM_EDGE_M > 1.8:
                     # Vorn Platten, dahinter Kopfsteinpflaster.
                     seam = side * (PLATFORM_EDGE_M + 1.5)
                     add_strip(slab, a, b, line, seam, height, corner, SLAB)
@@ -610,7 +655,7 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
         report.note("Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst")
 
     rails, rails_far = (build_track(track, origin, (track["gauge_mm"]["value"] or 1435) / 1000, near) for near in (True, False))
-    decks = build_platforms(track, origin, platform_width or {}, platform_back)
+    decks = build_platforms(track, origin, platform_width or {}, platform_back, (track["gauge_mm"]["value"] or 1435) / 1000)
     pieces = formation_pieces(track, origin) if terrain else {}
 
     first = (int(area[0] // CHUNK), int(area[1] // CHUNK))

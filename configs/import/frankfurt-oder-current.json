@@ -2,7 +2,7 @@
   "signal_profile": {"doors": true, "program": {"announce_m": 250}},
  "package": {
   "title": "Frankfurt (Oder) – Innenstadt",
-  "version": "0.1.4"
+  "version": "0.1.5"
  },
  "city": {
   "slug": "frankfurt-oder",

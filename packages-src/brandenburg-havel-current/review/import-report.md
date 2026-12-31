@@ -25,6 +25,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Segmente mit Rasengleis, Lage angenommen: 2
 - Steilste Gleisneigung Promille: 59.7
 - Segmente mit angeglichener Höhe: 25
+- Bahnsteigspannen aus Luftbild angenähert: 2
 - Angenommene Bahnsteigspannen ohne Lücken neu eingepasst: 1
 - Fahrleitungsmasten aus OSM (Standort unbestätigt): 56
 - davon mit Querseil: 0
@@ -87,6 +88,8 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - pf-steinstrasse-kino-2: Kante laut OSM 3.1 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-neustaedtischer-markt-3: Kante laut OSM 3.7 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - 25 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 2.4 m. Grenze 60 Promille angenommen
+- pf-fontanestrasse: Modellspanne 70.5 m; reale Haltepositionen nicht nachgewiesen, bisheriger Haltepunkt erhalten
+- pf-fontanestrasse-2: Modellspanne 71.0 m; reale Haltepositionen nicht nachgewiesen, bisheriger Haltepunkt erhalten
 - pf-karl-marx-strasse: Angenommene Modellspanne 27.8 m am selben Gleis, ursprünglicher Haltepunkt sg-o4922612132-o469441544 bei 5.4085 m, Wagenfront um +22.9 m verschoben; genaue Kante unbekannt
 - 4 Masten lagen laut OSM näher als 1.65 m an der Gleisachse und sind bis zu 0.19 m nach außen gerückt
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst

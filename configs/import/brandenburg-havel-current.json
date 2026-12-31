@@ -2,7 +2,7 @@
   "signal_profile": {"program": {"transition_s": 4}},
  "package": {
   "title": "Brandenburg an der Havel – Linien 1 und 6",
-  "version": "0.4.11"
+  "version": "0.4.12"
  },
  "city": {
   "slug": "brandenburg-havel",
@@ -29,6 +29,34 @@
   "height_m": 30.0
  },
  "platform_length_m": 32,
+ "platform_span_overrides": [
+  {
+    "platform_id": "pf-fontanestrasse",
+    "segment_id": "sg-o4922612132-o469441544",
+    "from_m": 383.5,
+    "to_m": 454.0,
+    "width_m": 3.0,
+    "evidence": "assumed",
+    "source": "LGB DOP, Kachel 332250_5810250.jpg; ca. 0,256m/Pixel, Bildgrenzen ±2–4m. VBBr 8 vor Ort Sommer 2015 S.14 Doppelhaltestelle",
+    "candidate_berths_m": [
+      413.5,
+      452.5
+    ]
+  },
+  {
+    "platform_id": "pf-fontanestrasse-2",
+    "segment_id": "sg-o11541681875-o1507720626",
+    "from_m": 233.5,
+    "to_m": 304.5,
+    "width_m": 3.0,
+    "evidence": "assumed",
+    "source": "LGB DOP, Kachel 332250_5810250.jpg; ca. 0,256m/Pixel, Bildgrenzen ±2–4m. VBBr 8 vor Ort Sommer 2015 S.14 Doppelhaltestelle",
+    "candidate_berths_m": [
+      263.5,
+      302.5
+    ]
+  }
+],
   "street_track_surface": "concrete",
   "platform_back": "paving",
   "seen_signals": [

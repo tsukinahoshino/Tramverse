@@ -66,6 +66,8 @@ def city_geometry(city):
 
 @pytest.mark.parametrize(("city", "platform_id"), [
     ("brandenburg-havel", "pf-karl-marx-strasse"),
+    ("brandenburg-havel", "pf-fontanestrasse"),
+    ("brandenburg-havel", "pf-fontanestrasse-2"),
     ("potsdam", "pf-glienicker-bruecke"),
     ("potsdam", "pf-kirschallee"),
     ("cottbus", "pf-cottbus-stadtring"),
@@ -106,3 +108,22 @@ def test_real_model_track_head_not_covered(city, segment_id, metre):
             heads = h + .040
             for filename in ("terrain0.res.tvm", "gleis.res.tvm", "bahnsteige.res.tvm"):
                 assert top(q, filename) <= heads + .0051, (city, segment_id, m, side, filename)
+
+
+@pytest.mark.parametrize(("platform_id", "from_m", "to_m"), [
+    ("pf-fontanestrasse", 383.5, 454.0),
+    ("pf-fontanestrasse-2", 233.5, 304.5),
+])
+def test_fontanestrasse_double_stop_model(platform_id, from_m, to_m):
+    """Luftbildbasierte Modellgrenzen, keine Aussage über zugelassene Nutzlänge."""
+    track, at, top = city_geometry("brandenburg-havel")
+    p = next(p for p in track["platforms"] if p["id"] == platform_id)
+    assert len(p["spans"]) == 1
+    span = p["spans"][0]
+    assert span["from_m"] == pytest.approx(from_m)
+    assert span["to_m"] == pytest.approx(to_m)
+    side = (1 if p["side"] == "left" else -1) * (-1 if p["travel"] == "backward" else 1)
+    height = (p["height_mm"]["value"] or 200) / 1000
+    for a, b in zip(scene.platform_sections(at, span), scene.platform_sections(at, span)[1:]):
+        middle = (a[0] + b[0]) / 2 + (a[1] + b[1]) / 2 * side * 3.15
+        assert top(middle, "bahnsteige.res.tvm") == pytest.approx((a[2] + b[2]) / 2 + height, abs=.04)

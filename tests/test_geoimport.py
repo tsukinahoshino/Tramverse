@@ -727,3 +727,25 @@ def test_dense_terrain_rail_heads_use_actual_gauge():
     points = np.array([[10.05, 0.48, 0.10], [10.35, 0.48, 0.10], [10.2, 0.60, 0.10]])
     low = scene.lower_below(points, [[0, 1, 2]], heads, scene.BELOW_RAIL_M[0])
     assert np.max(low[:, 2]) <= -scene.BELOW_RAIL_M[0] + 1e-8
+
+
+def test_platform_span_override_keeps_stop_and_unknown_dimensions():
+    track = _crossing_platform_track()
+    p = track["platforms"][0]
+    # The crossing cuts the original section; a collision-free span must be used.
+    p["stop_point"]["at_m"] = 60.0
+    p["spans"] = [{"segment_id": "main", "from_m": 40.0, "to_m": 60.0}]
+    origin = {"easting_m": 0.0, "northing_m": 0.0}
+    entry = {"platform_id": "pf-test", "segment_id": "main", "from_m": 31.0, "to_m": 77.0,
+             "width_m": 3.0, "evidence": "assumed", "source": "Testluftbild", "candidate_berths_m": [45.0, 75.0]}
+    widths = {}
+    scene.apply_platform_span_overrides(track, origin, widths, [entry], Report())
+    assert widths == {"pf-test": 3.0}
+    assert p["stop_point"]["at_m"] == 60.0
+    assert p["usable_length_m"]["value"] is None
+    assert p["spans"] == [{"segment_id": "main", "from_m": 31.0, "to_m": 77.0}]
+    scene.fit_assumed_platforms(track, origin, widths, Report())
+    assert p["spans"][0]["to_m"] == 77.0
+    assert p["height_mm"]["value"] is None
+    with pytest.raises(GeoImportError):
+        scene.apply_platform_span_overrides(track, origin, {}, [{**entry, "from_m": 5.0}], Report())

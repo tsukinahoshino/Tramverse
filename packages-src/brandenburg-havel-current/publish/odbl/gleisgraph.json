@@ -61903,8 +61903,8 @@
    "spans": [
     {
      "segment_id": "sg-o4922612132-o469441544",
-     "from_m": 390.6298,
-     "to_m": 422.6298
+     "from_m": 383.5,
+     "to_m": 454.0
     }
    ],
    "side": "right",
@@ -61921,7 +61921,7 @@
     "segment_id": "sg-o4922612132-o469441544",
     "at_m": 422.6298
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-modell-pf-fontanestrasse"
   },
   {
    "id": "pf-august-bebel-strasse",
@@ -62620,8 +62620,8 @@
    "spans": [
     {
      "segment_id": "sg-o11541681875-o1507720626",
-     "from_m": 233.2324,
-     "to_m": 265.2324
+     "from_m": 233.5,
+     "to_m": 304.5
     }
    ],
    "side": "right",
@@ -62638,7 +62638,7 @@
     "segment_id": "sg-o11541681875-o1507720626",
     "at_m": 265.2324
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-bahnsteig-modell-pf-fontanestrasse-2"
   },
   {
    "id": "pf-karl-marx-strasse-2",

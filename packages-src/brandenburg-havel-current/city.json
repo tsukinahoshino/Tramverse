@@ -6687,7 +6687,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-1329-23241/bahnsteige.res",
-     "triangles": 268,
+     "triangles": 588,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -6698,7 +6698,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-1329-23241/bahnsteige.res",
-     "triangles": 268,
+     "triangles": 588,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [

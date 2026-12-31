@@ -8,7 +8,7 @@ import numpy as np
 
 from .. import contracts, geometry as geo
 from .buildings import ROOF_TYPES
-from .common import slug, unique
+from .common import GeoImportError, slug, unique
 from .mesh import Mesh, Model
 from .ortho import MARGIN_M, PIXELS, PIXELS_AWAY, PIXELS_FAR, texture_bytes
 
@@ -540,6 +540,47 @@ def platform_min_reach(at, spans, side, reach, heads):
     return min((platform_reach(a, b, side, reach, heads)
                 for part in spans for row in [platform_sections(at, part)]
                 for a, b in zip(row, row[1:])), default=0.0)
+
+
+def apply_platform_span_overrides(track, origin, widths, entries, report, prov=None, source_ids=None):
+    """Luftbildbasierte Modellspannen, ohne einen neuen amtlichen Haltepunkt zu behaupten."""
+    if not entries:
+        return
+    platforms = {p["id"]: p for p in track["platforms"]}
+    segments = {s["id"]: s for s in track["segments"]}
+    at = _axis(track, origin)
+    gauge = (track["gauge_mm"]["value"] or 1435) / 1000
+    heads = rail_heads(track, origin, gauge)
+    seen = set()
+    for entry in entries:
+        pid, sid = entry["platform_id"], entry["segment_id"]
+        p, seg = platforms.get(pid), segments.get(sid)
+        a, b, width = float(entry["from_m"]), float(entry["to_m"]), float(entry["width_m"])
+        if pid in seen or p is None or seg is None or p["travel"] != "forward" or p["stop_point"]["segment_id"] != sid:
+            raise GeoImportError(f"Bahnsteigkorrektur {pid}: Haltepunkt oder Richtung nicht eindeutig")
+        if not all(math.isfinite(x) for x in (a, b, width)) or not (0 <= a < b <= geo.alignment_length(seg["alignment"])) or not 1.5 <= width <= 6.0:
+            raise GeoImportError(f"Bahnsteigkorrektur {pid}: ungültige Spanne/Breite")
+        if p["usable_length_m"]["value"] is not None or pid in widths or not a <= p["stop_point"]["at_m"] <= b:
+            raise GeoImportError(f"Bahnsteigkorrektur {pid}: belegte Kante überschrieben oder Haltepunkt außerhalb")
+        if entry.get("evidence") != "assumed" or not entry.get("source"):
+            raise GeoImportError(f"Bahnsteigkorrektur {pid}: Quelle fehlt")
+        # Kandidaten sind ausdrücklich keine Runtime-Haltebefehle. Die bisherige Wagenfront bleibt bis zur
+        # Implementierung der geordneten Doppelhalte-Logik erhalten.
+        if any(not a < float(x) < b for x in entry.get("candidate_berths_m", [])):
+            raise GeoImportError(f"Bahnsteigkorrektur {pid}: Halteplatzkandidat außerhalb")
+        span = {"segment_id": sid, "from_m": a, "to_m": b}
+        side = 1.0 if p["side"] == "left" else -1.0
+        reach = platform_min_reach(at, [span], side, PLATFORM_EDGE_M + width, heads)
+        if reach < PLATFORM_EDGE_M + width - 0.001:
+            raise GeoImportError(f"Bahnsteigkorrektur {pid}: zu wenig Abstand zu einem Nachbargleis")
+        p["spans"] = [span]
+        widths[pid] = width
+        if prov:
+            p["meta"] = prov.meta(f"bahnsteig-modell-{pid}", source_ids or [], "assumed", 4,
+                                  f"{entry['source']}. Aus Luftbild angenäherte Modellspanne {b-a:.1f} m, Breite {width:.1f} m; nutzbare Länge, Höhe und Betriebs-Halteplätze nicht vermessen.")
+        report.count("Bahnsteigspannen aus Luftbild angenähert")
+        report.note(f"{pid}: Modellspanne {b-a:.1f} m; reale Haltepositionen nicht nachgewiesen, bisheriger Haltepunkt erhalten")
+        seen.add(pid)
 
 
 def fit_assumed_platforms(track, origin, widths, report, prov=None):

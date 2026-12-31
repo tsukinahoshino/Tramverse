@@ -2,7 +2,7 @@
  "format": "tramverse.package-source",
  "format_version": "1.10.0",
  "package_id": "erfurt-current",
- "version": "0.1.5",
+ "version": "0.1.6",
  "channel": "dev",
  "title": "Erfurt",
  "city": {

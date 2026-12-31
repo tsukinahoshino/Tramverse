@@ -11195,6 +11195,17 @@
    "note": "Tempo nach einer Geschwindigkeitstafel aus OSM. Reichweite bis zur nächsten Tafel, höchstens 100 m, angenommen."
   },
   {
+   "id": "mt-uebergang-gesehen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Ampelkreuzung nach einem Bild, in OSM kein Übergang. Ausdehnung angenommen."
+  },
+  {
    "id": "mt-umlaeufe",
    "source_ids": [
     "src-linie1-anger-rieth",

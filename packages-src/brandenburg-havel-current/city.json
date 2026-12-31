@@ -7549,7 +7549,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-1330-23239/bahnsteige.res",
-     "triangles": 52,
+     "triangles": 18,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7560,7 +7560,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-1330-23239/bahnsteige.res",
-     "triangles": 52,
+     "triangles": 18,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7681,7 +7681,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-1330-23240/bahnsteige.res",
-     "triangles": 210,
+     "triangles": 190,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7692,7 +7692,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-1330-23240/bahnsteige.res",
-     "triangles": 210,
+     "triangles": 190,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [

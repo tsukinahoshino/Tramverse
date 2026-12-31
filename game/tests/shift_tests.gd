@@ -403,9 +403,11 @@ func _step(hall: TvHallPanel, seconds: float) -> void:
 ## Fährt den Spielerwagen mit den Regeln der KI bis zum Ende der Fahrt, als hielte jemand den Totmann. Höchstens zehn Minuten Verspätung.
 func _drive() -> bool:
 	var simulation: Object = _app.systems.simulation
-	var end := Time.get_ticks_msec() + 180000
+	var wall_start := Time.get_ticks_msec()
 	var trip: TvTrip = _app.systems.timetable.trip(simulation._runs[simulation._player_course].trip_id)
-	var limit_s := trip.end_s - trip.start_s + 660.0
+	# Zehn Minuten echte Verspätung am Ziel; Antrittspuffer und späte Starts
+	# verändern nur die verbleibende Simulationszeit, nicht die Zielzeit.
+	var limit_s := maxf(0.0, trip.end_s + 600.0 - _app._current.service_second)
 	for i in roundi(limit_s * 60.0):
 		var run: Object = simulation._runs[simulation._player_course]
 		var now := _state()
@@ -414,13 +416,13 @@ func _drive() -> bool:
 		_app._cab.command_changed.emit(command)
 		_app._physics_process(1.0 / 60.0)
 		if not _app._arrived.is_empty():
+			print("Ankunft ", trip.trip_id, ": ", i / 60.0, " s simuliert, ", (Time.get_ticks_msec() - wall_start) / 1000.0, " s Echtzeit")
 			return true
 		if i % 3600 == 0 and OS.has_environment("LAUT"):
 			print(i / 60, " s ", run.phase, " v=", now.speed_mps, " Ziel ", run.target, " ", run.target_at - now.travelled_m, " Türen ", now.doors, now.doors_released, " Bord ", run.on_board, "/", run.alighting, " einst ", run.boarding, " halt ", run.hold_distance(now), " Lücke ", run.gap_at - now.travelled_m, " Zeit ", _app._current.service_second, " ab ", run.job.departure_s if run.job else -1, " tot ", now.deadman_braking, now.emergency_brake)
 		if i % 600 == 0:
-			if Time.get_ticks_msec() > end:
-				return false
 			await process_frame
+	printerr("Simuliertes Zeitlimit für ", trip.trip_id, " überschritten: ", limit_s, " s (", (Time.get_ticks_msec() - wall_start) / 1000.0, " s Echtzeit)")
 	return false
 
 

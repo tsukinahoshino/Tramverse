@@ -29,7 +29,24 @@ def test_whole_shift(city):
     if not (GAME / "packages" / city).is_dir():
         pytest.skip(f"Paket {city} ist nicht gebaut")
     subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--import"], capture_output=True, text=True, timeout=300)
-    run = subprocess.run([os.environ["GODOT"], "--headless", "--path", str(GAME), "--script", "res://tests/shift_tests.gd", "--", city], capture_output=True, text=True, timeout=500)
+    # Zwei reale Fahrten dauern in der Simulation je bis zu 30–40 Minuten.
+    # Der Szenentest begrenzt die *simulierte* Verspätung separat auf zehn
+    # Minuten. Das äußere Limit ist nur ein Wächter für festhängende Prozesse.
+    env = {**os.environ, "LAUT": "1"}
+    try:
+        run = subprocess.run(
+            [os.environ["GODOT"], "--headless", "--path", str(GAME), "--script",
+             "res://tests/shift_tests.gd", "--", city],
+            capture_output=True, text=True, timeout=3600, env=env,
+        )
+    except subprocess.TimeoutExpired as exc:
+        stdout = exc.stdout or b""
+        stderr = exc.stderr or b""
+        if isinstance(stdout, bytes):
+            stdout = stdout.decode(errors="replace")
+        if isinstance(stderr, bytes):
+            stderr = stderr.decode(errors="replace")
+        pytest.fail(f"Schichttest-Prozess nach 3600 Echtzeitsekunden beendet: {city}\n{(stdout + stderr)[-4000:]}")
     output = run.stdout + run.stderr
     assert run.returncode == 0, output[-3000:]
     assert "SCRIPT ERROR" not in output, output[-3000:]

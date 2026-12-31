@@ -29,6 +29,15 @@ def validate(args):
     return 1 if errors else 0
 
 
+def keygen(args):
+    try:
+        print(package.keygen(args.folder))
+    except package.BuildError as error:
+        print(error)
+        return 1
+    return 0
+
+
 def build(args):
     try:
         folder = package.build(args.source, args.out, args.godot, args.key, args.channel, args.platform or ("android", "windows"))
@@ -37,10 +46,10 @@ def build(args):
         return 1
     if args.bundle:      # der App beilegen: ohne Versionsordner, zusammen mit dem passenden Prüfschlüssel
         target = contracts.ROOT / "game" / "packages" / folder.parent.name
-        shutil.rmtree(target, ignore_errors=True)
-        shutil.copytree(folder, target)
+        with package.replacing(target) as work:
+            shutil.copytree(folder, work, dirs_exist_ok=True)
         (contracts.ROOT / "game" / "core" / "paket-schluessel.pub").write_bytes(package.public_pem(args.key))
-        known = sorted(p.parent.name for p in target.parent.glob("*/manifest.json"))
+        known = sorted(p.parent.name for p in target.parent.glob("*/manifest.json") if not p.parent.name.startswith("."))
         (target.parent / "pakete.txt").write_text("\n".join(known) + "\n", encoding="utf-8")
         folder = target
     print(folder)
@@ -71,7 +80,7 @@ def main():
     p.set_defaults(run=validate)
     p = commands.add_parser("keygen", help="Schlüsselpaar für Paketsignaturen erzeugen")
     p.add_argument("folder")
-    p.set_defaults(run=lambda a: print(package.keygen(a.folder)))
+    p.set_defaults(run=keygen)
     p = commands.add_parser("build", help="Paket bauen und signieren")
     p.add_argument("source")
     p.add_argument("--out", default="dist")

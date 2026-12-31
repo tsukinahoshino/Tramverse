@@ -75,11 +75,15 @@ static func older(version: String, than: String) -> bool:
 	return false
 
 
+## Leer, wenn sich die Datei nicht bis zum Ende lesen lässt.
 static func hash_file(file: FileAccess) -> PackedByteArray:
 	var context := HashingContext.new()
 	context.start(HashingContext.HASH_SHA256)
 	while file.get_position() < file.get_length():
-		context.update(file.get_buffer(HASH_BLOCK))
+		var block := file.get_buffer(HASH_BLOCK)
+		if block.is_empty():
+			return PackedByteArray()
+		context.update(block)
 	return context.finish()
 
 

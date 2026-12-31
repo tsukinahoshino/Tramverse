@@ -63,8 +63,8 @@ static func default_quality() -> int:
 
 
 func load_file() -> void:
-	var file := ConfigFile.new()
-	if file.load(PATH) != OK:
+	var file := TvSafeFile.read_config(PATH)
+	if file == null:
 		return
 	weather = StringName(file.get_value("fahrt", "wetter", weather))
 	if not WEATHERS.has(weather):
@@ -129,7 +129,9 @@ func save_file() -> void:
 	file.set_value("pakete", "verzeichnis", catalog_url)
 	file.set_value("update", "automatisch", auto_update)
 	file.set_value("update", "zuletzt", update_checked)
-	file.save(PATH)
+	var problem := TvSafeFile.write(PATH, file.encode_to_text())
+	if problem != OK:
+		push_error("Einstellungen nicht gespeichert (%s), die vorigen bleiben" % error_string(problem))
 
 
 ## Regeln für den Wagen des Spielers im gewählten Modus.

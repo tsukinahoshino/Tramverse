@@ -283,23 +283,22 @@ func show_result() -> void:
 # --- Spielstand ----------------------------------------------------------------------------------------------------------
 
 func write() -> void:
-	var file := FileAccess.open(SAVE_FILE, FileAccess.WRITE)
-	if file and shift:
-		var state := shift.save()
-		state.package = _menu.package.get("package_id", "")
-		file.store_string(JSON.stringify(state))
+	if not shift:
+		return
+	var state := shift.save()
+	state.package = _menu.package.get("package_id", "")
+	var problem := TvSafeFile.write(SAVE_FILE, JSON.stringify(state))
+	if problem != OK:
+		push_error("Spielstand nicht gespeichert (%s), der vorige bleibt" % error_string(problem))
 
 
 func read() -> TvShift:
-	if not FileAccess.file_exists(SAVE_FILE):
-		return null
-	var state: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_FILE))
-	if not state is Dictionary or state.get("package", "") != _menu.package.get("package_id", "") or not state.has("vehicle"):
+	var state := TvSafeFile.read_json(SAVE_FILE)
+	if state.is_empty() or state.get("package", "") != _menu.package.get("package_id", "") or not state.has("vehicle"):
 		return null
 	var out := TvShift.restore(state, _menu.timetable, pool)
 	return out if out and not out.done() else null
 
 
 func remove() -> void:
-	if FileAccess.file_exists(SAVE_FILE):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_FILE))
+	TvSafeFile.remove(SAVE_FILE)

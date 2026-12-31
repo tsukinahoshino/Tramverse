@@ -136,6 +136,48 @@ def _fake_city(dist, name, version, text="inhalt", app_min="0.1.0"):
 CITIES = ["brandenburg-havel-current", "cottbus-current", "erfurt-current", "frankfurt-oder-current", "potsdam-current"]
 
 
+def test_keygen_never_overwrites_a_key(tmp_path):
+    folder = package.keygen(tmp_path / "schluessel")
+    before = {p.name: p.read_bytes() for p in folder.iterdir()}
+    with pytest.raises(package.BuildError):
+        package.keygen(folder)
+    assert {p.name: p.read_bytes() for p in folder.iterdir()} == before
+    # Schon einer der beiden reicht, auch über die Befehlszeile.
+    for keep in ("private.pem", "public.pem"):
+        half = tmp_path / keep.split(".")[0]
+        half.mkdir()
+        (half / keep).write_bytes(before[keep])
+        run = subprocess.run([sys.executable, str(ROOT / "tools" / "tv.py"), "keygen", str(half)], capture_output=True, text=True)
+        assert run.returncode == 1 and "gibt es schon" in run.stdout, run.stdout + run.stderr
+        assert [p.name for p in half.iterdir()] == [keep] and (half / keep).read_bytes() == before[keep]
+    assert os.name == "nt" or (folder / "private.pem").stat().st_mode & 0o077 == 0
+
+
+def test_failed_build_keeps_the_previous_output(tmp_path):
+    target = tmp_path / "stadt" / "1.0.0"
+    target.mkdir(parents=True)
+    (target / "manifest.json").write_text("alt", encoding="utf-8")
+    with pytest.raises(RuntimeError):
+        with package.replacing(target) as work:
+            (work / "manifest.json").write_text("halb", encoding="utf-8")
+            raise RuntimeError("Bau abgebrochen")
+    assert (target / "manifest.json").read_text(encoding="utf-8") == "alt"
+    assert [p.name for p in target.parent.iterdir()] == ["1.0.0"]
+    with package.replacing(target) as work:
+        (work / "manifest.json").write_text("neu", encoding="utf-8")
+    assert (target / "manifest.json").read_text(encoding="utf-8") == "neu"
+    assert [p.name for p in target.parent.iterdir()] == ["1.0.0"]
+    # Abbruch mitten im Tausch: die vorige Ausgabe kommt zurück.
+    target.rename(target.with_name(".1.0.0.alt"))
+    package.recover(target)
+    assert (target / "manifest.json").read_text(encoding="utf-8") == "neu"
+
+
+def test_release_candidates_are_older_than_the_final_version():
+    order = ["0.1.0-dev", "0.1.0-beta1", "0.1.0-rc4", "0.1.0-rc5", "0.1.0-rc5.1", "0.1.0-rc10", "0.1.0", "0.1.1-rc1", "0.2.0"]
+    assert sorted(reversed(order), key=catalog._order) == order
+
+
 def test_city_directory(tmp_path):
     keys = package.keygen(tmp_path / "schluessel")
     base = "https://beispiel.invalid/stadtdaten/"

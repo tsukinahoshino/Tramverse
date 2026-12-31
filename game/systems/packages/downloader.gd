@@ -254,6 +254,8 @@ func _request(url: String, headers: PackedStringArray, head: Callable, body: Cal
 	if problem != "":
 		return problem
 	var last := Time.get_ticks_msec()
+	var expected := client.get_response_body_length()
+	var received := 0
 	while client.get_status() == HTTPClient.STATUS_BODY:
 		if cancelled:
 			return "Angehalten"
@@ -265,10 +267,16 @@ func _request(url: String, headers: PackedStringArray, head: Callable, body: Cal
 			OS.delay_msec(5)
 			continue
 		last = Time.get_ticks_msec()
+		received += chunk.size()
 		problem = body.call(chunk)
 		if problem != "":
 			return problem
-	return "Angehalten" if cancelled else ""
+	if cancelled:
+		return "Angehalten"
+	# Ohne angekündigte Länge endet eine Antwort regulär mit dem Schließen, dann ist der Status nicht CONNECTION_ERROR.
+	if client.get_status() == HTTPClient.STATUS_CONNECTION_ERROR or expected >= 0 and received < expected:
+		return "Die Verbindung brach ab"
+	return ""
 
 
 func _wait(client: HTTPClient, states: Array) -> String:

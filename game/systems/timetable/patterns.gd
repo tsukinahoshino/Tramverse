@@ -287,20 +287,43 @@ func save_state() -> Dictionary:
 
 
 func load_state(state: Dictionary) -> Error:
-	_routes = {}
-	for course: String in state.get("routes", {}):
-		var id: String = state.routes[course]
-		if not _patterns.has(id) or not _courses.has(course):
+	var saved_routes: Variant = state.get("routes", {})
+	var saved_progress: Variant = state.get("progress")
+	var saved_delay: Variant = state.get("delay")
+	if not saved_routes is Dictionary or not saved_progress is Dictionary or not saved_delay is Dictionary:
+		return ERR_INVALID_DATA
+	var routes := {}
+	var lists := {}
+	for course: Variant in saved_routes:
+		var id: Variant = saved_routes[course]
+		if not id is String or not _patterns.has(id) or not _courses.has(course) or not _trips.has(FREE + id):
 			return ERR_INVALID_DATA
-		_routes[course] = id
-		_courses[course] = [[_trips[FREE + id], id]]
-		_titles[course] = _patterns[id].destination
-	_progress = {}
-	for course: String in state.progress:
-		if not _courses.has(course):
+		routes[course] = id
+		lists[course] = [[_trips[FREE + id], id]]
+	var progress := {}
+	for course: Variant in saved_progress:
+		var at: Variant = saved_progress[course]
+		if not _courses.has(course) or not at is Array or at.size() != 2 or not _is_index(at[0]) or not _is_index(at[1]):
 			return ERR_INVALID_DATA
-		_progress[course] = [int(state.progress[course][0]), int(state.progress[course][1])]
-	_delay = {}
-	for course: String in state.delay:
-		_delay[course] = int(state.delay[course])
+		var list: Array = lists.get(course, _courses[course])
+		# Hinter dem letzten Halt steht der Zeiger eine Stelle weiter.
+		if int(at[0]) >= list.size() or int(at[1]) > list[int(at[0])][0].platform_ids.size():
+			return ERR_INVALID_DATA
+		progress[course] = [int(at[0]), int(at[1])]
+	var delay := {}
+	for course: Variant in saved_delay:
+		var late: Variant = saved_delay[course]
+		if not (late is int or late is float):
+			return ERR_INVALID_DATA
+		delay[course] = int(late)
+	_routes = routes
+	for course: String in routes:
+		_courses[course] = lists[course]
+		_titles[course] = _patterns[routes[course]].destination
+	_progress = progress
+	_delay = delay
 	return OK
+
+
+static func _is_index(value: Variant) -> bool:
+	return (value is int or value is float) and value >= 0 and value == floorf(value)

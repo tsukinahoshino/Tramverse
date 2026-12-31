@@ -140,7 +140,11 @@ func _find(job: Downloader) -> Dictionary:
 	var answer := job.fetch(list_url)
 	if answer.error != "":
 		return {"error": answer.error}
-	for release in ReleaseSource.releases((answer.data as PackedByteArray).get_string_from_utf8()):
+	var list := (answer.data as PackedByteArray).get_string_from_utf8()
+	var json := JSON.new()
+	if json.parse(list) != OK or not json.data is Array:
+		return {"error": "Die Antwort von GitHub ist unvollständig oder keine Liste der Veröffentlichungen"}
+	for release in ReleaseSource.releases(list):
 		if not ReleaseSource.newer(release.version, version):
 			return {}
 		if release.signature == "":

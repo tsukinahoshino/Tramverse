@@ -27,7 +27,17 @@ struct Query {
 	Query &operator=(const Query &) = delete;
 	~Query() { sqlite3_finalize(stmt); }
 
-	bool step() { return stmt && sqlite3_step(stmt) == SQLITE_ROW; }
+	// Wird wahr, wenn eine Abfrage anders als mit SQLITE_DONE endet. Bleibt über restart() hinweg stehen.
+	bool failed = false;
+
+	bool step() {
+		if (!stmt) {
+			return false;
+		}
+		const int state = sqlite3_step(stmt);
+		failed = failed || (state != SQLITE_ROW && state != SQLITE_DONE);
+		return state == SQLITE_ROW;
+	}
 	void restart(const char *key) {
 		sqlite3_reset(stmt);
 		sqlite3_bind_text(stmt, 1, key, -1, SQLITE_TRANSIENT);

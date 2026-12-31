@@ -75,7 +75,7 @@ func installed() -> Array[Dictionary]:
 	for id in ids:
 		var shipped := _shipped(id)
 		var local := _manifest(installed_root.path_join(id))
-		var newer := not local.is_empty() and (shipped.is_empty() or TvPackageVerifier.older(shipped.version, local.version))
+		var newer := not local.is_empty() and (shipped.is_empty() or ReleaseSource.newer(local.version, shipped.version))
 		var manifest := local if newer else shipped
 		var folder := (installed_root if newer else bundled_root).path_join(id)
 		if manifest.is_empty():
@@ -162,11 +162,13 @@ func _current(package_id: StringName) -> bool:
 	var local := _manifest(to)
 	if local.is_empty() or shipped.is_empty():
 		return not local.is_empty()
-	return TvPackageVerifier.older(shipped.version, local.version) or (local.version == shipped.version
+	return ReleaseSource.newer(local.version, shipped.version) or (local.version == shipped.version
 		and FileAccess.get_file_as_bytes(to.path_join("manifest.sig")) == FileAccess.get_file_as_bytes(from.path_join("manifest.sig")))
 
 
 func _key() -> CryptoKey:
+	if not FileAccess.file_exists(public_key_path):
+		return null
 	var key := CryptoKey.new()
 	return key if key.load_from_string(FileAccess.get_file_as_string(public_key_path), true) == OK else null
 
@@ -324,7 +326,7 @@ static func _entries(packages: Array, present: Array[Dictionary], system: String
 		var id := String(item.package_id)
 		var had: Dictionary = best.get(id, {})
 		var fits: bool = found.problem == ""
-		if had.is_empty() or (fits and had.problem != "") or (fits == (had.problem == "") and not TvPackageVerifier.older(found.version, had.version)):
+		if had.is_empty() or (fits and had.problem != "") or (fits == (had.problem == "") and not ReleaseSource.newer(had.version, found.version)):
 			best[id] = found
 	var out: Array[Dictionary] = []
 	for id: String in best:
@@ -333,7 +335,7 @@ static func _entries(packages: Array, present: Array[Dictionary], system: String
 		var had: Array = present.filter(func(entry: Dictionary) -> bool: return entry.package_id == id)
 		var installed: String = had[0].version if had else ""
 		# Eine vorhandene neuere Fassung, etwa aus einer Datei, ist kein Anlass für ein Update.
-		var current: bool = not had.is_empty() and (had[0].content == file.get("content", "") or TvPackageVerifier.older(best[id].version, installed))
+		var current: bool = not had.is_empty() and (had[0].content == file.get("content", "") or ReleaseSource.newer(installed, best[id].version))
 		out.append({"package_id": id, "version": best[id].version, "title": String(item.get("title", id)),
 			"city": String(item.get("city", "")), "epoch": String(item.get("epoch", "")), "bytes": int(file.get("bytes", 0)), "base_bytes": int(file.get("base_bytes", 0)),
 			"url": Downloader.resolve(base, String(file.get("url", ""))), "content": String(file.get("content", "")),
@@ -421,7 +423,7 @@ func _fetch_files(job: Downloader, package_id: String, source: String, remote: b
 	var mismatch := TvPackageVerifier.compatible(manifest.compatibility)
 	if mismatch != "":
 		return mismatch
-	if present != "" and TvPackageVerifier.older(manifest.version, present):
+	if present != "" and ReleaseSource.newer(present, manifest.version):
 		return "Version %s ist älter als die vorhandene %s" % [manifest.version, present]
 	var folder := downloads_root.path_join(package_id)
 	var wanted: Array[Dictionary] = []
@@ -434,6 +436,11 @@ func _fetch_files(job: Downloader, package_id: String, source: String, remote: b
 		offset += int(entry.bytes)
 	if not remote and FileAccess.get_size(source) != offset:
 		return "Die Datei ist unvollständig oder gehört zu einem anderen Gerät (Android oder Windows)"
+	# Ab hier ändert sich der Zwischenordner: Eine früher vorgemerkte Fassung gilt nicht mehr als geprüft. Das erledigt
+	# der Hauptfaden nicht, weil er bei einer Datei die Kennung noch nicht kennt.
+	var ready_mark := downloads_root.path_join(package_id + ".bereit")
+	if FileAccess.file_exists(ready_mark) and DirAccess.remove_absolute(ready_mark) != OK:
+		return "Zielordner ist nicht beschreibbar"
 	_prune(folder, wanted)
 	var total := _sum(wanted)
 	var ready := _reuse(package_id, wanted)
@@ -470,7 +477,8 @@ func _fetch_files(job: Downloader, package_id: String, source: String, remote: b
 	var problem := TvPackageVerifier.verify(folder, key, system)
 	if problem != "":
 		return problem
-	FileAccess.open(downloads_root.path_join(package_id + ".bereit"), FileAccess.WRITE).store_string(manifest.version)
+	if not _mark(downloads_root.path_join(package_id + ".bereit"), manifest.version):
+		return "Zu wenig Speicherplatz, die neue Fassung wird nicht vorgemerkt"
 	_report_progress.call_deferred(package_id, total, total)
 	return ""
 
@@ -586,9 +594,13 @@ func _apply_pending() -> Dictionary:
 			continue
 		var from := downloads_root.path_join(id)
 		if DirAccess.dir_exists_absolute(from):
-			# Liegt der Download seit einem früheren Programmlauf da, wird er vor dem Übernehmen noch einmal ganz geprüft.
+			# Ohne Prüfschlüssel wird nichts übernommen. Der Download bleibt liegen, bis er sich prüfen lässt.
 			var key := _key()
-			var damage := "" if _checked.has(id) or key == null else TvPackageVerifier.verify(from, key, platform())
+			if key == null:
+				problems[id] = "Der Prüfschlüssel der App fehlt, die bisherige Fassung bleibt"
+				continue
+			# Liegt der Download seit einem früheren Programmlauf da, wird er vor dem Übernehmen noch einmal ganz geprüft.
+			var damage := "" if _checked.has(id) else TvPackageVerifier.verify(from, key, platform())
 			if damage != "":
 				problems[id] = "Die neue Fassung ist beschädigt (%s), die bisherige bleibt" % damage
 				_clear(from)
@@ -716,9 +728,22 @@ static func _copy(from: String, to: String) -> String:
 	if source == null or target == null:
 		return "%s lässt sich nicht kopieren" % from.get_file()
 	while source.get_position() < source.get_length():
-		target.store_buffer(source.get_buffer(COPY_BLOCK))
+		var block := source.get_buffer(COPY_BLOCK)
+		if block.is_empty():
+			return "%s lässt sich nicht lesen" % from.get_file()
+		target.store_buffer(block)
 	target.close()
 	return "" if target.get_error() in [OK, ERR_FILE_EOF] or FileAccess.get_size(to) == source.get_length() else "Zu wenig Speicherplatz"
+
+
+## Kleine Merkdatei schreiben. false, wenn das nicht geht.
+static func _mark(path: String, text: String) -> bool:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return false
+	file.store_string(text)
+	file.flush()
+	return file.get_error() == OK
 
 
 static func _clear(folder: String) -> void:
@@ -736,7 +761,8 @@ func remove(package_id: StringName) -> Error:
 		return ERR_INVALID_PARAMETER
 	if _mounted.has(package_id) and package_id != _loading:
 		DirAccess.make_dir_recursive_absolute(downloads_root)
-		FileAccess.open(downloads_root.path_join(String(package_id) + REMOVE_LATER), FileAccess.WRITE).store_string("")
+		if not _mark(downloads_root.path_join(String(package_id) + REMOVE_LATER), ""):
+			return ERR_FILE_CANT_WRITE
 	if _mounted.has(package_id) or package_id == _loading:
 		return ERR_BUSY
 	for folder: String in [installed_root.path_join(package_id), downloads_root.path_join(package_id), downloads_root.path_join(String(package_id) + BACKUP)]:

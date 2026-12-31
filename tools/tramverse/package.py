@@ -1,4 +1,5 @@
 """Baut aus einer geprüften Paketquelle den fertigen Paketordner samt signiertem Manifest."""
+import contextlib
 import datetime as dt
 import hashlib
 import json
@@ -26,14 +27,22 @@ class BuildError(RuntimeError):
 
 
 def keygen(folder):
-    """Erzeugt ein RSA-Schlüsselpaar. Der private Teil gehört nie ins Repository."""
+    """Erzeugt ein RSA-Schlüsselpaar. Der private Teil gehört nie ins Repository.
+
+    Vorhandene Schlüssel werden nie überschrieben: Installierte Apps nehmen nur an, was mit dem bisherigen signiert ist.
+    """
     folder = pathlib.Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
+    private, public = folder / "private.pem", folder / "public.pem"
+    present = [p.name for p in (private, public) if p.exists() or p.is_symlink()]
+    if present:
+        raise BuildError(f"{folder}: {' und '.join(present)} gibt es schon, vorhandene Schlüssel bleiben. Für ein neues Paar einen anderen Ordner nehmen.")
     key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
-    private = folder / "private.pem"
-    private.write_bytes(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.TraditionalOpenSSL, serialization.NoEncryption()))
-    private.chmod(0o600)
-    (folder / "public.pem").write_bytes(key.public_key().public_bytes(serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+    # "x" bricht ab, wenn die Datei inzwischen entstanden ist. Die Rechte gelten ab dem Anlegen, nicht erst danach.
+    with open(private, "xb", opener=lambda path, flags: os.open(path, flags, 0o600)) as out:
+        out.write(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.TraditionalOpenSSL, serialization.NoEncryption()))
+    with open(public, "xb") as out:
+        out.write(key.public_key().public_bytes(serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
     return folder
 
 
@@ -75,6 +84,48 @@ def _commit():
     return run.stdout.strip() if run.returncode == 0 else None
 
 
+def _beside(folder, ending):
+    """Arbeitsordner neben folder. Der Punkt am Anfang hält ihn aus Verzeichnis und App heraus."""
+    return folder.with_name(f".{folder.name}.{ending}")
+
+
+def recover(folder):
+    """Holt nach einem Abbruch mitten im Tausch die vorige Ausgabe zurück."""
+    folder = pathlib.Path(folder)
+    previous = _beside(folder, "alt")
+    if previous.is_dir():
+        if folder.exists():
+            shutil.rmtree(previous)
+        else:
+            previous.rename(folder)
+
+
+@contextlib.contextmanager
+def replacing(folder):
+    """Liefert einen leeren Ordner neben folder. Erst wenn der Block ohne Fehler endet, tritt er an dessen Stelle."""
+    folder = pathlib.Path(folder)
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    recover(folder)
+    work = pathlib.Path(tempfile.mkdtemp(prefix=f".{folder.name}.neu-", dir=folder.parent))
+    try:
+        mask = os.umask(0)
+        os.umask(mask)
+        work.chmod(0o777 & ~mask)     # mkdtemp legt nur für den Besitzer an
+        yield work
+        previous = _beside(folder, "alt")
+        if folder.exists():
+            folder.rename(previous)
+        try:
+            work.rename(folder)
+        except BaseException:
+            if previous.exists():
+                previous.rename(folder)
+            raise
+        shutil.rmtree(previous, ignore_errors=True)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def build(source, out, godot, private_pem, channel=None, platforms=("android",)):
     source = pathlib.Path(source)
     data, found = contracts.load_source(source)
@@ -84,10 +135,13 @@ def build(source, out, godot, private_pem, channel=None, platforms=("android",))
     if errors:
         raise BuildError("\n".join(map(str, errors[:20])))
     package = data["package"]
-    folder = pathlib.Path(out) / package["package_id"] / package["version"]
-    if folder.exists():
-        shutil.rmtree(folder)
-    folder.mkdir(parents=True)
+    target = pathlib.Path(out) / package["package_id"] / package["version"]
+    with replacing(target) as folder:
+        _fill(folder, source, data, package, godot, private_pem, channel, platforms)
+    return target
+
+
+def _fill(folder, source, data, package, godot, private_pem, channel, platforms):
     network_db.compile_network(data, folder / "network.sqlite")
     for kind in ("vehicles", "cabs"):
         (folder / kind).mkdir()
@@ -119,4 +173,3 @@ def build(source, out, godot, private_pem, channel=None, platforms=("android",))
     raw = json.dumps(manifest, ensure_ascii=False, indent=1).encode("utf-8")
     (folder / "manifest.json").write_bytes(raw)
     (folder / "manifest.sig").write_bytes(sign(raw, private_pem))
-    return folder

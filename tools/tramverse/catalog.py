@@ -14,6 +14,7 @@ import functools
 import hashlib
 import http.server
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -29,8 +30,14 @@ PLATFORMS = ("android", "windows")
 
 
 def _order(version: str):
-    core = version.split("-")[0].split(".")
-    return tuple(int(part) if part.isdigit() else 0 for part in core)
+    """Wie ReleaseSource in der App: dev < beta < rc < fertig, dahinter die Zahlen der Vorabstufe."""
+    core, _, suffix = version.partition("-")
+    numbers = [int(part) if part.isdigit() else 0 for part in core.split(".")]
+    stage = 3 if not suffix else 2 if suffix.startswith("rc") else 1 if suffix.startswith("beta") else 0
+    rest = [int(hit) for hit in re.findall(r"[0-9]+", suffix)]
+    while rest and not rest[-1]:
+        rest.pop()          # rc und rc0 sind wie in der App gleich
+    return (*numbers, stage, *rest)
 
 
 def ordered(manifest, platform):
@@ -49,11 +56,17 @@ def archive(folder, platform, target):
     """Schreibt das Archiv eines gebauten Paketordners."""
     folder = pathlib.Path(folder)
     raw, signature = ((folder / name).read_bytes() for name in ("manifest.json", "manifest.sig"))
-    with open(target, "wb") as out:
-        out.write(MAGIC + struct.pack("<II", len(raw), len(signature)) + raw + signature)
-        for entry in ordered(json.loads(raw), platform):
-            with open(folder / entry["path"], "rb") as source:
-                shutil.copyfileobj(source, out, 1 << 20)
+    target = pathlib.Path(target)
+    work = target.with_name(f".{target.name}.neu")
+    try:
+        with open(work, "wb") as out:
+            out.write(MAGIC + struct.pack("<II", len(raw), len(signature)) + raw + signature)
+            for entry in ordered(json.loads(raw), platform):
+                with open(folder / entry["path"], "rb") as source:
+                    shutil.copyfileobj(source, out, 1 << 20)
+        os.replace(work, target)          # ein Abbruch lässt das bisherige Archiv stehen
+    finally:
+        work.unlink(missing_ok=True)
     return target
 
 
@@ -104,6 +117,8 @@ def write(dist, out=None, app=None, key=None, base="", archives_to=None, previou
     out.mkdir(parents=True, exist_ok=True)
     newest = {}
     for path in sorted(dist.rglob("manifest.json")):
+        if any(part.startswith(".") for part in path.relative_to(dist).parts):
+            continue          # Arbeitsordner eines abgebrochenen Baus
         manifest = json.loads(path.read_text(encoding="utf-8"))
         name = manifest["package_id"]
         if name not in newest or _order(manifest["version"]) > _order(newest[name][0]["version"]):

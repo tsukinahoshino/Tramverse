@@ -618,9 +618,9 @@ func _finish_trip(report: Dictionary) -> void:
 
 
 func _load_scores() -> Dictionary:
-	var file := ConfigFile.new()
+	var file := TvSafeFile.read_config(CAREER_FILE)
 	var out := {}
-	if file.load(CAREER_FILE) == OK:
+	if file:
 		for id in file.get_section_keys("punkte") if file.has_section("punkte") else PackedStringArray():
 			out[id] = int(file.get_value("punkte", id))
 	return out
@@ -630,7 +630,9 @@ func _save_scores() -> void:
 	var file := ConfigFile.new()
 	for id: String in menu.scores:
 		file.set_value("punkte", id, menu.scores[id])
-	file.save(CAREER_FILE)
+	var problem := TvSafeFile.write(CAREER_FILE, file.encode_to_text())
+	if problem != OK:
+		push_error("Punktestand nicht gespeichert (%s), der vorige bleibt" % error_string(problem))
 
 
 func pause() -> void:

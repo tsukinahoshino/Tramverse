@@ -109,6 +109,15 @@ Error TvTrackKernel::load_network(const String &db_path) {
 		index_by_id[segment.id] = (int)segments.size();
 		segments.push_back(segment);
 	}
+	// Ein Lesefehler sieht sonst wie das Ende der Daten aus: lieber gar kein Netz als ein halbes.
+	if (rows.failed || alignment.failed || gradient.failed || cant.failed) {
+		segments.clear();
+		elements.clear();
+		gradients.clear();
+		cants.clear();
+		index_by_id.clear();
+		ERR_FAIL_V_MSG(ERR_FILE_CORRUPT, sqlite3_errmsg(db.handle));
+	}
 	return segments.empty() ? ERR_FILE_CORRUPT : OK;
 }
 

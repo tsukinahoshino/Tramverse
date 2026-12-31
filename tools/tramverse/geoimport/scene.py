@@ -30,6 +30,11 @@ RAIL_REACH_M, BELOW_RAIL_M = 0.75, {0: 0.02, 1: 0.05}
 BAND_TOLERANCE_M = 0.012                # so viel darf das Band eines Nachbargleises höher liegen, das Gleisbett deckt es ab
 BED_UNDER_RAIL_M = 0.006                # so weit unter jedem Schienenkopf bleibt das Gleisbett, auch unter fremden
 PLATFORM_CLEAR_M = 0.20                 # Abstand der Bahnsteigplatte zu fremden Schienen
+PLATFORM_SECTION_M = 2.5
+PLATFORM_MIN_FIT_WIDTH_M = 1.5           # Modellannahme: bei Verlegung einer unbekannten Kante keine schmale Restplatte
+PLATFORM_FIT_MAX_SHIFT_M = 35.0          # OSM-Halteposition muss in der neuen Modellspanne bleiben
+PLATFORM_FIT_END_MARGIN_M = 0.5
+RAIL_TERRAIN_STEP_M = 0.20               # zusätzliche Prüfpunkte exakt an den Schienenköpfen
 PLATE_CELL_M = 4.0                      # Feldgröße der Brückenplatten
 # Vor jedem Widerlager läuft die Platte ein Stück weiter und taucht ins Gelände ein. Das grobe Raster ist dort eingedrückt.
 APPROACH_M, APPROACH_SINK_M, APPROACH_DROP_M = 5.0, 0.10, 0.60
@@ -496,12 +501,12 @@ def build_track(track, origin, gauge_m, near=True):
     return out
 
 
-def rail_heads(track, origin, gauge_m):
+def rail_heads(track, origin, gauge_m, step_m=0.5):
     """Schienenköpfe aller Gleise als (n,3) Ost, Nord, Achshöhe, etwa alle halbe Meter."""
     at, out = _axis(track, origin), []
     for s in track["segments"]:
         length = geo.alignment_length(s["alignment"])
-        for metre in np.linspace(0.0, length, max(2, int(length * 2) + 1)):
+        for metre in np.linspace(0.0, length, max(2, math.ceil(length / step_m) + 1)):
             p, left, h = at(s["id"], float(metre))
             out += [(*(p + left * side), h) for side in (-(gauge_m + RAIL_HEAD_M) / 2, (gauge_m + RAIL_HEAD_M) / 2)]
     return np.array(out).reshape(-1, 3)
@@ -511,11 +516,93 @@ def platform_reach(a, b, side, reach, heads):
     """So weit darf die Platte von a nach b seitlich reichen, ohne über eine fremde Schiene zu ragen."""
     along = b[0] - a[0]
     length = math.hypot(*along) or 1.0
+    # Nur lokale Köpfe prüfen. Die Begrenzung ist konservativ, auch bei schrägen Gleisen.
+    reach_bound = length + reach + PLATFORM_CLEAR_M + 1.0
+    local = ((np.abs(heads[:, 0] - a[0][0]) <= reach_bound)
+             & (np.abs(heads[:, 1] - a[0][1]) <= reach_bound))
+    heads = heads[local]
     q = heads[:, :2] - a[0]
     on, out = q @ along / length, q @ (a[1] * side)
     # Ab 0,9 m neben der Achse kann es nur ein zweites Gleis sein. Gleise in anderer Höhe (Brücke) zählen nicht.
     foreign = (on > -0.3) & (on < length + 0.3) & (out > 0.9) & (out < reach + PLATFORM_CLEAR_M) & (np.abs(heads[:, 2] - a[2]) < 1.0)
     return min(reach, out[foreign].min() - PLATFORM_CLEAR_M) if foreign.any() else reach
+
+
+def platform_sections(at, part):
+    """Genaue Unterteilung, die Prüfung und Zeichnung gemeinsam verwenden."""
+    start, end = part["from_m"], part["to_m"]
+    count = max(1, math.ceil((end - start) / PLATFORM_SECTION_M))
+    return [at(part["segment_id"], start + (end - start) * i / count) for i in range(count + 1)]
+
+
+def platform_min_reach(at, spans, side, reach, heads):
+    """Kleinste freie Breite sämtlicher Teilstücke einer Modellspanne."""
+    return min((platform_reach(a, b, side, reach, heads)
+                for part in spans for row in [platform_sections(at, part)]
+                for a, b in zip(row, row[1:])), default=0.0)
+
+
+def fit_assumed_platforms(track, origin, widths, report, prov=None):
+    """Verlege nur konfliktbehaftete, angenommene Bahnsteige auf durchgehende freie Gleisabschnitte.
+
+    OSM-Haltepunkte sind keine belegten Wagenfrontpositionen. Liegt die bisher
+    angenommene Spanne auf einer Weiche, wird ein gleich langes, mindestens
+    1,5 m breites Modell am selben Streckenabschnitt gesucht. Die ursprüngliche
+    Position bleibt innerhalb des Bahnsteigs, Seite, Richtung, IDs und
+    Quellenbezug bleiben erhalten. Keine Umdeutung belegter Kanten oder Längen.
+    """
+    gauge = (track["gauge_mm"]["value"] or 1435) / 1000
+    heads = rail_heads(track, origin, gauge)
+    at = _axis(track, origin)
+    lengths = {s["id"]: geo.alignment_length(s["alignment"]) for s in track["segments"]}
+    for platform in track["platforms"]:
+        side = 1 if platform["side"] == "left" else -1
+        if platform["travel"] == "backward":
+            side = -side
+        outer = PLATFORM_EDGE_M + widths.get(platform["id"], 2.0)
+        if platform_min_reach(at, platform["spans"], side, outer, heads) >= PLATFORM_EDGE_M + 0.30:
+            continue
+        pid = platform["id"]
+        if platform["usable_length_m"]["value"] is not None or pid in widths or platform["travel"] == "both":
+            report.warn(f"{pid}: Bahnsteigkante kollidiert mit Gleis; Lage und nutzbare Länge müssen geprüft werden")
+            continue
+        point = platform["stop_point"]
+        sid, old = point["segment_id"], point["at_m"]
+        length = sum(s["to_m"] - s["from_m"] for s in platform["spans"])
+        # Der Haltepunkt ist das vordere Ende in Fahrtrichtung. Suche nur auf
+        # demselben Segment und begrenzt um die bisherige Position.
+        low = max(PLATFORM_FIT_END_MARGIN_M, old - length)
+        high = min(lengths[sid] - PLATFORM_FIT_END_MARGIN_M - length, old)
+        if length <= 0.4 or high < low:
+            report.warn(f"{pid}: kein durchgehender Platz für die angenommene Bahnsteiglänge; Lage prüfen")
+            continue
+        # Auf 0,1 m nach innen runden, damit Rundung der JSON-Werte keine
+        # Teilstücke in die Weiche verschiebt.
+        first, last = math.ceil(low * 10), math.floor(high * 10)
+        forward = platform["travel"] == "forward"
+        starts = sorted((i / 10 for i in range(first, last + 1)),
+                        key=lambda v: (abs(v + (length if forward else 0.0) - old), v))
+        for start in starts:
+            end = start + length
+            front = end if forward else start
+            if abs(front - old) > PLATFORM_FIT_MAX_SHIFT_M:
+                continue
+            span = {"segment_id": sid, "from_m": round(start, 4), "to_m": round(end, 4)}
+            if platform_min_reach(at, [span], side, outer, heads) < PLATFORM_EDGE_M + PLATFORM_MIN_FIT_WIDTH_M:
+                continue
+            platform["spans"] = [span]
+            platform["stop_point"] = {"segment_id": sid, "at_m": span["to_m"] if forward else span["from_m"]}
+            note = (f"Angenommene Modellspanne {length:.1f} m am selben Gleis, ursprünglicher "
+                    f"Haltepunkt {sid} bei {old:.4f} m, Wagenfront um {front-old:+.1f} m verschoben; genaue Kante unbekannt")
+            if prov is not None:
+                source = prov.metas[platform["meta"]]
+                platform["meta"] = prov.meta(f"{pid}-modellspanne", source["source_ids"], "assumed",
+                                             source["quality"], note, source["captured_on"])
+            report.count("Angenommene Bahnsteigspannen ohne Lücken neu eingepasst")
+            report.note(f"{pid}: {note}")
+            break
+        else:
+            report.warn(f"{pid}: keine durchgehende freie Modellspanne in der Nähe; Lage prüfen")
 
 
 def add_beds(out, beds, heads, offset):
@@ -558,8 +645,8 @@ def build_platforms(track, origin, widths, back="slab", gauge_m=1.435):
         height = (platform["height_mm"]["value"] or PLATFORM_HEIGHT_M * 1000) / 1000
         width = widths.get(platform["id"], 2.0)
         for part in platform["spans"]:
-            count = max(1, math.ceil((part["to_m"] - part["from_m"]) / 2.5))
-            row = [at(part["segment_id"], part["from_m"] + (part["to_m"] - part["from_m"]) * i / count) for i in range(count + 1)]
+            row = platform_sections(at, part)
+            count = len(row) - 1
             for number, (a, b) in enumerate(zip(row, row[1:])):
                 key = _tile((a[0] + b[0]) / 2, origin)
                 corner = np.array((key[0] * CHUNK, key[1] * CHUNK)) - offset
@@ -605,6 +692,11 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
         rows = [at(sid, float(m)) for sid, length in lengths.items() for m in np.linspace(0.0, length, max(2, int(length) + 1))]
         levels = np.array([(*p, h) for p, _, h in rows])
         rail_points = np.array([(*(p + left * side), h) for p, left, h in rows for side in (-RAIL_REACH_M, 0.0, RAIL_REACH_M)])
+        # Die groben Achs- und Randpunkte allein treffen bei Weichen nicht
+        # die Schienenköpfe. Zusätzliche dichte Punkte in echter Spurweite
+        # sichern sowohl Geländeraster als auch Gleisband gegen Überdeckung.
+        gauge_m = (track["gauge_mm"]["value"] or 1435) / 1000
+        rail_points = np.vstack((rail_points, rail_heads(track, origin, gauge_m, RAIL_TERRAIN_STEP_M)))
         # Unter breiter Pflasterung taucht das Gelände weiter ab, sonst deckt das Luftbild sie zu.
         wide = [at(s["id"], float(m)) for s in track["segments"] if s["surface"] == "paving" for m in np.linspace(0.0, lengths[s["id"]], max(2, int(lengths[s["id"]]) + 1))]
         if wide:

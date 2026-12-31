@@ -191,6 +191,9 @@ def run(config_path, data_dir, out_dir):
             below.append((min(xs), min(ys), max(xs), max(ys)))
             report.note(f"Unterführung {place['name']}: Gleishöhe gerade verbunden, das Bauwerk darüber fehlt")
         grades.level(track, builder.structures, below, lambda s, m: builder.point(s, m)[:2], report)
+    # Vor Fahrplan und Darstellung gemeinsam korrigieren, nicht nur die
+    # Platte in der Darstellung auslassen: Haltepunkt und Spanne bleiben konsistent.
+    scene.fit_assumed_platforms(track, origin, builder.platform_width, report, prov)
     track["masts"] = masts_mod.build(builder, track, projector, prov, report)
     along = [builder.point(s, float(m))[:2] for s, length in builder.length.items() for m in np.linspace(0.0, length, max(2, int(length / 10) + 1))]
     keep = corridor.cells(along, config["corridor_m"]) if config.get("corridor_m") else None

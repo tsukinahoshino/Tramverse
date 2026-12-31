@@ -661,3 +661,69 @@ def test_platform_stops_before_a_second_track():
     assert scene.platform_reach(a, b, 1.0, 3.25, np.array([(1.0, 0.5, 0.0)])) == 3.25          # eigene Schiene
     assert abs(scene.platform_reach(a, b, 1.0, 3.25, np.array([(1.0, 2.5, 0.0)])) - 2.3) < 1e-9
     assert scene.platform_reach(a, b, 1.0, 3.25, np.array([(1.0, 2.5, 5.0)])) == 3.25          # Gleis auf einer Brücke
+
+
+def _crossing_platform_track():
+    """Tramgleis ostwärts, das Nachbargleis schneidet die angenommene Platte."""
+    nodes = [{"id": "a", "position": [0.0, 0.0, 0.0]},
+             {"id": "b", "position": [80.0, 0.0, 0.0]},
+             {"id": "c", "position": [10.0, -6.0, 0.0]},
+             {"id": "d", "position": [22.0, 6.0, 0.0]}]
+    seg = lambda sid, l, a, b, az: {"id": sid, "from_node": a, "to_node": b, "start_azimuth_deg": az,
+                                    "alignment": [{"kind": "line", "length_m": l}], "gradient": []}
+    return {"nodes": nodes, "segments": [seg("main", 80.0, "a", "b", 90.0),
+                                          seg("cross", math.sqrt(288.0), "c", "d", 45.0)],
+            "gauge_mm": {"value": 1000},
+            "platforms": [{"id": "pf-test", "side": "right", "travel": "forward",
+                           "usable_length_m": {"value": None}, "height_mm": {"value": None},
+                           "spans": [{"segment_id": "main", "from_m": 5.0, "to_m": 35.0}],
+                           "stop_point": {"segment_id": "main", "at_m": 35.0}}]}
+
+
+def test_assumed_platform_fitted_before_rendering_no_missing_sections():
+    track = _crossing_platform_track()
+    origin = {"easting_m": 0.0, "northing_m": 0.0}
+    p = track["platforms"][0]
+    at = scene._axis(track, origin)
+    heads = scene.rail_heads(track, origin, 1.0)
+    assert scene.platform_min_reach(at, p["spans"], -1, 3.25, heads) < 1.55
+    report = Report()
+    scene.fit_assumed_platforms(track, origin, {}, report)
+    span = p["spans"][0]
+    assert span["to_m"] - span["from_m"] == pytest.approx(30.0)
+    assert span["from_m"] <= 35.0 <= span["to_m"]
+    assert p["stop_point"] == {"segment_id": "main", "at_m": span["to_m"]}
+    assert p["usable_length_m"]["value"] is None
+    assert scene.platform_min_reach(at, p["spans"], -1, 3.25, heads) >= 2.75
+    assert report.stats["Angenommene Bahnsteigspannen ohne Lücken neu eingepasst"] == 1
+    # Derselbe Fit ist idempotent.
+    before = json.dumps(track, sort_keys=True)
+    scene.fit_assumed_platforms(track, origin, {}, Report())
+    assert json.dumps(track, sort_keys=True) == before
+    model = scene.build_platforms(track, origin, {}, gauge_m=1.0)
+    # Jedes 2,5-m-Stück besitzt eine Kante (2 Dreiecke pro Stück).
+    edge = [m["farbe"] for m in model.values()]
+    assert sum(len(m.positions) for m in edge) >= 4 * (30.0 / scene.PLATFORM_SECTION_M)
+
+
+def test_platform_with_measured_length_is_not_relocated():
+    track = _crossing_platform_track()
+    track["platforms"][0]["usable_length_m"]["value"] = 30.0
+    before = json.dumps(track, sort_keys=True)
+    report = Report()
+    scene.fit_assumed_platforms(track, {"easting_m": 0.0, "northing_m": 0.0}, {"pf-test": 2.0}, report)
+    assert json.dumps(track, sort_keys=True) == before
+    assert any("Lage und nutzbare Länge" in warning for warning in report.warnings)
+
+
+def test_dense_terrain_rail_heads_use_actual_gauge():
+    track = _crossing_platform_track()
+    track["segments"] = track["segments"][:1]
+    heads = scene.rail_heads(track, {"easting_m": 0.0, "northing_m": 0.0}, 1.0, scene.RAIL_TERRAIN_STEP_M)
+    assert np.max(np.diff(heads[::2, 0])) <= scene.RAIL_TERRAIN_STEP_M + 1e-8
+    assert np.allclose(np.abs(heads[:, 1]), (1.0 + scene.RAIL_HEAD_M) / 2)
+    # Kleiner Geländegrat am inneren Kopf: grobe Randpunkte (±0,75 m)
+    # und Achse treffen ihn nicht; die dichten echten Köpfe senken ihn ab.
+    points = np.array([[10.05, 0.48, 0.10], [10.35, 0.48, 0.10], [10.2, 0.60, 0.10]])
+    low = scene.lower_below(points, [[0, 1, 2]], heads, scene.BELOW_RAIL_M[0])
+    assert np.max(low[:, 2]) <= -scene.BELOW_RAIL_M[0] + 1e-8

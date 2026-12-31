@@ -23,6 +23,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - kleinster rekonstruierter Radius m: 13.9
 - Steilste Gleisneigung Promille: 59.7
 - Segmente mit angeglichener Höhe: 6
+- Angenommene Bahnsteigspannen ohne Lücken neu eingepasst: 1
 - Fahrleitungsmasten aus OSM (Standort unbestätigt): 42
 - davon mit Querseil: 12
 - Kacheln mit Luftbild: 41
@@ -43,9 +44,9 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - Linie 2 nach Ströbitz m: 2190
 - Linie 2 nach Jessener Str. m: 2222
 - Linie 2 nach Betriebshof Schmellwitz m: 1182
-- Linie 3 nach Sandow m: 2709
+- Linie 3 nach Sandow m: 2700
 - Linie 3 nach Madlow m: 2853
-- Linie 3 nach Betriebshof Schmellwitz m: 2809
+- Linie 3 nach Betriebshof Schmellwitz m: 2800
 - Linie 4 nach Sachsendorf m: 2598
 - Linie 4 nach Neu Schmellwitz m: 2574
 
@@ -69,6 +70,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - sg-o3213272171-o7541675715: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - sg-o3366212193-o12520408139: Brücke – Höhe zwischen den Enden oder den Widerlagern gerade verbunden, nicht aus dem Geländemodell
 - 6 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 0.3 m. Grenze 60 Promille angenommen
+- pf-cottbus-stadtring: Angenommene Modellspanne 32.0 m am selben Gleis, ursprünglicher Haltepunkt sg-o3202142567-o3202160061 bei 23.2418 m, Wagenfront um +9.3 m verschoben; genaue Kante unbekannt
 - Mast 11849867341: weiter als 8 m vom nächsten Gleis mit Fahrdraht, weggelassen
 - Mast 12992016194: weiter als 8 m vom nächsten Gleis mit Fahrdraht, weggelassen
 - Mast 12992016195: weiter als 8 m vom nächsten Gleis mit Fahrdraht, weggelassen

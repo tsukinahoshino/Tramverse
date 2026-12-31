@@ -3452,6 +3452,20 @@
    "note": "Maststandort laut OpenStreetMap, vor Ort nicht geprüft. Getragenes Gleis und Querseil folgen aus der Lage. Kein Standortnachweis."
   },
   {
+   "id": "mt-pf-karl-marx-strasse-modellspanne",
+   "source_ids": [
+    "src-gleise-osm",
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-25",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Angenommene Modellspanne 27.8 m am selben Gleis, ursprünglicher Haltepunkt sg-o4922612132-o469441544 bei 5.4085 m, Wagenfront um +22.9 m verschoben; genaue Kante unbekannt"
+  },
+  {
    "id": "mt-prueffahrweg",
    "source_ids": [],
    "evidence": "assumed",

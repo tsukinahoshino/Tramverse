@@ -7546,28 +7546,6 @@
      ]
     },
     {
-     "kind": "street",
-     "lod": 0,
-     "path": "chunks/ch-1330-23239/bahnsteige.res",
-     "triangles": 18,
-     "surfaces": 2,
-     "texture_bytes": 0,
-     "metas": [
-      "mt-bahnsteig-darstellung"
-     ]
-    },
-    {
-     "kind": "street",
-     "lod": 1,
-     "path": "chunks/ch-1330-23239/bahnsteige.res",
-     "triangles": 18,
-     "surfaces": 2,
-     "texture_bytes": 0,
-     "metas": [
-      "mt-bahnsteig-darstellung"
-     ]
-    },
-    {
      "kind": "buildings",
      "lod": 0,
      "path": "chunks/ch-1330-23239/gebaeude.res",
@@ -7681,7 +7659,7 @@
      "kind": "street",
      "lod": 0,
      "path": "chunks/ch-1330-23240/bahnsteige.res",
-     "triangles": 190,
+     "triangles": 258,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -7692,7 +7670,7 @@
      "kind": "street",
      "lod": 1,
      "path": "chunks/ch-1330-23240/bahnsteige.res",
-     "triangles": 190,
+     "triangles": 258,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [

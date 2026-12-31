@@ -25935,13 +25935,8 @@
    "spans": [
     {
      "segment_id": "sg-o3202142567-o3202160061",
-     "from_m": 0.0,
-     "to_m": 23.2418
-    },
-    {
-     "segment_id": "sg-o3201785563-o3202160261",
-     "from_m": 71.0913,
-     "to_m": 79.8495
+     "from_m": 0.5,
+     "to_m": 32.5
     }
    ],
    "side": "right",
@@ -25956,9 +25951,9 @@
    },
    "stop_point": {
     "segment_id": "sg-o3202142567-o3202160061",
-    "at_m": 23.2418
+    "at_m": 32.5
    },
-   "meta": "mt-bahnsteig-angenommen"
+   "meta": "mt-pf-cottbus-stadtring-modellspanne"
   },
   {
    "id": "pf-cottbus-marienstrasse-glad-house",

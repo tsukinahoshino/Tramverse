@@ -1792,6 +1792,19 @@
    "note": "Maststandort laut OpenStreetMap, vor Ort nicht geprüft. Getragenes Gleis und Querseil folgen aus der Lage. Kein Standortnachweis."
   },
   {
+   "id": "mt-pf-cottbus-stadtring-modellspanne",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Angenommene Modellspanne 32.0 m am selben Gleis, ursprünglicher Haltepunkt sg-o3202142567-o3202160061 bei 23.2418 m, Wagenfront um +9.3 m verschoben; genaue Kante unbekannt"
+  },
+  {
    "id": "mt-prueffahrweg",
    "source_ids": [],
    "evidence": "assumed",

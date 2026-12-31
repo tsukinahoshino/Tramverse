@@ -3,6 +3,7 @@ import functools
 import json
 import pathlib
 import sys
+import struct
 
 import numpy as np
 import pytest
@@ -127,3 +128,73 @@ def test_fontanestrasse_double_stop_model(platform_id, from_m, to_m):
     for a, b in zip(scene.platform_sections(at, span), scene.platform_sections(at, span)[1:]):
         middle = (a[0] + b[0]) / 2 + (a[1] + b[1]) / 2 * side * 3.15
         assert top(middle, "bahnsteige.res.tvm") == pytest.approx((a[2] + b[2]) / 2 + height, abs=.04)
+
+
+def test_erfurt_visual_grass_sections():
+    """Die neuen Rasengleis-Intervalle sind nur im Nah-/Fernmesh, nicht im Fahrgraph."""
+    package = ROOT / "packages-src" / "erfurt-current"
+    track, at, top = city_geometry("erfurt")
+    origin = json.loads((package / "package.json").read_text())["spatial"]["origin"]
+    offset = np.array([origin["easting_m"], origin["northing_m"]])
+    spans = json.loads((package / "review" / "grass-spans.json").read_text())
+    assert len(spans) == 6
+    segments = {s["id"]: s for s in track["segments"]}
+
+    @functools.lru_cache(maxsize=32)
+    def grass_triangles(x, y, filename):
+        tile = package / "geometry" / "chunks" / f"ch-{x}-{y}" / filename
+        if not tile.exists():
+            return np.empty((0, 3, 2))
+        raw = tile.read_bytes()
+        cursor = 8 + struct.unpack_from("<I", raw, 4)[0]
+        rows = []
+        for surface in json.loads(raw[8:cursor])["surfaces"]:
+            n = surface["vertices"]
+            vertices = np.frombuffer(raw, "<f4", n * 3, cursor).reshape(-1, 3)
+            cursor += n * (32 if surface["uv"] else 24)
+            colors = np.frombuffer(raw, "u1", n * 4, cursor).reshape(-1, 4)
+            cursor += n * 4
+            indices = np.frombuffer(raw, "<i4", surface["indices"], cursor).reshape(-1, 3)
+            cursor += surface["indices"] * 4
+            if surface["material"] != "belag":
+                continue
+            mask = (colors[indices, :3] == np.array(scene.BED["grass"])).all(axis=(1, 2))
+            tri = vertices[indices[mask]].astype(float)[:, :, [0, 2]]
+            tri[:, :, 1] *= -1
+            tri += np.array([x * 250, y * 250]) - offset
+            rows.append(tri)
+        return np.concatenate(rows) if rows else np.empty((0, 3, 2))
+
+    def has_grass(q, filename):
+        x, y = np.floor((q + offset) / 250).astype(int)
+        for xx in range(x - 1, x + 2):
+            for yy in range(y - 1, y + 2):
+                tri = grass_triangles(xx, yy, filename)
+                if not len(tri):
+                    continue
+                a, b, c = np.moveaxis(tri, 1, 0)
+                ab, ac, r = b-a, c-a, q-a
+                den = ab[:,0]*ac[:,1] - ab[:,1]*ac[:,0]
+                valid = np.abs(den) > 1e-9
+                if not valid.any():
+                    continue
+                u = (r[valid,0]*ac[valid,1] - r[valid,1]*ac[valid,0]) / den[valid]
+                v = (ab[valid,0]*r[valid,1] - ab[valid,1]*r[valid,0]) / den[valid]
+                if ((u >= -1e-5) & (v >= -1e-5) & (u+v <= 1.00001)).any():
+                    return True
+        return False
+
+    for span in spans:
+        sid, f, t = span["segment_id"], span["from_m"], span["to_m"]
+        assert segments[sid]["surface"] == "unknown"
+        for m in np.linspace(f+0.5, t-0.5, 5):
+            q, left, h = at(sid, float(m))
+            for name in ("gleis.res.tvm", "gleis-fern.res.tvm"):
+                assert has_grass(q, name), (sid,m,name)
+                gauge = track["gauge_mm"]["value"]/1000
+                for side in (-1,1):
+                    assert top(q+left*side*(gauge/2+.028), name) <= h+.0451
+        for m in (f-1, t+1):
+            q, _, _ = at(sid, m)
+            for name in ("gleis.res.tvm", "gleis-fern.res.tvm"):
+                assert not has_grass(q, name), (sid,m,name)

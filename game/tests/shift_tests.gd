@@ -8,6 +8,7 @@ const Driver := preload("res://systems/simulation/driver.gd")
 
 var _checks := 0
 var _failures := 0
+var _aborted := false
 var _app: Node3D
 var _city := "brandenburg-havel-current"
 var _errors: Array = []
@@ -25,12 +26,27 @@ func _check(ok: bool, text: String) -> void:
 
 
 func _wait(until: Callable, seconds: float) -> bool:
-	var end := Time.get_ticks_msec() + seconds * 1000.0
+	# Karten und Fahrzeugmodelle werden asynchron geladen. Auf belasteten
+	# Test-Rechnern kann das länger dauern als auf dem Entwicklungsgerät.
+	# Dieser Wächter betrifft nur das Laden, nie die Fahrzeit oder Verspätung.
+	var end := Time.get_ticks_msec() + seconds * 1000.0 * 3.0
 	while not until.call():
 		if Time.get_ticks_msec() > end:
 			return false
 		await process_frame
 	return true
+
+
+## Bei fehlendem Ladevorgang den Test mit der echten Ursache beenden,
+## statt anschließend ein nicht vorhandenes Fahrzeug zu bedienen.
+func _ready(until: Callable, seconds: float, description: String) -> bool:
+	var ok := await _wait(until, seconds)
+	_check(ok, description)
+	if not ok:
+		_aborted = true
+		printerr("Ladezeit-Wächter beendet den Schichttest: ", description)
+		quit(1)
+	return ok
 
 
 func _state() -> TvVehicleState:
@@ -91,7 +107,8 @@ func _run() -> void:
 	_logic()
 	_app = load("res://app/main.tscn").instantiate()
 	root.add_child(_app)
-	_check(await _wait(func() -> bool: return _app._city != null and _app.menu.visible and _app.menu.day != "", 40.0), "Paket ist offen")
+	if not await _ready(func() -> bool: return _app._city != null and _app.menu.visible and _app.menu.day != "", 40.0, "Paket ist offen"):
+		return
 	_app.settings.weather = &"clear"
 	_app.settings.traffic = false
 	_app.settings.passengers = 1
@@ -104,11 +121,21 @@ func _run() -> void:
 	_app.menu.shifts.remove()
 	_check(_app.menu.shifts.pool.size() >= 1, "Fahrgastwagen für die Zuteilung: %d" % _app.menu.shifts.pool.size())
 	await _choice()
+	if _aborted:
+		return
 	await _desks()
+	if _aborted:
+		return
 	_app.settings.realistic_shift = true
 	await _hall()
+	if _aborted:
+		return
 	await _trips()
+	if _aborted:
+		return
 	await _breakdown()
+	if _aborted:
+		return
 	_app.queue_free()
 	await process_frame
 	print("%d Prüfungen, %d Fehler" % [_checks, _failures])
@@ -189,7 +216,8 @@ func _hall() -> void:
 	await process_frame
 	_check(_texts(_app.menu).contains("Ablösung um") and _texts(_app.menu).contains("In die Halle"), "Dienstplan nennt Fahrten und Ablösung")
 	_check(_press(_app.menu, "In die Halle"), "Knopf zur Halle")
-	_check(await _wait(func() -> bool: return _app.driving, 40.0), "Halle wird geladen")
+	if not await _ready(func() -> bool: return _app.driving, 40.0, "Halle wird geladen"):
+		return
 	var hall: TvHallPanel = _app._hall
 	_check(hall != null and hall.walking(), "Rundgang beginnt")
 	_app.hud.show_frame(_app.systems.simulation.snapshot(), true)
@@ -280,7 +308,8 @@ func _hall() -> void:
 	await process_frame
 	_check(shift.find(&"bell-out") == null and shift.may_leave() and shift.clock == before + 300, "Repariert, das kostet fünf Minuten")
 	_check(_press(_app.menu, "Ausfahrt"), "Ausfahrt frei")
-	_check(await _wait(func() -> bool: return _app.driving, 40.0), "Die erste Fahrt beginnt")
+	if not await _ready(func() -> bool: return _app.driving, 40.0, "Die erste Fahrt beginnt"):
+		return
 	_check(shift.missed == ([&"flat-wheel"] as Array[StringName]), "Übersehen: Flachstelle")
 
 
@@ -334,7 +363,8 @@ func _desks() -> void:
 		pages.show_plan()
 		await process_frame
 		_check(_press(_app.menu, "In die Halle"), "%s: Knopf zur Halle" % entry[1])
-		_check(await _wait(func() -> bool: return _app.driving and _app._hall != null, 60.0), "%s: Halle wird geladen" % entry[1])
+		if not await _ready(func() -> bool: return _app.driving and _app._hall != null, 60.0, "%s: Halle wird geladen" % entry[1]):
+			return
 		var hall: TvHallPanel = _app._hall
 		for i in TvShift.PLACES.size():
 			await process_frame
@@ -459,7 +489,8 @@ func _trips() -> void:
 			var again := pages.read()
 			_check(again != null and again.index == 1 and again.vehicle == shift.vehicle and again.reports.size() == 1, "Der Stand ist gespeichert und lesbar")
 			_check(_press(_app.menu, "Weiter"), "Weiter zur nächsten Fahrt")
-			_check(await _wait(func() -> bool: return _app.driving, 40.0), "Die nächste Fahrt beginnt")
+			if not await _ready(func() -> bool: return _app.driving, 40.0, "Die nächste Fahrt beginnt"):
+				return
 	if _texts(_app.menu).contains("Personalausfall"):
 		_check(_press(_app.menu, "Nein"), "Zusatzfahrt abgelehnt")
 		await process_frame
@@ -485,7 +516,8 @@ func _breakdown() -> void:
 	_check(shift.swaps == 1, "Wagentausch")
 	shift.faults = [TvFault.new(&"converter-out")]
 	pages.start_trip()
-	_check(await _wait(func() -> bool: return _app.driving, 40.0), "Fahrt mit gestörtem Umrichter")
+	if not await _ready(func() -> bool: return _app.driving, 40.0, "Fahrt mit gestörtem Umrichter"):
+		return
 	_app.set_physics_process(false)
 	_ticks(1.0)
 	_app.hud.show_frame(_app._current, true)

@@ -6,6 +6,9 @@ const Run := preload("res://systems/simulation/run.gd")
 
 ## Ankünfte je Bahnsteig und Stunde zur Mittagszeit und der Tagesgang je Stunde.
 const PER_HOUR := 30.0
+## Spielmodell: Personen pro Sekunde und 0,65 m Türbreite. Kein gemessener VBBr-Wert.
+const FLOW_PER_LANE_S := 0.8
+
 ## So oft braucht jemand an einem Halt die Rampe. Spielregel.
 const RAMP_SHARE := 0.04
 const DAY := [0.1, 0.05, 0.05, 0.05, 0.2, 0.5, 1.2, 2.0, 1.6, 1.0, 0.9, 1.0, 1.1, 1.2, 1.3, 1.6, 1.8, 1.7, 1.2, 0.8, 0.6, 0.5, 0.3, 0.2]
@@ -13,6 +16,12 @@ const DAY := [0.1, 0.05, 0.05, 0.05, 0.2, 0.5, 1.2, 2.0, 1.6, 1.0, 0.9, 1.0, 1.1
 var level := 0.0
 var waiting: Dictionary[StringName, float] = {}
 var _rng := RandomNumberGenerator.new()
+
+
+## Fahrzeugweite Rate aus der Summe der Türbreiten, bevor der Anteil offener Türen angewendet wird.
+
+static func door_rate(width_m: float) -> float:
+	return maxf(width_m / 0.65 * FLOW_PER_LANE_S, 0.5)
 
 
 ## Zu Betriebsbeginn warten so viele, wie in fünf Minuten ankommen.

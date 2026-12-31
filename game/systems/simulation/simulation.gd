@@ -417,8 +417,8 @@ func _fill(run: Run, now: TvVehicleState) -> void:
 	view.arrival_s = job.arrival_s if job else -1
 	view.departure_s = job.departure_s if job else -1
 	view.delay_s = _timetable.delay_s(run.course)
-	if run.arrived and view.departure_s >= 0:
-		view.delay_s = maxi(view.delay_s, floori(_second) - view.departure_s)
+	if view.at_stop and job != null and job.next_platform_id == run.target and view.departure_s >= 0:
+		view.delay_s = maxi(0, floori(_second) - view.departure_s)
 	view.on_board = run.on_board
 	view.capacity = run.capacity
 	view.waiting = _passengers.count(view.stop_id)
@@ -782,7 +782,7 @@ func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: boo
 	for door: Dictionary in profile.get("doors", []):
 		width += door.width_m.value
 		run.widths.append(door.width_m.value)
-	run.doors_per_s = maxf(width / 0.65 * 0.5, 0.5)
+	run.doors_per_s = Passengers.door_rate(width)
 	var now := _vehicles.state(handle)
 	for i in range(0, now.occupied.size(), 3):
 		run.length_m += now.occupied[i + 2] - now.occupied[i + 1]

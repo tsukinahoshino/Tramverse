@@ -26,7 +26,7 @@ func _init() -> void:
 	visible = false
 
 
-func show_guidance(guidance: TvGuidance, passengers: bool) -> void:
+func show_guidance(guidance: TvGuidance, passengers: bool, second := -1.0) -> void:
 	var lines: Array[Array] = []
 	if guidance:
 		var signal_ahead := guidance.signal_ahead
@@ -57,6 +57,11 @@ func show_guidance(guidance: TvGuidance, passengers: bool) -> void:
 			lines.append([shown, RED if visible_stop else AMBER if signal_ahead.effects.has("expect_stop") else GREEN, _main_effect(signal_ahead.effects)])
 		if guidance.insulator_m >= 0.0 and guidance.insulator_m < INSULATOR_M:
 			lines.append(["Trenner in %d m: Fahrstrom kurz aus" % roundi(guidance.insulator_m), TEXT, ""])
+		if second >= 0.0 and guidance.at_stop and guidance.departure_s >= 0 and not guidance.stop_name.is_empty():
+			var left := guidance.departure_s - floori(second)
+			if left > 0:
+				@warning_ignore("integer_division")
+				lines.append(["Abfahrt in %d:%02d" % [left / 60, left % 60], GREEN, ""])
 		if passengers and guidance.capacity > 0:
 			var shown := "Fahrgäste %d von %d" % [guidance.on_board, guidance.capacity]
 			if guidance.stop_name != "":

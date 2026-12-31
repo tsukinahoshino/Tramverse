@@ -116,6 +116,11 @@ func show_plan() -> void:
 	_menu._mode_page("Dienstplan", "Dienst %s" % TvShift.LENGTH_NAMES[shift.length].to_lower(), [list, info])
 
 
+static func _duration(seconds: int) -> String:
+	@warning_ignore("integer_division")
+	return "%d:%02d min" % [seconds / 60, seconds % 60]
+
+
 func hall_session() -> Dictionary:
 	var trip := _trip(shift.trip_id())
 	return {"mode": &"hall", "course": String(trip.course_id), "trip": trip.trip_id, "date": shift.date, "second": maxi(shift.clock, 0), "vehicle": String(shift.vehicle), "traffic": false, "passengers": 0}
@@ -163,8 +168,9 @@ func show_book() -> void:
 	if open.is_empty():
 		parts.append(TvLook.label("Keine offenen Mängel." if shift.repaired.is_empty() else "Alle gemeldeten Mängel sind behoben.", 21))
 	var trip := _trip(shift.trip_id())
-	var late := shift.clock - (trip.start_s - 60)
-	var right: Array = [TvLook.label("Es ist %s. Deine erste Fahrt beginnt um %s%s." % [clock(shift.clock), clock(trip.start_s), "" if late <= 0 else ", das sind schon %d min Verspätung" % ceili(late / 60.0)], 19)]
+	var late := shift.clock - trip.start_s
+	var timing := ", das sind schon %d min Verspätung" % ceili(late / 60.0) if late > 0 else ", noch %s bis zur Abfahrt" % _duration(-late)
+	var right: Array = [TvLook.label("Es ist %s. Deine erste Fahrt beginnt um %s%s." % [clock(shift.clock), clock(trip.start_s), timing], 19)]
 	var go := TvLook.button("Ausfahrt", func() -> void:
 		shift.leave()
 		start_trip(), true)

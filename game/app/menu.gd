@@ -325,7 +325,7 @@ func own_car() -> String:
 
 
 func trip_session(trip: TvTrip, date: String, mode := &"timetable", call_index := 0) -> Dictionary:
-	return {"mode": mode, "course": String(trip.course_id), "trip": trip.trip_id, "call": call_index, "date": date, "second": maxi(0, trip.departures[call_index] - 60),
+	return {"mode": mode, "course": String(trip.course_id), "trip": trip.trip_id, "call": call_index, "date": date, "second": maxi(0, trip.departures[call_index] - (TvShift.PLATFORM_LEAD_S if call_index == 0 else 60)),
 		"vehicle": own_car() if mode == &"timetable" else ""}
 
 

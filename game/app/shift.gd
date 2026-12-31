@@ -10,6 +10,8 @@ const LENGTH_NAMES := ["Kurz", "Mittel", "Voll"]
 const LENGTH_S := [0, 7200, 28800]
 const SHORT_TRIPS := 2
 const LEAD_S := 900
+## Spielregel: zum Einrichten des IBIS und zum Fahrgastwechsel steht der Wagen am Start bis zu drei Minuten bereit.
+const PLATFORM_LEAD_S := 180
 ## Wendezeit bis zur nächsten eigenen Fahrt und Pause im vollen Dienst.
 const TURN_S := 120
 const LONGEST_GAP_S := 2700
@@ -319,7 +321,7 @@ func done() -> bool:
 
 ## Beginn der nächsten Fahrt auf der Uhr. Wer in der Halle zu lange braucht, fährt verspätet los.
 func start_second(trip: TvTrip) -> int:
-	return maxi(trip.start_s - 60, clock)
+	return maxi(trip.start_s - PLATFORM_LEAD_S, clock)
 
 
 ## Nach einer Fahrt. now: Zustand des Wagens, second: Uhrzeit.

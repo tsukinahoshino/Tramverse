@@ -183,6 +183,11 @@ def run(config_path, data_dir, out_dir):
     track = builder.build()
     for pair in config.get("grass_between", []):
         report.count("Segmente mit Rasengleis, Lage angenommen", _grass(track, builder.length, *pair["stops"]))
+    grass_entries = config.get("visual_grass_spans", [])
+    grass_spans = scene.visual_grass_spans(track, grass_entries)
+    if grass_entries:
+        report.count("Rasengleis-Teilabschnitte nach Luftbild (Grenzen angenommen)", len(grass_entries))
+        report.note("Gemischte Beläge bleiben im Gleisgraphen unbekannt; nur die Bettung der bezeugten Meterabschnitte wird grün dargestellt. Gleisachse, Fahrplan und Tempolimits bleiben unverändert.")
     if terrain:
         below = []
         for place in config.get("underpasses", []):
@@ -208,7 +213,7 @@ def run(config_path, data_dir, out_dir):
 
     out = _prepare(out_dir)
     head = lambda name: {"format": f"tramverse.{name}", "format_version": FORMAT, "package_id": package_id}
-    city = scene.build(package_id, track, found(), terrain, origin, area, prov, out, report, FORMAT, Ortho(photos) if photos else None, builder.platform_width, keep, corridor.cells(along, NEAR_TRACK_M), config.get("platform_back", "slab"))
+    city = scene.build(package_id, track, found(), terrain, origin, area, prov, out, report, FORMAT, Ortho(photos) if photos else None, builder.platform_width, keep, corridor.cells(along, NEAR_TRACK_M), config.get("platform_back", "slab"), grass_spans)
 
     paths = operation.Paths(track, builder.length)
     seen = signals_mod.seen_crossings(builder, track, config.get("seen_signals", []), projector,
@@ -285,6 +290,8 @@ def run(config_path, data_dir, out_dir):
     _vehicles(out, config.get("vehicles", []), package_id)
     if platform_overrides:
         _dump(out / "review" / "platform-span-overrides.json", platform_overrides)
+    if grass_entries:
+        _dump(out / "review" / "grass-spans.json", grass_entries)
     _dump(out / "review" / "signals-candidates.json", builder.candidates)
     if signals["placements"]:
         report.warn(f"{len(signals['placements'])} Signale stehen nur nach OSM im Paket (unconfirmed). Die App kennzeichnet sie, eine stabile Version braucht Nachweise")

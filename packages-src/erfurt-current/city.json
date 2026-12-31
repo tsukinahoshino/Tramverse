@@ -2022,7 +2022,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-2555-22594/gleis.res",
-     "triangles": 1764,
+     "triangles": 1768,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -2033,7 +2033,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-2555-22594/gleis-fern.res",
-     "triangles": 630,
+     "triangles": 634,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -2352,7 +2352,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-2556-22594/gleis.res",
-     "triangles": 2156,
+     "triangles": 2168,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -2363,7 +2363,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-2556-22594/gleis-fern.res",
-     "triangles": 780,
+     "triangles": 792,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -2858,7 +2858,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-2557-22594/gleis.res",
-     "triangles": 2506,
+     "triangles": 2510,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -2869,7 +2869,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-2557-22594/gleis-fern.res",
-     "triangles": 822,
+     "triangles": 826,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [
@@ -4112,7 +4112,7 @@
      "kind": "track",
      "lod": 0,
      "path": "chunks/ch-2559-22594/gleis.res",
-     "triangles": 7756,
+     "triangles": 7760,
      "surfaces": 4,
      "texture_bytes": 0,
      "metas": [
@@ -4123,7 +4123,7 @@
      "kind": "track",
      "lod": 1,
      "path": "chunks/ch-2559-22594/gleis-fern.res",
-     "triangles": 1872,
+     "triangles": 1876,
      "surfaces": 2,
      "texture_bytes": 0,
      "metas": [

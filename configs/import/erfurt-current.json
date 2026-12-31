@@ -2,7 +2,7 @@
   "signal_profile": {"request": true, "doors": true, "program": {"announce_m": 200}},
  "package": {
   "title": "Erfurt",
-  "version": "0.1.8"
+  "version": "0.1.9"
  },
  "city": {
   "slug": "erfurt",
@@ -35,6 +35,56 @@
    "4": {"height_mm": 240},
    "5": {"height_mm": 240}
  }},
+ "visual_grass_spans": [
+  {
+    "segment_id": "sg-o3092075742-o1439219094",
+    "from_m": 1574.2,
+    "to_m": 1827.1,
+    "source": "TLBG DOP20 RGB/CIR, Aufnahme 2024-05-01; EVAG Bauhistorie 1997–2007; optische Grenzen angenähert",
+    "evidence": "assumed",
+    "note": "Teilabschnitt Rasengleis zwischen Hauptfriedhof und Am Kreuzchen bzw. Richtung Volkenroder Weg; befestigte Querungen ausgespart."
+  },
+  {
+    "segment_id": "sg-o308382109-o265225184",
+    "from_m": 724.9,
+    "to_m": 977.2,
+    "source": "TLBG DOP20 RGB/CIR, Aufnahme 2024-05-01; EVAG Bauhistorie 1997–2007; optische Grenzen angenähert",
+    "evidence": "assumed",
+    "note": "Teilabschnitt Rasengleis zwischen Hauptfriedhof und Am Kreuzchen bzw. Richtung Volkenroder Weg; befestigte Querungen ausgespart."
+  },
+  {
+    "segment_id": "sg-o3092075742-o1439219094",
+    "from_m": 1857.2,
+    "to_m": 1921.1,
+    "source": "TLBG DOP20 RGB/CIR, Aufnahme 2024-05-01; EVAG Bauhistorie 1997–2007; optische Grenzen angenähert",
+    "evidence": "assumed",
+    "note": "Teilabschnitt Rasengleis zwischen Hauptfriedhof und Am Kreuzchen bzw. Richtung Volkenroder Weg; befestigte Querungen ausgespart."
+  },
+  {
+    "segment_id": "sg-o308382109-o265225184",
+    "from_m": 630.9,
+    "to_m": 694.8,
+    "source": "TLBG DOP20 RGB/CIR, Aufnahme 2024-05-01; EVAG Bauhistorie 1997–2007; optische Grenzen angenähert",
+    "evidence": "assumed",
+    "note": "Teilabschnitt Rasengleis zwischen Hauptfriedhof und Am Kreuzchen bzw. Richtung Volkenroder Weg; befestigte Querungen ausgespart."
+  },
+  {
+    "segment_id": "sg-o3092075742-o1439219094",
+    "from_m": 1944.2,
+    "to_m": 2489.1,
+    "source": "TLBG DOP20 RGB/CIR, Aufnahme 2024-05-01; EVAG Bauhistorie 1997–2007; optische Grenzen angenähert",
+    "evidence": "assumed",
+    "note": "Teilabschnitt Rasengleis zwischen Hauptfriedhof und Am Kreuzchen bzw. Richtung Volkenroder Weg; befestigte Querungen ausgespart."
+  },
+  {
+    "segment_id": "sg-o308382109-o265225184",
+    "from_m": 63.7,
+    "to_m": 607.8,
+    "source": "TLBG DOP20 RGB/CIR, Aufnahme 2024-05-01; EVAG Bauhistorie 1997–2007; optische Grenzen angenähert",
+    "evidence": "assumed",
+    "note": "Teilabschnitt Rasengleis zwischen Hauptfriedhof und Am Kreuzchen bzw. Richtung Volkenroder Weg; befestigte Querungen ausgespart."
+  }
+],
  "grass_between": [
    {"stops": ["egapark", "Messe"], "source": "EVAG, Weg zum Erfurt CityTakt 1997-2007: 1.900 m Rasengleis, Ausdehnung angenommen"}
  ],

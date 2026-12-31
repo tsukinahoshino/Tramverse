@@ -468,7 +468,40 @@ def add_wire(mesh, a, b, height, corner):
     mesh.face(upright, [(0, 1, 2), (0, 2, 3)], (a[1][0], 0.0, -a[1][1]), WIRE, across)
 
 
-def build_track(track, origin, gauge_m, near=True):
+def visual_grass_spans(track, entries):
+    """Prüft bezeugte, nur abschnittsweise grüne Bettungen auf unveränderten Gleisachsen.
+    
+    Das Segment behält bei gemischtem Belag seinen bisherigen Oberflächenwert.
+    Grenzen sind Modellannahmen; kein Einfluss auf Fahrweg, Tempo oder Fahrphysik.
+    """
+    segments = {segment["id"]: segment for segment in track["segments"]}
+    out = defaultdict(list)
+    for entry in entries:
+        sid = entry["segment_id"]
+        segment = segments.get(sid)
+        if segment is None or segment["track_body"] != "separate" or segment["surface"] != "unknown":
+            raise GeoImportError(f"Rasengleis-Teilabschnitt {sid}: kein eigener Bahnkörper mit unbekanntem Belag")
+        a, b = float(entry["from_m"]), float(entry["to_m"])
+        if not math.isfinite(a) or not math.isfinite(b) or not (0 <= a < b <= geo.alignment_length(segment["alignment"])):
+            raise GeoImportError(f"Rasengleis-Teilabschnitt {sid}: Metergrenzen unzulässig")
+        if entry.get("evidence") != "assumed" or not entry.get("source"):
+            raise GeoImportError(f"Rasengleis-Teilabschnitt {sid}: Modellherkunft fehlt")
+        out[sid].append((a, b))
+    for sid, spans in out.items():
+        spans.sort()
+        if any(a[1] > b[0] for a, b in zip(spans, spans[1:])):
+            raise GeoImportError(f"Rasengleis-Teilabschnitt {sid}: überlappende Metergrenzen")
+    return dict(out)
+
+
+def bed_sections(a, b, base, spans):
+    """Nur die Bettung an den angegebenen Grenzen teilen, nicht Schienen oder Fahrdraht."""
+    cuts = [a] + sorted({p for span in spans for p in span if a < p < b}) + [b]
+    return [(u, v, "grass" if any(x <= (u + v) / 2 < y for x, y in spans) else base)
+            for u, v in zip(cuts, cuts[1:])]
+
+
+def build_track(track, origin, gauge_m, near=True, grass_spans=None):
     """Gleis je Kachel: {Kachel: Model}. Aus der Nähe mit feinen Bögen, Rillen und Fahrdraht, sonst nur Bettung und Schienen."""
     at, out = _axis(track, origin), defaultdict(Model)
     offset = np.array((origin["easting_m"], origin["northing_m"]))
@@ -477,16 +510,21 @@ def build_track(track, origin, gauge_m, near=True):
         stations = track_stations(s, 0.004 if near else 0.03)
         wired = next((o for o in s["overhead"] if o["kind"] != "none"), None)
         wire = ((wired["contact_wire_height_m"] or {}).get("value") or WIRE_HEIGHT_M) if wired else None
-        color = BED[s["surface"]]
-        half = PAVED_HALF_M if s["surface"] == "paving" else BED_HALF_M
-        previous = at(s["id"], stations[0])
+        spans = (grass_spans or {}).get(s["id"], ())
+        previous_m = stations[0]
+        previous = at(s["id"], previous_m)
         for metre in stations[1:]:
             here = at(s["id"], metre)
             key = _tile((previous[0] + here[0]) / 2, origin)
             corner = np.array((key[0] * CHUNK, key[1] * CHUNK)) - offset
             model = out[key]
-            beds[key, color].append([(*(p + left * reach), h + BED_LIFT_M) for (p, left, h), reach in
-                                     ((previous, -half), (here, -half), (here, half), (previous, half))])
+            for u, v, surface in bed_sections(previous_m, metre, s["surface"], spans):
+                a = previous if u == previous_m else at(s["id"], u)
+                b = here if v == metre else at(s["id"], v)
+                half = PAVED_HALF_M if surface == "paving" else BED_HALF_M
+                bed_key = _tile((a[0] + b[0]) / 2, origin)
+                beds[bed_key, BED[surface]].append([(*(p + left * reach), h + BED_LIFT_M) for (p, left, h), reach in
+                                                   ((a, -half), (b, -half), (b, half), (a, half))])
             for side in (-1.0, 1.0):
                 inner = side * gauge_m / 2           # Fahrkante
                 add_strip(model["schiene"], previous, here, inner, inner + side * RAIL_HEAD_M, RAIL_LIFT_M, corner, STEEL)
@@ -494,7 +532,7 @@ def build_track(track, origin, gauge_m, near=True):
                     add_strip(model["farbe"], previous, here, inner - side * GROOVE_M, inner, RAIL_LIFT_M - 0.006, corner, GROOVE)
             if wire and near:
                 add_wire(model["fahrdraht"], previous, here, wire, corner)
-            previous = here
+            previous, previous_m = here, metre
         if near and s["surface"] == "concrete":
             _slab_joints(out, at, s["id"], stations[-1], origin, offset, gauge_m)
     add_beds(out, beds, heads, offset)
@@ -721,7 +759,7 @@ def chunk_name(key):
     return f"ch-{key[0]}-{key[1]}"
 
 
-def build(package_id, track, found, terrain, origin, area, prov, out, report, format_version, ortho=None, platform_width=None, keep=None, near_track=None, platform_back="slab"):
+def build(package_id, track, found, terrain, origin, area, prov, out, report, format_version, ortho=None, platform_width=None, keep=None, near_track=None, platform_back="slab", grass_spans=None):
     """Schreibt die Netze nach <out>/geometry und gibt city.json sowie die benutzten Kacheln zurück."""
     budgets = contracts.read_json(contracts.CONTRACTS / "budgets.android.json")["per_chunk"]
     node_heights = [n["position"][2] for n in track["nodes"]]
@@ -787,7 +825,7 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
     if prepared:
         report.note("Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst")
 
-    rails, rails_far = (build_track(track, origin, (track["gauge_mm"]["value"] or 1435) / 1000, near) for near in (True, False))
+    rails, rails_far = (build_track(track, origin, (track["gauge_mm"]["value"] or 1435) / 1000, near, grass_spans) for near in (True, False))
     decks = build_platforms(track, origin, platform_width or {}, platform_back, (track["gauge_mm"]["value"] or 1435) / 1000)
     pieces = formation_pieces(track, origin) if terrain else {}
 

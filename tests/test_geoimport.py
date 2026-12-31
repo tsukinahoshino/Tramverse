@@ -749,3 +749,30 @@ def test_platform_span_override_keeps_stop_and_unknown_dimensions():
     assert p["height_mm"]["value"] is None
     with pytest.raises(GeoImportError):
         scene.apply_platform_span_overrides(track, origin, {}, [{**entry, "from_m": 5.0}], Report())
+
+
+def test_visual_grass_spans_are_bounded_and_do_not_change_track():
+    track = _crossing_platform_track()
+    for s in track["segments"]:
+        s.update(surface="unknown", track_body="separate", overhead=[])
+    entries = [{"segment_id": "main", "from_m": 8.0, "to_m": 19.0, "source": "Testluftbild", "evidence": "assumed"},
+               {"segment_id": "main", "from_m": 23.0, "to_m": 32.0, "source": "Testluftbild", "evidence": "assumed"}]
+    original = json.dumps(track, sort_keys=True)
+    spans = scene.visual_grass_spans(track, entries)
+    assert scene.bed_sections(0.0, 40.0, "unknown", spans["main"]) == [
+        (0.0, 8.0, "unknown"), (8.0, 19.0, "grass"), (19.0, 23.0, "unknown"),
+        (23.0, 32.0, "grass"), (32.0, 40.0, "unknown")]
+    assert json.dumps(track, sort_keys=True) == original
+    for change in ({"segment_id": "nicht-da"}, {"from_m": -1}, {"to_m": 81}, {"evidence": "original"}, {"source": ""}):
+        with pytest.raises(GeoImportError):
+            scene.visual_grass_spans(track, [{**entries[0], **change}])
+    with pytest.raises(GeoImportError):
+        scene.visual_grass_spans(track, [entries[0], {**entries[1], "from_m": 18}])
+    origin = {"easting_m": 0.0, "northing_m": 0.0}
+    plain = scene.build_track(track, origin, 1.0, True)
+    painted = scene.build_track(track, origin, 1.0, True, spans)
+    assert set(plain) == set(painted)
+    for key in plain:
+        assert plain[key]["schiene"].positions == painted[key]["schiene"].positions
+        assert plain[key]["farbe"].positions == painted[key]["farbe"].positions
+    assert json.dumps(track, sort_keys=True) == original

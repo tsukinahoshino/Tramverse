@@ -21,6 +21,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - größte Abweichung von der OSM-Linie m: 1.75
 - kleinster rekonstruierter Radius m: 6.3
 - Segmente mit Rasengleis, Lage angenommen: 3
+- Rasengleis-Teilabschnitte nach Luftbild (Grenzen angenommen): 6
 - Steilste Gleisneigung Promille: 59.7
 - Segmente mit angeglichener Höhe: 74
 - Gebäude aus sich überschneidenden Dateien, nur einmal übernommen: 41
@@ -162,6 +163,7 @@ Rohimport. Nichts davon ist abgenommen (workflow raw); ein Paket im Kanal stable
 - pf-urbicher-kreuz-2: Kante laut OSM 4.6 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-urbicher-kreuz-3: Kante laut OSM 3.3 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
 - pf-urbicher-kreuz-4: Kante laut OSM 3.1 m neben der Gleisachse, gezeichnet wird sie bei 1,25 m
+- Gemischte Beläge bleiben im Gleisgraphen unbekannt; nur die Bettung der bezeugten Meterabschnitte wird grün dargestellt. Gleisachse, Fahrplan und Tempolimits bleiben unverändert.
 - 74 Segmente an Brückenenden, Unterführungen und zu steilen Stellen in der Höhe angeglichen, höchstens 3.8 m. Grenze 60 Promille angenommen
 - Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst
 - ch-2563-22604: Mittelbereich vereinfacht auf Rechtecke der größten Gebäude

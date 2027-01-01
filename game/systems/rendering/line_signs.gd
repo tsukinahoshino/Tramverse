@@ -6,6 +6,10 @@ extends RefCounted
 ## So heißt die Fläche im gebauten Paket (tools/godot/model_vehicle.gd). Ältere Pakete kennen sie nicht.
 const SURFACE := "anzeige"
 const AMBER := Color(1.0, 0.62, 0.08)
+## Erfurter Combino Advanced (2002–2005): grüne Anzeige (Fläche „anzeige-gruen“). Classic und Tramlink bleiben orange.
+const GREEN := Color(0.55, 1.0, 0.2)
+## Ziele mit Park-and-ride-Zeichen in der Anzeige, belegt durch Fotos aus Erfurt.
+const PARK_AND_RIDE := {"Urbicher Kreuz": "Urbicher Kreuz", "P+R-Platz Messe": "Messe"}
 const FONT_PX := 64
 ## Ab dieser Breite steht neben der Nummer auch das Ziel.
 const WIDE_M := 0.3
@@ -39,7 +43,7 @@ func fields(scene: Node3D) -> Array:
 	var out := []
 	for part: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
 		for surface in part.mesh.get_surface_count():
-			if (part.mesh as ArrayMesh) == null or (part.mesh as ArrayMesh).surface_get_name(surface) != SURFACE:
+			if (part.mesh as ArrayMesh) == null or not (part.mesh as ArrayMesh).surface_get_name(surface).begins_with(SURFACE):
 				continue
 			var points: PackedVector3Array = part.mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
 			var box := AABB(points[0], Vector3.ZERO)
@@ -51,7 +55,7 @@ func fields(scene: Node3D) -> Array:
 			var label := Label3D.new()
 			label.font_size = FONT_PX
 			label.outline_size = 0
-			label.modulate = AMBER
+			label.modulate = GREEN if (part.mesh as ArrayMesh).surface_get_name(surface).ends_with("gruen") else AMBER
 			label.double_sided = false
 			label.visible = false
 			label.position = Vector3(middle.x, middle.y, (box.end.z if outward > 0.0 else box.position.z) + 0.012 * outward)
@@ -79,8 +83,39 @@ func show(fields_of_tram: Array, line: String, destination: String) -> void:
 		if not label.visible:
 			continue
 		var width: float = field[4]
+		var park: bool = width >= WIDE_M and PARK_AND_RIDE.has(destination)
 		label.text = "%s  %s" % [line, destination] if width >= WIDE_M else line
+		if park:
+			label.text = "%s  P+R %s" % [line, PARK_AND_RIDE[destination]]
 		var font := label.font if label.font else ThemeDB.fallback_font
 		var size := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_PX)
 		var height: float = label.get_meta(&"height_m")
 		label.pixel_size = minf(height * 1.25 / FONT_PX, (maxf(width, 0.22) if width < WIDE_M else width * 1.15) / size.x)
+		_frame(label, font, line + "  " if park else "", size, park)
+
+
+## Rahmen um „P+R“, vier schmale Streifen in der Schriftfarbe. Ein alter Rahmen wird entfernt.
+func _frame(label: Label3D, font: Font, before: String, size: Vector2, wanted: bool) -> void:
+	for old in label.find_children("PR_*", "MeshInstance3D", false, false):
+		old.free()
+	if not wanted:
+		return
+	var px := label.pixel_size
+	var left := (-size.x / 2.0 + font.get_string_size(before, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_PX).x - 4.0) * px
+	var width := (font.get_string_size("P+R", HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_PX).x + 8.0) * px
+	var high := FONT_PX * 0.86 * px
+	var line := FONT_PX * 0.06 * px
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.albedo_color = label.modulate
+	var bars := [[width, line, width / 2.0, high / 2.0], [width, line, width / 2.0, -high / 2.0],
+		[line, high, 0.0, 0.0], [line, high, width, 0.0]]
+	for i in bars.size():
+		var bar := MeshInstance3D.new()
+		bar.name = "PR_%d" % i
+		var quad := QuadMesh.new()
+		quad.size = Vector2(bars[i][0], bars[i][1])
+		quad.material = glow
+		bar.mesh = quad
+		bar.position = Vector3(left + bars[i][2], bars[i][3], 0.001)
+		label.add_child(bar)

@@ -25,7 +25,7 @@ const STRIP_FRAME := Color("101214")
 const BELLOWS_OVERLAP_M := 0.13
 ## Name in der Datei -> Material des Pakets. Lichter leuchten in der Farbe des Pakets, alles andere behält seine Farbe.
 const MATERIALS := {"Lack_": "lack", "Glas_": "glas", "Innenraum_": "innen", "Gummi_": "farbe", "Metall_": "farbe", "Dach_": "farbe", "Fahrwerk_": "farbe",
-	"Lampenglas_": "farbe", "Licht_Weiss": "licht-weiss", "Licht_Rot": "licht-rot", "Licht_Orange": "licht-gelb", "Licht_Innen": "licht-innen", "LED_": "anzeige"}
+	"Lampenglas_": "farbe", "Licht_Weiss": "licht-weiss", "Licht_Rot": "licht-rot", "Licht_Orange": "licht-gelb", "Licht_Innen": "licht-innen", "LED_": "anzeige", "LED_Gruen": "anzeige-gruen"}
 ## Das Pult liefert die Fahrerstandsszene. Vom Fahrerplatz der Datei bleiben Boden, Sitz und Rückwand.
 const CAB_PARTS := ["Innenraum_", "Lack_Hellgrau", "Glas_"]
 
@@ -409,7 +409,7 @@ func _pantographs(wagon: String, body: Dictionary, origin: Vector3) -> void:
 		var head := _place("Pantograph_Head" + number)
 		if arms:
 			# Abgesenkt und beweglich: Jeder Knoten liegt in seinem unteren Gelenk, die App rechnet daraus jede Stellung.
-			var low := foot + Vector3(0, 0.20, -0.42)
+			var low := foot + Vector3(0, 0.045, -0.28)
 			var folded := _knee(foot, low, knee.distance_to(foot), head.distance_to(knee))
 			var items: Array = arms[bases.find(base)]
 			for piece: Array in [["Pantograph_LowerArm", foot, _swing(foot, knee, foot, folded)], ["Pantograph_UpperArm", folded, _swing(knee, head, folded, low)],
@@ -420,7 +420,7 @@ func _pantographs(wagon: String, body: Dictionary, origin: Vector3) -> void:
 				part.position = piece[1] - origin
 				_attach.call(_root, items[["Pantograph_LowerArm", "Pantograph_UpperArm", "Pantograph_Head"].find(piece[0])], part)
 			continue
-		for state: Array in [["pantograph_raised", Vector3(0, 5.40, foot.z + 0.20)], ["pantograph_lowered", foot + Vector3(0, 0.20, -0.42)]]:
+		for state: Array in [["pantograph_raised", Vector3(0, 5.40, foot.z + 0.20)], ["pantograph_lowered", foot + Vector3(0, 0.045, -0.28)]]:
 			var target: Vector3 = state[1]
 			var bend := _knee(foot, target, knee.distance_to(foot), head.distance_to(knee))
 			var items: Array = parts.get(state[0], []).filter(func(item: String) -> bool: return item.begins_with(path))

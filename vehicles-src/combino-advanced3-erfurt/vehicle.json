@@ -1,0 +1,544 @@
+{
+ "format": "tramverse.vehicle",
+ "format_version": "1.7.0",
+ "id": "vh-combino-advanced3-erfurt",
+ "type_name": "Siemens Combino Advanced dreiteilig (Platzhalter)",
+ "manufacturer": "Siemens",
+ "build_years": {
+  "from": "2002",
+  "to": "2005"
+ },
+ "reconstruction": {
+  "level": 5,
+  "license_id": "lic-projekt",
+  "rights_holder": null,
+  "permission_reference": null,
+  "meta": "mt-combinoadvanced3erfurt-angenommen"
+ },
+ "gauge_mm": {
+  "value": 1000,
+  "meta": "mt-combinoadvanced3erfurt-wagenpark"
+ },
+ "length_m": {
+  "value": 20.04,
+  "meta": "mt-combinoadvanced3erfurt-angenommen"
+ },
+ "width_m": {
+  "value": 2.3,
+  "meta": "mt-combinoadvanced3erfurt-angenommen"
+ },
+ "height_m": {
+  "value": 3.5,
+  "meta": "mt-combinoadvanced3erfurt-angenommen"
+ },
+ "mass_empty_kg": {
+  "value": 23500,
+  "meta": "mt-combinoadvanced3erfurt-angenommen"
+ },
+ "mass_max_kg": {
+  "value": 31375,
+  "meta": "mt-combinoadvanced3erfurt-angenommen"
+ },
+ "rotating_mass_factor": {
+  "value": 1.1,
+  "meta": "mt-combinoadvanced3erfurt-angenommen"
+ },
+ "capacity": {
+  "seated": {
+   "value": 37,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  "standing": {
+   "value": 68,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  }
+ },
+ "max_speed_kmh": {
+  "value": 70,
+  "meta": "mt-combinoadvanced3erfurt-angenommen"
+ },
+ "operation": {
+  "deadman": "lever",
+  "doors": "request",
+  "failures": [
+   "door-jam",
+   "door-sensor",
+   "sand-empty",
+   "headlight-out",
+   "indicator-out",
+   "bell-out",
+   "wiper-out",
+   "battery-weak",
+   "motor-out",
+   "brake-weak",
+   "flat-wheel",
+   "pantograph-worn",
+   "deadman-out",
+   "converter-out"
+  ],
+  "fleet_numbers": {
+   "value": [
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709,
+    710,
+    711,
+    712
+   ],
+   "meta": "mt-combinoadvanced3erfurt-wagenpark"
+  },
+  "meta": "mt-combinoadvanced3erfurt-angenommen"
+ },
+ "bodies": [
+  {
+   "id": "a",
+   "length_m": {
+    "value": 6.5,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "mass_share": 0.3244
+  },
+  {
+   "id": "b",
+   "length_m": {
+    "value": 7.04,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "mass_share": 0.3513
+  },
+  {
+   "id": "c",
+   "length_m": {
+    "value": 6.5,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "mass_share": 0.3243
+  }
+ ],
+ "bogies": [
+  {
+   "id": "d1",
+   "body_id": "a",
+   "offset_m": {
+    "value": 4.25,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "wheel_diameter_mm": {
+    "value": 600,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "powered": true,
+   "load_share": 0.5
+  },
+  {
+   "id": "d2",
+   "body_id": "c",
+   "offset_m": {
+    "value": 15.79,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "wheel_diameter_mm": {
+    "value": 600,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "powered": true,
+   "load_share": 0.5
+  }
+ ],
+ "joints": [
+  {
+   "id": "g1",
+   "front_body_id": "a",
+   "rear_body_id": "b",
+   "kind": "suspended",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3erfurt-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3erfurt-unbekannt"
+   }
+  },
+  {
+   "id": "g2",
+   "front_body_id": "b",
+   "rear_body_id": "c",
+   "kind": "suspended",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3erfurt-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3erfurt-unbekannt"
+   }
+  }
+ ],
+ "traction": {
+  "control": "inverter",
+  "power_continuous_kw": {
+   "value": 200,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  "effort": {
+   "points": [
+    [
+     0,
+     29.7
+    ],
+    [
+     24,
+     29.7
+    ],
+    [
+     30,
+     23.8
+    ],
+    [
+     40,
+     17.8
+    ],
+    [
+     50,
+     14.3
+    ],
+    [
+     60,
+     11.9
+    ],
+    [
+     70,
+     10.2
+    ]
+   ],
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  "auxiliary_kw": {
+   "value": 20,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  }
+ },
+ "brakes": [
+  {
+   "id": "eb",
+   "kind": "electrodynamic",
+   "effort": {
+    "points": [
+     [
+      0,
+      0.0
+     ],
+     [
+      2,
+      0.0
+     ],
+     [
+      7,
+      33.8
+     ],
+     [
+      40,
+      33.8
+     ],
+     [
+      50,
+      27.0
+     ],
+     [
+      60,
+      22.5
+     ],
+     [
+      70,
+      19.3
+     ]
+    ],
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "response_s": {
+    "value": 0.35,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "used_in": [
+    "service",
+    "emergency"
+   ]
+  },
+  {
+   "id": "sb",
+   "kind": "friction",
+   "effort": {
+    "points": [
+     [
+      0,
+      38.0
+     ],
+     [
+      70,
+      38.0
+     ]
+    ],
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "response_s": {
+    "value": 0.5,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "used_in": [
+    "service",
+    "emergency"
+   ]
+  },
+  {
+   "id": "mg",
+   "kind": "magnetic_track",
+   "effort": {
+    "points": [
+     [
+      0,
+      54.9
+     ],
+     [
+      10,
+      47.3
+     ],
+     [
+      20,
+      42.2
+     ],
+     [
+      40,
+      36.3
+     ],
+     [
+      60,
+      32.5
+     ],
+     [
+      70,
+      31.2
+     ]
+    ],
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "response_s": {
+    "value": 0.2,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "used_in": [
+    "emergency"
+   ]
+  },
+  {
+   "id": "fs",
+   "kind": "spring_applied",
+   "effort": {
+    "points": [
+     [
+      0,
+      28.7
+     ],
+     [
+      70,
+      28.7
+     ]
+    ],
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "response_s": {
+    "value": 1.0,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "used_in": [
+    "parking"
+   ]
+  }
+ ],
+ "brake_control": {
+  "service_deceleration_mps2": {
+   "value": 1.25,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  "emergency_wheel_deceleration_mps2": {
+   "value": 1.9,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  "jerk_mps3": {
+   "value": 1.2,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  "door_release_max_kmh": {
+   "value": 3,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  }
+ },
+ "resistance": {
+  "a_n": {
+   "value": 1387,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  "b_n_per_kmh": {
+   "value": 9.2,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  "c_n_per_kmh2": {
+   "value": 0.35,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  "curve_n_m_per_kg": {
+   "value": 3.5,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  }
+ },
+ "pantographs": [
+  {
+   "id": "sa",
+   "offset_m": {
+    "value": 12.5,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "working_height_min_m": {
+    "value": 4.0,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "working_height_max_m": {
+    "value": 6.2,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "id": "t1",
+   "body_id": "a",
+   "side": "right",
+   "offset_m": {
+    "value": 2.12,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "width_m": {
+    "value": 0.8,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   }
+  },
+  {
+   "id": "t2",
+   "body_id": "b",
+   "side": "right",
+   "offset_m": {
+    "value": 8.22,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "width_m": {
+    "value": 1.276,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   }
+  },
+  {
+   "id": "t3",
+   "body_id": "b",
+   "side": "right",
+   "offset_m": {
+    "value": 11.82,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "width_m": {
+    "value": 1.276,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   }
+  },
+  {
+   "id": "t4",
+   "body_id": "c",
+   "side": "right",
+   "offset_m": {
+    "value": 17.92,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   },
+   "width_m": {
+    "value": 0.8,
+    "meta": "mt-combinoadvanced3erfurt-angenommen"
+   }
+  }
+ ],
+ "cabs": [
+  {
+   "cab_id": "cb-combino-advanced3-erfurt-a",
+   "position": "front"
+  }
+ ],
+ "visual": {
+  "scene": "vehicles/vh-combino-advanced3-erfurt/model.scn",
+  "body_nodes": {
+   "a": "WagenA",
+   "b": "WagenB",
+   "c": "WagenC"
+  },
+  "bogie_nodes": {
+   "d1": "DrehgestellD1",
+   "d2": "DrehgestellD2"
+  },
+  "part_nodes": {
+   "doors": {
+    "t1": [
+     "WagenA/TuerT1A"
+    ],
+    "t2": [
+     "WagenB/TuerT2A",
+     "WagenB/TuerT2B"
+    ],
+    "t3": [
+     "WagenB/TuerT3A",
+     "WagenB/TuerT3B"
+    ],
+    "t4": [
+     "WagenC/TuerT4A"
+    ]
+   },
+   "wheelsets": {
+    "d1": [
+     "DrehgestellD1/Achse1",
+     "DrehgestellD1/Achse2"
+    ],
+    "d2": [
+     "DrehgestellD2/Achse1",
+     "DrehgestellD2/Achse2"
+    ]
+   },
+   "pantographs": [
+    [
+     "WagenB/Unterarm",
+     "WagenB/Oberarm",
+     "WagenB/Wippe"
+    ]
+   ],
+   "headlights": [
+    "WagenA/Scheinwerfer"
+   ],
+   "taillights": [],
+   "brakelights": [],
+   "indicators_left": [
+    "WagenA/BlinkerLinks"
+   ],
+   "indicators_right": [
+    "WagenA/BlinkerRechts"
+   ]
+  }
+ },
+ "meta": "mt-combinoadvanced3erfurt-wagenpark"
+}

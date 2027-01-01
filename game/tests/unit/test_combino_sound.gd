@@ -3,7 +3,7 @@ extends "res://addons/gut/test.gd"
 const Sounds := preload("res://systems/rendering/sounds.gd")
 
 func test_combino_family_ids() -> void:
-	for id in ["vh-combino-potsdam", "vh-combino-xl-potsdam", "vh-combino-advanced-erfurt", "vh-combino-classic-erfurt", "vh-atw-potsdam-400"]:
+	for id in ["vh-combino-potsdam", "vh-combino-xl-potsdam", "vh-combino-advanced-erfurt", "vh-combino-classic-erfurt", "vh-combino-advanced3-erfurt", "vh-atw-potsdam-400"]:
 		assert_false(Sounds.has_traction_placeholder(id), id)
 	for id in ["vh-skoda-48t", "vh-tramlink-potsdam", "vh-variobahn-potsdam", "vh-ktnf6-brandenburg", "vh-atw-potsdam-303"]:
 		assert_true(Sounds.has_traction_placeholder(id), id)

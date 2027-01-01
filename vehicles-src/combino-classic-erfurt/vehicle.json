@@ -409,7 +409,7 @@
   {
    "id": "sa",
    "offset_m": {
-    "value": 10.02,
+    "value": 12.5,
     "meta": "mt-combinoclassicerfurt-angenommen"
    },
    "working_height_min_m": {
@@ -520,6 +520,13 @@
      "DrehgestellD2/Achse2"
     ]
    },
+   "pantographs": [
+    [
+     "WagenB/Unterarm",
+     "WagenB/Oberarm",
+     "WagenB/Wippe"
+    ]
+   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -536,13 +543,6 @@
    "indicators_right": [
     "WagenA/BlinkerRechts",
     "WagenC/BlinkerRechts"
-   ],
-   "pantographs": [
-    [
-     "WagenB/Unterarm",
-     "WagenB/Oberarm",
-     "WagenB/Wippe"
-    ]
    ]
   }
  },

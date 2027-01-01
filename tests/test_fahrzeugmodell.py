@@ -21,7 +21,7 @@ LIBRARY = ROOT / "vehicles-src"
 CITIES = {"brandenburg-havel-current": ["skoda-48t", "mgt6d-brandenburg", "ktnf6-brandenburg"],
           "potsdam-current": ["tramlink-potsdam", "combino-potsdam", "combino-xl-potsdam", "variobahn-potsdam", "kt4dm-potsdam"],
           "frankfurt-oder-current": ["skoda-46t-frankfurt"], "cottbus-current": ["skoda-47t-cottbus", "ktnf6-cottbus"],
-          "erfurt-current": ["tramlink-erfurt", "combino-advanced-erfurt", "combino-classic-erfurt"]}
+          "erfurt-current": ["tramlink-erfurt", "combino-advanced-erfurt", "combino-classic-erfurt", "combino-advanced3-erfurt"]}
 VEHICLES = {name: f"vh-{name}" for names in CITIES.values() for name in names}
 both = pytest.mark.parametrize("name", VEHICLES)
 needs_godot = pytest.mark.skipif(not os.environ.get("GODOT"), reason="GODOT nicht gesetzt")
@@ -42,6 +42,9 @@ def test_import_takes_the_model(tmp_path, name):
 @pytest.mark.parametrize("city, name", [(city, name) for city, names in CITIES.items() for name in names]
                          + [("potsdam-current", "atw-potsdam-400")])
 def test_city_package_has_the_model_of_the_library(city, name):
+    # Potsdam (ganzes Netz) liegt nicht im Repository, der Import erzeugt es. Dort darf vorher nichts liegen.
+    if not (ROOT / "packages-src" / city / "city.json").is_file():
+        pytest.skip("Quellpaket nicht importiert")
     copy = ROOT / "packages-src" / city / "geometry" / "vehicles" / f"vh-{name}" / "model.glb"
     library = LIBRARY / name / "model.glb"
     # Vergleiche Prüfsummen statt einer vollständigen Binär-Diff-Ausgabe im CI-Log.

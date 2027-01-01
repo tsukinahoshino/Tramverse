@@ -11,6 +11,7 @@ PARKED = {
     "skoda-47t-cottbus": "right",
     "combino-classic-erfurt": "left",
     "combino-advanced-erfurt": "left",
+    "combino-advanced3-erfurt": "left",
     "mgt6d-brandenburg": "right",
     "variobahn-potsdam": "right",
     "tramlink-erfurt": "left",

@@ -37,6 +37,7 @@ SOURCES = {
     "wiki-variobahn": ("Variobahn", "Wikipedia", "https://de.wikipedia.org/wiki/Variobahn"),
     "traminfo-erfurt": ("Wagenpark Erfurt", "tram-info.de", "https://www.tram-info.de/wagenp/erfurt.php"),
     "bahn-erfurt": ("Wagenpark Arbeitswagen", "strassenbahn-erfurt.de", "https://www.strassenbahn-erfurt.de/wagenpark/arbeitswagen/"),
+    "bahn-erfurt-advanced3": ("Wagenpark Combino Advanced dreiteilig", "strassenbahn-erfurt.de", "https://www.strassenbahn-erfurt.de/wagenpark/combino/advanced3/"),
     "wiki-erfurt": ("Straßenbahn Erfurt", "Wikipedia", "https://de.wikipedia.org/wiki/Straßenbahn_Erfurt"),
     "wiki-t262": ("Gothawagen T2-62", "Wikipedia", "https://de.wikipedia.org/wiki/Gothawagen_T2-62"),
     "wiki-forcity": ("Škoda ForCity", "Wikipedia", "https://de.wikipedia.org/wiki/Škoda_ForCity"),
@@ -117,6 +118,10 @@ TYPES |= {
                      offen=("mass", "power", "height", "length", "control"), seated=37, standing=68, deadman="lever", auxiliary=20, service=1.25,
                      note="Combino Classic in Erfurt: dreiteiliger Einrichtungswagen, 20,0 m lang, 2,30 m breit, 70 km/h, 37 Sitz- und 68 Stehplätze, gebaut 2011 bis 2012.",
                      guess="Leermasse, Leistung, Höhe und die Länge von 20,04 m im Modell. Im Spiel fährt der Wagen allein."),
+    "Combino3A": dict(source="wiki-combino", maker="Siemens", mass=23500, speed=70, power=200, height=3.50, control="inverter",
+                      offen=("mass", "speed", "power", "height", "length", "seated", "standing", "control", "width"), seated=37, standing=68, deadman="lever", auxiliary=20, service=1.25,
+                      note="Combino Advanced in Erfurt: zwölf dreiteilige Einrichtungswagen, gebaut 2002 bis 2005.",
+                      guess="Leermasse, Leistung, Höchstgeschwindigkeit, Plätze, Höhe, Breite und die Länge von 20,04 m, übernommen vom Combino Classic. Im Spiel fährt der Wagen allein."),
 }
 COMBINO_DRAWING = ("siemens-combino", "Aus der Seitenansicht in der Broschüre gemessen, Maßstab über die Gesamtlänge von 41,63 m, Genauigkeit etwa 5 cm: Länge der Wagenteile, Lage der Fahrwerke, Türen und des "
                    "Stromabnehmers. Die Lagen sind symmetrisch gerundet.")
@@ -137,6 +142,8 @@ PASSENGER = {
                             sources=["traminfo-erfurt", "wiki-tramlink"], note="siebenteilig, Nummern 801 bis 814, einer davon abgestellt, 815 noch ohne Einsatz, Stand Dezember 2026."),
     "combino-advanced-erfurt": dict(model="Erfurt_Combino_Advanced_5Teilig", kind="Combino5A", name="Siemens Combino Advanced", home="Erfurt", years={"from": "2002", "to": "2005"},
                                     numbers=[n for n in range(628, 657) if n != 636], sources=["traminfo-erfurt", "wiki-combino"], note="fünfteilig, Nummern 628 bis 656, davon 636 abgestellt, Stand Dezember 2026."),
+    "combino-advanced3-erfurt": dict(model="Erfurt_Combino_Advanced_3Teilig", kind="Combino3A", name="Siemens Combino Advanced dreiteilig", home="Erfurt", years={"from": "2002", "to": "2005"},
+                                     numbers=[*range(701, 713)], sources=["traminfo-erfurt", "bahn-erfurt-advanced3"], note="dreiteilig, Nummern 701 bis 712, laut tram-info.de keiner abgestellt, Stand Dezember 2026."),
     "combino-classic-erfurt": dict(model="Erfurt_Combino_Classic_3Teilig", kind="Combino3", name="Siemens Combino Classic", home="Erfurt", years={"from": "2011", "to": "2012"}, numbers=[*range(713, 725)],
                                    sources=["traminfo-erfurt", "wiki-combino"], note="dreiteilig, Nummern 713 bis 724, Stand Dezember 2026."),
     "combino-potsdam": dict(model="Potsdam_Combino_5Teilig", kind="Combino5", name="Siemens Combino", home="Potsdam", years={"from": "1998", "to": "1999"}, numbers=[*range(401, 409)],

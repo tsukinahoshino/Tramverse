@@ -47,6 +47,8 @@ class Tram:
 	var sign_text := ["", ""]
 	## Leuchten je Tür in der Reihenfolge des Profils.
 	var lamps: Array[Array] = []
+	## Separate rote Schließwarnleuchten auf den Türblättern der Potsdamer Combinos.
+	var closing_lamps: Array[Array] = []
 	var frames := PackedFloat64Array()
 	var sway := PackedFloat64Array()
 
@@ -74,6 +76,9 @@ var _screen := InCarScreen.new()
 var _mirror: Mirror
 var _arc: Arc
 var _door_looks := {}
+var _closing_lens_dark := _plain(Color("721c15"))
+var _closing_lens_lit := _plain(Color("ed2919"), 1.5)
+var _closing_housing := _plain(Color("e6bd16"))
 var _hall: Hall
 var _hall_place := &""
 var _headlight: SpotLight3D
@@ -360,10 +365,14 @@ func _tram(vehicle_id: StringName) -> Tram:
 	for number: int in tram.profile.doors.size():
 		var door: Dictionary = tram.profile.doors[number]
 		var leaves: Array = parts.get("doors", {}).get(door.id, [])
+		var warning: Array[MeshInstance3D] = []
 		for i in leaves.size():
 			var node: Node3D = tram.scene.get_node(leaves[i])
 			var way := -1.0 if i == 0 and leaves.size() > 1 else 1.0
 			tram.leaves.append([node, node.position, way, door.width_m.value / leaves.size() * 0.96, 1.0 if door.side == "right" else -1.0, number])
+			if i == 0 and _combino_closing_lights(vehicle_id) and node is MeshInstance3D:
+				warning.append(_closing_light(node, 1.0 if door.side == "right" else -1.0))
+		tram.closing_lamps.append(warning)
 		var lamps: Array = parts.get("door_lights", {}).get(door.id, [])
 		tram.lamps.append(lamps.map(func(path: String) -> Node: return tram.scene.get_node(path)))
 	for name: String in ["pantograph_raised", "pantograph_lowered", "headlights", "taillights", "brakelights", "indicators_left", "indicators_right"]:
@@ -375,6 +384,52 @@ func _tram(vehicle_id: StringName) -> Tram:
 		var low: Vector3 = nodes[2].position
 		tram.arms.append([nodes[0], nodes[1], nodes[2], foot, knee.distance_to(foot), low.distance_to(knee), low, Vector3(0, WIPER_M, foot.z + 0.20), knee])
 	return tram
+
+
+## Gelbe Rundfassungen am oberen Türblattrand, an der Schließkante:
+## Je Tür eine Fassung auf dem vorderen Blatt, nach dem Foto von Tw 414
+## (Siemens-Modernisierungsbroschüre 2016, Seite 1):
+## https://assets.new.siemens.com/siemens/assets/api/uuid:a4fbdcdfeb2f996950fde697aba74c98ce679b89/combino-potsdam-brochure-de.pdf
+## Rote Linse beim Schließen nach Nutzerbeschreibung, Durchmesser, Lage
+## der Einzeltür und Leuchtverhalten (Dauerlicht) sind angenähert.
+static func _combino_closing_lights(id: StringName) -> bool:
+	return id in [&"vh-combino-potsdam", &"vh-combino-xl-potsdam"]
+
+
+func _closing_light(leaf: MeshInstance3D, side: float) -> MeshInstance3D:
+	var box := leaf.get_aabb()
+	var at := Vector3(box.end.x if side > 0 else box.position.x, box.end.y - 0.085,
+		box.end.z - 0.075)
+	var bezel := _closing_disc(leaf, "Schliesswarnfassung", at + Vector3(side * 0.006, 0, 0), 0.043, 0.012, _closing_housing)
+	bezel.rotation.z = -side * PI / 2.0
+	var lens := _closing_disc(bezel, "Schliesswarnleuchte", Vector3.ZERO, 0.030, 0.008, _closing_lens_dark)
+	# Die Fassung ist um z gedreht, also zeigt ihre lokale y-Achse nach außen.
+	lens.position.y = 0.008
+	return lens
+
+
+static func _closing_disc(parent: Node3D, id: String, at: Vector3, radius: float, depth: float, look: Material) -> MeshInstance3D:
+	var part := MeshInstance3D.new()
+	part.name = id
+	var shape := CylinderMesh.new()
+	shape.top_radius = radius
+	shape.bottom_radius = radius
+	shape.height = depth
+	shape.radial_segments = 20
+	shape.rings = 1
+	part.mesh = shape
+	part.material_override = look
+	part.position = at
+	parent.add_child(part)
+	return part
+
+
+func _update_closing_lights(tram: Tram, before: TvVehicleState, now: TvVehicleState) -> void:
+	for i in tram.closing_lamps.size():
+		var opens := i < now.doors.size() and i < before.doors.size() and now.doors[i] > before.doors[i]
+		var active := i < now.door_lights.size() and now.door_lights[i] == TvVehicleState.DOOR_CLOSING and not opens
+		for lens: MeshInstance3D in tram.closing_lamps[i]:
+			lens.material_override = _closing_lens_lit if active else _closing_lens_dark
 
 
 ## Stellt die Stromabnehmer: Die Wippe fährt zwischen Ruhelage und Draht, das Knie folgt aus den Längen beider Arme.
@@ -428,6 +483,7 @@ func _pose(tram: Tram, before: TvVehicleState, now: TvVehicleState, alpha: float
 			lamp.visible = shown != TvVehicleState.DOOR_DARK
 			if lamp.visible:
 				lamp.material_override = _door_looks[shown]
+	_update_closing_lights(tram, before, now)
 	var blink := fmod(Time.get_ticks_msec() / 1000.0, 0.8) < 0.4
 	for pair: Array in [["pantograph_raised", now.pantograph_lift > 0.5], ["pantograph_lowered", now.pantograph_lift <= 0.5], ["headlights", now.headlight], ["taillights", now.headlight],
 			["brakelights", now.brake_n > 4000.0 or now.stop_brake], ["indicators_left", now.indicator_left and blink], ["indicators_right", now.indicator_right and blink]]:

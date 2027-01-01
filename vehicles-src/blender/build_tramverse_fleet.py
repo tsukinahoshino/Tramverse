@@ -809,6 +809,41 @@ def verschmelze(fz):
     fz.protokoll = protokoll
 
 
+def baue_pantographwischer(k, bvh, front, blick, layout):
+    """Fotobasierte Parklage, Koordinaten 0..1 auf der eigentlichen Fahrerscheibe.
+    x=0/1 von vorn links/rechts, Höhe 0/1 Unter-/Oberkante ohne Zielanzeige.
+    Eigene Geometrie, keine Foto-Textur. Die Lehren sind nicht vermessen.
+    """
+    kopf, d = k.kopf, k.richtung
+    z1, z2 = kopf.scheibe
+    if kopf.anzeige:
+        z2 = min(z2, kopf.anzeige[0] - kopf.anzeige[1] / 2 - 0.045)
+
+    def punkt(uv, versatz):
+        u, v = uv
+        z = z1 + (z2 - z1) * v
+        # Schmale Randreserve: das Blatt endet innerhalb der eigentlichen Scheibe.
+        halbe = k.breite(z) * kopf.s_front - 0.028
+        ort, normal = strahl(bvh, (d * (2 * u - 1) * halbe, front, z), blick)
+        return ort + normal * versatz
+
+    for lager, gelenke, blatt in layout:
+        for a, b in zip(lager, gelenke):
+            p, q = punkt(a, 0.027), punkt(b, 0.052)
+            k.stab(p, q, 0.011, 'wischerarm', segmente=8)
+            k.stab(p, p - Vector(blick) * 0.024, 0.020, 'wischerarm', segmente=8)
+        if len(gelenke) > 1:
+            k.stab(punkt(gelenke[0], 0.052), punkt(gelenke[-1], 0.052),
+                   0.012, 'wischerarm', segmente=8)
+        # Entlang der realen Frontform in mehrere Teilstücke unterteilen, damit
+        # das Wischerblatt auch bei leicht gebogener Scheibe nicht hineinragt.
+        a, b = blatt
+        punkte = [punkt((a[0] + (b[0] - a[0]) * i / 5,
+                         a[1] + (b[1] - a[1]) * i / 5), 0.031) for i in range(6)]
+        for p, q in zip(punkte, punkte[1:]):
+            k.stab(p, q, 0.013, 'wischerblatt', segmente=8)
+
+
 def baue_stirn(fz, k, bvh, w, zug):
     """Lampen, Zielanzeige, Wischer und Wagennummer. Liefert die schaltbaren Lichter."""
     kopf, d = k.kopf, k.richtung
@@ -829,7 +864,7 @@ def baue_stirn(fz, k, bvh, w, zug):
     # Rollen: vorn = Scheinwerfer, spitze = drittes Spitzenlicht oben, hinten = Schlusslicht, brems, blink = Fahrtrichtung
     # Das Spiel schaltet Scheinwerfer und Schlusslicht gemeinsam. Mit einbahnlicht trägt jedes Ende nur eins davon.
     beide = fz.d.get('zweirichter') and not fz.d.get('einbahnlicht')
-    for rolle, x, z, form in kopf.lampen:
+    for rolle, x, z, form in (fz.d.get('bug_lampen', kopf.lampen) if bug else kopf.lampen):
         zeigt = {'vorn': bug or beide, 'hinten': not bug or beide,
                  'brems': not bug or beide, 'blink': True, 'spitze': bug or beide}[rolle]
         if not zeigt:
@@ -858,7 +893,9 @@ def baue_stirn(fz, k, bvh, w, zug):
                          'led', breite=kopf.anzeige[2])
     if bug or fz.d.get('zweirichter'):
         z1, z2 = kopf.scheibe
-        if fz.d.get('potsdam_wischer'):
+        if fz.d.get('wischer_layout'):
+            baue_pantographwischer(k, bvh, front, blick, fz.d['wischer_layout'])
+        elif fz.d.get('potsdam_wischer'):
             # Foto Tw 415: Doppelarm am unteren Glasrand, Blatt seitlich
             # nahezu senkrecht. Die Parklage und Maße sind visuell angenähert.
             def auf_glass(x, z, abstand):
@@ -1244,7 +1281,7 @@ KOPF_FCB = Kopf(1.70, [(0.22, 0.10), (0.62, 0.0), (1.18, 0.0), (2.80, 0.34)], (1
                 dach=0.80, anzeige=(2.60, 0.15, 1.15), lampen=lampen(
                     0.66, 0.86, vorn1=(0, 0, (0.068,)), vorn2=(0, 0.20, (0.068,)),
                     hinten=(0, 0, (0.062,)), brems=(0, 0.20, (0.062,)),
-                    blink=(0.16, 0.10, (0.05, 0.16))) + [('spitze', 0.0, 2.74, (0.052,))])
+                    blink=(0.16, 0.10, (0.05, 0.16))) + [('spitze', 0.0, 2.74, (0.16, 0.045))])
 KOPF_CLASSIC = Kopf(1.45, [(0.22, 0.12), (0.58, 0.0), (0.98, 0.03), (2.80, 0.44)], (1.12, 2.80),
                     p=2.8, q=2.4, dach=0.55, anzeige=(2.58, 0.15, 1.10), lampen=lampen(
                         0.62, 0.80, vorn1=(0, 0, (0.075,)), vorn2=(-0.17, 0, (0.055,)),
@@ -1271,21 +1308,21 @@ KOPF_VARIO = Kopf(1.25, [(0.22, 0.10), (0.66, 0.0), (1.06, 0.0), (2.80, 0.56)], 
                   p=5.0, q=2.8, dach=0.45, s_front=0.80, anzeige=(2.58, 0.16, 1.20), lampen=lampen(
                       0.70, 0.84, vorn1=(0, 0, (0.26, 0.10)), hinten=(0, 0, (0.26, 0.10)),
                       vorn2=(-0.26, 0, (0.16, 0.10)), brems=(-0.26, 0, (0.16, 0.10)),
-                      blink=(0, 0.11, (0.26, 0.045))))
+                      blink=(0, 0.11, (0.26, 0.045))) + [('spitze', 0.0, 2.76, (0.044,))])
 KOPF_TRAMLINK = Kopf(2.05, [(0.22, 0.28), (0.60, 0.0), (0.88, 0.05), (2.80, 1.06)], (1.00, 2.80),
                      p=2.6, q=2.0, dach=0.55, anzeige=(2.56, 0.15, 1.00), lampen=lampen(
                          0.62, 0.76, vorn1=(0, 0, (0.30, 0.060)), hinten=(0, 0, (0.30, 0.060)),
                          vorn2=(-0.02, 0.10, (0.30, 0.028)), brems=(-0.02, 0.10, (0.30, 0.040)),
-                         blink=(0.02, -0.09, (0.26, 0.035))))
+                         blink=(0.02, -0.09, (0.26, 0.035))) + [('spitze', 0.0, 2.77, (0.044,))])
 KOPF_TRAMLINK_VIP = Kopf(
     1.80, [(0.20, 0.06), (0.30, 0.0), (0.72, 0.10), (1.15, 0.18), (2.88, 0.60)], (1.15, 2.88),
     p=3.4, q=2.2, dach=0.35, anzeige=(2.74, 0.15, 1.05), lampen=lampen(
         0.72, 0.92, vorn1=(-0.09, 0, (0.055,)), blink=(0.05, 0, (0.055,)),
-        hinten=(-0.09, 0, (0.055,)), brems=(-0.22, 0, (0.045,))))
+        hinten=(-0.09, 0, (0.055,)), brems=(-0.22, 0, (0.045,))) + [('spitze', 0.025, 2.91, (0.034, 0.028)), ('spitze', 0.075, 2.91, (0.034, 0.028))])
 KOPF_MGT6D = Kopf(1.05, [(0.22, 0.08), (0.60, 0.0), (1.10, 0.0), (2.80, 0.30)], (1.20, 2.80),
                   p=4.2, q=2.8, dach=0.40, s_front=0.80, anzeige=(2.60, 0.16, 1.20), wischer=2,
                   lampen=lampen(0.66, 0.86, vorn=(0, 0, (0.080,)), hinten=(-0.19, 0.03, (0.045,)),
-                                brems=(-0.19, -0.07, (0.045,)), blink=(0.17, 0, (0.050,))))
+                                brems=(-0.19, -0.07, (0.045,)), blink=(0.17, 0, (0.050,))) + [('spitze', 0.0, 2.76, (0.14, 0.055))])
 KOPF_KTNF6 = Kopf(1.0, [(0.42, 0.02), (0.80, 0.02), (0.81, 0.0), (1.42, 0.0), (2.68, 0.03)],
                   (1.42, 2.36), ecken=TATRA_ECKEN, s_front=0.6545, dach=0.55, wischer=2,
                   anzeige=(2.52, 0.14, 1.10), lampen=lampen(
@@ -1297,8 +1334,38 @@ KOPF_KT4DM = Kopf(1.0, [(0.42, 0.10), (0.80, 0.10), (1.42, 0.0), (2.68, 0.24)], 
                                 hinten=(-0.075, 0, (0.062,)), blink=(0.205, 0, (0.045, 0.13)),
                                 brems=(0.075, 0, (0.062,))))
 
+# Parklagen nach den Fahrzeugfotos in docs/wischer-referenzen.md.
+# Je Wischer: zwei (oder ein) Lagerpunkte, Gelenkpunkt(e), Blattenden.
+WISCHER_FCB = [(((.52, .035), (.57, .035)), ((.82, .53), (.85, .56)), ((.82, .035), (.85, .97)))]
+WISCHER_TRAMLINK_VIP = [(((.49, .015), (.54, .015)), ((.90, .49), (.93, .53)), ((.92, .045), (.87, .83)))]
+WISCHER_TRAMLINK_ERFURT = [(((.52, .02), (.57, .02)), ((.15, .52), (.18, .56)), ((.19, .12), (.10, .92)))]
+WISCHER_VARIO = [(((.47, -.05), (.52, -.05)), ((.91, .36), (.94, .40)), ((.94, .10), (.94, .76)))]
+WISCHER_MGT6D = [(((.53, .02), (.58, .02)), ((.91, .30), (.94, .33)), ((.94, .04), (.94, .61)))]
+WISCHER_COMBINO_CLASSIC_EF = [(((.48, .015), (.52, .015)), ((.11, .38), (.14, .40)), ((.15, .09), (.10, .66)))]
+WISCHER_COMBINO_ADVANCED_EF = [(((.38, .015), (.43, .015)), ((.08, .25), (.11, .28)), ((.10, .03), (.08, .78)))]
+WISCHER_COMBINO_400 = [(((.47, .015), (.53, .015)), ((.15, .36), (.18, .40)), ((.19, .04), (.11, .63)))]
+WISCHER_KTNF6_BRB = [
+    (((.22, -.035), (.27, -.035)), ((.50, .47), (.54, .52)), ((.55, .10), (.51, .87))),
+    (((.67, -.035), (.72, -.035)), ((.90, .47), (.94, .52)), ((.94, .10), (.90, .87))),
+]
+WISCHER_KTNF6_CB = [(((.38, -.10), (.43, -.10)), ((.10, .30), (.14, .34)), ((.15, .04), (.10, .48)))]
+WISCHER_KT4DM_VIP = [(((.47, -.08), (.52, -.08)), ((.14, .33), (.18, .37)), ((.18, .04), (.13, .70)))]
+# Belegte sichtbare Frontleuchten: Lage/Form angenähert, Schaltgruppen bleiben wie bisher.
+LAMPEN_EF_CLASSIC = [('vorn', .72, .79, (.062,)), ('vorn', .76, .99, (.046,)),
+                     ('blink', .76, .90, (.040,)), ('spitze', 0., 2.76, (.043,))]
+LAMPEN_EF_ADVANCED = [('vorn', .68, .87, (.080,)), ('blink', .54, .71, (.050,)),
+                      ('spitze', 0., 2.90, (.13, .055))]
+LAMPEN_KTNF6_BRB = [('vorn', .57, 1.05, (.085,)), ('blink', .72, 1.05, (.042,)),
+                    ('spitze', 0., 2.65, (.11, .05))]
+LAMPEN_KTNF6_CB = [('vorn', .56, 1.07, (.13, .17)), ('blink', .66, 1.07, (.07, .17)),
+                   ('spitze', 0., 2.65, (.12, .05))]
+LAMPEN_KT4DM_VIP = [('vorn', .51, 1.07, (.14, .15)), ('blink', .68, 1.07, (.08, .15)),
+                    ('spitze', 0., 2.65, (.12, .05))]
+
+
+
 # --- Gruppe 1: Škoda ForCity Plus (gemeinsame Plattform) ----------------------
-FCB = dict(laenge=28.96, breite=2.30, spur=1.000, rad=0.30, achsstand=1.80, radkasten=2.70,
+FCB = dict(wischer_layout=WISCHER_FCB, laenge=28.96, breite=2.30, spur=1.000, rad=0.30, achsstand=1.80, radkasten=2.70,
            hoehen=dict(NIEDERFLUR, geraete=3.60, dach=3.20), kopf=KOPF_FCB,
            module=[11.48, 6.00, 11.48], fahrwerke=[[(4.515, 2)], [(3.00, 2)], [(4.515, 2)]],
            laufwerke=(2,), buegel=(1, 3.00),
@@ -1322,11 +1389,11 @@ FARBEN_ERFURT = [('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 1.00, 'karminrot')
                  ('alles', 0.0, 0.40, 'dunkelgrau'), ('seite', 1.00, 2.40, 'schwarz'),
                  ('kopf', 1.00, 2.40, 'schwarz'), ('alles', 2.80, 9.0, 'karminrot'),
                  ('stirn', 1.00, 2.80, 'schwarz')]
-ERFURT_3 = dict(COMBINO, laenge=20.04, spur=1.000, module=[6.50, 7.04, 6.50],
+ERFURT_3 = dict(COMBINO, kopf=KOPF_ADVANCED, bug_lampen=LAMPEN_EF_CLASSIC, wischer_layout=WISCHER_COMBINO_CLASSIC_EF, laenge=20.04, spur=1.000, module=[6.50, 7.04, 6.50],
                 fahrwerke=[[(4.25, 2)], [], [(4.25, 2)]], laufwerke=(), buegel=(1, 3.52),
                 tueren=[COMBINO_TUER_KOPF, COMBINO_TUER_MITTE, COMBINO_TUER_KOPF],
                 farben=FARBEN_ERFURT, tuerfarbe='karminrot', ziel="1 Thüringenhalle", kupplung=0.36)
-ERFURT_5 = dict(COMBINO, laenge=31.48, spur=1.000, module=[6.50, 7.04, 4.40, 7.04, 6.50],
+ERFURT_5 = dict(COMBINO, wischer_layout=WISCHER_COMBINO_CLASSIC_EF, laenge=31.48, spur=1.000, module=[6.50, 7.04, 4.40, 7.04, 6.50],
                 fahrwerke=[[(4.25, 2)], [], [(2.20, 2)], [], [(4.25, 2)]], laufwerke=(2,),
                 buegel=(2, 2.20), farben=FARBEN_ERFURT, tuerfarbe='karminrot', ziel="5 Zoopark",
                 tueren=[COMBINO_TUER_KOPF, COMBINO_TUER_MITTE, [], COMBINO_TUER_MITTE,
@@ -1356,6 +1423,7 @@ POTSDAM_COMBINO_XL = dict(
 
 # --- Gruppe 3: weitere Niederflurbahnen ----------------------------------------
 MGT6D = dict(
+    wischer_layout=WISCHER_MGT6D,
     laenge=28.62, breite=2.30, spur=1.000, rad=0.30, achsstand=1.80, radkasten=2.60,
     hoehen=dict(NIEDERFLUR, geraete=3.45, dach=3.08), kopf=KOPF_MGT6D, module=[12.11, 4.40, 12.11],
     fahrwerke=[[(4.05, 2)], [(2.20, 1)], [(4.05, 2)]], laufwerke=(1,), buegel=(0, 8.05),
@@ -1367,6 +1435,7 @@ MGT6D = dict(
             ('alles', 2.80, 9.0, 'weiss'), ('alles', 2.62, 2.80, 'verkehrsgruen'),
             ('stirn', 1.10, 2.80, 'schwarz')])
 VARIOBAHN = dict(
+    wischer_layout=WISCHER_VARIO,
     laenge=29.97, breite=2.30, spur=1.435, rad=0.30, achsstand=1.80, radkasten=2.60,
     hoehen=NIEDERFLUR, kopf=KOPF_VARIO, module=[6.35, 6.50, 4.27, 6.50, 6.35],
     fahrwerke=[[(4.10, 2)], [], [(2.135, 2)], [], [(4.10, 2)]], laufwerke=(2,), buegel=(2, 2.135),
@@ -1379,6 +1448,7 @@ VARIOBAHN = dict(
             ('kopf', 2.40, 2.80, 'vipgruen'), ('stirn', 0.0, 0.66, 'vipgruen'),
             ('stirn', 1.06, 9.0, 'schwarz')])
 TRAMLINK = dict(
+    wischer_layout=WISCHER_TRAMLINK_ERFURT,
     laenge=42.49, breite=2.30, spur=1.000, rad=0.30, achsstand=1.80, radkasten=2.60,
     hoehen=dict(NIEDERFLUR, geraete=3.60, dach=3.18), kopf=KOPF_TRAMLINK,
     module=[6.90, 6.60, 4.30, 6.89, 4.30, 6.60, 6.90], laufwerke=(2, 3), buegel=(2, 2.15),
@@ -1400,6 +1470,7 @@ TRAMLINK_BAND_FAHRWERK = [[0.74, 1.50, 3.04, 3.80]]
 TRAMLINK_BAND_TUEREN = [[2.57, 3.53]]
 TRAMLINK_VIP_TUEREN = [(1.62, 1.30, 2), (4.48, 1.30, 2)]
 TRAMLINK_POTSDAM = dict(
+    wischer_layout=WISCHER_TRAMLINK_VIP,
     laenge=42.00, breite=2.30, spur=1.435, rad=0.3075, achsstand=1.76, radkasten=2.70,
     hoehen=dict(unten=0.20, schwelle=0.30, fenster_u=1.22, fenster_o=2.55, traufe=2.88, dach=3.38,
                 einzug=0.30, geraete=3.61, boden=0.36), kopf=KOPF_TRAMLINK_VIP, pult=0.62,
@@ -1419,7 +1490,7 @@ TRAMLINK_POTSDAM = dict(
 KT4_TUEREN = [(2.55, 1.30, 2), (6.95, 1.30, 2)]
 TATRA = dict(breite=2.20, rad=0.35, achsstand=1.90, radkasten=2.70, hoehen=HOCHFLUR)
 KTNF6 = dict(
-    TATRA, laenge=26.00, spur=1.000, kopf=KOPF_KTNF6, module=[9.055, 7.89, 9.055],
+    TATRA, wischer_layout=WISCHER_KTNF6_BRB, bug_lampen=LAMPEN_KTNF6_BRB, laenge=26.00, spur=1.000, kopf=KOPF_KTNF6, module=[9.055, 7.89, 9.055],
     fahrwerke=[[(4.60, 2)], [(1.62, 1), (6.27, 1)], [(4.60, 2)]], laufwerke=(1, 2),
     buegel=(0, 4.60), tueren=[KT4_TUEREN, [(3.945, 1.30, 2)], KT4_TUEREN],
     hoehen_mitte=dict(NIEDERFLUR, unten=0.20, schwelle=0.30, fenster_u=1.05, fenster_o=2.46,
@@ -1434,7 +1505,7 @@ KTNF6 = dict(
                lambda x, u, z, n=n: abs(x) > 0.9 and z < 1.06 and (u - 3.945) * n > 1.0)
               for u, n in ((0.31, -0.55), (7.58, 0.55))])
 KT4DM = dict(
-    TATRA, laenge=18.11, spur=1.435, kopf=KOPF_KT4DM, module=[9.055, 9.055],
+    TATRA, wischer_layout=WISCHER_KT4DM_VIP, bug_lampen=LAMPEN_KT4DM_VIP, laenge=18.11, spur=1.435, kopf=KOPF_KT4DM, module=[9.055, 9.055],
     fahrwerke=[[(4.60, 2)], [(4.60, 2)]], laufwerke=(), buegel=(0, 4.60),
     tueren=[KT4_TUEREN, KT4_TUEREN], tuerfarbe='weiss', ziel="92 Kirschallee",
     nummern=("161", "261"), nummer_stirn=(-0.45, 1.29, 0.10, 'schwarz'),
@@ -1486,7 +1557,7 @@ SPF60 = dict(breite=2.30, rad=0.33, achsstand=1.80, radkasten=2.55, spur=1.435, 
              fenster=[[[1.75, 2.75]], [[1.75, 2.75]]], buegel=(0, 4.70), tuerseiten='RL',
              tueren=[[(1.15, 0.80, 1)], [(1.15, 0.80, 1)]], tuerfarbe='orange', ziel="Schienenpflege", kupplung=0.557, pult=0.42)
 COMBINO_PROTOTYP = dict(
-    COMBINO, laenge=24.37, spur=1.435, module=[6.10, 7.05, 4.22, 7.00], zweirichter=True, einbahnlicht=True,
+    COMBINO, wischer_layout=WISCHER_COMBINO_400, laenge=24.37, spur=1.435, module=[6.10, 7.05, 4.22, 7.00], zweirichter=True, einbahnlicht=True,
     fahrwerke=[[(3.92, 2)], [], [(2.11, 2)], [(3.92, 1)]], laufwerke=(3,), buegel=(2, 2.11), tuerseiten='RL',
     tueren=[COMBINO_TUER_KOPF, COMBINO_TUER_MITTE, [], [(2.12, 0.80, 1), (5.75, 1.30, 2)]],
     tuerfarbe='vipgruen', ziel="Fahrschule", farben=POTSDAM_COMBINO['farben'], schnitte=[])
@@ -1547,14 +1618,14 @@ FUHRPARK = {
     "Potsdam_Combino_XL": POTSDAM_COMBINO_XL,
     "Erfurt_Combino_Classic_3Teilig": ERFURT_3,
     "Erfurt_Combino_Classic_5Teilig": ERFURT_5,
-    "Erfurt_Combino_Advanced_5Teilig": dict(ERFURT_5, kopf=KOPF_ADVANCED),
+    "Erfurt_Combino_Advanced_5Teilig": dict(ERFURT_5, kopf=KOPF_CLASSIC, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),
     "Erfurt_Combino_Classic_Doppeltraktion": dict(ERFURT_3, wagen=2),
     "BRB_DUEWAG_MGT6D": MGT6D,
     "Potsdam_Stadler_Variobahn": VARIOBAHN,
     "Erfurt_Stadler_Tramlink": TRAMLINK,
     "Potsdam_Stadler_Tramlink": TRAMLINK_POTSDAM,
     "BRB_Tatra_KTNF6": KTNF6,
-    "CB_Tatra_KTNF6": dict(KTNF6, nummern=("148",), ziel="4 Sachsendorf", tuerfarbe='rot', tuerfarbe_unten='rot', schnitte=[],
+    "CB_Tatra_KTNF6": dict(KTNF6, wischer_layout=WISCHER_KTNF6_CB, bug_lampen=LAMPEN_KTNF6_CB, nummern=("148",), ziel="4 Sachsendorf", tuerfarbe='rot', tuerfarbe_unten='rot', schnitte=[],
                            farben=FARBEN_ROT_WEISS + [('stirn', 1.36, 2.68, 'schwarz')]),      # Farben angenommen
     "Potsdam_Tatra_KT4DM_Solo": dict(KT4DM, nummern=("161",)),
     "Potsdam_Tatra_KT4DM_Doppeltraktion": dict(KT4DM, wagen=2),

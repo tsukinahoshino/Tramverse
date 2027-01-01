@@ -95,3 +95,7 @@ Nicht im Potsdamer Paket mit Stand 2026: der Fahrschulwagen 301 (seit 2023 im Mu
 ## Liniennummer und Ziel
 
 Die Beschriftung der Leuchtfelder im Modell (Material `LED_Bernstein`, im gebauten Paket die Fläche `anzeige`) gilt nur ohne Linie. Fährt der Wagen eine Linie, schreibt `game/systems/rendering/line_signs.gd` Linie und Ziel der Fahrt darüber, hinten nur die Nummer.
+
+## Vorbildbezogene Wischer und Türwarnleuchten
+
+Für zwölf weitere Fahrgastprofile und den Potsdamer Tw 400 enthält das Frontnetz separate Doppelarm-Wischer und Gummiblätter in der nach Vorbildfotos bestimmten Parklage; Brandenburg KTNF6 besitzt zwei. Die zwei Potsdamer Serien-Combinos behalten ihre bereits vorhandenen Wischer. Die Spitzenleuchten und einzelne Kopfformen wurden ebenfalls korrigiert, soweit die Bildreferenzen dies erlauben. Die übrigen Arbeitswagen, genaue Rückseiten und alle Maße bleiben ungeprüft. Siehe [Bildreferenzen und Grenzen](wischer-referenzen.md). Die Potsdamer Combinos besitzen jetzt an jeder Türöffnung eine gelb gefasste rote Leuchte auf dem beweglichen Türblatt; diese leuchtet nur in der Schließphase. Test: `godot --headless --path game --script res://tests/combino_door_warning_tests.gd` (Potsdam-Paket erforderlich).

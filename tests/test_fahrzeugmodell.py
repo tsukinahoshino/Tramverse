@@ -2,6 +2,7 @@
 
   GODOT=/pfad/zu/godot python -m pytest tests/test_fahrzeugmodell.py
 """
+import hashlib
 import json
 import os
 import pathlib
@@ -38,10 +39,15 @@ def test_import_takes_the_model(tmp_path, name):
     assert (tmp_path / place(name)).read_bytes() == (LIBRARY / name / "model.glb").read_bytes()
 
 
-@pytest.mark.parametrize("city, name", [(city, name) for city, names in CITIES.items() for name in names])
+@pytest.mark.parametrize("city, name", [(city, name) for city, names in CITIES.items() for name in names]
+                         + [("potsdam-current", "atw-potsdam-400")])
 def test_city_package_has_the_model_of_the_library(city, name):
-    copy = ROOT / "packages-src" / city / place(name)
-    assert copy.read_bytes() == (LIBRARY / name / "model.glb").read_bytes(), "Modell geändert? Neu importieren, siehe docs/fahrzeugmodelle.md"
+    copy = ROOT / "packages-src" / city / "geometry" / "vehicles" / f"vh-{name}" / "model.glb"
+    library = LIBRARY / name / "model.glb"
+    # Vergleiche Prüfsummen statt einer vollständigen Binär-Diff-Ausgabe im CI-Log.
+    assert hashlib.sha256(copy.read_bytes()).hexdigest() == hashlib.sha256(library.read_bytes()).hexdigest(), (
+        f"{city}/{name}: Modell geändert? Neu importieren, siehe docs/fahrzeugmodelle.md"
+    )
 
 
 @both

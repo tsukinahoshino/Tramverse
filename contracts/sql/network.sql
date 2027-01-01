@@ -4,7 +4,7 @@
 -- Längen in Metern, Geschwindigkeiten in km/h, Neigungen in Promille, Zeiten in Sekunden seit Beginn des Betriebstags.
 
 PRAGMA application_id = 1414943315;  -- "TVRS"
-PRAGMA user_version = 11000;         -- Haupt*10000 + Neben*100 + Fehlerkorrektur
+PRAGMA user_version = 11100;         -- Haupt*10000 + Neben*100 + Fehlerkorrektur
 
 CREATE TABLE package (key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT, WITHOUT ROWID;
 
@@ -115,6 +115,7 @@ CREATE TABLE mast_track (mast_id TEXT NOT NULL REFERENCES mast (id), seq INTEGER
 -- Straßen, ab 1.2.0 ------------------------------------------------------------
 -- points: JSON [[Ost, Nord, Höhe], ...] relativ zum Paketursprung. Ohne roads.json bleiben die Tabellen leer.
 CREATE TABLE road (id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK (kind IN ('car', 'foot')), speed_kmh REAL, both_ways INTEGER NOT NULL CHECK (both_ways IN (0, 1)), claim TEXT NOT NULL CHECK (claim IN ('documented', 'derived', 'assumed', 'fictional')), points TEXT NOT NULL CHECK (json_valid(points)), meta_id TEXT NOT NULL REFERENCES meta (id)) STRICT, WITHOUT ROWID;
+CREATE TABLE road_lane (road_id TEXT PRIMARY KEY REFERENCES road(id), width_m REAL NOT NULL, forward_m REAL NOT NULL, reverse_m REAL NOT NULL) STRICT, WITHOUT ROWID;
 CREATE TABLE road_crossing (road_id TEXT NOT NULL REFERENCES road (id), seq INTEGER NOT NULL, crossing_id TEXT NOT NULL REFERENCES crossing (id), from_m REAL NOT NULL, to_m REAL NOT NULL, PRIMARY KEY (road_id, seq)) STRICT, WITHOUT ROWID;
 -- Ab 1.5.0: wohin ein Weg an seinem Anfang oder Ende weiterführt. junction fasst die Anschlüsse eines Knotens zusammen.
 CREATE TABLE road_link (road_id TEXT NOT NULL REFERENCES road (id), seq INTEGER NOT NULL, leaves_at TEXT NOT NULL CHECK (leaves_at IN ('start', 'end')), to_road_id TEXT NOT NULL REFERENCES road (id), enters_at TEXT NOT NULL CHECK (enters_at IN ('start', 'end')), junction TEXT NOT NULL, control TEXT NOT NULL CHECK (control IN ('free', 'yield', 'signals')), PRIMARY KEY (road_id, seq)) STRICT, WITHOUT ROWID;

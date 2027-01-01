@@ -491,6 +491,9 @@ class Checker:
         road_of = {r["id"]: r for r in self.d.get("roads", {}).get("roads", [])}
         for road in road_of.values():
             length = sum(math.dist(a, b) for a, b in zip(road["points"], road["points"][1:]))
+            lane = road.get("lane_geometry")
+            if lane and (road["kind"] != "car" or max(lane["forward_m"], lane["reverse_m"]) + 1.25 > lane["width_m"] / 2 + EPS):
+                self.error("R5", road["id"], "Fahrspur liegt nicht vollständig innerhalb der modellierten Fahrbahnbreite")
             outside = [p for p in road["points"] if not (extent["min_e"] <= p[0] <= extent["max_e"] and extent["min_n"] <= p[1] <= extent["max_n"])]
             if length < 1.0 or outside:
                 self.error("R1", road["id"], "Weg ist kürzer als 1 m oder verlässt die Paketgrenzen")

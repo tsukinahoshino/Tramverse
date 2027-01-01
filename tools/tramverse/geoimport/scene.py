@@ -10,6 +10,7 @@ from .. import contracts, geometry as geo
 from .buildings import ROOF_TYPES
 from .common import GeoImportError, slug, unique
 from .mesh import Mesh, Model
+from . import road_mesh, station_railways, canopies
 from .ortho import MARGIN_M, PIXELS, PIXELS_AWAY, PIXELS_FAR, texture_bytes
 
 CHUNK = 250.0
@@ -51,6 +52,15 @@ OPEN_GROUND = (122, 126, 112)
 PUTZ = ((222, 214, 200), (208, 200, 188), (226, 220, 210), (214, 204, 184), (230, 224, 216), (206, 196, 192), (214, 196, 164), (196, 205, 190))
 KLINKER = ((150, 82, 64), (132, 70, 56))
 PLATTE = ((184, 180, 172), (170, 170, 166), (192, 186, 176))
+# Amtliches LoD2, Potsdam: sechs identifizierte Teile des ehem. Rathauses Babelsberg
+# (heute Kulturhaus). Die Betreiberquelle bestätigt roten Backstein, nicht den exakten
+# RGB-Wert oder die Fensterteilung: https://kulturhausbabelsberg.de/de/anfahrt/
+RATHAUS_BABELSBERG_PARTS = frozenset({
+    "UUID_df8104c5-add8-4280-ae21-64ca84616888",
+    "GUID_1476444944285_13683891", "GUID_1476444944285_13683892",
+    "GUID_1476444944285_13683893", "GUID_1476444944285_13683888",
+    "GUID_1476444944285_13683890",
+})
 
 
 def signed_area(ring):
@@ -113,6 +123,8 @@ def _facade(building):
     """Farbton je Gebäude. Welche Bauart ein Haus wirklich hat, ist nicht erfasst – die Zuteilung ist eine Annahme
     nach Grundriss und Nutzung: lange, schmale Wohnzeilen als Plattenbau, ein Teil der übrigen Häuser als Klinker
     (bei öffentlichen öfter), der Rest als Putz."""
+    if building["source"].object_id in RATHAUS_BABELSBERG_PARTS:
+        return KLINKER[0]  # gleichmäßiger, belegter Materialtyp statt zufälligem Putz
     seed = zlib.crc32(building["id"].encode())
     box = oriented_box(building["ring"])
     short, long = sorted((np.linalg.norm(box[1] - box[0]), np.linalg.norm(box[3] - box[0])))
@@ -759,7 +771,7 @@ def chunk_name(key):
     return f"ch-{key[0]}-{key[1]}"
 
 
-def build(package_id, track, found, terrain, origin, area, prov, out, report, format_version, ortho=None, platform_width=None, keep=None, near_track=None, platform_back="slab", grass_spans=None):
+def build(package_id, track, found, terrain, origin, area, prov, out, report, format_version, ortho=None, platform_width=None, keep=None, near_track=None, platform_back="slab", grass_spans=None, roads=None, station_details=None):
     """Schreibt die Netze nach <out>/geometry und gibt city.json sowie die benutzten Kacheln zurück."""
     budgets = contracts.read_json(contracts.CONTRACTS / "budgets.android.json")["per_chunk"]
     node_heights = [n["position"][2] for n in track["nodes"]]
@@ -786,6 +798,7 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
     meta_ids = {}
 
     axis = np.array(sorted(p[:2] for p in _axis_points(track)))
+    road_pieces = road_mesh.ribbons(roads or [], origin, axis)
     prepared, used_ids, skipped, blocking, seen = defaultdict(list), set(), 0, 0, {}
     for building, source_id in found:
         if seen.setdefault(building.object_id, source_id) != source_id:       # dasselbe Haus aus einer zweiten Datei
@@ -814,16 +827,22 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
                          prov.remark(source_id) or "Gebäudemodell aus der genannten Quelle, Grundriss aus der Bodenfläche, maschinell übernommen und nicht vor Ort geprüft.",
                          building.created[:10] if building.created and len(building.created) >= 10 else None)
         meta_ids[source_id] = meta
+        canopy = canopies.is_babelsberg(package_id, building)
+        if canopy:
+            meta = prov.meta("babelsberg-offenes-bahnsteigdach", [source_id], "assumed", 5, canopies.NOTE)
+            report.note(canopies.NOTE)
         relative = np.round(relative, 3)
         prepared[key].append({"source": building, "ring": relative, "low": round(low - origin["height_m"], 3), "height": round(height, 3),
-                              "area": abs(signed_area(relative)), "meta": meta,
+                              "area": abs(signed_area(relative)), "meta": meta, "open_canopy": canopy,
                               "id": unique(f"bd-{slug(building.object_id)}"[:80], used_ids)})
     if blocking:
         report.warn(f"{blocking} Gebäude ragen näher als {CLEAR_HALF_M} m an eine Gleisachse und fehlen im Paket – Durchfahrten und Brücken prüfen")
     if skipped:
         report.warn(f"{skipped} Gebäude ohne brauchbaren Grundriss oder ohne Höhe übersprungen")
     if prepared:
-        report.note("Fassadenart (Putz, Klinker, Plattenbau) ist eine Annahme nach Grundriss und Nutzung, nicht erfasst")
+        report.note("Fassadenart (Putz, Klinker, Plattenbau) ist überwiegend eine Annahme nach Grundriss und Nutzung, nicht erfasst")
+        if any(b["source"].object_id in RATHAUS_BABELSBERG_PARTS for group in prepared.values() for b in group):
+            report.note("Rathaus Babelsberg: LoD2 der sechs identifizierten Bauteile; roter Backstein laut Betreiber (https://kulturhausbabelsberg.de/de/anfahrt/). Farbton, Fenster und Ornamentik bleiben Näherungen.")
 
     rails, rails_far = (build_track(track, origin, (track["gauge_mm"]["value"] or 1435) / 1000, near, grass_spans) for near in (True, False))
     decks = build_platforms(track, origin, platform_width or {}, platform_back, (track["gauge_mm"]["value"] or 1435) / 1000)
@@ -838,7 +857,15 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
     track_meta = track["segments"][0]["meta"]
     deck_meta = prov.meta("bahnsteig-darstellung", sorted({s for p in track["platforms"] for s in prov.metas[p["meta"]]["source_ids"]}), "assumed", 5,
                           "Platzhalter: Bahnsteigplatte mit angenommener Höhe und angenommenem Kantenabstand.") if track["platforms"] else None
+    road_meta = prov.meta("fahrbahn-darstellung", sorted({source for road in roads or [] if road.get("lane_geometry") for source in prov.metas[road["meta"]]["source_ids"]}), "assumed", 5, "Fahrbahnoberfläche aus OSM-Achsen und Breitenmodell, keine Vermessung. Amtliches Luftbild als Straßenbelag, falls verfügbar; keine erfundenen Markierungen. Nur abseits Gleise und Brücken.") if road_pieces else None
     ortho_sources = sorted(set(ortho.source_of.values())) if ortho else []
+    available_station_details = [e for e in station_details or []
+                                 if ortho and set(e["ortho_tiles"]) <= {p.name for p in ortho.tiles.values()}]
+    railway_models = station_railways.models(available_station_details, terrain, origin)
+    station_photo_sources = {ortho.source_of[k] for k, p in ortho.tiles.items()
+                             if any(p.name in e["ortho_tiles"] for e in available_station_details)} if ortho else set()
+    railway_meta = prov.meta("babelsberg-eisenbahn", sorted({*terrain.source_ids, *station_photo_sources}), "assumed", 5,
+                             "Eisenbahn-Gleisachsen manuell aus LGB-DOP abgelesen; Höhe aus LGB-DGM, Schienenkopf und Spurweite als Darstellungsmodell. Nur gesicherter sichtbarer Stationsabschnitt; keine Unterführung, Betriebslogik oder vermessene Ausstattung.") if railway_models else None
     chunks, buildings, gaps, pictured = [], [], 0, 0
 
     for key in sorted(wanted):
@@ -865,7 +892,7 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
         near = f"luftbild:{cid}" if picture else "farbe"
         far_look = f"luftbild-fern:{cid}" if picture else "farbe"
         ground_color = (255, 255, 255) if picture else OPEN_GROUND
-        covered, models = 0, {}
+        covered, models, ground_grids = 0, {}, {}
         for lod, step in STEPS.items():
             local, heights, missing = ground.grid(corner, step if terrain else CHUNK)
             covered += heights.size - missing if terrain else 0
@@ -877,6 +904,7 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
                     x, y = np.meshgrid(local + corner[0], local + corner[1])
                     flat = np.stack([x.ravel(), y.ravel(), heights.ravel()], axis=1)
                     heights = lower_below(flat, grid_triangles(*heights.shape), rail_points, BELOW_RAIL_M[lod])[:, 2].reshape(heights.shape)
+            ground_grids[lod] = (local, heights)
             add_terrain(models[lod][far_look if lod == 2 else near], local, heights, skirt=terrain is not None, color=ground_color)
         here = prepared.get(key, [])
         if terrain and not covered and not here and key not in rails:
@@ -910,22 +938,37 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
             limit = budgets["0"]["triangles"] - models[0].triangles - fixed[0]
             solid = Model()
             for b in here:
-                add_solid(solid, b["source"], origin, corner, b["low"], near, _facade(b))
+                if b["open_canopy"]:
+                    canopies.add(solid, b["source"], origin, corner)
+                else:
+                    add_solid(solid, b["source"], origin, corner, b["low"], near, _facade(b))
             detailed = 0 < solid.triangles <= limit
             if not detailed:
                 report.warn(f"{cid}: LoD2 hätte {solid.triangles} Dreiecke, erlaubt sind {max(limit, 0)}; Nahbereich zeigt Blöcke")
                 solid = Model()
                 for b in here:
-                    add_block(solid, b["ring"], b["low"], b["low"] + b["height"], corner, near, _facade(b))
+                    if b["open_canopy"]:
+                        canopies.add(solid, b["source"], origin, corner, supports=False)
+                    else:
+                        add_block(solid, b["ring"], b["low"], b["low"] + b["height"], corner, near, _facade(b))
             asset("buildings", 0, "gebaeude", solid, metas)
             blocks = Model()
             for b in here:
-                add_block(blocks, b["ring"], b["low"], b["low"] + b["height"], corner, near, _facade(b))
+                if b["open_canopy"]:
+                    canopies.add(blocks, b["source"], origin, corner)
+                else:
+                    add_block(blocks, b["ring"], b["low"], b["low"] + b["height"], corner, near, _facade(b))
             limit = budgets["1"]["triangles"] - models[1].triangles - fixed[1]
             big = sorted(here, key=lambda b: -b["area"])
             if blocks.triangles > limit:
                 blocks = Model()
                 for b in big:
+                    if b["open_canopy"]:
+                        detail = Model()
+                        canopies.add(detail, b["source"], origin, corner, supports=False)
+                        if blocks.triangles + detail.triangles <= limit:
+                            canopies.add(blocks, b["source"], origin, corner, supports=False)
+                        continue
                     if blocks.triangles + 10 > limit:
                         break
                     add_block(blocks, oriented_box(b["ring"]), b["low"], b["low"] + b["height"], corner, near, _facade(b))
@@ -934,6 +977,12 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
                 asset("buildings", 1, "bloecke", blocks, metas)
             far, limit = Model(), budgets["2"]["triangles"] - models[2].triangles
             for b in big:
+                if b["open_canopy"]:
+                    detail = Model()
+                    canopies.add(detail, b["source"], origin, corner, supports=False)
+                    if far.triangles + detail.triangles <= limit:
+                        canopies.add(far, b["source"], origin, corner, supports=False)
+                    continue
                 if far.triangles + 10 > limit:
                     break
                 add_block(far, oriented_box(b["ring"]), b["low"], b["low"] + b["height"], corner, color=_facade(b), wall="farbe")
@@ -941,7 +990,7 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
                 asset("buildings", 2, "fern", far, metas)
             occluder = Model()
             for b in big[:60]:
-                if b["area"] >= 100:
+                if b["area"] >= 100 and not b["open_canopy"]:
                     add_block(occluder, b["ring"], b["low"], b["low"] + b["height"], corner, wall="farbe")
             if occluder.triangles:
                 asset("occluder", 0, "verdeckung", occluder, metas)
@@ -953,6 +1002,28 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
                                   "lod1": {"height_m": b["height"]},
                                   "lod2": {"asset_path": f"chunks/{cid}/gebaeude.res", "roof_type": ROOF_TYPES.get(source.roof_code, "other")} if roofed else None,
                                   "meta": b["meta"]})
+        if key in railway_models:
+            model = railway_models[key]
+            # Coarser terrain LOD underestimates the narrow measured embankment;
+            # keep the steel detail only in the fine near mesh rather than float.
+            for lod in (0,):
+                already = [a for a in assets if a["lod"] == lod]
+                if (sum(a["triangles"] for a in already) + model.triangles <= budgets[str(lod)]["triangles"]
+                        and sum(a["surfaces"] for a in already) + model.surfaces <= budgets[str(lod)]["surfaces"]):
+                    asset("street", lod, f"eisenbahn{lod}", model, [railway_meta])
+                    report.count("Eisenbahn-Schienenkopf-Dreiecke", model.triangles)
+        # Do not sacrifice existing rail, platform or building LOD for extra road surfaces.
+        if key in road_pieces:
+            nearby_buildings = [building["ring"] for dx in (-1,0,1) for dy in (-1,0,1) for building in prepared.get((key[0]+dx,key[1]+dy), [])]
+            for lod in (0, 1):
+                local, heights = ground_grids[lod]
+                street = road_mesh.model(road_pieces[key], corner, local, heights, nearby_buildings, near if picture else None)
+                already = [a for a in assets if a["lod"] == lod]
+                if street.triangles and sum(a["triangles"] for a in already) + street.triangles <= budgets[str(lod)]["triangles"] and sum(a["surfaces"] for a in already) + street.surfaces <= budgets[str(lod)]["surfaces"]:
+                    asset("street", lod, f"fahrbahn{lod}", street, [road_meta] + ([photo_meta] if picture else []))
+                    report.count("Fahrbahndreiecke", street.triangles)
+                elif street.triangles:
+                    report.count("Fahrbahn bleibt im Luftbild (Kachelbudget)")
         chunks.append({"id": cid, "height_min_m": round(min(heights_seen), 3), "height_max_m": round(max(heights_seen), 3), "assets": assets, "instances": []})
 
     if gaps:
@@ -974,6 +1045,13 @@ def build(package_id, track, found, terrain, origin, area, prov, out, report, fo
             metas.update(next(a["metas"] for a in next(c for c in chunks if c["id"] == cid)["assets"] if a["kind"] == "terrain"))
             candidates += prepared.get(keys[cid], [])
         for b in sorted(candidates, key=lambda b: -b["area"]):
+            if b["open_canopy"]:
+                detail = Model()
+                canopies.add(detail, b["source"], origin, base, supports=False)
+                if mesh.triangles + detail.triangles <= 4000:
+                    canopies.add(mesh, b["source"], origin, base, supports=False)
+                    metas.add(b["meta"])
+                continue
             if mesh.triangles + 10 > 4000:
                 break
             add_block(mesh, oriented_box(b["ring"]), b["low"], b["low"] + b["height"], base, color=_facade(b), wall="farbe")

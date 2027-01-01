@@ -40,6 +40,8 @@ var converter_hz := 0.0
 var drive_hz_per_mps := 0.0
 ## Pfeifton der Tatra KTNF6 in Hz je m/s, 0 bei anderen Wagen. Gemessen am Verlauf, die Zuordnung zum Tempo ist angenommen.
 var tatra_hz_per_mps := 0.0
+## Generischer Motor- und Getriebeklang: die nicht belegten Töne der Combino-Familie bleiben stumm.
+var traction_placeholder := true
 ## Türpieptöne (Warnton beim Schließen, Quittung am Türtaster). Tatra-Wagen klingen anders, ihr Ton ist nicht belegt.
 var door_beeps := true
 ## Laufendes Gerät eines Arbeitswagens, siehe work_view.gd.
@@ -141,6 +143,11 @@ func siren(agents: PackedFloat64Array, ear: Vector2, inside: bool, delta_s: floa
 	_loop("martinshorn", 0.0 if still else (0.30 if inside else 0.55) * minf(1.0, 14.0 / maxf(best, 1.0)) + 0.02, _siren_pitch)
 
 
+## Der Prototyp Tw 400 ist ebenfalls ein Combino, trägt aber eine ATW-ID.
+static func has_traction_placeholder(vehicle_id: String) -> bool:
+	return not vehicle_id.begins_with("vh-combino-") and vehicle_id != "vh-atw-potsdam-400"
+
+
 func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
 	var speed := absf(state.speed_mps)
 	var going := smoothstep(0.15, 1.2, speed)
@@ -164,7 +171,7 @@ func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
 			step *= 0.72
 	var powered := state.line_voltage_v > 0.0
 	var tone := speed * drive_hz_per_mps
-	_loop("motor", 0.0 if own else going * effort * 0.34 * muffled, (0.55 + speed * 0.34) * step)
+	_loop("motor", 0.0 if own or not traction_placeholder else going * effort * 0.34 * muffled, (0.55 + speed * 0.34) * step)
 	# Gleitender Ton: unter Zug und Strombremse deutlich, beim Rollen leise. Die Lautstärke ist nach Gehör angenommen.
 	_loop("fahrton", going * (0.025 + effort * 0.035) * muffled if measured and powered else 0.0, tone / 400.0)
 	if measured:
@@ -175,7 +182,7 @@ func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:
 		# Fester Ton nach Aufnahme, nur wo das Profil ihn nennt. Die Lautstärke ist angenommen.
 		_loop("umrichter", going * (0.03 + effort * 0.05) * muffled if converter_hz > 0.0 and powered else 0.0, converter_hz / 4000.0)
 		_loop("umrichter_oben", 0.0)
-	_loop("getriebe", 0.0 if own else going * (0.015 + effort * 0.10) * muffled, 0.16 + speed * 0.105)
+	_loop("getriebe", 0.0 if own or not traction_placeholder else going * (0.015 + effort * 0.10) * muffled, 0.16 + speed * 0.105)
 	_loop("rollen_tatra", going * (0.50 + minf(speed / 12.0, 1.0) * 0.45) * (1.0 if inside else 0.8) if tatra else 0.0, 0.88 + speed * 0.014)
 	# Nur unter Zug und Strombremse, beim Rollen ohne Strom still.
 	_loop("getriebe_tatra", going * effort * 0.13 * muffled if tatra and powered else 0.0, speed * tatra_hz_per_mps / 400.0)

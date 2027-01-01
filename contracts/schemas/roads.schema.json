@@ -27,6 +27,11 @@
         },
         "speed_kmh": { "type": [ "number", "null" ], "exclusiveMinimum": 0, "description": "Zulässige Geschwindigkeit der Fahrzeuge, null bei Fußwegen." },
         "both_ways": { "type": "boolean", "description": "true: Verkehr in beiden Richtungen, Fahrzeuge halten sich rechts der Achse." },
+        "lane_geometry": {
+          "description": "Ab 1.11.0: modellierte Fahrbahnbreite und Abstand der rechten Fahrspur je Fahrtrichtung. Breite aus OSM width, sonst aus Fahrstreifenanzahl und angenommener Streifenbreite. Keine Vermessung.",
+          "type": "object", "required": ["width_m", "forward_m", "reverse_m"], "additionalProperties": false,
+          "properties": {"width_m": {"type": "number", "minimum": 2.5, "maximum": 30}, "forward_m": {"type": "number", "minimum": 0, "maximum": 15}, "reverse_m": {"type": "number", "minimum": 0, "maximum": 15}, "surface": {"enum": ["asphalt", "concrete", "paving", "gravel", "unknown"]}}
+        },
         "crossings": {
           "type": "array",
           "items": {

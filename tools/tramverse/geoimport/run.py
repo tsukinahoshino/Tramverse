@@ -49,9 +49,12 @@ def _read_roads(config, data_dir, prov, report):
         return None
     extract, sources = osm.Extract(), []
     for path in expand(files, data_dir):
-        source_id, _ = prov.source({"preset": "osm", "retrieved_on": spec.get("retrieved_on")}, path)
+        parts = list(osm.read_osm(path))
+        captured = max((part.timestamp[:10] for part in parts if part.timestamp), default=None)
+        extra = path.name in {pathlib.Path(name).name for name in spec.get("traffic_extra_files", [])}
+        source_id, _ = prov.source({"preset": "osm", "retrieved_on": spec.get("traffic_extra_retrieved_on", spec.get("retrieved_on")) if extra else spec.get("retrieved_on"), "source_date": captured}, path)
         sources.append(source_id)
-        for part in osm.read_osm(path):
+        for part in parts:
             extract.merge(part, source_id)
     return extract, sources
 
@@ -71,15 +74,15 @@ def _mark_crossings(extract, streets, report):
         report.stats["Übergänge aus gemeinsamen Punkten von Gleis und Straße"] = count
 
 
-def _roads(streets, projector, origin, terrain, area, track, prov, report, keep=None):
+def _roads(streets, projector, origin, terrain, area, track, prov, report, keep=None, detailed=False):
     """Straßennetz aus dem Auszug."""
     if not streets:
         return []
     extract, sources = streets
     meta = prov.meta("strassen", sources, *prov.grade(sources), "Straßenachsen, Einbahnstraßen, Tempo und Ampelstandorte aus OSM. Vorfahrt nach Straßenart, Ampelplan "
-                     "und Verkehrsmenge sind angenommen. Kurze Stücke zwischen Knoten sind zusammengefasst.")
+                     "und Verkehrsmenge sind angenommen. Fahrbahnbreiten aus width, sonst modelliert aus lanes/Straßenklasse. Kurze Knotenabschnitte werden für die Verkehrssimulation vereinfacht.")
     local = (area[0] - origin["easting_m"], area[1] - origin["northing_m"], area[2] - origin["easting_m"], area[3] - origin["northing_m"])
-    return roads_mod.network(extract, projector, origin, terrain, local, track, meta, report, keep)
+    return roads_mod.network(extract, projector, origin, terrain, local, track, meta, report, keep, detailed=detailed)
 
 
 def _dump(path, data):
@@ -157,6 +160,10 @@ def run(config_path, data_dir, out_dir):
             else:
                 building_inputs.append((path, source_id, profile))
     streets = _read_roads(config, data_dir, prov, report)
+    traffic_streets = streets
+    extra = (config.get("roads") or {}).get("traffic_extra_files", [])
+    if extra:
+        traffic_streets = _read_roads({"roads": {**config["roads"], "files": [*extra, *config["roads"]["files"]]}}, data_dir, prov, report)
     if streets and config.get("crossings_from_roads"):
         _mark_crossings(extract, streets[0], report)
     terrain = Terrain(tiles, projector) if tiles else None
@@ -213,19 +220,27 @@ def run(config_path, data_dir, out_dir):
 
     out = _prepare(out_dir)
     head = lambda name: {"format": f"tramverse.{name}", "format_version": FORMAT, "package_id": package_id}
-    city = scene.build(package_id, track, found(), terrain, origin, area, prov, out, report, FORMAT, Ortho(photos) if photos else None, builder.platform_width, keep, corridor.cells(along, NEAR_TRACK_M), config.get("platform_back", "slab"), grass_spans)
-
     paths = operation.Paths(track, builder.length)
     seen = signals_mod.seen_crossings(builder, track, config.get("seen_signals", []), projector,
                                       prov.meta("uebergang-gesehen", [], "assumed", 5, "Ampelkreuzung nach einem Bild, in OSM kein Übergang. Ausdehnung angenommen."))
+    network = _roads(traffic_streets, projector, origin, terrain, area, track, prov, report, keep, detailed=(config.get("roads") or {}).get("detailed", False)) if config.get("roads") else []
+    visuals = []
+    if traffic_streets and (config.get("roads") or {}).get("detailed") and network:
+        visual_area = tuple(value - origin[name] for value,name in zip(area,("easting_m","northing_m","easting_m","northing_m")))
+        visuals = roads_mod.visual_network(traffic_streets[0], projector, origin, terrain, visual_area, network[0]["meta"], keep)
+    city = scene.build(package_id, track, found(), terrain, origin, area, prov, out, report, FORMAT, Ortho(photos) if photos else None, builder.platform_width, keep, corridor.cells(along, NEAR_TRACK_M), config.get("platform_back", "slab"), grass_spans, visuals, config.get("station_railways", []))
+
     stubs = []
     if config.get("roads"):
         sources = {s for c in track["crossings"] for s in prov.metas.get(c["meta"], {}).get("source_ids", [])}
         meta = prov.meta("querungen", sources, "assumed", 5, config["roads"]["note"])
         stubs = roads_mod.build(track, [b["footprint"] for b in city["buildings"]], meta, config["roads"].get("reach_m", roads_mod.REACH_M))
-        network = _roads(streets, projector, origin, terrain, area, track, prov, report, keep)
-        if network:                # Fußwege und Querungen abseits des Netzes bleiben angenommen.
-            walks = [s for s in stubs if s["kind"] == "foot"] + roads_mod.uncovered(stubs, network)
+        if config["roads"].get("detailed"):
+            # Keine erfundenen Kfz-Straßen im detaillierten Netz: fehlende
+            # Straßengeometrie bleibt eine Datenlücke, nicht eine angenommene Fahrspur.
+            stubs = [s for s in stubs if s["kind"] == "foot"]
+        if network:                # Nur alte Pakete dürfen angenommene Kfz-Querungsstücke nutzen.
+            walks = [s for s in stubs if s["kind"] == "foot"] + ([] if config["roads"].get("detailed") else roads_mod.uncovered(stubs, network))
             for number, walk in enumerate(walks, len(network) + 1):
                 walk["id"] = f"rd-{number:03d}"
             stubs = network + walks
@@ -271,7 +286,7 @@ def run(config_path, data_dir, out_dir):
                "spatial": {"crs_horizontal": config["crs"]["horizontal"], "crs_vertical": config["crs"]["vertical"], "origin": origin,
                            "extent": {"min_e": math.floor(min(east_rel)), "min_n": math.floor(min(north_rel)), "min_h": math.floor(min(lows)),
                                       "max_e": math.ceil(max(east_rel)), "max_n": math.ceil(max(north_rel)), "max_h": math.ceil(max(highs))}},
-               "compatibility": {"contract": FORMAT, "app_min": "0.1.0", "app_max_exclusive": None, "godot": "4.8"}}
+               "compatibility": {"contract": FORMAT, "app_min": "0.2.1" if (config.get("roads") or {}).get("detailed") else "0.1.0", "app_max_exclusive": None, "godot": "4.8"}}
 
     _dump(out / "package.json", package)
     _dump(out / "track.json", {**head("track-graph"), **track})

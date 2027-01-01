@@ -2,7 +2,7 @@
   "signal_profile": {"request": true, "program": {"announce_m": 300, "min_green_s": 2}},
  "package": {
   "title": "Potsdam – ganzes Straßenbahnnetz",
-  "version": "0.2.7"
+  "version": "0.2.8"
  },
  "city": {
   "slug": "potsdam",
@@ -28,6 +28,153 @@
   "northing_m": 5807000,
   "height_m": 30.0
  },
+ "station_railways": [
+  {
+    "name": "S-Bahnhof Babelsberg – vier Eisenbahngleise (sichtbarer Bereich ohne Straßenunterführungen)",
+    "ortho_tiles": [
+      "370000_5806250.jpg",
+      "370250_5806250.jpg"
+    ],
+    "centerlines_utm": [
+      [
+        [
+          370128.07,
+          5806280.23
+        ],
+        [
+          370153.69,
+          5806283.04
+        ],
+        [
+          370179.3,
+          5806285.86
+        ],
+        [
+          370204.92,
+          5806288.42
+        ],
+        [
+          370230.53,
+          5806291.24
+        ],
+        [
+          370256.15,
+          5806293.55
+        ],
+        [
+          370281.76,
+          5806295.59
+        ],
+        [
+          370307.38,
+          5806296.88
+        ]
+      ],
+      [
+        [
+          370128.07,
+          5806266.14
+        ],
+        [
+          370153.69,
+          5806268.44
+        ],
+        [
+          370179.3,
+          5806271.26
+        ],
+        [
+          370204.92,
+          5806274.08
+        ],
+        [
+          370230.53,
+          5806276.9
+        ],
+        [
+          370256.15,
+          5806279.71
+        ],
+        [
+          370281.76,
+          5806282.27
+        ],
+        [
+          370307.38,
+          5806284.58
+        ]
+      ],
+      [
+        [
+          370128.07,
+          5806261.01
+        ],
+        [
+          370153.69,
+          5806263.83
+        ],
+        [
+          370179.3,
+          5806266.65
+        ],
+        [
+          370204.92,
+          5806269.47
+        ],
+        [
+          370230.53,
+          5806272.28
+        ],
+        [
+          370256.15,
+          5806274.85
+        ],
+        [
+          370281.76,
+          5806277.41
+        ],
+        [
+          370307.38,
+          5806279.71
+        ]
+      ],
+      [
+        [
+          370128.07,
+          5806256.15
+        ],
+        [
+          370153.69,
+          5806258.97
+        ],
+        [
+          370179.3,
+          5806261.78
+        ],
+        [
+          370204.92,
+          5806264.6
+        ],
+        [
+          370230.53,
+          5806267.42
+        ],
+        [
+          370256.15,
+          5806269.98
+        ],
+        [
+          370281.76,
+          5806272.54
+        ],
+        [
+          370307.38,
+          5806274.85
+        ]
+      ]
+    ]
+  }
+],
  "platform_length_m": 45,
  "grass_between": [
    {"stops": ["Campus Fachhochschule", "Campus Jungfernsee"], "source": "Angabe des Nutzers: Bornstedter Feld. Die ViP-Umwelterklärung 2020 belegt Grüngleise in Potsdam, nennt diese Straßen aber nicht"}
@@ -536,6 +683,8 @@
   }
  },
  "roads": {
+  "detailed": true,
+  "traffic_extra_files": ["osm/strassen-zusatz-tile.osm.json"],
   "files": [
    "osm/strassen.osm.json"
   ],

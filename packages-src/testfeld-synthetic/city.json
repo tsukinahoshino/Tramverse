@@ -1,6 +1,6 @@
 {
  "format": "tramverse.city",
- "format_version": "1.10.0",
+ "format_version": "1.11.0",
  "package_id": "testfeld-synthetic",
  "grid": {
   "chunk_size_m": 250,

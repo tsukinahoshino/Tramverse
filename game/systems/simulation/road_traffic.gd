@@ -43,6 +43,11 @@ const ROOM_FOOT_M := 3.0
 ## und je eine halbe Breite von Bus und Bahn. Darf GRID_M nicht übersteigen.
 const TRACK_M := 4.2
 const GRID_M := 4.5
+const ROAD_CELL_M := 128.0
+## Tram half-width (1.35) + widest road vehicle half-width (1.25) + modelling buffer.
+const PROTECTED_CLEAR_M := 2.95
+const ADJACENT_AXIS_M := 2.8
+const PARALLEL_DOT := 0.94
 const ACCELERATION := 1.6
 const BRAKING := 2.5
 ## Jeder entscheidet nur bei jedem dritten Tick neu, gefahren wird in jedem.
@@ -81,6 +86,11 @@ class Road:
 	var foot := false
 	var speed := 8.3
 	var both_ways := true
+	var lane_offsets := [1.75, 1.75]
+	var width_m := 7.0
+	var permitted := [true, true]
+	var careful := false
+	var detailed := false
 	var points: PackedVector3Array
 	var lengths: PackedFloat64Array
 	var total := 0.0
@@ -142,6 +152,10 @@ var _near := {}
 ## Dasselbe, wenn die Bahnen ihr Tempo halten: Danach richten sich Einsatzfahrzeuge und Leichtsinnige.
 var _near_now := {}
 var _grid := {}
+var _guard_grid := {}
+var _road_grid := {}
+var _local_roads: Array[Road] = []
+var _local_focus := Vector2(INF, INF)
 var _holders := {}       # Knoten -> [[Teilnehmer, Straße, vorwärts, Abbiegewinkel]], wer gerade hindurchfährt
 var _junctions := {}     # Knoten -> [[Straße, vorwärts, Regel, Phase]]
 var _urgent_wait := URGENT_EVERY_S / 3.0
@@ -159,16 +173,32 @@ func setup(city: TvCityPackage, track: TvTrackApi) -> void:
 	_crossings.clear()
 	_on_segment.clear()
 	_grid.clear()
+	_guard_grid.clear()
+	_road_grid.clear()
+	_local_roads.clear()
+	_local_focus = Vector2(INF, INF)
 	_junctions.clear()
 	_track = track
 	if city.rows("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'road'").is_empty():
 		return
 	var by_id := {}
+	var lane_data := {}
+	if not city.rows("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'road_lane'").is_empty():
+		for item in city.rows("SELECT road_id, width_m, forward_m, reverse_m FROM road_lane"):
+			lane_data[item.road_id] = item
 	for row in city.rows("SELECT id, kind, speed_kmh, both_ways, points FROM road ORDER BY id"):
 		var road := Road.new()
 		road.foot = row.kind == "foot"
 		road.speed = 1.3 if road.foot else (row.speed_kmh if row.speed_kmh != null else 30.0) / 3.6
 		road.both_ways = row.both_ways == 1
+		road.lane_offsets = [LANE_M, LANE_M] if road.both_ways else [0.0, 0.0]
+		road.width_m = 7.0 if road.both_ways else 3.5
+		road.permitted = [true, road.both_ways or road.foot]
+		if lane_data.has(row.id):
+			var lane: Dictionary = lane_data[row.id]
+			road.lane_offsets = [float(lane.forward_m), float(lane.reverse_m)]
+			road.width_m = float(lane.width_m)
+			road.detailed = true
 		for p: Array in JSON.parse_string(row.points):
 			road.points.append(Vector3(p[0], p[1], p[2]))
 		for i in road.points.size():
@@ -187,6 +217,8 @@ func setup(city: TvCityPackage, track: TvTrackApi) -> void:
 		var index := track.segment_index(row.segment_id)
 		_add_span(id, index, row.from_m, row.to_m)
 	_find_tracks(city)
+	_guard_roads()
+	_index_roads()
 	for road in roads:
 		_merge(road)
 
@@ -227,14 +259,17 @@ func _add_span(id: StringName, segment: int, from: float, to: float) -> void:
 ## Gleise, die eine Straße kreuzt, ohne dass die Daten dort einen Übergang nennen: Auch da lässt man die Bahn vor.
 func _find_tracks(city: TvCityPackage) -> void:
 	var grid := _grid
-	for row in city.rows("SELECT idx FROM segment ORDER BY idx"):
-		var at := 0.0
+	for row in city.rows("SELECT idx, track_body, surface FROM segment ORDER BY idx"):
 		var length := _track.segment_length_m(row.idx)
-		while at <= length:
+		for step in ceili(length * 2.0) + 1:
+			var at := minf(float(step) * 0.5, length)
 			var spot := _track.sample(PackedFloat64Array([row.idx, at]))
 			var a := deg_to_rad(spot[3])
-			grid.get_or_add(Vector2i(floori(spot[0] / GRID_M), floori(spot[1] / GRID_M)), []).append([row.idx, at, Vector2(spot[0], spot[1]), Vector2(sin(a), cos(a)), spot[2]])
-			at += 2.0
+			var key := Vector2i(floori(spot[0] / GRID_M), floori(spot[1] / GRID_M))
+			var entry := [row.idx, at, Vector2(spot[0], spot[1]), Vector2(sin(a), cos(a)), spot[2], row.track_body, row.surface]
+			_guard_grid.get_or_add(key, []).append(entry)
+			if step % 4 == 0 or at == length:
+				grid.get_or_add(key, []).append(entry)
 	for number in roads.size():
 		var road := roads[number]
 		# Segment -> [Straße von, Straße bis, Gleis von, Gleis bis]
@@ -253,6 +288,9 @@ func _find_tracks(city: TvCityPackage) -> void:
 						if not road.foot and absf(item[3].dot(point[2])) > 0.94:
 							var gap: Vector2 = item[2] - here
 							var side: float = gap.dot(Vector2(point[2].y, -point[2].x))
+							if item[5] == "independent" or item[6] in ["grass", "ballast"] or item[5] == "separate" and item[6] == "unknown" and absf(side) >= ADJACENT_AXIS_M:
+								road.careful = true
+								continue # never infer shared carriageway just from proximity
 							var run: Array = along.get_or_add(item[0], [float(step), float(step), item[1], item[1], side, side, {}])
 							run[1] = float(step)
 							run[2] = minf(run[2], item[1])
@@ -289,10 +327,101 @@ func _find_tracks(city: TvCityPackage) -> void:
 
 
 ## Wo ein Gleis schräg in eine Fahrspur läuft, hat die Bahn Vorrang: ein Übergang nur für diese Richtung.
+func _protected_parallel(place: Array, axis: Vector2, axis_way: Vector2) -> bool:
+	var here: Vector2 = place[0]
+	var height: float = place[1]
+	var heading: Vector2 = place[2]
+	var cell := Vector2i(floori(here.x / GRID_M), floori(here.y / GRID_M))
+	var guard := _guard_grid if not _guard_grid.is_empty() else _grid
+	for dx in [-1, 0, 1]:
+		for dy in [-1, 0, 1]:
+			for item: Array in guard.get(cell + Vector2i(dx, dy), []):
+				if absf(item[4] - height) > LEVEL_M or absf(item[3].dot(heading)) < PARALLEL_DOT:
+					continue # transverse movement remains a crossing, not longitudinal use
+				var delta: Vector2 = item[2] - here
+				if absf(delta.dot(item[3])) > 2.0 or absf(delta.cross(item[3])) >= PROTECTED_CLEAR_M:
+					continue
+				var explicit: bool = item[5] == "independent" or item[6] in ["grass", "ballast"]
+				var adjacent: bool = item[5] == "separate" and item[6] == "unknown" and absf((item[2] - axis).cross(axis_way)) >= ADJACENT_AXIS_M
+				if explicit or adjacent:
+					return true
+	return false
+
+
+## Conservative admission check for each directed lane. A road may keep its safe direction.
+## New data has measured/source-derived axes and assumed lane widths. Ambiguous close parallel
+## alignment is not sufficient proof that cars may drive on the tram reservation.
+func _guard_roads() -> void:
+	for road in roads:
+		if road.foot:
+			continue
+		road.careful = road.careful or road.detailed
+		# A very narrow two-way street cannot contain two of our widest vehicles.
+		# Alternating single-lane traffic has no controller yet; admit one direction.
+		if road.detailed and road.both_ways and float(road.lane_offsets[0]) + float(road.lane_offsets[1]) < 2.6:
+			road.permitted[1] = false
+		for way in 2 if road.both_ways else 1:
+			if not road.permitted[way]:
+				continue
+			var forward: bool = way == 0
+			for step in ceili(road.total / 0.5) + 1:
+				var distance := minf(road.total, step * 0.5)
+				var axis := _point(road, distance if forward else road.total - distance)
+				var position := _lane(road, forward, distance, road.lane_offsets[way])
+				if _protected_parallel(position, axis[0], axis[2]):
+					road.permitted[way] = false
+					road.careful = true
+					break
+				if not road.careful:
+					# An emergency pull/outward or overtake/centre shift must not cross
+					# the reservation even when the ordinary lane is valid.
+					var far := maxf(road.lane_offsets[way], 1.6 + 1.25)
+					if _protected_parallel(_lane(road, forward, distance, far), axis[0], axis[2]) or _protected_parallel(_lane(road, forward, distance, 0.0), axis[0], axis[2]):
+						road.careful = true
+		# on adjacent, narrow or shared roads, never pull out of the selected lane for an emergency vehicle
+		road.careful = road.careful or road.detailed or not road.shared.is_empty() or road.width_m < 6.5
+	for road in roads:
+		if road.foot:
+			continue
+		for way in 2:
+			if not road.permitted[way]:
+				road.ends[way] = []
+			else:
+				road.ends[way] = road.ends[way].filter(func(link: Array) -> bool:
+					return link[0].permitted[0 if link[1] else 1] and _safe_connection(road, way == 0, link))
+	# Recompute feeds; a removed lane must not prevent spawning on a remaining legal way.
+	for road in roads:
+		road.fed = [false, false]
+	for road in roads:
+		for way in 2:
+			for link: Array in road.ends[way]:
+				link[0].fed[0 if link[1] else 1] = true
+
+
+## Check the actual turning arc rather than just the two straight lanes. Ordinary
+## transverse crossings are still permitted and keep their signal/yield logic.
+func _safe_connection(from: Road, forward: bool, link: Array) -> bool:
+	var to: Road = link[0]
+	var onward: bool = link[1]
+	var agent := Agent.new()
+	agent.kind = TRUCK
+	agent.road = from
+	var a := from.lane_offsets[0 if forward else 1] as float
+	var b := to.lane_offsets[0 if onward else 1] as float
+	for k in range(13):
+		var t := float(k) / 12.0
+		var position := _bend(agent, from, forward, to, onward, t)
+		var heading: Vector2 = position[2]
+		var axis: Vector2 = position[0] - Vector2(heading.y, -heading.x) * lerpf(a, b, t)
+		if _protected_parallel(position, axis, heading):
+			return false
+	return true
+
+
 func _find_merges(road: Road, segment: int, lanes: Dictionary) -> void:
 	var steps: Dictionary = lanes[segment]
 	for forward: bool in [true, false] if road.both_ways else [true]:
-		var lane := (LANE_M if forward else -LANE_M) if road.both_ways else 0.0
+		var lane: float = road.lane_offsets[0] if forward else -road.lane_offsets[1]
 		var order: Array = steps.keys()
 		order.sort()
 		if not forward:
@@ -393,8 +522,44 @@ func _merge(road: Road) -> void:
 	road.crossings = out
 
 
+## Only roads near the simulation focus need a spawn timer. The full graph
+## remains available for routing and emergency call-outs.
+func _index_roads() -> void:
+	for road in roads:
+		for i in road.points.size() - 1:
+			var a := Vector2(road.points[i].x, road.points[i].y)
+			var b := Vector2(road.points[i+1].x, road.points[i+1].y)
+			var low := Vector2i(floori(minf(a.x,b.x)/ROAD_CELL_M), floori(minf(a.y,b.y)/ROAD_CELL_M))
+			var high := Vector2i(floori(maxf(a.x,b.x)/ROAD_CELL_M), floori(maxf(a.y,b.y)/ROAD_CELL_M))
+			for x in range(low.x,high.x+1):
+				for y in range(low.y,high.y+1):
+					_road_grid.get_or_add(Vector2i(x,y), {}).set(road.index,road)
+
+
+func _nearby_roads(focus: Vector2) -> Array[Road]:
+	if _road_grid.is_empty():
+		return roads # synthetic direct tests
+	if focus.distance_to(_local_focus) < 40.0:
+		return _local_roads
+	_local_focus = focus
+	var reach := RANGE_M + 90.0
+	var low := Vector2i(floori((focus.x-reach)/ROAD_CELL_M), floori((focus.y-reach)/ROAD_CELL_M))
+	var high := Vector2i(floori((focus.x+reach)/ROAD_CELL_M), floori((focus.y+reach)/ROAD_CELL_M))
+	var candidates := {}
+	for x in range(low.x,high.x+1):
+		for y in range(low.y,high.y+1):
+			candidates.merge(_road_grid.get(Vector2i(x,y),{}))
+	var order := candidates.keys()
+	order.sort()
+	_local_roads.clear()
+	for key in order:
+		_local_roads.append(candidates[key])
+	return _local_roads
+
+
 func reset(seed_text: String, second: float, focus: Vector2) -> void:
 	_rng.seed = hash(seed_text)
+	_local_focus = Vector2(INF, INF)
 	agents.clear()
 	_made = 0
 	_count = 0
@@ -496,8 +661,10 @@ func _spawn(delta_s: float, density: float, focus: Vector2, closed: Dictionary) 
 			walkers += 1
 		else:
 			cars += 1
-	for road in roads:
+	for road in _nearby_roads(focus):
 		for way in 2 if road.both_ways or road.foot else 1:
+			if not road.permitted[way]:
+				continue
 			road.wait[way] -= delta_s * density
 			if road.wait[way] > 0.0:
 				continue
@@ -573,10 +740,12 @@ func _send_urgent(delta_s: float, focus: Vector2) -> void:
 		return
 	_urgent_wait = _rng.randf_range(0.5, 1.5) * URGENT_EVERY_S
 	var starts := []
-	for road in roads:
+	for road in _nearby_roads(focus):
 		if road.foot:
 			continue
 		for way in 2 if road.both_ways else 1:
+			if not road.permitted[way]:
+				continue
 			var away: float = _point(road, 0.0 if way == 0 else road.total)[0].distance_to(focus)
 			if away < RANGE_M and (not road.fed[way] or away > RANGE_M * 0.5) and _free_start(road, way == 0):
 				starts.append([road, way == 0])
@@ -598,7 +767,7 @@ func _rush(road: Road, forward: bool, kind: int) -> Agent:
 func call_out(kind: int, at: Vector2) -> bool:
 	var best: Array = []
 	for road in roads:
-		if road.foot:
+		if road.foot or not road.permitted.has(true) or road.total < 8.0:
 			continue
 		for i in road.points.size() - 1:
 			var a := Vector2(road.points[i].x, road.points[i].y)
@@ -616,6 +785,8 @@ func call_out(kind: int, at: Vector2) -> bool:
 	var way_to := {}       # Spur -> [Länge bis zum Einsatzort, nächster Anschluss, nächste Spur]
 	var open := []
 	for way in 2 if goal.both_ways else 1:
+		if not goal.permitted[way]:
+			continue
 		way_to[goal.index * 2 + way] = [best[2] if way == 0 else goal.total - best[2], [], -1]
 		open.append(goal.index * 2 + way)
 	var pick := -1
@@ -900,7 +1071,7 @@ func _decide(agent: Agent, lane: Array, place: int, lanes: Dictionary, closed: D
 		tracks = tracks or _near_end(agent) or not agent.before.is_empty() and agent.s < TURN_M + length
 		if agent.urgent:
 			# In der eigenen Spur, zum Überholen in die Mitte.
-			var early := front > 12.0 and agent.road.total - front > 48.0
+			var early := not agent.road.careful and front > 12.0 and agent.road.total - front > 48.0
 			# Kommt jemand entgegen, der noch nicht Platz gemacht hat, bleibt es in der Spur.
 			early = early and not lanes.get(agent.road.index * 2 + (1 if agent.forward else 0), []).any(func(o: Agent) -> bool:
 				var at := agent.road.total - o.s
@@ -917,6 +1088,7 @@ func _decide(agent: Agent, lane: Array, place: int, lanes: Dictionary, closed: D
 		elif agent.pull > 0.3 and lane.any(func(o: Agent) -> bool: return o.urgent and not o.on_scene and absf(o.s - front) < (length + _length(o)) / 2.0 + 3.0):
 			agent.told = 1
 			tracks = false
+		tracks = tracks or agent.road.careful
 		if agent.told > 0 and not tracks:
 			allowed = minf(allowed, 1.0 if agent.told == 1 else 4.0)
 		agent.pull = move_toward(agent.pull, 1.0 if agent.told > 0 and not tracks else 0.0, delta_s * 0.5)
@@ -1039,18 +1211,22 @@ func place_of(agent: Agent) -> Array:
 	if agent.wreck != null:
 		return [agent.wreck.position, agent.wreck.height, Vector2(sin(agent.wreck.heading), cos(agent.wreck.heading))]
 	var road := agent.road
-	if not agent.next.is_empty() and road.total - agent.s < TURN_M:
-		return _bend(agent, road, agent.forward, agent.next[0], agent.next[1], 0.5 * (1.0 - (road.total - agent.s) / TURN_M))
-	if not agent.before.is_empty() and agent.s < TURN_M:
-		return _bend(agent, agent.before[0], agent.before[1], road, agent.forward, 0.5 + 0.5 * agent.s / TURN_M)
-	return _lane(road, agent.forward, agent.s, _side(agent, road))
+	var turn := minf(TURN_M, road.total * 0.45)
+	if not agent.next.is_empty() and road.total - agent.s < turn:
+		return _bend(agent, road, agent.forward, agent.next[0], agent.next[1], 0.5 * (1.0 - (road.total - agent.s) / turn))
+	if not agent.before.is_empty() and agent.s < turn:
+		return _bend(agent, agent.before[0], agent.before[1], road, agent.forward, 0.5 + 0.5 * agent.s / turn)
+	return _lane(road, agent.forward, agent.s, _side(agent, road, agent.forward))
 
 
 ## Abstand rechts der Straßenachse.
-func _side(agent: Agent, road: Road) -> float:
+func _side(agent: Agent, road: Road, forward: bool) -> float:
 	if agent.kind == PEDESTRIAN:
 		return agent.offset
-	return lerpf(LANE_M * (1.0 - agent.middle) if road.both_ways else 0.0, 1.6 + WIDTH[agent.kind] / 2.0, agent.pull)
+	var lane: float = road.lane_offsets[0 if forward else 1]
+	if road.careful:
+		return lane
+	return lerpf(lane * (1.0 - agent.middle), minf(maxf(lane, 1.6 + WIDTH[agent.kind] / 2.0), road.width_m / 2.0 - WIDTH[agent.kind] / 2.0) if road.detailed else 1.6 + WIDTH[agent.kind] / 2.0, agent.pull)
 
 
 func _lane(road: Road, forward: bool, s: float, side: float) -> Array:
@@ -1060,8 +1236,8 @@ func _lane(road: Road, forward: bool, s: float, side: float) -> Array:
 
 
 func _bend(agent: Agent, from: Road, from_way: bool, to: Road, to_way: bool, t: float) -> Array:
-	var a := _lane(from, from_way, maxf(from.total - TURN_M, 0.0), _side(agent, from))
-	var b := _lane(to, to_way, minf(TURN_M, to.total), _side(agent, to))
+	var a := _lane(from, from_way, from.total - minf(TURN_M, from.total * 0.45), _side(agent, from, from_way))
+	var b := _lane(to, to_way, minf(TURN_M, to.total * 0.45), _side(agent, to, to_way))
 	var middle: Vector2 = (a[0] + b[0]) / 2.0
 	var meet: Variant = Geometry2D.line_intersects_line(a[0], a[2], b[0], b[2])
 	if meet != null and absf(a[2].cross(b[2])) > 0.2 and middle.distance_to(meet) < TURN_M * 2.0:
@@ -1073,9 +1249,15 @@ func _bend(agent: Agent, from: Road, from_way: bool, to: Road, to_way: bool, t: 
 
 ## [Ort, Höhe, Richtung] an der Stelle d der Straße.
 func _point(road: Road, d: float) -> Array:
-	var i := 1
-	while i < road.points.size() - 1 and road.lengths[i] < d:
-		i += 1
+	var low := 1
+	var high := road.points.size() - 1
+	while low < high:
+		var mid := floori((low + high) * 0.5)
+		if road.lengths[mid] < d:
+			low = mid + 1
+		else:
+			high = mid
+	var i := low
 	var a := road.points[i - 1]
 	var b := road.points[i]
 	var span := road.lengths[i] - road.lengths[i - 1]

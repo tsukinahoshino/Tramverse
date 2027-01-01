@@ -223,6 +223,7 @@ MUTATIONS = [
     ("R2", E, "nicht queren kann", lambda d: d["roads"]["roads"][0]["crossings"][0].update(crossing_id="cx-quer")),
     ("R4", E, "passt nicht zusammen", lambda d: road(d, "rd-ast")["links"][0].update(enters_at="start")),
     ("R4", E, "gegen eine Einbahnstraße", lambda d: road(d, "rd-ast").update(both_ways=False)),
+    ("R5", E, "nicht vollständig", lambda d: d["roads"]["roads"][0].update(lane_geometry={"width_m": 3.0, "forward_m": 1.0, "reverse_m": 0.0})),
     ("V8", E, "steht nicht im Katalog", lambda d: d["vehicles"][VEH]["operation"]["failures"].append("gibt-es-nicht")),
     ("R2", E, "außerhalb des Wegs", lambda d: d["roads"]["roads"][0]["crossings"][0].update(to_m=999)),
     ("R3", E, "echten Stadt", real_city),

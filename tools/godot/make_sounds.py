@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rechnet die Töne der App. Keine Aufnahmen: Alles ist aus Schwingungen und gefiltertem Rauschen zusammengesetzt.
+"""Rechnet die Töne der App. Bis auf die echte Straßenbahnglocke sind die Töne aus Schwingungen und gefiltertem Rauschen zusammengesetzt.
 
 python3 tools/godot/make_sounds.py [Zielordner]
 
@@ -7,6 +7,7 @@ Schleifen sind im Frequenzbereich gebaut und passen deshalb ohne Knacken aneinan
 jedem Lauf. Welche Töne wann laufen, steht in game/systems/rendering/sounds.gd.
 """
 import sys
+import shutil
 import wave
 from pathlib import Path
 
@@ -255,7 +256,14 @@ SOUNDS.update(NEW)       # zuletzt, damit die älteren Töne bei gleichem Zufall
 def main(target):
     target.mkdir(parents=True, exist_ok=True)
     for name, make in SOUNDS.items():
-        sound = make()
+        sound = make()  # auch bei glocke, damit der Zufallszustand für alle folgenden Töne gleich bleibt
+        if name == "glocke":
+            # Aufnahme (CC0), siehe QUELLEN.md. Nie durch die synthetische Glocke überschreiben.
+            source = ROOT / "game/systems/rendering/sounds/glocke.wav"
+            destination = target / "glocke.wav"
+            if source.resolve() != destination.resolve():
+                shutil.copyfile(source, destination)
+            continue
         sound = sound / np.abs(sound).max() * 0.85
         with wave.open(str(target / f"{name}.wav"), "wb") as out:
             out.setnchannels(1)

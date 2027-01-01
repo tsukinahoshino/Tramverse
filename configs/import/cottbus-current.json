@@ -2,7 +2,7 @@
   "signal_profile": {"min_green_choices": [4, 8, 15]},
  "package": {
   "title": "Cottbus – Innenstadt",
-  "version": "0.1.6"
+  "version": "0.1.7"
  },
  "city": {
   "slug": "cottbus",
@@ -289,6 +289,8 @@
   }
  },
  "roads": {
+  "detailed": true,
+  "traffic_extra_files": ["osm/strassen-zusatz-tile.osm.json"],
   "files": [
    "osm/strassen.osm.json"
   ],

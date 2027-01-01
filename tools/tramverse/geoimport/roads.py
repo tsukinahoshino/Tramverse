@@ -7,6 +7,7 @@ Länge und Verkehr sind Annahmen. Die Stücke enden vor Gebäuden, damit niemand
 import math
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 from .. import geometry
 from . import corridor
@@ -128,6 +129,30 @@ def _closed(tags):
     """Für Autos gesperrt. Die genauere Angabe gilt: motor_vehicle vor vehicle vor access."""
     value = next((tags[k] for k in ("motorcar", "motor_vehicle", "vehicle", "access") if k in tags), "yes")
     return value not in ("yes", "permissive", "designated", "destination", "customers")
+
+
+def lane_geometry(tags, both_ways):
+    """OSM lane/width, conservative default. Outside lane in direction of travel.
+    Exact lane widths/edge markings not known: this is a geometric model, not a survey.
+    """
+    def count(value, fallback):
+        try:
+            return max(1, min(8, int(value)))
+        except (ValueError, TypeError):
+            return fallback
+    lanes = count(tags.get("lanes"), 2 if both_ways else 1)
+    if both_ways:
+        lanes = max(2, lanes)
+    try:
+        width = float(tags.get("width", "").removesuffix("m").strip().replace(",", "."))
+        if not math.isfinite(width) or not 2.5 <= width <= 30.0:
+            raise ValueError()
+    except (ValueError, TypeError):
+        width = min(30.0, lanes * (3.25 if tags.get("highway") in ("residential", "living_street") else 3.5))
+    lane = max(2.5, width / lanes)
+    offset = round(max(0.0, min(width / 2 - 1.25, width / 2 - lane / 2)), 2) if lanes > 1 else 0.0
+    surface = {"asphalt": "asphalt", "concrete": "concrete", "paving_stones": "paving", "sett": "paving", "cobblestone": "paving", "gravel": "gravel", "fine_gravel": "gravel", "unpaved": "gravel"}.get(tags.get("surface"), "unknown")
+    return {"width_m": round(width, 2), "forward_m": offset, "reverse_m": offset if both_ways else 0.0, "surface": surface}
 
 
 def _rank(tags):
@@ -293,8 +318,9 @@ def uncovered(stubs, roads):
     """Angenommene Straßenstücke an Querungen, die das Netz nicht erfasst (Straßenarten außerhalb des Exports)."""
     known = {c["crossing_id"] for r in roads for c in r["crossings"]}
     spots = [p for r in roads for a, b in zip(r["points"], r["points"][1:]) for p in _steps(a[:2], b[:2], 5.0)]
+    tree = cKDTree(spots) if spots else None
     return [s for s in stubs if s["kind"] == "car" and not known & {c["crossing_id"] for c in s["crossings"]}
-            and min(math.dist(p, q) for p in _steps(s["points"][0][:2], s["points"][1][:2], 5.0) for q in spots) > STUB_GAP_M]
+            and (tree is None or min(tree.query(_steps(s["points"][0][:2], s["points"][1][:2], 5.0))[0]) > STUB_GAP_M)]
 
 
 def _steps(a, b, step_m):
@@ -313,8 +339,8 @@ def _heights(line, decks, terrain, origin):
     for i, p in enumerate(line):
         a, b = line[max(i - 1, 0)], line[min(i + 1, len(line) - 1)]
         way = (b[0] - a[0], b[1] - a[1])
-        above = any(_beside(p, way, c, d) for c, d in decks)
-        out.append(deck[i] if above and not math.isnan(deck[i]) else ground[i])
+        above = not math.isnan(deck[i]) and any(_beside(p, way, c, d) for c, d in decks)
+        out.append(deck[i] if above else ground[i])
     return [float(h) - origin["height_m"] for h in out]
 
 
@@ -328,7 +354,7 @@ def _beside(p, way, a, b):
     return math.dist(p, (a[0] + dx * t, a[1] + dy * t)) < 3.0
 
 
-def network(extract, projector, origin, terrain, area, track, meta, report, keep=None):
+def network(extract, projector, origin, terrain, area, track, meta, report, keep=None, detailed=False):
     """Straßen nach roads.schema.json aus OSM-Wegen. area: Rechteck in Koordinaten relativ zum Ursprung. keep: nur diese 250-m-Kacheln."""
     where, signal_nodes = {}, []
     for key, (lon, lat, tags) in extract.nodes.items():
@@ -365,7 +391,10 @@ def network(extract, projector, origin, terrain, area, track, meta, report, keep
                     edges.append([a, b, part, tags])
                 start = i
     # Durchgehende Straßen: Knoten mit genau zwei gleichartigen Kanten verschwinden.
-    alike = lambda a, b: all(a.get(k) == b.get(k) for k in ("highway", "oneway", "maxspeed", "junction"))
+    keys = ("highway", "oneway", "maxspeed", "junction")
+    if detailed:
+        keys += ("lanes", "lanes:forward", "lanes:backward", "width", "surface", "bridge", "layer", "name")
+    alike = lambda a, b: all(a.get(k) == b.get(k) for k in keys)
     merged = True
     while merged:
         merged = False
@@ -408,11 +437,22 @@ def network(extract, projector, origin, terrain, area, track, meta, report, keep
         degree[a] = degree.get(a, 0) + 1
         degree[b] = degree.get(b, 0) + 1
     kept = []
+    node_positions = {node: point for a,b,points,_ in edges for node,point in ((a,points[0]),(b,points[-1]))}
+    groups_of = {node: {node} for node in node_positions}
     for edge in edges:
         if _length(edge[2]) >= MIN_ROAD_M:
             kept.append(edge)
         elif degree[edge[0]] > 1 and degree[edge[1]] > 1 and head(edge[0]) != head(edge[1]):
-            leader[head(edge[1])] = head(edge[0])
+            one,two = head(edge[0]),head(edge[1])
+            if detailed:
+                group = groups_of[one] | groups_of[two]
+                # A connector wider than a compact junction is not proof of an
+                # arbitrary shortcut. Keep traffic off that uncertain connection.
+                if max(math.dist(node_positions[a], node_positions[b]) for a in group for b in group) > 8.0:
+                    continue
+                groups_of[one] = group
+                del groups_of[two]
+            leader[two] = one
     groups, spots = {}, {}
     for a, b, points, _ in kept:
         for node, spot in ((a, points[0]), (b, points[-1])):
@@ -426,7 +466,7 @@ def network(extract, projector, origin, terrain, area, track, meta, report, keep
         oneway = tags.get("oneway", "yes" if tags.get("junction") == "roundabout" else "no")
         if oneway == "-1":
             a, b, points = b, a, points[::-1]
-        if _length(points) < MIN_ROAD_M * 0.7:
+        if _length(points) < (MIN_ROAD_M if detailed else MIN_ROAD_M * 0.7):
             continue
         dense = [points[0]]
         for p, q in zip(points, points[1:]):         # Das Gelände braucht Stützpunkte.
@@ -440,6 +480,8 @@ def network(extract, projector, origin, terrain, area, track, meta, report, keep
         speed, _ = _speed(tags, report)
         road = {"id": f"rd-{len(roads) + 1:03d}", "kind": "car", "points": [[round(x, 2), round(y, 2), round(h, 2)] for (x, y), h in zip(dense, heights)],
                 "speed_kmh": speed, "both_ways": oneway in ("no", "0", "false", "reversible", "alternating"), "crossings": [], "claim": "derived", "meta": meta}
+        if detailed:
+            road["lane_geometry"] = lane_geometry(tags, road["both_ways"])
         roads.append(road)
         ends.setdefault(a, []).append((road, "start", _rank(tags)))
         ends.setdefault(b, []).append((road, "end", _rank(tags)))
@@ -448,6 +490,32 @@ def network(extract, projector, origin, terrain, area, track, meta, report, keep
     report.stats["Straßen aus OSM"] = len(roads)
     report.stats["Straßenknoten"] = sum(len(e) > 2 for e in ends.values())
     report.stats["Straßennetz km"] = round(sum(_length([p[:2] for p in r["points"]]) for r in roads) / 1000, 1)
+    return roads
+
+
+def visual_network(extract, projector, origin, terrain, area, meta, keep=None):
+    """Original eligible OSM ways clipped to the rendered corridor. Never use
+    averaged junction coordinates of the traffic graph for street surfaces."""
+    where = {}
+    x,y = projector.wgs84([row[0] for row in extract.nodes.values()], [row[1] for row in extract.nodes.values()])
+    for node,e,n in zip(extract.nodes,x,y):
+        where[node] = (float(e)-origin["easting_m"],float(n)-origin["northing_m"])
+    roads = []
+    decks = [(where[a],where[b]) for nodes,tags in extract.ways.values() if tags.get("bridge", "no") != "no" for a,b in zip(nodes,nodes[1:]) if a in where and b in where]
+    for key,(nodes,tags) in sorted(extract.ways.items()):
+        if tags.get("highway", "").removesuffix("_link") not in RANK or tags.get("tunnel") in ("yes","building_passage") or tags.get("area") == "yes" or _closed(tags):
+            continue
+        points = [where[n] for n in nodes if n in where]
+        if len(points)<2: continue
+        parts = _clip(points,area)
+        if keep is not None:
+            parts = [piece for part in parts for piece in corridor.clip(part,keep,(origin["easting_m"],origin["northing_m"]))]
+        for part in parts:
+            if len(part)<2 or _length(part)<0.3: continue
+            heights = _heights(part,decks,terrain,origin)
+            if not all(math.isfinite(h) for h in heights): continue
+            direction = tags.get("oneway", "yes" if tags.get("junction")=="roundabout" else "no")
+            roads.append({"kind":"car","meta":meta,"points":[[*p,h] for p,h in zip(part,heights)],"lane_geometry":lane_geometry(tags,direction in ("no","0","false","reversible","alternating"))})
     return roads
 
 
@@ -480,6 +548,16 @@ def _attach(roads, track):
     """Belegte Querungen des Gleisgraphen den Straßen zuordnen. Übrige Gleise findet das Spiel selbst."""
     positions = {n["id"]: n["position"] for n in track["nodes"]}
     segments = {s["id"]: s for s in track["segments"]}
+    edges, centres = [], []
+    for road in roads:
+        along = 0.0
+        for a,b in zip(road["points"], road["points"][1:]):
+            span = math.dist(a[:2], b[:2])
+            edges.append((road,a,b,span,along))
+            centres.append(((a[0]+b[0])/2,(a[1]+b[1])/2))
+            along += span
+    tree = cKDTree(centres) if centres else None
+    reach = CROSSING_M + max((edge[3] for edge in edges), default=0.0)/2
     for crossing in sorted(track["crossings"], key=lambda c: c["id"]):
         if crossing["kind"] != "road":
             continue
@@ -490,15 +568,12 @@ def _attach(roads, track):
             x, y = geometry.sample(tuple(positions[s["from_node"]][:2]), s["start_azimuth_deg"], s["alignment"], at)[:2]
             level = positions[s["from_node"]][2] + geometry.height_change(s["gradient"], at)
             nearest = None
-            for road in roads:
-                along = 0.0
-                for a, b in zip(road["points"], road["points"][1:]):
-                    span = math.dist(a[:2], b[:2])
-                    t = max(0.0, min(1.0, ((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / max(span * span, 1e-9)))
-                    away = math.hypot(a[0] + (b[0] - a[0]) * t - x, a[1] + (b[1] - a[1]) * t - y)
-                    if away < CROSSING_M and abs(a[2] - level) < LEVEL_M and (nearest is None or away < nearest[0]):
-                        nearest = (away, road, along + span * t)
-                    along += span
+            for index in sorted(tree.query_ball_point((x,y),reach)) if tree is not None else []:
+                road,a,b,span,along = edges[index]
+                t = max(0.0, min(1.0, ((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / max(span * span, 1e-9)))
+                away = math.hypot(a[0] + (b[0] - a[0]) * t - x, a[1] + (b[1] - a[1]) * t - y)
+                if away < CROSSING_M and abs(a[2] - level) < LEVEL_M and (nearest is None or away < nearest[0]):
+                    nearest = (away, road, along + span * t)
             if nearest:
                 best.setdefault(nearest[1]["id"], (nearest[1], []))[1].append(nearest[2])
         for road, places in best.values():

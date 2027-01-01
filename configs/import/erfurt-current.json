@@ -2,7 +2,7 @@
   "signal_profile": {"request": true, "doors": true, "program": {"announce_m": 200}},
  "package": {
   "title": "Erfurt",
-  "version": "0.1.9"
+  "version": "0.1.10"
  },
  "city": {
   "slug": "erfurt",
@@ -825,6 +825,9 @@
   }
  },
  "roads": {
+  "detailed": true,
+  "traffic_extra_files": ["osm/strassen-voll.osm.zip"],
+  "traffic_extra_retrieved_on": "2026-12-27",
   "files": [
    "osm/strassen.osm.json"
   ],

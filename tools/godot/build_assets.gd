@@ -431,6 +431,8 @@ func _vehicle(vehicle: Dictionary, cabs: Dictionary) -> void:
 		if cab.get("vehicle_id", "") == "vh-combino-advanced-erfurt":
 			builder = TramlinkCab.new()
 			(builder as TramlinkCab).centre_device = true
+		if cab.get("vehicle_id", "") in ["vh-combino-potsdam", "vh-combino-xl-potsdam"]:
+			builder = CombinoPotsdamCab.new()
 		builder.fit(vehicle.doors.filter(func(door: Dictionary) -> bool: return door.body_id == vehicle.bodies[0].id))
 		_scene(builder.build(cab, _material, _attach, walls.get(entry.cab_id, PackedVector2Array())), cab.scene)
 

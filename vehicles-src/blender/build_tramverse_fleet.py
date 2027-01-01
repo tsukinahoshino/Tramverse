@@ -58,6 +58,8 @@ MATERIALIEN = {
     'schwarz': ("Lack_Schwarz", (0.008, 0.008, 0.009), 0.30, 0.0, 0.6, 0.0, 1.0),
     'glas': ("Glas_Getoent", (0.018, 0.028, 0.032), 0.05, 0.0, 1.0, 0.0, 0.62),
     'gummi': ("Gummi_Schwarz", (0.012, 0.012, 0.012), 0.80, 0.0, 0.0, 0.0, 1.0),
+    'wischerarm': ("Metall_Wischerarm", (0.023, 0.026, 0.028), 0.65, 0.0, 0.0, 0.0, 1.0),
+    'wischerblatt': ("Gummi_Wischerblatt", (0.012, 0.012, 0.012), 0.80, 0.0, 0.0, 0.0, 1.0),
     'metall': ("Metall_Grau", (0.32, 0.33, 0.34), 0.40, 0.8, 0.0, 0.0, 1.0),
     'dach': ("Dach_Grau", (0.21, 0.22, 0.23), 0.55, 0.0, 0.0, 0.0, 1.0),
     'fahrwerk': ("Fahrwerk_Dunkel", (0.035, 0.032, 0.029), 0.60, 0.4, 0.0, 0.0, 1.0),
@@ -838,6 +840,12 @@ def baue_stirn(fz, k, bvh, w, zug):
         # Ein Licht in der Mitte gibt es einmal
         for s in ((1,) if abs(x) < 1e-6 else (-1, 1)):
             ort, n = strahl(bvh, (s * x, front, z), blick)
+            if rolle == 'spitze' and fz.d.get('potsdam_wischer'):
+                # Kleine aufgesetzte rechteckige Spitzenleuchte, mittig oberhalb der Anzeige.
+                # Die Linse schaut nach vorn, nicht entlang der Dachnormalen nach oben.
+                n = Vector((0, -d, 0))
+                linse(k, ort, n, (0.17, 0.10), 'hellgrau', 0.034)
+                ort += n * 0.034
             linse(k, ort, n, tuple(g + 0.03 for g in form), 'schwarz', 0.006)
             linse(k, ort, n, form, 'linse', 0.012)
             # Gekuppelte Wagenenden bleiben dunkel, nur die Blinker sind überall aktiv
@@ -850,12 +858,32 @@ def baue_stirn(fz, k, bvh, w, zug):
                          'led', breite=kopf.anzeige[2])
     if bug or fz.d.get('zweirichter'):
         z1, z2 = kopf.scheibe
-        for i in range(kopf.wischer):
-            x0 = 0.12 if kopf.wischer == 1 else (-0.42, 0.16)[i]
-            punkte = [strahl(bvh, (d * (x0 + dx), front, z1 + dz), blick)[0]
-                      - Vector(blick) * 0.022 for dx, dz in ((0, 0.03), (0.30, 0.08), (0.66, 0.10))]
-            for p, q in zip(punkte, punkte[1:]):
-                k.stab(p, q, 0.006, 'gummi', segmente=5)
+        if fz.d.get('potsdam_wischer'):
+            # Foto Tw 415: Doppelarm am unteren Glasrand, Blatt seitlich
+            # nahezu senkrecht. Die Parklage und Maße sind visuell angenähert.
+            def auf_glass(x, z, abstand):
+                p, n = strahl(bvh, (d * x, front, z), blick)
+                return p + n * abstand
+            # Doppelter sichtbarer Metallarm mit eigenen Lagern und Wischerblatt.
+            # x negativ = von vorne gesehen links (Blender-Front -Y).
+            lager = [auf_glass(-0.02, z1 + 0.075, 0.022),
+                     auf_glass(0.10, z1 + 0.075, 0.022)]
+            knoten = [auf_glass(-0.64, z1 + 0.52, 0.054),
+                      auf_glass(-0.57, z1 + 0.57, 0.054)]
+            for a, b in zip(lager, knoten):
+                k.stab(a, b, 0.012, 'wischerarm', segmente=8)
+                k.stab(a, a - Vector(blick) * 0.026, 0.026, 'wischerarm', segmente=10)
+            k.stab(knoten[0], knoten[1], 0.014, 'wischerarm', segmente=8)
+            unten = auf_glass(-0.60, z1 + 0.12, 0.028)
+            oben = auf_glass(-0.64, z1 + 1.02, 0.028)
+            k.stab(unten, oben, 0.016, 'wischerblatt', segmente=8)
+        else:
+            for i in range(kopf.wischer):
+                x0 = 0.12 if kopf.wischer == 1 else (-0.42, 0.16)[i]
+                punkte = [strahl(bvh, (d * (x0 + dx), front, z1 + dz), blick)[0]
+                          - Vector(blick) * 0.022 for dx, dz in ((0, 0.03), (0.30, 0.08), (0.66, 0.10))]
+                for p, q in zip(punkte, punkte[1:]):
+                    k.stab(p, q, 0.006, 'gummi', segmente=5)
     if fz.d.get('nummern'):
         nr = fz.d['nummern'][zug]
         x, z, gross, mat = fz.d['nummer_stirn']
@@ -1222,6 +1250,18 @@ KOPF_CLASSIC = Kopf(1.45, [(0.22, 0.12), (0.58, 0.0), (0.98, 0.03), (2.80, 0.44)
                         0.62, 0.80, vorn1=(0, 0, (0.075,)), vorn2=(-0.17, 0, (0.055,)),
                         hinten=(0, 0, (0.070,)), brems=(-0.17, 0, (0.055,)),
                         blink=(0.17, 0, (0.050,))))
+# Potsdamer Serien-Combino (5/7 Teile), nach ViP-Flyer 2016, S. 10–11,
+# und Fotos der Wagen 410 und 415 vom 07.10.2026. Nur Form/Lage angenähert;
+# keine Bildtexturen oder Zeichnungsdaten übernommen. Eigenes Modell der flachen, breiten
+# geneigten Front mit gefasten Ecken und getrenntem Zielfeld über der Frontscheibe.
+KOPF_COMBINO_POTSDAM = Kopf(
+    1.18, [(0.22, 0.10), (0.58, 0.0), (1.15, 0.03), (2.47, 0.62), (2.80, 0.65)],
+    (1.15, 2.47), dach=0.23, s_front=0.79,
+    ecken=[(0.985, 0.54), (0.94, 0.83), (0.79, 1.0), (0.45, 1.0), (0.16, 1.0)],
+    anzeige=(2.65, 0.17, 1.62), wischer=1,
+    lampen=lampen(0.68, 0.88, vorn=(0, 0, (0.082,)), blink=(-0.16, -0.15, (0.052,)),
+                  hinten=(0, 0, (0.070,)), brems=(-0.16, -0.15, (0.052,))) +
+           [('spitze', 0.0, 2.90, (0.13, 0.069))])
 KOPF_ADVANCED = Kopf(1.68, [(0.22, 0.20), (0.60, 0.0), (0.90, 0.05), (2.80, 0.86)], (1.00, 2.80),
                      p=2.7, q=2.2, dach=0.50, anzeige=(2.58, 0.15, 1.05), lampen=lampen(
                          0.62, 0.78, vorn1=(0, 0, (0.24, 0.085)), hinten=(0, 0, (0.24, 0.085)),
@@ -1295,14 +1335,14 @@ ERFURT_5 = dict(COMBINO, laenge=31.48, spur=1.000, module=[6.50, 7.04, 4.40, 7.0
 POTSDAM_TUER_KOPF = [(1.62, 0.80, 1)]
 POTSDAM_TUER_MITTE = [(2.03, 1.30, 2), (5.27, 1.30, 2)]
 POTSDAM_COMBINO = dict(
-    COMBINO, laenge=30.52, spur=1.435, module=[5.90, 7.30, 4.12, 7.30, 5.90],
+    COMBINO, kopf=KOPF_COMBINO_POTSDAM, potsdam_wischer=True, laenge=30.52, spur=1.435, module=[5.90, 7.30, 4.12, 7.30, 5.90],
     fahrwerke=[[(3.82, 2)], [], [(2.06, 2)], [], [(3.82, 2)]], laufwerke=(2,), buegel=(2, 1.90),
     tueren=[POTSDAM_TUER_KOPF, POTSDAM_TUER_MITTE, [], POTSDAM_TUER_MITTE, POTSDAM_TUER_KOPF],
     tuerfarbe='vipgruen', ziel="99 Fontanestr.",
-    farben=[('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 0.62, 'hellgrau'),
-            ('seite', 1.00, 2.40, 'schwarz'), ('kopf', 1.00, 2.40, 'schwarz'),
-            ('kopf', 0.62, 1.00, 'vipgruen'), ('kopf', 2.40, 2.80, 'vipgruen'),
-            ('alles', 2.80, 9.0, 'weiss'), ('stirn', 1.00, 2.80, 'schwarz')],
+    farben=[('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 0.62, 'dunkelgrau'),
+            ('seite', 1.00, 2.40, 'schwarz'), ('kopf', 0.62, 2.80, 'vipgruen'),
+            ('alles', 2.80, 9.0, 'weiss'), ('stirn', 1.15, 2.47, 'schwarz'),
+            ('stirn', 2.48, 2.80, 'schwarz')],
     schnitte=[(art, (0, 2.95, 1.00), (0, -1.0, 0.55), 'weiss', 'vipgruen',
                lambda x, u, z: abs(x) > 0.95 and 1.4 < u < 4.2 and z < 2.81)
               for art in ('bug', 'heck')])

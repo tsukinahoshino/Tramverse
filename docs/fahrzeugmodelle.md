@@ -68,6 +68,10 @@ Eingebaut sind 14 Fahrzeuge für Fahrgäste und 13 Arbeitstriebwagen (`atw-*`, s
 | Siemens Combino Advanced | `erfurt-current` | Bestand (628–656), fünfteilig, Baujahre | Leermasse, Leistung, Tempo, Plätze, Maße |
 | Siemens Combino Classic | `erfurt-current` | Bestand (713–724), dreiteilig, 20 m, 2,30 m breit, 70 km/h, 37 Sitz- und 68 Stehplätze | Leermasse, Leistung, Höhe |
 
+Die Potsdamer Serien-Combinos (5- und 7-teilig) haben eine neu modellierte breitere, geneigte und gefaste Front, einen seitlich geparkten Doppelarmwischer sowie das dritte rechteckige Spitzenlicht über der Zielanzeige. Das Licht wird zusammen mit den unteren Scheinwerfern geschaltet. Sichtreferenzen: [ViP-Investitionspaket 2016, S. 10–11](https://www.potsdam.de/system/files/documents/20160531investitionspaket_vipflyer_0.pdf) und Fotos [Tw 410](https://commons.wikimedia.org/wiki/File:Potsdam_tram_2026_03.jpg) sowie [Tw 415](https://commons.wikimedia.org/wiki/File:Potsdam_tram_2026_01.jpg), Smiley.toerist, 7. Oktober 2026, CC BY-SA 4.0. Nur Merkmale beobachtet, keine Fotos oder Zeichnungstexturen übernommen. Winkel, Maße und Parklage sind angenähert; keine Vermessung. Die übrigen Combino-Varianten bleiben unverändert.
+
+Potsdamer Pult beider Serienlängen: Im [Siemens-Firmenvideo des Versuchswagens 400 von 2018](https://video.golem.de/auto/21831/autonome-tram-in-potsdam-firmenvideo.html) sind ein türkises Pult, Rundtacho links neben dem zentralen Display und Tastenfeld rechts erkennbar. Der Serienwagen 415 hat auf dem Foto ein türkises Pult. Die gesonderte Pultgeometrie in `tools/godot/combino_potsdam_cab.gd` orientiert sich an diesen Merkmalen, ohne Sonderautomatik des Versuchswagens zu übernehmen. Exakte Tasten, Hebellage, Maße und Serienpult sind weiterhin nicht belegt; die Funktionsknoten bleiben erhalten.
+
 Die Modelle tragen eine feste Beschriftung am Leuchtfeld. Auf einer Linie deckt das Spiel sie ab, siehe „Liniennummer und Ziel“. Die ForCity Plus haben vorn ein drittes Spitzenlicht über der Zielanzeige; die genaue Lage ist angenommen.
 
 ## Fuhrparkliste Potsdam

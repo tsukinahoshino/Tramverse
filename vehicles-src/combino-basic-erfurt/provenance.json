@@ -1,0 +1,113 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "fahrzeugvorlage",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-bahn-erfurt-basic",
+   "kind": "web",
+   "title": "Wagenpark Combino Basic, Sanierung und Fotos",
+   "publisher": "strassenbahn-erfurt.de",
+   "reference": "https://www.strassenbahn-erfurt.de/wagenpark/combino/basic/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-traminfo-erfurt",
+   "kind": "web",
+   "title": "Wagenpark Erfurt",
+   "publisher": "tram-info.de",
+   "reference": "https://www.tram-info.de/wagenp/erfurt.php",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  },
+  {
+   "id": "src-siemens-erfurt",
+   "kind": "web",
+   "title": "Stadt- und Straßenbahnen, Referenzliste, S. 11: Combino Erfurt",
+   "publisher": "Siemens AG",
+   "reference": "https://wp.tram-bus-basel.ch/wp-content/uploads/2019/05/combino_referenzen.pdf#page=11",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-combinobasicerfurt-wagenpark",
+   "source_ids": [
+    "src-bahn-erfurt-basic",
+    "src-traminfo-erfurt"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Siemens Combino Basic, Erfurt: Fünfteilig, Serie 621 bis 627, derzeit sechs im Einsatz; 627 laut Wagenpark abgestellt zur HU. Die 2000er Serie erhielt 2008 LED-Anzeigen. Modell nach der rot-weißen Ausführung, ohne Werbefolien."
+  },
+  {
+   "id": "mt-combinobasicerfurt-bauart",
+   "source_ids": [
+    "src-siemens-erfurt"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Herstellerbroschüre S. 11: 31,48 m über Puffer, 2,30 m breit, 1000 mm, 70 km/h, 4 x 100 kW, Achsfolge Bo 2 Bo. Für die fünfteilig gelieferte Baureihe 2000–2005 nennt Siemens 34 t und 180 Plätze davon 60 Sitze."
+  },
+  {
+   "id": "mt-combinobasicerfurt-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Dazu Masse und Plätze sind die Herstellerwerte der ursprünglichen Baureihe; aktuelle Werte nach Sanierung sind nicht gesondert belegt. Höhe, Antriebssteuerung, genaue Kopf- und Dachgeometrie, Stromabnehmerlage und Pult sind angenähert. Alleinbetrieb im Spiel."
+  },
+  {
+   "id": "mt-combinobasicerfurt-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

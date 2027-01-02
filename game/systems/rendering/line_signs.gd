@@ -6,8 +6,10 @@ extends RefCounted
 ## So heißt die Fläche im gebauten Paket (tools/godot/model_vehicle.gd). Ältere Pakete kennen sie nicht.
 const SURFACE := "anzeige"
 const AMBER := Color(1.0, 0.62, 0.08)
-## Erfurter Combino Advanced (2002–2005): grüne Anzeige (Fläche „anzeige-gruen“). Classic und Tramlink bleiben orange.
+## Erfurter Combino Advanced: grün; Potsdamer Tramlink: weiß.
+## Erfurter Basic, Classic und Tramlink: orange.
 const GREEN := Color(0.55, 1.0, 0.2)
+const WHITE := Color(0.95, 0.98, 1.0)
 ## Ziele mit Park-and-ride-Zeichen in der Anzeige, belegt durch Fotos aus Erfurt.
 const PARK_AND_RIDE := {"Urbicher Kreuz": "Urbicher Kreuz", "P+R-Platz Messe": "Messe"}
 const FONT_PX := 64
@@ -38,6 +40,17 @@ func of_course(course: StringName, second: float) -> Array:
 	return [trips[-1][2], trips[-1][3]] if not trips.is_empty() else ["", ""]
 
 
+## Farbe folgt dem vom Modell gelieferten Leuchtfeld, auch bei dynamischem Fahrtziel.
+static func display_color(surface: String) -> Color:
+	match surface:
+		"anzeige-gruen":
+			return GREEN
+		"anzeige-weiss":
+			return WHITE
+		_:
+			return AMBER
+
+
 ## Die Leuchtfelder eines Wagenmodells: [Netz, Fläche, bisheriges Material, Schrift, Breite].
 func fields(scene: Node3D) -> Array:
 	var out := []
@@ -55,7 +68,7 @@ func fields(scene: Node3D) -> Array:
 			var label := Label3D.new()
 			label.font_size = FONT_PX
 			label.outline_size = 0
-			label.modulate = GREEN if (part.mesh as ArrayMesh).surface_get_name(surface).ends_with("gruen") else AMBER
+			label.modulate = display_color((part.mesh as ArrayMesh).surface_get_name(surface))
 			label.double_sided = false
 			label.visible = false
 			label.position = Vector3(middle.x, middle.y, (box.end.z if outward > 0.0 else box.position.z) + 0.012 * outward)

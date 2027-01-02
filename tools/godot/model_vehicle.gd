@@ -25,7 +25,7 @@ const STRIP_FRAME := Color("101214")
 const BELLOWS_OVERLAP_M := 0.13
 ## Name in der Datei -> Material des Pakets. Lichter leuchten in der Farbe des Pakets, alles andere behält seine Farbe.
 const MATERIALS := {"Lack_": "lack", "Glas_": "glas", "Innenraum_": "innen", "Gummi_": "farbe", "Metall_": "farbe", "Dach_": "farbe", "Fahrwerk_": "farbe",
-	"Lampenglas_": "farbe", "Licht_Weiss": "licht-weiss", "Licht_Rot": "licht-rot", "Licht_Orange": "licht-gelb", "Licht_Innen": "licht-innen", "LED_": "anzeige", "LED_Gruen": "anzeige-gruen"}
+	"Lampenglas_": "farbe", "Licht_Weiss": "licht-weiss", "Licht_Rot": "licht-rot", "Licht_Orange": "licht-gelb", "Licht_Innen": "licht-innen", "LED_": "anzeige", "LED_Gruen": "anzeige-gruen", "LED_Weiss": "anzeige-weiss"}
 ## Das Pult liefert die Fahrerstandsszene. Vom Fahrerplatz der Datei bleiben Boden, Sitz und Rückwand.
 const CAB_PARTS := ["Innenraum_", "Lack_Hellgrau", "Glas_"]
 

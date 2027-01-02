@@ -77,6 +77,7 @@ MATERIALIEN = {
     'buegelrot': ("Metall_Buegel_Rot", (0.12, 0.006, 0.008), 0.50, 0.4, 0.0, 0.0, 1.0),
     'led': ("LED_Bernstein", (1.0, 0.30, 0.01), 0.40, 0.0, 0.0, 1.8, 1.0),
     'led_gruen': ("LED_Gruen", (0.35, 1.0, 0.06), 0.40, 0.0, 0.0, 1.8, 1.0),
+    'led_weiss': ("LED_Weiss", (0.95, 0.98, 1.0), 0.40, 0.0, 0.0, 1.8, 1.0),
 }
 
 
@@ -137,7 +138,7 @@ DETAILS = {
 }
 # Erfurt nach Innenaufnahmen (Combino 624, 636; Tramlink zur Vorstellung): blauer Bezug auf hellen Sitzkästen.
 for _n in ('Erfurt_Combino_Classic_3Teilig', 'Erfurt_Combino_Classic_5Teilig', 'Erfurt_Combino_Advanced_5Teilig',
-           'Erfurt_Combino_Classic_Doppeltraktion', 'Erfurt_Combino_Advanced_3Teilig'):
+           'Erfurt_Combino_Classic_Doppeltraktion', 'Erfurt_Combino_Advanced_3Teilig', 'Erfurt_Combino_Basic_5Teilig'):
     DETAILS[_n] = dict(sockel='kasten', griff='buegel_schwarz')
 DETAILS['Erfurt_Stadler_Tramlink'] = dict(sockel='kasten')
 MATERIALIEN['schale'] = ('Innenraum_Schale', (0.30, 0.31, 0.32), 0.6, 0.0, 0.0, 0.0, 1.0)
@@ -1710,6 +1711,15 @@ KOPF_EF_ADVANCED = Kopf(1.05, [(0.22, 0.10), (0.50, 0.02), (0.68, 0.0), (1.05, 0
                         ecken=[(0.99, 0.46), (0.965, 0.70), (0.90, 0.88), (0.79, 0.975), (0.50, 1.0), (0.16, 1.0)],
                         anzeige=(2.65, 0.17, 1.50), lampen=KOPF_CLASSIC.lampen)
 FARBEN_ERFURT_ADVANCED_STOSS = [('stirn', 0.50, 0.64, 'schwarz')]
+# Basic, Serie 621–627: Foto Tw 622/624, schmalerer, nahezu flacher Kopf, orange
+# LED-Anzeige seit der Sanierung, weiße Stirn und dunkler mittiger Stoßfänger.
+# Eigenes Kopfmodell; Lage und Maße der Details sind foto-basierte Annahmen.
+KOPF_EF_BASIC = Kopf(1.18, [(0.22, 0.13), (0.56, 0.0), (0.93, 0.02), (2.54, 0.48), (2.80, 0.52)],
+                     (1.10, 2.49), p=5.0, q=2.3, dach=0.32, s_front=0.79,
+                     anzeige=(2.65, 0.17, 1.50),
+                     lampen=[('vorn', .71, .86, (.071,)), ('blink', .58, .69, (.050,)),
+                             ('hinten', .71, .86, (.062,)), ('brems', .58, .69, (.050,)),
+                             ('spitze', 0., 2.81, (.080, .055))])
 KOPF_VARIO = Kopf(1.25, [(0.22, 0.10), (0.66, 0.0), (1.06, 0.0), (2.80, 0.56)], (1.16, 2.80),
                   p=5.0, q=2.8, dach=0.45, s_front=0.80, anzeige=(2.58, 0.16, 1.20), lampen=lampen(
                       0.70, 0.84, vorn1=(0, 0, (0.26, 0.10)), hinten=(0, 0, (0.26, 0.10)),
@@ -1877,7 +1887,7 @@ TRAMLINK_BAND_FAHRWERK = [[0.74, 1.50, 3.04, 3.80]]
 TRAMLINK_BAND_TUEREN = [[2.57, 3.53]]
 TRAMLINK_VIP_TUEREN = [(1.62, 1.30, 2), (4.48, 1.30, 2)]
 TRAMLINK_POTSDAM = dict(
-    wischer_layout=WISCHER_TRAMLINK_VIP,
+    wischer_layout=WISCHER_TRAMLINK_VIP, anzeige_led='led_weiss',
     laenge=42.00, breite=2.30, spur=1.435, rad=0.3075, achsstand=1.76, radkasten=2.70,
     hoehen=dict(unten=0.20, schwelle=0.30, fenster_u=1.22, fenster_o=2.55, traufe=2.88, dach=3.38,
                 einzug=0.30, geraete=3.61, boden=0.36), kopf=KOPF_TRAMLINK_VIP, pult=0.62,
@@ -2042,6 +2052,9 @@ FUHRPARK = {
                          tuerfarbe='rot', ziel="4 Sachsendorf"),
     "Potsdam_Combino_5Teilig": POTSDAM_COMBINO,
     "Potsdam_Combino_XL": POTSDAM_COMBINO_XL,
+    "Erfurt_Combino_Basic_5Teilig": dict(ERFURT_5, kopf=KOPF_EF_BASIC, anzeige_led='led',
+        bug_lampen=KOPF_EF_BASIC.lampen, wischer_layout=WISCHER_COMBINO_ADVANCED_EF,
+        ziel="5 Brühler Garten", farben=FARBEN_ERFURT + [('stirn', .56, .64, 'schwarz')]),
     "Erfurt_Combino_Classic_3Teilig": ERFURT_3,
     "Erfurt_Combino_Classic_5Teilig": ERFURT_5,
     "Erfurt_Combino_Advanced_5Teilig": dict(ERFURT_5, anzeige_led='led_gruen', ziel="3 P+R Urbicher Kreuz", kopf=KOPF_EF_ADVANCED, farben=FARBEN_ERFURT + FARBEN_ERFURT_ADVANCED_STOSS, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),

@@ -15,6 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DAY = "2026-12-26"
 # Quellen, die erst später dazukamen
 LATER = dict.fromkeys(("siemens-combino", "potsdam-combino", "tram2000-potsdam"), "2026-12-27")
+LATER.update(dict.fromkeys(("siemens-erfurt", "bahn-erfurt-basic"), "2027-01-02"))
 CAB = ROOT / "vehicles-src" / "skoda-48t" / "cab.json"
 
 SOURCES = {
@@ -37,6 +38,10 @@ SOURCES = {
     "wiki-variobahn": ("Variobahn", "Wikipedia", "https://de.wikipedia.org/wiki/Variobahn"),
     "traminfo-erfurt": ("Wagenpark Erfurt", "tram-info.de", "https://www.tram-info.de/wagenp/erfurt.php"),
     "bahn-erfurt": ("Wagenpark Arbeitswagen", "strassenbahn-erfurt.de", "https://www.strassenbahn-erfurt.de/wagenpark/arbeitswagen/"),
+    "siemens-erfurt": ("Stadt- und Straßenbahnen, Referenzliste, S. 11: Combino Erfurt", "Siemens AG",
+                       "https://wp.tram-bus-basel.ch/wp-content/uploads/2019/05/combino_referenzen.pdf#page=11"),
+    "bahn-erfurt-basic": ("Wagenpark Combino Basic, Sanierung und Fotos", "strassenbahn-erfurt.de",
+                          "https://www.strassenbahn-erfurt.de/wagenpark/combino/basic/"),
     "bahn-erfurt-advanced3": ("Wagenpark Combino Advanced dreiteilig", "strassenbahn-erfurt.de", "https://www.strassenbahn-erfurt.de/wagenpark/combino/advanced3/"),
     "wiki-erfurt": ("Straßenbahn Erfurt", "Wikipedia", "https://de.wikipedia.org/wiki/Straßenbahn_Erfurt"),
     "wiki-t262": ("Gothawagen T2-62", "Wikipedia", "https://de.wikipedia.org/wiki/Gothawagen_T2-62"),
@@ -110,6 +115,11 @@ TYPES |= {
                        offen=("mass", "speed", "power", "height", "length", "seated", "standing", "control"), seated=102, standing=146, deadman="lever", auxiliary=45, service=1.25,
                        note="Tramlink für Erfurt: Einrichtungswagen, rund 42 m lang, Breite 2,30 m, 248 Fahrgäste.",
                        guess="Leermasse, Leistung und Höchstgeschwindigkeit, übernommen vom Potsdamer Tramlink, dazu Höhe, genaue Länge und die Aufteilung in 102 Sitz- und 146 Stehplätze."),
+    "Combino5B": dict(source="siemens-erfurt", maker="Siemens", mass=34000, speed=70, power=400, height=3.50, control="inverter",
+                      offen=("height", "control", "mass", "seated", "standing"), seated=60, standing=120,
+                      deadman="lever", auxiliary=30, service=1.25, powered=(0, 2),
+                      note="Herstellerbroschüre S. 11: 31,48 m über Puffer, 2,30 m breit, 1000 mm, 70 km/h, 4 x 100 kW, Achsfolge Bo 2 Bo. Für die fünfteilig gelieferte Baureihe 2000–2005 nennt Siemens 34 t und 180 Plätze davon 60 Sitze.",
+                      guess="Masse und Plätze sind die Herstellerwerte der ursprünglichen Baureihe; aktuelle Werte nach Sanierung sind nicht gesondert belegt. Höhe, Antriebssteuerung, genaue Kopf- und Dachgeometrie, Stromabnehmerlage und Pult sind angenähert. Alleinbetrieb im Spiel."),
     "Combino5A": dict(source="wiki-combino", maker="Siemens", mass=36000, speed=70, power=400, height=3.50, control="inverter",
                       offen=("mass", "speed", "power", "height", "length", "seated", "standing", "control", "width"), seated=60, standing=110, deadman="lever", auxiliary=30, service=1.25,
                       note="Combino Advanced in Erfurt: 29 fünfteilige Einrichtungswagen, gebaut 2002 bis 2005.",
@@ -140,6 +150,9 @@ PASSENGER = {
                           sources=["traminfo-cottbus"], note="19 Wagen im Linienverkehr, davon 147 abgestellt, Stand 9. Dezember 2026. Das Modell trägt immer die Nummer 148, seine Farben sind angenommen."),
     "tramlink-erfurt": dict(model="Erfurt_Stadler_Tramlink", kind="TramlinkEF", name="Stadler Tramlink", home="Erfurt", years={"from": "2021", "to": "2022"}, numbers=[*range(801, 815)],
                             sources=["traminfo-erfurt", "wiki-tramlink"], note="siebenteilig, Nummern 801 bis 814, einer davon abgestellt, 815 noch ohne Einsatz, Stand Dezember 2026."),
+    "combino-basic-erfurt": dict(model="Erfurt_Combino_Basic_5Teilig", kind="Combino5B", name="Siemens Combino Basic", home="Erfurt",
+                                 years={"from": "2000", "to": "2000"}, numbers=[*range(621, 627)],
+                                 sources=["bahn-erfurt-basic", "traminfo-erfurt"], note="Fünfteilig, Serie 621 bis 627, derzeit sechs im Einsatz; 627 laut Wagenpark abgestellt zur HU. Die 2000er Serie erhielt 2008 LED-Anzeigen. Modell nach der rot-weißen Ausführung, ohne Werbefolien."),
     "combino-advanced-erfurt": dict(model="Erfurt_Combino_Advanced_5Teilig", kind="Combino5A", name="Siemens Combino Advanced", home="Erfurt", years={"from": "2002", "to": "2005"},
                                     numbers=[n for n in range(628, 657) if n != 636], sources=["traminfo-erfurt", "wiki-combino"], note="fünfteilig, Nummern 628 bis 656, davon 636 abgestellt, Stand Dezember 2026."),
     "combino-advanced3-erfurt": dict(model="Erfurt_Combino_Advanced_3Teilig", kind="Combino3A", name="Siemens Combino Advanced dreiteilig", home="Erfurt", years={"from": "2002", "to": "2005"},

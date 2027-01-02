@@ -99,3 +99,19 @@ Die Beschriftung der Leuchtfelder im Modell (Material `LED_Bernstein`, im gebaut
 ## Vorbildbezogene Wischer und Türwarnleuchten
 
 Für zwölf weitere Fahrgastprofile und den Potsdamer Tw 400 enthält das Frontnetz separate Doppelarm-Wischer und Gummiblätter in der nach Vorbildfotos bestimmten Parklage; Brandenburg KTNF6 besitzt zwei. Die zwei Potsdamer Serien-Combinos behalten ihre bereits vorhandenen Wischer. Die Spitzenleuchten und einzelne Kopfformen wurden ebenfalls korrigiert, soweit die Bildreferenzen dies erlauben. Die übrigen Arbeitswagen, genaue Rückseiten und alle Maße bleiben ungeprüft. Siehe [Bildreferenzen und Grenzen](wischer-referenzen.md). Die Potsdamer Combinos besitzen jetzt an jeder Türöffnung eine gelb gefasste rote Leuchte auf dem beweglichen Türblatt; diese leuchtet nur in der Schließphase. Test: `godot --headless --path game --script res://tests/combino_door_warning_tests.gd` (Potsdam-Paket erforderlich).
+
+### Erfurt Basic und Tramlink-Zielanzeigen
+
+Der Erfurter Combino Basic (Serie 621–627, Baujahr 2000, fünf Teile) hat ein
+eigenes Modell, Fahrzeugprofil und einen vorläufigen Fahrerstand. Der heutige
+Zustand mit orangefarbenen LED-Zielen nach der Sanierung 2008 orientiert sich
+am [Erfurter Wagenpark](https://www.strassenbahn-erfurt.de/wagenpark/combino/basic/)
+und Fotos der Wagen 622/624. Die Maße über Puffer, Spurweite, Antriebsleistung
+und Höchstgeschwindigkeit stammen aus der [Siemens-Referenzbroschüre, S. 11](https://wp.tram-bus-basel.ch/wp-content/uploads/2019/05/combino_referenzen.pdf#page=11).
+Die Kopf-, Tür-, Dach- und Wischergeometrie ist angenähert. Der fünfteilige Basic
+fährt im Spiel vorerst allein; die aktuelle Zuladung nach der Sanierung ist nicht vermessen.
+
+Für Potsdams Tramlink sind weiße Ziele belegt, siehe [Stadler: erster Linienbetrieb, Tw 442](https://www.stadlerrail.com/en/media/media-releases/new-tramlink-trams-begin-passenger-service-in-potsdam).
+Erfurts Tramlink behält die orangefarbenen Anzeigen, etwa [EVAG Tw 801](https://www.steigerwaldstadion-erfurt.de/pb/arena/home/anreise%2B_%2Bunterkunft).
+Das GLB-Material `LED_Weiss` wird als `anzeige-weiss` in das Paket übernommen.
+Die dynamische Anzeige verwendet dieselbe Farbe; andere Materialien und Anzeigefarben ändern sich nicht.

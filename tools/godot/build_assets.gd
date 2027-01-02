@@ -475,10 +475,31 @@ func _vehicle(vehicle: Dictionary, cabs: Dictionary) -> void:
 				_attach(scene, body + "/Fahrerplatz", seat)
 				_attach(scene, body + "/PultAussen", outside)
 				_further_seats(scene, vehicle, seat, outside)
+		_look_inside(scene, vehicle, FileAccess.file_exists(model))
 		_scene(scene, vehicle.visual.scene)
 	for entry: Dictionary in vehicle.cabs:
 		var cab: Dictionary = cabs[entry.cab_id]
 		_scene(builders[entry.cab_id].build(cab, _material, _attach, walls.get(entry.cab_id, PackedVector2Array())), cab.scene)
+
+
+## Standpunkt der Fahrgastkamera als Knoten „Fahrgastblick“ im ersten Kasten, daran die Bodenhöhen im Gang alle 0,1 m. Ein Modell, durch dessen Verkleidung man nach draußen
+## sieht, bricht den Bau ab.
+func _look_inside(scene: Node3D, vehicle: Dictionary, whole: bool) -> void:
+	var saloon := Saloon.new(scene)
+	var eye := saloon.eye(ModelVehicle.CAB_M, vehicle.bodies[0].length_m.value)
+	if eye != Vector3.INF:
+		var place := Marker3D.new()
+		place.position = eye
+		place.set_meta(&"boden", saloon.aisle(vehicle.length_m.value))
+		_attach(scene, String(vehicle.visual.body_nodes[vehicle.bodies[0].id]) + "/Fahrgastblick", place)
+	if not whole:
+		return
+	var count: int = vehicle.get("coupling", {}).get("count", 1)
+	var unit: float = vehicle.length_m.value / count
+	for k in count:      # zwischen zwei gekuppelten Wagen ist draußen
+		var holes := saloon.holes(unit * k + ModelVehicle.CAB_M + ModelVehicle.COUPLER_M / 2.0, unit * (k + 1) - 1.0 - ModelVehicle.COUPLER_M / 2.0)
+		if holes:
+			_fail("%s: Verkleidung innen nicht dicht, %d Blicke aus dem Gang gehen ins Freie, zum Beispiel von %s nach %s" % [vehicle.id, holes.size(), holes[0][0], holes[0][1]])
 
 
 ## Auch der Fahrerplatz der hinteren Wagen eines gekuppelten Zugs ist eingerichtet. Ihr Kasten beginnt hinter der Kuppelebene.

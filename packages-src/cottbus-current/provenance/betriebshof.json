@@ -1,0 +1,213 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.16.0",
+ "package_id": "cottbus-current",
+ "licenses": [
+  {
+   "id": "lic-dl-de-by-lgb-2027",
+   "spdx": "DL-DE-BY-2.0",
+   "name": "Datenlizenz Deutschland Namensnennung 2.0",
+   "url": "https://www.govdata.de/dl-de/by-2-0",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© GeoBasis-DE/LGB 2027, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-odbl-osm",
+   "spdx": "ODbL-1.0",
+   "name": "Open Database License 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "share_alike": true,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-gleise",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "9a9c1d29b4b0c3cf49cb5d1f14c7c12626f281ba76b1759460c73eb817856e96",
+   "note": "Datei gleise.osm"
+  },
+  {
+   "id": "src-halle-luftbild",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb-2027",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   }
+  },
+  {
+   "id": "src-halle-transphoto-1217751",
+   "kind": "photo",
+   "title": "Cottbus, Werkstatt mit Dacharbeitsbühne",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/1217751/",
+   "license_id": "lic-fakten",
+   "source_date": "2019-05-18",
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-halle-transphoto-1336424",
+   "kind": "photo",
+   "title": "Cottbus, Wagen 92 in der Werkstatt",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/1336424/",
+   "license_id": "lic-fakten",
+   "source_date": "2019-05-18",
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-halle-transphoto-1347435",
+   "kind": "photo",
+   "title": "Cottbus, Wagen 109 in der Werkstatt",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/1347435/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-halle-transphoto-artikel-7184",
+   "kind": "photo",
+   "title": "Cottbus, Tag der offenen Tür 2019, Werkstatt Schmellwitz",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/article/7184/",
+   "license_id": "lic-fakten",
+   "source_date": "2019-05-18",
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-lod2-453-5737-werkstatt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb-2027",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "8c71a5690cc1f2eb0a525e706d5c3e84c7482b68cf4e3251a07f1b3a9dcdb1e3",
+   "note": "Datei lod2_453-5737-werkstatt.zip"
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-halle-aussehen",
+   "source_ids": [
+    "src-halle-transphoto-1217751",
+    "src-halle-transphoto-1336424",
+    "src-halle-transphoto-1347435",
+    "src-halle-transphoto-artikel-7184"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Nach Fotos: Trapezblech, weiße Rohrfachwerke unter den Oberlichtern, hohe Glasbänder über beiden Längswänden, rote Bodenfliesen, verzinkte Dacharbeitsbühnen, graue Wand mit Pfeilern links, weiße Ziegelwand rechts, hohe verglaste Tore. Ausstattung und Abstände sind geschätzt."
+  },
+  {
+   "id": "mt-halle-gleise",
+   "source_ids": [
+    "src-gleise"
+   ],
+   "evidence": "single_source",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Lage und Nummern der Gleise nach OSM, gleichlaufend zu den Wänden gelegt. Die Karte weicht davon bis zu 1 m ab. OSM nennt keine Gleisnummern."
+  },
+  {
+   "id": "mt-halle-masse",
+   "source_ids": [
+    "src-lod2-453-5737-werkstatt"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 2,
+   "workflow": "raw",
+   "note": "Umriss und Dachhöhen aus dem amtlichen Gebäudemodell in den Rahmen der Halle gedreht. Gezeigt wird das Mittelschiff der Werkstatt. Seitlich steigt das Dach nach außen auf 10 m an, dort stehen Glasbänder über den Wänden."
+  },
+  {
+   "id": "mt-halle-oberlichter",
+   "source_ids": [
+    "src-halle-luftbild"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Im Luftbild mit 20 cm Auflösung gemessen."
+  },
+  {
+   "id": "mt-halle-platz",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Gleis und Platz des eigenen Wagens sind frei gewählt. In Cottbus stehen die Bahnen im Freien. Auf den Fotos fahren sie vorwärts in die Werkstatt, hier steht der Wagen zur Ausfahrt gedreht."
+  },
+  {
+   "id": "mt-halle-tragwerk",
+   "source_ids": [
+    "src-halle-transphoto-1217751",
+    "src-halle-transphoto-1336424",
+    "src-halle-transphoto-1347435",
+    "src-halle-transphoto-artikel-7184"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Abstand nach den quer liegenden Oberlichtern im Luftbild (6,0 m), die Binder liegen darunter. Unterkante aus der Dachhöhe und Fotos geschätzt, der Draht ist angenommen."
+  }
+ ]
+}

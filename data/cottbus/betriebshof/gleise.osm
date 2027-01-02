@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (451031 spike-08.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="1324371849" visible="true" version="1" changeset="8432140" timestamp="2011-06-13T21:53:08Z" lat="51.7878783" lon="14.3293706"/>
+ <node id="1324371905" visible="true" version="1" changeset="8432140" timestamp="2011-06-13T21:53:09Z" lat="51.7879250" lon="14.3293553"/>
+ <node id="1324371989" visible="true" version="2" changeset="54491383" timestamp="2017-12-09T17:07:22Z" lat="51.7879645" lon="14.3290207"/>
+ <node id="1324372003" visible="true" version="2" changeset="54491383" timestamp="2017-12-09T17:07:23Z" lat="51.7880198" lon="14.3290004"/>
+ <node id="1324372008" visible="true" version="2" changeset="54491383" timestamp="2017-12-09T17:07:23Z" lat="51.7880730" lon="14.3289809"/>
+ <node id="1324372022" visible="true" version="2" changeset="54491383" timestamp="2017-12-09T17:07:23Z" lat="51.7881296" lon="14.3289602"/>
+ <node id="5273854234" visible="true" version="2" changeset="160413422" timestamp="2024-12-19T22:50:07Z" lat="51.7877225" lon="14.3282784">
+  <tag k="entrance" v="yes"/>
+ </node>
+ <node id="5273854235" visible="true" version="2" changeset="160413422" timestamp="2024-12-19T22:50:07Z" lat="51.7879089" lon="14.3282098">
+  <tag k="entrance" v="yes"/>
+ </node>
+ <node id="5273854236" visible="true" version="2" changeset="160413422" timestamp="2024-12-19T22:50:07Z" lat="51.7880187" lon="14.3281694">
+  <tag k="entrance" v="yes"/>
+ </node>
+ <node id="5273859322" visible="true" version="2" changeset="160413422" timestamp="2024-12-19T22:50:07Z" lat="51.7877700" lon="14.3282609">
+  <tag k="entrance" v="yes"/>
+ </node>
+ <node id="5273859323" visible="true" version="2" changeset="160413422" timestamp="2024-12-19T22:50:07Z" lat="51.7878536" lon="14.3282302">
+  <tag k="entrance" v="yes"/>
+ </node>
+ <node id="5273859324" visible="true" version="2" changeset="160413422" timestamp="2024-12-19T22:50:07Z" lat="51.7879621" lon="14.3281902">
+  <tag k="entrance" v="yes"/>
+ </node>
+ <way id="545695714" visible="true" version="4" changeset="161835094" timestamp="2025-01-27T21:09:47Z">
+  <nd ref="1324371849"/>
+  <nd ref="5273854234"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="contact_line"/>
+  <tag k="frequency" v="0"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Cottbusverkehr GmbH"/>
+  <tag k="railway" v="tram"/>
+  <tag k="railway:etcs" v="no"/>
+  <tag k="voltage" v="600"/>
+ </way>
+ <way id="545695721" visible="true" version="5" changeset="161835094" timestamp="2025-01-27T21:09:47Z">
+  <nd ref="1324371905"/>
+  <nd ref="5273859322"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="no"/>
+  <tag k="frequency" v="0"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Cottbusverkehr GmbH"/>
+  <tag k="railway" v="tram"/>
+  <tag k="railway:etcs" v="no"/>
+  <tag k="voltage" v="600"/>
+ </way>
+ <way id="545695729" visible="true" version="3" changeset="161835094" timestamp="2025-01-27T21:09:47Z">
+  <nd ref="1324371989"/>
+  <nd ref="5273859323"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="contact_line"/>
+  <tag k="frequency" v="0"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Cottbusverkehr GmbH"/>
+  <tag k="railway" v="tram"/>
+  <tag k="railway:etcs" v="no"/>
+  <tag k="voltage" v="600"/>
+ </way>
+ <way id="545695738" visible="true" version="4" changeset="161835094" timestamp="2025-01-27T21:09:47Z">
+  <nd ref="1324372003"/>
+  <nd ref="5273854235"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="no"/>
+  <tag k="frequency" v="0"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Cottbusverkehr GmbH"/>
+  <tag k="railway" v="tram"/>
+  <tag k="railway:etcs" v="no"/>
+  <tag k="voltage" v="600"/>
+ </way>
+ <way id="545695745" visible="true" version="3" changeset="161835094" timestamp="2025-01-27T21:09:47Z">
+  <nd ref="1324372008"/>
+  <nd ref="5273859324"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="contact_line"/>
+  <tag k="frequency" v="0"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Cottbusverkehr GmbH"/>
+  <tag k="railway" v="tram"/>
+  <tag k="railway:etcs" v="no"/>
+  <tag k="voltage" v="600"/>
+ </way>
+ <way id="545695753" visible="true" version="3" changeset="161835094" timestamp="2025-01-27T21:09:47Z">
+  <nd ref="1324372022"/>
+  <nd ref="5273854236"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="contact_line"/>
+  <tag k="frequency" v="0"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Cottbusverkehr GmbH"/>
+  <tag k="railway" v="tram"/>
+  <tag k="railway:etcs" v="no"/>
+  <tag k="voltage" v="600"/>
+ </way>
+ </osm>

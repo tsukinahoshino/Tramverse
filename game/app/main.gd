@@ -3,8 +3,6 @@ extends Node3D
 
 ## Obergrenze für das Einbinden von Kacheln je Bild, siehe contracts/budgets.android.json.
 const STREAMING_BUDGET_USEC := 2000
-## Gehtempo in der Halle als Anteil von TvCouplerSettings.walk_mps.
-const HALL_PACE := 0.75
 const VIEWS: Array[StringName] = [&"cab", &"passenger", &"chase", &"free"]
 const LOOK_DEG_PER_PX := 0.16
 ## Freie Kamera mit der Tastatur, Meter je Sekunde.
@@ -47,14 +45,14 @@ var _previous: TvSnapshot
 var _current: TvSnapshot
 var _fingers := {}
 var _fps := Label.new()
-## Gang zu Fuß: gegangene Meter, -1 ohne. _walk_marks wie TvRenderApi.start_walk(), in der Halle wie walk_hall().
+## Gang von Wagen zu Wagen: gegangene Meter, -1 ohne. _walk_marks wie TvRenderApi.start_walk().
 var _walk_m := -1.0
 var _walk_marks := PackedFloat64Array()
 var _walk_layer: CanvasLayer
 var _walk_shade: ColorRect
-## Stelle in der Halle, an der der Fahrer steht, leer: noch vor der Hallentür. _hall_goal: dorthin geht er.
-var _hall_at := &""
-var _hall_goal := &""
+## Zu Fuß in der Halle: Steuerung, null sonst. _sit_anyway: Der Spieler weiß schon, dass noch Stellen offen sind.
+var _pad: TvStrollPad
+var _sit_anyway := false
 var _coupler := TvCouplerSettings.load_or_default()
 
 
@@ -290,6 +288,7 @@ func _drop_hud() -> void:
 	_hall = null
 	ibis = null
 	_ibis_panel = null
+	_pad = null
 	_arrived = {}
 	_walk_m = -1.0
 	if _walk_layer:
@@ -324,6 +323,7 @@ func start(next: Dictionary) -> void:
 	rules.standing_test = in_hall or session.mode == &"depot"
 	rules.whole_desk = rules.standing_test or _shift != null
 	simulation.set_rules(rules)
+	systems.rendering.set_fleet_number((_shift.car_number if _shift.real_number else 0) if _shift else int(session.get("number", 0)))
 	var handle := -1
 	if not exploring:
 		if session.has("trip") and not systems.timetable.select(StringName(session.course), session.trip, int(session.get("call", 0))):
@@ -411,8 +411,7 @@ func _enter_hall() -> void:
 	_ibis_panel.visible = false
 	_hall = TvHallPanel.new()
 	hud.add_child(_hall)
-	_hall_at = &""
-	_hall.place_wanted.connect(_go_in_hall)
+	_sit_anyway = false
 	_hall.ibis = null if ibis.logged_in() else ibis
 	_hall.ibis_wanted.connect(func() -> void: _ibis_panel.open())
 	_hall.control_wanted.connect(func(function: StringName, label: String) -> void: _cab.point_at(function, label))
@@ -423,24 +422,45 @@ func _enter_hall() -> void:
 		menu.shifts.show_book())
 	_hall.set_layout(settings.control_scale * TvSettings.device_scale())
 	_hall.begin(_shift, menu.shifts.signs())
+	_cab.set_overlay(false)
+	# Die Halle entsteht erst mit einem Bild, danach steht der Spieler am Eingang.
+	systems.rendering.show_hall(&"front")
+	systems.rendering.apply(_previous, _current, 1.0)
+	var jam := _shift.find(&"door-jam")
+	systems.rendering.start_stroll(jam.part if jam else -1)
+	for row: Array in TvShift.PLACES:
+		systems.rendering.mark_place(row[0], true)
+	_hall.place_seen.connect(func(place: StringName) -> void: systems.rendering.mark_place(place, false))
+	_pad = TvStrollPad.new()
+	_pad.acted.connect(_on_foot)
+	_pad.number_pressed = _hall.toggle
+	hud.add_child(_pad)
+	hud.move_child(_pad, 0)
+	_pad.look_speed = settings.look_speed
+	_pad.set_layout(settings.control_scale * TvSettings.device_scale())
+	for row in _city.rows("SELECT value FROM package WHERE key = 'depot'"):        # nur Städte mit nachgebauter Halle
+		hud.toast(String(JSON.parse_string(row.value).name), 5.0)
 
 
-## Zu Fuß zur nächsten Stelle der Halle, zuletzt auf den Fahrersitz.
-func _go_in_hall(place: StringName) -> void:
-	_hall_goal = place
-	if _hall_at == &"":          # Die Halle entsteht erst mit einem Bild
-		systems.rendering.show_hall(place)
-		systems.rendering.apply(_previous, _current, 1.0)
-	_ibis_panel.visible = false
-	if not _begin_walk(systems.rendering.walk_hall(_hall_at, place)):
-		_arrive_in_hall()
-
-
-func _arrive_in_hall() -> void:
-	_hall_at = _hall_goal
-	systems.rendering.show_hall(_hall_at)
-	_cab.set_overlay(_hall_at == &"cab")
-	_ibis_panel.visible = _hall_at == &"cab"
+## Handlungstaste zu Fuß: Türen, Hocke, Fahrersitz.
+func _on_foot(action: StringName, door: int) -> void:
+	if action != &"sit":
+		systems.rendering.stroll_act(action, door)
+		return
+	var open := _hall.missing()
+	if not open.is_empty() and not _sit_anyway:
+		_sit_anyway = true
+		hud.toast("Noch nicht angesehen: %s. Noch einmal drücken, um trotzdem aufzurüsten." % ", ".join(open), 6.0)
+		return
+	systems.rendering.stroll_act(&"sit", -1)
+	_pad.queue_free()
+	_pad = null
+	for row: Array in TvShift.PLACES:
+		systems.rendering.mark_place(row[0], false)
+	_hall.sit_down()
+	systems.rendering.show_hall(&"cab")
+	_cab.set_overlay(true)
+	_ibis_panel.visible = true
 
 
 ## Bordrechner einrichten. Am PC meldet sich der Fahrer selbst an, am Handy und in Aufgaben ist das schon geschehen.
@@ -563,10 +583,10 @@ func _begin_walk(marks: PackedFloat64Array) -> bool:
 
 
 func _walk_on(delta: float) -> void:
-	_walk_m = minf(_walk_m + _coupler.walk_mps * (HALL_PACE if _hall else 1.0) * delta, _walk_marks[0])
+	_walk_m = minf(_walk_m + _coupler.walk_mps * delta, _walk_marks[0])
 	systems.rendering.walk_to(_walk_m)
 	# An den Türen wird es kurz dunkel, die Türen selbst bleiben zu.
-	var door := absf(_walk_m - _walk_marks[1]) if _hall else minf(absf(_walk_m - _walk_marks[1] - 0.6), absf(_walk_m - _walk_marks[2] + 0.6))
+	var door := minf(absf(_walk_m - _walk_marks[1] - 0.6), absf(_walk_m - _walk_marks[2] + 0.6))
 	_walk_shade.color.a = clampf(1.4 - door, 0.0, 1.0)
 	if _walk_m >= _walk_marks[0]:
 		_end_walk()
@@ -577,11 +597,6 @@ func _end_walk() -> void:
 		return
 	_walk_m = -1.0
 	_walk_layer.visible = false
-	if _hall:
-		systems.rendering.walk_to(-1.0)
-		hud.visible = true
-		_arrive_in_hall()
-		return
 	if systems.simulation.act(&"change_car"):
 		_current = systems.simulation.snapshot()
 		_previous = _current
@@ -847,6 +862,9 @@ func _apply_settings() -> void:
 		hud.set_layout(scale_factor)
 	if _hall:
 		_hall.set_layout(scale_factor)
+	if _pad:
+		_pad.set_layout(scale_factor)
+		_pad.look_speed = settings.look_speed
 	if _ibis_panel:
 		_ibis_panel.set_layout(scale_factor)
 
@@ -875,6 +893,10 @@ func _process(delta: float) -> void:
 	systems.map.update(STREAMING_BUDGET_USEC)
 	if _walk_m >= 0.0 and not get_tree().paused:
 		_walk_on(delta)
+	if _pad and _hall and not get_tree().paused:
+		var on_foot := systems.rendering.stroll(_pad.move(), _pad.take_turn(), _pad.run(), delta)
+		_pad.show_view(on_foot)
+		_hall.show_stroll(on_foot)
 	systems.rendering.apply(_previous, _current, Engine.get_physics_interpolation_fraction())
 	if _cab and _current.player >= 0:
 		_cab.show_state(_current.vehicles[_current.player])

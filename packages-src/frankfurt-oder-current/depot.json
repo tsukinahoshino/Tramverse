@@ -1,0 +1,208 @@
+{
+ "format": "tramverse.depot",
+ "format_version": "1.16.0",
+ "package_id": "frankfurt-oder-current",
+ "name": "Betriebshof Neuberesinchen, Abstellhalle",
+ "use": "stabling",
+ "style": "green_truss",
+ "exit_azimuth_deg": 245.6,
+ "length_m": {
+  "value": 126.1,
+  "meta": "mt-halle-masse"
+ },
+ "width_m": {
+  "value": 28.32,
+  "meta": "mt-halle-masse"
+ },
+ "skew_m": 8.53,
+ "roof": {
+  "profile": [
+   [
+    0.0,
+    6.58
+   ],
+   [
+    28.32,
+    6.58
+   ]
+  ],
+  "meta": "mt-halle-masse"
+ },
+ "frames": {
+  "z_m": [
+   3.94,
+   7.88,
+   11.82,
+   15.76,
+   19.7,
+   23.64,
+   27.58,
+   31.52,
+   35.46,
+   39.4,
+   43.34,
+   47.28,
+   51.22,
+   55.16,
+   59.1,
+   63.04,
+   66.98,
+   70.92,
+   74.86,
+   78.8,
+   82.74,
+   86.68,
+   90.62,
+   94.56,
+   98.5,
+   102.44,
+   106.38,
+   110.32,
+   114.26,
+   118.2,
+   122.14
+  ],
+  "meta": "mt-halle-tragwerk"
+ },
+ "clear_m": {
+  "value": 4.95,
+  "meta": "mt-halle-tragwerk"
+ },
+ "wire_m": {
+  "value": 4.8,
+  "meta": "mt-halle-tragwerk"
+ },
+ "tracks": [
+  {
+   "number": null,
+   "line": [
+    [
+     2.21,
+     0.72
+    ],
+    [
+     2.21,
+     126.71
+    ]
+   ],
+   "meta": "mt-halle-gleise"
+  },
+  {
+   "number": null,
+   "line": [
+    [
+     6.13,
+     1.91
+    ],
+    [
+     6.13,
+     127.89
+    ]
+   ],
+   "meta": "mt-halle-gleise"
+  },
+  {
+   "number": null,
+   "line": [
+    [
+     9.76,
+     3.02
+    ],
+    [
+     9.76,
+     128.96
+    ]
+   ],
+   "meta": "mt-halle-gleise"
+  },
+  {
+   "number": null,
+   "line": [
+    [
+     13.39,
+     4.06
+    ],
+    [
+     13.39,
+     130.11
+    ]
+   ],
+   "meta": "mt-halle-gleise"
+  },
+  {
+   "number": null,
+   "line": [
+    [
+     17.0,
+     5.2
+    ],
+    [
+     17.0,
+     131.14
+    ]
+   ],
+   "meta": "mt-halle-gleise"
+  },
+  {
+   "number": null,
+   "line": [
+    [
+     20.67,
+     6.35
+    ],
+    [
+     20.67,
+     132.21
+    ]
+   ],
+   "meta": "mt-halle-gleise"
+  },
+  {
+   "number": null,
+   "line": [
+    [
+     24.34,
+     7.38
+    ],
+    [
+     24.34,
+     133.39
+    ]
+   ],
+   "meta": "mt-halle-gleise"
+  }
+ ],
+ "stand": {
+  "track": 3,
+  "nose_m": 16.0,
+  "meta": "mt-halle-platz"
+ },
+ "skylights": [
+  {
+   "kind": "ridge",
+   "x_m": 7.15,
+   "z_m": 64.9,
+   "width_m": 2.4,
+   "length_m": 121.0,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "ridge",
+   "x_m": 14.45,
+   "z_m": 67.1,
+   "width_m": 2.4,
+   "length_m": 121.0,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "ridge",
+   "x_m": 21.7,
+   "z_m": 69.4,
+   "width_m": 2.4,
+   "length_m": 121.0,
+   "meta": "mt-halle-oberlichter"
+  }
+ ],
+ "look_meta": "mt-halle-aussehen",
+ "meta": "mt-halle-masse"
+}

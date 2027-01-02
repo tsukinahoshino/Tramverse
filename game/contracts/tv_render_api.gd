@@ -31,11 +31,21 @@ extends RefCounted
 @abstract func show_hall(place: StringName) -> void
 ## Ab 1.13.0. Weg des Fahrers vom Fahrerstand eines Wagens in den eines anderen: [Länge, Stelle der ersten Tür, Stelle der zweiten Tür] in m, leer wenn einer fehlt.
 @abstract func start_walk(from_course: StringName, to_course: StringName) -> PackedFloat64Array
-## Ab 1.15.0. Weg des Fahrers in der Halle zwischen zwei Stellen von show_hall(), from leer heißt: von der Hallentür. Ergebnis: [Länge, Stelle, an der
-## er durch eine Tür geht, negativ ohne] in m. Leer ohne Halle. Bis zum Ende des Gangs bleibt die Kamera beim Fahrer.
-@abstract func walk_hall(from: StringName, to: StringName) -> PackedFloat64Array
-## Kamera an diese Stelle des Wegs, mit Gehbewegung. Negativ beendet den Gang.
+## Ab 1.16.0, statt walk_hall() aus 1.15.0. Stellt den Spieler zu Fuß an den Eingang der Halle, die Kamera ist sein Blick. Vorher show_hall().
+## stuck: Nummer der Tür, die klemmt, -1 ohne. false ohne Halle.
+@abstract func start_stroll(stuck: int) -> bool
+## Ein Schritt: move rechts und vorwärts bis Länge 1, turn Blick nach rechts und oben in Grad.
+@abstract func stroll(move: Vector2, turn: Vector2, run: bool, delta: float) -> TvStroll
+## Führt action aus TvStroll aus, dazu crouch: hinhocken oder aufstehen. sit beendet den Gang, danach stellt show_hall() die Kamera.
+@abstract func stroll_act(action: StringName, door: int) -> void
+## Zeigt am Boden, wo diese Stelle zu prüfen ist.
+@abstract func mark_place(place: StringName, shown: bool) -> void
+## Kamera an diese Stelle des Wegs von start_walk(), mit Gehbewegung. Negativ beendet den Gang.
 @abstract func walk_to(distance_m: float) -> void
+## Ab 1.16.0. Wagennummer des Spielerwagens, 0 überlässt die Wahl der Darstellung. Gilt, wenn seine Bauart diese Nummer hat.
+@abstract func set_fleet_number(number: int) -> void
+## Nummer des vorderen Wagens der Bahn dieses Kurses, 0 ohne.
+@abstract func fleet_number(course_id: StringName) -> int
 ## Außenspiegel am Halt: Blick an den Türen des Spielers entlang nach hinten. null, solange er nicht gebraucht wird oder die Grafikstufe ihn auslässt.
 @abstract func mirror() -> Texture2D
 ## Messwerte des letzten Bilds: frame_ms, triangles, draw_calls, texture_bytes.

@@ -82,7 +82,15 @@
    ],
    "meta": "mt-48t-wagenpark"
   },
-  "meta": "mt-48t-angenommen"
+  "meta": "mt-48t-angenommen",
+  "fleet_names": [
+   {
+    "number": 110,
+    "name": "Carl Reichstein",
+    "node": "WagenA/Wagenname",
+    "meta": "mt-48t-name"
+   }
+  ]
  },
  "bodies": [
   {
@@ -621,7 +629,13 @@
     "t6": [
      "WagenC/TuerT6A/Leuchte"
     ]
-   }
+   },
+   "fleet_numbers": [
+    [
+     "WagenA/WagennummerA_110",
+     "WagenC/WagennummerB_110"
+    ]
+   ]
   }
  },
  "meta": "mt-48t-hersteller"

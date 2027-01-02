@@ -2,7 +2,7 @@
   "signal_profile": {"doors": true, "program": {"announce_m": 250}},
  "package": {
   "title": "Frankfurt (Oder) – Innenstadt",
-  "version": "0.1.5"
+  "version": "0.1.6"
  },
  "city": {
   "slug": "frankfurt-oder",
@@ -307,5 +307,56 @@
    ],
    "note": "Das Geländemodell zeigt hier den Bahndamm. Im Luftbild liegt das Gleis darunter."
   }
- ]
+ ],
+ "depot": {
+  "name": "Betriebshof Neuberesinchen, Abstellhalle",
+  "use": "stabling",
+  "style": "green_truss",
+  "exit_azimuth_deg": 245.2,
+  "objects": ["DEBBAL530006zspM"],
+  "buildings": {"files": ["betriebshof/lod2_468-5796-halle.zip"], "preset": "lgb-lod2", "retrieved_on": "2027-01-02"},
+  "osm": {"files": ["betriebshof/gleise.osm"], "preset": "osm", "retrieved_on": "2027-01-02"},
+  "frames": [3.94, 3.94, 31],
+  "clear_m": 4.95,
+  "wire_m": 4.8,
+  "frame_note": "Abstand nach den Knoten der verglasten Firste im Luftbild (3,94 m, schräg wie die Stirnwände). Unterkante und Draht aus Fotos geschätzt, Fehler bis 0,4 m.",
+  "track_note": " OSM nennt keine Gleisnummern.",
+  "stand": {"track": 3, "nose_m": 16.0},
+  "skylights": [
+   {"kind": "ridge", "x_m": 7.15, "z_m": 64.9, "width_m": 2.4, "length_m": 121.0},
+   {"kind": "ridge", "x_m": 14.45, "z_m": 67.1, "width_m": 2.4, "length_m": 121.0},
+   {"kind": "ridge", "x_m": 21.7, "z_m": 69.4, "width_m": 2.4, "length_m": 121.0}
+  ],
+  "ortho": {"preset": "lgb-dop", "retrieved_on": "2027-01-02"},
+  "look_note": "Nach Fotos: grüne Fachwerkbinder mit V-Streben, drei verglaste Firste längs der Halle, helle Dachplatten, hängende Leuchtstofflampen quer zum Gleis, graubrauner Betonboden, grün gerahmte verglaste Tore, Wände aus Profilblech. Lage der Leuchten und Rohre ist geschätzt.",
+  "photos": [
+   {
+    "id": "src-halle-transphoto-1698843",
+    "kind": "photo",
+    "title": "Frankfurt (Oder), Wagen 225 in der Abstellhalle",
+    "publisher": "transphoto.org",
+    "reference": "https://transphoto.org/photo/1698843/",
+    "source_date": null,
+    "retrieved_on": "2027-01-02"
+   },
+   {
+    "id": "src-halle-transphoto-2143033",
+    "kind": "photo",
+    "title": "Frankfurt (Oder), Vorstellung der Škoda 46T in der Abstellhalle",
+    "publisher": "transphoto.org",
+    "reference": "https://transphoto.org/photo/2143033/",
+    "source_date": null,
+    "retrieved_on": "2027-01-02"
+   },
+   {
+    "id": "src-halle-moz-skoda",
+    "kind": "web",
+    "title": "Neue Straßenbahn in Frankfurt (Oder): Alle Infos zur kostenlosen ersten Fahrt",
+    "publisher": "Märkische Oderzeitung",
+    "reference": "https://www.moz.de",
+    "source_date": null,
+    "retrieved_on": "2027-01-02"
+   }
+  ]
+ }
 }

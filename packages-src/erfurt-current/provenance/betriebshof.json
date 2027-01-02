@@ -1,0 +1,210 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.16.0",
+ "package_id": "erfurt-current",
+ "licenses": [
+  {
+   "id": "lic-cc-by-gdi-th",
+   "spdx": "CC-BY-4.0",
+   "name": "Creative Commons Namensnennung 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© GDI-Th 2026, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://www.geoportal-th.de (Daten geändert)"
+  },
+  {
+   "id": "lic-cc-by-gdi-th-2027",
+   "spdx": "CC-BY-4.0",
+   "name": "Creative Commons Namensnennung 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© GDI-Th 2027, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://www.geoportal-th.de (Daten geändert)"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-odbl-osm",
+   "spdx": "ODbL-1.0",
+   "name": "Open Database License 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "share_alike": true,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-halle-bahnbilder-1372071",
+   "kind": "photo",
+   "title": "Fahrzeugausstellung vor der Halle der EVAG Erfurt",
+   "publisher": "bahnbilder.de",
+   "reference": "https://www.bahnbilder.de, Bild 1372071",
+   "license_id": "lic-fakten",
+   "source_date": "2024-05-25",
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-halle-bahnbilder-1372451",
+   "kind": "photo",
+   "title": "Straßenbahnfahrzeughalle der EVAG Erfurt beim Tag der offenen Tür",
+   "publisher": "bahnbilder.de",
+   "reference": "https://www.bahnbilder.de, Bild 1372451",
+   "license_id": "lic-fakten",
+   "source_date": "2024-05-25",
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-halle-bahnbilder-753667",
+   "kind": "photo",
+   "title": "Fahrzeughalle der EVAG im Betriebshof Urbicher Kreuz beim Tag der offenen Tür",
+   "publisher": "bahnbilder.de",
+   "reference": "https://www.bahnbilder.de/bild/deutschland~strassenbahn~erfurt/753667/die-fahrzeughalle-der-evag-im-betriebshof.html",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-halle-luftbild",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP20",
+   "license_id": "lic-cc-by-gdi-th-2027",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": null
+   }
+  },
+  {
+   "id": "src-lod2-646-5646-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Thüringen",
+   "publisher": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "reference": "https://geoportal.geoportal-th.de/",
+   "license_id": "lic-cc-by-gdi-th",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25832",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "368712b30bb903cb3c32e298cf0271637065c6d9a195192212191b5d2cabe565",
+   "note": "Datei lod2_646-5646-ausschnitt.zip"
+  },
+  {
+   "id": "src-netz-osm",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "e8284b7b34b7589f0a194f0ba4cbf06d029fec55eeb05411124bc02a81eadaa9",
+   "note": "Datei netz.osm.json"
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-halle-aussehen",
+   "source_ids": [
+    "src-halle-bahnbilder-1372071",
+    "src-halle-bahnbilder-1372451",
+    "src-halle-bahnbilder-753667"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Nach Fotos: freitragende Betonbalken, Trapezblech, vier Lichtbänder je Schiff, hängende Steckdosen an Stangen, grün gerahmte Falttore, Wand unten graublau und oben hell, Schlitzrinnen zwischen den Gleisen. Abstände der Leuchten, Fenster und Rinnen sind geschätzt."
+  },
+  {
+   "id": "mt-halle-gleise",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "single_source",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Lage und Nummern der Gleise nach OSM, gleichlaufend zu den Wänden gelegt. Die Karte weicht davon bis zu 1 m ab."
+  },
+  {
+   "id": "mt-halle-masse",
+   "source_ids": [
+    "src-lod2-646-5646-ausschnitt"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 2,
+   "workflow": "raw",
+   "note": "Umriss und Dachhöhen aus dem amtlichen Gebäudemodell in den Rahmen der Halle gedreht. Die Halle ist 44,7 m breit und durch eine Wand geteilt, gezeigt wird das rechte Schiff. Lage der Wand aus dem Luftbild."
+  },
+  {
+   "id": "mt-halle-oberlichter",
+   "source_ids": [
+    "src-halle-luftbild"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Im Luftbild mit 20 cm Auflösung gemessen."
+  },
+  {
+   "id": "mt-halle-platz",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Gleis und Platz des eigenen Wagens sind frei gewählt."
+  },
+  {
+   "id": "mt-halle-tragwerk",
+   "source_ids": [
+    "src-halle-bahnbilder-1372071",
+    "src-halle-bahnbilder-1372451",
+    "src-halle-bahnbilder-753667"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Balken über je einem halben Abstand der Lichtkuppeln (12,4 m), passt zu 30 gleichen Feldern. Gleiche Abstände bestätigt ein Foto. Unterkante und Draht aus dem Foto geschätzt, Fehler bis 0,4 m."
+  }
+ ]
+}

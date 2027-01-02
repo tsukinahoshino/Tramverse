@@ -87,6 +87,8 @@ var _road_hit := -1000
 var _departures: Dictionary[StringName, Array] = {}
 ## Fahrgastwagen für Kurse ohne Fahrzeugangabe, jede Bauart so oft, wie sie Wagen hat. Arbeitswagen fährt nur, wer sie wählt.
 var _fleet: Array[StringName] = []
+## Zahl der Wagen je Bauart, soweit ihre Nummern bekannt sind.
+var _numbered: Dictionary[StringName, int] = {}
 var _report := {}
 var _coupler := TvCouplerSettings.load_or_default()
 const PARKED := "abgestellt-"
@@ -95,10 +97,14 @@ const PARKED := "abgestellt-"
 func setup(city: TvCityPackage, track: TvTrackApi, signals: TvSignalApi, vehicles: TvVehicleApi, timetable: TvTimetableApi) -> Error:
 	_city = city
 	_fleet.clear()
+	_numbered.clear()
 	for id in city.vehicle_ids():
 		var profile := city.vehicle(id)
 		if not profile.has("work") and profile.get("operation", {}).get("assignment") != "special":
-			for i in maxi(profile.get("operation", {}).get("fleet_numbers", {}).get("value", []).size(), 1):
+			var cars: int = profile.get("operation", {}).get("fleet_numbers", {}).get("value", []).size()
+			if cars > 0:
+				_numbered[StringName(id)] = cars
+			for i in maxi(cars, 1):
 				_fleet.append(StringName(id))
 	_track = track
 	_signals = signals
@@ -771,7 +777,7 @@ func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: boo
 	if vehicle == &"":
 		if _fleet.is_empty():
 			return null
-		vehicle = _fleet[String(course_id).hash() % _fleet.size()]
+		vehicle = _pick(course_id)
 	var handle := _vehicles.spawn(vehicle, course_id, TvTrackPosition.new(segment, platform.stop_at_m, forward))
 	if handle < 0:
 		return null
@@ -790,6 +796,20 @@ func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: boo
 	_signals.report_vehicle(course_id, now.front, now.occupied)
 	run.look(_track, _signals, now)
 	return run
+
+
+## Bauart für einen Kurs ohne Angabe. Von keiner Bauart fahren mehr Wagen, als es mit echter Nummer gibt.
+func _pick(course_id: StringName) -> StringName:
+	var out := {}
+	for run: Run in _runs.values():
+		var id := _vehicles.state(run.handle).vehicle_id
+		out[id] = out.get(id, 0) + 1
+	var at := String(course_id).hash() % _fleet.size()
+	for i in _fleet.size():
+		var id := _fleet[(at + i) % _fleet.size()]
+		if not _numbered.has(id) or out.get(id, 0) < _numbered[id]:
+			return id
+	return _fleet[at]
 
 
 ## Plätze, Türen und Länge des Fahrzeugs, das der Kurs gerade hat.

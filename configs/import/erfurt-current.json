@@ -2,7 +2,7 @@
   "signal_profile": {"request": true, "doors": true, "program": {"announce_m": 200}},
  "package": {
   "title": "Erfurt",
-  "version": "0.1.12"
+  "version": "0.1.13"
  },
  "city": {
   "slug": "erfurt",
@@ -856,5 +856,53 @@
    "speed_kmh": 30,
    "note": "Innenstadt, angenommen. Außerhalb sind 50 km/h angenommen: Mit 30 km/h wären die Fahrzeiten des Fahrplans nicht zu schaffen. OSM nennt nur an wenigen Gleisen ein Tempo."
   }
- ]
+ ],
+ "depot": {
+  "name": "Betriebshof Urbicher Kreuz, Abstellhalle",
+  "use": "stabling",
+  "style": "concrete_beams",
+  "exit_azimuth_deg": 326.3,
+  "objects": ["DETHL51P00006pbH"],
+  "nave_m": [22.35, 44.69],
+  "size_note": " Die Halle ist 44,7 m breit und durch eine Wand geteilt, gezeigt wird das rechte Schiff. Lage der Wand aus dem Luftbild.",
+  "frames": [6.23, 6.23, 29],
+  "clear_m": 5.1,
+  "wire_m": 4.95,
+  "frame_note": "Balken über je einem halben Abstand der Lichtkuppeln (12,4 m), passt zu 30 gleichen Feldern. Gleiche Abstände bestätigt ein Foto. Unterkante und Draht aus dem Foto geschätzt, Fehler bis 0,4 m.",
+  "stand": {"track": "42", "nose_m": 13.0},
+  "skylights": [
+   {"kind": "dome", "x_m": [5.1, 17.15], "z_m": [9.7, 22.2, 34.7, 47.0, 59.4, 71.8, 84.2, 92.3, 102.8, 115.2, 127.6, 140.0, 152.4, 164.8, 177.2], "width_m": 1.5, "length_m": 1.5}
+  ],
+  "ortho": {"preset": "th-dop", "retrieved_on": "2027-01-02"},
+  "look_note": "Nach Fotos: freitragende Betonbalken, Trapezblech, vier Lichtbänder je Schiff, hängende Steckdosen an Stangen, grün gerahmte Falttore, Wand unten graublau und oben hell, Schlitzrinnen zwischen den Gleisen. Abstände der Leuchten, Fenster und Rinnen sind geschätzt.",
+  "photos": [
+   {
+    "id": "src-halle-bahnbilder-753667",
+    "kind": "photo",
+    "title": "Fahrzeughalle der EVAG im Betriebshof Urbicher Kreuz beim Tag der offenen Tür",
+    "publisher": "bahnbilder.de",
+    "reference": "https://www.bahnbilder.de/bild/deutschland~strassenbahn~erfurt/753667/die-fahrzeughalle-der-evag-im-betriebshof.html",
+    "source_date": null,
+    "retrieved_on": "2027-01-02"
+   },
+   {
+    "id": "src-halle-bahnbilder-1372451",
+    "kind": "photo",
+    "title": "Straßenbahnfahrzeughalle der EVAG Erfurt beim Tag der offenen Tür",
+    "publisher": "bahnbilder.de",
+    "reference": "https://www.bahnbilder.de, Bild 1372451",
+    "source_date": "2024-05-25",
+    "retrieved_on": "2027-01-02"
+   },
+   {
+    "id": "src-halle-bahnbilder-1372071",
+    "kind": "photo",
+    "title": "Fahrzeugausstellung vor der Halle der EVAG Erfurt",
+    "publisher": "bahnbilder.de",
+    "reference": "https://www.bahnbilder.de, Bild 1372071",
+    "source_date": "2024-05-25",
+    "retrieved_on": "2027-01-02"
+   }
+  ]
+ }
 }

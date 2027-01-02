@@ -68,7 +68,7 @@ def test_model_is_plain_data(name):
         assert node.get("rotation", [0, 0, 0, 1]) == [0, 0, 0, 1] and node.get("scale", [1, 1, 1]) == [1, 1, 1], node["name"]
 
 
-def build(folder, change=lambda profile: None, name="skoda-48t"):
+def build(folder, change=lambda profile: None, name="skoda-48t", keep_model=False):
     """Testfeld mit einem weiteren Fahrzeug aus der Sammlung."""
     source = folder / "quelle"
     shutil.copytree(ROOT / "packages-src" / "testfeld-synthetic", source)
@@ -77,8 +77,9 @@ def build(folder, change=lambda profile: None, name="skoda-48t"):
     (source / "vehicles" / f"{VEHICLES[name]}.json").write_text(json.dumps(profile), encoding="utf-8")
     cab = profile["cabs"][0]["cab_id"]
     shutil.copy(LIBRARY / name / "cab.json", source / "cabs" / f"{cab}.json")
-    (source / place(name)).parent.mkdir(parents=True)
-    shutil.copy(LIBRARY / name / "model.glb", source / place(name))
+    if not keep_model:
+        (source / place(name)).parent.mkdir(parents=True)
+        shutil.copy(LIBRARY / name / "model.glb", source / place(name))
     target = folder / "assets.android.pck"
     package._assets(source, target, os.environ["GODOT"], "android")
     return target
@@ -106,6 +107,19 @@ def test_model_becomes_the_scene_of_the_profile(tmp_path, name):
 def test_wrong_model_stops_the_build(tmp_path, change, message):
     with pytest.raises(package.BuildError, match=message):
         build(tmp_path, change)
+
+
+@needs_godot
+def test_hole_in_the_saloon_stops_the_build(tmp_path):
+    """Ohne Faltenbalg sieht der Fahrgast am Gelenk ins Freie."""
+    def without_bellows(profile):
+        file = tmp_path / "quelle" / place("skoda-48t")
+        file.parent.mkdir(parents=True)
+        raw = (LIBRARY / "skoda-48t" / "model.glb").read_bytes()
+        file.write_bytes(raw.replace(b'"Bellows_01"', b'"Versteckt1"'))
+
+    with pytest.raises(package.BuildError, match="Verkleidung innen nicht dicht"):
+        build(tmp_path, without_bellows, keep_model=True)
 
 
 def test_fleet_list_follows_the_profiles():

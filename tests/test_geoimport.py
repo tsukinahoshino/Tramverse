@@ -3,6 +3,7 @@ import json
 import math
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 
@@ -15,7 +16,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 import geofixtures as fx  # noqa: E402
 from tramverse import contracts, geometry as geo, package, rules  # noqa: E402
-from tramverse.geoimport import buildings, dgm, mesh, operation, ortho, osm, roads, run as importer, scene, tracks  # noqa: E402
+from tramverse.geoimport import buildings, depot, dgm, mesh, operation, ortho, osm, roads, run as importer, scene, tracks  # noqa: E402
 from tramverse.geoimport.common import GeoImportError, Report  # noqa: E402
 from tramverse.geoimport.crs import Projector, parse_srs  # noqa: E402
 
@@ -574,6 +575,42 @@ def test_vehicles_come_from_the_library(imported, tmp_path):
     assert [e for e in errors(data) if e.split()[1][0] in "VC"] == []
     with pytest.raises(GeoImportError):
         importer.run(changed_config(imported[0], tmp_path, lambda c: c.update(vehicles=["gibt-es-nicht"])), imported[0] / "data", tmp_path / "out2")
+
+
+def test_hall_is_measured_from_building_and_tracks(imported, tmp_path):
+    spec, inputs = fx.write_hall(tmp_path)
+    config = {**importer.load_config(imported[0] / "config.json"), "depot": spec, "inputs": inputs}
+    package_id = load(imported[0], "package.json")["package_id"]
+    hall, proof = depot.build(config, tmp_path, package_id, contracts.VERSION, Report())
+    assert (hall["length_m"]["value"], hall["width_m"]["value"], hall["exit_azimuth_deg"], hall["skew_m"]) == (60.0, 15.0, 90.0, 0.0)
+    assert hall["roof"]["profile"] == [[0.0, 7.0], [7.5, 8.5], [15.0, 7.0]]
+    # links ist Norden, die Ausfahrt liegt im Osten. Gleis 3 läuft gleich zur Wand, Gleis 4 liegt nicht in der Halle
+    assert [t["number"] for t in hall["tracks"]] == ["1", "2", "3"]
+    assert [t["line"][0][0] for t in hall["tracks"]] == pytest.approx([4.0, 7.6, 11.4], abs=0.02)
+    assert hall["tracks"][1]["line"][-1][1] == pytest.approx(58.0, abs=0.1) and hall["stand"]["track"] == 1
+    assert len(hall["yard"]["lines"]) == 4 and len(hall["skylights"]) == 4
+    used = {hall[k]["meta"] for k in ("length_m", "clear_m", "stand", "roof", "yard")} | {hall["look_meta"]} | {t["meta"] for t in hall["tracks"]}
+    assert used <= {m["id"] for m in proof["metas"]} and next(m for m in proof["metas"] if m["id"] == hall["stand"]["meta"])["evidence"] == "assumed"
+    source = tmp_path / "source"
+    shutil.copytree(imported[0] / "source", source)
+    importer._depot(source, hall, proof)
+    data, found = contracts.load_source(source)
+    assert data is not None, [str(f) for f in found]
+    assert [e for e in errors(data) if e.split()[1][0] in "HX"] == []
+    with pytest.raises(GeoImportError, match="TEST9"):
+        depot.build({**config, "depot": {**spec, "objects": ["TEST9"]}}, tmp_path, package_id, contracts.VERSION, Report())
+
+
+@pytest.mark.parametrize("city", ["brandenburg-havel", "cottbus", "erfurt", "frankfurt-oder", "potsdam"])
+def test_halls_of_the_cities_are_current(city):
+    """Die Halle im Paket ist das, was die Konfiguration aus den Daten ergibt."""
+    source = ROOT / "packages-src" / f"{city}-current"
+    if not (source / "depot.json").is_file():
+        pytest.skip("Paketquelle ist hier nicht importiert")
+    config = importer.load_config(ROOT / "configs" / "import" / f"{city}-current.json")
+    hall, proof = depot.build(config, ROOT / "data" / city, f"{city}-current", importer.FORMAT, Report())
+    assert hall == json.loads((source / "depot.json").read_text(encoding="utf-8"))
+    assert proof == json.loads((source / "provenance" / "betriebshof.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.skipif(not os.environ.get("GODOT"), reason="GODOT nicht gesetzt")

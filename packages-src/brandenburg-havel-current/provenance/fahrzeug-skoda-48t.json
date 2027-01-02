@@ -68,6 +68,61 @@
    "source_date": null,
    "retrieved_on": "2026-12-26",
    "crs": null
+  },
+  {
+   "id": "src-vbbr-taufe",
+   "kind": "web",
+   "title": "Neue Škoda-Straßenbahnen offiziell in Dienst gestellt",
+   "publisher": "Verkehrsbetriebe Brandenburg an der Havel",
+   "reference": "https://www.vbbr.de/index.php/informationen/aktuelle-meldungen/?view=article&id=1111",
+   "license_id": "lic-fakten",
+   "source_date": "2025-11-01",
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-stadt-taufe",
+   "kind": "web",
+   "title": "Inbetriebnahme der Škoda-Straßenbahnen",
+   "publisher": "Stadt Brandenburg an der Havel",
+   "reference": "https://www.stadt-brandenburg.de/presse/inbetriebnahme-der-skoda-strassenbahnen-1",
+   "license_id": "lic-fakten",
+   "source_date": "2025-11-01",
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-fotobrb-taufe",
+   "kind": "web",
+   "title": "Škoda-Straßenbahnen: Ein Meilenstein für modernen Nahverkehr, Fotos von Wagen 110",
+   "publisher": "fotobrb.de",
+   "reference": "https://www.fotobrb.de/skoda-strassenbahnen-ein-meilenstein/",
+   "license_id": "lic-fakten",
+   "source_date": "2025-11-01",
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-transphoto-48t",
+   "kind": "web",
+   "title": "Brandenburg an der Havel, Škoda 48T Nr. 110",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/2162324/",
+   "license_id": "lic-fakten",
+   "source_date": "2025-08-15",
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-transphoto-47t-seite",
+   "kind": "web",
+   "title": "Cottbus, Škoda 47T Nr. 1 und 2 gekuppelt, Seitenansicht",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/2068283/",
+   "license_id": "lic-fakten",
+   "source_date": "2025-01-29",
+   "retrieved_on": "2027-01-02",
+   "crs": null
   }
  ],
  "metas": [
@@ -158,6 +213,35 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Wert nicht gefunden."
+  },
+  {
+   "id": "mt-48t-name",
+   "source_ids": [
+    "src-vbbr-taufe",
+    "src-stadt-taufe",
+    "src-fotobrb-taufe"
+   ],
+   "evidence": "confirmed",
+   "captured_on": "2027-01-02",
+   "valid_from": "2025-11-01",
+   "valid_to": null,
+   "quality": 2,
+   "workflow": "raw",
+   "note": "Wagen 110 heißt seit der Taufe am 1. November 2025 Carl Reichstein. Der Schriftzug sitzt auf dem beigen Dachband hinter dem Fahrerraum, ein Foto zeigt ihn auf der linken Seite. Rechts ist er angenommen. Das gezeichnete Porträt des Originals fehlt, die Schrift ist eine ähnliche und deshalb größer. Die weiße Nummer über dem Fahrerfenster und die schwarze am Stoßfänger folgen denselben Fotos."
+  },
+  {
+   "id": "mt-48t-aussehen",
+   "source_ids": [
+    "src-transphoto-48t",
+    "src-transphoto-47t-seite"
+   ],
+   "evidence": "derived",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Farben, Eckpfosten, Zielfeld, Maske, Lampen und Form der Front nach Fotos. Die Höhen und Tiefen sind aus der Seitenansicht des 47T ausgemessen, Maßstab ist eine angenommene Dachkante von 3,20 m. Die Farbwerte sind geschätzt. Im Modell steht die Nummer 110, das Spiel setzt die des Wagens ein."
   }
  ]
 }

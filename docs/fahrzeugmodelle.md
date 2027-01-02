@@ -23,6 +23,8 @@ Front nach +z, y nach oben, Ursprung in Fahrzeugmitte auf Schienenoberkante, kei
 | `Cockpit_Interior` | nur Boden, Sitz und Rückwand. Das Pult kommt aus `cab.scn`. Bei den Erfurter Combinos bleibt der Knoten ungenutzt, siehe „Führerstand der Erfurter Combinos“ |
 | `Coupler_01` … | Kupplung, fest am Wagenkasten. An gekuppelten Enden und hinter einer Bugklappe ein eigener Knoten `KupplungVorne` oder `KupplungHinten` im Drehbolzen, den das Spiel ein- und ausblendet und zum Nachbarwagen schwenkt |
 | `Flap_01` … | Bugklappe vor der Kupplung, Ursprung in ihrer Drehachse an der Oberkante. Wird `BugklappeVorne` oder `BugklappeHinten` unter dem Wagenkasten, geschlossen gebaut |
+| `Nummer_01` … | Wagennummer, je Stelle am Wagen ein Knoten und für jeden so benannten Knoten im Profil (`part_nodes.fleet_numbers`) genau einer. Die App schreibt dort die Nummer des Wagens, das Modell gibt Lage, Größe und Farbe vor |
+| `Wagenname_01` … | Name eines getauften Wagens (`operation.fleet_names`), nur an seiner Nummer zu sehen |
 | `Zierde_01` … | Aufsatzteile am Wagenkasten, zum Beispiel Sicken und Wappen |
 | `Pantograph_FrontLowerArm`, `Pantograph_FrontUpperArm` | nur beim Scherenstromabnehmer: vordere Hälfte, Spiegelbild der hinteren. Im Paket heißen die Knoten wie Unter- und Oberarm mit angehängtem `Vorn` |
 
@@ -45,9 +47,9 @@ Nennt das Profil `part_nodes.door_lights`, setzt der Paketbau eine zweigeteilte 
 
 Den Innenraum des Fahrerstands baut `tools/godot/build_assets.gd` beim Paketbau: Es misst die Innenkontur des Wagenmodells und schließt Boden, Seitenwände und Rückwand daran an, damit neben dem Pult kein Gleis durchscheint.
 
-Für die Arbeitstriebwagen schreibt `tools/vehicle_profiles.py <Exportordner>` Modell, Profil, Fahrerstand und Nachweise in einem Zug.
+Für alle Wagen schreibt `tools/vehicle_profiles.py <Exportordner>` Modell, Profil, Fahrerstand und Nachweise in einem Zug. Beim 48T und beim Potsdamer Tramlink sind Profil und Nachweis von Hand gepflegt, dort übernimmt es nur das Modell.
 
-Das Skript baut 26 Fahrzeuge, mit `TRAMVERSE_NUR=<Namensanfang>` nur einen Teil. Neben jeder GLB-Datei liegt `<Name>_config.txt` mit allen Lagen ab Fahrzeugspitze, daraus lassen sich `bodies`, `bogies`, `doors` und `pantographs` eines neuen Profils füllen.
+Das Skript baut 35 Fahrzeuge, mit `TRAMVERSE_NUR=<Namensanfang>` nur einen Teil. Neben jeder GLB-Datei liegt `<Name>_config.txt` mit allen Lagen ab Fahrzeugspitze, daraus lassen sich `bodies`, `bogies`, `doors` und `pantographs` eines neuen Profils füllen.
 
 ## Stand
 
@@ -55,7 +57,7 @@ Eingebaut sind 14 Fahrzeuge für Fahrgäste und 13 Arbeitstriebwagen (`atw-*`, s
 
 | Fahrzeug | Paket | Belegt | Angenommen |
 | --- | --- | --- | --- |
-| Škoda 48T | `brandenburg-havel-current` | siehe `vehicles-src/skoda-48t/provenance.json` | Formen, Farbflächen, Kennlinien |
+| Škoda 48T | `brandenburg-havel-current` | siehe `vehicles-src/skoda-48t/provenance.json`, Front und Farben siehe „Front der ForCity Plus“ | Türen, Kennlinien |
 | Pult von 46T, 47T und 48T | alle drei | Anordnung nach einem Foto aus einem 48T: Bildschirm in der Mitte, Tastenpult mit zweitem Bildschirm rechts, Fahrhebel auf der linken Armlehne | Maße, Belegung der Tasten, Übertragung auf 46T und 47T. Gebaut in `tools/godot/forcity_cab.gd`, das Foto liegt nicht im Repository |
 | Stadler Tramlink Potsdam | `potsdam-current` | Hauptmaße, Türzahl, Raddurchmesser, Leistung und Höchstgeschwindigkeit laut Datenblatt TLViP0325d; Lage von Modulen, Türen, Fahrwerken und Stromabnehmer aus dessen Seitenansicht gemessen (etwa 2 cm genau) | Kennlinien, Fahrwiderstand, welches Fahrwerk antriebslos ist, Farbtöne, Pult |
 | Duewag MGT6D | `brandenburg-havel-current` | Bestand (100–105), Länge 28,62 m, Breite, Höhe, Leermasse, Leistung, 70 km/h, Plätze | Türen, Lage und Antrieb der Fahrwerke, Kennlinien, Pult |
@@ -75,7 +77,34 @@ Die Potsdamer Serien-Combinos (5- und 7-teilig) haben eine neu modellierte breit
 
 Potsdamer Pult beider Serienlängen: Im [Siemens-Firmenvideo des Versuchswagens 400 von 2018](https://video.golem.de/auto/21831/autonome-tram-in-potsdam-firmenvideo.html) sind ein türkises Pult, Rundtacho links neben dem zentralen Display und Tastenfeld rechts erkennbar. Der Serienwagen 415 hat auf dem Foto ein türkises Pult. Die gesonderte Pultgeometrie in `tools/godot/combino_potsdam_cab.gd` orientiert sich an diesen Merkmalen, ohne Sonderautomatik des Versuchswagens zu übernehmen. Exakte Tasten, Hebellage, Maße und Serienpult sind weiterhin nicht belegt; die Funktionsknoten bleiben erhalten.
 
-Die Modelle tragen eine feste Beschriftung am Leuchtfeld. Auf einer Linie deckt das Spiel sie ab, siehe „Liniennummer und Ziel“. Die ForCity Plus haben vorn ein drittes Spitzenlicht über der Zielanzeige; die genaue Lage ist angenommen.
+Die Modelle tragen eine feste Beschriftung am Leuchtfeld. Auf einer Linie deckt das Spiel sie ab, siehe „Liniennummer und Ziel“.
+
+### Front der ForCity Plus (46T, 47T, 48T)
+
+Seit 0.2.7 nach Fotos gebaut. Die Form kommt aus einer Seitenansicht der gekuppelten Cottbuser Wagen 1 und 2, Maßstab ist eine angenommene Dachkante von 3,20 m. Fundstellen und Nachweise stehen in den `provenance.json` der drei Wagen.
+
+- **Form:** schmale, stark gewölbte Front (`KOPF_FCB` mit `bogen`), Eckpfosten in Wagenfarbe (Farbzone `pfosten`), schwarze Maske mit vier Scheinwerfern, schwarzes Zielfeld über der Frontscheibe, drittes Spitzenlicht in der Kappe.
+- **Farben:** durchgehendes schwarzes Fensterband samt Türen von 1,10 bis 2,80 m. Brandenburg beige mit grüner Schürze und grüner Dachkante, Frankfurt (Oder) mintgrün mit grünem Streifen unter dem Dach und Übergang am Pfosten, Cottbus unten weiß mit roter Front, roten Pfosten und rotem Dachrand. Die Farbwerte sind geschätzt.
+- **Nummern:** siehe „Wagennummern und Namen“.
+- **Pult:** Leiste, Tastenpult und Bordrechner rücken in `tools/godot/forcity_cab.gd` so weit zur Mitte, dass nichts durch die schmalere Front steht.
+- **Noch nicht original:** Lage und Breite der Türen, runde Ecken der Maske, Wischer und Dachaufbauten. Das Heck ist wie die Front gefärbt, ein Foto davon fehlt.
+
+## Wagennummern und Namen
+
+`game/systems/rendering/car_numbers.gd` schreibt die Nummer jedes Wagens in den Maßen und Farben des Modells an die Stellen, an denen sie im Modell steht. Die Simulation vergibt nur Nummern aus `operation.fleet_numbers` und keine zweimal, in der Wagenwahl kann der Spieler eine aussuchen. Arbeitswagen und der Prototyp 001 tragen ihre feste Nummer im Modell.
+
+- **Lage, Größe und Farbe** sind aus Fotos geschätzt, die Fundstellen stehen in den `provenance.json`. Beim MGT6D sind Höhe und Farbe angenommen.
+- **110 „Carl Reichstein“:** getauft laut Verkehrsbetriebe und Stadt Brandenburg an der Havel. Der Schriftzug über den Fenstern ist auf der linken Seite durch ein Foto belegt, auf der rechten angenommen. Das gezeichnete Porträt daneben ist nicht nachgebaut.
+- **Schrift des Namens:** Kaushan Script (SIL Open Font License, `vehicles-src/blender/schrift`), dem Vorbild ähnlich, nicht gleich.
+
+## Fahrgastraum
+
+`tools/godot/saloon.gd` prüft jeden fertig gebauten Wagen mit Strahlen gegen die gezeichneten Dreiecke. Rückseiten zeichnet Godot nicht, wer auf eine blickt, sieht hindurch.
+
+- **Dicht:** Alle 45 cm im Gang gehen 420 Blicke in alle Richtungen. Treffen mehr als zwei davon zuerst auf eine Rückseite oder auf nichts, bricht der Paketbau ab. Türen sind dabei geschlossen, das Gelenk steht gerade.
+- **Fahrgastkamera:** Der Knoten `Fahrgastblick` im ersten Kasten liegt dort, wo ringsum am meisten Platz ist und viel Fenster zu sehen ist. Die Augen stehen 1,38 bis 1,62 m über dem Boden. Am Knoten hängen die Bodenhöhen im Gang alle 0,1 m (`boden`), nach ihnen läuft der Spieler in der Halle. Ältere Pakete haben den Knoten nicht, dort gilt die Gangmitte.
+- **Gang:** Mit `gang_eben` in `build_tramverse_fleet.py` bleibt der Boden zwischen den Radkästen eben. Combino und Tramlink sind nach [Siemens](https://wp.tram-bus-basel.ch/wp-content/uploads/2019/05/combino_referenzen.pdf), [Stadler](https://stadlerrail.com/api/docs/x/1b8db7ffa0/tlvip0325d.pdf) und [Kiepe](https://kiepe-group.com/en/solutions/erfurt) zu 100 % niederflurig, die Variobahn laut ihrem Nachweis ebenso. MGT6D und ForCity Plus haben 70 %, dort liegt der Boden über den angetriebenen Drehgestellen höher.
+- **Angenommen:** Höhe der Podeste, Stufen davor, Breite und Höhe der Durchgänge, Gummidichtung der Fenster innen. Beim KTNF6 ist die Lage der Stufen zum Niederflurteil nicht belegt.
 
 ## Fuhrparkliste Potsdam
 
@@ -97,7 +126,7 @@ Nicht im Potsdamer Paket mit Stand 2026: der Fahrschulwagen 301 (seit 2023 im Mu
 
 ## Liniennummer und Ziel
 
-Die Beschriftung der Leuchtfelder im Modell (Material `LED_Bernstein`, im gebauten Paket die Fläche `anzeige`) gilt nur ohne Linie. Fährt der Wagen eine Linie, schreibt `game/systems/rendering/line_signs.gd` Linie und Ziel der Fahrt darüber, hinten nur die Nummer.
+Die Beschriftung der Leuchtfelder im Modell (Material `LED_Bernstein`, im gebauten Paket die Fläche `anzeige`) gilt nur ohne Linie. Fährt der Wagen eine Linie, schreibt `game/systems/rendering/line_signs.gd` Linie und Ziel der Fahrt darüber, hinten nur die Nummer. Weicht die Front unter der Schrift mehr als 5 cm zurück (ForCity Plus), liegt jedes Wort einzeln an der Wölbung an, sonst steht die Schrift vor einem ebenen schwarzen Kasten.
 
 ## Doppeltraktion
 
@@ -107,7 +136,7 @@ Zwei gekuppelte Wagen sind im Spiel ein Fahrzeug mit einem Gelenk der Art `coupl
 - **Profil:** `units=2` in `tools/vehicle_profiles.py` verdoppelt Masse, Leistung und Plätze. Die Kästen an der Kupplung reichen bis zur Kuppelebene.
 - **Fahren:** `articulation.gd` stellt jeden Wagen für sich aufs Gleis und hält die Drehbolzen auf 1,92 m Abstand. Alle Türen, Motoren und Bremsen folgen dem vorderen Fahrerstand.
 - **Kupplung:** breiter Scharfenbergkopf mit Kontaktkasten darunter, schwarze Plane über der Kupplung des vorderen Wagens und durchhängendes Kabel, nach einem Foto der Wagen 713 und 723 von Bernd Kittendorf (2014). Nur angesehen, Maße geschätzt.
-- **Angenommen:** Länge der Kupplung, gleichzeitig gehobene Stromabnehmer, volle Steuerung aller Türen. Wagennummern tragen die Züge nicht.
+- **Angenommen:** Länge der Kupplung, gleichzeitig gehobene Stromabnehmer, volle Steuerung aller Türen. Jeder der beiden Wagen trägt seine eigene Nummer.
 
 ### Kuppeln, Trennen und Flügeln
 

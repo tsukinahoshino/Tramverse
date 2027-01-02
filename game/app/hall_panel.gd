@@ -1,8 +1,10 @@
 class_name TvHallPanel
 extends Control
-## Halle: Rundgang mit Beobachtungen, danach Aufrüsten Schritt für Schritt. Die Kamera stellt main.gd nach place_wanted.
+## Halle: Rundgang mit Beobachtungen, danach Aufrüsten Schritt für Schritt. Beim Rundgang läuft der Spieler selbst, das Feld zeigt, was es
+## dort zu sehen gibt, wo er gerade steht.
 
-signal place_wanted(place: StringName)
+## Diese Stelle hat er jetzt angesehen.
+signal place_seen(place: StringName)
 signal finished
 ## Bedienelement, das am Pult hervorzuheben ist. Leer: keines.
 signal control_wanted(function: StringName, label: String)
@@ -12,6 +14,9 @@ signal ibis_wanted
 
 const Prep := preload("res://app/prep_check.gd")
 const PLACE_KEYS := "Beobachtung antippen, wenn sie ein Mangel ist"
+## Was an jeder Stelle zu tun ist, solange sie offen ist.
+const TASKS := {&"front": "Stell dich vor den Wagen.", &"doors": "Öffne eine Wagentür und sieh sie dir an.", &"running-gear": "Hock dich neben ein Fahrwerk.",
+	&"roof": "Steig auf den Dachstand.", &"interior": "Steig ein und geh durch den Wagen."}
 
 var shift: TvShift
 var prep := Prep.new()
@@ -19,7 +24,11 @@ var prep := Prep.new()
 var signs: PackedStringArray = []
 ## Gesetzt, wenn sich der Fahrer selbst anmeldet. Dann schließt die Anmeldung den letzten Schritt ab.
 var ibis: TvIbis
-var _place := 0
+## Wo der Spieler gerade steht, was er schon angesehen und was er dort als Mangel angetippt hat.
+var _here := &""
+var _seen: Array[StringName] = []
+var _marked := {}
+var _seated := false
 var _panel := PanelContainer.new()
 var _body := VBoxContainer.new()
 var _scale := 1.0
@@ -46,7 +55,6 @@ func begin(p_shift: TvShift, p_signs: PackedStringArray) -> void:
 	signs = p_signs
 	_started = shift.clock
 	_show()
-	place_wanted.emit(TvShift.PLACES[0][0])
 
 
 func set_layout(scale_factor: float) -> void:
@@ -55,7 +63,43 @@ func set_layout(scale_factor: float) -> void:
 
 
 func walking() -> bool:
-	return _place < TvShift.PLACES.size()
+	return not _seated
+
+
+## Namen der Stellen, die noch niemand angesehen hat.
+func missing() -> PackedStringArray:
+	var out := PackedStringArray()
+	for row: Array in TvShift.PLACES:
+		if not _seen.has(row[0]):
+			out.append(row[1])
+	return out
+
+
+## Jeden Schritt: Wo steht der Spieler?
+func show_stroll(view: TvStroll) -> void:
+	if _seated or view.place == _here:
+		return
+	_here = view.place
+	if _here != &"" and not _seen.has(_here):
+		_seen.append(_here)
+		place_seen.emit(_here)
+	_show()
+
+
+## Zahlentaste: Beobachtung an dieser Stelle als Mangel an- oder abwählen.
+func toggle(number: int) -> void:
+	var made := _body.find_child("Beobachtung%d" % number, false, false) as Button
+	if made:
+		made.button_pressed = not made.button_pressed
+
+
+## Der Spieler sitzt: Was er gesehen und angetippt hat, zählt jetzt, und das Aufrüsten beginnt.
+func sit_down() -> void:
+	for row: Array in TvShift.PLACES:
+		if _seen.has(row[0]):
+			shift.inspect(row[0], _marked.get(row[0], {}).keys())
+	_seated = true
+	_show()
 
 
 func _arrange() -> void:
@@ -93,7 +137,9 @@ func _tell_time() -> void:
 	@warning_ignore("integer_division")
 	var text := func(s: int) -> String: return "%02d:%02d" % [s / 3600 % 24, s / 60 % 60]
 	var leave: int = _started + TvShift.LEAD_S - 180
-	_clock.text = "Es ist %s · Ausfahrt %s%s" % [text.call(shift.clock), text.call(leave), "" if shift.clock <= leave else " · verspätet"]
+	# Die Zeit für angesehene Stellen bucht sit_down(), die Uhr zeigt sie schon
+	var now: int = shift.clock + (0 if _seated else _seen.size() * TvShift.INSPECT_S)
+	_clock.text = "Es ist %s · Ausfahrt %s%s" % [text.call(now), text.call(leave), "" if now <= leave else " · verspätet"]
 
 
 func _show() -> void:
@@ -106,34 +152,38 @@ func _show() -> void:
 
 
 func _show_place() -> void:
-	var row: Array = TvShift.PLACES[_place]
-	_head("Rundgang %d/%d: %s" % [_place + 1, TvShift.PLACES.size(), row[1]])
-	_body.add_child(TvLook.label(PLACE_KEYS, 16, TvLook.SOFT))
-	var marked := {}
+	if _here == &"":
+		_head("Rundgang %d/%d" % [_seen.size(), TvShift.PLACES.size()])
+		for row: Array in TvShift.PLACES:
+			var done := _seen.has(row[0])
+			_body.add_child(TvLook.label("✓  %s" % row[1] if done else "○  %s: %s" % [row[1], TASKS[row[0]]], 17, TvLook.SOFT if done else TvLook.INK))
+		if _seen.size() == TvShift.PLACES.size():
+			_body.add_child(TvLook.label("Alles angesehen. Setz dich auf den Fahrersitz.", 18, TvLook.ACCENT))
+		return
+	var row: Array = TvShift.PLACES.filter(func(entry: Array) -> bool: return entry[0] == _here)[0]
+	_head("%s (%d/%d)" % [row[1], _seen.size(), TvShift.PLACES.size()])
+	_body.add_child(TvLook.label(PLACE_KEYS if OS.has_feature("mobile") else PLACE_KEYS + " oder Zahlentaste drücken", 16, TvLook.SOFT))
+	var marked: Dictionary = _marked.get_or_add(_here, {})
 	var seen := shift.observations(row[0])
 	for i in seen.size():
 		var made := Button.new()
-		made.text = seen[i][0]
+		var text: String = seen[i][0] if OS.has_feature("mobile") else "%d  %s" % [i + 1, seen[i][0]]
+		made.text = ("MANGEL: " if marked.has(i) else "") + text
 		made.name = "Beobachtung%d" % i
 		made.toggle_mode = true
+		made.button_pressed = marked.has(i)
+		made.focus_mode = Control.FOCUS_NONE
 		made.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		made.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		made.custom_minimum_size = Vector2(0, 58)
 		made.add_theme_font_size_override("font_size", 18)
 		made.toggled.connect(func(on: bool) -> void:
-			made.text = ("MANGEL: " if on else "") + seen[i][0]
+			made.text = ("MANGEL: " if on else "") + text
 			if on:
 				marked[i] = true
 			else:
 				marked.erase(i))
 		_body.add_child(made)
-	var next := TvLook.button("Weiter" if _place < TvShift.PLACES.size() - 1 else "In den Fahrerstand", func() -> void:
-		shift.inspect(row[0], marked.keys())
-		_place += 1
-		place_wanted.emit(TvShift.PLACES[_place][0] if walking() else &"cab")
-		_show(), true)
-	next.name = "Weiter"
-	_body.add_child(next)
 
 
 func _show_step() -> void:

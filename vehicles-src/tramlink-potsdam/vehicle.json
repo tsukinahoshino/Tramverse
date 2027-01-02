@@ -769,7 +769,13 @@
     "t8": [
      "WagenG/TuerT8A/Leuchte"
     ]
-   }
+   },
+   "fleet_numbers": [
+    [
+     "WagenA/WagennummerA_441",
+     "WagenG/WagennummerB_441"
+    ]
+   ]
   }
  },
  "meta": "mt-tlp-datenblatt"

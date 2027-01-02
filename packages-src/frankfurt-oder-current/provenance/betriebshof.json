@@ -1,0 +1,200 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.16.0",
+ "package_id": "frankfurt-oder-current",
+ "licenses": [
+  {
+   "id": "lic-dl-de-by-lgb-2027",
+   "spdx": "DL-DE-BY-2.0",
+   "name": "Datenlizenz Deutschland Namensnennung 2.0",
+   "url": "https://www.govdata.de/dl-de/by-2-0",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© GeoBasis-DE/LGB 2027, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-odbl-osm",
+   "spdx": "ODbL-1.0",
+   "name": "Open Database License 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "share_alike": true,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-gleise",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "f19f56f88e142a92401eeab5d106f8aba4a938a0b2e923712147a3d71b8c7920",
+   "note": "Datei gleise.osm"
+  },
+  {
+   "id": "src-halle-luftbild",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb-2027",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   }
+  },
+  {
+   "id": "src-halle-moz-skoda",
+   "kind": "web",
+   "title": "Neue Straßenbahn in Frankfurt (Oder): Alle Infos zur kostenlosen ersten Fahrt",
+   "publisher": "Märkische Oderzeitung",
+   "reference": "https://www.moz.de",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-halle-transphoto-1698843",
+   "kind": "photo",
+   "title": "Frankfurt (Oder), Wagen 225 in der Abstellhalle",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/1698843/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-halle-transphoto-2143033",
+   "kind": "photo",
+   "title": "Frankfurt (Oder), Vorstellung der Škoda 46T in der Abstellhalle",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/2143033/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-lod2-468-5796-halle",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb-2027",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "c97dfbc4cb3aa56e2c6e545c0989f833c99b1d4933087059086126d85c0004c0",
+   "note": "Datei lod2_468-5796-halle.zip"
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-halle-aussehen",
+   "source_ids": [
+    "src-halle-moz-skoda",
+    "src-halle-transphoto-1698843",
+    "src-halle-transphoto-2143033"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Nach Fotos: grüne Fachwerkbinder mit V-Streben, drei verglaste Firste längs der Halle, helle Dachplatten, hängende Leuchtstofflampen quer zum Gleis, graubrauner Betonboden, grün gerahmte verglaste Tore, Wände aus Profilblech. Lage der Leuchten und Rohre ist geschätzt."
+  },
+  {
+   "id": "mt-halle-gleise",
+   "source_ids": [
+    "src-gleise"
+   ],
+   "evidence": "single_source",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Lage und Nummern der Gleise nach OSM, gleichlaufend zu den Wänden gelegt. Die Karte weicht davon bis zu 1 m ab. OSM nennt keine Gleisnummern."
+  },
+  {
+   "id": "mt-halle-masse",
+   "source_ids": [
+    "src-lod2-468-5796-halle"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 2,
+   "workflow": "raw",
+   "note": "Umriss und Dachhöhen aus dem amtlichen Gebäudemodell in den Rahmen der Halle gedreht."
+  },
+  {
+   "id": "mt-halle-oberlichter",
+   "source_ids": [
+    "src-halle-luftbild"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Im Luftbild mit 20 cm Auflösung gemessen."
+  },
+  {
+   "id": "mt-halle-platz",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Gleis und Platz des eigenen Wagens sind frei gewählt."
+  },
+  {
+   "id": "mt-halle-tragwerk",
+   "source_ids": [
+    "src-halle-moz-skoda",
+    "src-halle-transphoto-1698843",
+    "src-halle-transphoto-2143033"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Abstand nach den Knoten der verglasten Firste im Luftbild (3,94 m, schräg wie die Stirnwände). Unterkante und Draht aus Fotos geschätzt, Fehler bis 0,4 m."
+  }
+ ]
+}

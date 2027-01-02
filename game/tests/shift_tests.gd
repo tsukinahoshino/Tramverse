@@ -4,6 +4,7 @@ extends SceneTree
 ##
 ## godot --headless --path game --script res://tests/shift_tests.gd [-- <Paket>]
 
+const OnFoot := preload("res://tests/on_foot.gd")
 const Driver := preload("res://systems/simulation/driver.gd")
 
 var _checks := 0
@@ -66,7 +67,8 @@ func _texts(node: Node) -> String:
 ## Drückt den ersten Knopf unter node, dessen Text mit begin anfängt.
 func _press(node: Node, begin: String) -> bool:
 	for child in node.find_children("*", "Button", true, false):
-		if child.text.begins_with(begin) and not child.disabled and not child.is_queued_for_deletion():
+		# Beobachtungen tragen am PC ihre Zahlentaste vor dem Text
+		if (child.text.begins_with(begin) or child.toggle_mode and child.text.contains(begin)) and not child.disabled and not child.is_queued_for_deletion():
 			if child.toggle_mode:
 				child.button_pressed = not child.button_pressed
 			child.pressed.emit()
@@ -220,23 +222,14 @@ func _hall() -> void:
 		return
 	var hall: TvHallPanel = _app._hall
 	_check(hall != null and hall.walking(), "Rundgang beginnt")
-	_check(_app._walk_m >= 0.0 and not _app.hud.visible and _app.systems.rendering._cameras.fixed != null, "Der Fahrer kommt zu Fuß in die Halle")
-	_check(await _wait(func() -> bool: return _app._walk_m < 0.0, 30.0) and _app._hall_at == &"front" and _app.hud.visible, "Er steht vor dem Wagen")
+	_check(_app._pad != null and _app.systems.rendering._stroll != null and _app.systems.rendering._cameras.fixed != null, "Der Spieler steht zu Fuß am Eingang")
+	_check(not _press(hall, "Weiter") and _texts(hall).contains("Öffne eine Wagentür"), "Kein Weiter, das Feld nennt die Aufgaben")
 	_app.hud.show_frame(_app.systems.simulation.snapshot(), true)
 	_check(not _app.hud.status.visible, "In der Halle keine Hinweise vom Streckengleis")
 	_ticks(0.5)
 	_check(_state().battery_v == 0.0 and not _state().pantograph and _state().parking_brake, "Der Wagen steht abgerüstet da")
-	for i in TvShift.PLACES.size():
-		await process_frame
-		var place: StringName = TvShift.PLACES[i][0]
-		if place == &"front":
-			_check(_press(hall, TvFault.CATALOG[&"wiper-out"].sign), "Der Wischer fällt vorn auf")
-		if place == &"roof":
-			_check(_press(hall, "Das Schleifstück ist ganz"), "Falscher Alarm am Dach")
-		_check(_press(hall, "Weiter") or _press(hall, "In den Fahrerstand"), "Weiter nach %s" % place)
-		_check(_app._walk_m >= 0.0 and not _app.hud.visible, "Ab %s geht es zu Fuß weiter" % place)
-		_check(_press(_app._walk_layer, "Überspringen") and _app._walk_m < 0.0 and _app.hud.visible, "Der Gang lässt sich überspringen")
-	_check(_app._hall_at == &"cab" and _app.systems.rendering._cameras.fixed == null, "Der Fahrer sitzt auf seinem Platz")
+	await _round_trip(hall)
+	_check(_app._pad == null and not hall.walking() and _app.systems.rendering._stroll == null and _app.systems.rendering._cameras.fixed == null, "Der Fahrer sitzt auf seinem Platz")
 	_check(shift.reported.has(&"wiper-out") and shift.false_alarms == 1 and not shift.reported.has(&"flat-wheel"), "Gemeldet ist nur der Wischer")
 	await process_frame
 	var prep: RefCounted = hall.prep
@@ -355,6 +348,49 @@ func _touch(at: Vector2, pressed: bool) -> void:
 	root.push_input(event)
 
 
+## Der Rundgang mit Laufstick und Handlungstaste, so wie ihn ein Spieler macht.
+func _round_trip(hall: TvHallPanel) -> void:
+	var foot := OnFoot.new(_app)
+	var view: Object = _app.systems.rendering
+	var room: Node3D = view._hall
+	var side: float = room._profile.width_m.value / 2.0 + 0.75
+	if view._stroll.has_gate:
+		_check(foot.use(&"gate", view._stroll.yaw), "Die Hallentür geht von Hand auf")
+	_check(foot.walk_to(room._entry[1]) and foot.walk_to(Vector3(2.4, 0, -3.4)), "Vom Eingang vor den Wagen")
+	await process_frame
+	_check(hall._here == &"front" and _press(hall, TvFault.CATALOG[&"wiper-out"].sign), "Der Wischer fällt vorn auf")
+	_check(not room._marks[&"front"].visible and room._marks[&"roof"].visible, "Der Ring vor dem Wagen ist weg, der am Dachstand noch da")
+	_check(foot.walk_to(Vector3(side + 0.3, 0, -0.9)) and foot.walk_to(Vector3(side, 0, room._door_m(1))), "Zur zweiten Tür")
+	var number := -1
+	_check(foot.use(&"open", PI / 2.0), "Sie geht von Hand auf")
+	for i in view._stroll.doors.size():
+		if view._stroll.doors[i].open > 0.99:
+			number = i
+	var moved: bool = number >= 0 and view._hall_tram.leaves.any(func(leaf: Array) -> bool: return leaf[5] == number and (leaf[0] as Node3D).position.distance_to(leaf[1]) > 0.3)
+	_check(moved and hall._here == &"doors", "Die Türblätter fahren auf, die Tür ist zu prüfen")
+	_check(foot.use(&"close", PI / 2.0), "Und wieder zu")
+	_check(foot.walk_to(Vector3(side, 0, room._bogies[0])) and hall._here == &"", "Am Fahrwerk, noch im Stehen")
+	_app._pad._crouch.pressed.emit()
+	for i in 40:
+		_app._process(1.0 / 60.0)
+	_check(hall._here == &"running-gear" and view._cameras.camera.global_position.y - room.global_position.y < 0.9, "In der Hocke sieht er das Fahrwerk")
+	_app._pad._crouch.pressed.emit()
+	var along := signf(room._steps[1].z - room._steps[0].z)
+	var up := true
+	for goal: Vector3 in [Vector3(room._edge - 0.45, 0, room._steps[0].z - along), room._steps[0] - Vector3(0, 0, 0.8 * along), room._steps[1] + Vector3(0, 0, 0.35 * along)]:
+		up = up and foot.walk_to(goal)
+	await process_frame
+	_check(up and hall._here == &"roof" and _press(hall, "Das Schleifstück ist ganz"), "Über die Treppe auf den Dachstand, dort ein falscher Alarm")
+	var down := true
+	for goal: Vector3 in [room._steps[0] - Vector3(0, 0, 0.9 * along), Vector3(room._edge - 0.45, 0, room._steps[0].z - along), Vector3(side, 0, room._door_m(0))]:
+		down = down and foot.walk_to(goal)
+	_check(down and hall.missing() == PackedStringArray(["Innenraum"]), "Hinunter und zur vorderen Tür, es fehlt nur der Innenraum")
+	_check(foot.use(&"open", PI / 2.0) and foot.walk_to(Vector3(0, 0, room._door_m(0))) and hall._here == &"interior", "Tür auf und eingestiegen")
+	_check(hall.missing().is_empty() and foot.walk_to(Vector3(0, 0, view._stroll.aisle.x + 0.3)), "Nach vorn zum Fahrerraum")
+	_check(foot.use(&"sit", 0.0, 0.0), "Hinsetzen")
+	_app._process(1.0 / 60.0)
+
+
 ## Aufrüsten mit jedem Wagen, nur mit Fingertipps auf das hervorgehobene Bedienelement. Der Totmann ist dabei für unterwegs ausgeschaltet.
 func _desks() -> void:
 	var pages: TvShiftPages = _app.menu.shifts
@@ -371,11 +407,9 @@ func _desks() -> void:
 		if not await _ready(func() -> bool: return _app.driving and _app._hall != null, 60.0, "%s: Halle wird geladen" % entry[1]):
 			return
 		var hall: TvHallPanel = _app._hall
-		_app._end_walk()
-		for i in TvShift.PLACES.size():
-			await process_frame
-			_check_quiet(_press(hall, "Weiter") or _press(hall, "In den Fahrerstand"), "Rundgang")
-			_app._end_walk()
+		await process_frame
+		OnFoot.new(_app).sit_down()
+		_check_quiet(not hall.walking(), "Sitzt am Pult")
 		for window: Vector2i in [Vector2i(1024, 768), Vector2i(1280, 720), Vector2i(1600, 720)]:
 			root.size = window
 			await process_frame

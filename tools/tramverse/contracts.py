@@ -13,11 +13,11 @@ VERSION = (CONTRACTS / "VERSION").read_text().strip()
 SCHEMA_BY_FORMAT = {
     "tramverse.package-source": "package-source", "tramverse.package-manifest": "package-manifest", "tramverse.provenance": "provenance",
     "tramverse.track-graph": "track-graph", "tramverse.signals": "signals", "tramverse.timetable": "timetable", "tramverse.city": "city",
-    "tramverse.vehicle": "vehicle", "tramverse.cab": "cab", "tramverse.signal-catalog": "signal-catalog", "tramverse.roads": "roads",
+    "tramverse.vehicle": "vehicle", "tramverse.cab": "cab", "tramverse.signal-catalog": "signal-catalog", "tramverse.roads": "roads", "tramverse.depot": "depot",
 }
 PACKAGE_FILES = {"package": "package.json", "track": "track.json", "signals": "signals.json", "timetable": "timetable.json", "city": "city.json"}
 # Dürfen fehlen, dann hat das Paket diesen Teil nicht.
-OPTIONAL_FILES = {"roads": "roads.json"}
+OPTIONAL_FILES = {"roads": "roads.json", "depot": "depot.json"}
 
 
 class Finding(NamedTuple):

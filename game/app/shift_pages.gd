@@ -67,7 +67,7 @@ func new_shift() -> void:
 	var start: int = STARTS[_start][1]
 	var chance := seed_value if seed_value >= 0 else int(Time.get_unix_time_from_system()) * 7 + Time.get_ticks_msec()
 	var trips := _menu.timetable.trips()
-	var plan := func(from_s: int) -> bool: return made.plan(_menu.day, trips, _line, from_s, _menu.settings.shift_length, _menu.settings.trouble, pool, chance, StringName(_menu.own_car()))
+	var plan := func(from_s: int) -> bool: return made.plan(_menu.day, trips, _line, from_s, _menu.settings.shift_length, _menu.settings.trouble, pool, chance, StringName(_menu.own_car()), _menu.own_number())
 	if not plan.call(start) and not plan.call(0):
 		show_choice()
 		return
@@ -89,10 +89,10 @@ func show_plan() -> void:
 	var last := _trip(shift.trip_ids[-1])
 	list.append(TvLook.label("Ablösung um %s: %s" % [clock(last.end_s), last.names[-1]], 18))
 	var fresh := shift.index == 0
-	var info: Array = [TvLook.label("%s, Wagen %d" % [shift.vehicle_name, shift.car_number], 21), _menu._note("%s Die Wagennummer %s." % ["Zufällig zugeteilt." if shift.wish == &"" else "Von dir gewählt.", "steht in der Wagenparkliste" if shift.real_number else "ist eine Spielnummer"])]
+	var info: Array = [TvLook.label("%s, %s" % [shift.vehicle_name, shift.car_title()], 21), _menu._note("%s Die Wagennummer %s." % ["Zufällig zugeteilt." if shift.wish == &"" else "Von dir gewählt.", "steht in der Wagenparkliste" if shift.real_number else "ist eine Spielnummer"])]
 	if fresh and pool.size() > 1:
 		info.append(_menu.car_picker("Zufällig zugeteilt", func() -> void:
-			shift.choose(StringName(_menu.own_car()))
+			shift.choose(StringName(_menu.own_car()), _menu.own_number())
 			write()
 			show_plan()))
 	if shift.sick > 0:
@@ -182,7 +182,7 @@ func show_book() -> void:
 		right.append(TvLook.button("Anderen Wagen nehmen: %d min" % (TvShift.SWAP_S / 60), func() -> void:
 			shift.swap_vehicle()
 			_menu.start_pressed.emit(hall_session())))
-	_menu._page("Mängelbuch", "%s, Wagen %d" % [shift.vehicle_name, shift.car_number], [_menu._column(parts), _menu._column(right)])
+	_menu._page("Mängelbuch", "%s, %s" % [shift.vehicle_name, shift.car_title()], [_menu._column(parts), _menu._column(right)])
 
 
 ## Nach einer Fahrt: Bericht, Zusatzfahrt oder nächste Fahrt.
@@ -253,7 +253,7 @@ func show_relief() -> void:
 		show_result(), true)
 	go.name = "Uebergeben"
 	right.append(go)
-	_menu._page("Schichtablösung", "%s, Wagen %d" % [shift.vehicle_name, shift.car_number], [_menu._column(left), _menu._column(right)])
+	_menu._page("Schichtablösung", "%s, %s" % [shift.vehicle_name, shift.car_title()], [_menu._column(left), _menu._column(right)])
 
 
 ## Panne oder schwerer Unfall: Die Fahrt endet hier.
@@ -264,7 +264,7 @@ func show_stranded(text: String) -> void:
 		parts.append(TvLook.button("Zur Abrechnung", show_result, true))
 	else:
 		var trip := _trip(shift.trip_id())
-		parts.append(TvLook.label("Zur nächsten Fahrt um %s steht ein Ersatzwagen bereit: %s, Wagen %d." % [clock(trip.start_s), shift.vehicle_name, shift.car_number], 19))
+		parts.append(TvLook.label("Zur nächsten Fahrt um %s steht ein Ersatzwagen bereit: %s, %s." % [clock(trip.start_s), shift.vehicle_name, shift.car_title()], 19))
 		parts.append(TvLook.button("Mit dem Ersatzwagen weiter", start_trip, true))
 		parts.append(TvLook.button("Dienst unterbrechen, Stand ist gespeichert", func() -> void: _menu.quit_pressed.emit()))
 	_menu._page("Fahrt beendet", "", [_menu._column(parts)])

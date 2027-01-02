@@ -50,9 +50,9 @@ HOUSES = [(E0 + 180, N0 + 530), (E0 + 320, N0 + 455), (E0 + 620, N0 + 530)]
 
 def write_citygml(path, houses=HOUSES):
     parts = []
-    for number, (east, north) in enumerate(houses, 1):
+    for number, (east, north, *size) in enumerate(houses, 1):
         surfaces = "".join(f"<bldg:boundedBy><bldg:{kind}><bldg:lod2MultiSurface><gml:MultiSurface><gml:surfaceMember>{_polygon(ring)}"
-                           f"</gml:surfaceMember></gml:MultiSurface></bldg:lod2MultiSurface></bldg:{kind}></bldg:boundedBy>" for kind, ring in house(east, north))
+                           f"</gml:surfaceMember></gml:MultiSurface></bldg:lod2MultiSurface></bldg:{kind}></bldg:boundedBy>" for kind, ring in house(east, north, *size))
         parts.append(f'<core:cityObjectMember><bldg:Building gml:id="TEST{number}"><core:creationDate>2026-01-15</core:creationDate>'
                      f"<bldg:roofType>3100</bldg:roofType><bldg:measuredHeight>12.0</bldg:measuredHeight>{surfaces}</bldg:Building></core:cityObjectMember>")
     text = ('<?xml version="1.0" encoding="UTF-8"?><core:CityModel xmlns:core="http://www.opengis.net/citygml/1.0" '
@@ -124,6 +124,27 @@ def write_overpass(path):
         elements.append({"type": "node", "id": key, "lon": lon, "lat": lat, **({"tags": tags} if tags else {})})
     elements += [{"type": "way", "id": key, "nodes": refs, "tags": tags} for key, refs, tags in ways]
     path.write_text(json.dumps({"osm3s": {"timestamp_osm_base": "2026-12-01T00:00:00Z"}, "elements": elements}), encoding="utf-8")
+
+
+def write_hall(folder):
+    """Abstellhalle 60 × 15 m mit Ausfahrt nach Osten, drei Gleise darin und eins daneben. Gibt den Block "depot" und die Eingaben dafür zurück."""
+    write_citygml(folder / "halle.zip", [(E0 + 180, N0 + 700, 60.0, 15.0, 7.0, 1.5)])
+    lines = [("1", 711.0, 711.0), ("2", 707.4, 707.4), ("3", 703.3, 703.9), ("4", 690.0, 690.0)]      # Gleis 3 ist schräg gezeichnet
+    elements = []
+    for i, (number, west, east) in enumerate(lines):
+        for k, (x, y) in enumerate(((182.0, west), (239.0, east), (270.0, east))):
+            lon, lat = TO_WGS.transform(E0 + x, N0 + y)
+            elements.append({"type": "node", "id": 10 * i + k + 1, "lon": lon, "lat": lat})
+        elements += [{"type": "way", "id": 1000 + 10 * i + k, "nodes": [10 * i + k + 1, 10 * i + k + 2], "tags": {"railway": "tram", "railway:track_ref": number}} for k in (0, 1)]
+    (folder / "halle.json").write_text(json.dumps({"osm3s": {"timestamp_osm_base": "2026-12-01T00:00:00Z"}, "elements": elements}), encoding="utf-8")
+    own = {"preset": "synthetic", "retrieved_on": "2026-12-25"}
+    spec = {"name": "Betriebshof Importtest, Abstellhalle", "use": "stabling", "style": "concrete_beams", "exit_azimuth_deg": 88.0, "objects": ["TEST1"], "frames": [5.0, 5.0, 11], "clear_m": 6.0,
+            "wire_m": 5.5, "frame_note": "Erfunden.", "look_note": "Erfunden.", "stand": {"track": "2", "nose_m": 10.0}, "yard_m": 40.0, "ortho": {"preset": "lgb-dop", "retrieved_on": "2026-12-25"},
+            "skylights": [{"kind": "dome", "x_m": [4.0, 11.0], "z_m": [10.0, 30.0], "width_m": 1.5, "length_m": 1.5}],
+            "photos": [{"id": "src-halle-bild", "title": "Erfunden", "publisher": "Test", "reference": "-", "retrieved_on": "2026-12-25"}]}
+    inputs = [{"type": "buildings", "files": ["halle.zip"], **own},
+              {"type": "osm", "files": ["halle.json"], "crs": "EPSG:4326", "license": "odbl-osm", "title": "Erfundene Hallengleise", **own}]
+    return spec, inputs
 
 
 def bbox():

@@ -31,6 +31,21 @@ func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, normal: Vector3, colou
 	triangle(a, c, d, normal, colour, PackedVector2Array([Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]))
 
 
+## Viereck wie quad(), aber mit einer Farbe je Ecke und Texturlage in Metern: a bis b und a bis d, geteilt durch every_m.
+func blend(a: Vector3, b: Vector3, c: Vector3, d: Vector3, normal: Vector3, colours: PackedColorArray, from := Vector2.ZERO, every_m := 1.0) -> void:
+	var first := _vertices.size()
+	var u := a.distance_to(b)
+	var v := a.distance_to(d)
+	_vertices.append_array([a, b, c, d])
+	_normals.append_array([normal, normal, normal, normal])
+	_colours.append_array(colours)
+	_uvs.append_array([from / every_m, (from + Vector2(u, 0)) / every_m, (from + Vector2(u, v)) / every_m, (from + Vector2(0, v)) / every_m])
+	if (b - a).cross(c - a).dot(normal) > 0.0:
+		_indices.append_array([first, first + 2, first + 1, first, first + 3, first + 2])
+	else:
+		_indices.append_array([first, first + 1, first + 2, first, first + 2, first + 3])
+
+
 func box(centre: Vector3, size: Vector3, colour: Color, turn := Basis.IDENTITY) -> void:
 	var half := size / 2.0
 	for axis in 3:

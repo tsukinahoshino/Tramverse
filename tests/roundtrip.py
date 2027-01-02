@@ -107,6 +107,8 @@ def read_back(path):
     out = {"provenance": prov, "track": track, "signals": signals, "timetable": timetable, "city": city}
     if roads:
         out["roads"] = {**head("roads"), "roads": roads}
+    if "depot" in info:
+        out["depot"] = {**head("depot"), **json.loads(info["depot"])}
     db.close()
     return out
 

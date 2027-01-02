@@ -58,6 +58,8 @@ var pool: Array = []
 var wish := &""
 ## Nummer am Wagen. Steht keine im Profil, ist sie eine Spielnummer.
 var car_number := 0
+## Gewünschte Nummer, 0 für irgendeine.
+var wish_number := 0
 var real_number := false
 var faults: Array[TvFault] = []
 var damage := 0.0
@@ -88,13 +90,14 @@ var _rng := RandomNumberGenerator.new()
 
 
 ## Stellt einen Dienst zusammen. trips: Fahrten des Tages nach Abfahrt, from_s: frühester Beginn. false, wenn keine Fahrt passt.
-func plan(p_date: String, trips: Array[TvTrip], p_line: String, from_s: int, p_length: int, p_trouble: int, p_pool: Array, seed_value: int, p_wish := &"") -> bool:
+func plan(p_date: String, trips: Array[TvTrip], p_line: String, from_s: int, p_length: int, p_trouble: int, p_pool: Array, seed_value: int, p_wish := &"", p_number := 0) -> bool:
 	date = p_date
 	line = p_line
 	length = clampi(p_length, 0, LENGTH_NAMES.size() - 1)
 	trouble = p_trouble
 	pool = p_pool
 	wish = p_wish
+	wish_number = p_number
 	_rng.seed = seed_value
 	var mine := trips.filter(func(t: TvTrip) -> bool: return t.line == line and t.platform_ids.size() > 1)
 	var chain := _chain(mine, from_s)
@@ -134,8 +137,9 @@ func _chain(trips: Array, from_s: int) -> Array:
 
 
 ## Anderer Wunsch, solange der Dienst noch nicht begonnen hat.
-func choose(p_wish: StringName) -> void:
+func choose(p_wish: StringName, p_number := 0) -> void:
 	wish = p_wish
+	wish_number = p_number
 	_assign()
 
 
@@ -158,6 +162,10 @@ func _assign(other_than := &"") -> void:
 		var others := lots.filter(func(row: Array) -> bool: return StringName(row[0][0]) != vehicle or row[1] == 0 or row[1] != car_number)
 		if not others.is_empty():
 			lots = others
+	elif wish_number > 0:
+		var wanted := lots.filter(func(row: Array) -> bool: return StringName(row[0][0]) == wish and row[1] == wish_number)
+		if not wanted.is_empty():
+			lots = wanted
 	var lot: Array = lots[_rng.randi_range(0, lots.size() - 1)]
 	var pick: Array = lot[0]
 	vehicle = StringName(pick[0])
@@ -206,6 +214,14 @@ func _part(id: StringName, parts: Dictionary) -> int:
 	return -1
 
 
+## „Wagen 110“, bei einem getauften Wagen mit seinem Namen.
+func car_title() -> String:
+	for entry: Array in pool:
+		if StringName(entry[0]) == vehicle and entry.size() > 2 and entry[2].get("names", {}).has(car_number):
+			return "Wagen %d „%s“" % [car_number, entry[2].names[car_number]]
+	return "Wagen %d" % car_number
+
+
 ## Was an einem Fahrzeugprofil ausfallen kann: Zahl der Türen, Triebdrehgestelle und Störungsarten.
 static func parts_of(profile: Dictionary) -> Dictionary:
 	var driven := []
@@ -218,7 +234,10 @@ static func parts_of(profile: Dictionary) -> Dictionary:
 	if driven.size() < 2:      # ohne zweites Triebdrehgestell bliebe der Wagen einfach stehen
 		kinds = kinds.filter(func(id: StringName) -> bool: return id != &"motor-out")
 	var numbers: Array = profile.get("operation", {}).get("fleet_numbers", {}).get("value", [])
-	return {"doors": profile.doors.size(), "driven": driven if not driven.is_empty() else [0], "faults": kinds, "numbers": numbers.map(func(n: Variant) -> int: return int(n)),
+	var names := {}
+	for entry: Dictionary in profile.get("operation", {}).get("fleet_names", []):
+		names[int(entry.number)] = entry.name
+	return {"names": names, "doors": profile.doors.size(), "driven": driven if not driven.is_empty() else [0], "faults": kinds, "numbers": numbers.map(func(n: Variant) -> int: return int(n)),
 		"special": profile.get("operation", {}).get("assignment") == "special"}
 
 

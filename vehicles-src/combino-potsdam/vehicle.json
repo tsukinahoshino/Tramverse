@@ -622,6 +622,12 @@
      "WagenC/Wippe"
     ]
    ],
+   "fleet_numbers": [
+    [
+     "WagenA/WagennummerA_404",
+     "WagenE/WagennummerB_404"
+    ]
+   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],

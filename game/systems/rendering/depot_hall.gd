@@ -1,5 +1,6 @@
 extends Node3D
-## Abstellhalle als Kulisse für das Aufrüsten. ERFUNDEN: Kein Betriebshof ist abgebildet, das Stadtpaket enthält auch keine Gleise dorthin.
+## Halle für das Aufrüsten: Rahmen, Licht, Dachstand, Standpunkte und Wege. Nennt das Stadtpaket einen Betriebshof (depot.json), zeichnet
+## depot_original.gd dessen Halle. Sonst steht der Wagen in einer ERFUNDENEN Abstellhalle, ein Schild an der Wand sagt das.
 ##
 ## Die Halle steht um den Wagen des Spielers, dort wo die Simulation ihn eingesetzt hat. Wagen und Halle liegen auf einer eigenen
 ## Sichtebene, die Kamera zeigt nur diese. So bleibt die Stadt draußen, ohne dass etwas ausgeblendet werden muss.
@@ -7,6 +8,8 @@ extends Node3D
 
 const MeshTools := preload("res://systems/rendering/mesh_tools.gd")
 const Surfaces := preload("res://systems/rendering/surfaces.gd")
+const Original := preload("res://systems/rendering/depot_original.gd")
+const Stroll := preload("res://systems/rendering/hall_stroll.gd")
 
 const LAYER := 1 << 19
 const HEIGHT_M := 7.6
@@ -31,17 +34,49 @@ const TREADS := 14
 const TREAD_RUN_M := 0.21
 const STAIR_X := 4.9
 const STAIR_WIDE_M := 0.8
+## Der Gang neben dem Wagen in den Hallen nach dem Original, ab der Wagenseite.
+const AISLE_M := 1.6
+## Abstand der Füße vom Rand des Dachstands.
+const DECK_RIM_M := 0.25
+## Hinter dieser Tiefe beginnt der Gang im Wagen, davor sitzt der Fahrer.
+const CAB_BACK_M := 2.3
+const GATE_HIGH_M := 2.08
+const DOOR_WALL := Color(0.66, 0.67, 0.64)
+const DOOR := Color(0.30, 0.40, 0.38)
+## Wagen, die zusätzlich in der Halle stehen.
+const NEIGHBOURS := 5
+
+## Halle nach dem Original oder null.
+var original: Original
+## Abgestellte Wagen: {profile, at}, at ist die Wagenspitze im Rahmen der Halle.
+var neighbours: Array[Dictionary] = []
+## Fahrdraht über der Schiene.
+var wire_m := 5.2
 
 var _profile: Dictionary
 var _length := 30.0
 var _gauge := 1.435
+## Weg herein: außen, innen, in Augenhöhe.
+var _entry := PackedVector3Array()
+## Dachstand: linke und rechte Kante, Höhe, Anfang und Ende längs, Treppe von unten nach oben. beside: Sie steht neben der Lauffläche.
+var _edge := 3.0
+var _far_edge := RIGHT_M
+var _deck_high := DECK_M
+var _deck_span := Vector2.ZERO
+var _steps := PackedVector3Array()
+var _beside := false
 var _bodies := PackedFloat64Array()       # Anfang jedes Kastens hinter der Spitze
 var _bogies := PackedFloat64Array()
 ## Eigenes Umgebungslicht: gleichmäßig und ohne Himmel, Nebel und Tageszeit.
 var air := Environment.new()
+var _leaf: Node3D
+var _marks: Dictionary[StringName, MeshInstance3D] = {}
+## Möbel der erfundenen Halle von oben (x, z).
+var _blocks: Array[Rect2] = []
 
 
-func build(profile: Dictionary, gauge_m: float, surfaces: Surfaces) -> void:
+## plan: depot.json des Stadtpakets, leer ohne. day: 1 am Tag, 0 in der Nacht. others: Profile der Wagen, die daneben stehen dürfen.
+func build(profile: Dictionary, gauge_m: float, surfaces: Surfaces, plan := {}, day := 1.0, others: Array[Dictionary] = []) -> void:
 	_profile = profile
 	_gauge = gauge_m
 	_length = profile.length_m.value
@@ -51,6 +86,59 @@ func build(profile: Dictionary, gauge_m: float, surfaces: Surfaces) -> void:
 		at += body.length_m.value
 	for bogie: Dictionary in profile.bogies:
 		_bogies.append(bogie.offset_m.value)
+	air.background_mode = Environment.BG_COLOR
+	air.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	air.ambient_light_color = Color(0.93, 0.95, 1.0)
+	air.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	air.glow_enabled = true
+	air.glow_intensity = 0.35
+	if plan.is_empty():
+		_invented(surfaces)
+	else:
+		_build_original(surfaces, plan, day, others)
+	_on_layer(self)
+
+
+func _build_original(surfaces: Surfaces, plan: Dictionary, day: float, others: Array[Dictionary]) -> void:
+	original = Original.new()
+	add_child(original)
+	original.read(plan, _gauge)
+	wire_m = original.wire_m
+	original.position = Vector3(-original.own_x, 0.0, -original.nose_m)
+	var cars := [[original.own_x, original.nose_m, original.nose_m + _length, _profile.width_m.value]]
+	var next := 0
+	for place: Array in original.places(_length):
+		if others.is_empty() or neighbours.size() >= NEIGHBOURS:
+			break
+		for k in others.size():          # der nächste, der auf den Platz passt
+			var car := others[(next + k) % others.size()]
+			if place[1] + car.length_m.value < place[2]:
+				next += k + 1
+				neighbours.append({"profile": car, "at": Vector3(place[0], 0.0, place[1]) + original.position})
+				cars.append([place[0], place[1], place[1] + car.length_m.value, car.width_m.value])
+				break
+	original.build(surfaces, day, cars)
+	_entry = PackedVector3Array()
+	for point in original.entry:
+		_entry.append(point + original.position + Vector3(0, EYE_M, 0))
+	_place_stand()
+	var kit := MeshTools.new()
+	if original.gallery.is_empty():
+		_mobile_stand(kit)
+	else:
+		_stairs(kit)
+	if original.entry_door:
+		_front_door(kit)
+	_mesh(kit, _painted())
+	_lamps(0.34)
+	air.background_color = original.sky
+	air.ambient_light_energy = original.air_light
+
+
+## Erfundene Halle für Städte ohne Angaben.
+func _invented(surfaces: Surfaces) -> void:
+	_entry = PackedVector3Array([Vector3(ENTRY_X, EYE_M, 0.55 - ROOM_AHEAD_M), Vector3(ENTRY_X + 0.5, EYE_M, 1.7 - ROOM_AHEAD_M)])
+	_place_stand()
 	var front := -ROOM_AHEAD_M
 	var back := _length + ROOM_BEHIND_M
 	var middle := (front + back) / 2.0
@@ -64,19 +152,13 @@ func build(profile: Dictionary, gauge_m: float, surfaces: Surfaces) -> void:
 	_roof(kit, front, back)
 	_tracks(kit, front, back)
 	_furniture(kit, front, back)
+	_front_door(kit)
 	_mesh(kit, _painted())
 	_signs(front)
 	_lights(front, back)
 	surfaces.adopt(self, false)
-	air.background_mode = Environment.BG_COLOR
 	air.background_color = Color(0.05, 0.05, 0.06)
-	air.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	air.ambient_light_color = Color(0.93, 0.95, 1.0)
 	air.ambient_light_energy = 0.42
-	air.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	air.glow_enabled = true
-	air.glow_intensity = 0.35
-	_on_layer(self)
 
 
 ## Sichtebene für alles unter node.
@@ -178,52 +260,102 @@ func _roof(kit: MeshTools, front: float, back: float) -> void:
 			var z := lerpf(front + 0.3, back - 0.3, (i + 0.5) / count)
 			kit.rod(Vector3(x, 5.22, z), Vector3(x, HEIGHT_M - 0.85, z), 0.014, Color(0.2, 0.2, 0.2))
 	# Dacharbeitsstand rechts mit Geländer
-	var from := _deck().x
-	var to := _deck().y
-	var edge: float = _profile.width_m.value / 2.0 + 1.85
-	kit.box(Vector3((edge + RIGHT_M) / 2.0, DECK_M - 0.04, (from + to) / 2.0), Vector3(RIGHT_M - edge, 0.08, to - from), Color(0.45, 0.48, 0.50))
+	var from := _deck_span.x
+	var to := _deck_span.y
+	kit.box(Vector3((_edge + RIGHT_M) / 2.0, DECK_M - 0.04, (from + to) / 2.0), Vector3(RIGHT_M - _edge, 0.08, to - from), Color(0.45, 0.48, 0.50))
 	for y: float in [DECK_M + 0.51, DECK_M + 1.01]:
-		kit.rod(Vector3(edge, y, from), Vector3(edge, y, to), 0.022, YELLOW)
+		kit.rod(Vector3(_edge, y, from), Vector3(_edge, y, to), 0.022, YELLOW)
 	for i in 6:
 		var z := lerpf(from, to, i / 5.0)
-		kit.rod(Vector3(edge, DECK_M - 0.04, z), Vector3(edge, DECK_M + 1.01, z), 0.022, YELLOW)
+		kit.rod(Vector3(_edge, DECK_M - 0.04, z), Vector3(_edge, DECK_M + 1.01, z), 0.022, YELLOW)
 		kit.rod(Vector3(RIGHT_M - 0.5, 0.0, z), Vector3(RIGHT_M - 0.5, DECK_M - 0.04, z), 0.05, STEEL)
-	_stairs(kit, edge)
+	_stairs(kit)
+	# Geländer an beiden Enden des Stands, an der Treppe bleibt es offen
+	for z: float in [from, to]:
+		var until := STAIR_X - STAIR_WIDE_M / 2.0 if z == _steps[1].z else RIGHT_M
+		for y: float in [DECK_M + 0.51, DECK_M + 1.01]:
+			kit.rod(Vector3(_edge, y, z), Vector3(until, y, z), 0.022, YELLOW)
 
 
-## Dacharbeitsstand neben dem Stromabnehmer: Anfang (x) und Ende (y) längs der Halle.
-func _deck() -> Vector2:
-	var from := maxf(_pantograph_m() - 5.0, 2.0 - ROOM_AHEAD_M)
-	return Vector2(from, minf(from + DECK_LONG_M, _length + ROOM_BEHIND_M - 1.0))
-
-
-## Treppe zum Dacharbeitsstand: unterste und oberste Stufe. Sie steht vorn, wenn dort neben Werkbank und Schrank Platz ist, sonst hinten.
-func _stair() -> PackedVector3Array:
-	var deck := _deck()
+## Maße des Dachstands und seiner Treppe.
+func _place_stand() -> void:
+	_edge = _profile.width_m.value / 2.0 + 1.85
 	var run := TREADS * TREAD_RUN_M
-	var ahead := deck.x - run > -1.8
-	return PackedVector3Array([Vector3(STAIR_X, 0.0, deck.x - run if ahead else deck.y + run), Vector3(STAIR_X, DECK_M, deck.x if ahead else deck.y)])
+	var near := _pantograph_m()
+	if original == null:
+		# Die Treppe steht vorn, wenn dort neben Werkbank und Schrank Platz ist, sonst hinten.
+		var from := maxf(near - 5.0, 2.0 - ROOM_AHEAD_M)
+		_deck_span = Vector2(from, minf(from + DECK_LONG_M, _length + ROOM_BEHIND_M - 1.0))
+		var ahead := from - run > -1.4
+		_steps = PackedVector3Array([Vector3(STAIR_X, 0.0, from - run if ahead else _deck_span.y + run), Vector3(STAIR_X, DECK_M, from if ahead else _deck_span.y)])
+	elif original.gallery.is_empty():
+		_edge += 0.3
+		_deck_high = minf(DECK_M, original.clear_m() - 2.2)
+		run = roundi(_deck_high / (DECK_M / TREADS)) * TREAD_RUN_M
+		_far_edge = _edge + 1.5
+		_deck_span = Vector2(near - 6.0, near)
+		_beside = true
+		_steps = PackedVector3Array([Vector3(_far_edge + 0.44, 0.0, _deck_span.x), Vector3(_far_edge + 0.44, _deck_high, _deck_span.x + run)])
+	else:
+		_edge = original.gallery[2] - original.own_x
+		_far_edge = original.gallery[3] - original.own_x
+		_deck_span = Vector2(original.gallery[0], original.gallery[1]) - Vector2.ONE * original.nose_m
+		var middle := (_edge + _far_edge) / 2.0
+		_steps = PackedVector3Array([Vector3(middle, 0.0, _deck_span.x - run), Vector3(middle, _deck_high, _deck_span.x)])
 
 
-func _stairs(kit: MeshTools, edge: float) -> void:
-	var ends := _stair()
-	var way := ends[1] - ends[0]
-	for i in range(1, TREADS):
-		var at := ends[0] + way * (float(i) / TREADS)
+## Fahrbarer Dachstand neben dem Wagen, angenommen: Lauffläche auf vier Stützen mit Rollen, Treppe an der freien Seite.
+func _mobile_stand(kit: MeshTools) -> void:
+	const ZINC := Color(0.56, 0.58, 0.60)
+	var from := _deck_span.x
+	var to := _deck_span.y
+	var middle := Vector3((_edge + _far_edge) / 2.0, _deck_high - 0.03, (from + to) / 2.0)
+	kit.box(middle, Vector3(_far_edge - _edge, 0.05, to - from), ZINC.darkened(0.22))
+	for x: float in [_edge + 0.04, _far_edge - 0.04]:
+		kit.box(Vector3(x, _deck_high - 0.12, middle.z), Vector3(0.07, 0.16, to - from), ZINC)
+		kit.box(Vector3(x, 0.30, middle.z), Vector3(0.06, 0.06, to - from), ZINC)
+		for z: float in [from + 0.08, to - 0.08]:
+			kit.box(Vector3(x, _deck_high / 2.0 + 0.08, z), Vector3(0.07, _deck_high - 0.16, 0.07), ZINC)
+			kit.rod(Vector3(x - 0.03, 0.08, z), Vector3(x + 0.03, 0.08, z), 0.08, Color(0.10, 0.10, 0.11), 10)
+		kit.rod(Vector3(x, 0.32, from + 0.1), Vector3(x, _deck_high - 0.2, middle.z), 0.02, ZINC)
+		kit.rod(Vector3(x, 0.32, to - 0.1), Vector3(x, _deck_high - 0.2, middle.z), 0.02, ZINC)
+	for z: float in [from + 0.08, to - 0.08]:
+		kit.box(Vector3(middle.x, 0.30, z), Vector3(_far_edge - _edge, 0.06, 0.06), ZINC)
+	# Geländer rundum, offen bleibt es nur oben an der Treppe
+	var gate := [_steps[1].z - 0.05, _steps[1].z + 0.85]
+	for y: float in [0.51, 1.01]:
+		kit.rod(Vector3(_edge + 0.04, _deck_high + y, from), Vector3(_edge + 0.04, _deck_high + y, to), 0.02, YELLOW)
+		kit.rod(Vector3(_far_edge - 0.04, _deck_high + y, from), Vector3(_far_edge - 0.04, _deck_high + y, gate[0]), 0.02, YELLOW)
+		kit.rod(Vector3(_far_edge - 0.04, _deck_high + y, gate[1]), Vector3(_far_edge - 0.04, _deck_high + y, to), 0.02, YELLOW)
+		for z: float in [from, to]:
+			kit.rod(Vector3(_edge + 0.04, _deck_high + y, z), Vector3(_far_edge - 0.04, _deck_high + y, z), 0.02, YELLOW)
+	for x: float in [_edge + 0.04, _far_edge - 0.04]:
+		for z: float in [from, gate[0], gate[1], to]:
+			kit.rod(Vector3(x, _deck_high, z), Vector3(x, _deck_high + 1.01, z), 0.02, YELLOW)
+	# Absatz zwischen Treppe und Lauffläche
+	kit.box(Vector3(_far_edge + 0.44, _deck_high - 0.03, _steps[1].z + 0.42), Vector3(0.84, 0.05, 0.86), ZINC.darkened(0.22))
+	for z: float in [_steps[1].z + 0.04, _steps[1].z + 0.82]:
+		kit.box(Vector3(_far_edge + 0.84, _deck_high / 2.0, z), Vector3(0.06, _deck_high, 0.06), ZINC)
+	for y: float in [0.51, 1.01]:
+		kit.rod(Vector3(_far_edge + 0.84, _deck_high + y, _steps[1].z), Vector3(_far_edge + 0.84, _deck_high + y, _steps[1].z + 0.84), 0.02, YELLOW)
+		kit.rod(Vector3(_far_edge, _deck_high + y, _steps[1].z + 0.84), Vector3(_far_edge + 0.84, _deck_high + y, _steps[1].z + 0.84), 0.02, YELLOW)
+	_stairs(kit)
+
+
+func _stairs(kit: MeshTools) -> void:
+	var way := _steps[1] - _steps[0]
+	var treads := roundi(way.y / (DECK_M / TREADS))
+	for i in range(1, treads):
+		var at := _steps[0] + way * (float(i) / treads)
 		kit.box(at - Vector3(0, 0.015, 0), Vector3(STAIR_WIDE_M, 0.03, TREAD_RUN_M + 0.04), Color(0.45, 0.48, 0.50))
 	var slope := Basis(Vector3.RIGHT, atan2(way.y, absf(way.z)) * (-1.0 if way.z > 0.0 else 1.0))
 	for side: float in [-1.0, 1.0]:
 		var aside := Vector3(side * (STAIR_WIDE_M / 2.0 + 0.025), 0, 0)
-		kit.box(ends[0] + way / 2.0 + aside - Vector3(0, 0.06, 0), Vector3(0.05, 0.20, way.length()), STEEL, slope)
+		kit.box(_steps[0] + way / 2.0 + aside - Vector3(0, 0.06, 0), Vector3(0.05, 0.20, way.length()), STEEL, slope)
 		for lift: float in [0.50, 0.95]:
-			kit.rod(ends[0] + aside + Vector3(0, lift, 0), ends[1] + aside + Vector3(0, lift, 0), 0.02, YELLOW)
+			kit.rod(_steps[0] + aside + Vector3(0, lift, 0), _steps[1] + aside + Vector3(0, lift, 0), 0.02, YELLOW)
 		for share: float in [0.04, 0.5, 1.0]:
-			kit.rod(ends[0] + way * share + aside, ends[0] + way * share + aside + Vector3(0, 0.95, 0), 0.02, YELLOW)
-	# Geländer an beiden Enden des Stands, an der Treppe bleibt es offen
-	for z: float in [_deck().x, _deck().y]:
-		var until := STAIR_X - STAIR_WIDE_M / 2.0 if z == ends[1].z else RIGHT_M
-		for y: float in [DECK_M + 0.51, DECK_M + 1.01]:
-			kit.rod(Vector3(edge, y, z), Vector3(until, y, z), 0.022, YELLOW)
+			kit.rod(_steps[0] + way * share + aside, _steps[0] + way * share + aside + Vector3(0, 0.95, 0), 0.02, YELLOW)
 
 
 func _pantograph_m() -> float:
@@ -246,6 +378,9 @@ func _tracks(kit: MeshTools, front: float, back: float) -> void:
 
 func _furniture(kit: MeshTools, front: float, back: float) -> void:
 	var x := RIGHT_M - 0.45
+	_blocks = [Rect2(RIGHT_M - 0.85, front + 1.9, 0.85, 2.6), Rect2(RIGHT_M - 0.75, front + 5.4, 0.75, 1.2), Rect2(LEFT_M + 0.3, front + 2.3, 1.0, 4.4)]
+	for i in 6:          # Stützen des Dachstands
+		_blocks.append(Rect2(RIGHT_M - 0.55, lerpf(_deck_span.x, _deck_span.y, i / 5.0) - 0.05, 0.1, 0.1))
 	# Werkbank, Schrank, Sandkisten, Schlauchtrommel, Feuerlöscher
 	kit.box(Vector3(x, 0.86, front + 3.2), Vector3(0.75, 0.06, 2.4), Color(0.52, 0.38, 0.24))
 	for z: float in [front + 2.1, front + 4.3]:
@@ -302,10 +437,15 @@ func _lights(front: float, back: float) -> void:
 			part.position = Vector3(x, 6.2, z)
 			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(part)
+	_lamps(LIGHT)
+
+
+## Die beiden gerichteten Lichter.
+func _lamps(energy: float) -> void:
 	for side: float in [-1.0, 1.0]:
 		var light := DirectionalLight3D.new()
 		light.basis = Basis.looking_at(Vector3(0.6 * side, -1.0, 0.45 * side))      # eines zum Tor, eines zur Rückwand, je eine Seitenwand
-		light.light_energy = LIGHT
+		light.light_energy = energy
 		light.light_color = Color(1.0, 0.97, 0.90)
 		light.layers = LAYER                    # Kameras draußen sehen es nicht
 		light.light_cull_mask = LAYER
@@ -323,57 +463,150 @@ func bogie_at(i: int) -> Transform3D:
 	return Transform3D(Basis.IDENTITY, Vector3(0, 0, _bogies[i]))
 
 
-## Weg zu Fuß von einer Stelle zur nächsten, Augenhöhe, im Rahmen der Halle. from leer: von der Tür in der Stirnwand. seat und room sind
-## Fahrersitz und Standpunkt im Fahrgastraum. points: der Weg. dark: Zwischen diesen beiden Punkten geht es durch eine Tür, die zu bleibt.
-func way(from: StringName, to: StringName, seat: Vector3, room: Vector3) -> Dictionary:
-	if [from, to] == [&"interior", &"cab"]:
-		# Durch die Tür des Fahrerraums, er beginnt knapp hinter dem Sitz.
-		return {"points": PackedVector3Array([room, Vector3(0.1, 2.0, seat.z + 1.3), Vector3(0.05, 2.0, seat.z + 0.45), seat]), "dark": Vector2i(1, 2)}
-	var there := _leg(from, seat, room)
-	var here := _leg(to, seat, room)
-	there.reverse()
-	var out := {"points": there + here, "dark": Vector2i(-1, -1)}
-	if to in [&"interior", &"cab"]:
-		out.dark = Vector2i(there.size(), there.size() + 1)
-	elif from in [&"interior", &"cab"]:
-		out.dark = Vector2i(there.size() - 2, there.size() - 1)
+## Fußgänger für diese Halle, er steht am Eingang. floors: Bodenhöhen im Gang des Wagens, siehe hall_stroll.gd. stuck: Tür, die klemmt, -1 ohne.
+func stroller(floors: PackedFloat32Array, stuck := -1) -> Stroll:
+	var out := Stroll.new()
+	var unit := _length / float(_profile.get("coupling", {}).get("count", 1))
+	out.car_half_m = _profile.width_m.value / 2.0
+	out.floors = floors
+	out.bogies = _bogies
+	for i: int in _profile.doors.size():
+		var door: Dictionary = _profile.doors[i]
+		out.doors.append({"z": door.offset_m.value, "half": door.width_m.value / 2.0, "side": 1.0 if door.side == "right" else -1.0, "open": 0.0, "wanted": 0.0,
+			"limit": 0.45 if i == stuck else 1.0, "used": false})
+	# Der Gang beginnt hinter dem Fahrerraum und endet vor dem Heck oder dem zweiten Fahrerraum. In einem Zug bleibt es beim vorderen Wagen.
+	# Liegt die erste Tür weit vorn, reicht er bis in ihren Türraum.
+	var start := CAB_BACK_M
+	for door in out.doors:
+		start = minf(start, door.z + door.half - 0.25)
+	out.aisle = Vector2(start, unit - (CAB_BACK_M if _profile.cabs.size() > 1 else 1.5))
+	out.stairs = _steps
+	out.stair_half_m = STAIR_WIDE_M / 2.0
+	out.deck_m = _deck_high
+	var platform := Rect2(_edge, _deck_span.x, _far_edge - _edge, _deck_span.y - _deck_span.x)
+	out.decks.append(platform.grow(-DECK_RIM_M))
+	var stair := Rect2(_steps[0].x - STAIR_WIDE_M / 2.0 - 0.05, minf(_steps[0].z, _steps[1].z), STAIR_WIDE_M + 0.1, absf(_steps[1].z - _steps[0].z))
+	out.blocks.append(stair)
+	if _beside:
+		# Absatz am Ende der Treppe, von dort geht es durch die Lücke im Geländer auf die Lauffläche
+		out.decks.append(Rect2(_far_edge - DECK_RIM_M - 0.05, _steps[1].z, 0.84 + 0.05, 0.62))
+		out.blocks.append_array([platform, Rect2(_far_edge, _steps[1].z, 0.84, 0.86)])
+	out.entry = _entry
+	if original == null:
+		out.span = Vector2(LEFT_M, RIGHT_M)
+		out.front = Vector2(-ROOM_AHEAD_M, 0.0)
+		out.back = Vector2(_length + ROOM_BEHIND_M, 0.0)
+		out.blocks.append(Rect2(-out.car_half_m, 0.0, out.car_half_m * 2.0, _length))
+		out.blocks.append_array(_blocks)
+	else:
+		var open := original.entry_door == false
+		var into := original.position
+		var lean := original.lean()
+		var room := Vector3(3.2, 1.6, 10.0) if open else Vector3.ZERO       # unter dem offenen Dach geht es ein Stück hinaus
+		out.span = Vector2(into.x - room.x, into.x + original.width + room.y)
+		out.front = Vector2(into.z - lean * into.x - room.z, lean)
+		out.back = Vector2(into.z - lean * into.x + original.length + room.y, lean)
+		for solid in original.solids:
+			if solid.position.y < 1.4 and solid.end.y > 0.3:
+				out.blocks.append(Rect2(solid.position.x + into.x, solid.position.z + into.z, solid.size.x, solid.size.z))
+	out.has_gate = _leaf != null
+	out.start()
 	return out
 
 
-## Von der freien Gasse rechts neben dem Wagen bis zur Stelle selbst.
-func _leg(place: StringName, seat: Vector3, room: Vector3) -> PackedVector3Array:
+## Wand mit Tür gleich hinter dem Eingang. Die Wand ist nur von außen zu sehen, drinnen stört sie nicht.
+func _front_door(kit: MeshTools) -> void:
+	var dir := ((_entry[1] - _entry[0]) * Vector3(1, 0, 1)).normalized()
+	var at := (_entry[0] * Vector3(1, 0, 1)) + dir * Stroll.GATE_M
+	var right := dir.cross(Vector3.UP)
+	var half := Stroll.GATE_HALF_M
+	var wall := func(x0: float, x1: float, y0: float, y1: float) -> void:
+		kit.quad(at + right * x0 + Vector3.UP * y0, at + right * x1 + Vector3.UP * y0, at + right * x1 + Vector3.UP * y1, at + right * x0 + Vector3.UP * y1, -dir, DOOR_WALL)
+	wall.call(-9.0, -half, 0.0, 9.0)
+	wall.call(half, 9.0, 0.0, 9.0)
+	wall.call(-half, half, GATE_HIGH_M, 9.0)
+	var turn := Basis(right, Vector3.UP, -dir)
+	for side: float in [-1.0, 1.0]:
+		kit.box(at + right * side * (half + 0.035) + Vector3.UP * (GATE_HIGH_M + 0.07) / 2.0, Vector3(0.07, GATE_HIGH_M + 0.07, 0.10), STEEL, turn)
+	kit.box(at + Vector3.UP * (GATE_HIGH_M + 0.035), Vector3(half * 2.0 + 0.14, 0.07, 0.10), STEEL, turn)
+	_leaf = Node3D.new()
+	_leaf.transform = Transform3D(turn, at - right * half)
+	add_child(_leaf)
+	var door := MeshTools.new()
+	door.box(Vector3(half, GATE_HIGH_M / 2.0, 0.0), Vector3(half * 2.0 - 0.01, GATE_HIGH_M - 0.01, 0.045), DOOR)
+	door.box(Vector3(half, 0.14, 0.026), Vector3(half * 2.0 - 0.10, 0.24, 0.006), Color(0.62, 0.64, 0.66))
+	for face: float in [-1.0, 1.0]:
+		door.rod(Vector3(half * 2.0 - 0.10, 1.05, 0.02 * face), Vector3(half * 2.0 - 0.10, 1.05, 0.075 * face), 0.011, STEEL)
+		door.rod(Vector3(half * 2.0 - 0.10, 1.05, 0.07 * face), Vector3(half * 2.0 - 0.24, 1.05, 0.07 * face), 0.011, STEEL)
+	var made := MeshInstance3D.new()
+	made.mesh = door.build(_painted())
+	made.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_leaf.add_child(made)
+	var sign := Label3D.new()
+	sign.text = "Abstellhalle\nZutritt nur für Personal"
+	sign.font_size = 40
+	sign.pixel_size = 0.0016
+	sign.outline_size = 0
+	sign.modulate = Color(0.12, 0.14, 0.16)
+	sign.double_sided = false
+	sign.transform = Transform3D(turn, at + Vector3.UP * 1.62 - dir * 0.03)
+	_leaf.add_child(sign)
+	sign.transform = _leaf.transform.affine_inverse() * sign.transform
+
+
+## Stellung der Hallentür, 0 zu bis 1 offen. Ist der Fahrer drinnen, verschwindet sie.
+func swing(open: float, passed: bool) -> void:
+	if _leaf:
+		_leaf.visible = not passed
+		(_leaf.get_child(0) as Node3D).rotation.y = deg_to_rad(100.0) * smoothstep(0.0, 1.0, open)
+		(_leaf.get_child(1) as Node3D).visible = open < 0.02
+
+
+## Ring am Boden, wo eine Stelle des Rundgangs zu prüfen ist.
+func mark(place: StringName, shown: bool) -> void:
+	if not _marks.has(place):
+		var kit := MeshTools.new()
+		for i in 28:
+			var a := TAU * i / 28.0
+			var b := TAU * (i + 0.72) / 28.0
+			var point := func(angle: float, far: float) -> Vector3: return Vector3(cos(angle) * far, 0, sin(angle) * far)
+			kit.quad(point.call(a, 0.46), point.call(b, 0.46), point.call(b, 0.56), point.call(a, 0.56), Vector3.UP, Color(1.0, 0.72, 0.16))
+		var ring := MeshInstance3D.new()
+		var glow := StandardMaterial3D.new()
+		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		glow.vertex_color_use_as_albedo = true
+		glow.cull_mode = BaseMaterial3D.CULL_DISABLED
+		ring.mesh = kit.build(glow)
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		ring.position = _mark_at(place) + Vector3(0, 0.03, 0)
+		add_child(ring)
+		_on_layer(ring)
+		_marks[place] = ring
+	(_marks[place] as Node3D).visible = shown
+
+
+func _mark_at(place: StringName) -> Vector3:
 	var side: float = _profile.width_m.value / 2.0
 	match place:
-		&"":
-			return PackedVector3Array([Vector3(ENTRY_X + 0.5, EYE_M, 1.7 - ROOM_AHEAD_M), Vector3(ENTRY_X, EYE_M, 0.55 - ROOM_AHEAD_M)])
-		&"running-gear":      # hinhocken
-			var at := spot(place).origin
-			return PackedVector3Array([Vector3(at.x + 0.15, EYE_M, at.z + 0.7 * signf(spot(&"doors").origin.z - at.z + 0.01)), at])
-		&"roof":
-			var ends := _stair()
-			var along := signf(ends[1].z - ends[0].z)
-			var at := spot(place).origin
-			return PackedVector3Array([ends[0] + Vector3(-0.9, EYE_M, -0.7 * along), ends[0] + Vector3(0, EYE_M, 0), ends[1] + Vector3(0, EYE_M, 0),
-				Vector3(STAIR_X - 0.7, DECK_M + EYE_M, ends[1].z + 0.5 * along), Vector3(side + 2.3, DECK_M + EYE_M, at.z), at])
-		&"interior", &"cab":
-			var door: float = _profile.doors[0].offset_m.value if not _profile.doors.is_empty() else 2.0
-			var out := PackedVector3Array([Vector3(side + 0.8, EYE_M, door), Vector3(side - 0.6, 2.0, door)])
-			if place == &"cab":
-				out.append(seat)
-			else:
-				out.append_array([Vector3(0.0, 2.0, lerpf(door, room.z, 0.35)), room])
-			return out
-	return PackedVector3Array([spot(place).origin])
-
-
-## Wohin der Blick unterwegs schon wandert: Ziel und Anteil.
-func interest(place: StringName) -> Array:
-	match place:
 		&"front":
-			return [Vector3(0, 1.6, 0.4), 0.5]
-		&"doors", &"running-gear":
-			return [spot(place) * Vector3(0, 0, -4.0), 0.3]
-	return [Vector3.ZERO, 0.0]
+			return Vector3(0.0, 0.0, -2.4)
+		&"doors":
+			return Vector3(side + 1.0, 0.0, _door_m(1))
+		&"running-gear":
+			return Vector3(side + 1.0, 0.0, _bogies[0])
+		&"roof":
+			return _steps[0] - Vector3(0, 0, 0.7 * signf(_steps[1].z - _steps[0].z))
+	return Vector3(side + 1.0, 0.0, _door_m(0))
+
+
+## Lage der Tür mit dieser Nummer auf der rechten Seite, sonst der letzten davor.
+func _door_m(number: int) -> float:
+	var at := 2.5
+	for door: Dictionary in _profile.doors:
+		if door.side == "right" and number >= 0:
+			at = door.offset_m.value
+			number -= 1
+	return at
 
 
 ## Standpunkt für eine Stelle des Rundgangs.
@@ -384,12 +617,12 @@ func spot(place: StringName) -> Transform3D:
 	var to := Vector3(-0.1, 1.45, 0.6)
 	match place:
 		&"doors":
-			from = Vector3(side + 2.6, 1.7, door - 3.4)
+			from = Vector3(side + (2.6 if original == null else AISLE_M), 1.7, door - 3.4)
 			to = Vector3(side, 1.35, door + 0.9)
 		&"running-gear":
 			from = Vector3(side + 1.7, 0.5, _bogies[0] - 1.9)
 			to = Vector3(side - 0.5, 0.30, _bogies[0] + 0.2)
 		&"roof":
-			from = Vector3(side + 1.5, 4.95, _pantograph_m() - 4.2)
-			to = Vector3(0.0, 3.9, _pantograph_m() + 0.4)
+			from = Vector3(side + 1.5 if original == null else _edge + 0.15, _deck_high + 1.66, _pantograph_m() - 4.2)
+			to = Vector3(0.0, 3.9 if original == null else 3.7, _pantograph_m() + 0.4)
 	return Transform3D(Basis.IDENTITY, from).looking_at(to, Vector3.UP)

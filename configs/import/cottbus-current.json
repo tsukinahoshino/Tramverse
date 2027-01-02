@@ -2,7 +2,7 @@
   "signal_profile": {"min_green_choices": [4, 8, 15]},
  "package": {
   "title": "Cottbus – Innenstadt",
-  "version": "0.1.7"
+  "version": "0.1.8"
  },
  "city": {
   "slug": "cottbus",
@@ -300,5 +300,65 @@
  },
  "corridor_m": 100,
  "crossings_from_roads": true,
- "bridges_from_osm": true
+ "bridges_from_osm": true,
+ "depot": {
+  "name": "Betriebshof Schmellwitz, Werkstatt",
+  "use": "workshop",
+  "style": "workshop_truss",
+  "exit_azimuth_deg": 257.7,
+  "objects": ["GUID_1476444944285_10727145", "GUID_1476444944285_10727146"],
+  "buildings": {"files": ["betriebshof/lod2_453-5737-werkstatt.zip"], "preset": "lgb-lod2", "retrieved_on": "2027-01-02"},
+  "osm": {"files": ["betriebshof/gleise.osm"], "preset": "osm", "retrieved_on": "2027-01-02"},
+  "size_note": " Gezeigt wird das Mittelschiff der Werkstatt. Seitlich steigt das Dach nach außen auf 10 m an, dort stehen Glasbänder über den Wänden.",
+  "frames": [3.7, 6.0, 15],
+  "clear_m": 5.9,
+  "wire_m": 5.5,
+  "frame_note": "Abstand nach den quer liegenden Oberlichtern im Luftbild (6,0 m), die Binder liegen darunter. Unterkante aus der Dachhöhe und Fotos geschätzt, der Draht ist angenommen.",
+  "track_note": " OSM nennt keine Gleisnummern.",
+  "stand": {"track": 1, "nose_m": 8.0},
+  "stand_note": " In Cottbus stehen die Bahnen im Freien. Auf den Fotos fahren sie vorwärts in die Werkstatt, hier steht der Wagen zur Ausfahrt gedreht.",
+  "skylights": [
+   {"kind": "cross_ridge", "x_m": 13.0, "z_m": [6.7, 12.7, 18.7, 24.7, 30.7, 36.7, 42.7, 48.7, 54.7, 60.7, 66.7, 72.7, 78.7, 84.7, 90.7], "width_m": 20.5, "length_m": 2.0}
+  ],
+  "ortho": {"preset": "lgb-dop", "retrieved_on": "2027-01-02"},
+  "look_note": "Nach Fotos: Trapezblech, weiße Rohrfachwerke unter den Oberlichtern, hohe Glasbänder über beiden Längswänden, rote Bodenfliesen, verzinkte Dacharbeitsbühnen, graue Wand mit Pfeilern links, weiße Ziegelwand rechts, hohe verglaste Tore. Ausstattung und Abstände sind geschätzt.",
+  "photos": [
+   {
+    "id": "src-halle-transphoto-artikel-7184",
+    "kind": "photo",
+    "title": "Cottbus, Tag der offenen Tür 2019, Werkstatt Schmellwitz",
+    "publisher": "transphoto.org",
+    "reference": "https://transphoto.org/article/7184/",
+    "source_date": "2019-05-18",
+    "retrieved_on": "2027-01-02"
+   },
+   {
+    "id": "src-halle-transphoto-1217751",
+    "kind": "photo",
+    "title": "Cottbus, Werkstatt mit Dacharbeitsbühne",
+    "publisher": "transphoto.org",
+    "reference": "https://transphoto.org/photo/1217751/",
+    "source_date": "2019-05-18",
+    "retrieved_on": "2027-01-02"
+   },
+   {
+    "id": "src-halle-transphoto-1347435",
+    "kind": "photo",
+    "title": "Cottbus, Wagen 109 in der Werkstatt",
+    "publisher": "transphoto.org",
+    "reference": "https://transphoto.org/photo/1347435/",
+    "source_date": null,
+    "retrieved_on": "2027-01-02"
+   },
+   {
+    "id": "src-halle-transphoto-1336424",
+    "kind": "photo",
+    "title": "Cottbus, Wagen 92 in der Werkstatt",
+    "publisher": "transphoto.org",
+    "reference": "https://transphoto.org/photo/1336424/",
+    "source_date": "2019-05-18",
+    "retrieved_on": "2027-01-02"
+   }
+  ]
+ }
 }

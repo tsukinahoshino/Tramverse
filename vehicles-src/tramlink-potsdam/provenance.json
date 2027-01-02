@@ -68,6 +68,17 @@
    "source_date": "2026-12-27",
    "retrieved_on": "2026-12-27",
    "crs": null
+  },
+  {
+   "id": "src-nummer-441",
+   "kind": "web",
+   "title": "Potsdam, Wagen 441",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/2223941/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
   }
  ],
  "metas": [
@@ -171,6 +182,19 @@
    "quality": 4,
    "workflow": "raw",
    "note": "Türleuchte an einer einzelnen Tür: durchgehende Leiste an einem Rand, gelber Taster mit grüner Mitte am anderen, Rot bleibt nach dem Schließen an. An Doppeltüren übertragen, dort nicht gesehen."
+  },
+  {
+   "id": "mt-tlp-nummernlage",
+   "source_ids": [
+    "src-nummer-441"
+   ],
+   "evidence": "derived",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Platz, Farbe und Größe der Wagennummer nach Fotos geschätzt, auf die übrigen Wagen der Bauart übertragen. Schriftart angenähert."
   }
  ]
 }

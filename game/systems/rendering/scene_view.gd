@@ -10,6 +10,7 @@ const Vegetation := preload("res://systems/rendering/vegetation.gd")
 const Traffic := preload("res://systems/rendering/traffic_view.gd")
 const Signals := preload("res://systems/rendering/signal_view.gd")
 const LineSigns := preload("res://systems/rendering/line_signs.gd")
+const CarNumbers := preload("res://systems/rendering/car_numbers.gd")
 const Windshield := preload("res://systems/rendering/windshield.gd")
 const Work := preload("res://systems/rendering/work_view.gd")
 const Hall := preload("res://systems/rendering/depot_hall.gd")
@@ -28,6 +29,8 @@ const DOOR_COLORS := {TvVehicleState.DOOR_FREE: Color(0.0, 0.72, 0.27), TvVehicl
 ## Drehpunkt der Wippe über der Schiene bei angelegtem Bügel: Die Schleifleisten liegen 10 cm höher und berühren so
 ## den Fahrdraht (Mitte 5,50 m, gezeichnet 2,4 cm dick) von unten, statt hindurchzuragen.
 const WIPER_M := 5.388
+## So hoch liegt der Draht über dem Drehpunkt der Wippe.
+const HEAD_M := 0.112
 
 
 class Tram:
@@ -50,17 +53,22 @@ class Tram:
 	## Leuchtfelder für Linie und Ziel und was gerade darauf steht.
 	var signs: Array = []
 	var sign_text := ["", ""]
+	## Wagennummern von vorn nach hinten, leer bis zur Zuteilung.
+	var numbers := PackedInt32Array()
 	## Leuchten je Tür in der Reihenfolge des Profils.
 	var lamps: Array[Array] = []
 	## Separate rote Schließwarnleuchten auf den Türblättern der Potsdamer Combinos.
 	var closing_lamps: Array[Array] = []
 	var frames := PackedFloat64Array()
 	var sway := PackedFloat64Array()
+	## Höhe des Fahrdrahts, bis zu der der Bügel steigt.
+	var wire_m := WIPER_M + HEAD_M
 
 
 const WALK_SIDE_M := 1.95
 const EYE_M := 1.70
 var _walk: Walk
+var _stroll: Hall.Stroll
 var _coupler := TvCouplerSettings.load_or_default()
 var _city: TvCityPackage
 var _track: TvTrackApi
@@ -76,6 +84,9 @@ var _vegetation := Vegetation.new()
 var _traffic := Traffic.new()
 var _signals := Signals.new()
 var _line_signs := LineSigns.new()
+var _car_numbers := CarNumbers.new()
+## Gewünschte Nummer des eigenen Wagens, 0 ohne.
+var _own_number := 0
 var _windshield := Windshield.new()
 var _work := Work.new()
 ## Paketkoordinaten des Weltursprungs, negativ.
@@ -89,6 +100,8 @@ var _closing_lens_dark := _plain(Color("721c15"))
 var _closing_lens_lit := _plain(Color("ed2919"), 1.5)
 var _closing_housing := _plain(Color("e6bd16"))
 var _hall: Hall
+## Halle des Betriebshofs aus dem Stadtpaket, leer ohne.
+var _depot := {}
 var _hall_place := &""
 ## Stelle, an der die Kamera schon steht, und der Wagen in der Halle.
 var _hall_shown := &""
@@ -115,6 +128,9 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D)
 	for row in city.rows("SELECT value FROM package WHERE key = 'spatial'"):
 		var spatial: Dictionary = JSON.parse_string(row.value).origin
 		origin = Vector2(spatial.easting_m, spatial.northing_m)
+	for row in city.rows("SELECT value FROM package WHERE key = 'depot'"):
+		var read: Variant = JSON.parse_string(row.value)
+		_depot = read if read is Dictionary else {}
 	_atmosphere.setup(world, origin.x, origin.y)
 	_cameras = Cameras.new()
 	world.add_child(_cameras)
@@ -146,6 +162,7 @@ func setup(city: TvCityPackage, track: TvTrackApi, map: TvMapApi, world: Node3D)
 	_zero = Vector2(zero.x, -zero.z)
 	_signals.setup(city, track, map, world, _surfaces)
 	_line_signs.setup(city)
+	_car_numbers.setup(city)
 	map.chunk_ready.connect(_on_chunk)
 	set_quality(_quality)
 	return OK
@@ -264,15 +281,21 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 		tram.scene.visible = now.tier == 0 or i == current.player
 		if not tram.scene.visible:
 			continue
+		_number(tram, String(now.course_id), _own_number if i == current.player else 0)
 		var before := now
 		if i < previous.vehicles.size() and previous.vehicles[i].course_id == now.course_id and previous.vehicles[i].frames.size() == now.frames.size() \
 				and previous.vehicles[i].tier == now.tier:
 			before = previous.vehicles[i]
 		_pose(tram, before, now, alpha)
 		var told := [current.guidance.line, current.guidance.destination] if i == current.player and current.guidance else _line_signs.of_course(now.course_id, current.service_second)
+		if now.battery_v <= 0.0:          # ohne Batterie bleiben die Anzeigen dunkel
+			told = ["", "aus"]
 		if told != tram.sign_text:
 			tram.sign_text = told
-			_line_signs.show(tram.signs, told[0], told[1])
+			if told[1] == "aus":
+				_line_signs.dark(tram.signs)
+			else:
+				_line_signs.show(tram.signs, told[0], told[1])
 	for course: StringName in _trams.keys():
 		if not seen.has(course):
 			_trams[course].scene.queue_free()
@@ -363,12 +386,12 @@ func _lights(player: TvVehicleState) -> void:
 		_cab_lamp.light_energy = 0.04 * _atmosphere.night
 
 
-func _tram(vehicle_id: StringName) -> Tram:
+func _tram(vehicle_id: StringName, home: Node3D = null) -> Tram:
 	var tram := Tram.new()
 	tram.profile = _city.vehicle(vehicle_id)
 	var visual: Dictionary = tram.profile.visual
 	tram.scene = (load(_city.asset_root + visual.scene) as PackedScene).instantiate()
-	_world.add_child(tram.scene)
+	(home if home else _world).add_child(tram.scene)
 	_surfaces.adopt(tram.scene, false)
 	tram.signs = _line_signs.fields(tram.scene)
 	for body: Dictionary in tram.profile.bodies:
@@ -511,8 +534,7 @@ func _pose(tram: Tram, before: TvVehicleState, now: TvVehicleState, alpha: float
 	for leaf in tram.leaves:
 		var door: int = leaf[5]
 		var opening := smoothstep(0.0, 1.0, lerpf(before.doors[door], now.doors[door], alpha)) if door < now.doors.size() and door < before.doors.size() else 0.0
-		var out: float = minf(opening * 4.0, 1.0) * 0.075
-		leaf[0].position = leaf[1] + Vector3(leaf[4] * out, 0, leaf[2] * leaf[3] * maxf(0.0, (opening - 0.12) / 0.88))
+		_slide(leaf, opening)
 	_raise(tram, lerpf(before.pantograph_lift, now.pantograph_lift, alpha))
 	var flash := fmod(Time.get_ticks_msec() / 1000.0, FLASH_S) < FLASH_ON_S
 	for i in mini(tram.lamps.size(), now.door_lights.size()):
@@ -566,23 +588,106 @@ func start_walk(from_course: StringName, to_course: StringName) -> PackedFloat64
 	return PackedFloat64Array([_walk.length(), _walk.length(1), _walk.length(there.size() - 2)])
 
 
-func walk_hall(from: StringName, to: StringName) -> PackedFloat64Array:
+func start_stroll(stuck: int) -> bool:
 	if _hall == null or _hall_tram == null:
-		return PackedFloat64Array()
-	var way: Dictionary = _hall.way(from, to, _stand(&"cab").origin, _stand(&"interior").origin)
-	var turn := _hall.global_basis
-	_walk = Walk.new(_hall.global_transform * (way.points as PackedVector3Array), turn * _stand(from).basis if from != &"" else null, turn * _stand(to).basis)
-	var watched: Array = _hall.interest(to)
-	_walk.watch(_hall.global_transform * (watched[0] as Vector3), watched[1])
-	var dark: Vector2i = way.dark
-	# Zuerst wird es hell, wenn der Fahrer durch die Tür in die Halle tritt.
-	return PackedFloat64Array([_walk.length(), (_walk.length(dark.x) + _walk.length(dark.y)) / 2.0 if dark.x >= 0 else 0.0 if from == &"" else -10.0])
+		return false
+	_stroll = _hall.stroller(_floors(_hall_tram), stuck)
+	_strolled()
+	return true
+
+
+func stroll(move: Vector2, turn: Vector2, run: bool, delta: float) -> TvStroll:
+	var out := TvStroll.new()
+	if _stroll == null or _hall == null:
+		return out
+	_stroll.step(move, turn, run, delta)
+	_strolled()
+	out.place = _stroll.place()
+	var next := _stroll.action()
+	if not next.is_empty():
+		out.action = next[0]
+		out.door = next[1]
+	out.crouched = _stroll.crouched
+	out.steps = _stroll.steps()
+	return out
+
+
+func stroll_act(action: StringName, door: int) -> void:
+	if _stroll == null:
+		return
+	match action:
+		&"gate":
+			_stroll.use_gate()
+		&"open", &"close":
+			if door >= 0 and door < _stroll.doors.size():
+				_stroll.use_door(door)
+		&"crouch":
+			_stroll.crouched = not _stroll.crouched and _stroll.area == &"ground"
+		&"sit":
+			_stroll = null
+			_cameras.fixed = null
+			_hall_shown = &""
+
+
+func mark_place(place: StringName, shown: bool) -> void:
+	if _hall:
+		_hall.mark(place, shown)
+
+
+## Kamera, Hallentür und Wagentüren nach dem Schritt des Spielers.
+func _strolled() -> void:
+	_cameras.carry(_hall.global_transform * _stroll.eyes())
+	_cameras.view = &"passenger" if _stroll.area == &"car" else &"chase"
+	_hall.swing(_stroll.gate_open, not _stroll.has_gate)
+
+
+func _stroll_doors() -> void:
+	for leaf in _hall_tram.leaves:
+		_slide(leaf, smoothstep(0.0, 1.0, float(_stroll.doors[leaf[5]].open)))
+
+
+## Türblatt: erst ein Stück nach außen, dann zur Seite.
+static func _slide(leaf: Array, opening: float) -> void:
+	var out: float = minf(opening * 4.0, 1.0) * 0.075
+	leaf[0].position = leaf[1] + Vector3(leaf[4] * out, 0, leaf[2] * leaf[3] * maxf(0.0, (opening - 0.12) / 0.88))
+
+
+## Bodenhöhen im Gang. Sie stehen am Knoten „Fahrgastblick“, ohne ihn gilt überall die gemessene Höhe der Türräume.
+func _floors(tram: Tram) -> PackedFloat32Array:
+	var place := tram.bodies[0].get_node_or_null(^"Fahrgastblick")
+	if place and place.has_meta(&"boden"):
+		return place.get_meta(&"boden")
+	return PackedFloat32Array([_floor_m(tram)])
+
+
+## Boden des Fahrgastraums über Schienenoberkante, am Modell in der Mitte der vorderen Türräume gemessen. Dort steht kein Sitz, und wo doch
+## etwas liegt, zählt die tiefste Stelle.
+func _floor_m(tram: Tram) -> float:
+	var spots := {}
+	var down := tram.bodies[0].global_transform
+	for door: Dictionary in tram.profile.doors:
+		if door.offset_m.value < tram.profile.bodies[0].length_m.value - 0.5:
+			for aside: float in [-0.12, 0.0, 0.12]:
+				spots[Vector2(aside, door.offset_m.value)] = 0.0
+	for part: MeshInstance3D in tram.bodies[0].find_children("*", "MeshInstance3D", true, false):
+		if part.mesh == null or not part.visible:
+			continue
+		var into := part.global_transform.affine_inverse() * down
+		var shape := part.mesh.generate_triangle_mesh()
+		if shape == null:
+			continue
+		for spot: Vector2 in spots:
+			var hit := shape.intersect_ray(into * Vector3(spot.x, 1.25, spot.y), into.basis * Vector3.DOWN)
+			if not hit.is_empty():
+				spots[spot] = maxf(spots[spot], (into.affine_inverse() * (hit.position as Vector3)).y)
+	var found := spots.values().filter(func(high: float) -> bool: return high > 0.2)
+	return found.min() if not found.is_empty() else 0.36
 
 
 ## Standpunkt an einer Stelle der Halle, auch im Wagen, im Rahmen der Halle.
 func _stand(place: StringName) -> Transform3D:
 	if place == &"cab" or place == &"interior":
-		return _cameras.inside(&"cab" if place == &"cab" else &"passenger", _hall_tram.profile.bodies[0].length_m.value)
+		return _cameras.inside(&"cab" if place == &"cab" else &"passenger", _hall_tram.bodies[0], _hall_tram.profile.bodies[0].length_m.value)
 	return _hall.spot(place)
 
 
@@ -739,18 +844,24 @@ func _in_hall(player: TvVehicleState) -> void:
 			_hall = null
 			_hall_tram = null
 			_hall_shown = &""
+			_stroll = null
 			_cameras.fixed = null
 			_cameras.camera.cull_mask = 0xFFFFF
 			_cameras.camera.environment = null
 			if tram:
 				Hall.dress(tram.scene, false)
+				_reach(tram, WIPER_M + HEAD_M)
 		return
 	if _hall == null:
 		_hall = Hall.new()
 		_world.add_child(_hall)
-		_hall.build(tram.profile, _gauge_m(), _surfaces)
+		_hall.build(tram.profile, _gauge_m(), _surfaces, _depot, 1.0 - clampf(_night, 0.0, 1.0), _hall_mates(tram.profile) if _depot else [] as Array[Dictionary])
 		_hall.global_transform = tram.bodies[0].global_transform
 		_hall.global_basis = Basis(Vector3.UP, tram.bodies[0].global_rotation.y)
+		var taken := Array(tram.numbers)
+		for entry in _hall.neighbours:
+			_park(entry, taken)
+		_reach(tram, _hall.wire_m)
 		_cameras.camera.cull_mask = Hall.LAYER
 		_cameras.camera.environment = _hall.air
 	Hall.dress(tram.scene, true)
@@ -761,7 +872,8 @@ func _in_hall(player: TvVehicleState) -> void:
 	for i in tram.bogies.size():
 		tram.bogies[i].global_transform = _hall.global_transform * _hall.bogie_at(i)
 	_hall_tram = tram
-	if _walk:             # unterwegs trägt der Gang die Kamera
+	if _stroll:           # zu Fuß lenkt der Spieler den Blick
+		_stroll_doors()
 		return
 	if _hall_place in [&"cab", &"interior"]:
 		_cameras.fixed = null
@@ -769,6 +881,90 @@ func _in_hall(player: TvVehicleState) -> void:
 	elif _hall_shown != _hall_place:
 		_cameras.fixed = _hall.global_transform * _hall.spot(_hall_place)
 	_hall_shown = _hall_place
+
+
+## Teilt der Bahn eine Wagennummer zu, sobald sie zu sehen ist. Die gewünschte des eigenen Wagens geht vor: Wer sie trägt, bekommt eine andere.
+func _number(tram: Tram, key: String, wish: int) -> void:
+	if not tram.numbers.is_empty() and (wish == 0 or tram.numbers[0] == wish or not _car_numbers.of_type(tram.profile).has(wish)):
+		return
+	var taken := []
+	for other: Tram in _trams.values():
+		if other == tram:
+			continue
+		if wish > 0 and other.numbers.has(wish) and _car_numbers.of_type(other.profile) == _car_numbers.of_type(tram.profile):
+			other.numbers = PackedInt32Array()
+			continue
+		taken.append_array(other.numbers)
+	tram.numbers = _car_numbers.choose(tram.profile, key, wish, taken)
+	_car_numbers.dress(tram.scene, tram.profile, tram.numbers)
+
+
+func set_fleet_number(number: int) -> void:
+	_own_number = number
+
+
+func fleet_number(course_id: StringName) -> int:
+	var tram: Tram = _trams.get(course_id)
+	return tram.numbers[0] if tram and not tram.numbers.is_empty() else 0
+
+
+## Bauarten, die in der Halle daneben stehen: was ohnehin geladen ist und der eigene Wagen. Reicht das nicht für zwei, kommen weitere der
+## Stadt dazu. Einzelstücke stehen nie doppelt da.
+func _hall_mates(own: Dictionary) -> Array[Dictionary]:
+	var common := func(profile: Dictionary) -> bool: return not profile.has("work") and profile.get("operation", {}).get("assignment", "") != "special"
+	var found: Dictionary[String, Dictionary] = {}
+	for tram: Tram in _trams.values():
+		if tram.profile.id != own.id and common.call(tram.profile):
+			found[tram.profile.id] = tram.profile
+	for id in _city.vehicle_ids():
+		if found.size() >= (1 if common.call(own) else 2):
+			break
+		var profile := _city.vehicle(id)
+		if profile.id != own.id and common.call(profile):
+			found[profile.id] = profile
+	var out: Array[Dictionary] = []
+	out.assign(found.values())
+	if common.call(own):
+		out.append(own)
+	return out
+
+
+## Abgestellter Wagen in der Halle: Türen zu, Bügel unten, Licht aus. Er verschwindet mit ihr.
+func _park(entry: Dictionary, taken: Array) -> void:
+	var tram := _tram(StringName(entry.profile.id), _hall)
+	# In der Halle zählen nur die Bahnen, die dort stehen. Die draußen sieht niemand.
+	tram.numbers = _car_numbers.choose(tram.profile, str(entry.at), 0, taken)
+	_car_numbers.dress(tram.scene, tram.profile, tram.numbers)
+	taken.append_array(tram.numbers)
+	var at: Vector3 = entry.at
+	for i in tram.bodies.size():
+		tram.bodies[i].global_transform = _hall.global_transform * Transform3D(Basis.IDENTITY, at)
+		at.z += entry.profile.bodies[i].length_m.value
+	for i in tram.bogies.size():
+		tram.bogies[i].global_transform = _hall.global_transform * Transform3D(Basis.IDENTITY, entry.at + Vector3(0, 0, entry.profile.bogies[i].offset_m.value))
+	for pair: Array in tram.couplers:
+		_swing_coupler(pair[0], pair[1])
+	for end in tram.ends:
+		(end[1] as Node3D).visible = false
+	_raise(tram, 0.0)
+	_line_signs.dark(tram.signs)
+	for name: String in tram.parts:
+		for node: Node3D in tram.parts[name]:
+			node.visible = name == "pantograph_lowered"
+	for lamps in tram.lamps:
+		for lamp: Node3D in lamps:
+			lamp.visible = false
+	Hall.dress(tram.scene, true)
+
+
+## Fahrdraht, an den der Bügel sich legt: in der Halle hängt er tiefer als draußen.
+static func _reach(tram: Tram, wire_m: float) -> void:
+	if tram.wire_m == wire_m:
+		return
+	tram.wire_m = wire_m
+	tram.lift = -1.0
+	for arm in tram.arms:
+		arm[7] = Vector3(arm[7].x, wire_m - HEAD_M, arm[7].z)
 
 
 func _gauge_m() -> float:

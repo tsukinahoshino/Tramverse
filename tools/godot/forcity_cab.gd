@@ -15,8 +15,15 @@ const KEYS := {"doors-release": Color("35a35a"), "doors-close": Color("e0a72e"),
 	"indicator-right": Color("35a35a"), "headlight": Color("3a6fc4"), "pantograph": Color("3a6fc4"), "interior-light": Color("d9c23a"), "door-front": Color("35a35a"),
 	"switch-left": Color("d9dade"), "switch-straight": Color("d9dade"), "switch-right": Color("d9dade"), "wiper": Color("3a6fc4")}
 const LEFT := ["reverser", "cab-key", "battery", "parking-brake"]
+## Bild des Bordrechners, dieselbe Größe wie DEVICE_M in game/systems/vehicles/cab_view.gd.
+const TERMINAL_M := Vector2(0.30, 0.169)
+## Breite der Leiste mit den Drehschaltern.
+const SILL_M := 0.20
 const TEXTS := {"speed": Vector2(-0.205, 0.100), "line-voltage": Vector2(-0.205, 0.066), "traction-current": Vector2(-0.205, 0.032),
 	"brake-effort": Vector2(0.098, 0.100), "battery": Vector2(0.098, 0.066)}
+
+## So weit ist das rechte Pult zur Mitte gerückt.
+var _inset := 0.0
 
 
 func build(cab: Dictionary, material: Callable, attach: Callable, walls := PackedVector2Array()) -> Node3D:
@@ -33,6 +40,12 @@ func build(cab: Dictionary, material: Callable, attach: Callable, walls := Packe
 	var along := Vector3(0.52, 0, 0.855).normalized()
 	var turned := Basis(along, Vector3.UP, along.cross(Vector3.UP))
 	var right := Transform3D(turned * Basis(Vector3.RIGHT, deg_to_rad(20)), Vector3(0.68, top + 0.015, 0.87))
+	# Der Kopf läuft nach vorn schmal zu: Das Tastenpult rückt so weit zur Mitte, dass keine Ecke durch die Wand steht.
+	_inset = 0.0
+	for along_m: float in [-0.45, -0.3, -0.15, 0.0, 0.15, 0.3, 0.45]:
+		var edge := right * Vector3(along_m, 0.0, -0.16)
+		_inset = maxf(_inset, edge.x + 0.01 - _half(edge.z))
+	right.origin.x -= _inset
 	var kit := MeshKit.new()
 	_shell(kit, top)
 	_partition(kit, eye[2])
@@ -43,9 +56,14 @@ func build(cab: Dictionary, material: Callable, attach: Callable, walls := Packe
 	_screen(kit, second, Vector2(0.29, 0.18))
 	var rest := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(5)), Vector3(-0.37, top + 0.02, seat_z - 0.10))
 	_armrest(kit, rest)
-	var sill := Transform3D(Basis(Vector3.BACK, deg_to_rad(-14)), Vector3(-0.80, top + 0.01, 0.92))
-	kit.box("farbe", sill * Vector3(0, -0.05, 0), Vector3(0.24, 0.10, 0.78), SHELL, sill.basis)
-	kit.box("farbe", sill * Vector3(0, 0.002, 0), Vector3(0.20, 0.006, 0.72), SOFT, sill.basis)
+	# Leiste mit den Drehschaltern, liegt an der linken Wand an
+	var ahead := Vector3(SILL_M / 2.0 + 0.02 - _half(0.62), top + 0.01, 0.62)
+	var behind := Vector3(SILL_M / 2.0 + 0.02 - _half(1.30), top + 0.01, 1.30)
+	var beside := (behind - ahead).normalized()
+	var sill := Transform3D(Basis(Vector3.UP.cross(beside), Vector3.UP, beside) * Basis(Vector3.BACK, deg_to_rad(-14)), (ahead + behind) / 2.0)
+	kit.box("farbe", sill * Vector3(0, -0.05, 0), Vector3(SILL_M, 0.10, 0.74), SHELL, sill.basis)
+	kit.box("farbe", sill * Vector3(0, 0.002, 0), Vector3(SILL_M - 0.04, 0.006, 0.70), SOFT, sill.basis)
+	_terminal(kit, root, Vector3(eye[1], eye[2], eye[0]))
 	var part := MeshInstance3D.new()
 	part.mesh = kit.build(material)
 	_attach.call(root, "Pultkoerper", part)
@@ -65,7 +83,7 @@ func build(cab: Dictionary, material: Callable, attach: Callable, walls := Packe
 				at.origin = Vector3(-0.14, FLOOR_Y + 0.04, 0.90)
 			_:
 				if control.function in LEFT:
-					at = sill * Transform3D(Basis.IDENTITY, Vector3(0.0, 0.005, -0.27 + 0.105 * knobs))
+					at = sill * Transform3D(Basis.IDENTITY, Vector3(0.0, 0.005, -0.13 + 0.105 * knobs))
 					knobs += 1
 				else:
 					@warning_ignore("integer_division")
@@ -76,12 +94,37 @@ func build(cab: Dictionary, material: Callable, attach: Callable, walls := Packe
 	return root
 
 
+## Gehäuse des Bordrechners links neben der Anzeige, Lage nach einem Foto aus dem 48T, Maße angenommen. Das Bild setzt die App an den Knoten
+## Pult/ibis. Er rückt auf der Blicklinie so weit zum Fahrer, dass keine Ecke durch die geneigte Scheibe steht.
+func _terminal(kit: MeshKit, root: Node3D, head: Vector3) -> void:
+	var look := Basis(Vector3(0.9063, 0.0, -0.4226), Vector3(-0.1786, 0.9063, -0.3830), Vector3(0.3830, 0.4226, 0.8214)).orthonormalized()
+	var size := Vector2(TERMINAL_M.x + 0.07, TERMINAL_M.y + 0.07)
+	var at := Transform3D.IDENTITY
+	for step in 20:
+		at = Transform3D(look, head.lerp(Vector3(-0.66, 1.80, 0.55), 1.0 - 0.025 * step))
+		var fits := true
+		for back: float in [0.0, -0.112]:
+			for high: float in [-size.y / 2.0, size.y / 2.0]:
+				var corner := at * Vector3(-size.x / 2.0, high, back)
+				fits = fits and -corner.x < _half(corner.z - 0.22) - 0.02      # oben liegt die Wand weiter hinten als auf Pulthöhe
+		if fits:
+			break
+	kit.box("farbe", at * Vector3(0, 0, -0.057), Vector3(size.x, size.y, 0.11), Color("17181b"), at.basis)
+	kit.box("farbe", at * Vector3(0, -size.y / 2.0 - 0.17, -0.062), Vector3(0.16, 0.34, 0.07), Color("17181b"), at.basis)
+	for side: float in [-1.0, 1.0]:
+		kit.box("farbe", at * Vector3(side * (size.x - 0.028) / 2.0, 0, 0.004), Vector3(0.028, size.y, 0.016), Color("2c2e33"), at.basis)
+		kit.box("farbe", at * Vector3(0, side * (size.y - 0.028) / 2.0, 0.004), Vector3(size.x - 0.056, 0.028, 0.016), Color("2c2e33"), at.basis)
+	var spot := Node3D.new()
+	spot.transform = at
+	_attach.call(root, "Pult/ibis", spot)
+
+
 ## Ablage unter der Scheibe, Träger des Bildschirms, Beinraum und Rollo an der Seitenscheibe.
 func _shell(kit: MeshKit, top: float) -> void:
 	_close(kit, top, SHELL, SHELL)
-	_side_console(kit, -1.0, top - 0.06, 1.34, func(_z: float) -> float: return 0.70, SHELL)
+	_side_console(kit, -1.0, top - 0.06, 1.34, func(z: float) -> float: return minf(0.70, _half(z) - SILL_M), SHELL)
 	# rechts läuft der Unterbau schräg hinter dem Tastenpult entlang bis an die Wand
-	_side_console(kit, 1.0, top - 0.06, 1.30, func(z: float) -> float: return minf(0.446 + maxf(z - 0.485, 0.0) * 0.608, _half(z)), SHELL)
+	_side_console(kit, 1.0, top - 0.06, 1.30, func(z: float) -> float: return minf(0.446 - _inset + maxf(z - 0.485, 0.0) * 0.608, _half(z)), SHELL)
 	var wide := _half(WALL_Z)
 	kit.rod("farbe", Vector3(-wide, top + 0.012, WALL_Z + 0.01), Vector3(wide, top + 0.012, WALL_Z + 0.01), 0.028, SHELL, 12)
 	for i in 24:
@@ -105,7 +148,7 @@ func _right_desk(kit: MeshKit, right: Transform3D, turned: Basis, top: float) ->
 	kit.box("farbe", right * Vector3(-0.155, 0.001, 0.0), Vector3(0.52, 0.006, 0.27), GREY, right.basis)
 	kit.rod("farbe", right * Vector3(-0.45, -0.025, 0.165), right * Vector3(0.45, -0.025, 0.165), 0.022, SOFT, 12)
 	# heller Schrank darunter mit zwei Türen
-	var middle := Vector3(0.71, (FLOOR_Y + top - 0.09) / 2.0, 0.88)
+	var middle := Vector3(0.71 - _inset, (FLOOR_Y + top - 0.09) / 2.0, 0.88)
 	kit.box("farbe", middle, Vector3(0.86, top - 0.09 - FLOOR_Y, 0.24), LOCKER, turned)
 	for x: float in [-0.21, 0.21]:
 		kit.box("farbe", middle + turned * Vector3(x, 0, 0.121), Vector3(0.40, top - 0.15 - FLOOR_Y, 0.006), TRIM, turned)

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tramverse:contracts:1:depot",
+  "title": "Tramverse – Halle des Betriebshofs",
+  "description": "Optional ab Vertrag 1.16.0. Die Halle, in der der Schichtdienst beginnt: gemessene Lage und Größe, Gleise, Tragwerk und Oberlichter. Farben und Bauteile zeichnet die App je Bauart. Ohne diese Datei steht der Wagen in einer erfundenen Halle, die App sagt das. Maße in Metern im Rahmen der Halle: x nach rechts mit Blick zur Ausfahrt, z von der Ausfahrt nach hinten, Null an der linken Ecke der Ausfahrt. Lieferant: Agent G.",
+  "type": "object",
+  "required": [ "format", "format_version", "package_id", "name", "use", "style", "exit_azimuth_deg", "length_m", "width_m", "skew_m", "roof", "frames", "clear_m", "wire_m", "tracks", "stand", "skylights", "meta", "look_meta" ],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "tramverse.depot" },
+    "format_version": { "$ref": "urn:tramverse:contracts:1:common#/$defs/formatVersion" },
+    "package_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" },
+    "name": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text", "description": "Betriebshof und Halle, wie die App sie nennt." },
+    "use": { "enum": [ "stabling", "workshop" ], "description": "stabling: Abstellhalle. workshop: Werkstatt, wenn die Wagen sonst im Freien stehen." },
+    "style": { "enum": [ "concrete_beams", "concrete_gable", "open_truss", "green_truss", "workshop_truss" ], "description": "Bauart. Danach richten sich Tragwerk, Wände, Tore, Boden und Leuchten in der App." },
+    "exit_azimuth_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360, "description": "Blickrichtung zur Ausfahrt." },
+    "length_m": { "$ref": "#/$defs/size", "description": "Länge entlang der Gleise." },
+    "width_m": { "$ref": "#/$defs/size", "description": "Gezeigter Teil. Ist die Halle durch eine Wand geteilt, nur das Schiff mit dem eigenen Gleis." },
+    "skew_m": { "type": "number", "description": "So weit liegt die rechte Ecke der Ausfahrt hinter der linken. 0 bei rechtwinkliger Stirnwand." },
+    "roof": {
+      "type": "object", "required": [ "profile", "meta" ], "additionalProperties": false,
+      "properties": {
+        "profile": { "type": "array", "minItems": 2, "description": "Dachlinie quer zur Halle von der linken zur rechten Wand: [x, Höhe über Hallenboden].", "items": { "type": "array", "prefixItems": [ { "type": "number", "minimum": 0 }, { "type": "number", "exclusiveMinimum": 0 } ], "items": false, "minItems": 2 } },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } }
+    },
+    "frames": {
+      "type": "object", "required": [ "z_m", "meta" ], "additionalProperties": false, "description": "Binder oder Träger. Sie laufen gleichlaufend zur Stirnwand an der Ausfahrt.",
+      "properties": {
+        "z_m": { "type": "array", "minItems": 2, "description": "Lage an der linken Wand, aufsteigend.", "items": { "type": "number" } },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } }
+    },
+    "clear_m": { "$ref": "#/$defs/size", "description": "Unterkante der Binder über Schienenoberkante." },
+    "wire_m": { "$ref": "#/$defs/size", "description": "Fahrdraht in der Halle über Schienenoberkante." },
+    "tracks": {
+      "type": "array", "minItems": 1, "description": "Gleise von links nach rechts.",
+      "items": { "type": "object", "required": [ "number", "line", "meta" ], "additionalProperties": false,
+        "properties": {
+          "number": { "type": [ "string", "null" ], "description": "Gleisnummer, null wenn unbekannt." },
+          "line": { "type": "array", "minItems": 2, "description": "Gleisachse [x, z] von der Ausfahrt nach hinten.", "items": { "type": "array", "prefixItems": [ { "type": "number" }, { "type": "number" } ], "items": false, "minItems": 2 } },
+          "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } } }
+    },
+    "yard": {
+      "type": "object", "required": [ "lines", "meta" ], "additionalProperties": false, "description": "Gleise vor der Ausfahrt, wenn man sie von der Halle aus sieht, im Rahmen der Halle (z negativ).",
+      "properties": {
+        "lines": { "type": "array", "items": { "type": "array", "minItems": 2, "items": { "type": "array", "prefixItems": [ { "type": "number" }, { "type": "number" } ], "items": false, "minItems": 2 } } },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } }
+    },
+    "stand": {
+      "type": "object", "required": [ "track", "nose_m", "meta" ], "additionalProperties": false, "description": "Platz des eigenen Wagens. Die App hält das Gleis rechts daneben frei, dort läuft der Fahrer.",
+      "properties": {
+        "track": { "type": "integer", "minimum": 0, "description": "Stelle in tracks." },
+        "nose_m": { "type": "number", "minimum": 5, "description": "z der Wagenspitze. Ab hier ist das Gleis gerade." },
+        "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } }
+    },
+    "skylights": {
+      "type": "array", "description": "Oberlichter im Dach.",
+      "items": { "type": "object", "required": [ "kind", "x_m", "z_m", "width_m", "length_m", "meta" ], "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": [ "dome", "ridge", "cross_ridge", "lantern" ], "description": "dome: Lichtkuppel. ridge: verglaster First längs, cross_ridge: quer zur Halle. lantern: aufgesetzte Laterne." },
+          "x_m": { "type": "number" }, "z_m": { "type": "number" }, "width_m": { "type": "number", "exclusiveMinimum": 0, "description": "Ausdehnung quer zur Halle, x_m und z_m sind die Mitte." }, "length_m": { "type": "number", "exclusiveMinimum": 0 },
+          "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } } }
+    },
+    "look_meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId", "description": "Nachweis für das Aussehen, das die App nach der Bauart zeichnet." },
+    "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
+  },
+  "$defs": {
+    "size": {
+      "type": "object", "required": [ "value", "meta" ], "additionalProperties": false,
+      "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" } }
+    }
+  }
+}

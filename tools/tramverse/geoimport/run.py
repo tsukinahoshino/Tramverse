@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from .. import contracts
-from . import bridges as bridges_mod, buildings as buildings_mod, corridor, grades, masts as masts_mod, operation, osm, roads as roads_mod, scene, signals as signals_mod, timetable as timetable_mod
+from . import bridges as bridges_mod, buildings as buildings_mod, corridor, depot as depot_mod, grades, masts as masts_mod, operation, osm, roads as roads_mod, scene, signals as signals_mod, timetable as timetable_mod
 from .common import GeoImportError, Report, expand
 from .crs import Projector
 from .dgm import Bridge, Terrain, read_tiles
@@ -302,6 +302,7 @@ def run(config_path, data_dir, out_dir):
         (out / "roads.json").unlink(missing_ok=True)
     document = prov.document()
     _dump(out / "provenance" / "import.json", document)
+    _depot(out, *depot_mod.build(config, data_dir, package_id, FORMAT, report))
     _vehicles(out, config.get("vehicles", []), package_id)
     if platform_overrides:
         _dump(out / "review" / "platform-span-overrides.json", platform_overrides)
@@ -313,6 +314,28 @@ def run(config_path, data_dir, out_dir):
     _odbl(out, track, signals, document, package_id)
     _preview(out / "review" / "vorschau.png", track, city, origin)
     _report(out / "review" / "import-report.md", config, report, document)
+    return report
+
+
+def _depot(out, hall, proof):
+    """Halle des Betriebshofs mit eigener Nachweisdatei."""
+    for path, data in ((out / depot_mod.FILE, hall), (out / "provenance" / depot_mod.PROOF, proof)):
+        if data:
+            _dump(path, data)
+        else:
+            path.unlink(missing_ok=True)
+
+
+def depot(config_path, data_dir, out_dir):
+    """Nur die Halle in eine fertige Paketquelle schreiben. Das Ergebnis ist dasselbe wie nach einem ganzen Import."""
+    config = load_config(config_path)
+    report, out = Report(), pathlib.Path(out_dir)
+    if not (out / MARKER).is_file():
+        raise GeoImportError(f"{out} stammt nicht vom Import")
+    package = json.loads((out / "package.json").read_text(encoding="utf-8"))
+    _depot(out, *depot_mod.build(config, data_dir, package["package_id"], FORMAT, report))
+    package["version"], package["compatibility"]["contract"] = config["package"]["version"], FORMAT
+    _dump(out / "package.json", package)
     return report
 
 

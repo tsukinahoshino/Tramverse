@@ -405,6 +405,13 @@
      "DrehgestellD1/Achse2"
     ]
    },
+   "pantographs": [
+    [
+     "WagenA/Unterarm",
+     "WagenA/Oberarm",
+     "WagenA/Wippe"
+    ]
+   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -419,13 +426,6 @@
    ],
    "indicators_right": [
     "WagenA/BlinkerRechts"
-   ],
-   "pantographs": [
-    [
-     "WagenA/Unterarm",
-     "WagenA/Oberarm",
-     "WagenA/Wippe"
-    ]
    ]
   }
  },

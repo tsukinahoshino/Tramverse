@@ -142,6 +142,39 @@ Nach jedem Lauf `review/vorschau.png` und `review/import-report.md` ansehen.
 | `timetable.published` | `valid_from`, `valid_to`: Zeitraum, für den der Fahrplan veröffentlicht ist, wenn er kürzer ist als die Epoche |
 | Eingabe `ortho` | Luftbilder `<Ost>_<Nord>.jpg` im 250-m-Raster |
 
+## Halle des Betriebshofs
+
+Der Block `depot` in der Konfiguration beschreibt die Halle, in der der Schichtdienst beginnt. Der Import misst daraus `depot.json` (Format `tramverse.depot`, seit Vertrag 1.16.0) und schreibt die Nachweise nach `provenance/betriebshof.json`. Ohne den Block zeigt die App weiter die erfundene Halle. Nur die Halle neu schreiben, ohne den ganzen Import:
+
+```
+python tools/tv_import.py depot configs/import/erfurt-current.json --data data/erfurt --out packages-src/erfurt-current
+```
+
+| Feld | Wirkung |
+|---|---|
+| `objects` | Kennungen der Gebäude im amtlichen Gebäudemodell. Umriss, Länge, Breite, schräge Stirnwand und Dachlinie kommen daraus |
+| `exit_azimuth_deg` | ungefähre Richtung der Ausfahrt, die genaue folgt den langen Wänden |
+| `nave_m` | nur dieser Teil der Breite, wenn eine Wand die Halle teilt |
+| `buildings`, `osm` | eigene Auszüge, wenn der Betriebshof außerhalb der Karte liegt (Frankfurt (Oder), Cottbus). Sonst gelten die Eingaben der Stadt |
+| `tracks`, `tracks_note` | Gleise von Hand, wenn OSM unter dem Dach nur ungefähr stimmt (Potsdam). Gilt als angenommen |
+| `frames`, `clear_m`, `wire_m`, `frame_note` | Binder (erster, Abstand, Zahl), Unterkante und Fahrdraht, mit Begründung und Fehler |
+| `skylights`, `ortho` | Oberlichter, im Luftbild gemessen |
+| `yard_m` | so weit vor der Ausfahrt liegen die Gleise nach OSM mit im Bild, wenn die Halle offen ist |
+| `style`, `look_note`, `photos` | Bauart und Aussehen nach Fotos. Die Fotos werden nur angesehen und ausgemessen, sie liegen nicht im Repository |
+| `stand` | Gleis und Platz des eigenen Wagens, immer angenommen |
+
+Die Bauarten zeichnet `game/systems/rendering/depot_original.gd`. Die Regeln H1 bis H3 prüfen Dachlinie, Höhen, Binder, Reihenfolge der Gleise und ob der längste Wagen der Stadt auf geradem Gleis steht.
+
+| Stadt | Halle | Gemessen | Aus Fotos geschätzt | Angenommen |
+|---|---|---|---|---|
+| Erfurt | Urbicher Kreuz, rechtes Schiff der Abstellhalle, 186,9 × 22,3 m, Gleise 40 bis 44 | Umriss, Dach, Trennwand, Lichtkuppeln, Gleise | Betonbalken alle 6,23 m, Unterkante 5,1 m, Lichtbänder, Falttore | |
+| Potsdam | Fritz-Zubeil-Straße, 237,7 × 53,7 m, Gleise 49 bis 58 | Umriss, Dach, Kuppeln | Betonbinder mit fünf runden Öffnungen alle 12 m, Unterkante 5,4 m | Lage der Gleise: je fünf im gleichen Abstand. Die Quellen nennen 10 (OSM) und 12 Gleise (tram2000.de) |
+| Brandenburg an der Havel | Upstallstraße, offenes Dach 126,3 × 18,0 m ohne Tore, Gleise 1 bis 5 | Umriss, Dach, Gleise, Vorfeld | Stahlbinder alle 6,3 m, Stützen, Unterkante 5,1 m | Innere Hälfte und Umgebung, das einzige Foto zeigt die Ausfahrt bei Nacht |
+| Frankfurt (Oder) | Neuberesinchen, 126,1 × 28,3 m mit schrägen Stirnwänden, 7 Gleise ohne Nummern | Umriss, Dach, drei verglaste Firste, Gleise | grüne Fachwerkbinder alle 3,94 m, Unterkante 4,95 m, Tore | |
+| Cottbus | Schmellwitz, Mittelschiff der Werkstatt, 92,8 × 25,8 m, 4 Gleise | Umriss, Dach, quer liegende Oberlichter, Gleise | Binder, Dacharbeitsbühnen, Fliesen, Glasbänder | Fahrdraht. Die Bahnen stehen in Cottbus im Freien, deshalb beginnt der Dienst in der Werkstatt. Der Wagen steht zur Ausfahrt gedreht, auf den Fotos fahren sie vorwärts hinein |
+
+In allen fünf Hallen angenommen: der Platz des eigenen Wagens, der fahrbare Dachstand (in Cottbus gibt es feste Bühnen), genaue Lage der Leuchten, Ausstattung am Rand und welche Wagen nebenan stehen.
+
 ## Was herauskommt
 
 | Pfad | Inhalt |

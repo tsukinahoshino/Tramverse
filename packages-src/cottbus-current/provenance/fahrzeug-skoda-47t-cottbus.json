@@ -57,6 +57,28 @@
    "source_date": null,
    "retrieved_on": "2026-12-26",
    "crs": null
+  },
+  {
+   "id": "src-transphoto-47t",
+   "kind": "web",
+   "title": "Cottbus, Škoda 47T Nr. 1",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/1958172/",
+   "license_id": "lic-fakten",
+   "source_date": "2024-06-06",
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-transphoto-47t-seite",
+   "kind": "web",
+   "title": "Cottbus, Škoda 47T Nr. 1 und 2 gekuppelt, Seitenansicht",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/2068283/",
+   "license_id": "lic-fakten",
+   "source_date": "2025-01-29",
+   "retrieved_on": "2027-01-02",
+   "crs": null
   }
  ],
  "metas": [
@@ -109,6 +131,20 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Wert nicht gefunden."
+  },
+  {
+   "id": "mt-skoda47tcottbus-aussehen",
+   "source_ids": [
+    "src-transphoto-47t",
+    "src-transphoto-47t-seite"
+   ],
+   "evidence": "derived",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Farben, Eckpfosten, Zielfeld, Maske, Lampen und Form der Front nach Fotos. Die Höhen und Tiefen sind aus der Seitenansicht des 47T ausgemessen, Maßstab ist eine angenommene Dachkante von 3,20 m. Die Farbwerte sind geschätzt. Im Modell steht die Nummer 1, das Spiel setzt die des Wagens ein."
   }
  ]
 }

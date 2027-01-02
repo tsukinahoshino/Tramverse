@@ -2890,14 +2890,6 @@
    "title": "Beitrag zum Windhoff SF60 der BVG",
    "reference": "https://bahninfo-forum.de/read.php?9%2C384426%2C384431="
   },
-  "combino-410-2026": {
-   "title": "Potsdam tram 2026 03.jpg (Tw 410; Foto CC BY-SA 4.0, nur als Sichtreferenz)",
-   "reference": "https://commons.wikimedia.org/wiki/File:Potsdam_tram_2026_03.jpg"
-  },
-  "combino-415-2026": {
-   "title": "Potsdam tram 2026 01.jpg (Tw 415; Foto CC BY-SA 4.0, nur als Sichtreferenz)",
-   "reference": "https://commons.wikimedia.org/wiki/File:Potsdam_tram_2026_01.jpg"
-  },
   "historische-potsdam": {
    "title": "Potsdam-Museum lädt zum Tatra-Talk",
    "reference": "https://www.historische-strassenbahn-potsdam.de/2025/09/14/klare-kante-potsdam-musem-l%C3%A4dt-zum-tatra-talk"
@@ -2905,6 +2897,26 @@
   "leipzig-rw15": {
    "title": "Rangierwagen in Leipzig",
    "reference": "https://l-nv.info/pages/nahverkehr/strassenbahn/sonstige-fahrzeuge/rangierwagen.php"
+  },
+  "nummer-404": {
+   "title": "Potsdam, Wagen 404",
+   "reference": "https://transphoto.org/photo/2039840/"
+  },
+  "nummer-412": {
+   "title": "Potsdam, Wagen 412",
+   "reference": "https://transphoto.org/photo/1944933/"
+  },
+  "nummer-414": {
+   "title": "Potsdam, Wagen 414",
+   "reference": "https://transphoto.org/photo/2201620/"
+  },
+  "nummer-425": {
+   "title": "Potsdam, Wagen 425",
+   "reference": "https://transphoto.org/photo/2201615/"
+  },
+  "nummer-441": {
+   "title": "Potsdam, Wagen 441",
+   "reference": "https://transphoto.org/photo/2223941/"
   },
   "online-kt4d": {
    "title": "Tatra-Straßenbahn, Typ KT4D",
@@ -2917,10 +2929,6 @@
   "siemens-combino": {
    "title": "Combino Potsdam, Verlängerung, Broschüre MOUT-B10032-00-00AT",
    "reference": "https://assets.new.siemens.com/siemens/assets/api/uuid:a4fbdcdfeb2f996950fde697aba74c98ce679b89/combino-potsdam-brochure-de.pdf"
-  },
-  "siemens-versuchswagenpult": {
-   "title": "Siemens-Firmenvideo 2018: autonome Tram in Potsdam (Versuchswagen 400)",
-   "reference": "https://video.golem.de/auto/21831/autonome-tram-in-potsdam-firmenvideo.html"
   },
   "sporvognsrejser-001": {
    "title": "Potsdam articulated tram 001",
@@ -2953,10 +2961,6 @@
   "video-variobahn-435": {
    "title": "Videoaufnahme der Variobahn 435 an einer Haltestelle in Potsdam",
    "reference": "Aufnahme vor Ort, nicht im Repository"
-  },
-  "vip-combino-front": {
-   "title": "ViP Investitionspaket 2016, Maßnahme 3, S. 10–11",
-   "reference": "https://www.potsdam.de/system/files/documents/20160531investitionspaket_vipflyer_0.pdf"
   },
   "wiki-combino": {
    "title": "Siemens Combino",

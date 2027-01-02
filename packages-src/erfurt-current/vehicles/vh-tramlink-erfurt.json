@@ -724,28 +724,17 @@
      "DrehgestellD4/Achse2"
     ]
    },
-   "headlights": [
-    "WagenA/Scheinwerfer"
-   ],
-   "taillights": [
-    "WagenG/Schlusslicht"
-   ],
-   "brakelights": [
-    "WagenG/Bremslicht"
-   ],
-   "indicators_left": [
-    "WagenA/BlinkerLinks",
-    "WagenG/BlinkerLinks"
-   ],
-   "indicators_right": [
-    "WagenA/BlinkerRechts",
-    "WagenG/BlinkerRechts"
-   ],
    "pantographs": [
     [
      "WagenC/Unterarm",
      "WagenC/Oberarm",
      "WagenC/Wippe"
+    ]
+   ],
+   "fleet_numbers": [
+    [
+     "WagenA/WagennummerA_805",
+     "WagenG/WagennummerB_805"
     ]
    ],
    "door_lights": {
@@ -779,7 +768,24 @@
     "t8": [
      "WagenG/TuerT8A/Leuchte"
     ]
-   }
+   },
+   "headlights": [
+    "WagenA/Scheinwerfer"
+   ],
+   "taillights": [
+    "WagenG/Schlusslicht"
+   ],
+   "brakelights": [
+    "WagenG/Bremslicht"
+   ],
+   "indicators_left": [
+    "WagenA/BlinkerLinks",
+    "WagenG/BlinkerLinks"
+   ],
+   "indicators_right": [
+    "WagenA/BlinkerRechts",
+    "WagenG/BlinkerRechts"
+   ]
   }
  },
  "meta": "mt-tramlinkerfurt-wagenpark"

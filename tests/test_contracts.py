@@ -94,6 +94,18 @@ def coupled(d):
     d["vehicles"]["vh-zwei"]["coupling"] = {"unit": VEH, "count": 2}
 
 
+def hall(d, change=lambda hall: None):
+    """Abstellhalle mit drei Gleisen, 60 m lang und 15 m breit."""
+    num = lambda value: {"value": value, "meta": "mt-testfeld"}
+    d["depot"] = {"format": "tramverse.depot", "format_version": contracts.VERSION, "package_id": d["package"]["package_id"], "name": "Betriebshof Testfeld, Abstellhalle",
+                  "use": "stabling", "style": "concrete_beams", "exit_azimuth_deg": 90.0, "length_m": num(60.0), "width_m": num(15.0), "skew_m": 0.0,
+                  "roof": {"profile": [[0.0, 7.0], [7.5, 8.0], [15.0, 7.0]], "meta": "mt-testfeld"}, "frames": {"z_m": [6.0, 12.0, 18.0], "meta": "mt-testfeld"},
+                  "clear_m": num(6.0), "wire_m": num(5.5),
+                  "tracks": [{"number": str(i + 1), "line": [[x, -2.0], [x, 58.0]], "meta": "mt-testfeld"} for i, x in enumerate((3.0, 7.5, 12.0))],
+                  "stand": {"track": 1, "nose_m": 10.0, "meta": "mt-testfeld"}, "skylights": [], "look_meta": "mt-testfeld", "meta": "mt-testfeld"}
+    change(d["depot"])
+
+
 def unclear_model(d):
     d["provenance"]["licenses"].append({**d["provenance"]["licenses"][0], "id": "lic-cad", "redistribution": "unclear"})
     d["vehicles"][VEH]["reconstruction"]["license_id"] = "lic-cad"
@@ -233,6 +245,8 @@ MUTATIONS = [
     ("R4", E, "passt nicht zusammen", lambda d: road(d, "rd-ast")["links"][0].update(enters_at="start")),
     ("R4", E, "gegen eine Einbahnstraße", lambda d: road(d, "rd-ast").update(both_ways=False)),
     ("R5", E, "nicht vollständig", lambda d: d["roads"]["roads"][0].update(lane_geometry={"width_m": 3.0, "forward_m": 1.0, "reverse_m": 0.0})),
+    ("V11", E, "passen nicht zu den Wagen", lambda d: d["vehicles"][VEH]["visual"].setdefault("part_nodes", {}).update(fleet_numbers=[["WagenA/Wagennummer"]])),
+    ("V11", E, "nicht unter den Wagennummern", lambda d: d["vehicles"][VEH]["operation"].update(fleet_names=[{"number": 9999, "name": "Test", "node": "WagenA/Wagenname", "meta": "mt-testfeld"}])),
     ("V8", E, "steht nicht im Katalog", lambda d: d["vehicles"][VEH]["operation"]["failures"].append("gibt-es-nicht")),
     ("R2", E, "außerhalb des Wegs", lambda d: d["roads"]["roads"][0]["crossings"][0].update(to_m=999)),
     ("R3", E, "echten Stadt", real_city),
@@ -246,6 +260,12 @@ MUTATIONS = [
     ("G3", W, "cl-500-5800: triangles", lambda d: d["city"]["clusters"][0]["asset"].update(triangles=10 ** 6)),
     ("G4", W, "surfaces", many_surfaces),
     ("G5", E, "Sichtbarkeit fehlt", lambda d: d["city"]["visibility"].pop(0)),
+    ("H1", E, "bis zur rechten Wand", lambda d: hall(d, lambda h: h["roof"]["profile"].pop())),
+    ("H1", E, "nicht übereinander", lambda d: hall(d, lambda h: h["wire_m"].update(value=6.4))),
+    ("H1", E, "aufsteigend in der Halle", lambda d: hall(d, lambda h: h["frames"]["z_m"].append(61.0))),
+    ("H2", E, "von links nach rechts", lambda d: hall(d, lambda h: h["tracks"].reverse())),
+    ("H3", E, "gibt es nicht", lambda d: hall(d, lambda h: h["stand"].update(track=3))),
+    ("H3", E, "gerades Gleis", lambda d: hall(d, lambda h: h["stand"].update(nose_m=40.0))),
 ]
 # Hinweise, die auch in stabilen Paketen nur Warnungen sind
 ADVICE = {"sichert unsichtbar", "eng", "steil", "Platzhalter", "Kraftschluss", "keine Assets"}
@@ -278,7 +298,7 @@ def whole_database(path):
 class Contracts(unittest.TestCase):
     def test_schemas_are_valid_and_references_resolve(self):
         paths = sorted((ROOT / "contracts" / "schemas").glob("*.schema.json"))
-        self.assertEqual(len(paths), 12)
+        self.assertEqual(len(paths), 13)
         for path in paths:
             with self.subTest(path.name):
                 schema = contracts.read_json(path)
@@ -305,7 +325,7 @@ class Contracts(unittest.TestCase):
 
     def test_every_rule_has_a_counterexample(self):
         text = "".join((ROOT / "tools" / "tramverse" / f"{n}.py").read_text(encoding="utf-8") for n in ("rules", "contracts"))
-        used = set(re.findall(r'"([XEPTSFVCGR][0-9]+)"', text))
+        used = set(re.findall(r'"([XEPTSFVCGRH][0-9]+)"', text))
         self.assertEqual(used, {row[0] for row in MUTATIONS})
 
     def test_sqlite_loses_nothing_and_is_reproducible(self):
@@ -314,6 +334,14 @@ class Contracts(unittest.TestCase):
             self.assertEqual(*(hashlib.sha256(p.read_bytes()).hexdigest() for p in paths))
             for key, value in read_back(paths[0]).items():
                 self.assertEqual(by_id(value), by_id(DATA[key]), key)
+
+    def test_depot_hall_travels_with_the_package(self):
+        data = copy.deepcopy(DATA)
+        hall(data)
+        for channel in ("dev", "stable"):
+            self.assertEqual(check(data, channel), [])
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(read_back(network_db.compile_network(data, pathlib.Path(folder) / "network.sqlite"))["depot"], data["depot"])
 
     def test_engine_test_data_is_current(self):
         data = ROOT / "game" / "tests" / "data"

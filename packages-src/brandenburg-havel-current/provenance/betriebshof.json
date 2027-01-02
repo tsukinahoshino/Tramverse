@@ -1,0 +1,197 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.16.0",
+ "package_id": "brandenburg-havel-current",
+ "licenses": [
+  {
+   "id": "lic-dl-de-by-lgb",
+   "spdx": "DL-DE-BY-2.0",
+   "name": "Datenlizenz Deutschland Namensnennung 2.0",
+   "url": "https://www.govdata.de/dl-de/by-2-0",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© GeoBasis-DE/LGB 2026, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)"
+  },
+  {
+   "id": "lic-dl-de-by-lgb-2027",
+   "spdx": "DL-DE-BY-2.0",
+   "name": "Datenlizenz Deutschland Namensnennung 2.0",
+   "url": "https://www.govdata.de/dl-de/by-2-0",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© GeoBasis-DE/LGB 2027, dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0), https://data.geobasis-bb.de (Daten geändert)"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-odbl-osm",
+   "spdx": "ODbL-1.0",
+   "name": "Open Database License 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "share_alike": true,
+   "redistribution": "allowed",
+   "commercial_use": "allowed",
+   "attribution": "© OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-halle-alamy-rjkfmh",
+   "kind": "photo",
+   "title": "Straßenbahnen und Busse auf dem Betriebshof der Verkehrsbetriebe Brandenburg an der Havel",
+   "publisher": "dpa / Alamy",
+   "reference": "https://www.alamy.com, Bild RJKFMH",
+   "license_id": "lic-fakten",
+   "source_date": "2019-02-07",
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-halle-luftbild",
+   "kind": "official_geodata",
+   "title": "Digitale Orthophotos DOP20 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",
+   "license_id": "lic-dl-de-by-lgb-2027",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": null
+   }
+  },
+  {
+   "id": "src-lod2-332-5811-ausschnitt",
+   "kind": "official_geodata",
+   "title": "3D-Gebäudemodelle LoD2 Brandenburg",
+   "publisher": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "reference": "https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/lod2_gml/",
+   "license_id": "lic-dl-de-by-lgb",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:25833",
+    "vertical": "EPSG:7837"
+   },
+   "file_sha256": "fa6f0ea59f162f5906a032948f5d52b64581c61a8b8bdcf1f89e24feb3168e49",
+   "note": "Datei lod2_332-5811-ausschnitt.zip"
+  },
+  {
+   "id": "src-netz-osm",
+   "kind": "community_map",
+   "title": "OpenStreetMap-Auszug",
+   "publisher": "OpenStreetMap-Mitwirkende",
+   "reference": "https://www.openstreetmap.org/",
+   "license_id": "lic-odbl-osm",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": {
+    "horizontal": "EPSG:4326",
+    "vertical": null
+   },
+   "file_sha256": "d3f4f2486b1e7977498f9de06575d22643fbe28772d7fb6c3b63d8b3af7738db",
+   "note": "Datei netz.osm.json"
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-halle-aussehen",
+   "source_ids": [
+    "src-halle-alamy-rjkfmh"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Nach einem Foto bei Nacht: offenes Dach ohne Tore und Wände, dunkle Fachwerkbinder aus Stahl, helle Dachunterseite, Betonstützen an beiden Seiten, schwarze Schilder mit der Gleisnummer. Boden, Umgebung und die innere Hälfte sind daraus ergänzt."
+  },
+  {
+   "id": "mt-halle-gleise",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "single_source",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Lage und Nummern der Gleise nach OSM, gleichlaufend zu den Wänden gelegt. Die Karte weicht davon bis zu 1 m ab."
+  },
+  {
+   "id": "mt-halle-masse",
+   "source_ids": [
+    "src-lod2-332-5811-ausschnitt"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 2,
+   "workflow": "raw",
+   "note": "Umriss und Dachhöhen aus dem amtlichen Gebäudemodell in den Rahmen der Halle gedreht."
+  },
+  {
+   "id": "mt-halle-oberlichter",
+   "source_ids": [
+    "src-halle-luftbild"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Im Luftbild mit 20 cm Auflösung gemessen. Ob die Aufbauten verglast sind, zeigt das Luftbild nicht."
+  },
+  {
+   "id": "mt-halle-platz",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Gleis und Platz des eigenen Wagens sind frei gewählt."
+  },
+  {
+   "id": "mt-halle-tragwerk",
+   "source_ids": [
+    "src-halle-alamy-rjkfmh"
+   ],
+   "evidence": "derived",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "20 gleiche Felder von 6,3 m. Gleiche Abstände und Größe ergeben sich aus der Perspektive eines Fotos, ebenso Unterkante und Draht, Fehler bis 0,4 m."
+  },
+  {
+   "id": "mt-halle-vorfeld",
+   "source_ids": [
+    "src-netz-osm"
+   ],
+   "evidence": "single_source",
+   "captured_on": null,
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Gleise vor der Ausfahrt nach OSM."
+  }
+ ]
+}

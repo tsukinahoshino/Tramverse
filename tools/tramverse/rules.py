@@ -1,4 +1,5 @@
 """Regeln über Dateigrenzen hinweg. Jede Regel hat einen Code, der auch im Architektur-Dokument steht."""
+import re
 import datetime as dt
 import math
 from collections import defaultdict
@@ -66,7 +67,7 @@ class Checker:
     def run(self):
         if not self.references():
             return self.found
-        for rule in (self.package, self.provenance, self.track_geometry, self.track_operation, self.signals, self.timetable, self.roads, self.vehicles, self.cabs, self.city):
+        for rule in (self.package, self.provenance, self.track_geometry, self.track_operation, self.signals, self.timetable, self.roads, self.vehicles, self.cabs, self.city, self.depot):
             rule()
         return self.found
 
@@ -91,7 +92,7 @@ class Checker:
                 seen.add(item["id"])
             known[prefix] = seen
         package_id = d["package"]["package_id"]
-        for key in ("provenance", "track", "signals", "timetable", "city", "roads"):
+        for key in ("provenance", "track", "signals", "timetable", "city", "roads", "depot"):
             if key in d and d[key]["package_id"] != package_id:
                 self.error("X2", key, f"gehört zu {d[key]['package_id']}, nicht zu {package_id}")
 
@@ -115,7 +116,7 @@ class Checker:
                     elif prefix == "mt":
                         self.used_meta[value].add(where)
 
-        for key in ("provenance", "track", "signals", "timetable", "city", "roads", "vehicles", "cabs"):
+        for key in ("provenance", "track", "signals", "timetable", "city", "roads", "depot", "vehicles", "cabs"):
             if key in d:
                 walk(d[key], key, key)
         return not self.found
@@ -636,6 +637,13 @@ class Checker:
             for name in v.get("operation", {}).get("failures", []):
                 if name not in faults:
                     self.error("V8", vid, f"Störung {name} steht nicht im Katalog")
+            plates = v.get("visual", {}).get("part_nodes", {}).get("fleet_numbers")
+            if plates and (len(plates) != v.get("coupling", {}).get("count", 1) or any(not re.fullmatch(r".+_[0-9]+", path) for row in plates for path in row)):
+                self.error("V11", vid, "Wagennummern passen nicht zu den Wagen des Zugs oder ein Knoten endet nicht auf seine Nummer")
+            known = v.get("operation", {}).get("fleet_numbers", {}).get("value", [])
+            for entry in v.get("operation", {}).get("fleet_names", []):
+                if entry["number"] not in known:
+                    self.error("V11", vid, f"Wagen {entry['number']} trägt einen Namen, steht aber nicht unter den Wagennummern")
             if "coupling" in v:
                 unit, count = self.d["vehicles"].get(v["coupling"]["unit"]), v["coupling"]["count"]
                 couplers = sum(j["kind"] == "coupler" for j in v["joints"])
@@ -750,6 +758,35 @@ class Checker:
                     at = b
                 if abs(at - self.length[sid]) > EPS:
                     self.error("G5", sid, f"Sichtbarkeit fehlt ab {at:.0f} m")
+
+    # --- H: Halle des Betriebshofs
+    def depot(self):
+        hall = self.d.get("depot")
+        if not hall:
+            return
+        width, length, tracks = hall["width_m"]["value"], hall["length_m"]["value"], hall["tracks"]
+        line = hall["roof"]["profile"]
+        if line[0][0] != 0.0 or line[-1][0] != width or any(a[0] >= b[0] for a, b in zip(line, line[1:])):
+            self.error("H1", "depot", "Die Dachlinie muss von der linken bis zur rechten Wand laufen")
+        if not hall["wire_m"]["value"] <= hall["clear_m"]["value"] < min(h for _, h in line):
+            self.error("H1", "depot", "Fahrdraht, Unterkante der Binder und Dach liegen nicht übereinander")
+        frames = hall["frames"]["z_m"]
+        if any(a >= b for a, b in zip(frames, frames[1:])) or frames[0] < 0.0 or frames[-1] > length:
+            self.error("H1", "depot", "Die Binder müssen aufsteigend in der Halle liegen")
+        at = lambda line, z: next((a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) for a, b in zip(line, line[1:]) if a[1] <= z <= b[1] and b[1] > a[1]), None)
+        across = [at(t["line"], length / 2.0 if t["line"][-1][1] > length / 2.0 else t["line"][-1][1]) for t in tracks]
+        if None in across or any(a >= b for a, b in zip(across, across[1:])) or across[0] < 0.0 or across[-1] > width:
+            self.error("H2", "depot", "Die Gleise müssen von links nach rechts in der Halle liegen")
+        stand = hall["stand"]
+        if stand["track"] >= len(tracks):
+            self.error("H3", "depot", f"Gleis {stand['track']} für den eigenen Wagen gibt es nicht")
+            return
+        # Der Wagen steht gerade, also muss es auch das Gleis unter ihm sein.
+        own = tracks[stand["track"]]["line"]
+        need = max((v["length_m"]["value"] for v in self.d["vehicles"].values() if "work" not in v), default=0.0)
+        along = [at(own, stand["nose_m"] + need * share / 8.0) for share in range(9)]
+        if None in along or max(along) - min(along) > 0.1:
+            self.error("H3", "depot", f"Ab {stand['nose_m']} m fehlen {need:.1f} m gerades Gleis für den längsten Wagen")
 
     def compare(self, code, where, cost, limit):
         for name, value in zip(("triangles", "surfaces", "texture_bytes"), cost):

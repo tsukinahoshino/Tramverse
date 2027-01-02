@@ -59,47 +59,25 @@
    "crs": null
   },
   {
-   "id": "src-vip-combino-front",
+   "id": "src-nummer-412",
    "kind": "web",
-   "title": "ViP Investitionspaket 2016, Maßnahme 3, S. 10–11",
-   "publisher": "Landeshauptstadt Potsdam / ViP",
-   "reference": "https://www.potsdam.de/system/files/documents/20160531investitionspaket_vipflyer_0.pdf",
-   "license_id": "lic-fakten",
-   "source_date": "2016-05-31",
-   "retrieved_on": "2027-01-01",
-   "crs": null
-  },
-  {
-   "id": "src-combino-410-2026",
-   "kind": "web",
-   "title": "Potsdam tram 2026 03.jpg (Tw 410; Foto CC BY-SA 4.0, nur als Sichtreferenz)",
-   "publisher": "Smiley.toerist / Wikimedia Commons",
-   "reference": "https://commons.wikimedia.org/wiki/File:Potsdam_tram_2026_03.jpg",
-   "license_id": "lic-fakten",
-   "source_date": "2026-10-07",
-   "retrieved_on": "2027-01-01",
-   "crs": null
-  },
-  {
-   "id": "src-combino-415-2026",
-   "kind": "web",
-   "title": "Potsdam tram 2026 01.jpg (Tw 415; Foto CC BY-SA 4.0, nur als Sichtreferenz)",
-   "publisher": "Smiley.toerist / Wikimedia Commons",
-   "reference": "https://commons.wikimedia.org/wiki/File:Potsdam_tram_2026_01.jpg",
-   "license_id": "lic-fakten",
-   "source_date": "2026-10-07",
-   "retrieved_on": "2027-01-01",
-   "crs": null
-  },
-  {
-   "id": "src-siemens-versuchswagenpult",
-   "kind": "web",
-   "title": "Siemens-Firmenvideo 2018: autonome Tram in Potsdam (Versuchswagen 400)",
-   "publisher": "Siemens / Golem",
-   "reference": "https://video.golem.de/auto/21831/autonome-tram-in-potsdam-firmenvideo.html",
+   "title": "Potsdam, Wagen 412",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/1944933/",
    "license_id": "lic-fakten",
    "source_date": null,
-   "retrieved_on": "2027-01-01",
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-nummer-414",
+   "kind": "web",
+   "title": "Potsdam, Wagen 414",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/2201620/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
    "crs": null
   }
  ],
@@ -154,6 +132,20 @@
    "note": "Wert nicht gefunden."
   },
   {
+   "id": "mt-combinoxlpotsdam-nummernlage",
+   "source_ids": [
+    "src-nummer-412",
+    "src-nummer-414"
+   ],
+   "evidence": "derived",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Platz, Farbe und Größe der Wagennummer nach Fotos geschätzt, auf die übrigen Wagen der Bauart übertragen. Schriftart angenähert."
+  },
+  {
    "id": "mt-combinoxlpotsdam-zeichnung",
    "source_ids": [
     "src-siemens-combino"
@@ -165,35 +157,6 @@
    "quality": 4,
    "workflow": "raw",
    "note": "Aus der Seitenansicht in der Broschüre gemessen, Maßstab über die Gesamtlänge von 41,63 m, Genauigkeit etwa 5 cm: Länge der Wagenteile, Lage der Fahrwerke, Türen und des Stromabnehmers. Die Lagen sind symmetrisch gerundet."
-  },
-  {
-   "id": "mt-combinoxlpotsdam-front-fotos",
-   "source_ids": [
-    "src-vip-combino-front",
-    "src-combino-410-2026",
-    "src-combino-415-2026"
-   ],
-   "evidence": "derived",
-   "captured_on": "2027-01-01",
-   "valid_from": null,
-   "valid_to": null,
-   "quality": 3,
-   "workflow": "raw",
-   "note": "Frontform nach Sichtprüfung der Originalaufnahmen: breitere ebene, geneigte Frontscheibe, gefaste Seiten, seitlich ruhender Doppelarmwischer und kleine mittige Rechteckleuchte oberhalb der Zielanzeige. Nur eigene angenäherte Geometrie, keine Fototexturen. Maße, Winkel, Wischerlager, exakte Lackierung und Lampengrößen nicht vermessen; die Rekonstruktion bleibt ein Platzhalter. Für die fünfteilig gebliebenen Wagen belegt der ViP-Flyer dieselbe Serienkopfform (Tw 401)."
-  },
-  {
-   "id": "mt-combinoxlpotsdam-pult-sichtreferenz",
-   "source_ids": [
-    "src-siemens-versuchswagenpult",
-    "src-combino-415-2026"
-   ],
-   "evidence": "assumed",
-   "captured_on": "2027-01-01",
-   "valid_from": null,
-   "valid_to": null,
-   "quality": 4,
-   "workflow": "raw",
-   "note": "Pultgestaltung ist eine Annäherung. Siemens-Firmenvideo des Versuchswagens 400 (2018) zeigt türkises Pult, Rundtacho links vom zentralen Display, Tastenfeld rechts. Serienwagen 415 zeigt türkises Pult durch Frontscheibe. Keine Bestätigung der exakten Anordnung im Serienfahrzeug; Sonderautomatik nicht übernommen. Maße, Fahrhebellage, Tastenbelegung und Instrumente bleiben angenommen."
   }
  ]
 }

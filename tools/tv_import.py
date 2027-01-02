@@ -2,6 +2,7 @@
 """Geodaten-Import für Tramverse. Lädt selbst nichts herunter, sondern liest Dateien, die schon da sind.
 
   run       Konfiguration und Datenordner -> Paketquelle
+  depot     nur die Halle des Betriebshofs in eine fertige Paketquelle schreiben
   tiles     welche 1×1-km-Kacheln ein Ausschnitt braucht
   overpass  Abfrage für den OSM-Auszug eines Ausschnitts
 """
@@ -36,10 +37,11 @@ def overpass(config):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    one = sub.add_parser("run")
-    one.add_argument("config")
-    one.add_argument("--data", required=True, help="Ordner mit den heruntergeladenen Dateien")
-    one.add_argument("--out", required=True, help="Zielordner der Paketquelle")
+    for name in ("run", "depot"):
+        one = sub.add_parser(name)
+        one.add_argument("config")
+        one.add_argument("--data", required=True, help="Ordner mit den heruntergeladenen Dateien")
+        one.add_argument("--out", required=True, help="Zielordner der Paketquelle")
     for name in ("tiles", "overpass"):
         sub.add_parser(name).add_argument("config")
     args = parser.parse_args(argv)
@@ -51,7 +53,7 @@ def main(argv=None):
         if args.command == "overpass":
             print(overpass(config), end="")
             return 0
-        report = importer.run(args.config, args.data, args.out)
+        report = (importer.depot if args.command == "depot" else importer.run)(args.config, args.data, args.out)
     except (GeoImportError, OSError, ValueError, KeyError) as problem:
         print(f"Import abgebrochen: {type(problem).__name__}: {problem}", file=sys.stderr)
         return 2

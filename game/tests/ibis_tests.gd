@@ -3,6 +3,7 @@ extends SceneTree
 ##
 ## godot --headless --path game --script res://tests/ibis_tests.gd [-- <Paket>]
 
+const OnFoot := preload("res://tests/on_foot.gd")
 var _checks := 0
 var _failures := 0
 var _app: Node3D
@@ -253,12 +254,8 @@ func _shift() -> void:
 	await _begin(pages.hall_session())
 	var hall: TvHallPanel = _app._hall
 	_check(not _app._ibis_panel.visible and hall.ibis == _app.ibis, "Beim Rundgang ist das IBIS nicht im Bild")
-	for i in TvShift.PLACES.size():
-		await process_frame
-		for button: Button in hall.find_children("Weiter", "Button", true, false):
-			if not button.is_queued_for_deletion():
-				button.pressed.emit()
-				break
+	await process_frame
+	OnFoot.new(_app).sit_down()
 	_check(_app._ibis_panel.visible and _app.ibis.state == TvIbis.OFF, "Ohne Batterie ist das Gerät aus")
 	_app._cab.operate(&"battery")
 	_ticks(0.5)

@@ -79,6 +79,17 @@
    "source_date": "2003-06-29",
    "retrieved_on": "2027-01-02",
    "crs": null
+  },
+  {
+   "id": "src-nummer-624",
+   "kind": "web",
+   "title": "Erfurt, Wagen 624",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/2164186/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
   }
  ],
  "metas": [
@@ -144,6 +155,19 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Übertragen vom Pult der Wagen 703 und 724, für diese Bauart liegt kein Foto vor. Lage der Platten und Tasten aus beiden Fotos ausgemessen, Maßstab ist ein angenommener Tastenring von 30 mm. Die Fotos liegen nicht im Repository."
+  },
+  {
+   "id": "mt-combinobasicerfurt-nummernlage",
+   "source_ids": [
+    "src-nummer-624"
+   ],
+   "evidence": "derived",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Platz, Farbe und Größe der Wagennummer nach Fotos geschätzt, auf die übrigen Wagen der Bauart übertragen. Schriftart angenähert."
   }
  ]
 }

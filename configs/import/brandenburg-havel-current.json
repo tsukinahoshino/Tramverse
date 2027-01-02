@@ -2,7 +2,7 @@
   "signal_profile": {"program": {"transition_s": 4}},
  "package": {
   "title": "Brandenburg an der Havel – Linien 1 und 6",
-  "version": "0.4.13"
+  "version": "0.4.14"
  },
  "city": {
   "slug": "brandenburg-havel",
@@ -343,5 +343,35 @@
    "speed_kmh": 30,
    "note": "Innenstadt, angenommen. Außerhalb sind 50 km/h angenommen: Mit 30 km/h wären die Fahrzeiten des Fahrplans nicht zu schaffen."
   }
- ]
+ ],
+ "depot": {
+  "name": "Betriebshof Upstallstraße, Abstellhalle",
+  "use": "stabling",
+  "style": "open_truss",
+  "exit_azimuth_deg": 261.0,
+  "objects": ["UUID_5f739ed1-2d83-4829-8f48-352d7daa30f9"],
+  "frames": [0.35, 6.285, 21],
+  "clear_m": 5.1,
+  "wire_m": 4.95,
+  "frame_note": "20 gleiche Felder von 6,3 m. Gleiche Abstände und Größe ergeben sich aus der Perspektive eines Fotos, ebenso Unterkante und Draht, Fehler bis 0,4 m.",
+  "stand": {"track": "3", "nose_m": 9.0},
+  "yard_m": 75.0,
+  "skylights": [
+   {"kind": "lantern", "x_m": 9.4, "z_m": [39.6, 87.7], "width_m": 4.0, "length_m": 32.0}
+  ],
+  "skylight_note": " Ob die Aufbauten verglast sind, zeigt das Luftbild nicht.",
+  "ortho": {"preset": "lgb-dop", "retrieved_on": "2027-01-02"},
+  "look_note": "Nach einem Foto bei Nacht: offenes Dach ohne Tore und Wände, dunkle Fachwerkbinder aus Stahl, helle Dachunterseite, Betonstützen an beiden Seiten, schwarze Schilder mit der Gleisnummer. Boden, Umgebung und die innere Hälfte sind daraus ergänzt.",
+  "photos": [
+   {
+    "id": "src-halle-alamy-rjkfmh",
+    "kind": "photo",
+    "title": "Straßenbahnen und Busse auf dem Betriebshof der Verkehrsbetriebe Brandenburg an der Havel",
+    "publisher": "dpa / Alamy",
+    "reference": "https://www.alamy.com, Bild RJKFMH",
+    "source_date": "2019-02-07",
+    "retrieved_on": "2027-01-02"
+   }
+  ]
+ }
 }

@@ -17,6 +17,7 @@ extends SceneTree
 ##   wetter:<clear|cloudy|rain|snow|fog>  grafik:<0..3>  verkehr:<0|1>  warten:<Sekunden>  kamera:<Ost>:<Nord>:<Höhe>:<Azimut>:<Höhenwinkel>
 ## Ein einfacher Regler fährt die Bahn bis zur Wegmarke, das geht schneller als in Echtzeit.
 
+const OnFoot := preload("res://tests/on_foot.gd")
 var _app: Node3D
 var _command := TvDriveCommand.new()
 var _out := ""
@@ -87,11 +88,15 @@ func _run() -> void:
 				await _begin(_app.menu.shifts.trip_session())
 			"stelle":
 				var hall: TvHallPanel = _app._hall
-				while hall._place < part[2].to_int():
-					hall.shift.inspect(TvShift.PLACES[hall._place][0], [])
-					hall._place += 1
-				hall.place_wanted.emit(TvShift.PLACES[hall._place][0] if hall.walking() else &"cab")
-				hall._show()
+				var number := part[2].to_int()
+				if number < TvShift.PLACES.size():        # ein Bild der Stelle, ohne hinzulaufen
+					_app.systems.rendering.stroll_act(&"sit", -1)
+					_app.systems.rendering.show_hall(TvShift.PLACES[number][0])
+					_app._pad.visible = false
+					hall._here = TvShift.PLACES[number][0]
+					hall._show()
+				else:
+					OnFoot.new(_app).sit_down()
 				for i in 30:
 					_app._physics_process(1.0 / 60.0)
 				await _shot(part[1])

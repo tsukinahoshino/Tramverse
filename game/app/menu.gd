@@ -59,6 +59,7 @@ var leave := Callable()
 var _at_start := false
 var _free_course := 0
 var _car := ""       # Kennung des gewählten Wagens
+var _number := 0     # seine gewünschte Wagennummer, 0 für irgendeine
 var _work_car := ""   # Kennung des gewählten Arbeitswagens
 var _work_task := &""
 var _tt_day := ""
@@ -91,6 +92,7 @@ func enter_city(entry: Dictionary) -> void:
 	package = entry
 	_free_course = 0
 	_car = ""
+	_number = 0
 	_tt_day = ""
 	_tt_line = ""
 	_tt_way = ""
@@ -295,22 +297,55 @@ func _conditions(daytime: bool, traffic: bool, switches: bool, weather := true, 
 	return out
 
 
-## Auswahl der Fahrgastwagen. automatic: Text für den Eintrag ohne eigene Wahl.
-func car_picker(automatic: String, chosen := Callable()) -> OptionButton:
+## Auswahl der Fahrgastwagen und darunter ihrer Wagennummer. automatic: Text für den Eintrag ohne eigene Wahl.
+func car_picker(automatic: String, chosen := Callable()) -> Control:
+	var both := VBoxContainer.new()
+	both.add_theme_constant_override("separation", 8)
 	var picker := OptionButton.new()
+	var numbers := OptionButton.new()
 	picker.name = "Wagenwahl"
-	picker.custom_minimum_size = Vector2(0, 54)
-	picker.add_theme_font_size_override("font_size", 18)
+	numbers.name = "Nummernwahl"
+	for choice: OptionButton in [picker, numbers]:
+		choice.custom_minimum_size = Vector2(0, 54)
+		choice.add_theme_font_size_override("font_size", 18)
+		both.add_child(choice)
 	picker.add_item(automatic)
+	var list := func() -> void:
+		numbers.clear()
+		numbers.add_item("Beliebige Wagennummer", 0)
+		for number: int in _numbers_of(_car):
+			var given: String = _parts_of(_car).get("names", {}).get(number, "")
+			numbers.add_item("Wagen %d%s" % [number, " „%s“" % given if given != "" else ""], number)
+			if number == _number:
+				numbers.select(numbers.item_count - 1)
+		numbers.visible = numbers.item_count > 2
 	for i in shifts.pool.size():
 		picker.add_item(shifts.pool[i][1])
 		if shifts.pool[i][0] == _car:
 			picker.select(i + 1)
 	picker.item_selected.connect(func(i: int) -> void:
 		_car = shifts.pool[i - 1][0] if i > 0 else ""
+		_number = 0
+		list.call()
 		if chosen.is_valid():
 			chosen.call())
-	return picker
+	numbers.item_selected.connect(func(i: int) -> void:
+		_number = numbers.get_item_id(i)
+		if chosen.is_valid():
+			chosen.call())
+	list.call()
+	return both
+
+
+func _parts_of(car: String) -> Dictionary:
+	for entry: Array in shifts.pool:
+		if entry[0] == car:
+			return entry[2] if entry.size() > 2 else {}
+	return {}
+
+
+func _numbers_of(car: String) -> Array:
+	return _parts_of(car).get("numbers", [])
 
 
 func _door_choice() -> Control:
@@ -320,7 +355,7 @@ func _door_choice() -> Control:
 # --- Sitzungen ---------------------------------------------------------------------------------------------------------
 
 func free_session(course: String, mode := &"free") -> Dictionary:
-	return {"mode": mode, "course": course, "date": day, "second": start_second(), "vehicle": own_car()}
+	return {"mode": mode, "course": course, "date": day, "second": start_second(), "vehicle": own_car(), "number": own_number()}
 
 
 ## Gewählter Wagen, leer für den, den die Simulation einteilt.
@@ -328,9 +363,14 @@ func own_car() -> String:
 	return _car if shifts.pool.any(func(entry: Array) -> bool: return entry[0] == _car) else ""
 
 
+## Gewünschte Nummer dieses Wagens, 0 für irgendeine.
+func own_number() -> int:
+	return _number if _numbers_of(own_car()).has(_number) else 0
+
+
 func trip_session(trip: TvTrip, date: String, mode := &"timetable", call_index := 0) -> Dictionary:
 	return {"mode": mode, "course": String(trip.course_id), "trip": trip.trip_id, "call": call_index, "date": date, "second": maxi(0, trip.departures[call_index] - (TvShift.PLATFORM_LEAD_S if call_index == 0 else 60)),
-		"vehicle": own_car() if mode == &"timetable" else ""}
+		"vehicle": own_car() if mode == &"timetable" else "", "number": own_number() if mode == &"timetable" else 0}
 
 
 ## Wo ein Dienst beginnen darf: am ersten Halt der Fahrt, unterwegs nur am Hauptbahnhof und am Betriebshof. Halte derselben Station zählen einmal.

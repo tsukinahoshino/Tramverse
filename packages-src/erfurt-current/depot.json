@@ -1,0 +1,394 @@
+{
+ "format": "tramverse.depot",
+ "format_version": "1.16.0",
+ "package_id": "erfurt-current",
+ "name": "Betriebshof Urbicher Kreuz, Abstellhalle",
+ "use": "stabling",
+ "style": "concrete_beams",
+ "exit_azimuth_deg": 326.3,
+ "length_m": {
+  "value": 186.89,
+  "meta": "mt-halle-masse"
+ },
+ "width_m": {
+  "value": 22.34,
+  "meta": "mt-halle-masse"
+ },
+ "skew_m": 0.0,
+ "roof": {
+  "profile": [
+   [
+    0.0,
+    6.64
+   ],
+   [
+    22.34,
+    6.64
+   ]
+  ],
+  "meta": "mt-halle-masse"
+ },
+ "frames": {
+  "z_m": [
+   6.23,
+   12.46,
+   18.69,
+   24.92,
+   31.15,
+   37.38,
+   43.61,
+   49.84,
+   56.07,
+   62.3,
+   68.53,
+   74.76,
+   80.99,
+   87.22,
+   93.45,
+   99.68,
+   105.91,
+   112.14,
+   118.37,
+   124.6,
+   130.83,
+   137.06,
+   143.29,
+   149.52,
+   155.75,
+   161.98,
+   168.21,
+   174.44,
+   180.67
+  ],
+  "meta": "mt-halle-tragwerk"
+ },
+ "clear_m": {
+  "value": 5.1,
+  "meta": "mt-halle-tragwerk"
+ },
+ "wire_m": {
+  "value": 4.95,
+  "meta": "mt-halle-tragwerk"
+ },
+ "tracks": [
+  {
+   "number": "40",
+   "line": [
+    [
+     3.27,
+     -0.01
+    ],
+    [
+     3.27,
+     186.88
+    ]
+   ],
+   "meta": "mt-halle-gleise"
+  },
+  {
+   "number": "41",
+   "line": [
+    [
+     7.27,
+     -0.01
+    ],
+    [
+     7.27,
+     186.88
+    ]
+   ],
+   "meta": "mt-halle-gleise"
+  },
+  {
+   "number": "42",
+   "line": [
+    [
+     11.27,
+     -0.01
+    ],
+    [
+     11.27,
+     186.88
+    ]
+   ],
+   "meta": "mt-halle-gleise"
+  },
+  {
+   "number": "43",
+   "line": [
+    [
+     15.01,
+     -0.01
+    ],
+    [
+     15.01,
+     186.88
+    ]
+   ],
+   "meta": "mt-halle-gleise"
+  },
+  {
+   "number": "44",
+   "line": [
+    [
+     19.19,
+     -0.01
+    ],
+    [
+     19.19,
+     186.88
+    ]
+   ],
+   "meta": "mt-halle-gleise"
+  }
+ ],
+ "stand": {
+  "track": 2,
+  "nose_m": 13.0,
+  "meta": "mt-halle-platz"
+ },
+ "skylights": [
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 9.7,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 22.2,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 34.7,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 47.0,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 59.4,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 71.8,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 84.2,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 92.3,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 102.8,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 115.2,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 127.6,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 140.0,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 152.4,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 164.8,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 5.1,
+   "z_m": 177.2,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 9.7,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 22.2,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 34.7,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 47.0,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 59.4,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 71.8,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 84.2,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 92.3,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 102.8,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 115.2,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 127.6,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 140.0,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 152.4,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 164.8,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  },
+  {
+   "kind": "dome",
+   "x_m": 17.15,
+   "z_m": 177.2,
+   "width_m": 1.5,
+   "length_m": 1.5,
+   "meta": "mt-halle-oberlichter"
+  }
+ ],
+ "look_meta": "mt-halle-aussehen",
+ "meta": "mt-halle-masse"
+}

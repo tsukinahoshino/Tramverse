@@ -246,13 +246,29 @@ DOOR_LIGHTS = {"skoda-46t-frankfurt", "skoda-47t-cottbus", "tramlink-erfurt"}
 
 # Wagen mit dem Pult der Erfurter Combinos. Belegt ist es für die Wagen 703 und 724, bei den übrigen Bauarten angenommen.
 ERFURT_DESK = {"combino-basic-erfurt", "combino-advanced-erfurt", "combino-advanced3-erfurt", "combino-classic-erfurt", "combino-advanced3-doppel-erfurt", "combino-classic-doppel-erfurt"}
+# Fotos, aus denen Farben und Front des Modells stammen: Kennung, Titel, Seite, Aufnahmetag, abgerufen am 2. Januar 2027. Die Fotos liegen nicht im Repository.
+FORCITY_SIDE = ("transphoto-47t-seite", "Cottbus, Škoda 47T Nr. 1 und 2 gekuppelt, Seitenansicht", "https://transphoto.org/photo/2068283/", "2025-01-29")
+LOOK_PHOTOS = {
+    "skoda-46t-frankfurt": [("transphoto-46t", "Frankfurt (Oder), Škoda 46T Nr. 313 und 314 im Betriebshof Neuberesinchen", "https://transphoto.org/photo/2143033/", None), FORCITY_SIDE],
+    "skoda-47t-cottbus": [("transphoto-47t", "Cottbus, Škoda 47T Nr. 1", "https://transphoto.org/photo/1958172/", "2024-06-06"), FORCITY_SIDE],
+    "skoda-48t": [("transphoto-48t", "Brandenburg an der Havel, Škoda 48T Nr. 110", "https://transphoto.org/photo/2162324/", "2025-08-15"), FORCITY_SIDE],
+}
+LOOK_NOTE = ("Farben, Eckpfosten, Zielfeld, Maske, Lampen und Form der Front nach Fotos. Die Höhen und Tiefen sind aus der Seitenansicht des 47T ausgemessen, Maßstab ist eine "
+             "angenommene Dachkante von 3,20 m. Die Farbwerte sind geschätzt. Im Modell steht die Nummer {}, das Spiel setzt die des Wagens ein.")
+# Fotos, nach denen die Wagennummern am Modell sitzen: Kennung, Wagen auf dem Bild, Seite, Aufnahme. Abgerufen am 2. Januar 2027, nicht im Repository.
+NUMBER_PHOTOS = {
+    "combino-basic-erfurt": [("624", "2164186")], "combino-advanced-erfurt": [("645", "1923184"), ("648", "2341846")], "combino-advanced3-erfurt": [("701", "2293552")],
+    "combino-classic-erfurt": [("718", "2326465"), ("724", "2269204")], "combino-advanced3-doppel-erfurt": [("701", "2293552")], "combino-classic-doppel-erfurt": [("718", "2326465"), ("724", "2269204")],
+    "tramlink-erfurt": [("805", "2302535")], "combino-potsdam": [("404", "2039840")], "combino-xl-potsdam": [("412", "1944933"), ("414", "2201620")],
+    "variobahn-potsdam": [("425", "2201615")], "tramlink-potsdam": [("441", "2223941")], "mgt6d-brandenburg": [("103", "2300016")],
+}
 # Bedienelemente des Aufrüstens, siehe _desk(). Die Vorlage bringt sie mit, Arbeitswagen haben sie nicht.
 PREPARE = {"deadman", "battery", "cab-key", "door-front", "interior-light", "fault"}
 
 
 def _desk(cab, t, meta):
     """Fahrerstand eines Fahrgastwagens: Schalter des Aufrüstens, neue Lampen und bei Tatra Pedale statt Hebel."""
-    cab["format_version"] = "1.5.0"
+    cab["format_version"] = "1.6.0" if "desk" in cab else "1.5.0"
     slide, turn = ({"kind": "slide", "axis": "y", "min": 0, "max": -0.004}, {"kind": "rotate", "axis": "x", "min": -20, "max": 20})
     row = lambda name, function, element, motion, back, touch, keys: {
         "id": name, "function": function, "element": element, "node": f"Pult/{name}", "motion": motion, "positions": [], "returns_to": back,
@@ -352,6 +368,37 @@ def _coupled(t, units):
                      "gleichzeitig gehobene Stromabnehmer und die gemeinsame Steuerung aller Wagen vom vorderen Fahrerstand aus sind angenommen."}
 
 
+def look(folder, key, number):
+    """Nachweise für Farben und Front nach Fotos: (Quellen, Herkunftsangabe)."""
+    photos = [{"id": f"src-{i}", "kind": "web", "title": title, "publisher": "transphoto.org", "reference": link, "license_id": "lic-fakten", "source_date": day,
+               "retrieved_on": "2027-01-02", "crs": None} for i, title, link, day in LOOK_PHOTOS[folder]]
+    return photos, {"id": f"mt-{key}-aussehen", "source_ids": [photo["id"] for photo in photos], "evidence": "derived", "captured_on": "2027-01-02", "valid_from": None, "valid_to": None,
+                    "quality": 4, "workflow": "raw", "note": LOOK_NOTE.format(number)}
+
+
+def numbers(folder, key):
+    """Nachweise für die Lage der Wagennummern."""
+    photos = [{"id": f"src-nummer-{number}", "kind": "web", "title": f"{PASSENGER.get(folder, {}).get('home', 'Potsdam')}, Wagen {number}", "publisher": "transphoto.org",
+               "reference": f"https://transphoto.org/photo/{photo}/", "license_id": "lic-fakten", "source_date": None, "retrieved_on": "2027-01-02", "crs": None} for number, photo in NUMBER_PHOTOS[folder]]
+    return photos, {"id": f"mt-{key}-nummernlage", "source_ids": [photo["id"] for photo in photos], "evidence": "derived", "captured_on": "2027-01-02", "valid_from": None, "valid_to": None,
+                    "quality": 4, "workflow": "raw", "note": "Platz, Farbe und Größe der Wagennummer nach Fotos geschätzt, auf die übrigen Wagen der Bauart übertragen. Schriftart angenähert."}
+
+
+def refresh(out, name, photos, meta, exports=None):
+    """Nachweise in einem von Hand gepflegten Ordner erneuern, auf Wunsch auch das Modell."""
+    provenance = json.loads((out / "provenance.json").read_text(encoding="utf-8"))
+    provenance["sources"] = [s for s in provenance["sources"] if s["id"] not in meta["source_ids"]] + photos
+    provenance["metas"] = [m for m in provenance["metas"] if m["id"] != meta["id"]] + [meta]
+    (out / "provenance.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    shutil.copyfile(exports / f"{name}.glb", out / "model.glb")
+
+
+def template(exports):
+    """Der 48T ist die Vorlage: Daten und Nachweise stehen von Hand in seinem Ordner, von hier kommen nur das Modell und die Nachweise zu seinem Aussehen."""
+    out = ROOT / "vehicles-src" / "skoda-48t"
+    refresh(out, "BRB_Skoda_48T", *look("skoda-48t", "48t", "110"), exports)
+
+
 def write(folder, exports):
     guest = PASSENGER.get(folder)
     if guest:
@@ -415,10 +462,13 @@ def write(folder, exports):
                                ("indicators_left", "Light_Blinker_L"), ("indicators_right", "Light_Blinker_R"))}
     names = {"headlights": "Scheinwerfer", "taillights": "Schlusslicht", "brakelights": "Bremslicht", "indicators_left": "BlinkerLinks", "indicators_right": "BlinkerRechts"}
     tail = [""] if len(bars) == 1 else [str(i + 1) for i in range(len(bars))]
+    plates = [[f"{node(p['wagen'])}/Wagennummer{'AB'[i] if len(found) > 1 else ''}_{p['nummer']}" for i, p in enumerate(found)] for found in
+              ([p for n, p in parts.items() if re.fullmatch(r"Nummer_\d+", n) and p["zug"] == unit] for unit in range(units)) if found]
     visual = {"scene": f"vehicles/vh-{folder}/model.scn", "body_nodes": {letters[i]: node(f"Wagon_{i + 1:02d}") for i in range(len(wagons))},
               "bogie_nodes": {a["id"]: "Drehgestell" + a["id"].upper() for a in axles},
               "part_nodes": {"doors": door_nodes, "wheelsets": {a["id"]: [f"Drehgestell{a['id'].upper()}/Achse{k + 1}" for k in range(b["achsen"])] for a, b in zip(axles, bogies)},
                              "pantographs": [[f"{node(p['wagen'])}/{part}{x}" for part in ("Unterarm", "Oberarm", "Wippe")] for p, x in zip(bars, tail)],
+                             **({"fleet_numbers": plates} if plates else {}),
                              **({"door_lights": {d: [f"{path}/Leuchte" for path in paths] for d, paths in door_nodes.items()}} if folder in DOOR_LIGHTS else {}),
                              **{end: [f"{n}/{names[end]}" for n in found] for end, found in ends.items()}}}
     if not doors:
@@ -468,7 +518,8 @@ def write(folder, exports):
         "metas": [entry(fleet, sources, "single_source", 3, f"{name}, {home}: {note}" if guest else f"{name}, " + (f"Baujahr {year}, " if year else "") + f"{home}: {use}. {note}"),
                   entry(build, [t["source"], *t.get("more", ())], "single_source", 4, t["note"]),
                   entry(assumed, [], "assumed", 5, "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, "
-                        "Kennlinien und Zuladung." + (f" Dazu {t['guess']}" if guest else " Fahrgäste befördert der Wagen im Spiel nicht.")),
+                        "Kennlinien und Zuladung." + (f" Dazu {t['guess']}" if guest else " Fahrgäste befördert der Wagen im Spiel nicht.")
+                        + (" Lichtleisten an den Türen: Farben und Verhalten nach Angabe eines Fahrgasts, Lage und Form angenommen." if folder in DOOR_LIGHTS else "")),
                   entry(unknown, [], "unknown", 5, "Wert nicht gefunden.")]}
     if folder in ERFURT_DESK:
         seen = "Wagen 724" if "classic" in folder else "Wagen 703" if "advanced3" in folder else None
@@ -477,6 +528,14 @@ def write(folder, exports):
         provenance["metas"].append({**entry(f"mt-{key}-pult", [s for s, *_ in DESK_PHOTOS], "derived" if seen else "assumed", 4 if seen else 5,
                                             (f"Anordnung nach Fotos der Wagen 703 und 724, davon diese Bauart: {seen}. " if seen else "Übertragen vom Pult der Wagen 703 und 724, für diese Bauart liegt kein Foto vor. ")
                                             + "Lage der Platten und Tasten aus beiden Fotos ausgemessen, Maßstab ist ein angenommener Tastenring von 30 mm. Die Fotos liegen nicht im Repository."), "captured_on": "2027-01-02"})
+    if folder in NUMBER_PHOTOS:
+        photos, meta = numbers(folder, key)
+        provenance["sources"] += photos
+        provenance["metas"].append(meta)
+    if folder in LOOK_PHOTOS:
+        photos, meta = look(folder, key, {"skoda-46t-frankfurt": "313", "skoda-47t-cottbus": "1"}[folder])
+        provenance["sources"] += photos
+        provenance["metas"].append(meta)
     if drawn != assumed:
         provenance["metas"].append(entry(drawn, [guest["drawing"][0]], "derived", 4, guest["drawing"][1]))
     if folder in ATTACHMENTS:
@@ -498,4 +557,10 @@ if __name__ == "__main__":
     done = [folder for folder in [*CARS, *PASSENGER] if (exports / f"{(CARS.get(folder) or [PASSENGER.get(folder, {}).get('model')])[0]}.glb").is_file()]
     for folder in done:
         write(folder, exports)
+    if (exports / "Potsdam_Stadler_Tramlink.glb").is_file():        # ebenfalls von Hand gepflegt
+        refresh(ROOT / "vehicles-src" / "tramlink-potsdam", "Potsdam_Stadler_Tramlink", *numbers("tramlink-potsdam", "tlp"), exports)
+        done.append("tramlink-potsdam")
+    if (exports / "BRB_Skoda_48T.glb").is_file():
+        template(exports)
+        done.append("skoda-48t")
     print("geschrieben:", ", ".join(done))

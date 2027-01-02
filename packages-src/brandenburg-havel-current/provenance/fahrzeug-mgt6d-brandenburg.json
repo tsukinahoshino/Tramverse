@@ -46,6 +46,17 @@
    "source_date": null,
    "retrieved_on": "2026-12-26",
    "crs": null
+  },
+  {
+   "id": "src-nummer-103",
+   "kind": "web",
+   "title": "Brandenburg an der Havel, Wagen 103",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/2300016/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
   }
  ],
  "metas": [
@@ -96,6 +107,19 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Wert nicht gefunden."
+  },
+  {
+   "id": "mt-mgt6dbrandenburg-nummernlage",
+   "source_ids": [
+    "src-nummer-103"
+   ],
+   "evidence": "derived",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Platz, Farbe und Größe der Wagennummer nach Fotos geschätzt, auf die übrigen Wagen der Bauart übertragen. Schriftart angenähert."
   }
  ]
 }

@@ -633,6 +633,19 @@
      "DrehgestellD3/Achse2"
     ]
    },
+   "pantographs": [
+    [
+     "WagenC/Unterarm",
+     "WagenC/Oberarm",
+     "WagenC/Wippe"
+    ]
+   ],
+   "fleet_numbers": [
+    [
+     "WagenA/WagennummerA_425",
+     "WagenE/WagennummerB_425"
+    ]
+   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -649,13 +662,6 @@
    "indicators_right": [
     "WagenA/BlinkerRechts",
     "WagenE/BlinkerRechts"
-   ],
-   "pantographs": [
-    [
-     "WagenC/Unterarm",
-     "WagenC/Oberarm",
-     "WagenC/Wippe"
-    ]
    ]
   }
  },

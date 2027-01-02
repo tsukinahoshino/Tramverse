@@ -143,7 +143,7 @@ func _check(what: String, found: float, wanted: float) -> void:
 		_fail.call("%s liegt bei %.3f m statt %.3f m" % [what, found, wanted])
 
 
-## Übernimmt das Netz eines Knotens. Danach liegt origin im Nullpunkt. lining zieht die Außenhaut innen aus: "hell" wie im Fahrgastraum, "eigen" in der Farbe der Haut.
+## Übernimmt das Netz eines Knotens. Danach liegt origin im Nullpunkt. lining zieht Außenhaut, Fensterdichtungen und Faltenbalg innen aus: "hell" wie im Fahrgastraum, "eigen" in der Farbe der Haut.
 ## keep(Schwerpunkt) wählt Dreiecke aus, only Materialien nach Namensanfang.
 func _take(into: Builder, name: String, origin: Vector3, lining := "", only := [], keep := Callable(), pose := Transform3D.IDENTITY) -> void:
 	var node := _nodes[name][0] as MeshInstance3D
@@ -176,8 +176,8 @@ func _take(into: Builder, name: String, origin: Vector3, lining := "", only := [
 			indices = kept
 		var plain := material in ["lack", "farbe", "innen"]
 		into.add(material, points, normals, indices, look.albedo_color if plain else Color.WHITE)
-		if lining and (material == "lack" or label.begins_with("Dach_")):
-			_line(into, points, normals, indices, origin.z, LINING if lining == "hell" else look.albedo_color)
+		if lining and (material == "lack" or label.begins_with("Dach_") or label.begins_with("Gummi_")):
+			_line(into, points, normals, indices, origin.z, LINING if lining == "hell" and not label.begins_with("Gummi_") else look.albedo_color)
 
 
 ## Rückt Haltestange und Entwerter der vordersten Tür hinter die Wand des eigens gebauten Fahrerraums, Deckenstangen enden an ihr.
@@ -208,6 +208,9 @@ func _line(into: Builder, points: PackedVector3Array, normals: PackedVector3Arra
 	var inward := normals.duplicate()
 	for i in inward.size():
 		inward[i] = -inward[i]
+	points = points.duplicate()
+	for edge in _cab_edges():
+		indices = _cut(points, inward, indices, edge - front)
 	var light := PackedInt32Array()
 	var dark := PackedInt32Array()
 	for t in range(0, indices.size(), 3):
@@ -215,6 +218,44 @@ func _line(into: Builder, points: PackedVector3Array, normals: PackedVector3Arra
 		(dark if _in_cab(z) else light).append_array([indices[t], indices[t + 2], indices[t + 1]])
 	into.add("innen", points, inward, light, color)
 	into.add("innen", points, inward, dark, CAB_LINING if own_cockpit else CAB_LINING_LIGHT)
+
+
+## Grenzen zwischen Fahrerraum und Fahrgastraum, Tiefe ab Fahrzeugnase, passend zu _in_cab().
+func _cab_edges() -> Array[float]:
+	var out: Array[float] = []
+	for cab: Dictionary in _profile.cabs:
+		out.append(CAB_M if cab.position == "front" else _length - CAB_M)
+	var count := int(_profile.get("coupling", {}).get("count", 1))
+	for k in range(1, count):
+		out.append(_length / count * k + CAB_M + COUPLER_M / 2.0)
+	return out
+
+
+## Teilt Dreiecke an der Ebene z = at, sonst verläuft die Farbgrenze im Zickzack. points und normals wachsen um die Schnittpunkte.
+static func _cut(points: PackedVector3Array, normals: PackedVector3Array, indices: PackedInt32Array, at: float) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	for t in range(0, indices.size(), 3):
+		var depth := Vector3(points[indices[t]].z, points[indices[t + 1]].z, points[indices[t + 2]].z)
+		if depth[depth.min_axis_index()] > at - 0.001 or depth[depth.max_axis_index()] < at + 0.001:
+			out.append_array([indices[t], indices[t + 1], indices[t + 2]])
+			continue
+		var halves := [PackedInt32Array(), PackedInt32Array()]
+		for k in 3:
+			var a := indices[t + k]
+			var b := indices[t + (k + 1) % 3]
+			var side := int(depth[k] > at)
+			halves[side].append(a)
+			if side == int(depth[(k + 1) % 3] > at):
+				continue
+			var w := (at - points[a].z) / (points[b].z - points[a].z)
+			for half: PackedInt32Array in halves:
+				half.append(points.size())
+			points.append(points[a].lerp(points[b], w))
+			normals.append(normals[a].lerp(normals[b], w).normalized())
+		for half: PackedInt32Array in halves:
+			for k in range(1, half.size() - 1):
+				out.append_array([half[0], half[k], half[k + 1]])
+	return out
 
 
 func _in_cab(z: float) -> bool:
@@ -254,6 +295,15 @@ func _body(i: int, front: float) -> void:
 		_take(kit, name, origin)
 	for name: String in _parts(wagon, "Cockpit_") if own_cockpit else []:
 		_take(kit, name, origin, "", CAB_PARTS)
+	# Wagennummer und Name als eigene Knoten: Die App schreibt jedem Wagen seine Nummer, den Namen trägt nur der getaufte.
+	var plates: Array = _profile.visual.get("part_nodes", {}).get("fleet_numbers", [])
+	for row: Array in plates:
+		for target: String in row:
+			if target.get_base_dir() == path:
+				_plate(_parts(wagon, "Nummer_"), target, origin)
+	for entry: Dictionary in _profile.get("operation", {}).get("fleet_names", []):
+		if entry.node.get_base_dir() == path:
+			_plate(_parts(wagon, "Wagenname_"), entry.node, origin, false)
 	var flaps := _parts(wagon, "Flap_")
 	for name: String in _parts(wagon, "Coupler_"):
 		var bolt := _place(name)
@@ -281,11 +331,11 @@ func _body(i: int, front: float) -> void:
 	for name in _named("Bellows_"):
 		var at := _place(name).z
 		if absf(at - front) < TOLERANCE_M:
-			_take(kit, name, origin, "", [], func(p: Vector3) -> bool: return p.z > -BELLOWS_OVERLAP_M)
+			_take(kit, name, origin, "eigen", [], func(p: Vector3) -> bool: return p.z > -BELLOWS_OVERLAP_M)
 		elif absf(at - front - length) < TOLERANCE_M:
 			# Etwas schmaler, damit die Hälften in der Überlappung nicht flimmern
 			var slim := Transform3D(Basis.from_scale(Vector3(0.992, 0.996, 1.0)), Vector3.ZERO)
-			_take(kit, name, origin, "", [], func(p: Vector3) -> bool: return p.z < length + BELLOWS_OVERLAP_M, slim)
+			_take(kit, name, origin, "eigen", [], func(p: Vector3) -> bool: return p.z < length + BELLOWS_OVERLAP_M, slim)
 	var shell := _mesh(kit)
 	_attach.call(_root, path + "/Kasten", shell)
 	var half: float = _profile.width_m.value / 2.0
@@ -295,6 +345,17 @@ func _body(i: int, front: float) -> void:
 	_doors(wagon, body, origin)
 	_lights(wagon, path, origin)
 	_pantographs(wagon, body, origin)
+
+
+func _plate(names: Array, target: String, origin: Vector3, shown := true) -> void:
+	if names.size() != 1:
+		_fail.call("%s braucht genau ein Schild im Modell, gefunden %d" % [target, names.size()])
+		return
+	var kit := Builder.new()
+	_take(kit, names[0], origin)
+	var plate := _mesh(kit)
+	plate.visible = shown
+	_attach.call(_root, target, plate)
 
 
 ## Sitzt zwischen Kasten i und dem nächsten eine Kupplung?

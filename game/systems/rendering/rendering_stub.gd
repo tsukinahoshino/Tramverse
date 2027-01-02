@@ -56,12 +56,32 @@ func start_walk(_from_course: StringName, _to_course: StringName) -> PackedFloat
 	return PackedFloat64Array()
 
 
-func walk_hall(_from: StringName, _to: StringName) -> PackedFloat64Array:
-	return PackedFloat64Array()
+func start_stroll(_stuck: int) -> bool:
+	return false
+
+
+func stroll(_move: Vector2, _turn: Vector2, _run: bool, _delta: float) -> TvStroll:
+	return TvStroll.new()
+
+
+func stroll_act(_action: StringName, _door: int) -> void:
+	pass
+
+
+func mark_place(_place: StringName, _shown: bool) -> void:
+	pass
 
 
 func walk_to(_distance_m: float) -> void:
 	pass
+
+
+func set_fleet_number(_number: int) -> void:
+	pass
+
+
+func fleet_number(_course_id: StringName) -> int:
+	return 0
 
 
 func mirror() -> Texture2D:

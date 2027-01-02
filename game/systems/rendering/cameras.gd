@@ -75,9 +75,14 @@ func sit(eye: Dictionary, body: Node3D, look := true) -> void:
 
 
 ## Ruhiger Standpunkt im Wagen mit dem jetzigen Blick, im Rahmen des ersten Kastens: cab oder passenger.
-func inside(where: StringName, length_m: float) -> Transform3D:
+## Wo ein Fahrgast frei steht, sagt der Knoten „Fahrgastblick“ des Wagens. Ältere Pakete haben ihn nicht.
+func inside(where: StringName, body: Node3D, length_m: float) -> Transform3D:
 	var look: Vector2 = _look[where]
-	return Transform3D(Basis.from_euler(Vector3(deg_to_rad(look.y), -deg_to_rad(look.x), 0)), _eye if where == &"cab" else Vector3(-0.30, 1.98, length_m * 0.76))
+	var eye := _eye
+	if where == &"passenger":
+		var place := body.get_node_or_null(^"Fahrgastblick") as Node3D
+		eye = place.position if place else Vector3(0.0, 1.98, length_m * 0.76)
+	return Transform3D(Basis.from_euler(Vector3(deg_to_rad(look.y), -deg_to_rad(look.x), 0)), eye)
 
 
 func set_view(next: StringName) -> void:
@@ -151,7 +156,7 @@ func follow(tram: RefCounted, state: TvVehicleState) -> void:
 		camera.global_transform = _seat.global_transform * Transform3D(gaze, _eye + _head)
 		camera.fov = 58.0
 	elif view == &"passenger":
-		camera.global_transform = (tram.bodies[0] as Node3D).global_transform * inside(view, tram.profile.bodies[0].length_m.value)
+		camera.global_transform = (tram.bodies[0] as Node3D).global_transform * inside(view, tram.bodies[0], tram.profile.bodies[0].length_m.value)
 		camera.fov = 66.0
 	else:
 		_chase(tram, state, look)

@@ -46,6 +46,8 @@ def _package(db, data):
     p = data["package"]
     keys = {"package_id": p["package_id"], "version": p["version"], "contract": p["compatibility"]["contract"], "city": p["city"], "epoch": p["epoch"], "spatial": p["spatial"],
             "rulebook_id": data["signals"]["rulebook_id"], "timezone": data["timetable"]["timezone"], "grid": data["city"]["grid"]}
+    if "depot" in data:          # Halle des Schichtdiensts, liest nur die Darstellung
+        keys["depot"] = {k: v for k, v in data["depot"].items() if k not in ("format", "format_version", "package_id")}
     _put(db, "package", ((k, v if isinstance(v, str) else _json(v)) for k, v in keys.items()))
 
 

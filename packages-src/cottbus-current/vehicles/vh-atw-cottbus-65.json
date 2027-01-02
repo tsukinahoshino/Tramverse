@@ -474,6 +474,18 @@
      "DrehgestellD2/Achse2"
     ]
    },
+   "pantographs": [
+    [
+     "WagenA/Unterarm1",
+     "WagenA/Oberarm1",
+     "WagenA/Wippe1"
+    ],
+    [
+     "WagenB/Unterarm2",
+     "WagenB/Oberarm2",
+     "WagenB/Wippe2"
+    ]
+   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -490,18 +502,6 @@
    "indicators_right": [
     "WagenA/BlinkerRechts",
     "WagenB/BlinkerRechts"
-   ],
-   "pantographs": [
-    [
-     "WagenA/Unterarm1",
-     "WagenA/Oberarm1",
-     "WagenA/Wippe1"
-    ],
-    [
-     "WagenB/Unterarm2",
-     "WagenB/Oberarm2",
-     "WagenB/Wippe2"
-    ]
    ]
   }
  },

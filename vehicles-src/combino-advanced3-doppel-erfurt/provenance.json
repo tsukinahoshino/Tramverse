@@ -79,6 +79,17 @@
    "source_date": "2003-06-29",
    "retrieved_on": "2027-01-02",
    "crs": null
+  },
+  {
+   "id": "src-nummer-701",
+   "kind": "web",
+   "title": "Erfurt, Wagen 701",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/2293552/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
   }
  ],
  "metas": [
@@ -144,6 +155,19 @@
    "quality": 4,
    "workflow": "raw",
    "note": "Anordnung nach Fotos der Wagen 703 und 724, davon diese Bauart: Wagen 703. Lage der Platten und Tasten aus beiden Fotos ausgemessen, Maßstab ist ein angenommener Tastenring von 30 mm. Die Fotos liegen nicht im Repository."
+  },
+  {
+   "id": "mt-combinoadvanced3doppelerfurt-nummernlage",
+   "source_ids": [
+    "src-nummer-701"
+   ],
+   "evidence": "derived",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Platz, Farbe und Größe der Wagennummer nach Fotos geschätzt, auf die übrigen Wagen der Bauart übertragen. Schriftart angenähert."
   }
  ]
 }

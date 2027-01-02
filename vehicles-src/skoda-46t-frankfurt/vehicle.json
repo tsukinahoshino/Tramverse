@@ -594,28 +594,17 @@
      "DrehgestellD3/Achse2"
     ]
    },
-   "headlights": [
-    "WagenA/Scheinwerfer"
-   ],
-   "taillights": [
-    "WagenC/Schlusslicht"
-   ],
-   "brakelights": [
-    "WagenC/Bremslicht"
-   ],
-   "indicators_left": [
-    "WagenA/BlinkerLinks",
-    "WagenC/BlinkerLinks"
-   ],
-   "indicators_right": [
-    "WagenA/BlinkerRechts",
-    "WagenC/BlinkerRechts"
-   ],
    "pantographs": [
     [
      "WagenB/Unterarm",
      "WagenB/Oberarm",
      "WagenB/Wippe"
+    ]
+   ],
+   "fleet_numbers": [
+    [
+     "WagenA/WagennummerA_313",
+     "WagenC/WagennummerB_313"
     ]
    ],
    "door_lights": {
@@ -641,7 +630,24 @@
     "t6": [
      "WagenC/TuerT6A/Leuchte"
     ]
-   }
+   },
+   "headlights": [
+    "WagenA/Scheinwerfer"
+   ],
+   "taillights": [
+    "WagenC/Schlusslicht"
+   ],
+   "brakelights": [
+    "WagenC/Bremslicht"
+   ],
+   "indicators_left": [
+    "WagenA/BlinkerLinks",
+    "WagenC/BlinkerLinks"
+   ],
+   "indicators_right": [
+    "WagenA/BlinkerRechts",
+    "WagenC/BlinkerRechts"
+   ]
   }
  },
  "meta": "mt-skoda46tfrankfurt-wagenpark"

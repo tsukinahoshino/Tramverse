@@ -48,6 +48,17 @@
    "crs": null
   },
   {
+   "id": "src-nummer-425",
+   "kind": "web",
+   "title": "Potsdam, Wagen 425",
+   "publisher": "transphoto.org",
+   "reference": "https://transphoto.org/photo/2201615/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
    "id": "src-video-variobahn-435",
    "kind": "photo",
    "title": "Videoaufnahme der Variobahn 435 an einer Haltestelle in Potsdam",
@@ -107,6 +118,19 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Wert nicht gefunden."
+  },
+  {
+   "id": "mt-variobahnpotsdam-nummernlage",
+   "source_ids": [
+    "src-nummer-425"
+   ],
+   "evidence": "derived",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Platz, Farbe und Größe der Wagennummer nach Fotos geschätzt, auf die übrigen Wagen der Bauart übertragen. Schriftart angenähert."
   },
   {
    "id": "mt-variobahnpotsdam-umrichter",

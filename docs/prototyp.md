@@ -50,6 +50,8 @@ Jeder Fahrplan gilt nur an den Tagen, die das Paket nennt, in Brandenburg montag
 | Vorschläge auf der Tafel links, etwa Leitstelle rufen oder Tür sperren | antippen | 1, 2, 3 … |
 | IBIS (am PC) | – | K |
 | Kamera, Pause | oben rechts | C, Esc |
+| Zu Fuß in der Halle: laufen, umsehen | Laufstick links, rechts ziehen | WASD, Maus |
+| Zu Fuß: schneller, Tür oder Hinsetzen, in die Hocke, Beobachtung melden | Stick weit auslenken, Taster unten, antippen | Umschalt, E, C, 1 bis 5 |
 
 Bei Dämmerung, Nacht, Regen, Schnee oder Nebel ist das Fahrlicht beim Übernehmen schon an, außer in der Abfahrtkontrolle. Unter Pause lassen sich Wetter (außer in der Karriere), Weichenautomatik, Grafik, Helligkeit und Lautstärke ändern, alles Weitere unter Einstellungen.
 
@@ -109,7 +111,7 @@ Auf Android ist das Gerät schon angemeldet. Der Aufbau folgt einem Foto aus dem
 
 1. **Dienst wählen:** kurz (zwei Fahrten, Vorgabe), mittel (etwa 2 Stunden) oder voll (bis 8 Stunden mit Pause). Linie und Fahrten kommen aus dem Fahrplan im Paket.
 2. **Wagen:** selbst wählen oder zufällig zuteilen lassen.
-3. **Halle:** Rundgang zu Front, Türen, Fahrwerken, Dach und Innenraum. Du kommst durch die Tür in der Stirnwand herein und gehst zu Fuß: zum Wagen, an ihm entlang, in die Hocke vor dem Fahrwerk, über die Treppe auf den Dachstand, durch den Fahrgastraum und auf den Fahrersitz. Ziehen dreht dabei den Kopf, „Überspringen“ beendet den Weg. Die Halle ist eine erfundene Kulisse und so beschriftet, ein echter Betriebshof braucht dessen Gleisdaten.
+3. **Halle:** Rundgang zu Front, Türen, Fahrwerken, Dach und Innenraum, seit 0.2.7 selbst zu Fuß und in beliebiger Reihenfolge. Gelbe Ringe zeigen die Stellen, eine Liste hakt ab, was gesehen ist. Wagentüren und die Tür der Halle öffnest du selbst. Eine Stelle zählt, sobald du dort stehst und hinsiehst: vor der Front, an einer offenen Tür, in der Hocke neben einem Fahrwerk, auf dem Dachstand und nach einem Gang durch den Wagen. Auffälliges tippst du in der Liste an. Zuletzt setzt du dich auf den Fahrersitz; fehlt noch etwas, fragt die App nach. Die Halle ist je Stadt dem echten Betriebshof nachgebaut, daneben stehen weitere Wagen der Stadt. Was gemessen, aus Fotos geschätzt und angenommen ist, steht in `docs/geoimport.md` unter „Halle des Betriebshofs“.
 4. **Aufrüsten:** 15 Schritte in fester Reihenfolge, von der Batterie über Stromabnehmer, Licht, Türen und Totmann bis zu Bremsprobe und Ziel. Die Uhr läuft bis zur Ausfahrt mit.
 5. **Fahren:** nach Fahrplan. Zwischen zwei Fahrten springt die Uhr zur nächsten Abfahrt, weil die Pakete nur einen Ausschnitt der Linien enthalten.
 6. **Ablösung und Abrechnung:** Wagen sichern, Mängel übergeben. Die Abrechnung zählt Pünktlichkeit, Sicherheit und gefundene, übersehene und falsch gemeldete Mängel. An Endhalten lässt sich zwischenspeichern.
@@ -389,13 +391,28 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | KI-Bahnen bei Frost mit Einzeltüren in Potsdam und Brandenburg | ebenso, keine Bahn bleibt am Eis liegen |
 | Dasselbe mit Autos ohne Frost, vier Läufe von 11 bis 12 Minuten | ebenso, kein Auto in einer Bahn |
 
+### Hallen, selbst laufen, Wagennummern, Innenkamera (0.2.7), 2. Januar 2027
+
+Stand der Übergabe, noch nicht veröffentlicht.
+
+| Ausgeführt | Ergebnis |
+| --- | --- |
+| `shift_tests.gd` mit Rundgang zu Fuß | Brandenburg 392, Potsdam 714, Erfurt 814, Cottbus 287, Frankfurt (Oder) 169 Prüfungen, kein Fehler |
+| `ibis_tests.gd` Brandenburg | 67 Prüfungen, kein Fehler |
+| `app_tests.gd` Erfurt | 152 Prüfungen, 1 Fehler: „Vorn am Wagen stehen Linie 3 und das Ziel“. Die Prüfung kannte die in Wörter geteilte Schrift auf gewölbten Fronten nicht. Sie ist angepasst, aber nicht wiederholt |
+| `test_contracts.py` | 16 bestanden, 2 übersprungen |
+| GUT einzeln: `test_hall_walk`, `test_hall_light`, `test_line_signs`, `test_car_numbers`, `test_passenger_view` | alle bestanden |
+| Fahrgastraum der 32 Wagen in den fünf Städten (`saloon.gd`, beim Bau der Pakete) | keine Löcher mehr. Vorher sah man bei den nachgemessenen Bauarten am Gelenk, am Boden oder an den Fensterrahmen nach draußen |
+
+Nicht ausgeführt: der vollständige Lauf von `pytest tests`, `app_tests.gd` in den anderen Städten, Zufallsbediener mit dem neuen Laufen, echtes Handy. Nach den Läufen oben kamen noch die Bodenhöhe am Anfang des Gangs (`saloon.gd`) und die Hilfezeile am PC (`stroll_pad.gd`) dazu.
+
 ### Crashtest (0.2.6), 2. Januar 2027
 
 Ein Zufallsbediener (`game/tests/stress/monkey.gd`) tippt, zieht, drückt Tasten, wechselt Modi, Wagen und Städte, bricht Ladevorgänge ab, dreht das Fenster und schickt die App in den Hintergrund. Gleicher Startwert heißt weitgehend gleiche Folge, nur Ladezeiten verschieben sie. Im fertigen Bau prüft GDScript leere Objekte nicht mehr, deshalb zählt im Test jede Fehlermeldung als möglicher Absturz.
 
 | Ausgeführt | Vorher | Jetzt |
 | --- | --- | --- |
-| Zufällige Bedienung im fertigen Bau, je 4 Minuten | 3 von 5 Läufen in Erfurt stürzen ab (Speicherzugriffsfehler), darunter die Startwerte 21 und 23 | 21 und 23 (Erfurt) sowie 44 (Frankfurt (Oder)) laufen ohne Absturz und ohne Fehlermeldung durch, kurz vor der Endfassung auch 41, 42 und 43 |
+| Zufällige Bedienung im fertigen Bau, je 4 Minuten | 3 von 5 Läufen in Erfurt stürzen ab (Speicherzugriffsfehler), darunter die Startwerte 21 und 23 | 21, 23, 45, 46 und 47 (Erfurt) sowie 44 und 48 (Frankfurt (Oder)) laufen ohne Absturz und ohne Fehlermeldung durch, kurz vor der Endfassung auch 41, 42 und 43 |
 | 90 Spielminuten am Stück mit Kamerafahrt durch Erfurt | Speicher der Engine wächst von 398 auf 585 MB | von 398 auf 556 MB. Das hängt am Ort, nicht an der Zeit, siehe nächste Zeile |
 | acht Runden über dieselben neun Stellen in Erfurt, zusammen 24 Spielminuten | – | 539,9 MB nach jeder Runde |
 | 36 Neubauten der Spielwelt | 39 Objekte bleiben je Neubau liegen | 0 |
@@ -522,6 +539,8 @@ Der Ablauf „Release bauen“ (`.github/workflows/release.yml`) baut aus `main`
 Mit anderen Schlüsseln nehmen installierte Apps weder Updates noch Stadtpakete an. Der Bau bricht deshalb ab, wenn ein Schlüssel nicht der bisherige ist. Dieselben Schritte laufen unter Linux auch ohne GitHub mit `tools/release/bauen.sh`.
 
 ## Änderungen am Vertrag
+
+**1.16.0** (Hallen der Betriebshöfe, Wagennummern, selbst laufen): Ein Paket kann `depot.json` mitbringen (Format `tramverse.depot`): Größe, schräge Stirnwand, Dachlinie, Binder, Gleise mit Nummern, Oberlichter, Platz des eigenen Wagens und die Bauart, nach der die App zeichnet. Die Datenbank hält es in der Tabelle `package` unter dem Schlüssel `depot`. Neu sind die Regeln H1 bis H3. Pakete ohne die Datei bleiben gültig, dort zeigt die App die erfundene Halle. Das Fahrzeugprofil kennt `visual.part_nodes.fleet_numbers` (Knoten mit der Wagennummer, je Wagen des Zugs eine Liste) und `operation.fleet_names` (getaufte Wagen), geprüft von Regel V11. In `TvRenderApi` lösen `start_stroll`, `stroll`, `stroll_act` und `mark_place` das bisherige `walk_hall` ab, den Stand des Fußgängers beschreibt `TvStroll`. Neu sind auch `set_fleet_number` und `fleet_number`. Der Gang zum gekuppelten Wagen bleibt bei `start_walk` und `walk_to`.
 
 **1.9.0** (Anbaugeräte): Das Fahrzeugprofil kennt `work.attachments`, das sind Geräte ohne eigenen Antrieb wie der Schneepflug 312. Ihre Aufgaben müssen auch in `work.tasks` stehen (V9). Neu in `TvRenderApi` ist `show_attachment`. Ältere Pakete bleiben lesbar.
 

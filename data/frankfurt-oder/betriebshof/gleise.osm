@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (521693 spike-08.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="1342180211" visible="true" version="3" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3186738" lon="14.5350473"/>
+ <node id="1342180289" visible="true" version="4" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3190106" lon="14.5367626"/>
+ <node id="1342180308" visible="true" version="3" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3186416" lon="14.5350541"/>
+ <node id="4451476726" visible="true" version="2" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3186062" lon="14.5350616"/>
+ <node id="6786636453" visible="true" version="2" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3191474" lon="14.5367323"/>
+ <node id="6786636454" visible="true" version="2" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3191110" lon="14.5367403"/>
+ <node id="6786636455" visible="true" version="2" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3190779" lon="14.5367477"/>
+ <node id="6786636456" visible="true" version="2" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3185707" lon="14.5350691"/>
+ <node id="6786636457" visible="true" version="2" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3190460" lon="14.5367547"/>
+ <node id="6786636458" visible="true" version="2" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3185385" lon="14.5350760"/>
+ <node id="6786636459" visible="true" version="2" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3185041" lon="14.5350833"/>
+ <node id="6786636460" visible="true" version="2" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3189773" lon="14.5367700"/>
+ <node id="6786636461" visible="true" version="2" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3184672" lon="14.5350911"/>
+ <node id="6786636462" visible="true" version="2" changeset="120411958" timestamp="2022-05-01T09:16:58Z" lat="52.3189409" lon="14.5367780"/>
+ <way id="723583766" visible="true" version="4" changeset="180969893" timestamp="2026-04-06T21:19:13Z">
+  <nd ref="1342180211"/>
+  <nd ref="6786636453"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="contact_line"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Stadtverkehrsgesellschaft mbH Frankfurt (Oder)"/>
+  <tag k="railway" v="tram"/>
+  <tag k="service" v="yard"/>
+ </way>
+ <way id="723583767" visible="true" version="3" changeset="180969893" timestamp="2026-04-06T21:19:13Z">
+  <nd ref="1342180308"/>
+  <nd ref="6786636454"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="contact_line"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Stadtverkehrsgesellschaft mbH Frankfurt (Oder)"/>
+  <tag k="railway" v="tram"/>
+  <tag k="service" v="yard"/>
+ </way>
+ <way id="723583770" visible="true" version="4" changeset="180969893" timestamp="2026-04-06T21:19:13Z">
+  <nd ref="4451476726"/>
+  <nd ref="6786636455"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="contact_line"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Stadtverkehrsgesellschaft mbH Frankfurt (Oder)"/>
+  <tag k="railway" v="tram"/>
+  <tag k="service" v="yard"/>
+ </way>
+ <way id="723583771" visible="true" version="3" changeset="180969893" timestamp="2026-04-06T21:19:13Z">
+  <nd ref="6786636456"/>
+  <nd ref="6786636457"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="contact_line"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Stadtverkehrsgesellschaft mbH Frankfurt (Oder)"/>
+  <tag k="railway" v="tram"/>
+  <tag k="service" v="yard"/>
+ </way>
+ <way id="723583773" visible="true" version="4" changeset="180969893" timestamp="2026-04-06T21:19:13Z">
+  <nd ref="6786636458"/>
+  <nd ref="1342180289"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="contact_line"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Stadtverkehrsgesellschaft mbH Frankfurt (Oder)"/>
+  <tag k="railway" v="tram"/>
+  <tag k="service" v="yard"/>
+ </way>
+ <way id="723583775" visible="true" version="3" changeset="180969893" timestamp="2026-04-06T21:19:13Z">
+  <nd ref="6786636459"/>
+  <nd ref="6786636460"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="contact_line"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Stadtverkehrsgesellschaft mbH Frankfurt (Oder)"/>
+  <tag k="railway" v="tram"/>
+  <tag k="service" v="yard"/>
+ </way>
+ <way id="723583778" visible="true" version="4" changeset="180969893" timestamp="2026-04-06T21:19:13Z">
+  <nd ref="6786636461"/>
+  <nd ref="6786636462"/>
+  <tag k="covered" v="yes"/>
+  <tag k="electrified" v="contact_line"/>
+  <tag k="gauge" v="1000"/>
+  <tag k="operator" v="Stadtverkehrsgesellschaft mbH Frankfurt (Oder)"/>
+  <tag k="railway" v="tram"/>
+  <tag k="service" v="yard"/>
+ </way>
+ </osm>

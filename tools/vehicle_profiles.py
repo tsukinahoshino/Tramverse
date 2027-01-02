@@ -146,6 +146,13 @@ PASSENGER = {
                                      numbers=[*range(701, 713)], sources=["traminfo-erfurt", "bahn-erfurt-advanced3"], note="dreiteilig, Nummern 701 bis 712, laut tram-info.de keiner abgestellt, Stand Dezember 2026."),
     "combino-classic-erfurt": dict(model="Erfurt_Combino_Classic_3Teilig", kind="Combino3", name="Siemens Combino Classic", home="Erfurt", years={"from": "2011", "to": "2012"}, numbers=[*range(713, 725)],
                                    sources=["traminfo-erfurt", "wiki-combino"], note="dreiteilig, Nummern 713 bis 724, Stand Dezember 2026."),
+    # Doppeltraktion: units gekuppelte Wagen derselben Bauart. Keine eigenen Wagennummern, sonst zählte die Zuteilung dieselben Wagen doppelt.
+    "combino-advanced3-doppel-erfurt": dict(model="Erfurt_Combino_Advanced_Doppeltraktion", kind="Combino3A", units=2, name="Siemens Combino Advanced Doppeltraktion", home="Erfurt",
+                                            years={"from": "2002", "to": "2005"}, numbers=[], sources=["traminfo-erfurt", "bahn-erfurt-advanced3"],
+                                            note="zwei dreiteilige Wagen der Reihe 701 bis 712, mit Scharfenbergkupplung verbunden."),
+    "combino-classic-doppel-erfurt": dict(model="Erfurt_Combino_Classic_Doppeltraktion", kind="Combino3", units=2, name="Siemens Combino Classic Doppeltraktion", home="Erfurt",
+                                          years={"from": "2011", "to": "2012"}, numbers=[], sources=["traminfo-erfurt", "wiki-combino"],
+                                          note="zwei dreiteilige Wagen der Reihe 713 bis 724, mit Scharfenbergkupplung verbunden."),
     "combino-potsdam": dict(model="Potsdam_Combino_5Teilig", kind="Combino5", name="Siemens Combino", home="Potsdam", years={"from": "1998", "to": "1999"}, numbers=[*range(401, 409)],
                             sources=["traminfo-potsdam"], note="Wagen 401 bis 408, Stand 13. Dezember 2026. Die Wagen 409 bis 416 sind verlängert, siehe Combino XL.", drawing=COMBINO_DRAWING),
     "combino-xl-potsdam": dict(model="Potsdam_Combino_XL", kind="Combino7", name="Siemens Combino XL", home="Potsdam", years={"from": "2000", "to": "2001"}, numbers=[*range(409, 417)],
@@ -280,6 +287,14 @@ def _at(points, v):
     return points[-1][1]
 
 
+def _coupled(t, units):
+    """Werte eines Zuges aus gleichen gekuppelten Wagen: Massen, Leistung und Plätze addieren sich."""
+    total = {key: t[key] * units for key in ("mass", "power", "seated", "standing", "auxiliary")}
+    return {**t, **total, "offen": (*t["offen"], "mass", "power", "length", "seated", "standing"), "note": f"Je Wagen: {t['note'].replace(' Im Spiel fährt der Wagen allein.', '')}",
+            "guess": f"{t['guess'].replace(' Im Spiel fährt der Wagen allein.', '')} Masse, Leistung und Plätze sind die Werte von {units} Wagen zusammen. Länge der Kupplung, "
+                     "gleichzeitig gehobene Stromabnehmer und die gemeinsame Steuerung aller Wagen vom vorderen Fahrerstand aus sind angenommen."}
+
+
 def write(folder, exports):
     guest = PASSENGER.get(folder)
     if guest:
@@ -287,6 +302,9 @@ def write(folder, exports):
     else:
         model, kind, name, year, home, number, use, tasks, sources, note = CARS[folder]
     t = TYPES[kind]
+    units = guest.get("units", 1) if guest else 1
+    if units > 1:
+        t = _coupled(t, units)
     parts = _read(exports / f"{model}_config.txt")
     car = parts["Fahrzeug"]
     key = folder.removeprefix("atw-").replace("-", "")
@@ -298,6 +316,10 @@ def write(folder, exports):
     wagons = [p for n, p in parts.items() if re.fullmatch(r"Wagon_\d+", n)]
     body_of = {f"Wagon_{i + 1:02d}": letters[i] for i in range(len(wagons))}
     length = car["laenge_m"]
+    # Gekuppelte Wagen: Der Kasten reicht im Profil bis zur Kuppelebene, sonst wäre die Kette der Kästen dort unterbrochen.
+    per_unit, gap = len(wagons) // units, car["kuppelabstand_m"] / 2
+    for i, w in enumerate(wagons):
+        w["modul_laenge_m"] += gap * ((i % per_unit == 0 and i > 0) + (i % per_unit == per_unit - 1 and i < len(wagons) - 1))
     bogies = [p for n, p in parts.items() if re.fullmatch(r"Bogie_\d+", n)]
     carried = {b["wagen"] for b in bogies}
     # Ein Kasten ohne Fahrwerk hängt zur Hälfte an jedem Nachbarn.
@@ -316,7 +338,7 @@ def write(folder, exports):
               "load_share": round(load[b["wagen"]] / many[b["wagen"]], 4)} for i, b in enumerate(bogies)]
     axles[-1]["load_share"] = round(1 - sum(b["load_share"] for b in axles[:-1]), 4)
     hung = [f"Wagon_{i + 1:02d}" not in carried for i in range(len(wagons))]
-    joints = [{"id": f"g{i + 1}", "front_body_id": letters[i], "rear_body_id": letters[i + 1], "kind": "suspended" if hung[i] or hung[i + 1] else "pivot",
+    joints = [{"id": f"g{i + 1}", "front_body_id": letters[i], "rear_body_id": letters[i + 1], "kind": "coupler" if (i + 1) % per_unit == 0 else "suspended" if hung[i] or hung[i + 1] else "pivot",
                "max_yaw_deg": num(None, unknown), "max_pitch_deg": num(None, unknown)} for i in range(len(wagons) - 1)]
     node = lambda wagon: "Wagen" + body_of[wagon].upper()
     leaves = {}
@@ -352,7 +374,7 @@ def write(folder, exports):
         "gauge_mm": num(car["spurweite_mm"], fleet), "length_m": num(length, fact("length")), "width_m": num(car["breite_m"], fact("width")),
         "height_m": num(t["height"], fact("height")), "mass_empty_kg": num(t["mass"], fact("mass")), "mass_max_kg": num(t["mass"] + (75 * (t["seated"] + t["standing"]) if guest else 2000), assumed),
         "rotating_mass_factor": num(1.1, assumed), "capacity": {"seated": num(t["seated"], fact("seated")), "standing": num(t["standing"], fact("standing"))} if guest else {"seated": num(0, assumed), "standing": num(0, assumed)}, "max_speed_kmh": num(t["speed"], fact("speed")),
-        **({"operation": {"deadman": t["deadman"], "doors": "request", "failures": FAILURES, "fleet_numbers": {"value": guest["numbers"], "meta": fleet},
+        **({"operation": {"deadman": t["deadman"], "doors": "request", "failures": FAILURES, **({"fleet_numbers": {"value": guest["numbers"], "meta": fleet}} if guest["numbers"] else {}),
                          **({"converter_tone_hz": num(guest["tone"][0], f"mt-{key}-umrichter")} if "tone" in guest else {}), "meta": assumed}} if guest else
            {"work": {"fleet_number": number, "home": home, "designation": use, "tasks": tasks, "meta": fleet,
                       **({"attachments": [{**a, "meta": f"mt-{key}-anbau"} for a in ATTACHMENTS[folder]]} if folder in ATTACHMENTS else {})}}),

@@ -1,0 +1,738 @@
+{
+ "format": "tramverse.vehicle",
+ "format_version": "1.7.0",
+ "id": "vh-combino-advanced3-doppel-erfurt",
+ "type_name": "Siemens Combino Advanced Doppeltraktion (Platzhalter)",
+ "manufacturer": "Siemens",
+ "build_years": {
+  "from": "2002",
+  "to": "2005"
+ },
+ "reconstruction": {
+  "level": 5,
+  "license_id": "lic-projekt",
+  "rights_holder": null,
+  "permission_reference": null,
+  "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+ },
+ "gauge_mm": {
+  "value": 1000,
+  "meta": "mt-combinoadvanced3doppelerfurt-wagenpark"
+ },
+ "length_m": {
+  "value": 40.8,
+  "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+ },
+ "width_m": {
+  "value": 2.3,
+  "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+ },
+ "height_m": {
+  "value": 3.5,
+  "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+ },
+ "mass_empty_kg": {
+  "value": 47000,
+  "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+ },
+ "mass_max_kg": {
+  "value": 62750,
+  "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+ },
+ "rotating_mass_factor": {
+  "value": 1.1,
+  "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+ },
+ "capacity": {
+  "seated": {
+   "value": 74,
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  },
+  "standing": {
+   "value": 136,
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  }
+ },
+ "max_speed_kmh": {
+  "value": 70,
+  "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+ },
+ "operation": {
+  "deadman": "lever",
+  "doors": "request",
+  "failures": [
+   "door-jam",
+   "door-sensor",
+   "sand-empty",
+   "headlight-out",
+   "indicator-out",
+   "bell-out",
+   "wiper-out",
+   "battery-weak",
+   "motor-out",
+   "brake-weak",
+   "flat-wheel",
+   "pantograph-worn",
+   "deadman-out",
+   "converter-out"
+  ],
+  "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+ },
+ "bodies": [
+  {
+   "id": "a",
+   "length_m": {
+    "value": 6.5,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "mass_share": 0.1593
+  },
+  {
+   "id": "b",
+   "length_m": {
+    "value": 7.04,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "mass_share": 0.1725
+  },
+  {
+   "id": "c",
+   "length_m": {
+    "value": 6.86,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "mass_share": 0.1681
+  },
+  {
+   "id": "d",
+   "length_m": {
+    "value": 6.86,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "mass_share": 0.1681
+  },
+  {
+   "id": "e",
+   "length_m": {
+    "value": 7.04,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "mass_share": 0.1725
+  },
+  {
+   "id": "f",
+   "length_m": {
+    "value": 6.5,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "mass_share": 0.1595
+  }
+ ],
+ "bogies": [
+  {
+   "id": "d1",
+   "body_id": "a",
+   "offset_m": {
+    "value": 4.25,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "wheel_diameter_mm": {
+    "value": 600,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "powered": true,
+   "load_share": 0.2456
+  },
+  {
+   "id": "d2",
+   "body_id": "c",
+   "offset_m": {
+    "value": 15.79,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "wheel_diameter_mm": {
+    "value": 600,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "powered": true,
+   "load_share": 0.2544
+  },
+  {
+   "id": "d3",
+   "body_id": "d",
+   "offset_m": {
+    "value": 25.01,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "wheel_diameter_mm": {
+    "value": 600,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "powered": true,
+   "load_share": 0.2544
+  },
+  {
+   "id": "d4",
+   "body_id": "f",
+   "offset_m": {
+    "value": 36.55,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "wheelbase_m": {
+    "value": 1.8,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "wheel_diameter_mm": {
+    "value": 600,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "powered": true,
+   "load_share": 0.2456
+  }
+ ],
+ "joints": [
+  {
+   "id": "g1",
+   "front_body_id": "a",
+   "rear_body_id": "b",
+   "kind": "suspended",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3doppelerfurt-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3doppelerfurt-unbekannt"
+   }
+  },
+  {
+   "id": "g2",
+   "front_body_id": "b",
+   "rear_body_id": "c",
+   "kind": "suspended",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3doppelerfurt-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3doppelerfurt-unbekannt"
+   }
+  },
+  {
+   "id": "g3",
+   "front_body_id": "c",
+   "rear_body_id": "d",
+   "kind": "coupler",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3doppelerfurt-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3doppelerfurt-unbekannt"
+   }
+  },
+  {
+   "id": "g4",
+   "front_body_id": "d",
+   "rear_body_id": "e",
+   "kind": "suspended",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3doppelerfurt-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3doppelerfurt-unbekannt"
+   }
+  },
+  {
+   "id": "g5",
+   "front_body_id": "e",
+   "rear_body_id": "f",
+   "kind": "suspended",
+   "max_yaw_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3doppelerfurt-unbekannt"
+   },
+   "max_pitch_deg": {
+    "value": null,
+    "meta": "mt-combinoadvanced3doppelerfurt-unbekannt"
+   }
+  }
+ ],
+ "traction": {
+  "control": "inverter",
+  "power_continuous_kw": {
+   "value": 400,
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  },
+  "effort": {
+   "points": [
+    [
+     0,
+     59.5
+    ],
+    [
+     24,
+     59.5
+    ],
+    [
+     30,
+     47.6
+    ],
+    [
+     40,
+     35.7
+    ],
+    [
+     50,
+     28.6
+    ],
+    [
+     60,
+     23.8
+    ],
+    [
+     70,
+     20.4
+    ]
+   ],
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  },
+  "auxiliary_kw": {
+   "value": 40,
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  }
+ },
+ "brakes": [
+  {
+   "id": "eb",
+   "kind": "electrodynamic",
+   "effort": {
+    "points": [
+     [
+      0,
+      0.0
+     ],
+     [
+      2,
+      0.0
+     ],
+     [
+      7,
+      67.5
+     ],
+     [
+      40,
+      67.5
+     ],
+     [
+      50,
+      54.0
+     ],
+     [
+      60,
+      45.0
+     ],
+     [
+      70,
+      38.6
+     ]
+    ],
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "response_s": {
+    "value": 0.35,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "used_in": [
+    "service",
+    "emergency"
+   ]
+  },
+  {
+   "id": "sb",
+   "kind": "friction",
+   "effort": {
+    "points": [
+     [
+      0,
+      76.0
+     ],
+     [
+      70,
+      76.0
+     ]
+    ],
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "response_s": {
+    "value": 0.5,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "used_in": [
+    "service",
+    "emergency"
+   ]
+  },
+  {
+   "id": "mg",
+   "kind": "magnetic_track",
+   "effort": {
+    "points": [
+     [
+      0,
+      109.7
+     ],
+     [
+      10,
+      94.5
+     ],
+     [
+      20,
+      84.4
+     ],
+     [
+      40,
+      72.6
+     ],
+     [
+      60,
+      65.0
+     ],
+     [
+      70,
+      62.5
+     ]
+    ],
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "response_s": {
+    "value": 0.2,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "used_in": [
+    "emergency"
+   ]
+  },
+  {
+   "id": "fs",
+   "kind": "spring_applied",
+   "effort": {
+    "points": [
+     [
+      0,
+      57.4
+     ],
+     [
+      70,
+      57.4
+     ]
+    ],
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "response_s": {
+    "value": 1.0,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "used_in": [
+    "parking"
+   ]
+  }
+ ],
+ "brake_control": {
+  "service_deceleration_mps2": {
+   "value": 1.25,
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  },
+  "emergency_wheel_deceleration_mps2": {
+   "value": 1.9,
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  },
+  "jerk_mps3": {
+   "value": 1.2,
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  },
+  "door_release_max_kmh": {
+   "value": 3,
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  }
+ },
+ "resistance": {
+  "a_n": {
+   "value": 2775,
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  },
+  "b_n_per_kmh": {
+   "value": 18.5,
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  },
+  "c_n_per_kmh2": {
+   "value": 0.35,
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  },
+  "curve_n_m_per_kg": {
+   "value": 3.5,
+   "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+  }
+ },
+ "pantographs": [
+  {
+   "id": "sa1",
+   "offset_m": {
+    "value": 12.5,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "working_height_min_m": {
+    "value": 4.0,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "working_height_max_m": {
+    "value": 6.2,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   }
+  },
+  {
+   "id": "sa2",
+   "offset_m": {
+    "value": 33.26,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "working_height_min_m": {
+    "value": 4.0,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "working_height_max_m": {
+    "value": 6.2,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "id": "t1",
+   "body_id": "a",
+   "side": "right",
+   "offset_m": {
+    "value": 2.12,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "width_m": {
+    "value": 0.8,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   }
+  },
+  {
+   "id": "t2",
+   "body_id": "b",
+   "side": "right",
+   "offset_m": {
+    "value": 8.22,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "width_m": {
+    "value": 1.276,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   }
+  },
+  {
+   "id": "t3",
+   "body_id": "b",
+   "side": "right",
+   "offset_m": {
+    "value": 11.82,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "width_m": {
+    "value": 1.276,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   }
+  },
+  {
+   "id": "t4",
+   "body_id": "c",
+   "side": "right",
+   "offset_m": {
+    "value": 17.92,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "width_m": {
+    "value": 0.8,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   }
+  },
+  {
+   "id": "t5",
+   "body_id": "d",
+   "side": "right",
+   "offset_m": {
+    "value": 22.88,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "width_m": {
+    "value": 0.8,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   }
+  },
+  {
+   "id": "t6",
+   "body_id": "e",
+   "side": "right",
+   "offset_m": {
+    "value": 28.98,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "width_m": {
+    "value": 1.276,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   }
+  },
+  {
+   "id": "t7",
+   "body_id": "e",
+   "side": "right",
+   "offset_m": {
+    "value": 32.58,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "width_m": {
+    "value": 1.276,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   }
+  },
+  {
+   "id": "t8",
+   "body_id": "f",
+   "side": "right",
+   "offset_m": {
+    "value": 38.68,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   },
+   "width_m": {
+    "value": 0.8,
+    "meta": "mt-combinoadvanced3doppelerfurt-angenommen"
+   }
+  }
+ ],
+ "cabs": [
+  {
+   "cab_id": "cb-combino-advanced3-doppel-erfurt-a",
+   "position": "front"
+  }
+ ],
+ "visual": {
+  "scene": "vehicles/vh-combino-advanced3-doppel-erfurt/model.scn",
+  "body_nodes": {
+   "a": "WagenA",
+   "b": "WagenB",
+   "c": "WagenC",
+   "d": "WagenD",
+   "e": "WagenE",
+   "f": "WagenF"
+  },
+  "bogie_nodes": {
+   "d1": "DrehgestellD1",
+   "d2": "DrehgestellD2",
+   "d3": "DrehgestellD3",
+   "d4": "DrehgestellD4"
+  },
+  "part_nodes": {
+   "doors": {
+    "t1": [
+     "WagenA/TuerT1A"
+    ],
+    "t2": [
+     "WagenB/TuerT2A",
+     "WagenB/TuerT2B"
+    ],
+    "t3": [
+     "WagenB/TuerT3A",
+     "WagenB/TuerT3B"
+    ],
+    "t4": [
+     "WagenC/TuerT4A"
+    ],
+    "t5": [
+     "WagenD/TuerT5A"
+    ],
+    "t6": [
+     "WagenE/TuerT6A",
+     "WagenE/TuerT6B"
+    ],
+    "t7": [
+     "WagenE/TuerT7A",
+     "WagenE/TuerT7B"
+    ],
+    "t8": [
+     "WagenF/TuerT8A"
+    ]
+   },
+   "wheelsets": {
+    "d1": [
+     "DrehgestellD1/Achse1",
+     "DrehgestellD1/Achse2"
+    ],
+    "d2": [
+     "DrehgestellD2/Achse1",
+     "DrehgestellD2/Achse2"
+    ],
+    "d3": [
+     "DrehgestellD3/Achse1",
+     "DrehgestellD3/Achse2"
+    ],
+    "d4": [
+     "DrehgestellD4/Achse1",
+     "DrehgestellD4/Achse2"
+    ]
+   },
+   "pantographs": [
+    [
+     "WagenB/Unterarm1",
+     "WagenB/Oberarm1",
+     "WagenB/Wippe1"
+    ],
+    [
+     "WagenE/Unterarm2",
+     "WagenE/Oberarm2",
+     "WagenE/Wippe2"
+    ]
+   ],
+   "headlights": [
+    "WagenA/Scheinwerfer"
+   ],
+   "taillights": [
+    "WagenF/Schlusslicht"
+   ],
+   "brakelights": [
+    "WagenF/Bremslicht"
+   ],
+   "indicators_left": [
+    "WagenA/BlinkerLinks",
+    "WagenC/BlinkerLinks",
+    "WagenD/BlinkerLinks",
+    "WagenF/BlinkerLinks"
+   ],
+   "indicators_right": [
+    "WagenA/BlinkerRechts",
+    "WagenC/BlinkerRechts",
+    "WagenD/BlinkerRechts",
+    "WagenF/BlinkerRechts"
+   ]
+  }
+ },
+ "meta": "mt-combinoadvanced3doppelerfurt-wagenpark"
+}

@@ -21,7 +21,7 @@ Front nach +z, y nach oben, Ursprung in Fahrzeugmitte auf Schienenoberkante, kei
 | `Pantograph_Base`, `_LowerArm`, `_UpperArm`, `_Head` | Ursprünge in den Gelenken. Daraus entstehen je Stromabnehmer drei bewegliche Knoten (`part_nodes.pantographs`: Unterarm, Oberarm, Wippe, von vorn nach hinten), die App rechnet jede Stellung zwischen Dach und Draht. Nennt ein Profil stattdessen `pantograph_raised` und `pantograph_lowered`, entstehen zwei feste Stellungen |
 | `Light_Front`, `Light_Rear`, `Light_Brake`, `Light_Blinker_L`, `Light_Blinker_R` | Leuchten, vom Spiel geschaltet |
 | `Cockpit_Interior` | nur Boden, Sitz und Rückwand. Das Pult kommt aus `cab.scn` |
-| `Coupler_01` … | Kupplung, fest am Wagenkasten |
+| `Coupler_01` … | Kupplung, fest am Wagenkasten. Zwischen gekuppelten Wagen ein eigener Knoten im Drehbolzen, der zum Nachbarwagen schwenkt |
 
 Farben landen in den Eckpunkten, damit alle Fahrzeuge die Materialien des Pakets teilen. Erlaubt sind Materialnamen mit den Anfängen aus `MATERIALS` in `model_vehicle.gd`. Texturen werden nicht übernommen.
 
@@ -95,6 +95,15 @@ Nicht im Potsdamer Paket mit Stand 2026: der Fahrschulwagen 301 (seit 2023 im Mu
 ## Liniennummer und Ziel
 
 Die Beschriftung der Leuchtfelder im Modell (Material `LED_Bernstein`, im gebauten Paket die Fläche `anzeige`) gilt nur ohne Linie. Fährt der Wagen eine Linie, schreibt `game/systems/rendering/line_signs.gd` Linie und Ziel der Fahrt darüber, hinten nur die Nummer.
+
+## Doppeltraktion
+
+Zwei gekuppelte Wagen sind im Spiel ein Fahrzeug mit einem Gelenk der Art `coupler` (Vertrag seit 1.0, bisher ungenutzt). Erfurt hat zwei solche Züge: `combino-advanced3-doppel-erfurt` und `combino-classic-doppel-erfurt`. Beide stehen in der Fahrzeugwahl, KI-Kurse bekommen sie selten.
+
+- **Modell:** `build_tramverse_fleet.py` baut mit `wagen=2` beide Wagen mit Kupplung nur dazwischen. Ändert sich die Front, Farbe oder Anzeige des einzelnen Wagens, auch den Doppelzug neu exportieren.
+- **Profil:** `units=2` in `tools/vehicle_profiles.py` verdoppelt Masse, Leistung und Plätze. Die Kästen an der Kupplung reichen bis zur Kuppelebene.
+- **Fahren:** `articulation.gd` stellt jeden Wagen für sich aufs Gleis und hält die Drehbolzen auf 1,64 m Abstand. Alle Türen, Motoren und Bremsen folgen dem vorderen Fahrerstand.
+- **Angenommen:** Länge der Kupplung, gleichzeitig gehobene Stromabnehmer, volle Steuerung aller Türen. Wagennummern tragen die Züge nicht.
 
 ## Vorbildbezogene Wischer und Türwarnleuchten
 

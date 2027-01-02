@@ -8,6 +8,8 @@ extends RefCounted
 ## Lagen im Modell und im Profil müssen übereinstimmen, sonst bricht der Bau ab.
 
 const TOLERANCE_M := 0.02
+## Drehbolzen der Kupplung vor der Kuppelebene, derselbe Wert wie in game/systems/vehicles/articulation.gd.
+const COUPLER_M := 0.82
 const LINING := Color("dcd9d6")
 const CAB_LINING := Color("4a4650")
 const CAB_M := 2.0
@@ -200,7 +202,11 @@ func _body(i: int, front: float) -> void:
 	var path: String = _profile.visual.body_nodes[body.id]
 	var origin := Vector3(0, 0, front)
 	var length: float = body.length_m.value
-	_check("Gelenk von " + wagon, _place(wagon).z, front + (length if i == 0 else 0.0))
+	# An einer Kupplung reicht der Kasten im Profil bis zur Kuppelebene, sein Nullpunkt im Modell liegt an der Stirn dahinter.
+	if i == 0 or not _coupled(i - 1):
+		_check("Gelenk von " + wagon, _place(wagon).z, front + (length if i == 0 else 0.0))
+	elif _place(wagon).z < front or _place(wagon).z > front + COUPLER_M:
+		_fail.call("%s beginnt bei %.3f m, die Kuppelebene liegt bei %.3f m" % [wagon, _place(wagon).z, front])
 	var node := Node3D.new()
 	node.position = origin
 	_attach.call(_root, path, node)
@@ -212,7 +218,18 @@ func _body(i: int, front: float) -> void:
 	for name: String in _parts(wagon, "Cockpit_"):
 		_take(kit, name, origin, "", CAB_PARTS)
 	for name: String in _parts(wagon, "Coupler_"):
-		_take(kit, name, origin)
+		var bolt := _place(name)
+		var behind := bolt.z > front + length / 2.0
+		if not (_coupled(i) if behind else i > 0 and _coupled(i - 1)):
+			_take(kit, name, origin)
+			continue
+		# Gekuppelt: eigener Knoten im Drehbolzen, damit die App ihn zum Nachbarwagen schwenken kann.
+		_check("Drehbolzen von " + name, bolt.z, front + length - COUPLER_M if behind else front + COUPLER_M)
+		var swing := Builder.new()
+		_take(swing, name, bolt)
+		var coupler := _mesh(swing)
+		coupler.position = bolt - origin
+		_attach.call(_root, path + ("/KupplungHinten" if behind else "/KupplungVorn"), coupler)
 	for name in _named("Bellows_"):
 		var at := _place(name).z
 		if absf(at - front) < TOLERANCE_M:
@@ -230,6 +247,11 @@ func _body(i: int, front: float) -> void:
 	_doors(wagon, body, origin)
 	_lights(wagon, path, origin)
 	_pantographs(wagon, body, origin)
+
+
+## Sitzt zwischen Kasten i und dem nächsten eine Kupplung?
+func _coupled(i: int) -> bool:
+	return i < _profile.joints.size() and _profile.joints[i].kind == "coupler"
 
 
 ## Türblätter nach Lage und Seite zuordnen, das vordere zuerst.

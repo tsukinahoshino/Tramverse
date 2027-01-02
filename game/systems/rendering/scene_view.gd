@@ -42,6 +42,8 @@ class Tram:
 	## Je Stromabnehmer: [Unterarm, Oberarm, Wippe, Fuß, Länge unten, Länge oben, Wippe abgesenkt, Wippe gehoben, Ruhe-Knie]
 	var arms: Array[Array] = []
 	var lift := -1.0
+	## Je Kupplung zwischen zwei Wagen: [hinten am vorderen Wagen, vorn am hinteren Wagen].
+	var couplers: Array[Array] = []
 	## Leuchtfelder für Linie und Ziel und was gerade darauf steht.
 	var signs: Array = []
 	var sign_text := ["", ""]
@@ -357,6 +359,11 @@ func _tram(vehicle_id: StringName) -> Tram:
 	tram.signs = _line_signs.fields(tram.scene)
 	for body: Dictionary in tram.profile.bodies:
 		tram.bodies.append(tram.scene.get_node(visual.body_nodes[body.id]))
+	for i in tram.profile.joints.size():
+		if tram.profile.joints[i].kind == "coupler":
+			var pair := [tram.bodies[i].get_node_or_null("KupplungHinten"), tram.bodies[i + 1].get_node_or_null("KupplungVorn")]
+			if pair[0] and pair[1]:
+				tram.couplers.append(pair)
 	var parts: Dictionary = visual.get("part_nodes", {})
 	for bogie: Dictionary in tram.profile.bogies:
 		tram.bogies.append(tram.scene.get_node(visual.bogie_nodes[bogie.id]))
@@ -464,6 +471,8 @@ func _pose(tram: Tram, before: TvVehicleState, now: TvVehicleState, alpha: float
 		tram.sway[i] = lerpf(before.sway[i], now.sway[i], alpha) if before.sway.size() == now.sway.size() else now.sway[i]
 	for i in tram.bodies.size():
 		tram.bodies[i].global_transform = _frame(tram.frames, tram.sway, i, 0.0)
+	for pair: Array in tram.couplers:
+		_swing_coupler(pair[0], pair[1])
 	var travelled := lerpf(before.travelled_m, now.travelled_m, alpha)
 	for i in tram.bogies.size():
 		tram.bogies[i].global_transform = _frame(tram.frames, tram.sway, tram.bodies.size() + i, 0.5)
@@ -489,6 +498,15 @@ func _pose(tram: Tram, before: TvVehicleState, now: TvVehicleState, alpha: float
 			["brakelights", now.brake_n > 4000.0 or now.stop_brake], ["indicators_left", now.indicator_left and blink], ["indicators_right", now.indicator_right and blink]]:
 		for node: Node3D in tram.parts[pair[0]]:
 			node.visible = pair[1]
+
+
+## Beide Kupplungen schwenken in ihren Drehbolzen aufeinander zu, so bleiben die Köpfe im Bogen zusammen.
+static func _swing_coupler(front: Node3D, rear: Node3D) -> void:
+	var back := (rear.global_position - front.global_position).normalized()
+	for node: Node3D in [front, rear]:
+		var up := (node.get_parent() as Node3D).global_basis.y
+		var right := up.cross(back).normalized()
+		node.global_basis = Basis(right, back.cross(right), back)
 
 
 ## Lage eines Rahmens: Ursprung bei share zwischen vorderem (0) und hinterem Punkt (1), -z zeigt nach vorn.
@@ -611,6 +629,8 @@ func _in_hall(player: TvVehicleState) -> void:
 	Hall.dress(tram.scene, true)
 	for i in tram.bodies.size():
 		tram.bodies[i].global_transform = _hall.global_transform * _hall.body_at(i)
+	for pair: Array in tram.couplers:
+		_swing_coupler(pair[0], pair[1])
 	for i in tram.bogies.size():
 		tram.bogies[i].global_transform = _hall.global_transform * _hall.bogie_at(i)
 	if _hall_place in [&"cab", &"interior"]:

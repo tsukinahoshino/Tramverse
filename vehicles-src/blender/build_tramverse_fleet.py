@@ -140,6 +140,7 @@ for _n in ('Erfurt_Combino_Classic_3Teilig', 'Erfurt_Combino_Classic_5Teilig', '
            'Erfurt_Combino_Classic_Doppeltraktion', 'Erfurt_Combino_Advanced_3Teilig'):
     DETAILS[_n] = dict(sockel='kasten', griff='buegel_schwarz')
 DETAILS['Erfurt_Stadler_Tramlink'] = dict(sockel='kasten')
+DETAILS['Erfurt_Combino_Advanced_Doppeltraktion'] = DETAILS['Erfurt_Combino_Advanced_3Teilig']
 MATERIALIEN['schale'] = ('Innenraum_Schale', (0.30, 0.31, 0.32), 0.6, 0.0, 0.0, 0.0, 1.0)
 MATERIALIEN['schlaufe'] = ('Innenraum_Schlaufe', (0.55, 0.55, 0.52), 0.6, 0.0, 0.0, 0.0, 1.0)
 MATERIALIEN['orange_innen'] = ('Innenraum_Entwerter', (0.80, 0.20, 0.005), 0.5, 0.0, 0.0, 0.0, 1.0)
@@ -2047,6 +2048,7 @@ FUHRPARK = {
     "Erfurt_Combino_Advanced_5Teilig": dict(ERFURT_5, anzeige_led='led_gruen', ziel="3 P+R Urbicher Kreuz", kopf=KOPF_EF_ADVANCED, farben=FARBEN_ERFURT + FARBEN_ERFURT_ADVANCED_STOSS, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),
     "Erfurt_Combino_Advanced_3Teilig": dict(ERFURT_3, anzeige_led='led_gruen', kopf=KOPF_EF_ADVANCED, farben=FARBEN_ERFURT + FARBEN_ERFURT_ADVANCED_STOSS, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),
     "Erfurt_Combino_Classic_Doppeltraktion": dict(ERFURT_3, wagen=2),
+    "Erfurt_Combino_Advanced_Doppeltraktion": dict(ERFURT_3, wagen=2, anzeige_led='led_gruen', kopf=KOPF_EF_ADVANCED, farben=FARBEN_ERFURT + FARBEN_ERFURT_ADVANCED_STOSS, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),
     "BRB_DUEWAG_MGT6D": MGT6D,
     "Potsdam_Stadler_Variobahn": VARIOBAHN,
     "Erfurt_Stadler_Tramlink": TRAMLINK,

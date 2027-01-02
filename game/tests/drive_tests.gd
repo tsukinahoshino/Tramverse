@@ -178,7 +178,15 @@ func _pose_error(profile: Dictionary, track: TvTrackApi, state: TvVehicleState) 
 	var bodies: int = profile.bodies.size()
 	for i in bodies:
 		worst = maxf(worst, absf(gap.call(point.call(i, 0), point.call(i, 3)) - profile.bodies[i].length_m.value))
-		if i > 0:
+		if i > 0 and profile.joints[i - 1].kind == "coupler":
+			# Gekuppelte Wagen: Die Drehbolzen behalten ihren Abstand, die Kästen dürfen sich im Bogen gegeneinander versetzen.
+			var bolts := []
+			for side: Array in [[i - 1, 1.0 - Articulation.COUPLER_M / profile.bodies[i - 1].length_m.value], [i, Articulation.COUPLER_M / profile.bodies[i].length_m.value]]:
+				var p: PackedFloat64Array = point.call(side[0], 0)
+				var q: PackedFloat64Array = point.call(side[0], 3)
+				bolts.append(PackedFloat64Array([p[0] + (q[0] - p[0]) * side[1], p[1] + (q[1] - p[1]) * side[1], p[2] + (q[2] - p[2]) * side[1]]))
+			worst = maxf(worst, absf(gap.call(bolts[0], bolts[1]) - 2.0 * Articulation.COUPLER_M))
+		elif i > 0:
 			worst = maxf(worst, gap.call(point.call(i - 1, 3), point.call(i, 0)))
 	var begin := {}
 	var at := 0.0
@@ -274,6 +282,39 @@ func _seven_parts(profile: Dictionary) -> void:
 			_check(way <= ONE_FAILED_M[kmh], "Tramlink ohne %s aus %d km/h: %.1f m, erlaubt %.0f m" % [kind, kmh, way, ONE_FAILED_M[kmh]])
 
 
+## Doppeltraktion: Im geraden Gleis steht der zweite Wagen genau so da wie der erste allein, im Bogen knicken die Wagen an der Kupplung, und der
+## Zug beschleunigt wie ein einzelner Wagen, weil sich Masse und Zugkraft gleichermaßen verdoppeln.
+func _coupled_train(folder: String, pair: String, single: String) -> void:
+	var load_profile := func(name: String) -> Dictionary: return JSON.parse_string(FileAccess.get_file_as_string(folder.path_join(name).path_join("vehicle.json")))
+	var both: Dictionary = load_profile.call(pair)
+	var one: Dictionary = load_profile.call(single)
+	var systems := _open(FIELD)
+	var path := Path.new(systems.track, TvTrackPosition.new(systems.track.segment_index(&"sg-s-1"), 60.0, true))
+	var joints := Articulation.new(both, systems.track)
+	var sides := systems.signals.switch_sides()
+	path.reach_rear(-both.length_m.value, sides)
+	var at: int = both.bodies.size() / 2
+	var bend := 0.0
+	var front := 0.0
+	while front < 1200.0 and path.reach_front(front, sides):
+		bend = maxf(bend, _angle(joints.solve(path, front), at - 1, at))
+		front += 0.5
+	_check(bend > 5.0 and bend < 45.0, "%s: größter Knick an der Kupplung %.1f Grad" % [pair, bend])
+	var speeds := []
+	for profile: Dictionary in [one, both]:
+		var d := Dynamics.new(profile, 600.0)
+		d.start_rolling(1.0)
+		var command := TvDriveCommand.new()
+		command.drive = 1.0
+		command.reverser = 1
+		var flat := PackedFloat64Array()
+		flat.resize(profile.bogies.size())
+		for i in 60 * 15:
+			d.step(command, flat, flat, TICK)
+		speeds.append(d.speed * 3.6)
+	_check(speeds[0] > 20.0 and absf(speeds[0] - speeds[1]) < 1.5, "%s: nach 15 s %.1f km/h, der Wagen allein %.1f km/h" % [pair, speeds[1], speeds[0]])
+
+
 ## Alle Wagen aus vehicles-src: durch das Testfeld geschoben, Gelenke geschlossen, Bremswege wie bei den übrigen Fahrzeugen.
 func _work_cars() -> void:
 	var folder := ProjectSettings.globalize_path("res://").path_join("../vehicles-src")
@@ -305,6 +346,8 @@ func _work_cars() -> void:
 			if kmh <= profile.max_speed_kmh.value:
 				var way := _stop_distance(profile, kmh, &"dry")
 				_check(way <= EMERGENCY_M[kmh], "%s: Gefahrbremsung aus %d km/h: %.1f m, erlaubt %.0f m" % [name, kmh, way, EMERGENCY_M[kmh]])
+	_coupled_train(folder, "combino-advanced3-doppel-erfurt", "combino-advanced3-erfurt")
+	_coupled_train(folder, "combino-classic-doppel-erfurt", "combino-classic-erfurt")
 	print("%d Wagen geprüft" % seen)
 
 

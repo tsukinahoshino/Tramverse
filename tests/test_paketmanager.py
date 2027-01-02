@@ -245,7 +245,6 @@ elif args[1] == "upload":
 """
 
 
-@pytest.mark.skipif(sys.platform == "win32", reason="bash")
 def test_release_version(tmp_path):
     """Jeder Bau bekommt eine neue Version, sonst sähe keine installierte App den Fix."""
     spec = importlib.util.spec_from_file_location("version", ROOT / "tools" / "release" / "version.py")
@@ -260,6 +259,7 @@ def test_release_version(tmp_path):
     assert 'config/version="0.1.10"' in (tmp_path / "game" / "project.godot").read_text(encoding="utf-8")
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="Isolierter POSIX-Suchpfad mit Bash und symbolischen Links")
 def test_publish_order(tmp_path):
     # Der Suchpfad enthält nur diese Werkzeuge und die Attrappe: Das echte gh ist für das Skript nicht erreichbar, und
     # die Umgebung trägt keine Zugangsdaten. So kann der Test nie etwas veröffentlichen.

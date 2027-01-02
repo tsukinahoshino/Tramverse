@@ -120,6 +120,8 @@ func _run() -> void:
 	_app.settings.trouble = 1
 	_app.settings.realistic_shift = true
 	_app.settings.deadman_pulse = false
+	# Die Prüfung der strengen Regeln darf nicht von einem früheren Spiel abhängen.
+	_app.settings.doors_by_passengers = true
 	_app.menu.shifts.remove()
 	_check(_app.menu.shifts.pool.size() >= 1, "Fahrgastwagen für die Zuteilung: %d" % _app.menu.shifts.pool.size())
 	await _choice()

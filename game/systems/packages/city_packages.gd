@@ -637,6 +637,10 @@ func _swap(id: String) -> bool:
 	var from := downloads_root.path_join(id)
 	var to := installed_root.path_join(id)
 	var backup := downloads_root.path_join(id + BACKUP)
+	# Unter Windows kann rename_absolute eine Datei am Ziel entfernen.
+	# Eine belegte Sicherung gehört zuerst zur Wiederherstellung.
+	if FileAccess.file_exists(backup) or DirAccess.dir_exists_absolute(backup):
+		return false
 	DirAccess.make_dir_recursive_absolute(installed_root)
 	var had := DirAccess.dir_exists_absolute(to)
 	if had and DirAccess.rename_absolute(to, backup) != OK:

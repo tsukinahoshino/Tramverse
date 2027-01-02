@@ -1,6 +1,7 @@
 """Liest network.sqlite zurück in die JSON-Form. Nur für den Test, dass beim Übersetzen nichts verloren geht."""
 import json
 import sqlite3
+from pathlib import Path
 
 
 def _drop(d):
@@ -8,7 +9,7 @@ def _drop(d):
 
 
 def read_back(path):
-    db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    db = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
     db.row_factory = sqlite3.Row
     q = lambda sql, *a: db.execute(sql, a).fetchall()
     info = {r["key"]: r["value"] for r in q("SELECT * FROM package")}

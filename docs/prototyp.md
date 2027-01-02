@@ -404,7 +404,22 @@ Stand der Übergabe, noch nicht veröffentlicht.
 | GUT einzeln: `test_hall_walk`, `test_hall_light`, `test_line_signs`, `test_car_numbers`, `test_passenger_view` | alle bestanden |
 | Fahrgastraum der 32 Wagen in den fünf Städten (`saloon.gd`, beim Bau der Pakete) | keine Löcher mehr. Vorher sah man bei den nachgemessenen Bauarten am Gelenk, am Boden oder an den Fensterrahmen nach draußen |
 
-Nicht ausgeführt: der vollständige Lauf von `pytest tests`, `app_tests.gd` in den anderen Städten, Zufallsbediener mit dem neuen Laufen, echtes Handy. Nach den Läufen oben kamen noch die Bodenhöhe am Anfang des Gangs (`saloon.gd`) und die Hilfezeile am PC (`stroll_pad.gd`) dazu.
+Nach diesen Läufen änderten sich die Bodenhöhe am Anfang des Gangs (`saloon.gd`) und die Hilfezeile am PC (`stroll_pad.gd`).
+
+**Nachprüfung unter Windows mit Godot 4.8, ohne Fenster**
+
+| Ausgeführt | Ergebnis |
+| --- | --- |
+| Potsdam neu importiert | 0 Fehler, 486 Warnungen, davon 169 nur durch OSM belegte Signale (`unconfirmed`) |
+| Frankfurt (Oder), beiliegendes Paket 0.1.5 ohne Depotdaten | `app_tests.gd` 124 und `shift_tests.gd` 169 Prüfungen, jeweils 0 Fehler |
+| Zufallsbediener Frankfurt (Oder), Startwerte 1 und 2, je 40 Sekunden bei 20 Bildern/s | 0 Fehler und keine Leckmeldungen. Bei Startwert 1 zusätzlich 12 Stickrichtungen geprüft, 12 Bewegungen, horizontal bis 1,04 m vom Start |
+| Gezielte Windows-Prüfung von Paketmanager, Verträgen und Geodaten | 11 Tests bestanden, darunter Paketwechsel und Rücklesen |
+
+Die vollständige lokale Testreihe wurde vor Abschluss abgebrochen. Die gezielten Nachprüfungen decken die korrigierten Fehler ab. Die Prüfung aller fünf gebauten Stadtpakete bleibt dem GitHub-Bau vorbehalten.
+
+Beim Hallenaufbau ohne Depotplan kam ein untypisiertes leeres Array an. Die Nachbarliste ist jetzt auch in diesem Fall typisiert. Die Fußsteuerung erzeugte zwei Knöpfe und eine Beschriftung doppelt. Nach der Korrektur meldete Godot beim Beenden keine verwaisten Elemente mehr. Der Schichttest setzt die Einzeltürbedienung selbst, auch wenn sie im Testprofil ausgeschaltet war. Der SQLite-Rücklesetest prüft jetzt auch Pfade mit Leerzeichen und Raute.
+
+Offen bleibt der Test auf einem echten Handy, insbesondere das frühere Flackern in der Halle.
 
 ### Crashtest (0.2.6), 2. Januar 2027
 

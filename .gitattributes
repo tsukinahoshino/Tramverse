@@ -1,2 +1,4 @@
 # Signed packages must match their Git blobs on Windows too.
 /game/packages/** -text
+# Source provenance records SHA-256 over the original file bytes.
+/data/** -text

@@ -330,7 +330,10 @@ class Contracts(unittest.TestCase):
 
     def test_sqlite_loses_nothing_and_is_reproducible(self):
         with tempfile.TemporaryDirectory() as folder:
-            paths = [network_db.compile_network(DATA, pathlib.Path(folder) / f"{i}.sqlite") for i in (1, 2)]
+            # Das Rautezeichen gehört zum Pfad, auch beim Lesen als SQLite-URI.
+            target = pathlib.Path(folder) / "#!sandbox"
+            target.mkdir()
+            paths = [network_db.compile_network(DATA, target / f"Netz #{i}.sqlite") for i in (1, 2)]
             self.assertEqual(*(hashlib.sha256(p.read_bytes()).hexdigest() for p in paths))
             for key, value in read_back(paths[0]).items():
                 self.assertEqual(by_id(value), by_id(DATA[key]), key)

@@ -250,7 +250,7 @@ def test_external_entities_are_not_resolved(tmp_path):
     secret = tmp_path / "geheim.txt"
     secret.write_text("GEHEIM")
     path = tmp_path / "evil.gml"
-    path.write_text(f'<?xml version="1.0"?><!DOCTYPE a [<!ENTITY x SYSTEM "file://{secret}">]>'
+    path.write_text(f'<?xml version="1.0"?><!DOCTYPE a [<!ENTITY x SYSTEM "{secret.as_uri()}">]>'
                     '<a xmlns:gml="http://www.opengis.net/gml"><Building><gml:name>&x;</gml:name></Building></a>')
     _, found = buildings.read_citygml(open(path, "rb"), "evil.gml")
     assert all("GEHEIM" not in str(b.name) for b in found)

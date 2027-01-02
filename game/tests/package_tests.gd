@@ -261,6 +261,9 @@ func _central(base: String, work: String) -> void:
 	await process_frame
 	_check(_buttons(page.get("_list")).has("Erneut versuchen"), "nach einem Fehler gibt es „Erneut versuchen“: %s" % [_buttons(page.get("_list"))])
 	(page.get("_go") as Button).free()
+	# Ohne build() hängen auch diese beiden Beschriftungen noch an keinem Elternknoten.
+	(page.get("_message") as Label).free()
+	(page.get("_sum") as Label).free()
 	page.sidebar.free()
 	(page.get("_list") as Node).free()
 	page.free()
@@ -275,7 +278,15 @@ func _central(base: String, work: String) -> void:
 	FileAccess.open(block, FileAccess.WRITE).store_string("im Weg")
 	var failed: Array = await _install(entry.url)
 	_check("nicht übernehmen" in failed[0], "gescheitertes Übernehmen wird gemeldet: %s" % failed[0])
+	_check(FileAccess.get_file_as_string(block) == "im Weg", "Die Datei am Sicherungspfad bleibt unangetastet")
 	_check(_packages.installed()[0].version == "0.2.0" and _packages.verify(ID) == "", "die bisherige Fassung bleibt ganz")
+	DirAccess.remove_absolute(block)
+	# Auch beim Tausch selbst darf eine vorhandene Sicherung nicht verschwinden.
+	DirAccess.make_dir_absolute(block)
+	var marker := block.path_join("belegt.txt")
+	FileAccess.open(marker, FileAccess.WRITE).store_string("Sicherung")
+	_check(not made._swap(String(ID)) and FileAccess.get_file_as_string(marker) == "Sicherung", "Der Tausch lässt einen belegten Sicherungsordner stehen")
+	DirAccess.remove_absolute(marker)
 	DirAccess.remove_absolute(block)
 	var again: Array = await _install(entry.url)
 	_check(again[0] == "" and _packages.installed()[0].version == "0.3.0" and _packages.verify(ID) == "", "der nächste Versuch klappt: %s" % again[0])

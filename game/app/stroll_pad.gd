@@ -28,9 +28,9 @@ var _stick := Vector2.ZERO
 var _look_finger := -1
 var _turn := Vector2.ZERO
 var _view := TvStroll.new()
-var _act := Button.new()
-var _crouch := Button.new()
-var _hint := Label.new()
+var _act: Button
+var _crouch: Button
+var _hint: Label
 
 
 func _init() -> void:

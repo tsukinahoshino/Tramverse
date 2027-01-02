@@ -855,7 +855,10 @@ func _in_hall(player: TvVehicleState) -> void:
 	if _hall == null:
 		_hall = Hall.new()
 		_world.add_child(_hall)
-		_hall.build(tram.profile, _gauge_m(), _surfaces, _depot, 1.0 - clampf(_night, 0.0, 1.0), _hall_mates(tram.profile) if _depot else [] as Array[Dictionary])
+		var neighbours: Array[Dictionary] = []
+		if _depot:
+			neighbours = _hall_mates(tram.profile)
+		_hall.build(tram.profile, _gauge_m(), _surfaces, _depot, 1.0 - clampf(_night, 0.0, 1.0), neighbours)
 		_hall.global_transform = tram.bodies[0].global_transform
 		_hall.global_basis = Basis(Vector3.UP, tram.bodies[0].global_rotation.y)
 		var taken := Array(tram.numbers)

@@ -21,7 +21,8 @@ Front nach +z, y nach oben, Ursprung in Fahrzeugmitte auf Schienenoberkante, kei
 | `Pantograph_Base`, `_LowerArm`, `_UpperArm`, `_Head` | Ursprünge in den Gelenken. Daraus entstehen je Stromabnehmer drei bewegliche Knoten (`part_nodes.pantographs`: Unterarm, Oberarm, Wippe, von vorn nach hinten), die App rechnet jede Stellung zwischen Dach und Draht. Nennt ein Profil stattdessen `pantograph_raised` und `pantograph_lowered`, entstehen zwei feste Stellungen |
 | `Light_Front`, `Light_Rear`, `Light_Brake`, `Light_Blinker_L`, `Light_Blinker_R` | Leuchten, vom Spiel geschaltet |
 | `Cockpit_Interior` | nur Boden, Sitz und Rückwand. Das Pult kommt aus `cab.scn` |
-| `Coupler_01` … | Kupplung, fest am Wagenkasten. Zwischen gekuppelten Wagen ein eigener Knoten im Drehbolzen, der zum Nachbarwagen schwenkt |
+| `Coupler_01` … | Kupplung, fest am Wagenkasten. An gekuppelten Enden und hinter einer Bugklappe ein eigener Knoten `KupplungVorne` oder `KupplungHinten` im Drehbolzen, den das Spiel ein- und ausblendet und zum Nachbarwagen schwenkt |
+| `Flap_01` … | Bugklappe vor der Kupplung, Ursprung in ihrer Drehachse an der Oberkante. Wird `BugklappeVorne` oder `BugklappeHinten` unter dem Wagenkasten, geschlossen gebaut |
 | `Zierde_01` … | Aufsatzteile am Wagenkasten, zum Beispiel Sicken und Wappen |
 | `Pantograph_FrontLowerArm`, `Pantograph_FrontUpperArm` | nur beim Scherenstromabnehmer: vordere Hälfte, Spiegelbild der hinteren. Im Paket heißen die Knoten wie Unter- und Oberarm mit angehängtem `Vorn` |
 
@@ -107,6 +108,15 @@ Zwei gekuppelte Wagen sind im Spiel ein Fahrzeug mit einem Gelenk der Art `coupl
 - **Fahren:** `articulation.gd` stellt jeden Wagen für sich aufs Gleis und hält die Drehbolzen auf 1,92 m Abstand. Alle Türen, Motoren und Bremsen folgen dem vorderen Fahrerstand.
 - **Kupplung:** breiter Scharfenbergkopf mit Kontaktkasten darunter, schwarze Plane über der Kupplung des vorderen Wagens und durchhängendes Kabel, nach einem Foto der Wagen 713 und 723 von Bernd Kittendorf (2014). Nur angesehen, Maße geschätzt.
 - **Angenommen:** Länge der Kupplung, gleichzeitig gehobene Stromabnehmer, volle Steuerung aller Türen. Wagennummern tragen die Züge nicht.
+
+### Kuppeln, Trennen und Flügeln
+
+- **Profil:** `coupling` nennt den einzelnen Wagen (`unit`) und die Zahl der Wagen im Zug (`count`, 1 oder 2). Gleicher `unit` heißt: Die Wagen passen zusammen. `tools/vehicle_profiles.py` schreibt es aus `unit=` und `units=`. Beide Fassungen müssen im Paket liegen (Regel V10).
+- **Klappen:** Je Wagen zwei, ihr Stand steht in `TvVehicleState.flaps` (0 zu, 1 offen, von vorn nach hinten). Die Kupplung ist nur hinter einer ganz offenen Klappe zu sehen. Beim Trennen verschwindet sie zuerst, dann schließt die Klappe.
+- **Werte:** Drehachse, Winkel, Dauer, Höchsttempo beim Kuppeln, Suchweite und Gehtempo stehen in `game/contracts/kupplung.tres` (`TvCouplerSettings`) und lassen sich im Inspektor ändern. Alle sind angenommen.
+- **Ablauf im Spiel:** Feststellbremse anziehen, dann „Wagen trennen“ (Taste M, Aktion `kuppeln`). Der hintere Wagen bleibt als Kurs `abgestellt-1` stehen. „Kupplung vorbereiten“ öffnet die einander zugewandten Klappen. Berühren sich die Köpfe mit höchstens 1,5 m/s, rasten sie ein. Dass die echte Kupplung von selbst einrastet, folgt der Bauart Scharfenberg, das Tempo ist angenommen.
+- **Wagen wechseln:** „Zum anderen Wagen gehen“ führt aus der vorderen Tür am Zug entlang zur vorderen Tür des anderen. Kurs und Auftrag gehen mit.
+- **Angenommen:** dass Erfurter Combinos eine Klappe statt einer festen Schürze haben, ihre Form, und wer an welcher Endhaltestelle trennt.
 
 ## Sonderwagen
 

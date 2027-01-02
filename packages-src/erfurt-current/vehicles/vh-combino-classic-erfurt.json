@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.7.0",
+ "format_version": "1.13.0",
  "id": "vh-combino-classic-erfurt",
  "type_name": "Siemens Combino Classic (Platzhalter)",
  "manufacturer": "Siemens",
@@ -94,6 +94,10 @@
    "meta": "mt-combinoclassicerfurt-wagenpark"
   },
   "meta": "mt-combinoclassicerfurt-angenommen"
+ },
+ "coupling": {
+  "unit": "vh-combino-classic-erfurt",
+  "count": 1
  },
  "bodies": [
   {

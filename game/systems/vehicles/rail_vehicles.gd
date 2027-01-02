@@ -24,6 +24,11 @@ class Car:
 	## Spitze als Weg auf path.
 	var front_m: float
 	var tier := 0
+	## Kuppeln: Kennung des einzelnen Wagens, Zahl der Wagen, Klappen und ihre Sollstellung von vorn nach hinten.
+	var unit := &""
+	var units := 0
+	var flaps := PackedFloat64Array()
+	var flaps_wanted := PackedByteArray()
 	## Erster Stromabnehmer ab Vorderkante und der Abschnitt des Fahrdrahts, den er gerade berührt.
 	var pantograph_m := 0.0
 	var wire := Vector2i(-1, -1)
@@ -43,6 +48,9 @@ var _switches := {}
 ## Segment -> Meter, an denen ein Rad über eine Lücke der Schiene rollt: Herzstücke und Kreuzungen mit anderen Gleisen.
 var _frogs := {}
 var _ice := WireIce.new()
+## Einzelner Wagen -> Profil des Zuges aus zwei davon.
+var _pairs: Dictionary[StringName, StringName] = {}
+var _coupler := TvCouplerSettings.load_or_default()
 
 ## Stoßzahl eines Aufpralls. Unter SOFT_MPS federn die Fahrzeuge nicht zurück. Annahmen.
 const RESTITUTION := 0.1
@@ -64,6 +72,11 @@ func setup(city: TvCityPackage, track: TvTrackApi, signals: TvSignalApi) -> Erro
 	for row in city.rows("SELECT a.idx AS a, b.idx AS b FROM switch s JOIN segment a ON s.node_id IN (a.from_node, a.to_node) JOIN segment b ON s.node_id IN (b.from_node, b.to_node) WHERE a.idx < b.idx"):
 		_switches[Vector2i(row.a, row.b)] = 1
 	_find_frogs(city)
+	_pairs.clear()
+	for id in city.vehicle_ids():
+		var coupling: Dictionary = city.vehicle(StringName(id)).get("coupling", {})
+		if coupling.get("count", 0) == 2:
+			_pairs[StringName(coupling.unit)] = StringName(id)
 	return OK
 
 
@@ -126,6 +139,15 @@ func _build(profile: Dictionary) -> Car:
 	car.dynamics.rail = _rail
 	car.ride = Ride.new(profile)
 	car.pantograph_m = profile.pantographs[0].offset_m.value if profile.get("pantographs", []) else car.length_m / 2.0
+	var coupling: Dictionary = profile.get("coupling", {})
+	if not coupling.is_empty():
+		car.unit = StringName(coupling.unit)
+		car.units = int(coupling.count)
+		car.flaps.resize(car.units * 2)
+		car.flaps_wanted.resize(car.units * 2)
+		for i in range(1, car.flaps.size() - 1):       # ein Zug kommt mit offenen inneren Klappen aufs Gleis
+			car.flaps[i] = 1.0
+			car.flaps_wanted[i] = 1
 	return car
 
 
@@ -179,6 +201,9 @@ func strike(handle: int, change_mps: float, impact_mps: float) -> void:
 func tick(delta_s: float) -> void:
 	_ice.tick(delta_s)
 	for car: Car in _cars.values():
+		for i in car.flaps.size():
+			car.flaps[i] = move_toward(car.flaps[i], float(car.flaps_wanted[i]), delta_s / _coupler.flap_s)
+		car.joints.stretch_m = move_toward(car.joints.stretch_m, 0.0, 0.2 * delta_s)
 		_move(car, delta_s)
 		_settle(car)
 	_impacts()
@@ -283,7 +308,7 @@ func _settle(car: Car) -> void:
 	# Weit entfernte Bahnen werden nicht gezeichnet; ihre Wagenlagen bleiben stehen, bis sie wieder nah sind.
 	if car.tier == 0 or state.frames.is_empty():
 		state.frames = car.joints.solve(car.path, car.front_m)
-	car.path.trim(car.front_m - car.length_m, car.front_m)
+	car.path.trim(car.front_m - car.length_m - maxf(car.joints.stretch_m, 0.0), car.front_m)
 	state.front = car.path.position(car.front_m)
 	var pivots := car.joints.pivots(car.front_m)
 	state.bogies.resize(pivots.size() * 2)
@@ -339,7 +364,173 @@ func _settle(car: Car) -> void:
 	state.wire_ice = d.wire_ice
 	state.deicing = car.command.deicing and d.powered
 	state.deicing_warmth = d.warmth
+	state.units = car.units
+	state.flaps = car.flaps.duplicate()
 	state.tier = car.tier
+
+
+# --- Kuppeln ---------------------------------------------------------------------------------------------------------------
+
+func neighbour(handle: int) -> Array:
+	var car: Car = _cars.get(handle)
+	if car == null or car.units != 1 or not _pairs.has(car.unit):
+		return []
+	var way := _around(car)
+	var best := []
+	for key in _cars:
+		var other := _cars[key]
+		if other == car or other.units != 1 or other.unit != car.unit or other.dynamics.speed != 0.0 or other.dynamics.derailed:
+			continue
+		var ahead: float = way.way_of(other.path.position(other.front_m - other.length_m)) - car.front_m
+		var behind: float = car.front_m - car.length_m - way.way_of(other.path.position(other.front_m))
+		for found: Array in [[key, true, ahead], [key, false, behind]]:
+			if found[2] >= 0.0 and found[2] <= _coupler.prepare_m and (best.is_empty() or found[2] < best[2]):
+				best = found
+	return best
+
+
+## Fahrweg des Wagens, nach beiden Seiten so weit verlängert, wie ein Nachbar stehen darf.
+func _around(car: Car) -> Path:
+	var way: Path = car.path.copy()
+	var sides := _signals.switch_sides()
+	way.reach_front(car.front_m + _coupler.prepare_m, sides)
+	way.reach_rear(car.front_m - car.length_m - _coupler.prepare_m, sides)
+	return way
+
+
+func set_flap(handle: int, rear: bool, open: bool) -> void:
+	var car := _cars[handle]
+	if car.units > 0:
+		car.flaps_wanted[car.flaps_wanted.size() - 1 if rear else 0] = int(open)
+
+
+func couple(handle: int) -> int:
+	var found := neighbour(handle)
+	if found.is_empty():
+		return -1
+	var car := _cars[handle]
+	var other := _cars[found[0]]
+	var lead: Car = other if found[1] else car
+	var tail: Car = car if found[1] else other
+	var profile := _city.vehicle(_pairs[car.unit])
+	var close: float = profile.length_m.value - lead.length_m - tail.length_m       # Lücke, bei der sich die Köpfe berühren
+	if found[2] > close + 0.01 or absf(car.dynamics.speed) > _coupler.contact_mps or lead.flaps[1] < 1.0 or tail.flaps[0] < 1.0:
+		return -1
+	# Der Fahrweg des Zuges: vorn der des ersten Wagens, hinten der des zweiten.
+	var way := _around(car)
+	var path: Path = lead.path.copy()
+	if lead == other:
+		if not path.join_rear(way):
+			return -1
+	else:
+		path = way
+		path.trim(car.front_m - car.length_m - found[2] - 0.001, car.front_m)
+		if not path.join_rear(tail.path):
+			return -1
+	var train := _build(profile)
+	train.path = path
+	train.front_m = lead.front_m
+	train.joints.stretch_m = found[2] - close
+	var moving := car.dynamics.speed * car.dynamics.mass_kg / (car.dynamics.mass_kg + other.dynamics.mass_kg)
+	var mixed := _merged(car.dynamics.save(), lead.dynamics.save(), tail.dynamics.save(), lead)
+	mixed.speed = moving
+	if lead == other:
+		mixed.travelled += found[2] + lead.length_m
+	train.dynamics.restore(mixed)
+	train.ride.hit(moving - car.dynamics.speed, 0.0)
+	train.damage = maxf(car.damage, other.damage)
+	train.flaps[0] = lead.flaps[0]
+	train.flaps[3] = tail.flaps[1]
+	train.command = car.command
+	train.state.vehicle_id = _pairs[car.unit]
+	train.state.course_id = car.state.course_id
+	_cars[handle] = train
+	_cars.erase(found[0])
+	_settle(train)
+	return found[0]
+
+
+## Zustand des Zuges: Schalter und Batterie vom Wagen mit Fahrer (base), Türen, Drehgestelle und Störungen der Reihe nach von beiden.
+func _merged(base: Dictionary, lead: Dictionary, tail: Dictionary, first: Car) -> Dictionary:
+	var out := base.duplicate(true)
+	for key: String in ["brake_e", "brake_f", "guard"]:
+		out[key] = lead[key] + tail[key]
+	for key: String in ["opening", "open", "stay", "warn", "tries", "used"]:
+		out.doors[key] = lead.doors[key] + tail.doors[key]
+	out.load = (lead.load + tail.load) / 2.0
+	out.lift = minf(lead.lift, tail.lift)
+	out.parking = lead.parking + tail.parking
+	out.faults = lead.faults.duplicate(true)
+	for fault: Dictionary in tail.faults:
+		var moved := fault.duplicate()
+		moved.part = _shifted(StringName(fault.id), int(fault.part), first.profile, 1)
+		if moved.part >= 0 and moved.part != int(fault.part) or not out.faults.any(func(f: Dictionary) -> bool: return f.id == fault.id):
+			out.faults.append(moved)
+	return out
+
+
+## Nummer des Bauteils nach dem Kuppeln (way 1) oder Trennen (way -1). Türen und Drehgestelle zählen durch den ganzen Zug.
+static func _shifted(id: StringName, part: int, unit: Dictionary, way: int) -> int:
+	if id == &"door-jam" or id == &"door-sensor":
+		return part + way * unit.doors.size()
+	return part + way * unit.bogies.size() if id == &"motor-out" else part
+
+
+func uncouple(handle: int, course_id: StringName) -> int:
+	var train: Car = _cars.get(handle)
+	if train == null or train.units != 2 or train.dynamics.speed != 0.0 or train.dynamics.derailed or not train.dynamics.doors_locked():
+		return -1
+	var profile := _city.vehicle(train.unit)
+	if profile.is_empty():
+		return -1
+	var whole := train.dynamics.save()
+	var made: Array[Car] = []
+	for k in 2:
+		var car := _build(profile)
+		car.path = train.path.copy()
+		car.front_m = train.front_m - k * (train.length_m - car.length_m + train.joints.stretch_m)
+		car.dynamics.restore(_part_of(whole, k, profile))
+		car.damage = train.damage
+		car.command = train.command
+		car.state.vehicle_id = train.unit
+		car.state.course_id = train.state.course_id if k == 0 else course_id
+		# Erst verschwindet die Kupplung, dann schließt die Klappe.
+		car.flaps = train.flaps.slice(k * 2, k * 2 + 2)
+		car.flaps_wanted[1 if k == 0 else 0] = 0
+		car.flaps_wanted[k] = train.flaps_wanted[k * 3]
+		made.append(car)
+	_cars[handle] = made[0]
+	_cars[_next] = made[1]
+	_next += 1
+	for car in made:
+		_settle(car)
+	return _next - 1
+
+
+func _part_of(whole: Dictionary, k: int, unit: Dictionary) -> Dictionary:
+	var out := whole.duplicate(true)
+	var bogies: int = unit.bogies.size()
+	var doors: int = unit.doors.size()
+	for key: String in ["brake_e", "brake_f", "guard"]:
+		out[key] = whole[key].slice(k * bogies, (k + 1) * bogies)
+	for key: String in ["opening", "open", "stay", "warn", "tries", "used"]:
+		out.doors[key] = whole.doors[key].slice(k * doors, (k + 1) * doors)
+	out.parking = whole.parking / 2.0
+	out.faults = []
+	for fault: Dictionary in whole.faults:
+		var id := StringName(fault.id)
+		var count := doors if id == &"door-jam" or id == &"door-sensor" else bogies if id == &"motor-out" else 0
+		if count > 0 and int(fault.part) / count != k or count == 0 and k == 1:       # was den ganzen Zug betraf, bleibt beim vorderen Wagen
+			continue
+		var moved := fault.duplicate()
+		if k == 1:
+			moved.part = _shifted(id, int(fault.part), unit, -1)
+		out.faults.append(moved)
+	return out
+
+
+func assign(handle: int, course_id: StringName) -> void:
+	_cars[handle].state.course_id = course_id
 
 
 func state(handle: int) -> TvVehicleState:
@@ -361,7 +552,8 @@ func save_state() -> Dictionary:
 	var out := {}
 	for handle in _cars:
 		var car := _cars[handle]
-		out[str(handle)] = {"vehicle": car.state.vehicle_id, "course": car.state.course_id, "front_m": car.front_m, "path": car.path.save(), "dynamics": car.dynamics.save(), "ride": car.ride.save(), "damage": car.damage}
+		out[str(handle)] = {"vehicle": car.state.vehicle_id, "course": car.state.course_id, "front_m": car.front_m, "path": car.path.save(), "dynamics": car.dynamics.save(), "ride": car.ride.save(), "damage": car.damage,
+			"flaps": Array(car.flaps), "flaps_wanted": Array(car.flaps_wanted), "stretch": car.joints.stretch_m}
 	return {"next": _next, "rail": _rail, "ice": _ice.save(), "cars": out}
 
 
@@ -380,6 +572,10 @@ func load_state(state_in: Dictionary) -> Error:
 		car.ride.restore(saved.get("ride", {}))
 		car.front_m = saved.front_m
 		car.damage = saved.get("damage", 0.0)
+		car.joints.stretch_m = saved.get("stretch", 0.0)
+		if saved.get("flaps", []).size() == car.flaps.size():
+			car.flaps = PackedFloat64Array(saved.flaps)
+			car.flaps_wanted = PackedByteArray(saved.flaps_wanted)
 		car.state.vehicle_id = saved.vehicle
 		car.state.course_id = saved.course
 		cars[key.to_int()] = car

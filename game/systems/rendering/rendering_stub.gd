@@ -52,6 +52,14 @@ func show_hall(_place: StringName) -> void:
 	pass
 
 
+func start_walk(_from_course: StringName, _to_course: StringName) -> PackedFloat64Array:
+	return PackedFloat64Array()
+
+
+func walk_to(_distance_m: float) -> void:
+	pass
+
+
 func mirror() -> Texture2D:
 	return null
 

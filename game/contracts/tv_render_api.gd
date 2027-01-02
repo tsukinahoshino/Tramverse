@@ -29,6 +29,10 @@ extends RefCounted
 ## Hallenkulisse um den Wagen des Spielers. Sie ist erfunden und zeigt nur Wagen und Halle. place: cab, front, doors, running-gear, roof
 ## oder interior stellt die Kamera, leer blendet die Halle wieder aus.
 @abstract func show_hall(place: StringName) -> void
+## Ab 1.13.0. Weg des Fahrers vom Fahrerstand eines Wagens in den eines anderen: [Länge, Stelle der ersten Tür, Stelle der zweiten Tür] in m, leer wenn einer fehlt.
+@abstract func start_walk(from_course: StringName, to_course: StringName) -> PackedFloat64Array
+## Kamera an diese Stelle des Wegs, mit Gehbewegung. Negativ beendet den Gang.
+@abstract func walk_to(distance_m: float) -> void
 ## Außenspiegel am Halt: Blick an den Türen des Spielers entlang nach hinten. null, solange er nicht gebraucht wird oder die Grafikstufe ihn auslässt.
 @abstract func mirror() -> Texture2D
 ## Messwerte des letzten Bilds: frame_ms, triangles, draw_calls, texture_bytes.

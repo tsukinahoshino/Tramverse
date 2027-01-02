@@ -85,6 +85,10 @@ var deicing_warmth := 0.0
 ## Gefahrener Weg seit dem Einsetzen, Rückwärtsfahrt zählt zurück. Daraus dreht die Darstellung die Räder.
 var travelled_m := 0.0
 var mass_kg := 0.0
+## Ab 1.13.0: so viele Wagen sind gekuppelt, 0 wenn sich die Bauart nicht kuppeln lässt. flaps: Bugklappen von vorn nach hinten, zwei je
+## Wagen, 0 geschlossen bis 1 offen. Erst bei ganz offener Klappe ist die Kupplung zu sehen.
+var units := 0
+var flaps := PackedFloat64Array()
 ## Detailstufe der Simulation: 0 voll, 1 vereinfacht, 2 nur Fahrplan.
 var tier := 0
 

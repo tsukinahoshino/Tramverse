@@ -88,6 +88,12 @@ def work_car(d, **changes):
     return d["vehicles"]["vh-zwei"]
 
 
+def coupled(d):
+    second_vehicle(d)
+    d["vehicles"][VEH]["coupling"] = {"unit": VEH, "count": 1}
+    d["vehicles"]["vh-zwei"]["coupling"] = {"unit": VEH, "count": 2}
+
+
 def unclear_model(d):
     d["provenance"]["licenses"].append({**d["provenance"]["licenses"][0], "id": "lic-cad", "redistribution": "unclear"})
     d["vehicles"][VEH]["reconstruction"]["license_id"] = "lic-cad"
@@ -213,6 +219,8 @@ MUTATIONS = [
     ("V7", E, "andere Spurweite", lambda d: work_car(d).update(gauge_mm={**d["vehicles"][VEH]["gauge_mm"], "value": 1435})),
     ("V7", W, "Gast aus Cottbus", lambda d: work_car(d, home="Cottbus")),
     ("V9", E, "die der Wagen nicht hat", lambda d: work_car(d, attachments=[{"id": "pflug", "kind": "snowplow", "fleet_number": "8", "end": "front", "tasks": ["snow_clearing"], "meta": "mt-testfeld"}])),
+    ("V10", E, "passt nicht zu 2 gekuppelten", coupled),
+    ("V10", E, "lässt sich nicht kuppeln", lambda d: (coupled(d), d["vehicles"][VEH].pop("coupling"))),
     ("V6", W, "Kraftschluss", lambda d: d["vehicles"][VEH]["traction"]["effort"]["points"][0].__setitem__(1, 200)),
     ("C1", E, "Glocke fehlt", lambda d: d["cabs"][CAB]["controls"].remove(control(d, "glocke"))),
     ("C1", E, "nicht im Katalog", lambda d: control(d, "blinker-l").update(function="gibt-es-nicht")),

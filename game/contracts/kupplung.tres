@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TvCouplerSettings" format=3]
+
+[ext_resource type="Script" path="res://contracts/tv_coupler_settings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+flap_angle_deg = 100.0
+flap_axis = Vector3(1, 0, 0)
+flap_s = 2.0
+contact_mps = 1.5
+prepare_m = 60.0
+walk_mps = 1.9
+walk_reach_m = 90.0

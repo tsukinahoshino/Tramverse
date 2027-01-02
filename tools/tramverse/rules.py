@@ -636,6 +636,15 @@ class Checker:
             for name in v.get("operation", {}).get("failures", []):
                 if name not in faults:
                     self.error("V8", vid, f"Störung {name} steht nicht im Katalog")
+            if "coupling" in v:
+                unit, count = self.d["vehicles"].get(v["coupling"]["unit"]), v["coupling"]["count"]
+                couplers = sum(j["kind"] == "coupler" for j in v["joints"])
+                if unit is None:
+                    pass        # meldet schon X4
+                elif unit.get("coupling") != {"unit": v["coupling"]["unit"], "count": 1}:
+                    self.error("V10", vid, f"Der einzelne Wagen {v['coupling']['unit']} lässt sich nicht kuppeln")
+                elif couplers != count - 1 or any(len(v[key]) != count * len(unit[key]) for key in ("bodies", "bogies", "doors")):
+                    self.error("V10", vid, f"passt nicht zu {count} gekuppelten Wagen {unit['id']}")
             rec = v["reconstruction"]
             if rec["level"] <= 4 and not self.meta[rec["meta"]]["source_ids"]:
                 self.error("V5", vid, f"Rekonstruktionsstufe {rec['level']} ohne Quelle")

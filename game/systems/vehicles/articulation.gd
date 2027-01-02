@@ -31,6 +31,8 @@ var _supports: Array[Array] = []
 var _units: Array[PackedInt32Array] = []
 var _track: TvTrackApi
 var _gauge_m: float
+## Direkt nach dem Kuppeln stehen die Wagen noch etwas näher oder weiter auseinander als im Profil, in m. Der Rest wird herangezogen.
+var stretch_m := 0.0
 ## Weg jedes Drehzapfens hinter der Spitze, dient als Startwert im nächsten Schritt.
 var _behind := PackedFloat64Array()
 var _query := PackedFloat64Array()
@@ -152,7 +154,7 @@ func _pull_up(path: RefCounted, front_m: float, unit: PackedInt32Array, ends: Ar
 	var fixed := _along(unit[0] - 1, ends[unit[0] - 1], _length[unit[0] - 1] - COUPLER_M)
 	for k in ITERATIONS:
 		_solve_unit(path, front_m, unit, ends)
-		var error := _distance(_along(unit[0], ends[unit[0]], COUPLER_M), fixed) - 2.0 * COUPLER_M
+		var error := _distance(_along(unit[0], ends[unit[0]], COUPLER_M), fixed) - 2.0 * COUPLER_M - stretch_m
 		if absf(error) < COUPLER_TOLERANCE_M:
 			return
 		for i in _pivot.size():

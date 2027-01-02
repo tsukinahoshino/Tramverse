@@ -11,6 +11,8 @@ const TICK_S := 1.0 / 60.0
 ## Ab Vertrag 1.5.0 dazu: deadman (code release oder brake), fault (id, part: eine Störung wirkt zum ersten Mal), ramp (code asked, busy oder
 ## done), crash (code car, bus, truck oder tram, speed_mps), person (jemand ist ins Gleis geraten, das Spiel zeigt nichts davon), siren
 ## (Einsatzfahrzeug in der Nähe), helped (Leitstelle hat geräumt), stranded (Wagen fährt nicht weiter) und cleared (Fahrgäste ausgestiegen).
+## Ab 1.13.0: coupling mit code ready (ahead: der andere steht voraus), closed, coupled, uncoupled oder changed. Ging nichts, nennt code den Grund:
+## moving, doors, brake (Feststellbremse fehlt) oder alone (kein passender Wagen in der Nähe).
 @warning_ignore("unused_signal")
 signal message(kind: StringName, data: Dictionary)
 
@@ -43,6 +45,7 @@ signal message(kind: StringName, data: Dictionary)
 @abstract func set_faults(faults: Array[TvFault]) -> void
 ## Handlung außerhalb des Pults. false, wenn sie gerade nicht geht. action: bypass (value: Nummer der Störung in TvVehicleState.faults),
 ## ramp (Rampe anlegen), clear_train (Fahrgäste aussteigen lassen), call_control (Leitstelle rufen, Unfall oder Panne räumen lassen).
+## Ab 1.13.0: couple (je nach TvGuidance.coupling trennen, Klappen öffnen oder schließen), change_car (in den abgestellten Wagen umsteigen).
 @abstract func act(action: StringName, value := 0) -> bool
 ## Fahrten, die heute ausfallen, zum Beispiel weil Personal fehlt.
 @abstract func cancel_trips(trip_ids: Array[StringName]) -> void

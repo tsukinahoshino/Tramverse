@@ -1,6 +1,6 @@
 {
  "format": "tramverse.vehicle",
- "format_version": "1.7.0",
+ "format_version": "1.13.0",
  "id": "vh-combino-advanced3-erfurt",
  "type_name": "Siemens Combino Advanced dreiteilig (Platzhalter)",
  "manufacturer": "Siemens",
@@ -94,6 +94,10 @@
    "meta": "mt-combinoadvanced3erfurt-wagenpark"
   },
   "meta": "mt-combinoadvanced3erfurt-angenommen"
+ },
+ "coupling": {
+  "unit": "vh-combino-advanced3-erfurt",
+  "count": 1
  },
  "bodies": [
   {

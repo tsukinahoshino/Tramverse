@@ -95,6 +95,35 @@ func position(way_m: float) -> TvTrackPosition:
 	return TvTrackPosition.new(_segment[i], along if forward else _track.segment_length_m(_segment[i]) - along, forward)
 
 
+## Eigenständige Kopie, zum Vorausschauen oder für einen zweiten Wagen.
+func copy() -> RefCounted:
+	var out: RefCounted = (get_script() as GDScript).new(_track, TvTrackPosition.new())
+	out._segment = _segment.duplicate()
+	out._forward = _forward.duplicate()
+	out._start = _start.duplicate()
+	return out
+
+
+## Weg einer Gleisstelle auf diesem Fahrweg, nur bei gleicher Blickrichtung. INF, wenn sie nicht darauf liegt.
+func way_of(at: TvTrackPosition) -> float:
+	for i in range(_segment.size() - 1, -1, -1):
+		if _segment[i] == at.segment and (_forward[i] == 1) == at.facing_forward:
+			return _start[i] + (at.offset_m if at.facing_forward else _track.segment_length_m(at.segment) - at.offset_m)
+	return INF
+
+
+## Hängt hinten die Stücke an, über die other weiter zurückreicht. false, wenn beide nicht auf demselben Gleis stehen.
+func join_rear(other: RefCounted) -> bool:
+	for i in range(other._segment.size() - 1, -1, -1):
+		if other._segment[i] == _segment[0] and other._forward[i] == _forward[0]:
+			for k in range(i - 1, -1, -1):
+				_start.insert(0, _start[0] - _track.segment_length_m(other._segment[k]))
+				_segment.insert(0, other._segment[k])
+				_forward.insert(0, other._forward[k])
+			return true
+	return false
+
+
 ## Belegte Abschnitte von der Spitze zum Schluss: Segmentindex, von Meter, bis Meter.
 func spans(rear: float, front: float) -> PackedFloat64Array:
 	var out := PackedFloat64Array()

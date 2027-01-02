@@ -249,6 +249,7 @@ func _run() -> void:
 	await _timetable()
 	await _career_depot_explore()
 	await _works()
+	await _coupling()
 	await _lights()
 	await _derail()
 	_app.queue_free()
@@ -301,6 +302,45 @@ func _works() -> void:
 
 
 ## Anbau-Schneepflug und Fahrlehrerpult, wo ein Wagen der Stadt sie hat.
+func _press(code: Key) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.physical_keycode = code
+		event.pressed = down
+		root.push_input(event)
+
+
+## Doppelzug mit der Taste trennen, zum anderen Wagen gehen und dort wieder ankuppeln. Nur in Paketen mit kuppelbaren Wagen.
+func _coupling() -> void:
+	var train := "vh-combino-classic-doppel-erfurt"
+	if not _app._city.vehicle_ids().has(train) or not _app._city.vehicle(train).has("coupling"):
+		return
+	_app.settings.traffic = false
+	_app.settings.passengers = 0
+	var next: Dictionary = _app.menu.free_session(_want[0])
+	next.vehicle = train
+	_check(await _start(next), "Der Doppelzug steht bereit")
+	_check(_state().units == 2 and Array(_state().flaps) == [0.0, 1.0, 1.0, 0.0], "Nur die inneren Bugklappen sind offen")
+	_press(KEY_M)
+	_check(_app._current.vehicles.size() == 1, "Ohne Feststellbremse trennt sich nichts")
+	_app._cab.operate(&"parking-brake")
+	_check(await _wait(func() -> bool: return _app._current.guidance.coupling == &"uncouple", 3.0), "Mit Feststellbremse wird das Trennen angeboten")
+	_press(KEY_M)
+	_check(await _wait(func() -> bool: return _app._current.vehicles.size() == 2 and _state().units == 1, 2.0), "Die Taste trennt den Zug")
+	_check(await _wait(func() -> bool: return Array(_state().flaps) == [0.0, 0.0], 5.0), "Die Bugklappe schließt sich")
+	_check(await _wait(func() -> bool: return _app._current.guidance.walk != &"", 2.0), "Der andere Wagen ist zu Fuß erreichbar")
+	var place := _state().front.offset_m
+	_app._start_walk()
+	_check(await _wait(func() -> bool: return _app._walk_m > 1.5, 6.0) and _app.systems.rendering._cameras.fixed != null and not _app.hud.visible, "Der Fahrer geht am Zug entlang")
+	_app._end_walk()
+	_check(_app.hud.visible and _app.systems.rendering._cameras.fixed == null and absf(_state().front.offset_m - place) > 15.0, "Er sitzt im anderen Wagen")
+	_check(await _wait(func() -> bool: return _app._current.guidance.coupling == &"prepare", 3.0), "Dort lässt sich die Kupplung vorbereiten")
+	_press(KEY_M)
+	_check(await _wait(func() -> bool: return _app._current.vehicles.size() == 1 and _state().units == 2, 6.0), "Klappen auf, die Wagen kuppeln wieder")
+	_app._to_start()
+	await process_frame
+
+
 func _equipment(cars: Array) -> void:
 	for car: Dictionary in cars:
 		var profile: Dictionary = _app._city.vehicle(StringName(car.id))

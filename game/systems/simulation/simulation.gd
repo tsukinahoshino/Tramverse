@@ -88,6 +88,8 @@ var _departures: Dictionary[StringName, Array] = {}
 ## Fahrgastwagen für Kurse ohne Fahrzeugangabe, jede Bauart so oft, wie sie Wagen hat. Arbeitswagen fährt nur, wer sie wählt.
 var _fleet: Array[StringName] = []
 var _report := {}
+var _coupler := TvCouplerSettings.load_or_default()
+const PARKED := "abgestellt-"
 
 
 func setup(city: TvCityPackage, track: TvTrackApi, signals: TvSignalApi, vehicles: TvVehicleApi, timetable: TvTimetableApi) -> Error:
@@ -145,6 +147,8 @@ func tick() -> void:
 	var slot := _tick % 6
 	var index := 0
 	for run: Run in _runs.values():
+		if run.parked:
+			continue
 		var now := _vehicles.state(run.handle)
 		var player := run.course == _player_course
 		if index % 6 == slot:
@@ -167,11 +171,13 @@ func tick() -> void:
 			_vehicles.set_command(run.handle, command)
 	_signals.tick(TICK_S)
 	_vehicles.tick(TICK_S)
+	_touch_couplers()
 	for run: Run in _runs.values():
 		var now := _vehicles.state(run.handle)
 		_signals.report_vehicle(run.course, now.front, now.occupied)
 	for run: Run in _runs.values():
-		_operate(run, _vehicles.state(run.handle))
+		if not run.parked:
+			_operate(run, _vehicles.state(run.handle))
 	if slot == 0:
 		_passengers.tick(TICK_S * 6.0, _second)
 		_tiers()
@@ -423,6 +429,7 @@ func _fill(run: Run, now: TvVehicleState) -> void:
 	view.capacity = run.capacity
 	view.waiting = _passengers.count(view.stop_id)
 	view.boarding = run.boarding
+	_offer(run, now)
 	var hold := run.hold_distance(now)
 	var gap := run.gap_at - now.travelled_m
 	if gap < hold and gap < Run.LOOK_MAX_M:
@@ -774,18 +781,8 @@ func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: boo
 	run.course = course_id
 	run.handle = handle
 	run.ai = ai
-	var profile := _city.vehicle(vehicle)
-	if profile.has("capacity") and profile.capacity != null:
-		run.central = profile.get("operation", {}).get("doors") == "central"
-		run.capacity = int(profile.capacity.seated.value) + int(profile.capacity.standing.value)
-	var width := 0.0
-	for door: Dictionary in profile.get("doors", []):
-		width += door.width_m.value
-		run.widths.append(door.width_m.value)
-	run.doors_per_s = Passengers.door_rate(width)
+	_measure(run)
 	var now := _vehicles.state(handle)
-	for i in range(0, now.occupied.size(), 3):
-		run.length_m += now.occupied[i + 2] - now.occupied[i + 1]
 	if ai:
 		_seat(run)
 	_runs[course_id] = run
@@ -793,6 +790,25 @@ func _spawn(course_id: StringName, platform_id: StringName, job: TvDuty, ai: boo
 	_signals.report_vehicle(course_id, now.front, now.occupied)
 	run.look(_track, _signals, now)
 	return run
+
+
+## Plätze, Türen und Länge des Fahrzeugs, das der Kurs gerade hat.
+func _measure(run: Run) -> void:
+	var now := _vehicles.state(run.handle)
+	var profile := _city.vehicle(now.vehicle_id)
+	if profile.has("capacity") and profile.capacity != null:
+		run.central = profile.get("operation", {}).get("doors") == "central"
+		run.capacity = int(profile.capacity.seated.value) + int(profile.capacity.standing.value)
+	var width := 0.0
+	run.widths.clear()
+	run.order.clear()
+	for door: Dictionary in profile.get("doors", []):
+		width += door.width_m.value
+		run.widths.append(door.width_m.value)
+	run.doors_per_s = Passengers.door_rate(width)
+	run.length_m = 0.0
+	for i in range(0, now.occupied.size(), 3):
+		run.length_m += now.occupied[i + 2] - now.occupied[i + 1]
 
 
 func _remove(run: Run) -> void:
@@ -1020,6 +1036,10 @@ func act(action: StringName, value := 0) -> bool:
 	if now.speed_mps != 0.0:
 		return false
 	match action:
+		&"couple":
+			return _couple(run, now)
+		&"change_car":
+			return _change_car(run, now)
 		&"bypass":
 			return _bypass(run, now, value)
 		&"ramp":
@@ -1042,6 +1062,174 @@ func act(action: StringName, value := 0) -> bool:
 			message.emit(&"helped", {"code": &"called"})
 			return true
 	return false
+
+
+# --- Kuppeln, Trennen, Umsteigen -------------------------------------------------------------------------------------------
+
+## Was der Spieler gerade tun kann. Trennen und Aussteigen nur mit angezogener Feststellbremse und geschlossenen Türen.
+func _offer(run: Run, now: TvVehicleState) -> void:
+	if now.speed_mps != 0.0 or now.doors_open or now.derailed:
+		run.coupling = &""
+		run.walk = &""
+	elif _tick % 12 == 0:
+		run.coupling = &""
+		if now.units == 2:
+			run.coupling = &"uncouple" if now.parking_brake else &""
+		elif now.units == 1:
+			if now.flaps[0] > 0.5 or now.flaps[1] > 0.5:
+				run.coupling = &"retract"
+			elif not _vehicles.neighbour(run.handle).is_empty():
+				run.coupling = &"prepare"
+		var other := _parked_near(now) if now.parking_brake else null
+		run.walk = other.course if other else &""
+	run.view.coupling = run.coupling
+	run.view.walk = run.walk
+
+
+func _parked_near(now: TvVehicleState) -> Run:
+	var best: Run = null
+	var least := _coupler.walk_reach_m
+	for other: Run in _runs.values():
+		if other.parked:
+			var away := _position(_vehicles.state(other.handle).front).distance_to(_position(now.front))
+			if away < least:
+				least = away
+				best = other
+	return best
+
+
+func _couple(run: Run, now: TvVehicleState) -> bool:
+	_offer_now(run, now)
+	match run.coupling:
+		&"uncouple":
+			return _uncouple(run)
+		&"prepare":
+			var found := _vehicles.neighbour(run.handle)
+			_vehicles.set_flap(run.handle, not found[1], true)
+			_vehicles.set_flap(found[0], found[1], true)
+			message.emit(&"coupling", {"code": &"ready", "ahead": found[1]})
+			return true
+		&"retract":
+			for handle: int in [run.handle] + _vehicles.neighbour(run.handle).slice(0, 1):
+				_vehicles.set_flap(handle, false, false)
+				_vehicles.set_flap(handle, true, false)
+			message.emit(&"coupling", {"code": &"closed"})
+			return true
+	# Nichts zu kuppeln: sagen, woran es liegt.
+	var code := &"alone"
+	if now.speed_mps != 0.0:
+		code = &"moving"
+	elif now.doors_open:
+		code = &"doors"
+	elif now.units == 2:
+		code = &"brake"
+	message.emit(&"coupling", {"code": code})
+	return false
+
+
+## Wie _offer(), aber sofort und nicht erst beim nächsten Takt.
+func _offer_now(run: Run, now: TvVehicleState) -> void:
+	var tick := _tick
+	_tick = 0
+	_offer(run, now)
+	_tick = tick
+
+
+func _uncouple(run: Run) -> bool:
+	var number := 1
+	while _runs.has(StringName(PARKED + str(number))):
+		number += 1
+	var course := StringName(PARKED + str(number))
+	var handle := _vehicles.uncouple(run.handle, course)
+	if handle < 0:
+		return false
+	var left := Run.new()
+	left.course = course
+	left.handle = handle
+	left.ai = false
+	left.parked = true
+	left.three_way = _three_way
+	_runs[course] = left
+	_measure(left)
+	_park(handle)
+	_measure(run)
+	run.on_board = mini(run.on_board, run.capacity)      # wer hinten saß, geht nach vorn oder steigt aus
+	_vehicles.set_load(run.handle, float(run.on_board) / maxi(run.capacity, 1))
+	_vehicles.set_load(handle, 0.0)
+	message.emit(&"coupling", {"code": &"uncoupled"})
+	return true
+
+
+## Berühren sich die ausgefahrenen Kupplungen langsam, rasten sie von selbst ein.
+func _touch_couplers() -> void:
+	var run: Run = _runs.get(_player_course)
+	if run == null:
+		return
+	var now := _vehicles.state(run.handle)
+	if now.units != 1 or now.flaps[0] < 1.0 and now.flaps[1] < 1.0:
+		return
+	var before := now.travelled_m
+	var gone := _vehicles.couple(run.handle)
+	if gone < 0:
+		return
+	for other: Run in _runs.values():
+		if other.handle == gone and other != run:
+			_signals.report_vehicle(other.course, null, PackedFloat64Array())
+			_runs.erase(other.course)
+	_measure(run)
+	if _vehicles.state(run.handle).travelled_m > before + 1.0:       # Die neue Spitze liegt weiter vorn, der Halt dazwischen zählt nicht als verpasst
+		_lose_stop(run)
+	message.emit(&"coupling", {"code": &"coupled"})
+
+
+func _lose_stop(run: Run) -> void:
+	run.served = run.target if run.target != &"" else run.served
+	run.target = &""
+	run.arrived = false
+	run.gap_at = INF
+	run.limit = 0.0
+	run.limit_rise_at = INF
+	run.look(_track, _signals, _vehicles.state(run.handle))
+
+
+## Der Fahrer ist beim abgestellten Wagen angekommen. Kurs und Auftrag gehen mit ihm, der bisherige Wagen bleibt abgestellt.
+func _change_car(run: Run, now: TvVehicleState) -> bool:
+	var other := _parked_near(now)
+	if other == null or now.doors_open:
+		return false
+	var handle := run.handle
+	run.handle = other.handle
+	other.handle = handle
+	_vehicles.assign(run.handle, run.course)
+	_vehicles.assign(other.handle, other.course)
+	_park(other.handle)
+	_vehicles.set_rules(run.handle, _rules)
+	for one: Run in [run, other]:
+		_measure(one)
+	run.on_board = 0
+	_known_faults.clear()
+	for id in run.held + run.asked:
+		_signals.release(run.course, [id] as Array[StringName])
+	run.held.clear()
+	run.asked.clear()
+	_lose_stop(run)
+	for one: Run in [run, other]:
+		var state := _vehicles.state(one.handle)
+		_signals.report_vehicle(one.course, state.front, state.occupied)
+	message.emit(&"coupling", {"code": &"changed"})
+	return true
+
+
+## Abgestellt: Feststellbremse an, Bügel unten, alles aus.
+func _park(handle: int) -> void:
+	var command := TvDriveCommand.new()
+	command.parking_brake = true
+	command.reverser = 0
+	command.pantograph = false
+	command.battery = false
+	command.cab_key = false
+	command.interior_light = false
+	_vehicles.set_command(handle, command)
 
 
 func _wrecks_near(now: TvVehicleState) -> bool:

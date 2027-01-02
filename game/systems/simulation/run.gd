@@ -39,6 +39,11 @@ var central := false
 ## Fahrgäste, die pro Sekunde durch alle Türen passen.
 var doors_per_s := 1.0
 var on_board := 0
+## Abgestellter Wagen nach dem Trennen eines Zuges: kein Auftrag, kein Fahrer.
+var parked := false
+## Für die Anzeige, siehe TvGuidance.coupling und walk.
+var coupling := &""
+var walk := &""
 var taken_over := false            # gerade unterwegs übernommen
 ## Der laufende Halt ist der letzte der Fahrt.
 var last_stop := false
@@ -387,7 +392,7 @@ func hold_distance(now: TvVehicleState) -> float:
 
 
 func save() -> Dictionary:
-	return {"ai": ai, "handle": handle, "on_board": on_board, "last": last_stop, "trip": trip_id, "exchange": exchange, "alighting": alighting, "limit": limit,
+	return {"ai": ai, "parked": parked, "handle": handle, "on_board": on_board, "last": last_stop, "trip": trip_id, "exchange": exchange, "alighting": alighting, "limit": limit,
 		"rise": limit_rise_at if limit_rise_at < INF else -1.0, "target": target, "at": target_at, "served": served, "arrived": arrived,
 		"held": held.duplicate(), "asked": asked.duplicate(), "phase": phase, "dwell": dwell, "still": still, "length": length_m, "capacity": capacity, "doors": doors_per_s, "single": single, "central": central, "widths": Array(widths), "broken": broken_until, "clearing": clearing,
 		"hold": hold_at if hold_at < INF else -1.0, "reason": hold_reason, "element": hold_id, "signal": signal_hold_at if signal_hold_at < INF else -1.0, "gap": gap_at if gap_at < INF else -1.0}
@@ -395,6 +400,7 @@ func save() -> Dictionary:
 
 func restore(state: Dictionary) -> void:
 	ai = state.ai
+	parked = state.get("parked", false)
 	handle = int(state.handle)
 	on_board = int(state.on_board)
 	last_stop = state.last

@@ -42,6 +42,8 @@ class Tram:
 	## Je Stromabnehmer: [Unterarm, Oberarm, Wippe, Fuß, Länge unten, Länge oben, Wippe abgesenkt, Wippe gehoben, Ruhe-Knie, vordere Hälfte einer Schere]
 	var arms: Array[Array] = []
 	var lift := -1.0
+	## Je Wagenende von vorn nach hinten: [Bugklappe, Kupplung, Drehsinn].
+	var ends: Array[Array] = []
 	## Je Kupplung zwischen zwei Wagen: [hinten am vorderen Wagen, vorn am hinteren Wagen].
 	var couplers: Array[Array] = []
 	## Leuchtfelder für Linie und Ziel und was gerade darauf steht.
@@ -55,6 +57,11 @@ class Tram:
 	var sway := PackedFloat64Array()
 
 
+const WALK_SIDE_M := 1.95
+const EYE_M := 1.70
+const STEP_M := 0.72
+var _walk := PackedVector3Array()
+var _coupler := TvCouplerSettings.load_or_default()
 var _city: TvCityPackage
 var _track: TvTrackApi
 var _map: TvMapApi
@@ -243,6 +250,8 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	for i in current.vehicles.size():
 		var now := current.vehicles[i]
 		seen[now.course_id] = true
+		if _trams.has(now.course_id) and _trams[now.course_id].profile.id != String(now.vehicle_id):
+			_exchange(now)
 		if not _trams.has(now.course_id):
 			_trams[now.course_id] = _tram(now.vehicle_id)
 		var tram := _trams[now.course_id]
@@ -359,9 +368,13 @@ func _tram(vehicle_id: StringName) -> Tram:
 	tram.signs = _line_signs.fields(tram.scene)
 	for body: Dictionary in tram.profile.bodies:
 		tram.bodies.append(tram.scene.get_node(visual.body_nodes[body.id]))
+	for body in tram.bodies:
+		for side: Array in [["Vorne", -1.0], ["Hinten", 1.0]]:
+			if body.has_node("Bugklappe" + side[0]) and body.has_node("Kupplung" + side[0]):
+				tram.ends.append([body.get_node("Bugklappe" + side[0]), body.get_node("Kupplung" + side[0]), side[1]])
 	for i in tram.profile.joints.size():
 		if tram.profile.joints[i].kind == "coupler":
-			var pair := [tram.bodies[i].get_node_or_null("KupplungHinten"), tram.bodies[i + 1].get_node_or_null("KupplungVorn")]
+			var pair := [tram.bodies[i].get_node_or_null("KupplungHinten"), tram.bodies[i + 1].get_node_or_null("KupplungVorne")]
 			if pair[0] and pair[1]:
 				tram.couplers.append(pair)
 	var parts: Dictionary = visual.get("part_nodes", {})
@@ -478,6 +491,11 @@ func _pose(tram: Tram, before: TvVehicleState, now: TvVehicleState, alpha: float
 		tram.sway[i] = lerpf(before.sway[i], now.sway[i], alpha) if before.sway.size() == now.sway.size() else now.sway[i]
 	for i in tram.bodies.size():
 		tram.bodies[i].global_transform = _frame(tram.frames, tram.sway, i, 0.0)
+	if tram.ends.size() == now.flaps.size():
+		for i in tram.ends.size():
+			var open := lerpf(before.flaps[i], now.flaps[i], alpha) if before.flaps.size() == now.flaps.size() else now.flaps[i]
+			(tram.ends[i][0] as Node3D).basis = Basis(_coupler.flap_axis.normalized(), deg_to_rad(_coupler.flap_angle_deg) * tram.ends[i][2] * smoothstep(0.0, 1.0, open))
+			(tram.ends[i][1] as Node3D).visible = open > 0.99
 	for pair: Array in tram.couplers:
 		_swing_coupler(pair[0], pair[1])
 	var travelled := lerpf(before.travelled_m, now.travelled_m, alpha)
@@ -505,6 +523,101 @@ func _pose(tram: Tram, before: TvVehicleState, now: TvVehicleState, alpha: float
 			["brakelights", now.brake_n > 4000.0 or now.stop_brake], ["indicators_left", now.indicator_left and blink], ["indicators_right", now.indicator_right and blink]]:
 		for node: Node3D in tram.parts[pair[0]]:
 			node.visible = pair[1]
+
+
+## Der Kurs hat nach dem Kuppeln oder Trennen ein anderes Fahrzeug. Der Fahrerstand zieht um, wie er ist.
+func _exchange(now: TvVehicleState) -> void:
+	var old := _trams[now.course_id]
+	var cab := _cameras.cab if _cameras.cab and old.scene.is_ancestor_of(_cameras.cab) else null
+	var view := _cameras.view
+	_trams[now.course_id] = _tram(now.vehicle_id)
+	if cab:
+		if is_instance_valid(_cab_lamp):
+			_cab_lamp.queue_free()
+		set_cab(now.course_id, cab)
+		_cameras.set_view(view)
+	old.scene.queue_free()
+
+
+func start_walk(from_course: StringName, to_course: StringName) -> PackedFloat64Array:
+	if not _trams.has(from_course) or not _trams.has(to_course):
+		return PackedFloat64Array()
+	var a := _trams[from_course]
+	var b := _trams[to_course]
+	var there := _way_out(a)
+	var back := _way_out(b)
+	var ahead := (b.bodies[0].global_position - a.bodies[0].global_position).dot(-a.bodies[0].global_basis.z) > 0.0
+	# Neben dem eigenen Wagen zum Nachbarn: nach hinten bis zu dessen Front, nach vorn an seiner Seite entlang.
+	var beside := _beside(b if ahead else a)
+	_walk = there.duplicate()
+	if ahead:
+		_walk.append(a.bodies[0].global_transform * Vector3(WALK_SIDE_M, EYE_M, -0.6))
+		beside.reverse()
+	_walk.append_array(beside)
+	if not ahead:
+		_walk.append(b.bodies[0].global_transform * Vector3(WALK_SIDE_M, EYE_M, -0.6))
+	back.reverse()
+	_walk.append_array(back)
+	return PackedFloat64Array([_walked(_walk.size() - 1), _walked(1), _walked(_walk.size() - 2)])
+
+
+## Fahrersitz, vordere Tür innen und außen.
+func _way_out(tram: Tram) -> PackedVector3Array:
+	var eye: Dictionary = _city.cab(tram.profile.cabs[0].cab_id).eye
+	var to := tram.bodies[0].global_transform
+	var door := 2.0
+	for entry: Dictionary in tram.profile.doors:
+		if entry.side == "right":
+			door = entry.offset_m.value
+			break
+	return PackedVector3Array([to * Vector3(-eye.position_m[1], eye.position_m[2], eye.position_m[0]), to * Vector3(0.55, 2.0, door), to * Vector3(WALK_SIDE_M, EYE_M, door)])
+
+
+## Punkte neben dem Wagen ab hinter der vorderen Tür bis zum Heck.
+func _beside(tram: Tram) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for i in tram.bodies.size():
+		var length: float = tram.profile.bodies[i].length_m.value
+		if i > 0:
+			out.append(tram.bodies[i].global_transform * Vector3(WALK_SIDE_M, EYE_M, 0.3))
+		out.append(tram.bodies[i].global_transform * Vector3(WALK_SIDE_M, EYE_M, length - 0.3))
+	return out
+
+
+func _walked(until: int) -> float:
+	var out := 0.0
+	for i in until:
+		out += _walk[i].distance_to(_walk[i + 1])
+	return out
+
+
+func _on_walk(distance_m: float) -> Vector3:
+	var left := maxf(distance_m, 0.0)
+	for i in _walk.size() - 1:
+		var part := _walk[i].distance_to(_walk[i + 1])
+		if left <= part:
+			return _walk[i].lerp(_walk[i + 1], left / maxf(part, 0.001))
+		left -= part
+	return _walk[-1]
+
+
+## Schritte: Der Kopf hebt sich mit jedem Schritt und pendelt von Fuß zu Fuß. Der Blick geht den Weg voraus.
+func walk_to(distance_m: float) -> void:
+	if distance_m < 0.0 or _walk.size() < 2:
+		_walk.clear()
+		_cameras.fixed = null
+		return
+	var at := _on_walk(distance_m)
+	var total := _walked(_walk.size() - 1)
+	var ahead := _on_walk(minf(distance_m + 2.5, total)) - _on_walk(maxf(distance_m - 0.8, 0.0))
+	ahead.y = 0.0
+	if ahead.length() < 0.05:
+		ahead = _walk[-1] - _walk[-2]
+	var turn := Basis.looking_at(ahead.normalized())
+	var step := distance_m / STEP_M * PI
+	var soft := clampf(minf(distance_m, total - distance_m), 0.0, 1.0)
+	at += Vector3.UP * absf(sin(step)) * 0.055 * soft + turn.x * sin(step) * 0.030 * soft
+	_cameras.carry(Transform3D(turn * Basis(Vector3.BACK, sin(step) * 0.008 * soft), at))
 
 
 ## Beide Kupplungen schwenken in ihren Drehbolzen aufeinander zu, so bleiben die Köpfe im Bogen zusammen.

@@ -163,15 +163,15 @@ PASSENGER = {
                                  sources=["bahn-erfurt-basic", "traminfo-erfurt"], note="Fünfteilig, Serie 621 bis 627, derzeit sechs im Einsatz; 627 laut Wagenpark abgestellt zur HU. Die 2000er Serie erhielt 2008 LED-Anzeigen. Modell nach der rot-weißen Ausführung, ohne Werbefolien."),
     "combino-advanced-erfurt": dict(model="Erfurt_Combino_Advanced_5Teilig", kind="Combino5A", name="Siemens Combino Advanced", home="Erfurt", years={"from": "2002", "to": "2005"},
                                     numbers=[n for n in range(628, 657) if n != 636], sources=["traminfo-erfurt", "wiki-combino"], note="fünfteilig, Nummern 628 bis 656, davon 636 abgestellt, Stand Dezember 2026."),
-    "combino-advanced3-erfurt": dict(model="Erfurt_Combino_Advanced_3Teilig", kind="Combino3A", name="Siemens Combino Advanced dreiteilig", home="Erfurt", years={"from": "2002", "to": "2005"},
+    "combino-advanced3-erfurt": dict(model="Erfurt_Combino_Advanced_3Teilig", kind="Combino3A", unit="combino-advanced3-erfurt", name="Siemens Combino Advanced dreiteilig", home="Erfurt", years={"from": "2002", "to": "2005"},
                                      numbers=[*range(701, 713)], sources=["traminfo-erfurt", "bahn-erfurt-advanced3"], note="dreiteilig, Nummern 701 bis 712, laut tram-info.de keiner abgestellt, Stand Dezember 2026."),
-    "combino-classic-erfurt": dict(model="Erfurt_Combino_Classic_3Teilig", kind="Combino3", name="Siemens Combino Classic", home="Erfurt", years={"from": "2011", "to": "2012"}, numbers=[*range(713, 725)],
+    "combino-classic-erfurt": dict(model="Erfurt_Combino_Classic_3Teilig", kind="Combino3", unit="combino-classic-erfurt", name="Siemens Combino Classic", home="Erfurt", years={"from": "2011", "to": "2012"}, numbers=[*range(713, 725)],
                                    sources=["traminfo-erfurt", "wiki-combino"], note="dreiteilig, Nummern 713 bis 724, Stand Dezember 2026."),
     # Doppeltraktion: units gekuppelte Wagen derselben Bauart. Keine eigenen Wagennummern, sonst zählte die Zuteilung dieselben Wagen doppelt.
-    "combino-advanced3-doppel-erfurt": dict(model="Erfurt_Combino_Advanced_Doppeltraktion", kind="Combino3A", units=2, name="Siemens Combino Advanced Doppeltraktion", home="Erfurt",
+    "combino-advanced3-doppel-erfurt": dict(model="Erfurt_Combino_Advanced_Doppeltraktion", kind="Combino3A", units=2, unit="combino-advanced3-erfurt", name="Siemens Combino Advanced Doppeltraktion", home="Erfurt",
                                             years={"from": "2002", "to": "2005"}, numbers=[], sources=["traminfo-erfurt", "bahn-erfurt-advanced3"],
                                             note="zwei dreiteilige Wagen der Reihe 701 bis 712, mit Scharfenbergkupplung verbunden."),
-    "combino-classic-doppel-erfurt": dict(model="Erfurt_Combino_Classic_Doppeltraktion", kind="Combino3", units=2, name="Siemens Combino Classic Doppeltraktion", home="Erfurt",
+    "combino-classic-doppel-erfurt": dict(model="Erfurt_Combino_Classic_Doppeltraktion", kind="Combino3", units=2, unit="combino-classic-erfurt", name="Siemens Combino Classic Doppeltraktion", home="Erfurt",
                                           years={"from": "2011", "to": "2012"}, numbers=[], sources=["traminfo-erfurt", "wiki-combino"],
                                           note="zwei dreiteilige Wagen der Reihe 713 bis 724, mit Scharfenbergkupplung verbunden."),
     "combino-potsdam": dict(model="Potsdam_Combino_5Teilig", kind="Combino5", name="Siemens Combino", home="Potsdam", years={"from": "1998", "to": "1999"}, numbers=[*range(401, 409)],
@@ -393,7 +393,7 @@ def write(folder, exports):
         visual["part_nodes"].pop("doors")
     drag = t["mass"] / 55900
     vehicle = {
-        "format": "tramverse.vehicle", "format_version": "1.9.0" if folder in ATTACHMENTS else "1.12.0" if guest and guest.get("special") else "1.7.0", "id": f"vh-{folder}", "type_name": f"{name} (Platzhalter)", "manufacturer": t["maker"],
+        "format": "tramverse.vehicle", "format_version": "1.9.0" if folder in ATTACHMENTS else "1.13.0" if guest and "unit" in guest else "1.12.0" if guest and guest.get("special") else "1.7.0", "id": f"vh-{folder}", "type_name": f"{name} (Platzhalter)", "manufacturer": t["maker"],
         "build_years": guest["years"] if guest else {"from": year, "to": year} if year else None,
         "reconstruction": {"level": 5, "license_id": "lic-projekt", "rights_holder": None, "permission_reference": None, "meta": assumed},
         "gauge_mm": num(car["spurweite_mm"], fleet), "length_m": num(length, fact("length")), "width_m": num(car["breite_m"], fact("width")),
@@ -403,6 +403,7 @@ def write(folder, exports):
                          **({"converter_tone_hz": num(guest["tone"][0], f"mt-{key}-umrichter")} if "tone" in guest else {}), "meta": assumed}} if guest else
            {"work": {"fleet_number": number, "home": home, "designation": use, "tasks": tasks, "meta": fleet,
                       **({"attachments": [{**a, "meta": f"mt-{key}-anbau"} for a in ATTACHMENTS[folder]]} if folder in ATTACHMENTS else {})}}),
+        **({"coupling": {"unit": f"vh-{guest['unit']}", "count": units}} if guest and "unit" in guest else {}),
         "bodies": bodies, "bogies": axles, "joints": joints,
         "traction": {"control": t["control"], "power_continuous_kw": num(t["power"], fact("power")),
                      "effort": {"points": _effort(t["mass"], t["power"], t["speed"]), "meta": assumed}, "auxiliary_kw": num(t.get("auxiliary", 10), assumed)},

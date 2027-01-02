@@ -47,6 +47,13 @@ var _nod := 0.0
 var _felt := Vector3.ZERO
 
 
+## Trägt den festen Standpunkt weiter, ohne den gedrehten Blick zurückzusetzen: für den Gang von Wagen zu Wagen.
+func carry(place: Transform3D) -> void:
+	var look: Vector2 = _look[&"fixed"] if fixed != null else Vector2.ZERO
+	fixed = place
+	_look[&"fixed"] = look
+
+
 func _init() -> void:
 	camera.near = 0.06
 	camera.far = 1400.0

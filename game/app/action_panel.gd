@@ -29,7 +29,10 @@ func set_unit(u: float) -> void:
 	_shown = []
 
 
-func show_state(state: TvVehicleState, on_board: int) -> void:
+const COUPLING := {&"uncouple": "Wagen trennen", &"prepare": "Kupplung vorbereiten", &"retract": "Kupplung einklappen"}
+
+
+func show_state(state: TvVehicleState, on_board: int, guidance: TvGuidance = null) -> void:
 	var wanted := []
 	var standing := absf(state.speed_mps) < 0.05
 	if ramp and standing and state.doors_released:
@@ -47,6 +50,10 @@ func show_state(state: TvVehicleState, on_board: int) -> void:
 			wanted.append([&"clear_train", 0, "Alle aussteigen lassen"])
 		if not called:
 			wanted.append([&"call_control", 0, "Leitstelle rufen"])
+	if guidance and standing and COUPLING.has(guidance.coupling):
+		wanted.append([&"couple", 0, COUPLING[guidance.coupling]])
+	if guidance and standing and guidance.walk != &"":
+		wanted.append([&"walk", 0, "Zum anderen Wagen gehen"])
 	for entry: Array in extra:
 		wanted.append([entry[0], 0, entry[1]])
 	if wanted == _shown:

@@ -172,7 +172,7 @@ func show_frame(picture: TvSnapshot, passengers: bool) -> void:
 	if checklist and picture.player >= 0:
 		checklist.show_state(picture.vehicles[picture.player])
 	if actions.visible and picture.player >= 0:
-		actions.show_state(picture.vehicles[picture.player], picture.guidance.on_board if picture.guidance else 0)
+		actions.show_state(picture.vehicles[picture.player], picture.guidance.on_board if picture.guidance else 0, picture.guidance)
 	if work and picture.player >= 0:
 		work.show_state(picture.vehicles[picture.player])
 	if _clock.visible:
@@ -226,6 +226,10 @@ func tell(kind: StringName, data: Dictionary) -> void:
 		&"ramp":
 			actions.ramp = data.code == &"asked"
 			toast({&"asked": "Jemand braucht die Rampe. Tür 2 offen lassen und Rampe anlegen.", &"busy": "Rampe wird angelegt …", &"done": "Rampe ist wieder verstaut."}[data.code], 5.0)
+		&"coupling":
+			toast({&"ready": "Kupplungen ausgefahren. Langsam %s an den anderen Wagen heran, höchstens 5 km/h." % ("vorwärts" if data.get("ahead", true) else "rückwärts"), &"closed": "Bugklappen geschlossen",
+				&"brake": "Zum Trennen erst die Feststellbremse anziehen", &"moving": "Kuppeln und Trennen nur im Stand", &"doors": "Erst die Türen schließen", &"alone": "Kein passender Wagen in der Nähe",
+				&"coupled": "Angekuppelt. Der hintere Wagen fährt mit.", &"uncoupled": "Getrennt. Der hintere Wagen bleibt abgestellt stehen.", &"changed": "Wagen gewechselt. Zum Fahren Feststellbremse lösen."}[data.code], 5.0)
 		&"cleared":
 			toast("Alle sind ausgestiegen", 3.0)
 		&"crash":

@@ -42,6 +42,12 @@ var _previous: TvSnapshot
 var _current: TvSnapshot
 var _fingers := {}
 var _fps := Label.new()
+## Gang zum anderen Wagen: gegangene Meter, -1 ohne. _walk_marks wie TvRenderApi.start_walk().
+var _walk_m := -1.0
+var _walk_marks := PackedFloat64Array()
+var _walk_layer: CanvasLayer
+var _walk_shade: ColorRect
+var _coupler := TvCouplerSettings.load_or_default()
 
 
 func _ready() -> void:
@@ -256,6 +262,9 @@ func _drop_hud() -> void:
 	ibis = null
 	_ibis_panel = null
 	_arrived = {}
+	_walk_m = -1.0
+	if _walk_layer:
+		_walk_layer.visible = false
 
 
 ## Beginnt eine Fahrt. next: mode, course, date, second und je nach Modus trip, weather, traffic, passengers, level.
@@ -453,8 +462,61 @@ func _act(action: StringName, value: int) -> void:
 				hud.toast("Umrichter läuft wieder an" if id == &"converter-out" else "Überbrückt. Der Mangel steht im Wagenbuch.", 3.0)
 			else:
 				hud.toast("Das hat nicht geklappt. Noch einmal versuchen.", 3.0)
+		&"walk":
+			_start_walk()
 		_:
 			systems.simulation.act(action, value)
+
+
+## Aussteigen, am Zug entlanggehen und im anderen Wagen wieder einsteigen.
+func _start_walk() -> void:
+	if _cab == null or _walk_m >= 0.0 or _current.guidance == null or _current.guidance.walk == &"":
+		return
+	_walk_marks = systems.rendering.start_walk(_current.vehicles[_current.player].course_id, _current.guidance.walk)
+	if _walk_marks.is_empty():
+		return
+	_walk_m = 0.0
+	_cab.set_overlay(false)
+	hud.visible = false
+	if _walk_layer == null:
+		_walk_layer = CanvasLayer.new()
+		_walk_layer.layer = 5
+		_walk_shade = ColorRect.new()
+		_walk_shade.color = Color(0, 0, 0, 0)
+		_walk_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_walk_shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_walk_layer.add_child(_walk_shade)
+		var skip := TvLook.button("Überspringen", _end_walk)
+		skip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 28)
+		_walk_layer.add_child(skip)
+		add_child(_walk_layer)
+	_walk_layer.visible = true
+
+
+func _walk_on(delta: float) -> void:
+	_walk_m = minf(_walk_m + _coupler.walk_mps * delta, _walk_marks[0])
+	systems.rendering.walk_to(_walk_m)
+	# An den beiden Türen wird es kurz dunkel, die Türen selbst bleiben zu.
+	var door := minf(absf(_walk_m - _walk_marks[1] - 0.6), absf(_walk_m - _walk_marks[2] + 0.6))
+	_walk_shade.color.a = clampf(1.4 - door, 0.0, 1.0)
+	if _walk_m >= _walk_marks[0]:
+		_end_walk()
+
+
+func _end_walk() -> void:
+	if _walk_m < 0.0:
+		return
+	_walk_m = -1.0
+	_walk_layer.visible = false
+	if systems.simulation.act(&"change_car"):
+		_current = systems.simulation.snapshot()
+		_previous = _current
+		systems.rendering.apply(_previous, _current, 1.0)
+		_drive()
+	systems.rendering.walk_to(-1.0)
+	systems.rendering.set_view(view)
+	_cab.set_overlay(view == &"cab")
+	hud.visible = true
 
 
 ## Dienstfahrt am Endhalt: erst alle aussteigen lassen, dann geht es weiter.
@@ -517,6 +579,10 @@ func _drive() -> void:
 	if _equipment and _equipment.brake_pulled:
 		command = command.copy()
 		command.emergency_brake = true
+	if _walk_m >= 0.0:       # niemand am Pult
+		command = command.copy()
+		command.drive = 0.0
+		command.parking_brake = true
 	systems.simulation.player_command(command)
 
 
@@ -733,6 +799,8 @@ func _physics_process(_delta: float) -> void:
 
 func _process(delta: float) -> void:
 	systems.map.update(STREAMING_BUDGET_USEC)
+	if _walk_m >= 0.0 and not get_tree().paused:
+		_walk_on(delta)
 	systems.rendering.apply(_previous, _current, Engine.get_physics_interpolation_fraction())
 	if _cab and _current.player >= 0:
 		_cab.show_state(_current.vehicles[_current.player])
@@ -798,5 +866,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_ibis()
 		elif event.physical_keycode == KEY_E:
 			toggle_tool()
+		elif event.is_action(&"kuppeln") and _current and _current.player >= 0:
+			systems.simulation.act(&"couple")
 		elif event.physical_keycode == KEY_ESCAPE:
 			pause()

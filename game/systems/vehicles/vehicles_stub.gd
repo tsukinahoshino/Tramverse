@@ -69,6 +69,26 @@ func strike(_handle: int, _change_mps: float, _impact_mps: float) -> void:
 	pass
 
 
+func neighbour(_handle: int) -> Array:
+	return []
+
+
+func set_flap(_handle: int, _rear: bool, _open: bool) -> void:
+	pass
+
+
+func couple(_handle: int) -> int:
+	return -1
+
+
+func uncouple(_handle: int, _course_id: StringName) -> int:
+	return -1
+
+
+func assign(handle: int, course_id: StringName) -> void:
+	_states[handle].course_id = course_id
+
+
 func tick(delta_s: float) -> void:
 	for handle in _states:
 		var now := _states[handle]

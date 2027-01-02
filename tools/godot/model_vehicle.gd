@@ -219,19 +219,30 @@ func _body(i: int, front: float) -> void:
 		_take(kit, name, origin)
 	for name: String in _parts(wagon, "Cockpit_"):
 		_take(kit, name, origin, "", CAB_PARTS)
+	var flaps := _parts(wagon, "Flap_")
 	for name: String in _parts(wagon, "Coupler_"):
 		var bolt := _place(name)
 		var behind := bolt.z > front + length / 2.0
-		if not (_coupled(i) if behind else i > 0 and _coupled(i - 1)):
+		var joined := _coupled(i) if behind else i > 0 and _coupled(i - 1)
+		if not joined and flaps.is_empty():
 			_take(kit, name, origin)
 			continue
-		# Gekuppelt: eigener Knoten im Drehbolzen, damit die App ihn zum Nachbarwagen schwenken kann.
-		_check("Drehbolzen von " + name, bolt.z, front + length - COUPLER_M if behind else front + COUPLER_M)
+		# Eigener Knoten im Drehbolzen: Die App blendet ihn ein und schwenkt ihn zum Nachbarwagen.
+		if joined:
+			_check("Drehbolzen von " + name, bolt.z, front + length - COUPLER_M if behind else front + COUPLER_M)
 		var swing := Builder.new()
 		_take(swing, name, bolt)
 		var coupler := _mesh(swing)
 		coupler.position = bolt - origin
-		_attach.call(_root, path + ("/KupplungHinten" if behind else "/KupplungVorn"), coupler)
+		_attach.call(_root, path + ("/KupplungHinten" if behind else "/KupplungVorne"), coupler)
+	for name: String in flaps:
+		# Bugklappe, geschlossen. Ihr Drehpunkt liegt an der Oberkante.
+		var hinge := _place(name)
+		var skirt := Builder.new()
+		_take(skirt, name, hinge, "eigen")
+		var flap := _mesh(skirt)
+		flap.position = hinge - origin
+		_attach.call(_root, path + ("/BugklappeHinten" if hinge.z > front + length / 2.0 else "/BugklappeVorne"), flap)
 	for name in _named("Bellows_"):
 		var at := _place(name).z
 		if absf(at - front) < TOLERANCE_M:

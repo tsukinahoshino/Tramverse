@@ -2,7 +2,7 @@
   "signal_profile": {"request": true, "doors": true, "program": {"announce_m": 200}},
  "package": {
   "title": "Erfurt",
-  "version": "0.1.10"
+  "version": "0.1.11"
  },
  "city": {
   "slug": "erfurt",

@@ -528,7 +528,7 @@ class Kasten(Netz):
         """Letzte passende Farbzone aus den Fahrzeugdaten."""
         art = self.w['art']
         passend = [mat for bereich, z1, z2, mat in self.fz.d['farben'] if z1 <= z <= z2
-                   and (bereich in ('alles', teil, art, f"{art}-{teil}") or self.w['gekuppelt'] and bereich == f"gekuppelt-{teil}")]
+                   and bereich in ('alles', teil, art, f"{art}-{teil}")]
         return passend[-1]
 
     def _netz(self):
@@ -595,6 +595,32 @@ class Kasten(Netz):
 
     def zeilen_von(self, z1, z2):
         return range(self.zeile(z1), self.zeile(z2))
+
+    def klappe(self, z_oben):
+        """Löst die Schürze unter der Nase als Bugklappe heraus. Zurück bleiben die Seitenwangen und eine dunkle Nische.
+        Liefert die Klappe als eigenes Netz, geschlossen sitzt sie genau wie die Schürze des einzelnen Wagens."""
+        n, ns = self.n_gerade, len(self.spalten)
+        reihen = self.zeilen_von(self.h['unten'], z_oben)
+        felder = [((s, c, r), 'stirn' if self.spalten[c][1] and self.spalten[c][1] <= self.kopf.s_front + 1e-6 else 'kopf')
+                  for s in 'RL' for c in range(n, ns - 1) for r in reihen] + [(('stirn', r), 'stirn') for r in reihen]
+        teil, weg = Netz(), []
+        for key, art in felder:
+            f = self.f[key]
+            z = f.calc_center_median().z
+            neu = teil.bm.faces.new([teil.bm.verts.new(v.co) for v in f.verts])
+            neu.material_index = teil.mi(self.farbe(art, z))
+            weg.append(f)
+        weg += [self.f['boden', c] for c in range(n, ns - 1) if ('boden', c) in self.f]
+        bmesh.ops.remove_doubles(teil.bm, verts=teil.bm.verts[:], dist=1e-5)
+        rand = lambda z: [self._punkt(s, self.spalten[c], (z, self.breite(z), 0.0)) for s, cs in
+                          (('R', range(n, ns)), ('L', range(ns - 1, n - 1, -1))) for c in cs]
+        unten, oben = self.h['unten'], z_oben
+        bmesh.ops.delete(self.bm, geom=weg, context='FACES')
+        x1, x2 = (self._punkt('R', self.spalten[n], (z, self.breite(z), 0.0)) for z in (unten, oben))
+        for ecken in (rand(oben), [x1, Vector((-x1.x, x1.y, x1.z)), Vector((-x2.x, x2.y, x2.z)), x2]):   # Decke und Rückwand der Nische
+            for folge in (ecken, ecken[::-1]):
+                self.bm.faces.new([self.bm.verts.new(p) for p in folge]).material_index = self.mi('fahrwerk')
+        return teil
 
     def seitenfeld(self, seite, u1, u2, z1, z2):
         sp = [c for c in range(self.n_gerade - 1) if self.spalten[c][0] <= u2 + 1e-3
@@ -988,6 +1014,7 @@ def baue_wagen(fz, w, zug):
     k = Kasten(fz, w)
     bvh = BVHTree.FromBMesh(k.bm)
     k.ausbauen()
+    klappe = k.klappe(fz.d['klappe']) if w['kopf'] and fz.d.get('klappe') else None
     for art, punkt, normale, von, nach, bereich in fz.d.get('schnitte', ()):
         if art == w['art']:                            # Angaben als (x, u, z)
             k.farbschnitt((punkt[0], k.y(punkt[1]), punkt[2]),
@@ -1021,6 +1048,11 @@ def baue_wagen(fz, w, zug):
         baue_fahrerstand(fz, k, obj)
     if w['kupplung']:
         baue_kupplung(fz, k, obj, w['kupplung'])
+    if klappe:                                         # Drehpunkt an der Oberkante vorn: Das Spiel klappt sie nach innen weg
+        fname = fz.nummer("Flap")
+        drehpunkt = Vector((0, k.y(k.kopf.ruecksprung(fz.d['klappe'])), fz.d['klappe']))
+        fz.aus_netz(fname, klappe, drehpunkt, obj)
+        fz.notiere(fname, wagen=name, origin=drehpunkt)
     for u in w['buegel']:
         bauart = baue_scherenstromabnehmer if fz.d.get('schere') else baue_stromabnehmer
         bauart(fz, k.y(u), k.zeilen[-1][0], obj, w['buegel_oben'])
@@ -1759,9 +1791,6 @@ KOPF_EF_CLASSIC = Kopf(1.05, [(0.22, 0.09), (0.44, 0.03), (0.74, 0.0), (1.22, 0.
                        anzeige=(2.62, 0.17, 1.50), lichtband=(0.895, 1.005, 0.74, 1.21),
                        lampen=[('vorn', .95, 1.10, (.036,)), ('vorn', .95, .97, (.036,)), ('hinten', .95, 1.10, (.036,)), ('brems', .95, .97, (.036,)),
                                ('blink', .95, .84, (.036,)), ('spitze', 0., 2.755, (.043,))])
-# Gekuppelte Enden: Die Schürze unter der Nase fehlt, dahinter ist es schwarz (Foto 713/723).
-KOPF_EF_CLASSIC_GEKUPPELT = Kopf(1.05, [(0.22, 0.42), (0.71, 0.42), (0.74, 0.0), (1.22, 0.08), (2.80, 0.78)], (1.24, 2.80), dach=0.30, s_front=0.85,
-                                 ecken=KOPF_EF_CLASSIC.punkte, anzeige=KOPF_EF_CLASSIC.anzeige, lichtband=KOPF_EF_CLASSIC.lichtband, lampen=KOPF_EF_CLASSIC.lampen)
 FARBEN_ERFURT_ADVANCED_STOSS = [('stirn', 0.50, 0.64, 'schwarz')]
 # Basic, Serie 621–627: Foto Tw 622/624, schmalerer, nahezu flacher Kopf, orange
 # LED-Anzeige seit der Sanierung, weiße Stirn und dunkler mittiger Stoßfänger.
@@ -1820,7 +1849,7 @@ WISCHER_KTNF6_CB = [(((.38, -.10), (.43, -.10)), ((.10, .30), (.14, .34)), ((.15
 WISCHER_KT4DM_VIP = [(((.47, -.08), (.52, -.08)), ((.14, .33), (.18, .37)), ((.18, .04), (.13, .70)))]
 # Belegte sichtbare Frontleuchten: Lage/Form angenähert, Schaltgruppen bleiben wie bisher.
 FARBEN_ERFURT_CLASSIC = [('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 0.25, 'dunkelgrau'), ('alles', 0.40, 0.46, 'karminrot'), ('seite', 1.00, 2.40, 'schwarz'), ('seite', 0.94, 1.00, 'karminrot'),
-                         ('alles', 2.40, 9.0, 'karminrot'), ('kopf', 0.94, 2.80, 'karminrot'), ('stirn', 1.08, 1.22, 'weiss'), ('stirn', 1.22, 2.80, 'schwarz'), ('gekuppelt-stirn', 0.0, 0.74, 'fahrwerk')]
+                         ('alles', 2.40, 9.0, 'karminrot'), ('kopf', 0.94, 2.80, 'karminrot'), ('stirn', 1.08, 1.22, 'weiss'), ('stirn', 1.22, 2.80, 'schwarz')]
 LAMPEN_EF_CLASSIC = [('vorn', .72, .79, (.062,)), ('vorn', .76, .99, (.046,)),
                      ('blink', .76, .90, (.040,)), ('spitze', 0., 2.76, (.043,))]
 LAMPEN_EF_ADVANCED = [('vorn', .68, .87, (.080,)), ('blink', .54, .71, (.050,)),
@@ -1865,7 +1894,7 @@ ERFURT_3 = dict(COMBINO, kopf=KOPF_EF_CLASSIC, wischer_layout=WISCHER_COMBINO_CL
                 fahrwerke=[[(4.25, 2)], [], [(4.25, 2)]], laufwerke=(), buegel=(1, 6.00),
                 # Stromabnehmer nach Fotos der Wagen 701, 708 und 713 rund 1 m vor dem hinteren Gelenk (aus Fotos und Seitenzeichnung geschätzt).
                 tueren=[COMBINO_TUER_KOPF, COMBINO_TUER_MITTE, COMBINO_TUER_KOPF],
-                farben=FARBEN_ERFURT_CLASSIC, tuerfarbe='weiss', ziel="3 P+R Urbicher Kreuz", kupplung=0.50, schaku=True)
+                farben=FARBEN_ERFURT_CLASSIC, tuerfarbe='weiss', ziel="3 P+R Urbicher Kreuz", kupplung=0.50, schaku=True, klappe=0.74)
 ERFURT_5 = dict(COMBINO, schrift_feinheit=6, wischer_layout=WISCHER_COMBINO_CLASSIC_EF, laenge=31.48, spur=1.000, module=[6.50, 7.04, 4.40, 7.04, 6.50],
                 fahrwerke=[[(4.25, 2)], [], [(2.20, 2)], [], [(4.25, 2)]], laufwerke=(2,),
                 buegel=(2, 2.20), farben=FARBEN_ERFURT, tuerfarbe='weiss', ziel="5 Zoopark",
@@ -2112,9 +2141,9 @@ FUHRPARK = {
     "Erfurt_Combino_Classic_3Teilig": ERFURT_3,
     "Erfurt_Combino_Classic_5Teilig": ERFURT_5,
     "Erfurt_Combino_Advanced_5Teilig": dict(ERFURT_5, anzeige_led='led_gruen', ziel="3 P+R Urbicher Kreuz", kopf=KOPF_EF_ADVANCED, farben=FARBEN_ERFURT + FARBEN_ERFURT_ADVANCED_STOSS, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),
-    "Erfurt_Combino_Advanced_3Teilig": dict(ERFURT_3, anzeige_led='led_gruen', kopf=KOPF_EF_ADVANCED, farben=FARBEN_ERFURT + FARBEN_ERFURT_ADVANCED_STOSS, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),
-    "Erfurt_Combino_Classic_Doppeltraktion": dict(ERFURT_3, wagen=2, kopf_gekuppelt=KOPF_EF_CLASSIC_GEKUPPELT),
-    "Erfurt_Combino_Advanced_Doppeltraktion": dict(ERFURT_3, wagen=2, anzeige_led='led_gruen', kopf=KOPF_EF_ADVANCED, farben=FARBEN_ERFURT + FARBEN_ERFURT_ADVANCED_STOSS, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),
+    "Erfurt_Combino_Advanced_3Teilig": dict(ERFURT_3, anzeige_led='led_gruen', klappe=0.68, kopf=KOPF_EF_ADVANCED, farben=FARBEN_ERFURT + FARBEN_ERFURT_ADVANCED_STOSS, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),
+    "Erfurt_Combino_Classic_Doppeltraktion": dict(ERFURT_3, wagen=2),
+    "Erfurt_Combino_Advanced_Doppeltraktion": dict(ERFURT_3, wagen=2, anzeige_led='led_gruen', klappe=0.68, kopf=KOPF_EF_ADVANCED, farben=FARBEN_ERFURT + FARBEN_ERFURT_ADVANCED_STOSS, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),
     "BRB_DUEWAG_MGT6D": MGT6D,
     "Potsdam_Stadler_Variobahn": VARIOBAHN,
     "Erfurt_Stadler_Tramlink": TRAMLINK,
@@ -2164,14 +2193,14 @@ def baue_fahrzeug(name, d):
             innen = zug > 0 if art == 'bug' else zug < zuege - 1
             wagen = dict(art=art, laenge=l, s0=s, tueren=d['tueren'][i], fahrwerke=d['fahrwerke'][i],
                          fenster=d['fenster'][i] if 'fenster' in d else None,
-                         kopf=(d.get('kopf_gekuppelt', d['kopf']) if innen else d['kopf']) if art != 'mitte' else None, erster=i == 0 and zug == 0,
+                         kopf=d['kopf'] if art != 'mitte' else None, erster=i == 0 and zug == 0,
                          hoehen=d.get('hoehen_teil', {}).get(i) or (d.get('hoehen_mitte', d['hoehen']) if art == 'mitte' else d['hoehen']),
                          buegel=[u for m, u in ([d['buegel']] if isinstance(d['buegel'], tuple)
                                                 else d['buegel']) if m == i],
                          zusatz=[(a, u) for m, a, u in d.get('zusatz', ()) if m == i],
                          kaesten=d['kaesten'][i] if 'kaesten' in d else None,
                          buegel_oben=zug == 0, gekuppelt=art != 'mitte' and innen,
-                         kupplung=d.get('kupplung') if art != 'mitte' and (innen or not d.get('kupplung_nur_intern')) else None)
+                         kupplung=d.get('kupplung') if art != 'mitte' and (innen or d.get('klappe') or not d.get('kupplung_nur_intern')) else None)
             namen.append(baue_wagen(fz, wagen, zug).name)
             for u, achsen in d['fahrwerke'][i]:
                 fahrwerke.append((s + (l - u if art == 'heck' else u), namen[-1], achsen))

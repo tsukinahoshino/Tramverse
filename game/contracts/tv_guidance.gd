@@ -41,3 +41,7 @@ var on_board := 0
 var capacity := 0
 var waiting := 0
 var boarding := false
+## Ab 1.13.0. Was beim Kuppeln gerade geht: uncouple (Zug trennen), prepare (Klappen öffnen), retract (Klappen schließen) oder leer.
+var coupling: StringName
+## Kurs des abgestellten Wagens, zu dem der Fahrer hinübergehen kann, sonst leer.
+var walk: StringName

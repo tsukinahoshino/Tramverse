@@ -635,6 +635,13 @@
      "DrehgestellD3/Achse2"
     ]
    },
+   "pantographs": [
+    [
+     "WagenC/Unterarm",
+     "WagenC/Oberarm",
+     "WagenC/Wippe"
+    ]
+   ],
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
@@ -651,13 +658,6 @@
    "indicators_right": [
     "WagenA/BlinkerRechts",
     "WagenE/BlinkerRechts"
-   ],
-   "pantographs": [
-    [
-     "WagenC/Unterarm",
-     "WagenC/Oberarm",
-     "WagenC/Wippe"
-    ]
    ]
   }
  },

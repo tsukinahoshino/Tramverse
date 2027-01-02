@@ -530,13 +530,19 @@
    "headlights": [
     "WagenA/Scheinwerfer"
    ],
-   "taillights": [],
-   "brakelights": [],
+   "taillights": [
+    "WagenC/Schlusslicht"
+   ],
+   "brakelights": [
+    "WagenC/Bremslicht"
+   ],
    "indicators_left": [
-    "WagenA/BlinkerLinks"
+    "WagenA/BlinkerLinks",
+    "WagenC/BlinkerLinks"
    ],
    "indicators_right": [
-    "WagenA/BlinkerRechts"
+    "WagenA/BlinkerRechts",
+    "WagenC/BlinkerRechts"
    ]
   }
  },

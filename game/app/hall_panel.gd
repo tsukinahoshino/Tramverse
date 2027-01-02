@@ -149,7 +149,7 @@ func _show_step() -> void:
 	_body.add_child(bar)
 	_body.add_child(TvLook.label(step[1], 21))
 	if step[0] == &"sign" and ibis:
-		_body.add_child(TvLook.label("Am IBIS links am Pult mit Linie und Kurs vom Dienstzettel anmelden.", 17, TvLook.SOFT))
+		_body.add_child(TvLook.label("Am IBIS im Pult mit Linie und Kurs vom Dienstzettel anmelden.", 17, TvLook.SOFT))
 		var open := TvLook.button("IBIS öffnen", func() -> void: ibis_wanted.emit(), true)
 		open.custom_minimum_size = Vector2(0, 46)
 		open.add_theme_font_size_override("font_size", 18)

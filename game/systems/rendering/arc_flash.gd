@@ -1,6 +1,8 @@
 extends Node3D
 ## Lichtbogen am Stromabnehmer: ein flackerndes blaues Licht und ein heller Kern, wenn Eis den Kontakt unterbricht.
 
+const Mirror := preload("res://systems/rendering/mirror.gd")
+
 var _light := OmniLight3D.new()
 var _core := MeshInstance3D.new()
 
@@ -9,6 +11,7 @@ func _init() -> void:
 	_light.light_color = Color(0.62, 0.80, 1.0)
 	_light.omni_range = 14.0
 	_light.shadow_enabled = false
+	_light.layers = Mirror.LAMPS
 	add_child(_light)
 	var ball := SphereMesh.new()
 	ball.radius = 0.06

@@ -19,6 +19,8 @@ const STEEL := Color(0.36, 0.40, 0.44)
 const WALL := Color(0.76, 0.77, 0.74)
 const RED := Color(0.62, 0.20, 0.18)
 const YELLOW := Color(0.88, 0.70, 0.16)
+## Stärke jedes der beiden gerichteten Lichter.
+const LIGHT := 0.45
 
 var _profile: Dictionary
 var _length := 30.0
@@ -227,6 +229,9 @@ func _signs(front: float) -> void:
 		add_child(label)
 
 
+## Leuchten unter dem Dach. Ihr Licht kommt aus zwei gerichteten Lichtern von schräg oben, nicht aus Lampen an jeder Leuchte: Der mobile
+## Renderer von Godot 4.8 verwechselt Lampen, sobald der Außenspiegel ein zweites Bild rechnet. Mit offenen Türen flackerte dann die Halle samt
+## Pult in jedem zweiten Bild. Gerichtetes Licht trifft das nicht, und es kostet weniger.
 func _lights(front: float, back: float) -> void:
 	var glow := StandardMaterial3D.new()
 	glow.albedo_color = Color.WHITE
@@ -245,15 +250,16 @@ func _lights(front: float, back: float) -> void:
 			part.position = Vector3(x, 6.2, z)
 			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(part)
-		var lamp := OmniLight3D.new()
-		lamp.position = Vector3(0.3, 5.9, z)
-		lamp.omni_range = 13.0
-		lamp.omni_attenuation = 0.7
-		lamp.light_energy = 1.5
-		lamp.light_color = Color(1.0, 0.97, 0.90)
-		lamp.light_cull_mask = LAYER
-		lamp.shadow_enabled = false
-		add_child(lamp)
+	for side: float in [-1.0, 1.0]:
+		var light := DirectionalLight3D.new()
+		light.basis = Basis.looking_at(Vector3(0.6 * side, -1.0, 0.45 * side))      # eines zum Tor, eines zur Rückwand, je eine Seitenwand
+		light.light_energy = LIGHT
+		light.light_color = Color(1.0, 0.97, 0.90)
+		light.layers = LAYER                    # Kameras draußen sehen es nicht
+		light.light_cull_mask = LAYER
+		light.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+		light.shadow_enabled = false
+		add_child(light)
 
 
 ## Lage eines Kastens oder Drehgestells im geraden Wagen, im Rahmen der Halle.

@@ -290,7 +290,7 @@ func apply(previous: TvSnapshot, current: TvSnapshot, alpha: float) -> void:
 	var ear := _cameras.camera.global_position
 	_sounds.siren(current.agents, Vector2(ear.x, -ear.z) - _zero, _cameras.view == &"cab" or _cameras.view == &"passenger", _cameras.camera.get_process_delta_time())
 	_work.follow(own.bodies if own else [], own.profile if own else {}, player)
-	_mirror.follow(own.bodies[0] if own else null, own.profile if own else {}, player, _quality >= 1 and _cameras.view == &"cab", _atmosphere.night)
+	_mirror.follow(own.bodies[0] if own else null, own.profile if own else {}, player, _quality >= 1 and _cameras.view == &"cab", _atmosphere.night, _hall)
 	_lights(player)
 	_power_loss(own, player)
 	_screen.follow(own, player, current.guidance, current.service_second)

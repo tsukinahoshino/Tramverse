@@ -389,6 +389,19 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | KI-Bahnen bei Frost mit Einzeltüren in Potsdam und Brandenburg | ebenso, keine Bahn bleibt am Eis liegen |
 | Dasselbe mit Autos ohne Frost, vier Läufe von 11 bis 12 Minuten | ebenso, kein Auto in einer Bahn |
 
+### Flackern in der Abstellhalle (0.2.5), 2. Januar 2027
+
+Bei offenen Türen flackerten am Handy die Halle, das Pult und das IBIS. Ursache: Der mobile Renderer von Godot 4.8 führt die Nummern der Lampen nur einmal je Bild, auch wenn der Außenspiegel ein zweites Bild rechnet. Die Hallenlampen lagen auf einer Sichtebene, die nur der Spiegel sah. Das Hauptbild rechnete sie deshalb in jedem zweiten Bild mit falschen Daten und sonst gar nicht.
+
+| Prüfung, mobiler Renderer in der Testumgebung | Ergebnis |
+| --- | --- |
+| Erfurter Combino in der Halle, Tag, Türen zu | acht Bilder in Folge gleich hell |
+| dasselbe mit offenen Türen, vorher | Helligkeit am Tor wechselt je Bild zwischen 0,417 und 0,533 |
+| dasselbe mit offenen Türen, jetzt | 0 von 564.480 Bildpunkten ändern sich von Bild zu Bild |
+| auf einem echten Handy | noch nicht geprüft |
+
+Die Halle hat seitdem zwei gerichtete Lichter statt Lampen, und der Spiegel zeigt dort nur noch die Halle statt der Stadt dahinter.
+
 ### Fahrleitung, Tafeln, Fahrerstand und Einstellungen (rc4), 27. Dezember 2026
 
 | Prüfung | Ergebnis |

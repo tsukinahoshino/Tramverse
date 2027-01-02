@@ -92,6 +92,8 @@ var _hall: Hall
 var _hall_place := &""
 var _headlight: SpotLight3D
 var _cab_lamp: OmniLight3D
+## Gehäuse des Pults im eigenen Wagen. Solange der Fahrerstand darin hängt, ist es ausgeblendet.
+var _empty_desk: Node3D
 ## Obere vordere Pultkante im Fahrerstand, für die Spiegelung in der Scheibe. INF ohne Pult.
 var _desk_edge := Vector3.INF
 var _night := -1.0
@@ -648,6 +650,10 @@ func _frame(frames: PackedFloat64Array, sway: PackedFloat64Array, i: int, share:
 
 
 func set_cab(course_id: StringName, cab: TvCab) -> void:
+	if is_instance_valid(_empty_desk):
+		_empty_desk.show()
+	_empty_desk = null
+	var moved := cab != null and _cameras.cab == cab
 	if _cameras.cab and _cameras.cab != cab:
 		_cameras.cab.queue_free()
 	_cameras.cab = cab
@@ -661,6 +667,9 @@ func set_cab(course_id: StringName, cab: TvCab) -> void:
 		cab.get_parent().remove_child(cab)
 	body.add_child(cab)
 	_surfaces.adopt(cab, false)
+	_empty_desk = body.get_node_or_null("PultAussen")
+	if _empty_desk:
+		_empty_desk.hide()
 	var desk := _bounds(cab)
 	if desk.size != Vector3.ZERO:
 		_desk_edge = Vector3(0, desk.end.y, desk.position.z)
@@ -672,7 +681,7 @@ func set_cab(course_id: StringName, cab: TvCab) -> void:
 	_cab_lamp.position = Vector3(-eye.position_m[1], eye.position_m[2] + 0.2, eye.position_m[0] - 0.4)
 	_cab_lamp.visible = false
 	cab.add_child(_cab_lamp)
-	_cameras.sit(eye, body)
+	_cameras.sit(eye, body, not moved)
 	_cameras.set_view(&"cab")
 
 

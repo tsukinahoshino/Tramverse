@@ -20,7 +20,7 @@ Front nach +z, y nach oben, Ursprung in Fahrzeugmitte auf Schienenoberkante, kei
 | `Door_01` … | ein Türblatt je Knoten, als Kind des Wagenkastens. Die Zuordnung folgt aus Lage und Seite |
 | `Pantograph_Base`, `_LowerArm`, `_UpperArm`, `_Head` | Ursprünge in den Gelenken. Daraus entstehen je Stromabnehmer drei bewegliche Knoten (`part_nodes.pantographs`: Unterarm, Oberarm, Wippe, von vorn nach hinten), die App rechnet jede Stellung zwischen Dach und Draht. Nennt ein Profil stattdessen `pantograph_raised` und `pantograph_lowered`, entstehen zwei feste Stellungen |
 | `Light_Front`, `Light_Rear`, `Light_Brake`, `Light_Blinker_L`, `Light_Blinker_R` | Leuchten, vom Spiel geschaltet |
-| `Cockpit_Interior` | nur Boden, Sitz und Rückwand. Das Pult kommt aus `cab.scn` |
+| `Cockpit_Interior` | nur Boden, Sitz und Rückwand. Das Pult kommt aus `cab.scn`. Bei den Erfurter Combinos bleibt der Knoten ungenutzt, siehe „Führerstand der Erfurter Combinos“ |
 | `Coupler_01` … | Kupplung, fest am Wagenkasten. An gekuppelten Enden und hinter einer Bugklappe ein eigener Knoten `KupplungVorne` oder `KupplungHinten` im Drehbolzen, den das Spiel ein- und ausblendet und zum Nachbarwagen schwenkt |
 | `Flap_01` … | Bugklappe vor der Kupplung, Ursprung in ihrer Drehachse an der Oberkante. Wird `BugklappeVorne` oder `BugklappeHinten` unter dem Wagenkasten, geschlossen gebaut |
 | `Zierde_01` … | Aufsatzteile am Wagenkasten, zum Beispiel Sicken und Wappen |
@@ -68,8 +68,8 @@ Eingebaut sind 14 Fahrzeuge für Fahrgäste und 13 Arbeitstriebwagen (`atw-*`, s
 | Škoda 47T | `cottbus-current` | Bestand (1–22, davon 21 und 22 ohne Einsatz), Länge 28,96 m, Breite 2,40 m, 61 Sitzplätze, 158 Fahrgäste | Leermasse, Leistung, Tempo und Höhe vom 48T, Türen, Pult |
 | Tatra KTNF6 Cottbus | `cottbus-current` | Bestand (19 Wagen), Umbau aus dem KT4D | wie beim Brandenburger KTNF6, dazu die Farben |
 | Stadler Tramlink Erfurt | `erfurt-current` | Bestand (801–814), siebenteilig, rund 42 m, Breite 2,30 m, 248 Fahrgäste | Leermasse, Leistung und Tempo vom Potsdamer Tramlink, Aufteilung der Plätze, Pult |
-| Siemens Combino Advanced | `erfurt-current` | Bestand (628–656), fünfteilig, Baujahre | Leermasse, Leistung, Tempo, Plätze, Maße |
-| Siemens Combino Classic | `erfurt-current` | Bestand (713–724), dreiteilig, 20 m, 2,30 m breit, 70 km/h, 37 Sitz- und 68 Stehplätze | Leermasse, Leistung, Höhe |
+| Siemens Combino Advanced | `erfurt-current` | Bestand (628–656), fünfteilig, Baujahre. Pult siehe unten | Leermasse, Leistung, Tempo, Plätze, Maße |
+| Siemens Combino Classic | `erfurt-current` | Bestand (713–724), dreiteilig, 20 m, 2,30 m breit, 70 km/h, 37 Sitz- und 68 Stehplätze. Pult nach Fotos, siehe unten | Leermasse, Leistung, Höhe |
 
 Die Potsdamer Serien-Combinos (5- und 7-teilig) haben eine neu modellierte breitere, geneigte und gefaste Front, einen seitlich geparkten Doppelarmwischer sowie das dritte rechteckige Spitzenlicht über der Zielanzeige. Das Licht wird zusammen mit den unteren Scheinwerfern geschaltet. Sichtreferenzen: [ViP-Investitionspaket 2016, S. 10–11](https://www.potsdam.de/system/files/documents/20160531investitionspaket_vipflyer_0.pdf) und Fotos [Tw 410](https://commons.wikimedia.org/wiki/File:Potsdam_tram_2026_03.jpg) sowie [Tw 415](https://commons.wikimedia.org/wiki/File:Potsdam_tram_2026_01.jpg), Smiley.toerist, 7. Oktober 2026, CC BY-SA 4.0. Nur Merkmale beobachtet, keine Fotos oder Zeichnungstexturen übernommen. Winkel, Maße und Parklage sind angenähert; keine Vermessung. Die übrigen Combino-Varianten bleiben unverändert.
 
@@ -117,6 +117,18 @@ Zwei gekuppelte Wagen sind im Spiel ein Fahrzeug mit einem Gelenk der Art `coupl
 - **Ablauf im Spiel:** Feststellbremse anziehen, dann „Wagen trennen“ (Taste M, Aktion `kuppeln`). Der hintere Wagen bleibt als Kurs `abgestellt-1` stehen. „Kupplung vorbereiten“ öffnet die einander zugewandten Klappen. Berühren sich die Köpfe mit höchstens 1,5 m/s, rasten sie ein. Dass die echte Kupplung von selbst einrastet, folgt der Bauart Scharfenberg, das Tempo ist angenommen.
 - **Wagen wechseln:** „Zum anderen Wagen gehen“ führt aus der vorderen Tür am Zug entlang zur vorderen Tür des anderen. Kurs und Auftrag gehen mit.
 - **Angenommen:** dass Erfurter Combinos eine Klappe statt einer festen Schürze haben, ihre Form, und wer an welcher Endhaltestelle trennt.
+
+## Führerstand der Erfurter Combinos
+
+`desk: combino_erfurt` (Vertrag 1.14.0) baut `tools/godot/combino_erfurt_cab.gd`. Alle sechs Erfurter Combino-Profile nutzen es, auch die Doppelzüge.
+
+- **Vorlage:** zwei Fotos, nur angesehen und ausgemessen: [Wagen 724](https://www.strassenbahn-erfurt.de/wagenpark/combino/advanced3/) von Christian Meinelt und [Wagen 703](https://strassenbahn-cottbus.startbilder.de/bild/strassenbahnen~gaestefahrzeuge~niederflurfahrzeuge/7956/fuehrerstand-des-erfurter-combino-bambino-703.html) von Martin, 29. Juni 2003. Beide zeigen dasselbe Pult.
+- **Nach den Fotos:** Fahrhebel mit Kugelgriff auf der linken Konsole, dahinter die gesprenkelte Platte mit zwei Schaltern, Rundtacho und Bordrechner in der Mitte, das rote Schild darunter, rechts der geknickte Flügel mit drei Reihen zu acht Plätzen und dem Not-Halt, Trittbrett, Kästen und Sitzbezug.
+- **Maßstab:** ein angenommener Tastenring von 30 mm. Beide Fotos ergeben damit dieselben Lagen auf etwa 2 cm.
+- **Angenommen:** die Schalterplatte links, viele Wörter auf den Tasten und ihre Wirkung, die zwei roten Tasten über dem Tacho als Feststellbremse und Störungsleuchte, der Fußschalter als Totmann, die Spannung im Fenster des Tachos und seine schwache Beleuchtung, Armlehne, Sitzgestell, Rückwand und Rollo. Vom fünfteiligen Advanced und vom Basic gibt es kein Foto, sie bekommen dasselbe Pult.
+- **Ohne Wirkung:** Fernlicht, Funk, Spiegel und weitere Tasten sind nur nachgebildet.
+- **Knoten im Wagen:** `Fahrerplatz` (Boden, Wände, Sitz, Rückwand, Rollo) und `PultAussen` (Gehäuse des Pults), beim Doppelzug auch im hinteren Wagen. Sitzt der Spieler im Wagen, blendet die App dort `PultAussen` aus und hängt `cab.scn` ein. Ab 90 m Abstand sind beide ausgeblendet.
+- **Beschriftung und Muster:** `tools/godot/pult_erfurt.webp`, gezeichnet von `pult_erfurt.py`. Aus den Fotos ist kein Bildmaterial übernommen.
 
 ## Sonderwagen
 

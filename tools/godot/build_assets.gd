@@ -12,8 +12,10 @@ extends SceneTree
 const CHUNK := 250.0
 
 ## Material -> Eigenschaften. Farben stehen in den Eckpunkten, damit viele Teile mit einem Zeichenaufruf auskommen.
-const LIGHTS := {"licht-weiss": Color(1.0, 0.97, 0.88), "licht-rot": Color(1.0, 0.12, 0.10), "licht-gelb": Color(1.0, 0.62, 0.10), "anzeige": Color(1.0, 0.62, 0.10), "licht-gruen": Color(0.25, 0.95, 0.45), "licht-innen": Color(1.0, 0.98, 0.94), "anzeige-gruen": Color(0.55, 1.0, 0.2), "anzeige-weiss": Color(0.95, 0.98, 1.0)}
+const LIGHTS := {"licht-weiss": Color(1.0, 0.97, 0.88), "licht-rot": Color(1.0, 0.12, 0.10), "licht-gelb": Color(1.0, 0.62, 0.10), "anzeige": Color(1.0, 0.62, 0.10), "licht-gruen": Color(0.25, 0.95, 0.45), "licht-blau": Color(0.25, 0.55, 1.0), "licht-innen": Color(1.0, 0.98, 0.94), "anzeige-gruen": Color(0.55, 1.0, 0.2), "anzeige-weiss": Color(0.95, 0.98, 1.0)}
 const GRAIN_M := 2.5
+## So weit ist der Fahrerplatz durch die Scheiben zu sehen.
+const SEAT_REACH_M := 90.0
 const SHARP := "res://scharf"
 const PHOTO_PX := {"luftbild": 896, "luftbild-fern": 256}
 
@@ -243,6 +245,29 @@ func _material(name: String) -> Material:
 		made.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		made.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		made.cull_mode = BaseMaterial3D.CULL_DISABLED
+	elif name == "chrom":
+		made.metallic = 0.85
+		made.roughness = 0.26
+		made.metallic_specular = 0.5
+	elif name == "pult-glanz":     # lackierte Platten, Ringe und Griffe im Fahrerstand
+		made.roughness = 0.30
+		made.metallic_specular = 0.45
+	elif name in ["pult-erfurt", "tacho-erfurt"]:    # Beschriftung und Muster, gezeichnet von pult_erfurt.py
+		made.albedo_texture = _sheet("pult_erfurt")
+		made.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		made.roughness = 0.58
+		made.metallic_specular = 0.25
+		if name == "tacho-erfurt":     # schwach beleuchtet, damit die Skala nachts zu lesen ist
+			made.emission_enabled = true
+			made.emission_texture = made.albedo_texture
+			made.emission_energy_multiplier = 0.45
+	elif name == "zeiger":
+		made.emission_enabled = true
+		made.emission = Color(0.92, 0.91, 0.87)
+		made.emission_energy_multiplier = 0.35
+	elif name == "stoff-erfurt":
+		made.albedo_texture = _sheet("pult_erfurt")
+		made.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	elif name == "belag":
 		made.albedo_texture = _grain()
 		made.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
@@ -291,6 +316,17 @@ func _photo(chunk: String, kind: String) -> Texture2D:
 			picture.resize(pixels, pixels, Image.INTERPOLATE_LANCZOS)
 		_shared[path] = _texture(picture, path)
 	return _shared[path]
+
+
+## Bildbogen neben diesem Skript, einmal im Paket.
+func _sheet(name: String) -> Texture2D:
+	if not _shared.has("bogen:" + name):
+		var picture := Image.load_from_file(ProjectSettings.globalize_path("res://%s.webp" % name))
+		if picture == null:
+			_fail("Bildbogen %s fehlt" % name)
+			return null
+		_shared["bogen:" + name] = _texture(picture, "materials/%s-bild.res" % name.replace("_", "-"))
+	return _shared["bogen:" + name]
 
 
 func _texture(picture: Image, path: String) -> Texture2D:
@@ -413,28 +449,65 @@ func _blocks(buildings: Array, corner: Vector2) -> ArrayMesh:
 
 func _vehicle(vehicle: Dictionary, cabs: Dictionary) -> void:
 	var model := _source.path_join("geometry").path_join(vehicle.visual.scene.get_basename() + ".glb")
+	var builders := {}      # Fahrerstand -> Bauer
+	for entry: Dictionary in vehicle.cabs:
+		var cab: Dictionary = cabs[entry.cab_id]
+		var builder := _desk(cab)
+		builder.fit(vehicle.doors.filter(func(door: Dictionary) -> bool: return door.body_id == vehicle.bodies[0].id))
+		builders[entry.cab_id] = builder
 	var scene: Node3D
 	if FileAccess.file_exists(model):
-		scene = ModelVehicle.new().build(vehicle, model, _material, _attach, _fail)
+		var made := ModelVehicle.new()
+		made.own_cockpit = not builders.values().any(func(builder: PlaceholderCab) -> bool: return builder is CombinoErfurtCab)
+		scene = made.build(vehicle, model, _material, _attach, _fail)
 	else:
 		scene = PlaceholderVehicle.new().build(vehicle, _material, _attach)
 	var walls := {}      # Fahrerstand -> Innenkontur, gemessen, solange das Modell noch da ist
 	if scene:
 		for entry: Dictionary in vehicle.cabs:
 			walls[entry.cab_id] = PlaceholderCab.outline(scene, cabs[entry.cab_id].eye.position_m[2] - 0.70)
+			if builders[entry.cab_id] is CombinoErfurtCab and entry.position == "front":
+				# Sitz, Wände und Gehäuse gehören zum Wagen. Die App blendet das Gehäuse aus, sobald der Fahrerstand eingehängt ist.
+				var place := builders[entry.cab_id] as CombinoErfurtCab
+				var body: String = vehicle.visual.body_nodes[vehicle.bodies[0].id]
+				var seat := place.surroundings(_material, walls[entry.cab_id], PlaceholderCab.windscreen(scene))
+				var outside := place.from_outside(_material, walls[entry.cab_id])
+				_attach(scene, body + "/Fahrerplatz", seat)
+				_attach(scene, body + "/PultAussen", outside)
+				_further_seats(scene, vehicle, seat, outside)
 		_scene(scene, vehicle.visual.scene)
 	for entry: Dictionary in vehicle.cabs:
 		var cab: Dictionary = cabs[entry.cab_id]
-		var builder: PlaceholderCab = (ForcityCab if cab.get("desk", "standard") == "forcity_plus" else PlaceholderCab).new()
-		if String(cab.get("vehicle_id", "")).begins_with("vh-tramlink"):
-			builder = TramlinkCab.new()
-		if cab.get("vehicle_id", "") == "vh-combino-advanced-erfurt":
-			builder = TramlinkCab.new()
-			(builder as TramlinkCab).centre_device = true
-		if cab.get("vehicle_id", "") in ["vh-combino-potsdam", "vh-combino-xl-potsdam"]:
-			builder = CombinoPotsdamCab.new()
-		builder.fit(vehicle.doors.filter(func(door: Dictionary) -> bool: return door.body_id == vehicle.bodies[0].id))
-		_scene(builder.build(cab, _material, _attach, walls.get(entry.cab_id, PackedVector2Array())), cab.scene)
+		_scene(builders[entry.cab_id].build(cab, _material, _attach, walls.get(entry.cab_id, PackedVector2Array())), cab.scene)
+
+
+## Auch der Fahrerplatz der hinteren Wagen eines gekuppelten Zugs ist eingerichtet. Ihr Kasten beginnt hinter der Kuppelebene.
+func _further_seats(scene: Node3D, vehicle: Dictionary, seat: MeshInstance3D, outside: MeshInstance3D) -> void:
+	for part: MeshInstance3D in [seat, outside]:
+		part.visibility_range_end = SEAT_REACH_M
+	var count: int = vehicle.get("coupling", {}).get("count", 1)
+	var of_unit: int = vehicle.bodies.size() / count
+	var nose := func(body: int) -> float: return (scene.get_node(vehicle.visual.body_nodes[vehicle.bodies[body].id] + "/Kasten") as MeshInstance3D).get_aabb().position.z
+	for unit in range(1, count):
+		var into: String = vehicle.visual.body_nodes[vehicle.bodies[unit * of_unit].id]
+		var behind := Vector3(0, 0, nose.call(unit * of_unit) - nose.call(0))
+		for part: MeshInstance3D in [seat, outside]:
+			var copy := part.duplicate() as MeshInstance3D
+			copy.position += behind
+			_attach(scene, into + "/" + part.name, copy)
+
+
+func _desk(cab: Dictionary) -> PlaceholderCab:
+	match cab.get("desk", "standard"):
+		"forcity_plus":
+			return ForcityCab.new()
+		"combino_erfurt":
+			return CombinoErfurtCab.new()
+	if String(cab.get("vehicle_id", "")).begins_with("vh-tramlink"):
+		return TramlinkCab.new()
+	if cab.get("vehicle_id", "") in ["vh-combino-potsdam", "vh-combino-xl-potsdam"]:
+		return CombinoPotsdamCab.new()
+	return PlaceholderCab.new()
 
 
 func _attach(root: Node, path: String, node: Node) -> void:

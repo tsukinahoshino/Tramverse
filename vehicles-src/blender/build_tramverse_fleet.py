@@ -616,8 +616,24 @@ class Kasten(Netz):
                           (('R', range(n, ns)), ('L', range(ns - 1, n - 1, -1))) for c in cs]
         unten, oben = self.h['unten'], z_oben
         bmesh.ops.delete(self.bm, geom=weg, context='FACES')
-        x1, x2 = (self._punkt('R', self.spalten[n], (z, self.breite(z), 0.0)) for z in (unten, oben))
-        for ecken in (rand(oben), [x1, Vector((-x1.x, x1.y, x1.z)), Vector((-x2.x, x2.y, x2.z)), x2]):   # Decke und Rückwand der Nische
+        flach = min(oben, self.h['boden'] + 0.20)       # unter dem Boden des Fahrerraums, dessen Fußraum vorn erst bei u = 0,48 beginnt
+        stufe = self.y(0.46)
+        def teil_von(ecken, vorn):                      # Vieleck an der Stufe abschneiden
+            innen = lambda p: (p.y - stufe) * self.richtung * (-1 if vorn else 1) >= 0
+            out = []
+            for a, b in zip(ecken, ecken[1:] + ecken[:1]):
+                if innen(a):
+                    out.append(a)
+                if innen(a) != innen(b):
+                    out.append(a.lerp(b, (stufe - a.y) / (b.y - a.y)))
+            return out
+        senke = lambda p, z: Vector((p.x, p.y, z))
+        vorn, hinten = teil_von(rand(oben), True), teil_von(rand(flach), False)
+        kante = sorted((p for p in vorn if abs(p.y - stufe) < 1e-4), key=lambda p: p.x)
+        x1 = self._punkt('R', self.spalten[n], (unten, self.breite(unten), 0.0))
+        x2 = self._punkt('R', self.spalten[n], (flach, self.breite(flach), 0.0))
+        for ecken in (vorn, hinten, [kante[0], kante[-1], senke(kante[-1], flach), senke(kante[0], flach)],   # Decke in zwei Höhen mit Stufe
+                      [x1, Vector((-x1.x, x1.y, x1.z)), Vector((-x2.x, x2.y, x2.z)), x2]):                    # Rückwand der Nische
             for folge in (ecken, ecken[::-1]):
                 self.bm.faces.new([self.bm.verts.new(p) for p in folge]).material_index = self.mi('fahrwerk')
         return teil

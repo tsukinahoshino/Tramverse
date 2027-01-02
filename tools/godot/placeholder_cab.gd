@@ -53,6 +53,39 @@ static func outline(vehicle: Node3D, high: float) -> PackedVector2Array:
 	return found
 
 
+## Frontscheibe in der Wagenmitte: [Unterkante, Oberkante, Tiefe unten, Tiefe oben].
+static func windscreen(vehicle: Node3D) -> Array:
+	var low := Vector3(0, INF, 0)
+	var high := Vector3(0, -INF, 0)
+	for part: MeshInstance3D in vehicle.find_children("*", "MeshInstance3D", true, false):
+		var to := Transform3D.IDENTITY
+		var node: Node = part
+		while node != vehicle:
+			if node is Node3D:
+				to = (node as Node3D).transform * to
+			node = node.get_parent()
+		for i in part.mesh.get_surface_count():
+			var look := part.mesh.surface_get_material(i)
+			if look == null or look.resource_path.get_file() != "glas.res":
+				continue
+			var arrays := part.mesh.surface_get_arrays(i)
+			var points: PackedVector3Array = to * (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array)
+			var corners: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] else PackedInt32Array(range(points.size()))
+			for c in range(0, corners.size(), 3):
+				var a := points[corners[c]]
+				var b := points[corners[c + 1]]
+				var d := points[corners[c + 2]]
+				# nur Flächen der Frontscheibe: vorn und quer zur Fahrt, nicht die schrägen Ecken
+				if maxf(a.z, maxf(b.z, d.z)) > 1.0 or absf((b - a).cross(d - a).normalized().x) > 0.5:
+					continue
+				for q: Vector3 in [a, b, d]:
+					if q.y < low.y - 0.0005 or (q.y < low.y + 0.0005 and absf(q.x) < absf(low.x)):
+						low = q
+					if q.y > high.y + 0.0005 or (q.y > high.y - 0.0005 and absf(q.x) < absf(high.x)):
+						high = q
+	return [low.y, high.y, low.z, high.z] if high.y - low.y > 0.5 else [1.25, 2.47, 0.10, 0.35]
+
+
 static func _faces(node: Node, to: Transform3D, high: float, into: PackedVector3Array) -> void:
 	for child in node.get_children():
 		var here: Transform3D = to * (child as Node3D).transform if child is Node3D else to

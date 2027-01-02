@@ -406,12 +406,20 @@ func _start_ibis() -> void:
 	_ibis_panel = TvIbisPanel.new()
 	hud.add_child(_ibis_panel)
 	_ibis_panel.begin(ibis)
-	_ibis_panel.set_classic(_current.vehicles[_current.player].vehicle_id == &"vh-combino-advanced-erfurt")
+	_ibis_panel.set_classic(_desk(_current.vehicles[_current.player].vehicle_id) == "combino_erfurt")
 	_ibis_panel.set_tiles(_current.vehicles[_current.player].vehicle_id == &"vh-skoda-48t")
+	_ibis_panel.side_requested.connect(func(side: StringName) -> void: _cab.operate(StringName("switch-" + side)))
 	_cab.show_device(_ibis_panel.picture())
 	hud.offer_device(by_hand)
 	hud.device_pressed.connect(_toggle_ibis)
 	_apply_settings()
+
+
+## Form des Pults nach cab.schema.json. Pakete vor Vertrag 1.14.0 kennen die der Erfurter Combinos noch nicht.
+func _desk(vehicle_id: StringName) -> String:
+	var cabs: Array = _city.vehicle(vehicle_id).get("cabs", [])
+	var desk: String = _city.cab(StringName(cabs[0].cab_id)).get("desk", "standard") if not cabs.is_empty() else "standard"
+	return "combino_erfurt" if vehicle_id == &"vh-combino-advanced-erfurt" else desk
 
 
 func _on_signed(on: bool) -> void:

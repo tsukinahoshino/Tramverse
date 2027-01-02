@@ -333,8 +333,13 @@ func point_at(function: StringName, label: String) -> void:
 
 func operate(function: StringName) -> void:
 	for item in _items:
-		if item.function != function or item.widget == null:
+		if item.function != function:
 			continue
+		if item.widget == null:       # Weichentaster haben keine eigene Fläche
+			_on_side(StringName(String(function).trim_prefix("switch-")))
+			await get_tree().create_timer(OPERATE_S, false).timeout
+			_on_side(&"")
+			return
 		if item.widget is Stepper:
 			item.widget.nudge(1)
 		elif item.widget is Push:
@@ -399,9 +404,16 @@ func show_device(picture: Texture2D) -> void:
 		var glow := StandardMaterial3D.new()
 		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		glow.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		if _profile.get("desk", "") == "combino_erfurt":       # Tastenfeld statt Bildschirm: Es braucht Licht von außen und leuchtet nur schwach selbst
+			glow.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+			glow.metallic_specular = 0.2
+			glow.emission_enabled = true
+			glow.emission_energy_multiplier = 0.45
 		_device_face.material_override = glow
 		_device.add_child(_device_face)
-	(_device_face.material_override as StandardMaterial3D).albedo_texture = picture
+	var look := _device_face.material_override as StandardMaterial3D
+	look.albedo_texture = picture
+	look.emission_texture = picture
 
 
 func _block(size: Vector3, at: Vector3, material: Material) -> void:
@@ -495,7 +507,7 @@ func show_state(state: TvVehicleState) -> void:
 		_show_instrument(entry[0], entry[1], entry[2], state, kmh)
 
 
-## Zeiger drehen um die z-Achse ihres Knotens, senkrecht nach oben ist die Mitte der Skala.
+## Zeiger drehen um die z-Achse ihres Knotens. Den Bereich nennt sweep_deg im Profil, im Uhrzeigersinn ab oben.
 func _show_instrument(item: Dictionary, node: Node3D, rest: Transform3D, state: TvVehicleState, kmh: float) -> void:
 	if state.battery_v <= 0.0:       # ohne Batterie bleibt das Pult dunkel
 		if item.element == "lamp":
@@ -508,7 +520,8 @@ func _show_instrument(item: Dictionary, node: Node3D, rest: Transform3D, state: 
 		"speed":
 			if item.element == "needle":
 				var share := clampf(absf(kmh) / item.range[1], 0.0, 1.0)
-				node.transform = rest * Transform3D(Basis(Vector3.BACK, deg_to_rad(135.0 - 270.0 * share)), Vector3.ZERO)
+				var sweep: Array = item.get("sweep_deg", [-135.0, 135.0])
+				node.transform = rest * Transform3D(Basis(Vector3.BACK, deg_to_rad(-lerpf(sweep[0], sweep[1], share))), Vector3.ZERO)
 			else:
 				node.text = "%d km/h" % roundi(absf(kmh))
 		"line-voltage":
@@ -519,6 +532,8 @@ func _show_instrument(item: Dictionary, node: Node3D, rest: Transform3D, state: 
 			node.text = "%d kN Bremse" % roundi(state.brake_n / 1000.0)
 		"doors-closed":
 			lamp.call(not state.doors_open)
+		"doors-released":
+			lamp.call(state.doors_released)
 		"stop-brake":
 			lamp.call(state.stop_brake)
 		"parking-brake":
@@ -532,11 +547,13 @@ func _show_instrument(item: Dictionary, node: Node3D, rest: Transform3D, state: 
 		"deadman":
 			lamp.call(state.deadman_warning or state.deadman_braking)
 		"battery":
-			node.text = "%.1f V Batterie" % state.battery_v
+			node.text = ("%.1f V Batterie" if item.unit != null else "%.1f") % state.battery_v
 		"fault":
 			lamp.call(state.damage > 0.5 or state.faults.any(func(f: TvFault) -> bool: return not f.bypassed and f.id in [&"converter-out", &"motor-out"]))
 		"indicator":
 			lamp.call((state.indicator_left or state.indicator_right) and fmod(Time.get_ticks_msec() / 1000.0, 0.8) < 0.4)
+		"hazard":
+			lamp.call(state.indicator_left and state.indicator_right and fmod(Time.get_ticks_msec() / 1000.0, 0.8) < 0.4)
 
 
 func show_guidance(guidance: TvGuidance, service_second: float) -> void:

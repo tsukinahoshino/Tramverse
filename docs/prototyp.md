@@ -126,6 +126,8 @@ Das gilt in allen Modi und für jeden Fahrgastwagen. Unter „Türen nach der Fr
 
 **IBIS im 48T.** Das Gerät im 48T sieht aus wie auf einem Foto aus dem Brandenburger Führerstand: schiefergrauer Bildschirm, grüne Felder oben, Pfeile unten, daneben eine grüne, eine rote und zwei dunkle Tasten. Aufschriften und Belegung sind angenommen.
 
+**Bordrechner der Erfurter Combinos.** Gehäuse, Lage und Farben der 26 Tasten und die grüne Anzeige folgen Fotos aus den Wagen 703 und 724. Sie zeigt zwei Zeilen zu 20 Zeichen. Abmelden, Ansage, Route, Auf und Ab, Ziffern, Löschen und Eingabe wirken wie bei den anderen Geräten, die drei Pfeiltasten fordern Weichen an. Wörter und Wirkung der Tasten sind größtenteils angenommen, drei blaue und eine grüne haben keine Wirkung.
+
 **Türleuchten.** Škoda 46T, 47T und 48T und die Tramlinks haben Lichtleisten an der Schließkante: dunkel ohne Freigabe, grün bei Freigabe, grün blinkend beim Öffnen, rot blinkend beim Schließen. Danach bleiben nur die Türen rot, die offen waren, bis der Wagen anfährt. Am 48T folgen zweigeteilte Leiste, Taster mit Leuchtring, Blinktakt (0,30 s an, 0,37 s aus) und Warnton (1901 Hz, 8 Pulse je Sekunde, gut 2 s vor der Türbewegung) Videoaufnahmen aus einem Brandenburger 48T, ebenso die zwei Töne vor der Ansage (556 und 441 Hz). Der Piepton beim Drücken des Tasters ist zu hören, seine Höhe ist angenommen. Am Potsdamer Tramlink ist die Leiste nach einer Aufnahme von Wagen 442 durchgehend, der Taster sitzt am anderen Rand. An den anderen Wagen sind Lage und Form angenommen.
 
 **Stromabnehmer.** Heben und Senken dauert 3,5 Sekunden und ist an allen Wagen zu sehen. Strom fließt erst, wenn die Wippe am Draht liegt. Die Zeit ist angenommen.

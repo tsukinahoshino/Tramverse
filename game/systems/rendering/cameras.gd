@@ -65,10 +65,13 @@ func _ready() -> void:
 	camera.make_current()
 
 
-func sit(eye: Dictionary, body: Node3D) -> void:
+## look: Blick wieder nach vorn. Zieht der Fahrerstand nur in einen anderen Zug um, bleibt der Blick, wie er ist.
+func sit(eye: Dictionary, body: Node3D, look := true) -> void:
 	_seat = body
 	_eye = Vector3(-eye.position_m[1], eye.position_m[2], eye.position_m[0])
 	_limits = Vector2(eye.yaw_limit_deg, eye.pitch_limit_deg)
+	if look:
+		_look[&"cab"] = Vector2(0.0, eye.get("pitch_deg", -12.0))
 
 
 func set_view(next: StringName) -> void:

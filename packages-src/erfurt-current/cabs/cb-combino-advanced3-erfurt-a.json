@@ -1,17 +1,18 @@
 {
  "format": "tramverse.cab",
- "format_version": "1.5.0",
+ "format_version": "1.14.0",
  "id": "cb-combino-advanced3-erfurt-a",
  "vehicle_id": "vh-combino-advanced3-erfurt",
  "scene": "vehicles/vh-combino-advanced3-erfurt/cab.scn",
  "eye": {
   "position_m": [
-   1.35,
+   1.38,
    0.0,
-   2.05
+   1.95
   ],
   "yaw_limit_deg": 120,
-  "pitch_limit_deg": 50
+  "pitch_limit_deg": 60,
+  "pitch_deg": -16
  },
  "controls": [
   {
@@ -75,7 +76,7 @@
     "increase": "W",
     "decrease": "S"
    },
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "meta": "mt-combinoadvanced3erfurt-pult"
   },
   {
    "id": "gefahrbremse",
@@ -86,7 +87,7 @@
     "kind": "slide",
     "axis": "y",
     "min": 0,
-    "max": -0.004
+    "max": -0.012
    },
    "positions": [],
    "returns_to": null,
@@ -108,18 +109,18 @@
    "keys": {
     "press": "Backspace"
    },
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "meta": "mt-combinoadvanced3erfurt-pult"
   },
   {
    "id": "glocke",
    "function": "bell",
-   "element": "pedal",
+   "element": "button",
    "node": "Pult/glocke",
    "motion": {
     "kind": "slide",
     "axis": "y",
     "min": 0,
-    "max": -0.004
+    "max": -0.002
    },
    "positions": [],
    "returns_to": 0,
@@ -141,7 +142,7 @@
    "keys": {
     "press": "Space"
    },
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "meta": "mt-combinoadvanced3erfurt-pult"
   },
   {
    "id": "sand",
@@ -152,7 +153,7 @@
     "kind": "slide",
     "axis": "y",
     "min": 0,
-    "max": -0.004
+    "max": -0.002
    },
    "positions": [],
    "returns_to": 0,
@@ -185,7 +186,7 @@
     "kind": "slide",
     "axis": "y",
     "min": 0,
-    "max": -0.004
+    "max": -0.002
    },
    "positions": [],
    "returns_to": 0,
@@ -207,7 +208,7 @@
    "keys": {
     "press": "T"
    },
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "meta": "mt-combinoadvanced3erfurt-pult"
   },
   {
    "id": "tueren-zu",
@@ -218,7 +219,7 @@
     "kind": "slide",
     "axis": "y",
     "min": 0,
-    "max": -0.004
+    "max": -0.002
    },
    "positions": [],
    "returns_to": 0,
@@ -240,7 +241,7 @@
    "keys": {
     "press": "G"
    },
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "meta": "mt-combinoadvanced3erfurt-pult"
   },
   {
    "id": "richtung",
@@ -291,18 +292,18 @@
     "increase": "R",
     "decrease": "F"
    },
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "meta": "mt-combinoadvanced3erfurt-pult"
   },
   {
    "id": "feststellbremse",
    "function": "parking-brake",
-   "element": "switch",
+   "element": "button",
    "node": "Pult/feststellbremse",
    "motion": {
-    "kind": "rotate",
-    "axis": "x",
-    "min": -20,
-    "max": 20
+    "kind": "slide",
+    "axis": "y",
+    "min": 0,
+    "max": -0.002
    },
    "positions": [],
    "returns_to": null,
@@ -329,13 +330,13 @@
   {
    "id": "stromabnehmer",
    "function": "pantograph",
-   "element": "switch",
+   "element": "rotary",
    "node": "Pult/stromabnehmer",
    "motion": {
     "kind": "rotate",
-    "axis": "x",
-    "min": -20,
-    "max": 20
+    "axis": "y",
+    "min": 0,
+    "max": 60
    },
    "positions": [],
    "returns_to": null,
@@ -362,13 +363,13 @@
   {
    "id": "fahrlicht",
    "function": "headlight",
-   "element": "switch",
+   "element": "rotary",
    "node": "Pult/fahrlicht",
    "motion": {
     "kind": "rotate",
-    "axis": "x",
-    "min": -20,
-    "max": 20
+    "axis": "y",
+    "min": 0,
+    "max": 60
    },
    "positions": [],
    "returns_to": null,
@@ -395,13 +396,13 @@
   {
    "id": "blinker-links",
    "function": "indicator-left",
-   "element": "switch",
+   "element": "rotary",
    "node": "Pult/blinker-links",
    "motion": {
     "kind": "rotate",
-    "axis": "x",
-    "min": -20,
-    "max": 20
+    "axis": "y",
+    "min": 0,
+    "max": 45
    },
    "positions": [],
    "returns_to": null,
@@ -423,18 +424,18 @@
    "keys": {
     "press": "Comma"
    },
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "meta": "mt-combinoadvanced3erfurt-pult"
   },
   {
    "id": "blinker-rechts",
    "function": "indicator-right",
-   "element": "switch",
-   "node": "Pult/blinker-rechts",
+   "element": "rotary",
+   "node": "Pult/blinker-links/blinker-rechts",
    "motion": {
     "kind": "rotate",
-    "axis": "x",
-    "min": -20,
-    "max": 20
+    "axis": "y",
+    "min": 0,
+    "max": -45
    },
    "positions": [],
    "returns_to": null,
@@ -456,7 +457,7 @@
    "keys": {
     "press": "Period"
    },
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "meta": "mt-combinoadvanced3erfurt-pult"
   },
   {
    "id": "warnblinker",
@@ -467,7 +468,7 @@
     "kind": "slide",
     "axis": "y",
     "min": 0,
-    "max": -0.004
+    "max": -0.002
    },
    "positions": [],
    "returns_to": null,
@@ -489,7 +490,7 @@
    "keys": {
     "press": "H"
    },
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "meta": "mt-combinoadvanced3erfurt-pult"
   },
   {
    "id": "scheibenwischer",
@@ -522,7 +523,7 @@
    "keys": {
     "press": "I"
    },
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "meta": "mt-combinoadvanced3erfurt-pult"
   },
   {
    "id": "weiche-links",
@@ -533,7 +534,7 @@
     "kind": "slide",
     "axis": "y",
     "min": 0,
-    "max": -0.004
+    "max": -0.002
    },
    "positions": [],
    "returns_to": 0,
@@ -566,7 +567,7 @@
     "kind": "slide",
     "axis": "y",
     "min": 0,
-    "max": -0.004
+    "max": -0.002
    },
    "positions": [],
    "returns_to": 0,
@@ -599,7 +600,7 @@
     "kind": "slide",
     "axis": "y",
     "min": 0,
-    "max": -0.004
+    "max": -0.002
    },
    "positions": [],
    "returns_to": 0,
@@ -659,13 +660,13 @@
   {
    "id": "batterie",
    "function": "battery",
-   "element": "switch",
+   "element": "rotary",
    "node": "Pult/batterie",
    "motion": {
     "kind": "rotate",
-    "axis": "x",
-    "min": -20,
-    "max": 20
+    "axis": "y",
+    "min": 0,
+    "max": 60
    },
    "positions": [],
    "returns_to": null,
@@ -731,7 +732,7 @@
     "kind": "slide",
     "axis": "y",
     "min": 0,
-    "max": -0.004
+    "max": -0.002
    },
    "positions": [],
    "returns_to": 0,
@@ -753,18 +754,18 @@
    "keys": {
     "press": "V"
    },
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "meta": "mt-combinoadvanced3erfurt-pult"
   },
   {
    "id": "innenlicht",
    "function": "interior-light",
-   "element": "switch",
+   "element": "rotary",
    "node": "Pult/innenlicht",
    "motion": {
     "kind": "rotate",
-    "axis": "x",
-    "min": -20,
-    "max": 20
+    "axis": "y",
+    "min": 0,
+    "max": 60
    },
    "positions": [],
    "returns_to": null,
@@ -797,54 +798,34 @@
    "node": "Pult/tacho",
    "range": [
     0,
-    80
+    100
    ],
    "unit": "km/h",
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "meta": "mt-combinoadvanced3erfurt-pult",
+   "sweep_deg": [
+    -105,
+    105
+   ]
   },
   {
-   "id": "tacho-zahl",
-   "function": "speed",
+   "id": "uhr",
+   "function": "time",
    "element": "digital",
-   "node": "Pult/tacho-zahl",
+   "node": "Pult/uhr",
    "range": null,
-   "unit": "km/h",
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
+   "unit": null,
+   "meta": "mt-combinoadvanced3erfurt-pult"
   },
   {
-   "id": "fahrdraht",
-   "function": "line-voltage",
+   "id": "bordnetz",
+   "function": "battery",
    "element": "digital",
-   "node": "Pult/fahrdraht",
+   "node": "Pult/bordnetz",
    "range": [
     0,
-    800
+    32
    ],
-   "unit": "V",
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
-  },
-  {
-   "id": "strom",
-   "function": "traction-current",
-   "element": "digital",
-   "node": "Pult/strom",
-   "range": [
-    -1000,
-    1000
-   ],
-   "unit": "A",
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
-  },
-  {
-   "id": "bremskraft",
-   "function": "brake-effort",
-   "element": "digital",
-   "node": "Pult/bremskraft",
-   "range": [
-    0,
-    200
-   ],
-   "unit": "kN",
+   "unit": null,
    "meta": "mt-combinoadvanced3erfurt-angenommen"
   },
   {
@@ -857,46 +838,10 @@
    "meta": "mt-combinoadvanced3erfurt-angenommen"
   },
   {
-   "id": "m-haltebremse",
-   "function": "stop-brake",
+   "id": "m-freigabe",
+   "function": "doors-released",
    "element": "lamp",
-   "node": "Pult/m-haltebremse",
-   "range": null,
-   "unit": null,
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
-  },
-  {
-   "id": "m-federspeicher",
-   "function": "parking-brake",
-   "element": "lamp",
-   "node": "Pult/m-federspeicher",
-   "range": null,
-   "unit": null,
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
-  },
-  {
-   "id": "m-gefahr",
-   "function": "emergency-brake",
-   "element": "lamp",
-   "node": "Pult/m-gefahr",
-   "range": null,
-   "unit": null,
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
-  },
-  {
-   "id": "m-sand",
-   "function": "sanding",
-   "element": "lamp",
-   "node": "Pult/m-sand",
-   "range": null,
-   "unit": null,
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
-  },
-  {
-   "id": "m-schlupf",
-   "function": "wheel-slip",
-   "element": "lamp",
-   "node": "Pult/m-schlupf",
+   "node": "Pult/m-freigabe",
    "range": null,
    "unit": null,
    "meta": "mt-combinoadvanced3erfurt-angenommen"
@@ -911,19 +856,55 @@
    "meta": "mt-combinoadvanced3erfurt-angenommen"
   },
   {
-   "id": "haltestelle",
-   "function": "next-stop",
-   "element": "display",
-   "node": "Pult/haltestelle",
+   "id": "m-warnblinker",
+   "function": "hazard",
+   "element": "lamp",
+   "node": "Pult/m-warnblinker",
    "range": null,
    "unit": null,
    "meta": "mt-combinoadvanced3erfurt-angenommen"
   },
   {
-   "id": "uhr",
-   "function": "time",
-   "element": "digital",
-   "node": "Pult/uhr",
+   "id": "m-federspeicher",
+   "function": "parking-brake",
+   "element": "lamp",
+   "node": "Pult/m-federspeicher",
+   "range": null,
+   "unit": null,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  {
+   "id": "m-stoerung",
+   "function": "fault",
+   "element": "lamp",
+   "node": "Pult/m-stoerung",
+   "range": null,
+   "unit": null,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  {
+   "id": "m-sand",
+   "function": "sanding",
+   "element": "lamp",
+   "node": "Pult/m-sand",
+   "range": null,
+   "unit": null,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  {
+   "id": "m-haltebremse",
+   "function": "stop-brake",
+   "element": "lamp",
+   "node": "Pult/m-haltebremse",
+   "range": null,
+   "unit": null,
+   "meta": "mt-combinoadvanced3erfurt-angenommen"
+  },
+  {
+   "id": "m-schlupf",
+   "function": "wheel-slip",
+   "element": "lamp",
+   "node": "Pult/m-schlupf",
    "range": null,
    "unit": null,
    "meta": "mt-combinoadvanced3erfurt-angenommen"
@@ -936,25 +917,8 @@
    "range": null,
    "unit": null,
    "meta": "mt-combinoadvanced3erfurt-angenommen"
-  },
-  {
-   "id": "m-batterie",
-   "function": "battery",
-   "element": "digital",
-   "node": "Pult/m-batterie",
-   "range": null,
-   "unit": "V",
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
-  },
-  {
-   "id": "m-stoerung",
-   "function": "fault",
-   "element": "lamp",
-   "node": "Pult/m-stoerung",
-   "range": null,
-   "unit": null,
-   "meta": "mt-combinoadvanced3erfurt-angenommen"
   }
  ],
- "meta": "mt-combinoadvanced3erfurt-angenommen"
+ "meta": "mt-combinoadvanced3erfurt-angenommen",
+ "desk": "combino_erfurt"
 }

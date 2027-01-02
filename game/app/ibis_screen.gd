@@ -1,6 +1,9 @@
 extends "res://core/touch/touch_widget.gd"
 ## Das Gerät als Bild: schwarzes Gehäuse, blauer Bildschirm, rechts vier runde Tasten. Dasselbe Bild steht klein am Pult und groß zum Bedienen.
 
+## Die drei Pfeiltasten des klassischen Geräts stellen Weichen. Diese Belegung ist angenommen.
+signal side_requested(side: StringName)
+
 const BASE := Vector2(800.0, 450.0)
 const SCREEN := Rect2(26, 26, 636, 398)
 const BLUE := Color("2b4fa3")
@@ -17,8 +20,8 @@ var ibis: TvIbis:
 	set(value):
 		ibis = value
 		ibis.changed.connect(queue_redraw)
-## Klassisches Gerät mit grüner Zeilenanzeige und Tastenfeld, nach einem Foto aus dem Erfurter Combino Advanced. Farben und Lage der
-## Tasten nach dem Foto, ihre Beschriftung ist angenommen.
+## Klassisches Gerät der Erfurter Combinos mit Flüssigkristallanzeige, zwei Zeilen zu 20 Zeichen, und 26 Tasten. Lage, Farben und Zeichen der Tasten nach Fotos
+## der Wagen 703 und 724. Was dort nicht zu lesen ist, ist angenommen: fast alle Wörter auf den Tasten, ihre Wirkung und die Texte der Anzeige.
 var classic := false:
 	set(value):
 		classic = value
@@ -37,15 +40,22 @@ const TILE := Color("2fb653")
 const CYAN := Color("62c8ee")
 ## [Taste, Farbe] von oben nach unten.
 const TILE_BUTTONS := [["ok", Color("1f9d55")], ["clear", Color("c8323a")], ["up", Color("2c2e33")], ["down", Color("2c2e33")]]
-const GLASS := Color("7f9a2c")
-const INK := Color("17220a")
-## [Taste, Aufschrift, Spalte, Zeile, Farbe]
-const PAD := [["sign_off", "Abm.", 0, 0, Color("c0392b")], ["route", "Route", 1, 0, Color("2563ae")], ["announce", "Ansage", 2, 0, Color("2563ae")],
-	["back", "Zurück", 3, 0, Color("2563ae")], ["line", "Linie", 0, 1, Color("8a3a8c")], ["course", "Kurs", 1, 1, Color("2563ae")],
-	["up", "▲", 2, 1, Color("21874a")], ["down", "▼", 3, 1, Color("21874a")], ["N", "N", 0, 2, Color("8a3a8c")], ["ok", "OK", 3, 2, Color("21874a")],
-	["7", "7", 5, 0, Color("85878d")], ["8", "8", 6, 0, Color("85878d")], ["9", "9", 7, 0, Color("85878d")], ["4", "4", 5, 1, Color("85878d")],
-	["5", "5", 6, 1, Color("85878d")], ["6", "6", 7, 1, Color("85878d")], ["1", "1", 5, 2, Color("85878d")], ["2", "2", 6, 2, Color("85878d")],
-	["3", "3", 7, 2, Color("85878d")], ["0", "0", 6, 3, Color("85878d")], ["clear", "C", 7, 3, Color("2563ae")]]
+const GLASS := Color("8f9f2a")
+const INK := Color("1c2408")
+const DotFont := preload("res://app/dot_font.gd")
+const LCD := Rect2(91, 104, 396, 74)
+const LETTERS := 20
+const KEY_RED := Color("c8403a")
+const KEY_PLUM := Color("9a4a8e")
+const KEY_BLUE := Color("1f5cb0")
+const KEY_GREEN := Color("2c9a56")
+const KEY_GREY := Color("64666a")
+## [Taste, Aufschrift, Mitte x, Mitte y, Farbe]. Aufschriften mit # sind Zeichen, siehe _sign().
+const PAD := [["sign_off", "Abm.", 78, 254, KEY_RED], ["switch-left", "#left", 149, 254, KEY_BLUE], ["switch-straight", "#up", 219, 254, KEY_BLUE], ["switch-right", "#right", 289, 254, KEY_BLUE],
+	["announce", "Ansage", 360, 254, KEY_GREEN], ["announce", "#stop", 431, 254, KEY_GREEN], ["up", "#rise", 501, 254, KEY_GREEN],
+	["N", "Nacht\nN", 78, 327, KEY_PLUM], ["", "#ring", 149, 327, KEY_BLUE], ["", "#star", 219, 327, KEY_BLUE], ["", "#square", 289, 327, KEY_BLUE], ["route", "Route", 360, 327, KEY_GREEN], ["", "#nostop", 431, 327, KEY_GREEN], ["down", "#fall", 501, 327, KEY_GREEN],
+	["1", "Linie\n1", 571, 116, KEY_GREY], ["2", "Kurs\n2", 641, 116, KEY_GREY], ["3", "Ziel\n3", 711, 116, KEY_GREY], ["4", "Zone\n4", 571, 187, KEY_GREY], ["5", "Zeit\n5", 641, 187, KEY_GREY], ["6", "Datum\n6", 711, 187, KEY_GREY],
+	["7", "Tarif\n7", 571, 254, KEY_GREY], ["8", "Test\n8", 641, 254, KEY_GREY], ["9", "Typ\n9", 711, 254, KEY_GREY], ["clear", "Löschen", 571, 327, KEY_BLUE], ["0", "Hand\n0", 641, 327, KEY_GREY], ["ok", "Ein-\ngabe", 711, 327, KEY_BLUE]]
 
 var _spots: Array = []      # [Rect2 im Maß von BASE, Taste]
 var _held := ""
@@ -56,7 +66,10 @@ func _pressed(at: Vector2) -> void:
 	for entry: Array in _spots:
 		if (entry[0] as Rect2).has_point(spot):
 			_held = entry[1]
-			ibis.press(entry[1])
+			if entry[1].begins_with("switch-"):
+				side_requested.emit(StringName(entry[1].trim_prefix("switch-")))
+			else:
+				ibis.press(entry[1])
 			return
 
 
@@ -105,41 +118,108 @@ func _draw() -> void:
 
 
 func _classic() -> void:
-	var glass := Rect2(120, 24, 560, 172)
 	var on := ibis != null and ibis.state != TvIbis.OFF
-	draw_rect(glass.grow(8), Color("05060a"))
-	draw_rect(glass, GLASS if on else Color("2c3318"))
+	draw_rect(Rect2(20, 52, 760, 348), Color("0b0c0d"))
+	plate(Rect2(38, 70, 720, 312), Color("25272a"), Color("3c3e42"), 6.0, 2.0)
+	plate(Rect2(44, 76, 488, 142), Color("6d7177"), Color("85898f"), 3.0, 2.0)
+	draw_rect(LCD.grow(5), Color("1a1c12"))
+	draw_rect(LCD, GLASS if on else Color("3a4016"))
+	for i in 5:
+		text(Vector2(112 + i * 86, 201), ["LINIE", "KURS", "ROUTE", "ZIEL", "ZEIT"][i], 12, Color("dfe2e6"))
 	for key: Array in PAD:
-		var area := Rect2(36 + key[2] * 92.0 + (8.0 if key[2] >= 5 else 0.0), 214 + key[3] * 56.0, 82, 46)
+		var area := Rect2(key[2] - 31, key[3] - 30, 62, 60)
 		var fill: Color = key[4]
-		plate(area, fill.lightened(0.3) if _held == key[0] else fill, Color("0b0c0e"), 7.0, 2.0)
-		text(area.get_center(), key[1], 30 if key[1].length() < 3 else 19, WHITE)
-		if on:
-			_spots.append([area, key[0]])
+		plate(area, fill.lightened(0.25) if _held != "" and _held == key[0] else fill, fill.darkened(0.45), 5.0, 2.5)
+		draw_line(area.position + Vector2(6, 4), area.position + Vector2(56, 4), Color(1, 1, 1, 0.20), 2.0)
+		var words: PackedStringArray = key[1].split("\n")
+		if words[0].begins_with("#"):
+			_sign(words[0].trim_prefix("#"), area.get_center())
+		elif words.size() == 1:
+			text(area.get_center(), words[0], 15, WHITE)
+		elif words[1].length() == 1:
+			text(area.get_center() - Vector2(0, 16), words[0], 14, Color("e4e6e9"))
+			text(area.get_center() + Vector2(0, 10), words[1], 27, WHITE)
+		else:
+			text(area.get_center() - Vector2(0, 9), words[0], 16, WHITE)
+			text(area.get_center() + Vector2(0, 9), words[1], 16, WHITE)
+		if on and key[0] != "":
+			_spots.append([area.grow(4), key[0]])
 	if not on:
 		return
-	var lines: Array = []      # [Text, Taste beim Antippen oder ""]
+	var lines := _classic_lines()
+	for i in 2:
+		_dots(LCD.position + Vector2(5, 6 + i * 33), lines[i])
+	if ibis.state == TvIbis.ROUTE:       # Antippen wählt die gezeigte Route
+		_spots.append([LCD, "row:%d" % (ibis.choice - ibis.first_row())])
+
+
+## Zwei Zeilen zu 20 Zeichen.
+func _classic_lines() -> PackedStringArray:
+	if ibis.note != "":
+		var words := ibis.note.split(" ")
+		var first := ""
+		while not words.is_empty() and (first + " " + words[0]).strip_edges().length() <= LETTERS:
+			first = (first + " " + words[0]).strip_edges()
+			words.remove_at(0)
+		return [first, " ".join(words)]
 	match ibis.state:
 		TvIbis.LOGIN:
-			lines = [["%s   ANMELDUNG" % ibis.clock, ""], ["Linie: %s%s" % [ibis.line, "_" if ibis.field == 0 else ""], ""],
-				["Kurs:  %s%s" % [ibis.course, "_" if ibis.field == 1 else ""], ""]]
+			return [_ends("Anmeldung", ibis.clock), "Linie:%s Kurs:%s" % [(ibis.line + ("_" if ibis.field == 0 else "")).rpad(4), ibis.course + ("_" if ibis.field == 1 else "")]]
 		TvIbis.ROUTE:
-			lines = [["ROUTE  Linie %s" % ibis.line, ""]]
-			var first := maxi(ibis.choice - 1, ibis.first_row())
-			for i in range(first, mini(first + 3, ibis.routes.size())):
-				lines.append(["%s %s" % [">" if i == ibis.choice else " ", ibis.routes[i][0].destination], "row:%d" % (i - ibis.first_row())])
-		TvIbis.RUN:
-			lines = [["%s %s  %s" % [ibis.clock, ibis.line, ibis.destination], ""]]
-			for stop: Array in ibis.stops:
-				if not stop[2] and lines.size() < 4:
-					lines.append(["%s%s" % [_hm(stop[1]) + " " if stop[1] >= 0 else "", stop[0]], ""])
-	if ibis.note != "":
-		lines = [[ibis.note, ""]]
-	for i in lines.size():
-		var area := Rect2(glass.position.x + 12, glass.position.y + 8 + i * 40, glass.size.x - 24, 38)
-		fitted(area.position + Vector2(0, 19), lines[i][0], 29, area.size.x, INK, HORIZONTAL_ALIGNMENT_LEFT)
-		if lines[i][1] != "":
-			_spots.append([area, lines[i][1]])
+			if ibis.routes.is_empty():
+				return ["Linie %s" % ibis.line, "keine Route"]
+			var entry: Array = ibis.routes[ibis.choice]
+			return [_ends("Linie %s" % ibis.line, "Route %d/%d" % [ibis.choice + 1, ibis.routes.size()]), ("" if entry[1] else "* ") + entry[0].destination]
+	var late := roundi(ibis.delay_s / 60.0)
+	var next := ["Fahrt beendet", -1, false]
+	var ahead := ibis.stops.filter(func(stop: Array) -> bool: return not stop[2])
+	if not ahead.is_empty():
+		next = ahead[clampi(ibis.scroll - (ibis.stops.size() - ahead.size()), 0, ahead.size() - 1)]
+	return [_ends("%s %s" % [ibis.line, ibis.destination], "" if not ibis.scheduled else "%+d" % late if late != 0 else "±0"), _ends(next[0], _hm(next[1]) if next[1] >= 0 else "")]
+
+
+static func _ends(left: String, right: String) -> String:
+	var room := LETTERS - right.length() - int(right != "")
+	return left.left(room).rpad(room) + (" " + right if right != "" else "")
+
+
+func _dots(at: Vector2, line: String) -> void:
+	var pitch := Vector2(3.24, 4.1)
+	for i in mini(line.length(), LETTERS):
+		var columns := DotFont.columns(line[i])
+		for x in DotFont.WIDE:
+			for y in DotFont.HIGH:
+				if columns[x] >> y & 1:
+					draw_rect(Rect2(at + Vector2(i * 6 + x, y) * pitch, pitch - Vector2(0.4, 0.5)), INK)
+
+
+## Zeichen auf den Tasten des klassischen Geräts.
+func _sign(name: String, at: Vector2) -> void:
+	match name:
+		"left", "right":
+			var s := -1.0 if name == "left" else 1.0
+			draw_polyline([at + Vector2(s * -2, -13), at + Vector2(s * 14, 0), at + Vector2(s * -2, 13)], WHITE, 3.0, true)
+			draw_line(at + Vector2(s * -14, -13), at + Vector2(s * -14, 13), WHITE, 3.0)
+		"up":
+			draw_polyline([at + Vector2(-13, 3), at + Vector2(0, -13), at + Vector2(13, 3)], WHITE, 3.0, true)
+			draw_line(at + Vector2(0, -10), at + Vector2(0, 14), WHITE, 3.0)
+		"rise":
+			draw_polyline([at + Vector2(-12, 9), at + Vector2(12, 9), at + Vector2(0, -11), at + Vector2(-12, 9)], WHITE, 3.0, true)
+		"fall":
+			draw_polyline([at + Vector2(-12, -9), at + Vector2(12, -9), at + Vector2(0, 11), at + Vector2(-12, -9)], WHITE, 3.0, true)
+		"stop", "nostop":
+			draw_arc(at, 17.0, 0.0, TAU, 28, WHITE, 2.5, true)
+			text(at, "H", 20, WHITE)
+			if name == "nostop":
+				draw_line(at + Vector2(-15, 15), at + Vector2(15, -15), WHITE, 2.5)
+		"ring":
+			draw_arc(at, 12.0, 0.0, TAU, 24, WHITE, 3.0, true)
+		"star":
+			for i in 3:
+				var way := Vector2.from_angle(PI * i / 3.0) * 12.0
+				draw_line(at - way, at + way, WHITE, 3.0, true)
+		"square":
+			draw_rect(Rect2(at - Vector2(11, 11), Vector2(22, 22)), WHITE, false, 3.0)
 
 
 func _round(key: String, y: float, fill := Color("c9ccd2")) -> void:

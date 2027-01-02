@@ -12,12 +12,13 @@
     "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/cabId" },
     "vehicle_id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/vehicleId" },
     "scene": { "$ref": "urn:tramverse:contracts:1:common#/$defs/relativePath" },
-    "desk": { "enum": [ "standard", "forcity_plus" ], "description": "Ab 1.6.0: Form des Platzhalterpults, das tools/godot baut. Fehlt es, gilt standard. forcity_plus: Bildschirm in der Mitte, Tastenpult rechts, Fahrhebel auf der linken Armlehne." },
+    "desk": { "enum": [ "standard", "forcity_plus", "combino_erfurt" ], "description": "Ab 1.6.0: Form des Pults, das tools/godot baut. Fehlt es, gilt standard. forcity_plus: Bildschirm in der Mitte, Tastenpult rechts, Fahrhebel auf der linken Armlehne. combino_erfurt, ab 1.14.0: Pult der Erfurter Combinos nach Fotos, Fahrhebel links, Tacho und Bordrechner mit Tastenfeld in der Mitte, 24 Tasten rechts." },
     "eye": {
       "type": "object", "required": [ "position_m", "yaw_limit_deg", "pitch_limit_deg" ], "additionalProperties": false,
       "properties": {
         "position_m": { "type": "array", "prefixItems": [ { "type": "number" }, { "type": "number" }, { "type": "number" } ], "items": false, "minItems": 3, "description": "[längs ab Vorderkante, quer nach links, hoch über Schienenoberkante]." },
-        "yaw_limit_deg": { "type": "number", "minimum": 0, "maximum": 180 }, "pitch_limit_deg": { "type": "number", "minimum": 0, "maximum": 90 } }
+        "yaw_limit_deg": { "type": "number", "minimum": 0, "maximum": 180 }, "pitch_limit_deg": { "type": "number", "minimum": 0, "maximum": 90 },
+        "pitch_deg": { "type": "number", "minimum": -60, "maximum": 20, "description": "Ab 1.14.0: Blickneigung beim Hinsetzen, nach unten negativ. Fehlt sie, gilt -12." } }
     },
     "controls": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/control" } },
     "instruments": { "type": "array", "items": { "$ref": "#/$defs/instrument" } },
@@ -53,11 +54,12 @@
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "urn:tramverse:contracts:1:common#/$defs/slug" },
-        "function": { "enum": [ "speed", "line-voltage", "traction-current", "brake-effort", "doors-closed", "stop-brake", "parking-brake", "emergency-brake", "departure-signal", "sanding", "wheel-slip", "indicator", "hazard", "headlight", "next-stop", "time", "delay", "deadman", "battery", "fault" ] },
+        "function": { "enum": [ "speed", "line-voltage", "traction-current", "brake-effort", "doors-closed", "stop-brake", "parking-brake", "emergency-brake", "departure-signal", "sanding", "wheel-slip", "indicator", "hazard", "headlight", "next-stop", "time", "delay", "deadman", "battery", "fault", "doors-released" ], "description": "Ab 1.14.0 auch doors-released: Türen freigegeben." },
         "element": { "enum": [ "needle", "lamp", "digital", "display" ] },
         "node": { "$ref": "urn:tramverse:contracts:1:common#/$defs/text" },
         "range": { "oneOf": [ { "type": "null" }, { "type": "array", "prefixItems": [ { "type": "number" }, { "type": "number" } ], "items": false, "minItems": 2 } ] },
-        "unit": { "type": [ "string", "null" ] },
+        "sweep_deg": { "type": "array", "prefixItems": [ { "type": "number" }, { "type": "number" } ], "items": false, "minItems": 2, "description": "Ab 1.14.0, nur bei needle: Zeigerwinkel am Anfang und am Ende von range, im Uhrzeigersinn ab oben. Fehlt es, gilt [-135, 135]." },
+        "unit": { "type": [ "string", "null" ], "description": "Ab 1.14.0: null heißt bei Ziffernanzeigen, dass nur die Zahl im Fenster steht." },
         "meta": { "$ref": "urn:tramverse:contracts:1:common#/$defs/metaId" }
       }
     }

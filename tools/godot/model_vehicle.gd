@@ -12,7 +12,11 @@ const TOLERANCE_M := 0.02
 const COUPLER_M := 0.96
 const LINING := Color("dcd9d6")
 const CAB_LINING := Color("4a4650")
+## Helle Verkleidung, wenn der Fahrerplatz eigens gebaut ist. Auch diese Farbe kennt der Shader der App als Fahrerraum ohne Nachtlicht.
+const CAB_LINING_LIGHT := Color("c9c8c4")
 const CAB_M := 2.0
+## Rückseite der Fahrerraumwand, wenn der Fahrerplatz eigens gebaut ist, ab Fahrzeugnase.
+const CAB_WALL_M := CombinoErfurtCab.REAR_Z + 0.04
 ## Lichtleiste einer Tür: Breite und Zahl der Stufen, mit denen sie der Wölbung folgt.
 const STRIP_M := 0.030
 ## Höhen der Lichtleiste als Anteil des Türblatts, unterer und oberer Teil. Zweiteilig wie beim 48T in Brandenburg (Video von 2026).
@@ -31,6 +35,8 @@ const MATERIALS := {"Lack_": "lack", "Glas_": "glas", "Innenraum_": "innen", "Gu
 ## Das Pult liefert die Fahrerstandsszene. Vom Fahrerplatz der Datei bleiben Boden, Sitz und Rückwand.
 const CAB_PARTS := ["Innenraum_", "Lack_Hellgrau", "Glas_"]
 
+## Fahrerplatz aus der Modelldatei. Ohne ihn baut build_assets.gd einen eigenen.
+var own_cockpit := true
 var _profile: Dictionary
 var _material: Callable
 var _attach: Callable
@@ -160,6 +166,8 @@ func _take(into: Builder, name: String, origin: Vector3, lining := "", only := [
 		var points: PackedVector3Array = to * (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array)
 		var normals: PackedVector3Array = Transform3D(to.basis, Vector3.ZERO) * (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array)
 		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		if not own_cockpit and (label.begins_with("Innenraum_Stange") or label.begins_with("Innenraum_Entwerter")):
+			_behind_wall(points, indices, origin.z)
 		if keep.is_valid():
 			var kept := PackedInt32Array()
 			for t in range(0, indices.size(), 3):
@@ -170,6 +178,29 @@ func _take(into: Builder, name: String, origin: Vector3, lining := "", only := [
 		into.add(material, points, normals, indices, look.albedo_color if plain else Color.WHITE)
 		if lining and (material == "lack" or label.begins_with("Dach_")):
 			_line(into, points, normals, indices, origin.z, LINING if lining == "hell" else look.albedo_color)
+
+
+## Rückt Haltestange und Entwerter der vordersten Tür hinter die Wand des eigens gebauten Fahrerraums, Deckenstangen enden an ihr.
+func _behind_wall(points: PackedVector3Array, indices: PackedInt32Array, front: float) -> void:
+	var nose := _nose(front)
+	if nose < 0.0:
+		return
+	var was := points.duplicate()
+	for t in range(0, indices.size(), 3):
+		var depths := [was[indices[t]].z, was[indices[t + 1]].z, was[indices[t + 2]].z]
+		var upright: bool = depths.max() - depths.min() < 0.25
+		for k in 3:
+			var short: float = CAB_WALL_M - (front + depths[k] - nose)
+			if short > 0.0:
+				points[indices[t + k]].z = depths[k] + (0.17 if upright else short)
+
+
+## Lage der Fahrzeugnase, wenn der Wagenkasten bei front einen Wagen anführt, sonst -1.
+func _nose(front: float) -> float:
+	if front == 0.0:
+		return 0.0
+	var unit := _length / float(_profile.get("coupling", {}).get("count", 1))
+	return front + COUPLER_M / 2.0 if absf(fmod(front + 0.01, unit) - 0.01) < 0.02 else -1.0
 
 
 ## Dieselben Flächen von innen, denn Rückseiten zeichnet Godot nicht. Der Fahrerraum bleibt dunkel, damit sich nichts in der Scheibe spiegelt.
@@ -183,11 +214,15 @@ func _line(into: Builder, points: PackedVector3Array, normals: PackedVector3Arra
 		var z := front + (points[indices[t]].z + points[indices[t + 1]].z + points[indices[t + 2]].z) / 3.0
 		(dark if _in_cab(z) else light).append_array([indices[t], indices[t + 2], indices[t + 1]])
 	into.add("innen", points, inward, light, color)
-	into.add("innen", points, inward, dark, CAB_LINING)
+	into.add("innen", points, inward, dark, CAB_LINING if own_cockpit else CAB_LINING_LIGHT)
 
 
 func _in_cab(z: float) -> bool:
-	return _profile.cabs.any(func(cab: Dictionary) -> bool: return z < CAB_M if cab.position == "front" else z > _length - CAB_M)
+	if _profile.cabs.any(func(cab: Dictionary) -> bool: return z < CAB_M if cab.position == "front" else z > _length - CAB_M):
+		return true
+	# Im gekuppelten Zug hat jeder Wagen vorn einen Fahrerraum, seine Nase liegt hinter der Kuppelebene.
+	var unit := _length / float(_profile.get("coupling", {}).get("count", 1))
+	return z > unit and fmod(z, unit) < CAB_M + COUPLER_M / 2.0
 
 
 func _mesh(kit: Builder) -> MeshInstance3D:
@@ -217,7 +252,7 @@ func _body(i: int, front: float) -> void:
 			_take(kit, name, origin)
 	for name: String in _parts(wagon, "Zierde_"):
 		_take(kit, name, origin)
-	for name: String in _parts(wagon, "Cockpit_"):
+	for name: String in _parts(wagon, "Cockpit_") if own_cockpit else []:
 		_take(kit, name, origin, "", CAB_PARTS)
 	var flaps := _parts(wagon, "Flap_")
 	for name: String in _parts(wagon, "Coupler_"):

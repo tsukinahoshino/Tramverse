@@ -3,9 +3,6 @@ extends ForcityCab
 ## Pult des Stadler Tramlink, nach einem Foto frei nachgebaut: großer Bildschirm in der Mitte, links davon die Tachoanzeige, rechts im schrägen
 ## Pultflügel das IBIS, bündig eingelassen und von Tasten umgeben, links Fahrhebel auf der Armlehne. Maße, Belegung und Beschriftung sind angenommen.
 
-## Combino Advanced Erfurt, nach Foto: IBIS in der Mitte statt des großen Bildschirms, rechts nur Tasten.
-var centre_device := false
-
 ## Glas des IBIS, wie TvCabView.DEVICE_M.
 const IBIS_M := Vector2(0.30, 0.169)
 ## Tasten am rechten und linken Flügel: Funktion -> Platz auf der Fläche (x nach rechts, y nach oben).
@@ -46,12 +43,9 @@ func build(cab: Dictionary, material: Callable, attach: Callable, walls := Packe
 	_panel(kit, middle, Vector2(0.66, 0.34))
 	_panel(kit, right, Vector2(0.46, 0.34))
 	_panel(kit, left, Vector2(0.28, 0.30))
-	if not centre_device:
-		_screen(kit, middle * Transform3D(Basis.IDENTITY, Vector3(0.09, 0.005, 0.040)), Vector2(0.37, 0.25))
+	_screen(kit, middle * Transform3D(Basis.IDENTITY, Vector3(0.09, 0.005, 0.040)), Vector2(0.37, 0.25))
 	# IBIS: Glas bündig im Flügel, ringsum ein flacher Rahmen
 	var ibis := right * Transform3D(Basis.IDENTITY, Vector3(-0.025, 0.0, 0.022))
-	if centre_device:
-		ibis = middle * Transform3D(Basis.IDENTITY, Vector3(0.07, 0.025, 0.022))
 	for side: float in [-1.0, 1.0]:
 		kit.box("farbe", ibis * Vector3(side * (IBIS_M.x / 2.0 + 0.011), 0, 0), Vector3(0.022, IBIS_M.y + 0.044, 0.014), RIM, ibis.basis)
 		kit.box("farbe", ibis * Vector3(0, side * (IBIS_M.y / 2.0 + 0.011), 0), Vector3(IBIS_M.x, 0.022, 0.014), RIM, ibis.basis)
@@ -90,8 +84,6 @@ func build(cab: Dictionary, material: Callable, attach: Callable, walls := Packe
 				else:
 					place = Vector2(-0.195, 0.055 - 0.060 * spare)
 					spare += 1
-				if centre_device and on == right:
-					place.y *= 0.5
 				# Tasten stehen mit ihrer Höhe (+y) senkrecht aus der Fläche.
 				at = on * Transform3D(Basis(Vector3.RIGHT, deg_to_rad(90)), Vector3(place.x, place.y, 0.022))
 		_forcity_control(root, control, at)
@@ -107,21 +99,12 @@ func build(cab: Dictionary, material: Callable, attach: Callable, walls := Packe
 		elif item.element == "lamp":
 			@warning_ignore("integer_division")
 			at = Vector3(-0.130 + 0.065 * (lamps % 5), -0.052 - 0.040 * (lamps / 5), 0.004)
-			if centre_device:
-				on = middle
-				@warning_ignore("integer_division")
-				at = Vector3(-0.045 + 0.055 * (lamps % 5), -0.095 - 0.035 * (lamps / 5), 0.016)
 			lamps += 1
 		elif MIDDLE_TEXTS.has(item.function):
 			at = Vector3(MIDDLE_TEXTS[item.function].x, MIDDLE_TEXTS[item.function].y, 0.003)
 		else:
 			at = Vector3(0.045, -0.002 - 0.030 * free, 0.003)
 			free += 1
-		if centre_device and item.element != "needle" and item.element != "lamp":
-			# Ohne großen Bildschirm stehen die Werte unter dem Tacho und über dem IBIS.
-			on = middle
-			at = Vector3(-0.02, 0.150, 0.016) if item.function == "next-stop" else Vector3(0.17, 0.150, 0.016) if item.function == "time" else Vector3(-0.29, -0.050 - 0.022 * (free % 6), 0.016)
-			free += int(item.function not in ["next-stop", "time"])
 		_instrument(root, item, on * at, on.basis)
 		var made := root.get_node(NodePath(item.node))
 		if made is Label3D:

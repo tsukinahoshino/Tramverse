@@ -57,6 +57,28 @@
    "source_date": null,
    "retrieved_on": "2026-12-26",
    "crs": null
+  },
+  {
+   "id": "src-pult-724",
+   "kind": "web",
+   "title": "Fahrerstand des Combino 724, Foto von Christian Meinelt",
+   "publisher": "strassenbahn-erfurt.de",
+   "reference": "https://www.strassenbahn-erfurt.de/wagenpark/combino/advanced3/",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-pult-703",
+   "kind": "web",
+   "title": "Führerstand des Erfurter Combino (Bambino) 703, Foto von Martin",
+   "publisher": "strassenbahn-cottbus.startbilder.de",
+   "reference": "https://strassenbahn-cottbus.startbilder.de/bild/strassenbahnen~gaestefahrzeuge~niederflurfahrzeuge/7956/fuehrerstand-des-erfurter-combino-bambino-703.html",
+   "license_id": "lic-fakten",
+   "source_date": "2003-06-29",
+   "retrieved_on": "2027-01-02",
+   "crs": null
   }
  ],
  "metas": [
@@ -108,6 +130,20 @@
    "quality": 5,
    "workflow": "raw",
    "note": "Wert nicht gefunden."
+  },
+  {
+   "id": "mt-combinoadvanced3erfurt-pult",
+   "source_ids": [
+    "src-pult-724",
+    "src-pult-703"
+   ],
+   "evidence": "derived",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Anordnung nach Fotos der Wagen 703 und 724, davon diese Bauart: Wagen 703. Lage der Platten und Tasten aus beiden Fotos ausgemessen, Maßstab ist ein angenommener Tastenring von 30 mm. Die Fotos liegen nicht im Repository."
   }
  ]
 }

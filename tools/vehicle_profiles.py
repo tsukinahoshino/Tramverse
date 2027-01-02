@@ -14,6 +14,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DAY = "2026-12-26"
 # Quellen, die erst später dazukamen
+# Fotos des Pults, nur angesehen und ausgemessen: Kennung, Titel, Herausgeber, Fundstelle, Aufnahmedatum
+DESK_PHOTOS = [("pult-724", "Fahrerstand des Combino 724, Foto von Christian Meinelt", "strassenbahn-erfurt.de", "https://www.strassenbahn-erfurt.de/wagenpark/combino/advanced3/", None),
+               ("pult-703", "Führerstand des Erfurter Combino (Bambino) 703, Foto von Martin", "strassenbahn-cottbus.startbilder.de",
+                "https://strassenbahn-cottbus.startbilder.de/bild/strassenbahnen~gaestefahrzeuge~niederflurfahrzeuge/7956/fuehrerstand-des-erfurter-combino-bambino-703.html", "2003-06-29")]
 LATER = dict.fromkeys(("siemens-combino", "potsdam-combino", "tram2000-potsdam"), "2026-12-27")
 LATER.update(dict.fromkeys(("sporvognsrejser-001", "online-kt4d", "historische-potsdam", "siemens-erfurt", "bahn-erfurt-basic"), "2027-01-02"))
 CAB = ROOT / "vehicles-src" / "skoda-48t" / "cab.json"
@@ -240,6 +244,8 @@ FAILURES = ["door-jam", "door-sensor", "sand-empty", "headlight-out", "indicator
 DOOR_LIGHTS = {"skoda-46t-frankfurt", "skoda-47t-cottbus", "tramlink-erfurt"}
 
 
+# Wagen mit dem Pult der Erfurter Combinos. Belegt ist es für die Wagen 703 und 724, bei den übrigen Bauarten angenommen.
+ERFURT_DESK = {"combino-basic-erfurt", "combino-advanced-erfurt", "combino-advanced3-erfurt", "combino-classic-erfurt", "combino-advanced3-doppel-erfurt", "combino-classic-doppel-erfurt"}
 # Bedienelemente des Aufrüstens, siehe _desk(). Die Vorlage bringt sie mit, Arbeitswagen haben sie nicht.
 PREPARE = {"deadman", "battery", "cab-key", "door-front", "interior-light", "fault"}
 
@@ -268,6 +274,32 @@ def _desk(cab, t, meta):
                  row("innenlicht", "interior-light", "switch", turn, None, at("toggle", "bottom", 11), {"press": "O"})]
     cab["instruments"] += [{"id": f"m-{name}", "function": function, "element": element, "node": f"Pult/m-{name}", "range": None, "unit": unit, "meta": meta}
                            for name, function, element, unit in (("totmann", "deadman", "lamp", None), ("batterie", "battery", "digital", "V"), ("stoerung", "fault", "lamp", None))]
+
+
+def _erfurt_desk(cab, photos):
+    """Pult nach den Fotos der Wagen 703 und 724: andere Bauteile, Tacho bis 100 km/h und nur die Anzeigen, die es dort gibt. Gebaut in tools/godot/combino_erfurt_cab.gd."""
+    cab["format_version"], cab["desk"] = "1.14.0", "combino_erfurt"
+    cab["eye"] = {"position_m": [1.38, 0.0, 1.95], "yaw_limit_deg": 120, "pitch_limit_deg": 60, "pitch_deg": -16}
+    turn = {"kind": "rotate", "axis": "y", "min": 0, "max": 60}
+    for control in cab["controls"]:
+        function = control["function"]
+        if function in ("bell", "parking-brake"):        # Tasten am Pult
+            control["element"], control["motion"] = "button", {"kind": "slide", "axis": "y", "min": 0, "max": -0.002}
+        elif function in ("pantograph", "battery", "headlight", "interior-light", "indicator-left", "indicator-right"):
+            control["element"], control["motion"] = "rotary", {**turn, "max": {"indicator-left": 45, "indicator-right": -45}.get(function, 60)}
+            if function == "indicator-right":            # derselbe Griff wie links
+                control["node"] = "Pult/blinker-links/blinker-rechts"
+        elif control["element"] == "button":
+            control["motion"] = {**control["motion"], "max": -0.012 if function == "emergency-brake" else -0.002}
+        if function in ("drive-brake", "reverser", "emergency-brake", "doors-release", "doors-close", "door-front", "bell", "wiper", "indicator-left", "indicator-right", "hazard"):
+            control["meta"] = photos
+    lamp = lambda name, function: {"id": f"m-{name}", "function": function, "element": "lamp", "node": f"Pult/m-{name}", "range": None, "unit": None, "meta": cab["meta"]}
+    dial = next(i for i in cab["instruments"] if i["element"] == "needle")
+    cab["instruments"] = [{**dial, "range": [0, 100], "sweep_deg": [-105, 105], "meta": photos},
+                          {"id": "uhr", "function": "time", "element": "digital", "node": "Pult/uhr", "range": None, "unit": None, "meta": photos},
+                          {"id": "bordnetz", "function": "battery", "element": "digital", "node": "Pult/bordnetz", "range": [0, 32], "unit": None, "meta": cab["meta"]},
+                          *(lamp(*row) for row in (("tueren", "doors-closed"), ("freigabe", "doors-released"), ("blinker", "indicator"), ("warnblinker", "hazard"), ("federspeicher", "parking-brake"),
+                                                   ("stoerung", "fault"), ("sand", "sanding"), ("haltebremse", "stop-brake"), ("schlupf", "wheel-slip"), ("totmann", "deadman")))]
 
 
 def _read(path):
@@ -417,6 +449,8 @@ def write(folder, exports):
         cab.pop("desk", None)
     if guest:
         _desk(cab, t, assumed)
+        if folder in ERFURT_DESK:
+            _erfurt_desk(cab, f"mt-{key}-pult")
     else:
         cab["format_version"] = "1.1.0"
         cab["controls"] = [c for c in cab["controls"] if c["function"] not in PREPARE]
@@ -436,6 +470,13 @@ def write(folder, exports):
                   entry(assumed, [], "assumed", 5, "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, "
                         "Kennlinien und Zuladung." + (f" Dazu {t['guess']}" if guest else " Fahrgäste befördert der Wagen im Spiel nicht.")),
                   entry(unknown, [], "unknown", 5, "Wert nicht gefunden.")]}
+    if folder in ERFURT_DESK:
+        seen = "Wagen 724" if "classic" in folder else "Wagen 703" if "advanced3" in folder else None
+        provenance["sources"] += [{"id": f"src-{s}", "kind": "web", "title": title, "publisher": who, "reference": link, "license_id": "lic-fakten", "source_date": day, "retrieved_on": "2027-01-02", "crs": None}
+                                  for s, title, who, link, day in DESK_PHOTOS]
+        provenance["metas"].append({**entry(f"mt-{key}-pult", [s for s, *_ in DESK_PHOTOS], "derived" if seen else "assumed", 4 if seen else 5,
+                                            (f"Anordnung nach Fotos der Wagen 703 und 724, davon diese Bauart: {seen}. " if seen else "Übertragen vom Pult der Wagen 703 und 724, für diese Bauart liegt kein Foto vor. ")
+                                            + "Lage der Platten und Tasten aus beiden Fotos ausgemessen, Maßstab ist ein angenommener Tastenring von 30 mm. Die Fotos liegen nicht im Repository."), "captured_on": "2027-01-02"})
     if drawn != assumed:
         provenance["metas"].append(entry(drawn, [guest["drawing"][0]], "derived", 4, guest["drawing"][1]))
     if folder in ATTACHMENTS:

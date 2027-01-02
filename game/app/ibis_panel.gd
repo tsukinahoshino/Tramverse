@@ -3,6 +3,8 @@ extends Control
 ## Das IBIS im Spiel: großes Gerät zum Bedienen mit Maus und Zifferntasten, der Dienstzettel und das Bild für das kleine Gerät am Pult.
 
 signal closed
+## Weichentaste am klassischen Gerät: left, straight oder right.
+signal side_requested(side: StringName)
 
 const Screen := preload("res://app/ibis_screen.gd")
 const KEYS := {KEY_ENTER: "ok", KEY_KP_ENTER: "ok", KEY_DELETE: "clear", KEY_PAGEUP: "up", KEY_PAGEDOWN: "down", KEY_N: "N"}
@@ -35,6 +37,7 @@ func _init() -> void:
 	_slip.add_child(_slip_text)
 	add_child(_slip)
 	_screen.visible = false
+	_screen.side_requested.connect(side_requested.emit)
 	add_child(_screen)
 	_gong.stream = _make_gong()
 	_gong.volume_db = -9.0

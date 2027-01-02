@@ -202,6 +202,7 @@ func show_between(report: Dictionary) -> void:
 	right.append(TvLook.button("Weiter", start_trip, true))
 	right.append(TvLook.button("Dienst unterbrechen, Stand ist gespeichert", func() -> void: _menu.quit_pressed.emit()))
 	_menu._page("Endhalt", "Fahrt %d von %d geschafft" % [shift.index, shift.trip_ids.size()], [_menu._column(left), _menu._column(right)])
+	_menu.leave = func() -> void: _menu.quit_pressed.emit()      # der Stand ist gespeichert
 
 
 ## Die Leitstelle bittet um eine Zusatzfahrt.
@@ -284,6 +285,7 @@ func show_result() -> void:
 		_menu.quit_pressed.emit()
 		show_choice(), true), TvLook.button("Zum Startmenü", func() -> void: _menu.quit_pressed.emit())])
 	_menu._page("Feierabend um %s" % clock(shift.clock), "Linie %s" % shift.line, [_menu._column(left), _menu._column(right)])
+	_menu.leave = func() -> void: _menu.quit_pressed.emit()
 
 
 # --- Spielstand ----------------------------------------------------------------------------------------------------------
@@ -300,7 +302,7 @@ func write() -> void:
 
 func read() -> TvShift:
 	var state := TvSafeFile.read_json(SAVE_FILE)
-	if state.is_empty() or state.get("package", "") != _menu.package.get("package_id", "") or not state.has("vehicle"):
+	if not TvSafeFile.fits(state, {"package": ""}) or state.package != _menu.package.get("package_id", ""):
 		return null
 	var out := TvShift.restore(state, _menu.timetable, pool)
 	return out if out and not out.done() else null

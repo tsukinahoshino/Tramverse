@@ -17,7 +17,10 @@ class Loader:
 	var _mutex := Mutex.new()
 	var _wake := Semaphore.new()
 	var _queue: Array[String] = []
+	## Was noch gebraucht wird. Nur das hebt der Faden auf, alles andere ginge nie wieder aus dem Speicher.
+	var _wanted := {}
 	var _loaded := {}
+	var _busy := ""
 	var _stop := false
 
 	func start() -> Error:
@@ -29,6 +32,7 @@ class Loader:
 			_mutex.lock()
 			var path: String = "" if _queue.is_empty() else _queue.pop_front()
 			var stop := _stop
+			_busy = path
 			_mutex.unlock()
 			if stop:
 				return
@@ -36,12 +40,16 @@ class Loader:
 				continue
 			var made: Resource = load(path)
 			_mutex.lock()
-			_loaded[path] = made
+			if _wanted.has(path):
+				_loaded[path] = made
+			_busy = ""
 			_mutex.unlock()
+			made = null
 
 	func request(path: String) -> void:
 		_mutex.lock()
-		if not _queue.has(path):
+		_wanted[path] = true
+		if path != _busy and not _queue.has(path) and not _loaded.has(path):
 			_queue.append(path)
 			_wake.post()
 		_mutex.unlock()
@@ -53,9 +61,12 @@ class Loader:
 		_mutex.unlock()
 		return made
 
+	## Abgeholt oder nicht mehr gebraucht, auch wenn die Datei noch wartet oder gerade gelesen wird.
 	func forget(path: String) -> void:
 		_mutex.lock()
+		_wanted.erase(path)
 		_loaded.erase(path)
+		_queue.erase(path)
 		_mutex.unlock()
 
 	func close() -> void:
@@ -165,7 +176,7 @@ func _look(rows: Array[Dictionary]) -> void:
 		tile.unseen_since = 0.0
 		if tile.wanted != row.lod:
 			tile.wanted = row.lod
-			tile.pending.clear()
+			_drop_pending(tile)
 			if tile.lod != tile.wanted:
 				for path: String in _assets.get(id, {}).get(row.lod, []):
 					tile.pending[path] = null
@@ -215,14 +226,20 @@ func _show(tile: Tile) -> void:
 		tile.root.queue_free()
 	tile.root = root
 	tile.lod = tile.wanted
-	for path: String in tile.pending:
-		_loader.forget(_city.asset_root + path)
-	tile.pending.clear()
+	_drop_pending(tile)
 	_world.add_child(root)
 	chunk_ready.emit(tile.id, tile.lod, root)
 
 
+## Aufträge der Kachel sind erledigt oder überholt: Die Stufe hat gewechselt oder die Kachel ist schon wieder aus der Sicht.
+func _drop_pending(tile: Tile) -> void:
+	for path: String in tile.pending:
+		_loader.forget(_city.asset_root + path)
+	tile.pending.clear()
+
+
 func _release(tile: Tile) -> void:
+	_drop_pending(tile)
 	if tile.root:
 		tile.root.queue_free()
 		chunk_released.emit(tile.id)

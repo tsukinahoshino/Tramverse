@@ -2,6 +2,7 @@ extends "res://addons/gut/test.gd"
 ## KI-Verkehr, Fahrgäste, Straßenverkehr und Überwachung auf dem erfundenen Testfeld.
 
 const Field := preload("res://tests/unit/field.gd")
+const RoadTraffic := preload("res://systems/simulation/road_traffic.gd")
 const DAY := "2026-05-04"
 
 var field: Field
@@ -141,3 +142,17 @@ func test_traffic_state_survives_saving() -> void:
 	for i in a.vehicles.size():
 		assert_eq(a.vehicles[i].frames, b.vehicles[i].frames, "geladene Stände laufen gleich weiter")
 	assert_eq(a.vehicles.size(), simulation.snapshot().vehicles.size())
+
+
+## Straßen kennen einander als Anschluss. Nach der Fahrt muss trotzdem jede aus dem Speicher verschwinden.
+func test_roads_leave_the_memory() -> void:
+	var traffic := RoadTraffic.new()
+	var field := Field.new()
+	traffic.setup(field.city, field.systems.track)
+	# Im Kreis verbunden, auch wenn die Testdaten nur offene Enden haben
+	traffic.roads[0].ends[0].append([traffic.roads[-1], true, "kn", ""])
+	traffic.roads[-1].ends[1].append([traffic.roads[0], false, "kn", ""])
+	var left := traffic.roads.map(func(road: Object) -> WeakRef: return weakref(road))
+	assert_gt(left.size(), 1)
+	traffic = null
+	assert_eq(left.filter(func(road: WeakRef) -> bool: return road.get_ref() != null).size(), 0)

@@ -31,6 +31,9 @@ extends RefCounted
 @abstract func show_hall(place: StringName) -> void
 ## Ab 1.13.0. Weg des Fahrers vom Fahrerstand eines Wagens in den eines anderen: [Länge, Stelle der ersten Tür, Stelle der zweiten Tür] in m, leer wenn einer fehlt.
 @abstract func start_walk(from_course: StringName, to_course: StringName) -> PackedFloat64Array
+## Ab 1.15.0. Weg des Fahrers in der Halle zwischen zwei Stellen von show_hall(), from leer heißt: von der Hallentür. Ergebnis: [Länge, Stelle, an der
+## er durch eine Tür geht, negativ ohne] in m. Leer ohne Halle. Bis zum Ende des Gangs bleibt die Kamera beim Fahrer.
+@abstract func walk_hall(from: StringName, to: StringName) -> PackedFloat64Array
 ## Kamera an diese Stelle des Wegs, mit Gehbewegung. Negativ beendet den Gang.
 @abstract func walk_to(distance_m: float) -> void
 ## Außenspiegel am Halt: Blick an den Türen des Spielers entlang nach hinten. null, solange er nicht gebraucht wird oder die Grafikstufe ihn auslässt.

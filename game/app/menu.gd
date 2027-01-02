@@ -54,6 +54,8 @@ var _center := MarginContainer.new()
 var _paused := false
 var _pause_mode := &"free"
 var _inner := false
+## Was die Zurück-Taste auf der gezeigten Seite tut, ungültig: nichts. _page() setzt es zurück.
+var leave := Callable()
 var _at_start := false
 var _free_course := 0
 var _car := ""       # Kennung des gewählten Wagens
@@ -153,6 +155,7 @@ func _page(title: String, subtitle: String, columns: Array[Control], header: Con
 		row.add_child(scroll)
 	_center.add_child(panel)
 	_inner = false
+	leave = Callable()
 	_at_start = false
 	visible = true
 
@@ -209,6 +212,7 @@ func show_start() -> void:
 	var third := _column([TvLook.button("Einstellungen", _show_settings), update, TvLook.button("Hinweise und Lizenzen", _show_info), _note(_notice())])
 	_page("Tramverse", "In welcher Stadt möchtest du fahren?", [first, second, third], _city_row(Callable()))
 	_at_start = true
+	leave = _close_app
 
 
 ## Meldet der Updater etwas Neues, zeigt es die Startseite.
@@ -777,6 +781,11 @@ func show_packages() -> void:
 		side.add_child(TvLook.button("Updates", show_updates))
 	_page("Städte" if package else "Willkommen bei Tramverse", "Du entscheidest, was auf deinem Gerät liegt. Geladene Städte laufen ohne Netz und ohne Konto.", [_package_page, side])
 	_inner = not package.is_empty()
+	leave = _close_app
+
+
+func _close_app() -> void:
+	get_tree().quit()
 
 
 ## Auf das Fenster gezogene Stadtdateien.
@@ -810,6 +819,7 @@ func show_pause(mode := &"free") -> void:
 	var middle := _conditions(false, false, mode != &"explore", mode != &"career")
 	var page := SettingsPage.new(settings, _change)
 	_page("Pause", package.get("title", ""), [_column(left), _column(middle), _column(page.sound() + page.picture())])
+	leave = func() -> void: resume_pressed.emit()
 
 
 const CODES := {&"speed": "Geschwindigkeit", &"signal": "Halt zeigendes Signal", &"route": "Fahrweg ohne Freigabe", &"collision": "Zusammenstoß", &"derailment": "Entgleisung",
@@ -850,6 +860,7 @@ func show_report(report: Dictionary, can_continue: bool, mode: StringName, derai
 			show_career()))
 	buttons.append(TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()))
 	_page(title if title != "" else "Fahrzeug entgleist" if derailed else "Fahrtabschluss – Linie %s › %s" % [report.line, report.destination], "", [_column(result), _column(buttons)])
+	leave = func() -> void: (resume_pressed if can_continue else quit_pressed).emit()
 
 
 ## Schwarz, danach blendet die Seite langsam auf.
@@ -876,6 +887,7 @@ func show_work_report(work: Dictionary, report: Dictionary, can_continue: bool) 
 	buttons.append(TvLook.button("Auftrag wiederholen", func() -> void: restart_pressed.emit(), not can_continue))
 	buttons.append(TvLook.button("Zum Startmenü", func() -> void: quit_pressed.emit()))
 	_page(work.title, "", [_column(result), _column(buttons)])
+	leave = func() -> void: (resume_pressed if can_continue else quit_pressed).emit()
 
 
 func _back() -> void:
@@ -914,16 +926,36 @@ func show_error(text: String) -> void:
 	if packages != null:      # beschädigte Stadt neu laden oder entfernen
 		parts.append(TvLook.button("Städte verwalten", show_packages))
 	_page("Das hat nicht geklappt", "", [_column(parts)])
+	if timetable != null:
+		leave = func() -> void: quit_pressed.emit()
+	elif packages != null:
+		leave = show_packages
 
 
-## Zurück-Taste: Unterseite verlassen, Pause beenden oder im Startmenü die App schließen.
+## Die App wurde beim letzten Mal beendet, während diese Stadt geladen wurde. Nicht gleich wieder hineinlaufen, sondern fragen.
+func show_rescue(entry: Dictionary) -> void:
+	_shade.color.a = 1.0
+	var again := func() -> void: city_pressed.emit(entry.package_id, Callable())
+	var parts: Array = [TvLook.label("Beim letzten Mal wurde Tramverse beendet, während %s geladen wurde." % entry.city, 22),
+		_note("Ist das schon öfter passiert, hilft meist die niedrige Grafik oder eine andere Stadt. Unter „Städte verwalten“ lässt sich die Stadt auch kleiner oder neu laden."),
+		TvLook.button("Noch einmal laden", again, true)]
+	if settings.quality > 0:
+		parts.append(TvLook.button("Mit niedriger Grafik laden", func() -> void:
+			settings.quality = 0
+			settings.save_file()
+			again.call()))
+	parts.append(TvLook.button("Städte verwalten", show_packages))
+	_page("Willkommen zurück", "", [_column(parts)])
+	leave = _close_app
+
+
+## Zurück-Taste oder Wischen vom Rand: Unterseite verlassen, Pause beenden oder auf der Startseite die App schließen. Alle anderen
+## Seiten bleiben stehen. Ein versehentlicher Wisch beim Laden oder mitten im Dienst darf die App nicht beenden.
 func go_back() -> void:
 	if _inner:
 		_back()
-	elif _paused:
-		resume_pressed.emit()
-	else:
-		get_tree().quit()
+	elif leave.is_valid():
+		leave.call()
 
 
 func _show_board() -> void:

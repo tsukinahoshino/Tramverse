@@ -168,6 +168,7 @@ var _rng := RandomNumberGenerator.new()
 
 
 func setup(city: TvCityPackage, track: TvTrackApi) -> void:
+	_part(roads)
 	roads.clear()
 	agents.clear()
 	_crossings.clear()
@@ -221,6 +222,18 @@ func setup(city: TvCityPackage, track: TvTrackApi) -> void:
 	_index_roads()
 	for road in roads:
 		_merge(road)
+
+
+## Straßen nennen einander als Anschluss. Im Kreis hielten sie sich sonst nach jeder Fahrt gegenseitig im Speicher.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		_part(roads)
+
+
+## Statisch, weil sich ein Objekt beim Löschen nicht mehr selbst aufrufen kann.
+static func _part(list: Array[Road]) -> void:
+	for road in list:
+		road.ends = [[], []]
 
 
 ## Anschlüsse und Knoten. Pakete vor 1.5.0 haben keine.

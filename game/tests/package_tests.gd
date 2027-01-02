@@ -366,9 +366,10 @@ func _updated(work: String) -> void:
 		var folder := root.path_join(ID)
 		DirAccess.make_dir_recursive_absolute(folder.path_join("vehicles"))
 		FileAccess.open(folder.path_join("manifest.json"), FileAccess.WRITE).store_string(JSON.stringify(
-			{"package_id": ID, "version": version, "files": [{"path": "vehicles/%s.json" % car, "platform": "all"}]}))
+			{"package_id": ID, "version": version, "title": "Testfeld", "city": {"name": "Testfeld", "fictional": true}, "epoch": {"label": "heute"}, "attribution": [], "compatibility": {},
+				"sizes": {"android_bytes": 1, "windows_bytes": 1}, "files": [{"path": "vehicles/%s.json" % car, "role": "vehicle", "platform": "all", "bytes": 1, "sha256": ""}]}))
 		FileAccess.open(folder.path_join("manifest.sig"), FileAccess.WRITE).store_string(signature)
-		FileAccess.open(folder.path_join("vehicles/%s.json" % car), FileAccess.WRITE).store_string(JSON.stringify({"id": car}))
+		FileAccess.open(folder.path_join("vehicles/%s.json" % car), FileAccess.WRITE).store_string(JSON.stringify({"id": car, "type_name": car}))
 	var shown := func() -> String: return ",".join(made.vehicles(ID).map(func(v: Dictionary) -> String: return v.id))
 	put.call(made.bundled_root, "0.2.0", "neu", "vh-neu")
 	_check(shown.call() == "vh-neu", "ohne Kopie zählt das mitgelieferte Paket: %s" % shown.call())

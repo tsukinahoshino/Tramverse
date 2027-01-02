@@ -17,6 +17,7 @@ const StopView := preload("res://systems/rendering/stop_view.gd")
 const Mirror := preload("res://systems/rendering/mirror.gd")
 const Arc := preload("res://systems/rendering/arc_flash.gd")
 const InCarScreen := preload("res://systems/rendering/in_car_screen.gd")
+const Walk := preload("res://systems/rendering/walk.gd")
 
 const ARROW_COLOR := Color("e58fae")
 ## Blinktakt beim Öffnen und Schließen, gemessen am 48T in Brandenburg.
@@ -59,8 +60,7 @@ class Tram:
 
 const WALK_SIDE_M := 1.95
 const EYE_M := 1.70
-const STEP_M := 0.72
-var _walk := PackedVector3Array()
+var _walk: Walk
 var _coupler := TvCouplerSettings.load_or_default()
 var _city: TvCityPackage
 var _track: TvTrackApi
@@ -90,6 +90,9 @@ var _closing_lens_lit := _plain(Color("ed2919"), 1.5)
 var _closing_housing := _plain(Color("e6bd16"))
 var _hall: Hall
 var _hall_place := &""
+## Stelle, an der die Kamera schon steht, und der Wagen in der Halle.
+var _hall_shown := &""
+var _hall_tram: Tram
 var _headlight: SpotLight3D
 var _cab_lamp: OmniLight3D
 ## Gehäuse des Pults im eigenen Wagen. Solange der Fahrerstand darin hängt, ist es ausgeblendet.
@@ -551,16 +554,36 @@ func start_walk(from_course: StringName, to_course: StringName) -> PackedFloat64
 	var ahead := (b.bodies[0].global_position - a.bodies[0].global_position).dot(-a.bodies[0].global_basis.z) > 0.0
 	# Neben dem eigenen Wagen zum Nachbarn: nach hinten bis zu dessen Front, nach vorn an seiner Seite entlang.
 	var beside := _beside(b if ahead else a)
-	_walk = there.duplicate()
 	if ahead:
-		_walk.append(a.bodies[0].global_transform * Vector3(WALK_SIDE_M, EYE_M, -0.6))
+		there.append(a.bodies[0].global_transform * Vector3(WALK_SIDE_M, EYE_M, -0.6))
 		beside.reverse()
-	_walk.append_array(beside)
+	there.append_array(beside)
 	if not ahead:
-		_walk.append(b.bodies[0].global_transform * Vector3(WALK_SIDE_M, EYE_M, -0.6))
+		there.append(b.bodies[0].global_transform * Vector3(WALK_SIDE_M, EYE_M, -0.6))
 	back.reverse()
-	_walk.append_array(back)
-	return PackedFloat64Array([_walked(_walk.size() - 1), _walked(1), _walked(_walk.size() - 2)])
+	there.append_array(back)
+	_walk = Walk.new(there)
+	return PackedFloat64Array([_walk.length(), _walk.length(1), _walk.length(there.size() - 2)])
+
+
+func walk_hall(from: StringName, to: StringName) -> PackedFloat64Array:
+	if _hall == null or _hall_tram == null:
+		return PackedFloat64Array()
+	var way: Dictionary = _hall.way(from, to, _stand(&"cab").origin, _stand(&"interior").origin)
+	var turn := _hall.global_basis
+	_walk = Walk.new(_hall.global_transform * (way.points as PackedVector3Array), turn * _stand(from).basis if from != &"" else null, turn * _stand(to).basis)
+	var watched: Array = _hall.interest(to)
+	_walk.watch(_hall.global_transform * (watched[0] as Vector3), watched[1])
+	var dark: Vector2i = way.dark
+	# Zuerst wird es hell, wenn der Fahrer durch die Tür in die Halle tritt.
+	return PackedFloat64Array([_walk.length(), (_walk.length(dark.x) + _walk.length(dark.y)) / 2.0 if dark.x >= 0 else 0.0 if from == &"" else -10.0])
+
+
+## Standpunkt an einer Stelle der Halle, auch im Wagen, im Rahmen der Halle.
+func _stand(place: StringName) -> Transform3D:
+	if place == &"cab" or place == &"interior":
+		return _cameras.inside(&"cab" if place == &"cab" else &"passenger", _hall_tram.profile.bodies[0].length_m.value)
+	return _hall.spot(place)
 
 
 ## Fahrersitz, vordere Tür innen und außen.
@@ -586,40 +609,13 @@ func _beside(tram: Tram) -> PackedVector3Array:
 	return out
 
 
-func _walked(until: int) -> float:
-	var out := 0.0
-	for i in until:
-		out += _walk[i].distance_to(_walk[i + 1])
-	return out
-
-
-func _on_walk(distance_m: float) -> Vector3:
-	var left := maxf(distance_m, 0.0)
-	for i in _walk.size() - 1:
-		var part := _walk[i].distance_to(_walk[i + 1])
-		if left <= part:
-			return _walk[i].lerp(_walk[i + 1], left / maxf(part, 0.001))
-		left -= part
-	return _walk[-1]
-
-
-## Schritte: Der Kopf hebt sich mit jedem Schritt und pendelt von Fuß zu Fuß. Der Blick geht den Weg voraus.
 func walk_to(distance_m: float) -> void:
-	if distance_m < 0.0 or _walk.size() < 2:
-		_walk.clear()
+	if distance_m < 0.0 or _walk == null or not _walk.is_valid():
+		_walk = null
 		_cameras.fixed = null
+		_hall_shown = &""
 		return
-	var at := _on_walk(distance_m)
-	var total := _walked(_walk.size() - 1)
-	var ahead := _on_walk(minf(distance_m + 2.5, total)) - _on_walk(maxf(distance_m - 0.8, 0.0))
-	ahead.y = 0.0
-	if ahead.length() < 0.05:
-		ahead = _walk[-1] - _walk[-2]
-	var turn := Basis.looking_at(ahead.normalized())
-	var step := distance_m / STEP_M * PI
-	var soft := clampf(minf(distance_m, total - distance_m), 0.0, 1.0)
-	at += Vector3.UP * absf(sin(step)) * 0.055 * soft + turn.x * sin(step) * 0.030 * soft
-	_cameras.carry(Transform3D(turn * Basis(Vector3.BACK, sin(step) * 0.008 * soft), at))
+	_cameras.carry(_walk.eyes(distance_m))
 
 
 ## Beide Kupplungen schwenken in ihren Drehbolzen aufeinander zu, so bleiben die Köpfe im Bogen zusammen.
@@ -741,6 +737,8 @@ func _in_hall(player: TvVehicleState) -> void:
 		if _hall:
 			_hall.queue_free()
 			_hall = null
+			_hall_tram = null
+			_hall_shown = &""
 			_cameras.fixed = null
 			_cameras.camera.cull_mask = 0xFFFFF
 			_cameras.camera.environment = null
@@ -762,12 +760,15 @@ func _in_hall(player: TvVehicleState) -> void:
 		_swing_coupler(pair[0], pair[1])
 	for i in tram.bogies.size():
 		tram.bogies[i].global_transform = _hall.global_transform * _hall.bogie_at(i)
+	_hall_tram = tram
+	if _walk:             # unterwegs trägt der Gang die Kamera
+		return
 	if _hall_place in [&"cab", &"interior"]:
 		_cameras.fixed = null
 		_cameras.view = &"cab" if _hall_place == &"cab" else &"passenger"
-	elif _hall.get_meta(&"spot", &"") != _hall_place:
+	elif _hall_shown != _hall_place:
 		_cameras.fixed = _hall.global_transform * _hall.spot(_hall_place)
-	_hall.set_meta(&"spot", _hall_place)
+	_hall_shown = _hall_place
 
 
 func _gauge_m() -> float:

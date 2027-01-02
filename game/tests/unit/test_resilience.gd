@@ -138,3 +138,27 @@ func test_a_cut_off_answer_is_an_error() -> void:
 	assert_ne(_fetch("HTTP/1.1 200 OK\r\nContent-Length: 100\r\n\r\n[{").error, "")
 	assert_ne(_fetch("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n10\r\n[{").error, "")
 	assert_engine_error("STATUS_BODY")      # die Meldung der Engine zum abgebrochenen Stück
+
+
+## Jede Stelle, an der die App beim Austauschen einer Stadt enden kann. Danach muss eine ganze Fassung an ihrem Platz liegen.
+func test_an_exchange_can_stop_anywhere() -> void:
+	var key_path := FOLDER.path_join("key.pub")
+	_write(key_path, Crypto.new().generate_rsa(2048).save_to_string(true))
+	var stand := func(folder: String) -> String: return FileAccess.get_file_as_string(folder.path_join("stand")) if FileAccess.file_exists(folder.path_join("stand")) else ""
+	for step: int in 4:
+		_wipe(FOLDER.path_join("installiert"))
+		_wipe(FOLDER.path_join("downloads"))
+		var packages := _pending(key_path)
+		packages._checked[ID] = true
+		var installed := packages.installed_root.path_join(ID)
+		var download := packages.downloads_root.path_join(ID)
+		var backup := packages.downloads_root.path_join(ID + CityPackages.BACKUP)
+		if step >= 1:      # die alte Fassung liegt schon beiseite
+			assert_eq(DirAccess.rename_absolute(installed, backup), OK)
+		if step >= 2:      # die neue liegt schon an ihrem Platz
+			assert_eq(DirAccess.rename_absolute(download, installed), OK)
+		if step >= 3:      # die alte ist halb weggeräumt
+			DirAccess.remove_absolute(backup.path_join("stand"))
+		assert_eq(packages._apply_pending(), {}, "Abbruch nach Schritt %d" % step)
+		assert_eq(stand.call(installed), "neu", "Abbruch nach Schritt %d" % step)
+		assert_false(DirAccess.dir_exists_absolute(backup) or FileAccess.file_exists(download + ".bereit"), "nichts bleibt liegen")

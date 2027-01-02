@@ -140,3 +140,16 @@ func test_keypad_shows_two_lines_of_twenty_and_reports_the_arrow_keys() -> void:
 	assert_eq(sides, [&"left", &"straight", &"right"] as Array[StringName])
 	for key in "0123456789":
 		assert_ne(screen.spot(key), Vector2.INF, "Taste " + key)
+
+
+## Ein Druck wirkt kurz nach. Ist der Fahrerstand dann schon weg, weil die Fahrt endet, darf niemand mehr nach der Uhr greifen: Im fertigen
+## Bau beendete das die App.
+func test_a_press_outlives_the_cab() -> void:
+	for function: StringName in [&"switch-left", &"bell"]:
+		cab.operate(function)
+	remove_child(cab)
+	cab.operate(&"switch-left")      # auch wer jetzt noch bedient, richtet nichts an
+	cab._on_side(&"")
+	await wait_seconds(0.9)
+	assert_true(is_instance_valid(cab))
+	add_child(cab)

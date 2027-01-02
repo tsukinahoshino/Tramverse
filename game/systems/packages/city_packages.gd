@@ -28,6 +28,13 @@ const SPACE_LEFT := 50 << 20
 ## Vormerkung zum Entfernen beim nächsten Start.
 const REMOVE_LATER := ".entfernen"
 const ID := "^[a-z0-9]+(-[a-z0-9]+)*$"
+## Was ein Manifest enthalten muss, damit sich die Stadt anzeigen lässt, Muster für TvSafeFile.fits(). Gelesen wird es schon vor der
+## Prüfung der Signatur. Ein beschädigtes darf nicht den Start der App verhindern.
+const MANIFEST := {"package_id": "", "version": "", "title": "", "city": {"name": "", "fictional": false}, "epoch": {"label": ""}, "attribution": [""], "compatibility": {},
+	"sizes": {"android_bytes": 0, "windows_bytes": 0}, "files": [{"path": "", "role": "", "platform": "", "bytes": 0, "sha256": ""}]}
+## Ebenso für Fahrzeugprofile.
+const PROFILE := {"id": "", "type_name": ""}
+const WORK := {"home": "", "designation": "", "tasks": [""]}
 
 ## Für Tests: anderer Ablageort und anderer Schlüssel als die der App.
 var bundled_root := BUNDLED
@@ -126,7 +133,7 @@ static func _manifest(folder: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	return data if data is Dictionary and data.has("package_id") and data.has("version") else {}
+	return data if TvSafeFile.fits(data, MANIFEST) else {}
 
 
 ## Das mitgelieferte Paket, aber nur wenn es vollständig ist. Eine Hülle ohne Daten darf keinen Download verdecken.
@@ -148,7 +155,7 @@ func vehicles(package_id: StringName) -> Array[Dictionary]:
 	for entry: Dictionary in _manifest(folder).get("files", []):
 		if (entry.path as String).begins_with("vehicles/") and (entry.path as String).ends_with(".json"):
 			var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join(entry.path)))
-			if data is Dictionary:
+			if TvSafeFile.fits(data, PROFILE) and (not data.has("work") or TvSafeFile.fits(data.work, WORK)) and (data.get("build_years") == null or TvSafeFile.fits(data.build_years, {"from": null})):
 				out.append(data)
 	return out
 
@@ -315,15 +322,16 @@ func _keep(raw: PackedByteArray) -> void:
 
 
 ## Je Paket die beste Fassung für diese App und dieses Gerät: die neueste passende, sonst die neueste mit Begründung.
+## Ein eigenes Verzeichnis ist nicht signiert, deshalb zählt jede Angabe nur in der erwarteten Art.
 static func _entries(packages: Array, present: Array[Dictionary], system: String, base: String) -> Array[Dictionary]:
 	var best := {}
 	for item: Variant in packages:
-		if not item is Dictionary or not _valid_id(String(item.get("package_id", ""))) or not item.get("archives") is Dictionary or not item.archives.get(system) is Dictionary:
+		if not item is Dictionary or not _valid_id(_text(item, "package_id")) or not item.get("archives") is Dictionary or not item.archives.get(system) is Dictionary:
 			continue
 		var needs: Variant = item.get("compatibility")
-		var complete: bool = needs is Dictionary and needs.has_all(["contract", "app_min", "app_max_exclusive", "godot"])
-		var found := {"item": item, "version": String(item.get("version", "")), "problem": TvPackageVerifier.compatible(needs) if complete else "Angaben zur Verträglichkeit fehlen"}
-		var id := String(item.package_id)
+		var complete: bool = TvSafeFile.fits(needs, {"contract": "", "app_min": "", "app_max_exclusive": null, "godot": ""}) and (needs.app_max_exclusive == null or needs.app_max_exclusive is String)
+		var found := {"item": item, "version": _text(item, "version"), "problem": TvPackageVerifier.compatible(needs) if complete else "Angaben zur Verträglichkeit fehlen"}
+		var id := _text(item, "package_id")
 		var had: Dictionary = best.get(id, {})
 		var fits: bool = found.problem == ""
 		if had.is_empty() or (fits and had.problem != "") or (fits == (had.problem == "") and not ReleaseSource.newer(had.version, found.version)):
@@ -332,15 +340,26 @@ static func _entries(packages: Array, present: Array[Dictionary], system: String
 	for id: String in best:
 		var item: Dictionary = best[id].item
 		var file: Dictionary = item.archives[system]
+		var content := _text(file, "content")
 		var had: Array = present.filter(func(entry: Dictionary) -> bool: return entry.package_id == id)
 		var installed: String = had[0].version if had else ""
 		# Eine vorhandene neuere Fassung, etwa aus einer Datei, ist kein Anlass für ein Update.
-		var current: bool = not had.is_empty() and (had[0].content == file.get("content", "") or ReleaseSource.newer(installed, best[id].version))
-		out.append({"package_id": id, "version": best[id].version, "title": String(item.get("title", id)),
-			"city": String(item.get("city", "")), "epoch": String(item.get("epoch", "")), "bytes": int(file.get("bytes", 0)), "base_bytes": int(file.get("base_bytes", 0)),
-			"url": Downloader.resolve(base, String(file.get("url", ""))), "content": String(file.get("content", "")),
+		var current: bool = not had.is_empty() and (had[0].content == content or ReleaseSource.newer(installed, best[id].version))
+		out.append({"package_id": id, "version": best[id].version, "title": _text(item, "title", id),
+			"city": _text(item, "city"), "epoch": _text(item, "epoch"), "bytes": _count(file, "bytes"), "base_bytes": _count(file, "base_bytes"),
+			"url": Downloader.resolve(base, _text(file, "url")), "content": content,
 			"installed": installed, "current": current, "partial_bytes": 0, "problem": best[id].problem})
 	return out
+
+
+static func _text(from: Dictionary, key: String, fallback := "") -> String:
+	var value: Variant = from.get(key, fallback)
+	return value if value is String else fallback
+
+
+static func _count(from: Dictionary, key: String) -> int:
+	var value: Variant = from.get(key, 0)
+	return int(value) if TvSafeFile.fits(value, 0) else 0
 
 
 func _report_catalog(entries: Array[Dictionary], error: String) -> void:

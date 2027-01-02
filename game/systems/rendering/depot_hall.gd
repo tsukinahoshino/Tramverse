@@ -21,6 +21,16 @@ const RED := Color(0.62, 0.20, 0.18)
 const YELLOW := Color(0.88, 0.70, 0.16)
 ## Stärke jedes der beiden gerichteten Lichter.
 const LIGHT := 0.45
+const EYE_M := 1.70
+## Tür in der Stirnwand, durch die der Fahrer hereinkommt.
+const ENTRY_X := -6.55
+## Dacharbeitsstand: Lauffläche, Länge und Treppe.
+const DECK_M := 3.29
+const DECK_LONG_M := 10.0
+const TREADS := 14
+const TREAD_RUN_M := 0.21
+const STAIR_X := 4.9
+const STAIR_WIDE_M := 0.8
 
 var _profile: Dictionary
 var _length := 30.0
@@ -136,6 +146,12 @@ func _gate(kit: MeshTools, front: float) -> void:
 			kit.box(Vector3(centre + side * half, 2.55, front + 0.10), Vector3(0.16, 5.1, 0.16), YELLOW)
 			for i in 6:
 				kit.box(Vector3(centre + side * half, 0.35 + 0.5 * i, front + 0.184), Vector3(0.162, 0.2, 0.01), Color(0.1, 0.1, 0.1))
+	# Tür für Fußgänger links neben den Toren
+	kit.box(Vector3(ENTRY_X, 1.07, front + 0.125), Vector3(1.04, 2.14, 0.03), STEEL)
+	kit.box(Vector3(ENTRY_X, 1.03, front + 0.145), Vector3(0.92, 2.04, 0.03), Color(0.48, 0.55, 0.52))
+	kit.box(Vector3(ENTRY_X + 0.37, 1.02, front + 0.20), Vector3(0.13, 0.025, 0.025), Color(0.16, 0.16, 0.17))
+	kit.box(Vector3(ENTRY_X + 0.42, 1.02, front + 0.17), Vector3(0.025, 0.025, 0.06), Color(0.16, 0.16, 0.17))
+	kit.box(Vector3(ENTRY_X, 2.42, front + 0.15), Vector3(0.62, 0.22, 0.05), Color(0.05, 0.42, 0.22))
 
 
 func _roof(kit: MeshTools, front: float, back: float) -> void:
@@ -162,16 +178,52 @@ func _roof(kit: MeshTools, front: float, back: float) -> void:
 			var z := lerpf(front + 0.3, back - 0.3, (i + 0.5) / count)
 			kit.rod(Vector3(x, 5.22, z), Vector3(x, HEIGHT_M - 0.85, z), 0.014, Color(0.2, 0.2, 0.2))
 	# Dacharbeitsstand rechts mit Geländer
-	var from := maxf(_pantograph_m() - 5.0, front + 2.0)
-	var to := minf(from + 10.0, back - 1.0)
-	var inner: float = _profile.width_m.value / 2.0 + 0.45
-	kit.box(Vector3((inner + RIGHT_M) / 2.0 + 0.7, 3.25, (from + to) / 2.0), Vector3(RIGHT_M - inner - 1.4, 0.08, to - from), Color(0.45, 0.48, 0.50))
-	for y: float in [3.8, 4.3]:
-		kit.rod(Vector3(inner + 1.4, y, from), Vector3(inner + 1.4, y, to), 0.022, YELLOW)
+	var from := _deck().x
+	var to := _deck().y
+	var edge: float = _profile.width_m.value / 2.0 + 1.85
+	kit.box(Vector3((edge + RIGHT_M) / 2.0, DECK_M - 0.04, (from + to) / 2.0), Vector3(RIGHT_M - edge, 0.08, to - from), Color(0.45, 0.48, 0.50))
+	for y: float in [DECK_M + 0.51, DECK_M + 1.01]:
+		kit.rod(Vector3(edge, y, from), Vector3(edge, y, to), 0.022, YELLOW)
 	for i in 6:
 		var z := lerpf(from, to, i / 5.0)
-		kit.rod(Vector3(inner + 1.4, 3.25, z), Vector3(inner + 1.4, 4.3, z), 0.022, YELLOW)
-		kit.rod(Vector3(RIGHT_M - 0.5, 0.0, z), Vector3(RIGHT_M - 0.5, 3.25, z), 0.05, STEEL)
+		kit.rod(Vector3(edge, DECK_M - 0.04, z), Vector3(edge, DECK_M + 1.01, z), 0.022, YELLOW)
+		kit.rod(Vector3(RIGHT_M - 0.5, 0.0, z), Vector3(RIGHT_M - 0.5, DECK_M - 0.04, z), 0.05, STEEL)
+	_stairs(kit, edge)
+
+
+## Dacharbeitsstand neben dem Stromabnehmer: Anfang (x) und Ende (y) längs der Halle.
+func _deck() -> Vector2:
+	var from := maxf(_pantograph_m() - 5.0, 2.0 - ROOM_AHEAD_M)
+	return Vector2(from, minf(from + DECK_LONG_M, _length + ROOM_BEHIND_M - 1.0))
+
+
+## Treppe zum Dacharbeitsstand: unterste und oberste Stufe. Sie steht vorn, wenn dort neben Werkbank und Schrank Platz ist, sonst hinten.
+func _stair() -> PackedVector3Array:
+	var deck := _deck()
+	var run := TREADS * TREAD_RUN_M
+	var ahead := deck.x - run > -1.8
+	return PackedVector3Array([Vector3(STAIR_X, 0.0, deck.x - run if ahead else deck.y + run), Vector3(STAIR_X, DECK_M, deck.x if ahead else deck.y)])
+
+
+func _stairs(kit: MeshTools, edge: float) -> void:
+	var ends := _stair()
+	var way := ends[1] - ends[0]
+	for i in range(1, TREADS):
+		var at := ends[0] + way * (float(i) / TREADS)
+		kit.box(at - Vector3(0, 0.015, 0), Vector3(STAIR_WIDE_M, 0.03, TREAD_RUN_M + 0.04), Color(0.45, 0.48, 0.50))
+	var slope := Basis(Vector3.RIGHT, atan2(way.y, absf(way.z)) * (-1.0 if way.z > 0.0 else 1.0))
+	for side: float in [-1.0, 1.0]:
+		var aside := Vector3(side * (STAIR_WIDE_M / 2.0 + 0.025), 0, 0)
+		kit.box(ends[0] + way / 2.0 + aside - Vector3(0, 0.06, 0), Vector3(0.05, 0.20, way.length()), STEEL, slope)
+		for lift: float in [0.50, 0.95]:
+			kit.rod(ends[0] + aside + Vector3(0, lift, 0), ends[1] + aside + Vector3(0, lift, 0), 0.02, YELLOW)
+		for share: float in [0.04, 0.5, 1.0]:
+			kit.rod(ends[0] + way * share + aside, ends[0] + way * share + aside + Vector3(0, 0.95, 0), 0.02, YELLOW)
+	# Geländer an beiden Enden des Stands, an der Treppe bleibt es offen
+	for z: float in [_deck().x, _deck().y]:
+		var until := STAIR_X - STAIR_WIDE_M / 2.0 if z == ends[1].z else RIGHT_M
+		for y: float in [DECK_M + 0.51, DECK_M + 1.01]:
+			kit.rod(Vector3(edge, y, z), Vector3(until, y, z), 0.022, YELLOW)
 
 
 func _pantograph_m() -> float:
@@ -269,6 +321,59 @@ func body_at(i: int) -> Transform3D:
 
 func bogie_at(i: int) -> Transform3D:
 	return Transform3D(Basis.IDENTITY, Vector3(0, 0, _bogies[i]))
+
+
+## Weg zu Fuß von einer Stelle zur nächsten, Augenhöhe, im Rahmen der Halle. from leer: von der Tür in der Stirnwand. seat und room sind
+## Fahrersitz und Standpunkt im Fahrgastraum. points: der Weg. dark: Zwischen diesen beiden Punkten geht es durch eine Tür, die zu bleibt.
+func way(from: StringName, to: StringName, seat: Vector3, room: Vector3) -> Dictionary:
+	if [from, to] == [&"interior", &"cab"]:
+		# Durch die Tür des Fahrerraums, er beginnt knapp hinter dem Sitz.
+		return {"points": PackedVector3Array([room, Vector3(0.1, 2.0, seat.z + 1.3), Vector3(0.05, 2.0, seat.z + 0.45), seat]), "dark": Vector2i(1, 2)}
+	var there := _leg(from, seat, room)
+	var here := _leg(to, seat, room)
+	there.reverse()
+	var out := {"points": there + here, "dark": Vector2i(-1, -1)}
+	if to in [&"interior", &"cab"]:
+		out.dark = Vector2i(there.size(), there.size() + 1)
+	elif from in [&"interior", &"cab"]:
+		out.dark = Vector2i(there.size() - 2, there.size() - 1)
+	return out
+
+
+## Von der freien Gasse rechts neben dem Wagen bis zur Stelle selbst.
+func _leg(place: StringName, seat: Vector3, room: Vector3) -> PackedVector3Array:
+	var side: float = _profile.width_m.value / 2.0
+	match place:
+		&"":
+			return PackedVector3Array([Vector3(ENTRY_X + 0.5, EYE_M, 1.7 - ROOM_AHEAD_M), Vector3(ENTRY_X, EYE_M, 0.55 - ROOM_AHEAD_M)])
+		&"running-gear":      # hinhocken
+			var at := spot(place).origin
+			return PackedVector3Array([Vector3(at.x + 0.15, EYE_M, at.z + 0.7 * signf(spot(&"doors").origin.z - at.z + 0.01)), at])
+		&"roof":
+			var ends := _stair()
+			var along := signf(ends[1].z - ends[0].z)
+			var at := spot(place).origin
+			return PackedVector3Array([ends[0] + Vector3(-0.9, EYE_M, -0.7 * along), ends[0] + Vector3(0, EYE_M, 0), ends[1] + Vector3(0, EYE_M, 0),
+				Vector3(STAIR_X - 0.7, DECK_M + EYE_M, ends[1].z + 0.5 * along), Vector3(side + 2.3, DECK_M + EYE_M, at.z), at])
+		&"interior", &"cab":
+			var door: float = _profile.doors[0].offset_m.value if not _profile.doors.is_empty() else 2.0
+			var out := PackedVector3Array([Vector3(side + 0.8, EYE_M, door), Vector3(side - 0.6, 2.0, door)])
+			if place == &"cab":
+				out.append(seat)
+			else:
+				out.append_array([Vector3(0.0, 2.0, lerpf(door, room.z, 0.35)), room])
+			return out
+	return PackedVector3Array([spot(place).origin])
+
+
+## Wohin der Blick unterwegs schon wandert: Ziel und Anteil.
+func interest(place: StringName) -> Array:
+	match place:
+		&"front":
+			return [Vector3(0, 1.6, 0.4), 0.5]
+		&"doors", &"running-gear":
+			return [spot(place) * Vector3(0, 0, -4.0), 0.3]
+	return [Vector3.ZERO, 0.0]
 
 
 ## Standpunkt für eine Stelle des Rundgangs.

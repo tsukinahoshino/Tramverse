@@ -3,11 +3,14 @@ extends Node3D
 
 ## Obergrenze für das Einbinden von Kacheln je Bild, siehe contracts/budgets.android.json.
 const STREAMING_BUDGET_USEC := 2000
+## Gehtempo in der Halle als Anteil von TvCouplerSettings.walk_mps.
+const HALL_PACE := 0.75
 const VIEWS: Array[StringName] = [&"cab", &"passenger", &"chase", &"free"]
 const LOOK_DEG_PER_PX := 0.16
 ## Freie Kamera mit der Tastatur, Meter je Sekunde.
 const FLY_MPS := 30.0
 const CAREER_FILE := "user://karriere.cfg"
+const OPENING := "user://stadt-wird-geladen"
 
 var systems: TvComposition
 var settings := TvSettings.new()
@@ -38,15 +41,20 @@ var _ibis_panel: TvIbisPanel
 var _arrived := {}
 ## Breite und Länge des Pakets, für den Sonnenstand.
 var _place := Vector2.ZERO
+## Zählt jeden Beginn und jedes Ende. Wer beim Laden merkt, dass die Nummer weiter ist, hört auf: Eine andere Fahrt ist dran.
+var _turn := 0
 var _previous: TvSnapshot
 var _current: TvSnapshot
 var _fingers := {}
 var _fps := Label.new()
-## Gang zum anderen Wagen: gegangene Meter, -1 ohne. _walk_marks wie TvRenderApi.start_walk().
+## Gang zu Fuß: gegangene Meter, -1 ohne. _walk_marks wie TvRenderApi.start_walk(), in der Halle wie walk_hall().
 var _walk_m := -1.0
 var _walk_marks := PackedFloat64Array()
 var _walk_layer: CanvasLayer
 var _walk_shade: ColorRect
+## Stelle in der Halle, an der der Fahrer steht, leer: noch vor der Hallentür. _hall_goal: dorthin geht er.
+var _hall_at := &""
+var _hall_goal := &""
 var _coupler := TvCouplerSettings.load_or_default()
 
 
@@ -82,6 +90,10 @@ func _ready() -> void:
 		if entry.package_id == settings.package:
 			chosen = entry
 	menu.works = _all_works(found)
+	if FileAccess.file_exists(OPENING) and FileAccess.get_file_as_string(OPENING) == chosen.package_id:
+		DirAccess.remove_absolute(OPENING)
+		menu.show_rescue(chosen)
+		return
 	await _open_city(chosen)
 
 
@@ -96,10 +108,12 @@ func _start_updater() -> void:
 ## Bindet ein Stadtpaket ein und zeigt then oder die Startseite. Die Stadt lässt sich jederzeit wechseln.
 func _open_city(chosen: Dictionary, then := Callable()) -> void:
 	menu.show_loading("%s wird geladen …" % chosen.city)
+	_note_opening(chosen.package_id)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var city := systems.packages.mount(chosen.package_id)
 	if city == null:
+		_note_opening("")
 		menu.show_error("Das Stadtpaket ist unvollständig oder verändert: %s" % systems.packages.verify(chosen.package_id))
 		return
 	_city = city
@@ -110,13 +124,27 @@ func _open_city(chosen: Dictionary, then := Callable()) -> void:
 	_to_start()
 	if then.is_valid() and menu.timetable != null:
 		then.call()
+	if menu.timetable != null and settings.package != chosen.package_id:      # erst jetzt: Scheitert das Laden, gilt beim nächsten Start die alte Wahl
+		settings.package = chosen.package_id
+		settings.save_file()
+	for i in 3:      # Die Ansicht der neuen Stadt soll schon einmal gezeichnet sein
+		await get_tree().process_frame
+	_note_opening("")
+
+
+## Merkt sich die Stadt, die gerade geladen wird. Liegt die Notiz beim nächsten Start noch da, wurde die App dabei beendet.
+func _note_opening(package_id: String) -> void:
+	if package_id == "":
+		DirAccess.remove_absolute(OPENING)
+		return
+	var file := FileAccess.open(OPENING, FileAccess.WRITE)
+	if file:
+		file.store_string(package_id)
 
 
 func _switch_city(package_id: String, then: Callable) -> void:
 	for entry in systems.packages.installed():
 		if entry.package_id == package_id:
-			settings.package = package_id
-			settings.save_file()
 			await _open_city(entry, then)
 			return
 
@@ -174,7 +202,7 @@ func _all_works(found: Array[Dictionary]) -> Array:
 		for profile in systems.packages.vehicles(entry.package_id):
 			if profile.has("work"):
 				var made := _work_entry(profile, entry.city, entry.package_id)
-				if not best.has(made.id) or best[made.id].guest:
+				if not made.tasks.is_empty() and (not best.has(made.id) or best[made.id].guest):
 					best[made.id] = made
 	var out := best.values()
 	_sort_works(out)
@@ -183,7 +211,7 @@ func _all_works(found: Array[Dictionary]) -> Array:
 
 func _work_entry(profile: Dictionary, city: String, package_id: String) -> Dictionary:
 	return {"id": profile.id, "name": profile.type_name.trim_suffix(" (Platzhalter)"), "home": profile.work.home, "guest": profile.work.home != city, "package": package_id,
-		"designation": profile.work.designation, "tasks": profile.work.tasks.map(func(task: String) -> StringName: return StringName(task)),
+		"designation": profile.work.designation, "tasks": profile.work.tasks.map(func(task: String) -> StringName: return StringName(task)).filter(func(task: StringName) -> bool: return TvWorkOrder.TASKS.has(task)),
 		"from": profile.build_years.from if profile.build_years else ""}
 
 
@@ -244,6 +272,7 @@ func _poor_light() -> bool:
 
 
 func _to_start() -> void:
+	_turn += 1
 	driving = false
 	session = {}
 	get_tree().paused = false
@@ -275,7 +304,11 @@ func start(next: Dictionary) -> void:
 	set_physics_process(false)
 	set_process(false)
 	menu.show_loading("Strecke wird geladen …")
+	_turn += 1
+	var mine := _turn
 	await get_tree().process_frame
+	if mine != _turn:
+		return
 	_drop_hud()
 	if not _build_world():
 		return
@@ -337,6 +370,8 @@ func start(next: Dictionary) -> void:
 		systems.map.set_focus(_current.vehicles[_current.player].front, 0.0)
 	while systems.map.update(20000) > 0:
 		await get_tree().process_frame
+		if mine != _turn:
+			return
 	hud = TvHud.new()
 	hud.facts = menu.facts
 	add_child(hud)
@@ -376,10 +411,8 @@ func _enter_hall() -> void:
 	_ibis_panel.visible = false
 	_hall = TvHallPanel.new()
 	hud.add_child(_hall)
-	_hall.place_wanted.connect(func(place: StringName) -> void:
-		systems.rendering.show_hall(place)
-		_cab.set_overlay(place == &"cab")
-		_ibis_panel.visible = place == &"cab")
+	_hall_at = &""
+	_hall.place_wanted.connect(_go_in_hall)
 	_hall.ibis = null if ibis.logged_in() else ibis
 	_hall.ibis_wanted.connect(func() -> void: _ibis_panel.open())
 	_hall.control_wanted.connect(func(function: StringName, label: String) -> void: _cab.point_at(function, label))
@@ -390,6 +423,24 @@ func _enter_hall() -> void:
 		menu.shifts.show_book())
 	_hall.set_layout(settings.control_scale * TvSettings.device_scale())
 	_hall.begin(_shift, menu.shifts.signs())
+
+
+## Zu Fuß zur nächsten Stelle der Halle, zuletzt auf den Fahrersitz.
+func _go_in_hall(place: StringName) -> void:
+	_hall_goal = place
+	if _hall_at == &"":          # Die Halle entsteht erst mit einem Bild
+		systems.rendering.show_hall(place)
+		systems.rendering.apply(_previous, _current, 1.0)
+	_ibis_panel.visible = false
+	if not _begin_walk(systems.rendering.walk_hall(_hall_at, place)):
+		_arrive_in_hall()
+
+
+func _arrive_in_hall() -> void:
+	_hall_at = _hall_goal
+	systems.rendering.show_hall(_hall_at)
+	_cab.set_overlay(_hall_at == &"cab")
+	_ibis_panel.visible = _hall_at == &"cab"
 
 
 ## Bordrechner einrichten. Am PC meldet sich der Fahrer selbst an, am Handy und in Aufgaben ist das schon geschehen.
@@ -458,11 +509,15 @@ func _hall_command(command: TvDriveCommand) -> void:
 
 ## Handlung aus der Liste links im Bild.
 func _act(action: StringName, value: int) -> void:
+	if _current == null or _current.player < 0:
+		return
 	match action:
 		&"leave_stop":
 			_end_shift_trip()
 		&"bypass":
 			var state := _current.vehicles[_current.player]
+			if value >= state.faults.size():           # Hat sich seit dem Antippen erledigt.
+				return
 			var id := state.faults[value].id
 			if _shift:
 				_shift.report(id, &"road")
@@ -480,9 +535,13 @@ func _act(action: StringName, value: int) -> void:
 func _start_walk() -> void:
 	if _cab == null or _walk_m >= 0.0 or _current.guidance == null or _current.guidance.walk == &"":
 		return
-	_walk_marks = systems.rendering.start_walk(_current.vehicles[_current.player].course_id, _current.guidance.walk)
-	if _walk_marks.is_empty():
-		return
+	_begin_walk(systems.rendering.start_walk(_current.vehicles[_current.player].course_id, _current.guidance.walk))
+
+
+func _begin_walk(marks: PackedFloat64Array) -> bool:
+	if marks.is_empty():
+		return false
+	_walk_marks = marks
 	_walk_m = 0.0
 	_cab.set_overlay(false)
 	hud.visible = false
@@ -499,13 +558,15 @@ func _start_walk() -> void:
 		_walk_layer.add_child(skip)
 		add_child(_walk_layer)
 	_walk_layer.visible = true
+	_walk_on(0.0)
+	return true
 
 
 func _walk_on(delta: float) -> void:
-	_walk_m = minf(_walk_m + _coupler.walk_mps * delta, _walk_marks[0])
+	_walk_m = minf(_walk_m + _coupler.walk_mps * (HALL_PACE if _hall else 1.0) * delta, _walk_marks[0])
 	systems.rendering.walk_to(_walk_m)
-	# An den beiden Türen wird es kurz dunkel, die Türen selbst bleiben zu.
-	var door := minf(absf(_walk_m - _walk_marks[1] - 0.6), absf(_walk_m - _walk_marks[2] + 0.6))
+	# An den Türen wird es kurz dunkel, die Türen selbst bleiben zu.
+	var door := absf(_walk_m - _walk_marks[1]) if _hall else minf(absf(_walk_m - _walk_marks[1] - 0.6), absf(_walk_m - _walk_marks[2] + 0.6))
 	_walk_shade.color.a = clampf(1.4 - door, 0.0, 1.0)
 	if _walk_m >= _walk_marks[0]:
 		_end_walk()
@@ -516,6 +577,11 @@ func _end_walk() -> void:
 		return
 	_walk_m = -1.0
 	_walk_layer.visible = false
+	if _hall:
+		systems.rendering.walk_to(-1.0)
+		hud.visible = true
+		_arrive_in_hall()
+		return
 	if systems.simulation.act(&"change_car"):
 		_current = systems.simulation.snapshot()
 		_previous = _current
@@ -696,7 +762,7 @@ func _load_scores() -> Dictionary:
 	var out := {}
 	if file:
 		for id in file.get_section_keys("punkte") if file.has_section("punkte") else PackedStringArray():
-			out[id] = int(file.get_value("punkte", id))
+			out[id] = clampi(TvSafeFile.take(file, "punkte", id, 0), 0, 100)
 	return out
 
 

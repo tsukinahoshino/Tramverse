@@ -23,6 +23,11 @@ const FALSE_ALARM_S := 120
 const REPAIR_S := {&"door-jam": 480, &"door-sensor": 120, &"sand-empty": 180, &"headlight-out": 240, &"indicator-out": 240, &"bell-out": 300, &"wiper-out": 300,
 	&"battery-weak": 420, &"motor-out": 1500, &"brake-weak": 1200, &"flat-wheel": 1500, &"pantograph-worn": 600, &"deadman-out": 600, &"converter-out": 720}
 const SWAP_S := 360
+## Was ein gespeicherter Dienst enthalten muss, Muster für TvSafeFile.fits(). SAVED_LATER darf in älteren Ständen fehlen.
+const SAVED := {"format": 0, "date": "", "line": "", "length": 0, "trouble": 0, "trips": [""], "index": 0, "vehicle": "", "vehicle_name": "", "car": 0,
+	"faults": [{"id": "", "part": 0, "bypassed": false}], "damage": 0.0, "reported": {}, "missed": [""], "false_alarms": 0, "repaired": [""], "clock": 0, "hall": false, "sick": 0,
+	"cancelled": [""], "relief_late": 0, "extra": "", "extra_state": 0, "reports": [{}], "crashes": 0, "swaps": 0, "broken_down": 0, "handed_over": false, "rng": "", "seed": ""}
+const SAVED_LATER := {"wish": "", "real": false, "signed_on": ""}
 ## Rundgang um den Wagen. Je Stelle [Störung, die hier auffällt, Beobachtung ohne Mangel].
 const PLACES: Array = [
 	[&"front", "Front", [[&"headlight-out", "Beide Scheinwerfer leuchten."], [&"indicator-out", "Beide Blinker blinken gleichmäßig."], [&"wiper-out", "Das Wischerblatt liegt an, der Arm sitzt fest."]]],
@@ -418,12 +423,28 @@ func save() -> Dictionary:
 		"crashes": crashes, "swaps": swaps, "broken_down": broken_down, "handed_over": handed_over, "signed_on": signed_on, "rng": str(_rng.state), "seed": str(_rng.seed)}
 
 
-## null, wenn der Stand nicht zu diesem Paket passt. p_pool wie bei plan().
+## Ist ein gespeicherter Stand vollständig und in sich möglich? Ein beschädigter soll den Dienst nicht erst unterwegs beenden.
+static func _whole(state: Dictionary) -> bool:
+	if not TvSafeFile.fits(state, SAVED) or state.format != 1:
+		return false
+	for key: String in SAVED_LATER:
+		if state.has(key) and not TvSafeFile.fits(state[key], SAVED_LATER[key]):
+			return false
+	if state.trips.is_empty() or state.index < 0 or state.index > state.trips.size() or state.trouble < 0 or state.trouble > 2:
+		return false
+	if state.length < 0 or state.length >= LENGTH_NAMES.size() or absf(state.clock) > 172800 or RegEx.create_from_string("^\\d{4}-\\d{2}-\\d{2}$").search(state.date) == null:
+		return false
+	var named: Array = state.faults.map(func(fault: Dictionary) -> String: return fault.id) + state.missed + state.repaired + state.reported.keys()
+	return named.all(func(id: String) -> bool: return TvFault.CATALOG.has(StringName(id))) and TvSafeFile.fits(state.reported.values(), [""]) \
+		and state.reports.all(func(entry: Dictionary) -> bool: return TvSafeFile.fits(entry.get("score", 0), 0))
+
+
+## null, wenn der Stand beschädigt ist oder nicht zu diesem Paket passt. p_pool wie bei plan().
 static func restore(state: Dictionary, timetable: TvTimetableApi, p_pool: Array) -> TvShift:
-	if state.get("format") != 1 or p_pool.is_empty() or not p_pool.any(func(entry: Array) -> bool: return entry[0] == state.vehicle):
+	if not _whole(state) or not p_pool.any(func(entry: Array) -> bool: return entry[0] == state.vehicle):
 		return null
 	timetable.open_day(state.date)
-	for id: String in state.trips:
+	for id: String in state.trips + ([state.extra] if state.extra != "" else []):
 		if timetable.trip(StringName(id)) == null:
 			return null
 	var out := TvShift.new()

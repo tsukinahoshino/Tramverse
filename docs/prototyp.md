@@ -109,7 +109,7 @@ Auf Android ist das Gerät schon angemeldet. Der Aufbau folgt einem Foto aus dem
 
 1. **Dienst wählen:** kurz (zwei Fahrten, Vorgabe), mittel (etwa 2 Stunden) oder voll (bis 8 Stunden mit Pause). Linie und Fahrten kommen aus dem Fahrplan im Paket.
 2. **Wagen:** selbst wählen oder zufällig zuteilen lassen.
-3. **Halle:** Rundgang zu Front, Türen, Fahrwerken, Dach und Innenraum. Die Halle ist eine erfundene Kulisse und so beschriftet, ein echter Betriebshof braucht dessen Gleisdaten.
+3. **Halle:** Rundgang zu Front, Türen, Fahrwerken, Dach und Innenraum. Du kommst durch die Tür in der Stirnwand herein und gehst zu Fuß: zum Wagen, an ihm entlang, in die Hocke vor dem Fahrwerk, über die Treppe auf den Dachstand, durch den Fahrgastraum und auf den Fahrersitz. Ziehen dreht dabei den Kopf, „Überspringen“ beendet den Weg. Die Halle ist eine erfundene Kulisse und so beschriftet, ein echter Betriebshof braucht dessen Gleisdaten.
 4. **Aufrüsten:** 15 Schritte in fester Reihenfolge, von der Batterie über Stromabnehmer, Licht, Türen und Totmann bis zu Bremsprobe und Ziel. Die Uhr läuft bis zur Ausfahrt mit.
 5. **Fahren:** nach Fahrplan. Zwischen zwei Fahrten springt die Uhr zur nächsten Abfahrt, weil die Pakete nur einen Ausschnitt der Linien enthalten.
 6. **Ablösung und Abrechnung:** Wagen sichern, Mängel übergeben. Die Abrechnung zählt Pünktlichkeit, Sicherheit und gefundene, übersehene und falsch gemeldete Mängel. An Endhalten lässt sich zwischenspeichern.
@@ -388,6 +388,30 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | KI-Bahnen in Potsdam ohne Autos, vier Läufe von 90 Minuten an verschiedenen Enden des Netzes | keine Bahn steht länger als 150 s, keine Überlappung, kein überfahrenes Haltsignal. 182 von 193 Gleisstücken der Linien wurden befahren |
 | KI-Bahnen bei Frost mit Einzeltüren in Potsdam und Brandenburg | ebenso, keine Bahn bleibt am Eis liegen |
 | Dasselbe mit Autos ohne Frost, vier Läufe von 11 bis 12 Minuten | ebenso, kein Auto in einer Bahn |
+
+### Crashtest (0.2.6), 2. Januar 2027
+
+Ein Zufallsbediener (`game/tests/stress/monkey.gd`) tippt, zieht, drückt Tasten, wechselt Modi, Wagen und Städte, bricht Ladevorgänge ab, dreht das Fenster und schickt die App in den Hintergrund. Gleicher Startwert heißt weitgehend gleiche Folge, nur Ladezeiten verschieben sie. Im fertigen Bau prüft GDScript leere Objekte nicht mehr, deshalb zählt im Test jede Fehlermeldung als möglicher Absturz.
+
+| Ausgeführt | Vorher | Jetzt |
+| --- | --- | --- |
+| Zufällige Bedienung im fertigen Bau, je 4 Minuten | 3 von 5 Läufen in Erfurt stürzen ab (Speicherzugriffsfehler), darunter die Startwerte 21 und 23 | 21 und 23 (Erfurt) sowie 44 (Frankfurt (Oder)) laufen ohne Absturz und ohne Fehlermeldung durch, kurz vor der Endfassung auch 41, 42 und 43 |
+| 90 Spielminuten am Stück mit Kamerafahrt durch Erfurt | Speicher der Engine wächst von 398 auf 585 MB | von 398 auf 556 MB. Das hängt am Ort, nicht an der Zeit, siehe nächste Zeile |
+| acht Runden über dieselben neun Stellen in Erfurt, zusammen 24 Spielminuten | – | 539,9 MB nach jeder Runde |
+| 36 Neubauten der Spielwelt | 39 Objekte bleiben je Neubau liegen | 0 |
+| zwölf Wechsel zwischen Erfurt und Frankfurt (Oder) mit Fahrt | – | je Stadt gleich viele Objekte und gleich viel Speicher |
+| Dateien mit je einem falschen, fehlenden oder unsinnigen Wert: Einstellungen, Dienst, Manifest, Fahrzeugprofil, fremdes Stadtverzeichnis | 948 Fehlermeldungen | 0 |
+| App beim Speichern abgeschossen (SIGKILL) | – | der letzte fertige oder der gerade geschriebene Stand gilt |
+| App beim Einspielen einer Stadt abgeschossen | – | die alte oder die neue Fassung ist ganz da |
+| C++-Teil mit 9.200 beschädigten Datenbanken und unsinnigen Werten, mit AddressSanitizer und UBSan | – | kein Speicherfehler |
+
+Der Absturz: `operate()` am Pult wartet kurz und lässt die Taste dann los. Endet die Fahrt genau dazwischen, ist der Fahrerstand nicht mehr in der Szene, `get_tree()` liefert nichts und der Griff danach beendet die fertige App. Der Speicher: Wechselte eine Kachel ihre Stufe, bevor sie geladen war, hielt der Ladefaden sie für immer fest.
+
+Startwert 44 beendete die App zunächst noch einmal: Der Zufallsbediener rief „Überbrücken“ in der Stadterkundung auf, wo es keinen eigenen Wagen gibt. Am Bildschirm ist das nicht zu erreichen, `_act()` prüft es jetzt trotzdem.
+
+Simuliert, nicht am Gerät: Hintergrund, Zurück-Geste, Drehen und Speicherwarnung kommen als Meldung der Engine, nicht von Android. Offen: Verhalten auf einem echten Handy, Grafiktreiber, Wärme, und ab wann Android die App wegen Speichermangel beendet.
+
+`tests/test_stress.py` läuft bei jedem Bau mit, mit `STRESS=5` fünfmal so lang.
 
 ### Flackern in der Abstellhalle (0.2.5), 2. Januar 2027
 

@@ -56,6 +56,10 @@ func start_walk(_from_course: StringName, _to_course: StringName) -> PackedFloat
 	return PackedFloat64Array()
 
 
+func walk_hall(_from: StringName, _to: StringName) -> PackedFloat64Array:
+	return PackedFloat64Array()
+
+
 func walk_to(_distance_m: float) -> void:
 	pass
 

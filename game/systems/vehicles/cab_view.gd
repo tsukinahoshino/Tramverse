@@ -231,10 +231,8 @@ func _apply(item: Item, value: float, tell := true) -> void:
 ## Eine Anforderung gilt mindestens so lange wie ein Tastendruck, damit die Simulation sie sieht.
 func _on_side(side: StringName) -> void:
 	_side_held = side != &""
-	if side == &"":
-		await get_tree().create_timer(Push.MIN_HOLD_S, false).timeout
-		if _side_held:       # inzwischen wieder gedrückt
-			return
+	if side == &"" and (not await _wait(Push.MIN_HOLD_S) or _side_held):       # Fahrerstand weg oder inzwischen wieder gedrückt
+		return
 	_command.switch_request = side
 	command_changed.emit(_command)
 
@@ -337,17 +335,25 @@ func operate(function: StringName) -> void:
 			continue
 		if item.widget == null:       # Weichentaster haben keine eigene Fläche
 			_on_side(StringName(String(function).trim_prefix("switch-")))
-			await get_tree().create_timer(OPERATE_S, false).timeout
-			_on_side(&"")
+			if await _wait(OPERATE_S):
+				_on_side(&"")
 			return
 		if item.widget is Stepper:
 			item.widget.nudge(1)
 		elif item.widget is Push:
 			item.widget.press()
-			if item.widget.mode != "toggle":
-				await get_tree().create_timer(OPERATE_S, false).timeout
-			item.widget.release()
+			if item.widget.mode == "toggle" or await _wait(OPERATE_S):
+				item.widget.release()
 		return
+
+
+## Kurze Pause. false, wenn der Fahrerstand nicht mehr in der Szene ist, etwa weil gerade eine andere Fahrt beginnt. Dort gibt es keine
+## Uhr, und der Griff danach beendete die fertige App.
+func _wait(seconds: float) -> bool:
+	if not is_inside_tree():
+		return false
+	await get_tree().create_timer(seconds, false).timeout
+	return is_inside_tree()
 
 
 func set_overlay(shown: bool) -> void:

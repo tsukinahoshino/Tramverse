@@ -220,6 +220,8 @@ func _hall() -> void:
 		return
 	var hall: TvHallPanel = _app._hall
 	_check(hall != null and hall.walking(), "Rundgang beginnt")
+	_check(_app._walk_m >= 0.0 and not _app.hud.visible and _app.systems.rendering._cameras.fixed != null, "Der Fahrer kommt zu Fuß in die Halle")
+	_check(await _wait(func() -> bool: return _app._walk_m < 0.0, 30.0) and _app._hall_at == &"front" and _app.hud.visible, "Er steht vor dem Wagen")
 	_app.hud.show_frame(_app.systems.simulation.snapshot(), true)
 	_check(not _app.hud.status.visible, "In der Halle keine Hinweise vom Streckengleis")
 	_ticks(0.5)
@@ -232,6 +234,9 @@ func _hall() -> void:
 		if place == &"roof":
 			_check(_press(hall, "Das Schleifstück ist ganz"), "Falscher Alarm am Dach")
 		_check(_press(hall, "Weiter") or _press(hall, "In den Fahrerstand"), "Weiter nach %s" % place)
+		_check(_app._walk_m >= 0.0 and not _app.hud.visible, "Ab %s geht es zu Fuß weiter" % place)
+		_check(_press(_app._walk_layer, "Überspringen") and _app._walk_m < 0.0 and _app.hud.visible, "Der Gang lässt sich überspringen")
+	_check(_app._hall_at == &"cab" and _app.systems.rendering._cameras.fixed == null, "Der Fahrer sitzt auf seinem Platz")
 	_check(shift.reported.has(&"wiper-out") and shift.false_alarms == 1 and not shift.reported.has(&"flat-wheel"), "Gemeldet ist nur der Wischer")
 	await process_frame
 	var prep: RefCounted = hall.prep
@@ -366,9 +371,11 @@ func _desks() -> void:
 		if not await _ready(func() -> bool: return _app.driving and _app._hall != null, 60.0, "%s: Halle wird geladen" % entry[1]):
 			return
 		var hall: TvHallPanel = _app._hall
+		_app._end_walk()
 		for i in TvShift.PLACES.size():
 			await process_frame
 			_check_quiet(_press(hall, "Weiter") or _press(hall, "In den Fahrerstand"), "Rundgang")
+			_app._end_walk()
 		for window: Vector2i in [Vector2i(1024, 768), Vector2i(1280, 720), Vector2i(1600, 720)]:
 			root.size = window
 			await process_frame

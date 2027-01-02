@@ -36,7 +36,7 @@ extends RefCounted
 @abstract func start_stroll(stuck: int) -> bool
 ## Ein Schritt: move rechts und vorwärts bis Länge 1, turn Blick nach rechts und oben in Grad.
 @abstract func stroll(move: Vector2, turn: Vector2, run: bool, delta: float) -> TvStroll
-## Führt action aus TvStroll aus, dazu crouch: hinhocken oder aufstehen. sit beendet den Gang, danach stellt show_hall() die Kamera.
+## Führt action aus TvStroll aus, dazu crouch: hinhocken oder aufstehen. Ab 1.16.1 inside: ohne Weg über den Hof gleich hinter der Tür stehen, etwa beim Wagentausch. sit beendet den Gang, danach stellt show_hall() die Kamera.
 @abstract func stroll_act(action: StringName, door: int) -> void
 ## Zeigt am Boden, wo diese Stelle zu prüfen ist.
 @abstract func mark_place(place: StringName, shown: bool) -> void

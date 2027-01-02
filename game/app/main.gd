@@ -428,8 +428,12 @@ func _enter_hall() -> void:
 	systems.rendering.apply(_previous, _current, 1.0)
 	var jam := _shift.find(&"door-jam")
 	systems.rendering.start_stroll(jam.part if jam else -1)
-	for row: Array in TvShift.PLACES:
-		systems.rendering.mark_place(row[0], true)
+	if _shift.swaps > 0:      # Wer den Wagen tauscht, ist schon im Betriebshof
+		systems.rendering.stroll_act(&"inside", -1)
+	# Die Ringe am Wagen erscheinen erst, wenn die Leitstelle ihn zugeteilt hat
+	_hall.answered.connect(func() -> void:
+		for row: Array in TvShift.PLACES:
+			systems.rendering.mark_place(row[0], true))
 	_hall.place_seen.connect(func(place: StringName) -> void: systems.rendering.mark_place(place, false))
 	_pad = TvStrollPad.new()
 	_pad.acted.connect(_on_foot)
@@ -438,8 +442,14 @@ func _enter_hall() -> void:
 	hud.move_child(_pad, 0)
 	_pad.look_speed = settings.look_speed
 	_pad.set_layout(settings.control_scale * TvSettings.device_scale())
+	var track := ""
 	for row in _city.rows("SELECT value FROM package WHERE key = 'depot'"):        # nur Städte mit nachgebauter Halle
-		hud.toast(String(JSON.parse_string(row.value).name), 5.0)
+		var depot: Dictionary = JSON.parse_string(row.value)
+		var number: Variant = depot.tracks[int(depot.stand.track)].get("number")
+		if number != null:
+			track = str(int(number))
+		hud.toast(String(depot.name), 5.0)
+	_hall.ring(menu.shifts.call_text(track), "%s%s" % [_shift.car_title(), "" if track == "" else " · Gleis %s" % track])
 
 
 ## Handlungstaste zu Fuß: Türen, Hocke, Fahrersitz.

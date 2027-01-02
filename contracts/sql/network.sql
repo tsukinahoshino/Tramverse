@@ -4,7 +4,7 @@
 -- Längen in Metern, Geschwindigkeiten in km/h, Neigungen in Promille, Zeiten in Sekunden seit Beginn des Betriebstags.
 
 PRAGMA application_id = 1414943315;  -- "TVRS"
-PRAGMA user_version = 11600;         -- Haupt*10000 + Neben*100 + Fehlerkorrektur
+PRAGMA user_version = 11601;         -- Haupt*10000 + Neben*100 + Fehlerkorrektur
 
 CREATE TABLE package (key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT, WITHOUT ROWID;
 

@@ -110,10 +110,10 @@ Auf Android ist das Gerät schon angemeldet. Der Aufbau folgt einem Foto aus dem
 ## Schichtdienst
 
 1. **Dienst wählen:** kurz (zwei Fahrten, Vorgabe), mittel (etwa 2 Stunden) oder voll (bis 8 Stunden mit Pause). Linie und Fahrten kommen aus dem Fahrplan im Paket.
-2. **Wagen:** selbst wählen oder zufällig zuteilen lassen.
+2. **Wagen:** teilt seit 0.2.8 die Leitstelle zu. Wer in der Halle beginnt, kommt auf dem Hof an und bekommt dort ihren Anruf mit Wagen, Gleis, Linie und Abfahrt.
 3. **Halle:** Rundgang zu Front, Türen, Fahrwerken, Dach und Innenraum, seit 0.2.7 selbst zu Fuß und in beliebiger Reihenfolge. Gelbe Ringe zeigen die Stellen, eine Liste hakt ab, was gesehen ist. Wagentüren und die Tür der Halle öffnest du selbst. Eine Stelle zählt, sobald du dort stehst und hinsiehst: vor der Front, an einer offenen Tür, in der Hocke neben einem Fahrwerk, auf dem Dachstand und nach einem Gang durch den Wagen. Auffälliges tippst du in der Liste an. Zuletzt setzt du dich auf den Fahrersitz; fehlt noch etwas, fragt die App nach. Die Halle ist je Stadt dem echten Betriebshof nachgebaut, daneben stehen weitere Wagen der Stadt. Was gemessen, aus Fotos geschätzt und angenommen ist, steht in `docs/geoimport.md` unter „Halle des Betriebshofs“.
 4. **Aufrüsten:** 15 Schritte in fester Reihenfolge, von der Batterie über Stromabnehmer, Licht, Türen und Totmann bis zu Bremsprobe und Ziel. Die Uhr läuft bis zur Ausfahrt mit.
-5. **Fahren:** nach Fahrplan. Zwischen zwei Fahrten springt die Uhr zur nächsten Abfahrt, weil die Pakete nur einen Ausschnitt der Linien enthalten.
+5. **Fahren:** nach Fahrplan. Am Endhalt kannst du bei der Leitstelle nachfragen und, wenn Zeit bleibt, Pause machen. Zwischen zwei Fahrten springt die Uhr zur nächsten Abfahrt, weil die Pakete nur einen Ausschnitt der Linien enthalten.
 6. **Ablösung und Abrechnung:** Wagen sichern, Mängel übergeben. Die Abrechnung zählt Pünktlichkeit, Sicherheit und gefundene, übersehene und falsch gemeldete Mängel. An Endhalten lässt sich zwischenspeichern.
 
 **Totmann.** Solange der Wagen rollt, muss er gehalten sein. Nach 2,5 Sekunden ohne Halten bremst der Wagen bis zum Stand, vorher warnt ein Ton. Die Pflicht zur Sicherheitsfahrschaltung steht in [§ 38 BOStrab](https://www.gesetze-im-internet.de/strabbo_1987/__38.html), die Zeiten sind angenommen.
@@ -391,9 +391,22 @@ Ausgeführt in einer Testkopie, in der beide Städte mit einem Testschlüssel ge
 | KI-Bahnen bei Frost mit Einzeltüren in Potsdam und Brandenburg | ebenso, keine Bahn bleibt am Eis liegen |
 | Dasselbe mit Autos ohne Frost, vier Läufe von 11 bis 12 Minuten | ebenso, kein Auto in einer Bahn |
 
+### Hof, Anruf der Leitstelle, Pause am Endhalt (0.2.8), 2. Januar 2027
+
+| Ausgeführt | Ergebnis |
+| --- | --- |
+| `shift_tests.gd` Brandenburg, mit Pause und Nachfragen am Endhalt | 382 Prüfungen, kein Fehler |
+| `shift_tests.gd` Potsdam 677, Erfurt 770, Cottbus 278, Frankfurt (Oder) 173 Prüfungen | kein Fehler. Die Läufe begannen vor Pause und Nachfragen |
+| `app_tests.gd` Erfurt | 152 Prüfungen, kein Fehler |
+| GUT `test_hall_walk`: Hof, Tür, Wände, Rundgang | 5 bestanden |
+| Ganze Testreihe (`pytest tests`), nur mit dem beiliegenden Paket Frankfurt (Oder) | 236 bestanden, 25 übersprungen, 5 Fehler: Die Hallendateien trugen noch Vertrag 1.16.0. Nach `tv_import.py depot` bestehen `test_geoimport.py` und `test_contracts.py`, die ganze Reihe ist danach nicht wiederholt |
+| Bilder vom Hof in allen fünf Städten bei Tag, Erfurt auch nachts | angesehen. Nach der letzten Korrektur an der Tür in Frankfurt (Oder) gibt es kein neues Bild |
+
+Pause und Nachfragen prüft der Test mit vorgestellter Uhr. Offen bleibt der Test auf einem echten Handy.
+
 ### Hallen, selbst laufen, Wagennummern, Innenkamera (0.2.7), 2. Januar 2027
 
-Stand der Übergabe, noch nicht veröffentlicht.
+Veröffentlicht, der volle Testlauf lief auf GitHub (266 bestanden). Die Tabelle zeigt den Stand der Übergabe davor.
 
 | Ausgeführt | Ergebnis |
 | --- | --- |
@@ -554,6 +567,8 @@ Der Ablauf „Release bauen“ (`.github/workflows/release.yml`) baut aus `main`
 Mit anderen Schlüsseln nehmen installierte Apps weder Updates noch Stadtpakete an. Der Bau bricht deshalb ab, wenn ein Schlüssel nicht der bisherige ist. Dieselben Schritte laufen unter Linux auch ohne GitHub mit `tools/release/bauen.sh`.
 
 ## Änderungen am Vertrag
+
+**1.16.1** (Klarstellung): `TvRenderApi.stroll_act` kennt `inside`, damit der Fahrer nach einem Wagentausch schon in der Halle steht. Am Format der Pakete ändert sich nichts.
 
 **1.16.0** (Hallen der Betriebshöfe, Wagennummern, selbst laufen): Ein Paket kann `depot.json` mitbringen (Format `tramverse.depot`): Größe, schräge Stirnwand, Dachlinie, Binder, Gleise mit Nummern, Oberlichter, Platz des eigenen Wagens und die Bauart, nach der die App zeichnet. Die Datenbank hält es in der Tabelle `package` unter dem Schlüssel `depot`. Neu sind die Regeln H1 bis H3. Pakete ohne die Datei bleiben gültig, dort zeigt die App die erfundene Halle. Das Fahrzeugprofil kennt `visual.part_nodes.fleet_numbers` (Knoten mit der Wagennummer, je Wagen des Zugs eine Liste) und `operation.fleet_names` (getaufte Wagen), geprüft von Regel V11. In `TvRenderApi` lösen `start_stroll`, `stroll`, `stroll_act` und `mark_place` das bisherige `walk_hall` ab, den Stand des Fußgängers beschreibt `TvStroll`. Neu sind auch `set_fleet_number` und `fleet_number`. Der Gang zum gekuppelten Wagen bleibt bei `start_walk` und `walk_to`.
 

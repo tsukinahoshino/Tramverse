@@ -618,6 +618,9 @@ func stroll_act(action: StringName, door: int) -> void:
 	match action:
 		&"gate":
 			_stroll.use_gate()
+		&"inside":
+			_stroll.skip_gate()
+			_strolled()
 		&"open", &"close":
 			if door >= 0 and door < _stroll.doors.size():
 				_stroll.use_door(door)
@@ -638,7 +641,7 @@ func mark_place(place: StringName, shown: bool) -> void:
 func _strolled() -> void:
 	_cameras.carry(_hall.global_transform * _stroll.eyes())
 	_cameras.view = &"passenger" if _stroll.area == &"car" else &"chase"
-	_hall.swing(_stroll.gate_open, not _stroll.has_gate)
+	_hall.swing(_stroll.gate_open, not _stroll.has_gate and _stroll.yard_out == Vector2.ZERO)
 
 
 func _stroll_doors() -> void:

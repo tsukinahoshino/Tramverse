@@ -56,6 +56,10 @@ var entry := PackedVector3Array()
 var has_gate := false
 var gate_open := 0.0
 var gate_wanted := 0.0
+## Hof vor der Halle: Mitte der Tür in der Wand, Richtung nach draußen (null: kein Hof) und die begehbare Fläche davor.
+var door_at := Vector2.ZERO
+var yard_out := Vector2.ZERO
+var yard := Rect2()
 
 var _speed := Vector2.ZERO
 var _eye := EYE_M
@@ -138,7 +142,7 @@ func place() -> StringName:
 
 ## Was die Handlungstaste jetzt täte: [Art, Nummer der Tür], leer ohne.
 func action() -> Array:
-	if has_gate and gate_wanted < 0.5:
+	if has_gate and gate_wanted < 0.5 and _at_gate():
 		return [&"gate", -1]
 	if area == &"car" and feet.z < aisle.x + 1.0 and cos(yaw) > 0.3:
 		return [&"sit", -1]
@@ -152,6 +156,24 @@ func action() -> Array:
 
 func use_gate() -> void:
 	gate_wanted = 1.0
+
+
+## Wer schon im Betriebshof ist, steht gleich drinnen, die Tür offen hinter sich.
+func skip_gate() -> void:
+	if not has_gate or entry.size() < 2:
+		return
+	gate_wanted = 1.0
+	gate_open = 1.0
+	place_at(entry[1] * Vector3(1, 0, 1), (entry[1] * 2.0 - entry[0]) * Vector3(1, 0, 1))
+
+
+## Nah genug an der Hallentür, um sie zu öffnen.
+func _at_gate() -> bool:
+	var door := door_at
+	if yard_out == Vector2.ZERO:
+		var into := (entry[1] - entry[0]) * Vector3(1, 0, 1)
+		door = Vector2(entry[0].x, entry[0].z) + Vector2(into.x, into.z).normalized() * GATE_M
+	return Vector2(feet.x, feet.z).distance_to(door) < 2.2
 
 
 func use_door(number: int) -> void:
@@ -218,16 +240,32 @@ func _on_ground(way: Vector2) -> void:
 	for turn in 3:          # in Ecken drücken zwei Kanten gegeneinander
 		for block in blocks:
 			at = _out_of(at, block)
-	at.x = clampf(at.x, span.x + RADIUS_M, span.y - RADIUS_M)
-	at.y = clampf(at.y, front.x + front.y * at.x + RADIUS_M, back.x + back.y * at.x - RADIUS_M)
+	# Zwischen Hof und Halle steht eine Wand, durch die es nur durch die offene Tür geht
+	var from := Vector2(feet.x, feet.z)
+	var along := yard_out.orthogonal()
+	var was := (from - door_at).dot(yard_out)
+	var open := yard_out != Vector2.ZERO and gate_open >= OPEN_ENOUGH
+	var half := GATE_HALF_M - 0.14
+	var passing := open and absf((at - door_at).dot(along)) <= half and absf((at - door_at).dot(yard_out)) < 0.6
+	if not passing:
+		if yard_out != Vector2.ZERO and was > 0.0:
+			at = at.clamp(yard.position + Vector2.ONE * RADIUS_M, yard.end - Vector2.ONE * RADIUS_M)
+		else:
+			at.x = clampf(at.x, span.x + RADIUS_M, span.y - RADIUS_M)
+			at.y = clampf(at.y, front.x + front.y * at.x + RADIUS_M, back.x + back.y * at.x - RADIUS_M)
+		var now := (at - door_at).dot(yard_out)
+		if yard_out != Vector2.ZERO and (was * now < 0.0 or absf(now) < RADIUS_M - 0.001):
+			if open and absf((from - door_at).dot(along)) <= half and absf(was) < 0.6:
+				at -= along * (at - from).dot(along)      # in der Tür: nur hindurch, nicht in den Rahmen
+			else:
+				at += yard_out * (signf(was) * RADIUS_M - now)
 	for block in blocks:    # zwischen Wand und Hindernis ist kein Platz: stehen bleiben
 		if _out_of(at, block).distance_to(at) > 0.03:
 			return
-	if has_gate and not _through_gate(at):
+	if has_gate and yard_out == Vector2.ZERO and not _through_gate(at):
 		# am Türrahmen entlang: nur hinein oder nur zur Seite
 		var into := (entry[1] - entry[0]) * Vector3(1, 0, 1)
 		var deep := Vector2(into.x, into.z).normalized()
-		var from := Vector2(feet.x, feet.z)
 		var go := at - from
 		at = from + deep * go.dot(deep)
 		if not _through_gate(at):

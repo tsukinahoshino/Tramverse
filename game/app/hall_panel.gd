@@ -6,6 +6,8 @@ extends Control
 ## Diese Stelle hat er jetzt angesehen.
 signal place_seen(place: StringName)
 signal finished
+## Der Anruf der Leitstelle ist zu Ende, der Wagen ist zugeteilt.
+signal answered
 ## Bedienelement, das am Pult hervorzuheben ist. Leer: keines.
 signal control_wanted(function: StringName, label: String)
 ## Knopf im Feld: Der Fahrerstand soll das Element selbst betätigen.
@@ -36,6 +38,11 @@ var _clock: Label
 var _started := 0
 var _note := ""
 var _wanted: Array = []
+## Anruf der Leitstelle: was sie sagt, leer danach. Solange _ringing, ist noch nicht abgenommen.
+var _call := ""
+var _ringing := false
+## Zugeteilter Wagen, steht über dem Rundgang.
+var _car := ""
 
 
 func _init() -> void:
@@ -77,7 +84,7 @@ func missing() -> PackedStringArray:
 
 ## Jeden Schritt: Wo steht der Spieler?
 func show_stroll(view: TvStroll) -> void:
-	if _seated or view.place == _here:
+	if _seated or calling() or view.place == _here:
 		return
 	_here = view.place
 	if _here != &"" and not _seen.has(_here):
@@ -86,8 +93,36 @@ func show_stroll(view: TvStroll) -> void:
 	_show()
 
 
-## Zahlentaste: Beobachtung an dieser Stelle als Mangel an- oder abwählen.
+## Die Leitstelle ruft an. text: was sie sagt, car: Zeile für den zugeteilten Wagen.
+func ring(text: String, car: String) -> void:
+	_call = text
+	_car = car
+	_ringing = true
+	_show()
+
+
+func calling() -> bool:
+	return _call != ""
+
+
+## Abnehmen, beim zweiten Mal auflegen.
+func answer() -> void:
+	if _call == "":
+		return
+	if _ringing:
+		_ringing = false
+		_show()
+		return
+	_call = ""
+	_show()
+	answered.emit()
+
+
+## Zahlentaste: Beobachtung an dieser Stelle als Mangel an- oder abwählen, beim Anruf abnehmen und auflegen.
 func toggle(number: int) -> void:
+	if calling():
+		answer()
+		return
 	var made := _body.find_child("Beobachtung%d" % number, false, false) as Button
 	if made:
 		made.button_pressed = not made.button_pressed
@@ -98,6 +133,7 @@ func sit_down() -> void:
 	for row: Array in TvShift.PLACES:
 		if _seen.has(row[0]):
 			shift.inspect(row[0], _marked.get(row[0], {}).keys())
+	_call = ""
 	_seated = true
 	_show()
 
@@ -144,16 +180,32 @@ func _tell_time() -> void:
 
 func _show() -> void:
 	_clear()
-	if walking():
+	if calling():
+		_show_call()
+	elif walking():
 		_show_place()
 	elif not prep.finished():
 		_show_step()
 	_arrange()
 
 
+func _show_call() -> void:
+	_head("Leitstelle")
+	_body.add_child(TvLook.label("Die Leitstelle ruft an." if _ringing else _call, 22 if _ringing else 18))
+	var take := TvLook.button("Annehmen" if _ringing else "Verstanden", answer, true)
+	take.name = "Anruf"
+	take.focus_mode = Control.FOCUS_NONE
+	take.custom_minimum_size = Vector2(0, 58)
+	_body.add_child(take)
+	if not OS.has_feature("mobile"):
+		_body.add_child(TvLook.label("Oder Zahlentaste 1", 15, TvLook.SOFT))
+
+
 func _show_place() -> void:
 	if _here == &"":
 		_head("Rundgang %d/%d" % [_seen.size(), TvShift.PLACES.size()])
+		if _car != "":
+			_body.add_child(TvLook.label(_car, 18, TvLook.ACCENT))
 		for row: Array in TvShift.PLACES:
 			var done := _seen.has(row[0])
 			_body.add_child(TvLook.label("✓  %s" % row[1] if done else "○  %s: %s" % [row[1], TASKS[row[0]]], 17, TvLook.SOFT if done else TvLook.INK))

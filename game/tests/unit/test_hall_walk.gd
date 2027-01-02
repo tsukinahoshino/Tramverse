@@ -76,7 +76,8 @@ func _wrong(stroll: Hall.Stroll) -> String:
 			for block in stroll.blocks:
 				if block.grow(-0.02).has_point(at):
 					return "steckt bei %s in %s" % [at, block]
-			if at.x < stroll.span.x or at.x > stroll.span.y or at.y < stroll.front.x + stroll.front.y * at.x or at.y > stroll.back.x + stroll.back.y * at.x:
+			var on_yard := stroll.yard_out != Vector2.ZERO and (at - stroll.door_at).dot(stroll.yard_out) > -0.6 and stroll.yard.grow(0.01).has_point(at)
+			if not on_yard and (at.x < stroll.span.x or at.x > stroll.span.y or at.y < stroll.front.x + stroll.front.y * at.x or at.y > stroll.back.x + stroll.back.y * at.x):
 				return "steht bei %s in der Wand" % at
 			if stroll.feet.y != 0.0:
 				return "schwebt bei %s" % stroll.feet
@@ -93,9 +94,22 @@ func _wrong(stroll: Hall.Stroll) -> String:
 func _round(hall: Hall, profile: Dictionary) -> String:
 	var stroll := hall.stroller(PackedFloat32Array([0.36]))
 	if stroll.has_gate:
+		var yard := stroll.yard_out != Vector2.ZERO
+		if yard:
+			if (Vector2(stroll.feet.x, stroll.feet.z) - stroll.door_at).dot(stroll.yard_out) < 8.0:
+				return "kommt nicht auf dem Hof an"
+			if not stroll.action().is_empty():
+				return "bekommt die Tür schon von weitem angeboten"
+			var step := stroll.door_at + stroll.yard_out * 1.2
+			var before := _steer(stroll, Vector3(step.x, 0, step.y))
+			if before != "":
+				return "Hof: " + before
+			stroll.yaw = atan2(stroll.yard_out.x, stroll.yard_out.y)
 		for i in 240:
 			stroll.step(Vector2(0, 1), Vector2.ZERO, false, 1.0 / 60.0)
-		if (stroll.feet - hall._entry[0] * Vector3(1, 0, 1)).length() > Hall.Stroll.GATE_M:
+		if yard and (Vector2(stroll.feet.x, stroll.feet.z) - stroll.door_at).dot(stroll.yard_out) < 0.2:
+			return "geht durch die geschlossene Hallentür"
+		if not yard and (stroll.feet - hall._entry[0] * Vector3(1, 0, 1)).length() > Hall.Stroll.GATE_M:
 			return "geht durch die geschlossene Hallentür"
 		if stroll.action() != [&"gate", -1]:
 			return "bekommt die Hallentür nicht angeboten"
@@ -199,7 +213,8 @@ func test_nobody_gets_stuck_in_anything() -> void:
 			var next := stroll.action()
 			if not next.is_empty() and next[1] >= 0:
 				stroll.use_door(next[1])
-			if i % 40 == 0 and not stroll.has_gate:        # irgendwo neu anfangen, damit alles einmal dran ist
+			# irgendwo neu anfangen, damit alles einmal dran ist. Wo ein Hof ist, vorher auch dort.
+			if i % 40 == 0 and (not stroll.has_gate or i > 0 and stroll.yard_out != Vector2.ZERO):
 				var near := Vector3(stroll.car_half_m + 0.8, 0, random.randf_range(0.0, 9.0)) if i % 80 == 0 else hall._steps[0] - Vector3(0, 0, 0.6 * signf(hall._steps[1].z - hall._steps[0].z))
 				stroll.place_at(near, Vector3(0, 0, near.z) if i % 80 == 0 else hall._steps[1] * Vector3(1, 0, 1))
 			for k in 45:

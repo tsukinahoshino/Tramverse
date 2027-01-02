@@ -13,6 +13,11 @@ const Vegetation := preload("res://systems/rendering/vegetation.gd")
 const CELL_M := Vector2(1.5, 2.4)
 const RAIL_TOP := 0.006
 const BLACK := Color(0.07, 0.07, 0.075)
+## Öffnung der Tür vom Hof in der Wand: halbe Breite und Höhe.
+const DOOR_HALF_M := 0.57
+const DOOR_HIGH_M := 2.15
+## So weit reicht der Hof vor der Wand bis zum Zaun.
+const YARD_M := 24.0
 const GREEN_SIGN := Color(0.03, 0.45, 0.24)
 ## Mittlere Helligkeit der Fototexturen, damit die Eckfarben so herauskommen, wie sie hier stehen.
 const MEAN := {"beton": 0.61, "asphalt": 0.352, "putz": 0.81}
@@ -24,10 +29,16 @@ var nose_m := 0.0
 var own_x := 0.0
 ## Gleisachsen quer zur Halle auf Höhe des eigenen Wagens.
 var tracks := PackedFloat64Array()
-## Weg des Fahrers herein: außen, innen.
+## Weg des Fahrers herein: Ankunft auf dem Hof, erster Punkt drinnen.
 var entry := PackedVector3Array()
-## Führt eine Tür in der Wand herein? Unter ein offenes Dach geht der Fahrer einfach so.
-var entry_door := true
+## Tür vom Hof: Mitte in der Wand und Richtung nach draußen. out ist null unter einem offenen Dach, dorthin geht er einfach so.
+var door := Vector3.ZERO
+var out := Vector3.ZERO
+## Wo die Wand für die Tür offen ist: x in der Stirnwand an der Ausfahrt, z in der linken Längswand.
+var _door_x := -100.0
+var _door_z := -100.0
+## Halbe Breite der Öffnung, quer zur Halle gemessen: in einer schrägen Wand etwas weniger.
+var _half := DOOR_HALF_M
 ## Dacharbeitsbühne der Werkstatt: Anfang und Ende längs, linke und rechte Kante. Leer: Es gibt nur den fahrbaren Stand.
 var gallery := PackedFloat64Array()
 ## Stützen und Geräte, um die der Fahrer herumläuft.
@@ -107,6 +118,7 @@ func build(surfaces: Surfaces, day: float, cars: Array) -> void:
 	_surfaces = surfaces
 	_day = day
 	var style: StringName = _plan.style
+	_way_in(style)
 	match style:
 		&"concrete_beams":
 			_concrete_beams()
@@ -118,6 +130,8 @@ func build(surfaces: Surfaces, day: float, cars: Array) -> void:
 			_green_truss()
 		&"workshop_truss":
 			_workshop()
+	if out != Vector3.ZERO:
+		_yard()
 	for car: Array in cars:
 		_car_shadow(car)
 		solids.append(AABB(Vector3(car[0] - car[3] / 2.0, 0.0, car[1]), Vector3(car[3], 3.6, car[2] - car[1])))
@@ -126,6 +140,101 @@ func build(surfaces: Surfaces, day: float, cars: Array) -> void:
 
 func clear_m() -> float:
 	return _clear
+
+
+# --- Weg herein ----------------------------------------------------------------------------------------------------------
+
+## Wo der Fahrer vom Hof hereinkommt: durch eine Schlupftür im Tor an der Ausfahrt, in Potsdam durch die Tür in der linken Wand am Ende
+## des Überwegs. Tür und Hof sind angenommen, nur das offene Dach in Brandenburg ist belegt.
+func _way_in(style: StringName) -> void:
+	match style:
+		&"concrete_beams":
+			_door_x = tracks[1] + 0.6
+		&"green_truss":
+			_door_x = tracks[2] + 0.5
+		&"workshop_truss":
+			_door_x = (tracks[0] + tracks[1]) / 2.0
+		&"concrete_gable":
+			_door_z = nose_m - 2.1
+			door = Vector3(0.0, 0.0, _door_z)
+			out = Vector3.LEFT
+		&"open_truss":
+			entry = PackedVector3Array([Vector3(own_x - 5.6, 0.0, -14.0), Vector3(own_x - 3.0, 0.0, -1.2)])
+			return
+	_half = DOOR_HALF_M * width / Vector2(width, _skew).length()
+	if _door_x >= 0.0:
+		door = _at(_door_x, 0.0, 0.0)
+		out = _turn * Vector3.FORWARD
+	entry = PackedVector3Array([door + out * 10.0, door - out * 1.4])
+	sky = Color(0.62, 0.72, 0.86).darkened(0.92 * (1.0 - _day))
+
+
+## Teile eines Wandstücks [längs von, längs bis, Höhe von, Höhe bis], ohne die Türöffnung um at.
+func _open(a0: float, a1: float, y0: float, y1: float, at: float) -> Array:
+	var from := at - _half
+	var to := at + _half
+	if a1 <= from or a0 >= to or y0 >= DOOR_HIGH_M:
+		return [[a0, a1, y0, y1]]
+	var parts := []
+	if a0 < from:
+		parts.append([a0, from, y0, y1])
+	if a1 > to:
+		parts.append([to, a1, y0, y1])
+	if y1 > DOOR_HIGH_M:
+		parts.append([maxf(a0, from), minf(a1, to), DOOR_HIGH_M, y1])
+	return parts
+
+
+## Hof vor einer geschlossenen Halle: Pflaster, die Gleise vor den Toren, ein Zaun und dahinter Bäume. Alles davon ist angenommen.
+func _yard() -> void:
+	var light := lerpf(0.30, 1.0, _day)
+	var shade := func(colour: Color) -> Color: return Color(colour.r * light, colour.g * light, colour.b * light)
+	var along := out.cross(Vector3.UP)
+	var side := out.x < -0.5
+	var from := -40.0 if side else -_door_x - 14.0
+	var to := 40.0 if side else width - _door_x + 14.0
+	var at := func(a: float, away: float, y: float) -> Vector3: return door + along * a + out * away + Vector3(0, y, 0)
+	var plate := func(near: float, far: float, y: float, colour: Color) -> void:
+		_paint.quad(at.call(from, near, y), at.call(to, near, y), at.call(to, far, y), at.call(from, far, y), Vector3.UP, colour)
+	plate.call(0.0, YARD_M, -0.008, shade.call(Color(0.40, 0.39, 0.36)))
+	plate.call(YARD_M, YARD_M + 50.0, -0.010, shade.call(Color(0.24, 0.30, 0.13)))
+	for i in int(YARD_M / 4.0):
+		plate.call(4.0 * i + 3.98, 4.0 * i + 4.02, -0.005, shade.call(Color(0.28, 0.27, 0.25)))
+	var gates: Array[Vector3] = []
+	if side:
+		gates = [Vector3(0.0, 0.0, 4.43), Vector3(0.0, 0.0, 11.43)]
+	else:
+		for x in tracks:
+			gates.append(_at(x, 0.0, 0.0))
+	for start in gates:
+		var end := start + out * YARD_M
+		_rail_pair(PackedVector2Array([Vector2(start.x, start.z), Vector2(end.x, end.z)]), shade.call(Color(0.36, 0.33, 0.30)), null, 0.002)
+	var steel: Color = shade.call(Color(0.34, 0.36, 0.38))
+	for i in int((to - from) / 2.5) + 1:
+		_paint.box(at.call(from + 2.5 * i, YARD_M, 0.9), Vector3(0.08, 1.8, 0.08), steel)
+	for y: float in [0.5, 1.6]:
+		_paint.rod(at.call(from, YARD_M, y), at.call(to, YARD_M, y), 0.025, steel, 4)
+	var random := RandomNumberGenerator.new()
+	random.seed = 3
+	var places: Array[Vector3] = []
+	for i in 30:
+		places.append(at.call(random.randf_range(from, to), YARD_M + random.randf_range(6.0, 34.0), 0.0))
+	_grove(places, random)
+
+
+## Bäume an diesen Stellen.
+func _grove(places: Array[Vector3], random: RandomNumberGenerator) -> void:
+	var trees := MultiMesh.new()
+	trees.transform_format = MultiMesh.TRANSFORM_3D
+	trees.use_colors = true        # nachts stehen sie im Dunkeln, das Licht der Halle reicht nicht bis dorthin
+	trees.mesh = Vegetation._plant_mesh(Vegetation.SHAPES[0], _surfaces.bark(), _surfaces.foliage("laub", 0.05), random)
+	trees.instance_count = places.size()
+	for i in places.size():
+		trees.set_instance_transform(i, Transform3D(Basis(Vector3.UP, random.randf() * TAU).scaled(Vector3.ONE * random.randf_range(1.0, 1.7)), places[i]))
+		trees.set_instance_color(i, Color(_day, _day, _day))
+	var grove := MultiMeshInstance3D.new()
+	grove.multimesh = trees
+	add_child(grove)
 
 
 # --- Werkzeug ------------------------------------------------------------------------------------------------------------
@@ -319,26 +428,46 @@ func _sign(text: String, at: Vector3, towards: Vector3, pixels: int, colour: Col
 
 ## Verglastes Falttor in der Stirnwand z, Mitte x. Blick von innen.
 func _gate(x: float, z: float, wide: float, high: float, leaves: int, rows: int, frame: Color, inward: float) -> void:
+	var cut := _door_x if z < 1.0 else -100.0
+	var left := x - wide / 2.0
 	for i in leaves + 1:
-		_bar(x - wide / 2.0 + wide * i / leaves - 0.045, x - wide / 2.0 + wide * i / leaves + 0.045, high / 2.0, z + 0.05 * inward, high, 0.09, frame)
+		var bar := left + wide * i / leaves
+		for part: Array in _open(bar - 0.045, bar + 0.045, 0.0, high, cut):
+			_bar(part[0], part[1], (part[2] + part[3]) / 2.0, z + 0.05 * inward, part[3] - part[2], 0.09, frame)
 	for i in rows + 1:
-		_bar(x - wide / 2.0, x + wide / 2.0, 0.06 + (high - 0.12) * i / rows, z + 0.05 * inward, 0.11 if i in [0, rows] else 0.065, 0.07, frame)
+		var y := 0.06 + (high - 0.12) * i / rows
+		var thick := 0.11 if i in [0, rows] else 0.065
+		for part: Array in _open(left, left + wide, y - thick / 2.0, y + thick / 2.0, cut):
+			_bar(part[0], part[1], (part[2] + part[3]) / 2.0, z + 0.05 * inward, part[3] - part[2], 0.07, frame)
 	var turned := (_turn * Vector3(0, 0, inward)).normalized()
 	# Das unterste Feld ist geschlossen.
 	var sill := (high - 0.12) / rows + 0.06
-	_bar(x - wide / 2.0, x + wide / 2.0, sill / 2.0, z, sill, 0.05, frame.darkened(0.12))
-	_panes.quad(_at(x - wide / 2.0, sill, z), _at(x + wide / 2.0, sill, z), _at(x + wide / 2.0, high, z), _at(x - wide / 2.0, high, z), turned, Color(0.30, 0.34, 0.34))
+	for part: Array in _open(left, left + wide, 0.0, sill, cut):
+		_bar(part[0], part[1], (part[2] + part[3]) / 2.0, z, part[3] - part[2], 0.05, frame.darkened(0.12))
+	for part: Array in _open(left, left + wide, sill, high, cut):
+		var pane := [_at(part[0], part[2], z), _at(part[1], part[2], z), _at(part[1], part[3], z), _at(part[0], part[3], z)]
+		if inward > 0.0 or z > 1.0:
+			_panes.quad(pane[0], pane[1], pane[2], pane[3], turned, Color(0.30, 0.34, 0.34))
+		else:      # von draußen ist das Glas dunkel
+			_paint.quad(pane[0], pane[1], pane[2], pane[3], turned, Color(0.17, 0.21, 0.24).darkened(0.7 * (1.0 - _day)))
+	# Dasselbe Tor von der Hofseite
+	if out != Vector3.ZERO and z < 1.0 and inward > 0.0:
+		_gate(x, -0.03, wide, high, leaves, rows, frame, -1.0)
 
 
 ## Wandfläche in der Stirnwand z von x0 bis x1, y0 bis y1.
 func _end_wall(x0: float, x1: float, y0: float, y1: float, z: float, inward: float, colour: Color, kit: MeshTools = _plaster, every_m := 3.0) -> void:
-	_face(kit, _at(x0, y0, z), _at(x1, y0, z), _at(x1, y1, z), _at(x0, y1, z), (_turn * Vector3(0, 0, inward)).normalized(), colour if kit != _plaster else _plastered(colour), every_m)
+	for part: Array in _open(x0, x1, y0, y1, _door_x if z < 1.0 else -100.0):
+		_face(kit, _at(part[0], part[2], z), _at(part[1], part[2], z), _at(part[1], part[3], z), _at(part[0], part[3], z), (_turn * Vector3(0, 0, inward)).normalized(),
+			colour if kit != _plaster else _plastered(colour), every_m)
 
 
 ## Längswand bei x. facing: 1 zeigt nach rechts in die Halle.
 func _side_wall(x: float, facing: float, y0: float, y1: float, colour: Color, kit: MeshTools = _plaster, every_m := 3.0, z0 := 0.0, z1 := -1.0) -> void:
 	var to := length if z1 < 0.0 else z1
-	_face(kit, _at(x, y0, z0), _at(x, y0, to), _at(x, y1, to), _at(x, y1, z0), Vector3(facing, 0, 0), colour if kit != _plaster else _plastered(colour), every_m)
+	for part: Array in _open(z0, to, y0, y1, _door_z if x == 0.0 else -100.0):
+		_face(kit, _at(x, part[2], part[0]), _at(x, part[2], part[1]), _at(x, part[3], part[1]), _at(x, part[3], part[0]), Vector3(facing, 0, 0),
+			colour if kit != _plaster else _plastered(colour), every_m)
 
 
 static func _plastered(colour: Color) -> Color:
@@ -536,7 +665,6 @@ func _concrete_beams() -> void:
 	# Abgestelltes Material an der Außenwand, wie auf den Fotos
 	for i in 5:
 		_paint.box(_at(width - 1.0, 0.45, nose_m + 66.0 + 2.2 * i), Vector3(1.1, 0.9 + 0.35 * (i % 3), 1.6), Color(0.62, 0.45, 0.26).darkened(0.08 * (i % 2)))
-	entry = PackedVector3Array([_at(tracks[1] + 0.6, 0.0, 0.55), _at(tracks[1] + 0.8, 0.0, 1.7)])
 
 
 func _exit_sign(at: Vector3) -> void:
@@ -616,6 +744,13 @@ func _concrete_gable() -> void:
 			_paint.box(Vector3(0.12, 2.35, z - 1.9 + 0.95 * i), Vector3(0.08, 4.7, 0.10), GREEN)
 		for y: float in [0.08, 1.2, 2.35, 3.5, 4.65]:
 			_paint.box(Vector3(0.12, y, z), Vector3(0.07, 0.09, 3.8), GREEN)
+		if z < length / 2.0:      # die beiden Tore zum Hof auch von draußen
+			_paint.box(Vector3(-0.04, 2.35, z), Vector3(0.04, 4.7, 3.8), Color(0.17, 0.21, 0.24).darkened(0.7 * (1.0 - _day)))
+			_paint.box(Vector3(-0.07, 0.6, z), Vector3(0.04, 1.2, 3.8), GREEN.darkened(0.1))
+			for i in 5:
+				_paint.box(Vector3(-0.09, 2.35, z - 1.9 + 0.95 * i), Vector3(0.06, 4.7, 0.10), GREEN)
+			for y: float in [0.08, 1.2, 2.35, 3.5, 4.65]:
+				_paint.box(Vector3(-0.09, y, z), Vector3(0.05, 0.09, 3.8), GREEN)
 	_floor("asphalt", 3.0, Color(0.26, 0.215, 0.175), func(x: float, z: float) -> float:
 		return 0.86 + 0.48 * _from_above(x, z, 4.2) + _day * (0.22 * exp(-x / 3.0) + 0.22 * exp(-(width - x) / 3.0) + (0.8 * exp(-Vector2(x, (z - 7.0) / 1.6).length() / 5.0))))
 	_rails(Color(0.34, 0.205, 0.125))
@@ -645,10 +780,6 @@ func _concrete_gable() -> void:
 	for z: float in [44.0, 104.0, 164.0]:
 		_extinguisher(Vector3(0.0, 0.0, z), 1.0)
 	_wires(_clear)
-	entry = PackedVector3Array([Vector3(0.55, 0.0, cross), Vector3(1.8, 0.0, cross)])
-	# Tür in der linken Wand am Ende des Überwegs
-	_paint.box(Vector3(0.05, 1.06, cross), Vector3(0.08, 2.12, 1.06), STEEL)
-	_paint.box(Vector3(0.09, 1.03, cross), Vector3(0.05, 2.04, 0.94), Color(0.52, 0.56, 0.54))
 
 
 ## Satteldachbinder: Steg mit fünf runden Öffnungen, breiter Untergurt mit Staub auf der Kante.
@@ -697,7 +828,10 @@ func _gable_beam(left: float, ridge: float, right: float, z: float, under: float
 
 
 func _end_gable(a: Vector2, b: Vector2, z: float, inward: float, under: float, colour: Color) -> void:
-	_face(_plaster, Vector3(a.x, 0, z), Vector3(b.x, 0, z), Vector3(b.x, b.y - under, z), Vector3(a.x, a.y - under, z), Vector3(0, 0, inward), _plastered(colour), 3.0)
+	var top := func(x: float) -> float: return lerpf(a.y, b.y, (x - a.x) / (b.x - a.x)) - under
+	for part: Array in _open(a.x, b.x, 0.0, DOOR_HIGH_M + 1.0, _door_x if z < 1.0 else -100.0):
+		_face(_plaster, Vector3(part[0], part[2], z), Vector3(part[1], part[2], z), Vector3(part[1], top.call(part[1]), z), Vector3(part[0], top.call(part[0]), z),
+			Vector3(0, 0, inward), _plastered(colour), 3.0)
 
 
 ## Fensterband in einer Längswand.
@@ -766,8 +900,6 @@ func _open_truss() -> void:
 	_outside(PAVING, STEEL, CONCRETE, UNDERSIDE)
 	_rails(Color(0.38, 0.35, 0.31))
 	_wires(_clear)
-	entry = PackedVector3Array([Vector3(own_x - 5.6, 0.0, -6.5), Vector3(own_x - 3.0, 0.0, -1.2)])
-	entry_door = false
 
 
 ## Aufgesetzte Laterne: Öffnung im Dach mit Lichtbändern an beiden Seiten.
@@ -813,19 +945,11 @@ func _outside(paving: Color, steel: Color, concrete: Color, underside: Color) ->
 	_paint.box(Vector3(-15.0, 5.75, 23.0), Vector3(21.0, 0.30, 62.0), underside.darkened(0.25))
 	var random := RandomNumberGenerator.new()
 	random.seed = 3
-	var trees := MultiMesh.new()
-	trees.transform_format = MultiMesh.TRANSFORM_3D
-	trees.use_colors = true        # nachts stehen sie im Dunkeln, das Licht der Halle reicht nicht bis dorthin
-	trees.mesh = Vegetation._plant_mesh(Vegetation.SHAPES[0], _surfaces.bark(), _surfaces.foliage("laub", 0.05), random)
-	trees.instance_count = 44
-	for i in trees.instance_count:
+	var places: Array[Vector3] = []
+	for i in 44:
 		var x := random.randf_range(width + 13.0, width + 45.0) if i < 30 else random.randf_range(-60.0, 75.0)
-		var z := random.randf_range(-30.0, length + 35.0) if i < 30 else random.randf_range(-90.0, -52.0)
-		trees.set_instance_transform(i, Transform3D(Basis(Vector3.UP, random.randf() * TAU).scaled(Vector3.ONE * random.randf_range(1.0, 1.7)), Vector3(x, 0, z)))
-		trees.set_instance_color(i, Color(_day, _day, _day))
-	var grove := MultiMeshInstance3D.new()
-	grove.multimesh = trees
-	add_child(grove)
+		places.append(Vector3(x, 0, random.randf_range(-30.0, length + 35.0) if i < 30 else random.randf_range(-90.0, -52.0)))
+	_grove(places, random)
 
 
 # --- Frankfurt (Oder): grüne Fachwerkbinder, verglaste Firste ---------------------------------------------------------------
@@ -900,7 +1024,6 @@ func _green_truss() -> void:
 		_extinguisher(_at(0.0, 0.0, z), 1.0)
 		_extinguisher(_at(width, 0.0, z), -1.0)
 	_wires(_clear)
-	entry = PackedVector3Array([_at(tracks[2] + 0.5, 0.0, 0.55), _at(tracks[2] + 0.7, 0.0, 1.7)])
 
 
 ## Verglaster First längs der Halle.
@@ -983,10 +1106,6 @@ func _workshop() -> void:
 	for i in range(2, _frames.size(), 4):
 		_extinguisher(_at(0.42, 0.0, _frames[i]), 1.0)
 	_wires(5.95)
-	var door := (tracks[0] + tracks[1]) / 2.0
-	_paint.box(_at(door, 1.07, 0.06), Vector3(1.06, 2.14, 0.06), DARK)
-	_paint.box(_at(door, 1.04, 0.09), Vector3(0.94, 2.06, 0.05), Color(0.60, 0.62, 0.62))
-	entry = PackedVector3Array([_at(door, 0.0, 0.55), _at(door, 0.0, 1.7)])
 
 
 ## Oberlicht quer zur Halle: verglaster First, darunter ein weißes Dreigurtfachwerk aus Rohren.

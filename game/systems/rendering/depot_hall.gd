@@ -127,8 +127,8 @@ func _build_original(surfaces: Surfaces, plan: Dictionary, day: float, others: A
 		_mobile_stand(kit)
 	else:
 		_stairs(kit)
-	if original.entry_door:
-		_front_door(kit)
+	if original.out != Vector3.ZERO:
+		_front_door(kit, original.door + original.position - original.out * 0.03, -original.out, false, "Werkstatt" if plan.use == "workshop" else "Abstellhalle")
 	_mesh(kit, _painted())
 	_lamps(0.34)
 	air.background_color = original.sky
@@ -152,7 +152,8 @@ func _invented(surfaces: Surfaces) -> void:
 	_roof(kit, front, back)
 	_tracks(kit, front, back)
 	_furniture(kit, front, back)
-	_front_door(kit)
+	var inward := ((_entry[1] - _entry[0]) * Vector3(1, 0, 1)).normalized()
+	_front_door(kit, _entry[0] * Vector3(1, 0, 1) + inward * Stroll.GATE_M, inward, true, "Abstellhalle")
 	_mesh(kit, _painted())
 	_signs(front)
 	_lights(front, back)
@@ -499,32 +500,38 @@ func stroller(floors: PackedFloat32Array, stuck := -1) -> Stroll:
 		out.blocks.append(Rect2(-out.car_half_m, 0.0, out.car_half_m * 2.0, _length))
 		out.blocks.append_array(_blocks)
 	else:
-		var open := original.entry_door == false
+		var open := original.out == Vector3.ZERO
 		var into := original.position
 		var lean := original.lean()
-		var room := Vector3(3.2, 1.6, 10.0) if open else Vector3.ZERO       # unter dem offenen Dach geht es ein Stück hinaus
+		var room := Vector3(3.2, 1.6, 17.0) if open else Vector3.ZERO       # unter dem offenen Dach geht es ein Stück hinaus
 		out.span = Vector2(into.x - room.x, into.x + original.width + room.y)
 		out.front = Vector2(into.z - lean * into.x - room.z, lean)
 		out.back = Vector2(into.z - lean * into.x + original.length + room.y, lean)
 		for solid in original.solids:
 			if solid.position.y < 1.4 and solid.end.y > 0.3:
 				out.blocks.append(Rect2(solid.position.x + into.x, solid.position.z + into.z, solid.size.x, solid.size.z))
+	if original and original.out != Vector3.ZERO:
+		# Der Hof vor der Tür: zehn Meter zu beiden Seiten, vierzehn hinaus
+		var door := original.door + original.position
+		out.door_at = Vector2(door.x, door.z)
+		out.yard_out = Vector2(original.out.x, original.out.z)
+		var across := out.yard_out.orthogonal() * 10.0
+		out.yard = Rect2(out.door_at - across, Vector2.ZERO).expand(out.door_at + across).expand(out.door_at - across + out.yard_out * 14.0).expand(out.door_at + across + out.yard_out * 14.0)
 	out.has_gate = _leaf != null
 	out.start()
 	return out
 
 
-## Wand mit Tür gleich hinter dem Eingang. Die Wand ist nur von außen zu sehen, drinnen stört sie nicht.
-func _front_door(kit: MeshTools) -> void:
-	var dir := ((_entry[1] - _entry[0]) * Vector3(1, 0, 1)).normalized()
-	var at := (_entry[0] * Vector3(1, 0, 1)) + dir * Stroll.GATE_M
+## Tür bei at mit Blick dir hinein. walled: mit eigener Wand darum, nur von außen zu sehen. Die Hallen nach dem Original haben ihre eigene.
+func _front_door(kit: MeshTools, at: Vector3, dir: Vector3, walled: bool, title: String) -> void:
 	var right := dir.cross(Vector3.UP)
 	var half := Stroll.GATE_HALF_M
 	var wall := func(x0: float, x1: float, y0: float, y1: float) -> void:
 		kit.quad(at + right * x0 + Vector3.UP * y0, at + right * x1 + Vector3.UP * y0, at + right * x1 + Vector3.UP * y1, at + right * x0 + Vector3.UP * y1, -dir, DOOR_WALL)
-	wall.call(-9.0, -half, 0.0, 9.0)
-	wall.call(half, 9.0, 0.0, 9.0)
-	wall.call(-half, half, GATE_HIGH_M, 9.0)
+	if walled:
+		wall.call(-9.0, -half, 0.0, 9.0)
+		wall.call(half, 9.0, 0.0, 9.0)
+		wall.call(-half, half, GATE_HIGH_M, 9.0)
 	var turn := Basis(right, Vector3.UP, -dir)
 	for side: float in [-1.0, 1.0]:
 		kit.box(at + right * side * (half + 0.035) + Vector3.UP * (GATE_HIGH_M + 0.07) / 2.0, Vector3(0.07, GATE_HIGH_M + 0.07, 0.10), STEEL, turn)
@@ -543,7 +550,7 @@ func _front_door(kit: MeshTools) -> void:
 	made.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_leaf.add_child(made)
 	var sign := Label3D.new()
-	sign.text = "Abstellhalle\nZutritt nur für Personal"
+	sign.text = "%s\nZutritt nur für Personal" % title
 	sign.font_size = 40
 	sign.pixel_size = 0.0016
 	sign.outline_size = 0

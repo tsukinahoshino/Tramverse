@@ -50,8 +50,6 @@ func show_choice() -> void:
 			show_plan(), true))
 	if lines.size() > 1:
 		left.append_array([_menu._heading("Linie"), TvLook.choice(Array(lines), lines.find(_line), func(i: int) -> void: _line = lines[i], 4)])
-	if pool.size() > 1:
-		left.append_array([_menu._heading("Wagen"), _menu.car_picker("Zufällig zugeteilt")])
 	left.append_array([_menu._heading("Dienstbeginn"), TvLook.choice(STARTS.map(func(row: Array) -> String: return row[0]), _start, func(i: int) -> void: _start = i, 2),
 		_menu._heading("Dienstlänge"), TvLook.choice(TvShift.LENGTH_NAMES, settings.shift_length, func(i: int) -> void: _menu._change(func() -> void: settings.shift_length = i)),
 		_menu._note("Kurz: zwei Fahrten. Mittel: etwa zwei Stunden. Voll: bis acht Stunden mit Pause. An jedem Endhalt wird gespeichert."),
@@ -67,7 +65,7 @@ func new_shift() -> void:
 	var start: int = STARTS[_start][1]
 	var chance := seed_value if seed_value >= 0 else int(Time.get_unix_time_from_system()) * 7 + Time.get_ticks_msec()
 	var trips := _menu.timetable.trips()
-	var plan := func(from_s: int) -> bool: return made.plan(_menu.day, trips, _line, from_s, _menu.settings.shift_length, _menu.settings.trouble, pool, chance, StringName(_menu.own_car()), _menu.own_number())
+	var plan := func(from_s: int) -> bool: return made.plan(_menu.day, trips, _line, from_s, _menu.settings.shift_length, _menu.settings.trouble, pool, chance)
 	if not plan.call(start) and not plan.call(0):
 		show_choice()
 		return
@@ -89,19 +87,18 @@ func show_plan() -> void:
 	var last := _trip(shift.trip_ids[-1])
 	list.append(TvLook.label("Ablösung um %s: %s" % [clock(last.end_s), last.names[-1]], 18))
 	var fresh := shift.index == 0
-	var info: Array = [TvLook.label("%s, %s" % [shift.vehicle_name, shift.car_title()], 21), _menu._note("%s Die Wagennummer %s." % ["Zufällig zugeteilt." if shift.wish == &"" else "Von dir gewählt.", "steht in der Wagenparkliste" if shift.real_number else "ist eine Spielnummer"])]
-	if fresh and pool.size() > 1:
-		info.append(_menu.car_picker("Zufällig zugeteilt", func() -> void:
-			shift.choose(StringName(_menu.own_car()), _menu.own_number())
-			write()
-			show_plan()))
+	# Wer in der Halle beginnt, erfährt seinen Wagen erst von der Leitstelle
+	var waiting := fresh and shift.starts_in_hall
+	var info: Array = [TvLook.label("Dein Wagen: Die Leitstelle teilt ihn dir zu." if waiting else "%s, %s" % [shift.vehicle_name, shift.car_title()], 21)]
+	if not waiting:
+		info.append(_menu._note("Von der Leitstelle zugeteilt. Die Wagennummer %s." % ("steht in der Wagenparkliste" if shift.real_number else "ist eine Spielnummer")))
 	if shift.sick > 0:
 		info.append(TvLook.label("%d %s heute krankgemeldet. %s" % [shift.sick, "Person ist" if shift.sick == 1 else "Personen sind", "Es fallen %d Fahrten aus, an den Halten warten mehr Leute." % shift.cancelled.size() if not shift.cancelled.is_empty() else "Alle Fahrten sind trotzdem besetzt."], 18))
 	else:
 		info.append(TvLook.label("Alle Dienste sind besetzt.", 18))
 	if fresh and shift.starts_in_hall:
-		info.append(TvLook.label("Dienstbeginn %s in der Halle. Du machst den Rundgang und rüstest den Wagen auf." % clock(shift.clock), 18))
-		info.append(TvLook.button("In die Halle", func() -> void: _menu.start_pressed.emit(hall_session()), true))
+		info.append(TvLook.label("Dienstbeginn %s auf dem Betriebshof. Dort ruft dich die Leitstelle an. Danach machst du den Rundgang und rüstest auf." % clock(shift.clock), 18))
+		info.append(TvLook.button("Auf den Hof", func() -> void: _menu.start_pressed.emit(hall_session()), true))
 	elif fresh:
 		var told := shift.faults.slice(0, 1)
 		info.append(TvLook.label("Du übernimmst den Wagen am Halt %s. %s" % [_trip(shift.trip_id()).names[0], "Übergabezettel: %s." % TvFault.CATALOG[told[0].id].label if not told.is_empty() else "Übergabezettel: keine Mängel."], 18))
@@ -148,6 +145,18 @@ func signs() -> PackedStringArray:
 		if out.size() < 3:
 			out.append(name)
 	return out
+
+
+## Was die Leitstelle zum Dienstbeginn sagt. track: Nummer des Gleises in der Halle, leer ohne.
+func call_text(track: String) -> String:
+	var trip := _trip(shift.trip_id())
+	@warning_ignore("integer_division")
+	var hour := shift.clock / 3600 % 24
+	var greeting := "Guten Morgen" if hour >= 3 and hour < 10 else "Guten Tag" if hour >= 10 and hour < 18 else "Guten Abend"
+	var where := "" if track == "" else " auf Gleis %s" % track
+	var car := "%s, %s%s" % [shift.vehicle_name, shift.car_title(), where]
+	var opening := "%s, hier ist die Leitstelle. Dein Wagen ist heute: %s." % [greeting, car] if shift.swaps == 0 else "Hier ist die Leitstelle. Dann nimm diesen: %s." % car
+	return "%s\nLinie %s, Abfahrt %s ab %s nach %s." % [opening, shift.line, clock(trip.start_s), trip.names[0], trip.destination]
 
 
 ## Mängelbuch nach dem Aufrüsten.
@@ -200,9 +209,70 @@ func show_between(report: Dictionary) -> void:
 	elif wait > 3:
 		right.append(_menu._note("Dazwischen liegen %d min außerhalb des abgebildeten Netzes. Die Uhr springt weiter." % wait))
 	right.append(TvLook.button("Weiter", start_trip, true))
+	if _break_s() >= 120:
+		right.append(TvLook.button("%s machen" % ("Pause" if _break_s() >= 600 else "Kurze Pause"), show_break.bind(report)))
+	right.append(TvLook.button("Bei der Leitstelle nachfragen", show_inquiry.bind(report)))
 	right.append(TvLook.button("Dienst unterbrechen, Stand ist gespeichert", func() -> void: _menu.quit_pressed.emit()))
 	_menu._page("Endhalt", "Fahrt %d von %d geschafft" % [shift.index, shift.trip_ids.size()], [_menu._column(left), _menu._column(right)])
 	_menu.leave = func() -> void: _menu.quit_pressed.emit()      # der Stand ist gespeichert
+
+
+## Zeit für eine Pause am Endhalt: bis der Wagen wieder am Bahnsteig stehen muss.
+func _break_s() -> int:
+	return maxi(_trip(shift.trip_id()).start_s - TvShift.PLATFORM_LEAD_S - shift.clock, 0)
+
+
+## Pause am Endhalt. Die Uhr läuft bis kurz vor die Abfahrt, das ist Spielregel.
+func show_break(report: Dictionary) -> void:
+	var seconds := _break_s()
+	shift.clock += seconds
+	write()
+	@warning_ignore("integer_division")
+	var minutes := seconds / 60
+	_menu._page("Pause", "Bis %s" % clock(shift.clock), [_menu._column([
+		TvLook.label("Du hast %d min Pause gemacht." % minutes, 24),
+		TvLook.label("Um %s ist Abfahrt nach %s." % [clock(_trip(shift.trip_id()).start_s), _trip(shift.trip_id()).destination], 19),
+		TvLook.button("Weiter zur Abfahrt", start_trip, true),
+		TvLook.button("Bei der Leitstelle nachfragen", show_inquiry.bind(report)),
+		TvLook.button("Zurück", show_between.bind(report))])])
+	_menu.leave = show_between.bind(report)
+
+
+## Was die Leitstelle auf Nachfrage weiß: Plan, Krankmeldungen, der Wagen und die Ablösung.
+func service_news() -> PackedStringArray:
+	var trip := _trip(shift.trip_id())
+	var out := PackedStringArray()
+	var slack := trip.start_s - shift.clock
+	if slack >= 0:
+		out.append("Du liegst im Plan. Abfahrt um %s nach %s." % [clock(trip.start_s), trip.destination])
+	else:
+		out.append("Du bist %d min hinter dem Plan. Fahr los, sobald alle drin sind." % ceili(-slack / 60.0))
+	if not shift.cancelled.is_empty():
+		out.append("Heute sind Leute krank, %d Fahrten fallen aus. Rechne mit vollen Bahnsteigen." % shift.cancelled.size())
+	elif shift.sick > 0:
+		out.append("Es gibt Krankmeldungen, aber alle Fahrten sind besetzt.")
+	else:
+		out.append("Alle Dienste sind besetzt.")
+	var open := shift.reported.keys().filter(func(id: StringName) -> bool: return shift.find(id) != null)
+	if open.is_empty():
+		out.append("Zu deinem Wagen liegt nichts vor.")
+	else:
+		out.append("Zu deinem Wagen ist noch offen: %s." % ", ".join(open.map(func(id: StringName) -> String: return TvFault.CATALOG[id].label)))
+	var left := shift.trip_ids.size() - shift.index
+	out.append("%s bis zur Ablösung um %s." % ["Noch eine Fahrt" if left == 1 else "Noch %d Fahrten" % left, clock(_trip(shift.trip_ids[-1]).end_s)])
+	if shift.relief_late_s > 0:
+		@warning_ignore("integer_division")
+		out.append("Deine Ablösung kommt %d min später." % (shift.relief_late_s / 60))
+	return out
+
+
+func show_inquiry(report: Dictionary) -> void:
+	var parts: Array = [TvLook.label("„Leitstelle, ich höre.“", 22)]
+	for line in service_news():
+		parts.append(TvLook.label(line, 19))
+	parts.append(TvLook.button("Zurück", show_between.bind(report), true))
+	_menu._page("Leitstelle", "Nachfrage am Endhalt", [_menu._column(parts)])
+	_menu.leave = show_between.bind(report)
 
 
 ## Die Leitstelle bittet um eine Zusatzfahrt.

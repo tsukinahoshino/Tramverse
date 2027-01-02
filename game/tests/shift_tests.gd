@@ -218,14 +218,19 @@ func _hall() -> void:
 	shift.faults = [TvFault.new(&"wiper-out"), TvFault.new(&"bell-out"), TvFault.new(&"flat-wheel")]
 	pages.show_plan()
 	await process_frame
-	_check(_texts(_app.menu).contains("Ablösung um") and _texts(_app.menu).contains("In die Halle"), "Dienstplan nennt Fahrten und Ablösung")
-	_check(_press(_app.menu, "In die Halle"), "Knopf zur Halle")
+	_check(_texts(_app.menu).contains("Ablösung um") and _texts(_app.menu).contains("Die Leitstelle teilt ihn dir zu") and not _texts(_app.menu).contains(shift.car_title()), "Dienstplan nennt Fahrten und Ablösung, den Wagen noch nicht")
+	_check(_press(_app.menu, "Auf den Hof"), "Knopf zum Betriebshof")
 	if not await _ready(func() -> bool: return _app.driving, 40.0, "Halle wird geladen"):
 		return
 	var hall: TvHallPanel = _app._hall
 	_check(hall != null and hall.walking(), "Rundgang beginnt")
 	_check(_app._pad != null and _app.systems.rendering._stroll != null and _app.systems.rendering._cameras.fixed != null, "Der Spieler steht zu Fuß am Eingang")
-	_check(not _press(hall, "Weiter") and _texts(hall).contains("Öffne eine Wagentür"), "Kein Weiter, das Feld nennt die Aufgaben")
+	_check(hall.calling() and _texts(hall).contains("Die Leitstelle ruft an"), "Auf dem Hof ruft die Leitstelle an")
+	_check(_press(hall, "Annehmen") and _texts(hall).contains(shift.car_title()) and _texts(hall).contains("Linie %s" % shift.line), "Sie nennt Wagen und Linie")
+	await process_frame
+	_check(_press(hall, "Verstanden") and not hall.calling(), "Aufgelegt")
+	await process_frame
+	_check(not _press(hall, "Weiter") and _texts(hall).contains("Öffne eine Wagentür") and _texts(hall).contains(shift.car_title()), "Kein Weiter, das Feld nennt Wagen und Aufgaben")
 	_app.hud.show_frame(_app.systems.simulation.snapshot(), true)
 	_check(not _app.hud.status.visible, "In der Halle keine Hinweise vom Streckengleis")
 	_ticks(0.5)
@@ -313,32 +318,52 @@ func _hall() -> void:
 	_check(shift.missed == ([&"flat-wheel"] as Array[StringName]), "Übersehen: Flachstelle")
 
 
-## Der gewünschte Wagen gilt im Dienst, in der Halle und als Ersatz.
+## Im Dienst teilt die Leitstelle zu: Die Wagenwahl der Freien Fahrt gilt dort nicht.
 func _choice() -> void:
 	var pages: TvShiftPages = _app.menu.shifts
 	if pages.pool.size() < 2:
 		return
-	for entry: Array in pages.pool:
-		_app.menu._car = entry[0]
-		for seed_value in 5:
-			pages.seed_value = seed_value
-			pages.new_shift()
-			_check(pages.shift.vehicle == StringName(entry[0]), "Dienst mit %s statt %s" % [entry[1], pages.shift.vehicle_name])
-		await process_frame
-		_check(_texts(_app.menu).contains("Von dir gewählt") and pages.hall_session().vehicle == entry[0] and pages.trip_session().vehicle == entry[0], "%s steht im Dienstplan" % entry[1])
-		var before := pages.shift.car_number
-		pages.shift.swap_vehicle()
-		var numbers: Array = entry[2].numbers
-		_check(pages.shift.vehicle == StringName(entry[0]) and (numbers.size() < 2 or pages.shift.car_number != before), "Ersatz ist ein anderer Wagen derselben Bauart")
-	pages.new_shift()
-	pages.show_plan()
+	_app.menu._car = pages.pool[0][0]
+	var seen := {}
+	for seed_value in 12:
+		pages.seed_value = seed_value
+		pages.new_shift()
+		seen[pages.shift.vehicle] = true
+		_check_quiet(pages.shift.wish == &"", "Dienst %d ohne Wunsch" % seed_value)
 	await process_frame
-	var picker: OptionButton = _app.menu.find_children("Wagenwahl", "OptionButton", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion())[-1]
-	picker.item_selected.emit(1)
-	_check(pages.shift.vehicle == StringName(pages.pool[0][0]), "Umwählen im Dienstplan")
-	var back := TvShift.restore(JSON.parse_string(JSON.stringify(pages.shift.save())), _app.menu.timetable, pages.pool)
-	_check(back != null and back.wish == pages.shift.wish, "Der Wunsch bleibt gespeichert")
+	_check(seen.size() > 1, "Trotz Wahl in der Freien Fahrt kommen verschiedene Wagen (%d)" % seen.size())
+	var before := [pages.shift.vehicle, pages.shift.car_number]
+	pages.shift.swap_vehicle()
+	_check([pages.shift.vehicle, pages.shift.car_number] != before, "Ersatz ist ein anderer Wagen")
+	pages.write()
+	var back := pages.read()
+	_check(back != null and back.vehicle == pages.shift.vehicle, "Der Wagen bleibt gespeichert")
 	_app.menu._car = ""
+
+
+## Am Endhalt: bei der Leitstelle nachfragen und Pause machen, wenn Zeit ist.
+func _terminus() -> void:
+	var pages: TvShiftPages = _app.menu.shifts
+	var shift := pages.shift
+	_check(_press(_app.menu, "Bei der Leitstelle nachfragen"), "Nachfragen am Endhalt")
+	await process_frame
+	_check(_texts(_app.menu).contains("bis zur Ablösung"), "Die Leitstelle nennt den Stand: %s" % [pages.service_news()])
+	_check(_press(_app.menu, "Zurück"), "Zurück zum Endhalt")
+	await process_frame
+	var saved := shift.clock
+	var trip := pages._trip(shift.trip_id())
+	shift.clock = trip.start_s - 900
+	pages.show_between({})
+	await process_frame
+	_check(_press(_app.menu, "Pause machen"), "Bei genug Zeit gibt es eine Pause")
+	await process_frame
+	_check(shift.clock == trip.start_s - TvShift.PLATFORM_LEAD_S and _texts(_app.menu).contains("12 min Pause"), "Die Uhr läuft bis kurz vor die Abfahrt")
+	_check(_press(_app.menu, "Zurück"), "Zurück")
+	await process_frame
+	_check(not _texts(_app.menu).contains("Pause machen"), "Danach ist keine Zeit für eine zweite")
+	shift.clock = saved
+	pages.show_between({})
+	await process_frame
 
 
 ## Ein Finger auf der Bildschirmstelle.
@@ -357,7 +382,13 @@ func _round_trip(hall: TvHallPanel) -> void:
 	var room: Node3D = view._hall
 	var side: float = room._profile.width_m.value / 2.0 + 0.75
 	if view._stroll.has_gate:
-		_check(foot.use(&"gate", view._stroll.yaw), "Die Hallentür geht von Hand auf")
+		var gate: Vector3 = view._stroll.entry[1]
+		if view._stroll.yard_out != Vector2.ZERO:
+			var step: Vector2 = view._stroll.door_at + view._stroll.yard_out * 1.2
+			_check(foot.walk_to(Vector3(step.x, 0, step.y)), "Über den Hof zur Tür")
+			gate = Vector3(view._stroll.door_at.x, 0, view._stroll.door_at.y)
+		var way := Vector2(gate.x - view._stroll.feet.x, gate.z - view._stroll.feet.z)
+		_check(foot.use(&"gate", atan2(-way.x, -way.y)), "Die Hallentür geht von Hand auf")
 	_check(foot.walk_to(room._entry[1]) and foot.walk_to(Vector3(2.4, 0, -3.4)), "Vom Eingang vor den Wagen")
 	await process_frame
 	_check(hall._here == &"front" and _press(hall, TvFault.CATALOG[&"wiper-out"].sign), "Der Wischer fällt vorn auf")
@@ -405,7 +436,7 @@ func _desks() -> void:
 		pages.shift.faults = []
 		pages.show_plan()
 		await process_frame
-		_check(_press(_app.menu, "In die Halle"), "%s: Knopf zur Halle" % entry[1])
+		_check(_press(_app.menu, "Auf den Hof"), "%s: Knopf zum Betriebshof" % entry[1])
 		if not await _ready(func() -> bool: return _app.driving and _app._hall != null, 60.0, "%s: Halle wird geladen" % entry[1]):
 			return
 		var hall: TvHallPanel = _app._hall
@@ -531,6 +562,9 @@ func _trips() -> void:
 			_check(_texts(_app.menu).contains("Endhalt") and shift.index == 1, "Bericht am Endhalt")
 			var again := pages.read()
 			_check(again != null and again.index == 1 and again.vehicle == shift.vehicle and again.reports.size() == 1, "Der Stand ist gespeichert und lesbar")
+			await _terminus()
+			if _aborted:
+				return
 			_check(_press(_app.menu, "Weiter"), "Weiter zur nächsten Fahrt")
 			if not await _ready(func() -> bool: return _app.driving, 40.0, "Die nächste Fahrt beginnt"):
 				return

@@ -22,6 +22,8 @@ Front nach +z, y nach oben, Ursprung in Fahrzeugmitte auf Schienenoberkante, kei
 | `Light_Front`, `Light_Rear`, `Light_Brake`, `Light_Blinker_L`, `Light_Blinker_R` | Leuchten, vom Spiel geschaltet |
 | `Cockpit_Interior` | nur Boden, Sitz und Rückwand. Das Pult kommt aus `cab.scn` |
 | `Coupler_01` … | Kupplung, fest am Wagenkasten. Zwischen gekuppelten Wagen ein eigener Knoten im Drehbolzen, der zum Nachbarwagen schwenkt |
+| `Zierde_01` … | Aufsatzteile am Wagenkasten, zum Beispiel Sicken und Wappen |
+| `Pantograph_FrontLowerArm`, `Pantograph_FrontUpperArm` | nur beim Scherenstromabnehmer: vordere Hälfte, Spiegelbild der hinteren. Im Paket heißen die Knoten wie Unter- und Oberarm mit angehängtem `Vorn` |
 
 Farben landen in den Eckpunkten, damit alle Fahrzeuge die Materialien des Pakets teilen. Erlaubt sind Materialnamen mit den Anfängen aus `MATERIALS` in `model_vehicle.gd`. Texturen werden nicht übernommen.
 
@@ -103,7 +105,12 @@ Zwei gekuppelte Wagen sind im Spiel ein Fahrzeug mit einem Gelenk der Art `coupl
 - **Modell:** `build_tramverse_fleet.py` baut mit `wagen=2` beide Wagen mit Kupplung nur dazwischen. Ändert sich die Front, Farbe oder Anzeige des einzelnen Wagens, auch den Doppelzug neu exportieren.
 - **Profil:** `units=2` in `tools/vehicle_profiles.py` verdoppelt Masse, Leistung und Plätze. Die Kästen an der Kupplung reichen bis zur Kuppelebene.
 - **Fahren:** `articulation.gd` stellt jeden Wagen für sich aufs Gleis und hält die Drehbolzen auf 1,64 m Abstand. Alle Türen, Motoren und Bremsen folgen dem vorderen Fahrerstand.
+- **Kupplung:** breiter Scharfenbergkopf mit Kontaktkasten darunter, schwarze Plane über der Kupplung des vorderen Wagens und durchhängendes Kabel, nach einem Foto der Wagen 713 und 723 von Bernd Kittendorf (2014). Nur angesehen, Maße geschätzt.
 - **Angenommen:** Länge der Kupplung, gleichzeitig gehobene Stromabnehmer, volle Steuerung aller Türen. Wagennummern tragen die Züge nicht.
+
+## Sonderwagen
+
+`operation.assignment: special` (Vertrag 1.12.0) kennzeichnet Wagen, die kein Kurs und kein Dienst zugeteilt bekommt. Sie fahren nur, wenn jemand sie auswählt. Der erste ist der KT4D-Prototyp 001 in Potsdam, siehe `vehicles-src/kt4d-001-potsdam/README.md`.
 
 ## Vorbildbezogene Wischer und Türwarnleuchten
 

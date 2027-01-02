@@ -209,6 +209,7 @@ MUTATIONS = [
     ("V5", W, "Weitergabe des Modells", unclear_model),
     ("V5", W, "Platzhalter", real_city),
     ("F8", E, "fährt keinen Fahrgastkurs", lambda d: (work_car(d), d["timetable"]["courses"][0]["vehicle_ids"].append("vh-zwei"))),
+    ("F8", E, "ist ein Sonderwagen", lambda d: (d["vehicles"][VEH]["operation"].update(assignment="special"), d["timetable"]["courses"][0].update(vehicle_ids=[VEH]))),
     ("V7", E, "andere Spurweite", lambda d: work_car(d).update(gauge_mm={**d["vehicles"][VEH]["gauge_mm"], "value": 1435})),
     ("V7", W, "Gast aus Cottbus", lambda d: work_car(d, home="Cottbus")),
     ("V9", E, "die der Wagen nicht hat", lambda d: work_car(d, attachments=[{"id": "pflug", "kind": "snowplow", "fleet_number": "8", "end": "front", "tasks": ["snow_clearing"], "meta": "mt-testfeld"}])),

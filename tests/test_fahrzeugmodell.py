@@ -26,7 +26,8 @@ VEHICLES = {name: f"vh-{name}" for names in CITIES.values() for name in names}
 # Doppeltraktion: zwei gekuppelte Wagen als ein Fahrzeug
 COUPLED = ["combino-advanced3-doppel-erfurt", "combino-classic-doppel-erfurt"]
 CITIES["erfurt-current"] += COUPLED
-VEHICLES |= {name: f"vh-{name}" for name in COUPLED}
+CITIES["potsdam-current"].append("kt4d-001-potsdam")
+VEHICLES |= {name: f"vh-{name}" for name in [*COUPLED, "kt4d-001-potsdam"]}
 both = pytest.mark.parametrize("name", VEHICLES)
 needs_godot = pytest.mark.skipif(not os.environ.get("GODOT"), reason="GODOT nicht gesetzt")
 

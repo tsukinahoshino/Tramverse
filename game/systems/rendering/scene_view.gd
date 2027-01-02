@@ -39,7 +39,7 @@ class Tram:
 	## [Knoten, Ruhelage, Richtung, Weg, nach außen, Nummer der Tür]
 	var leaves: Array[Array] = []
 	var parts := {}
-	## Je Stromabnehmer: [Unterarm, Oberarm, Wippe, Fuß, Länge unten, Länge oben, Wippe abgesenkt, Wippe gehoben, Ruhe-Knie]
+	## Je Stromabnehmer: [Unterarm, Oberarm, Wippe, Fuß, Länge unten, Länge oben, Wippe abgesenkt, Wippe gehoben, Ruhe-Knie, vordere Hälfte einer Schere]
 	var arms: Array[Array] = []
 	var lift := -1.0
 	## Je Kupplung zwischen zwei Wagen: [hinten am vorderen Wagen, vorn am hinteren Wagen].
@@ -389,7 +389,10 @@ func _tram(vehicle_id: StringName) -> Tram:
 		var foot: Vector3 = nodes[0].position
 		var knee: Vector3 = nodes[1].position
 		var low: Vector3 = nodes[2].position
-		tram.arms.append([nodes[0], nodes[1], nodes[2], foot, knee.distance_to(foot), low.distance_to(knee), low, Vector3(0, WIPER_M, foot.z + 0.20), knee])
+		# Ein Scherenstromabnehmer hat zusätzlich eine vordere Hälfte. Sie läuft gespiegelt mit, der Kopf steigt dann senkrecht.
+		var front := [tram.scene.get_node_or_null(paths[0] + "Vorn"), tram.scene.get_node_or_null(paths[1] + "Vorn")]
+		var scissor: bool = front[0] != null and front[1] != null
+		tram.arms.append([nodes[0], nodes[1], nodes[2], foot, knee.distance_to(foot), low.distance_to(knee), low, Vector3(0, WIPER_M, low.z if scissor else foot.z + 0.20), knee, front if scissor else []])
 	return tram
 
 
@@ -456,6 +459,10 @@ static func _raise(tram: Tram, lift: float) -> void:
 		arm[1].position = knee
 		arm[1].rotation.x = _angle(head - knee) - _angle((arm[6] as Vector3) - (arm[8] as Vector3))
 		arm[2].position = head
+		if arm[9]:
+			arm[9][0].rotation.x = -arm[0].rotation.x
+			arm[9][1].rotation.x = -arm[1].rotation.x
+			arm[9][1].position = Vector3(knee.x, knee.y, arm[9][0].position.z + foot.z - knee.z)
 
 
 static func _angle(way: Vector3) -> float:

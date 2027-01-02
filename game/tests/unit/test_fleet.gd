@@ -18,7 +18,7 @@ func before_each() -> void:
 
 
 func test_numbers_separate_the_combinos() -> void:
-	assert_eq(fleet.size(), 11)
+	assert_eq(fleet.size(), 12)
 	assert_eq(Array(fleet.potsdam_combino_5.fleet_numbers), range(401, 409).map(str))
 	assert_eq(Array(fleet.potsdam_combino_xl_7.fleet_numbers), range(409, 417).map(str))
 	assert_eq(Array(fleet.potsdam_combino_prototype_400.fleet_numbers), ["400"])

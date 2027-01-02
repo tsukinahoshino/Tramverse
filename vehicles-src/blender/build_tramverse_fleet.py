@@ -1322,8 +1322,30 @@ def baue_kupplung(fz, k, wagen, ueberstand):
     z, y_kopf = 0.52, k.y0 + d * ueberstand
     y_bolzen = k.y0 - d * 0.46
 
-    def ring(y, b, h):
-        return [Vector((x, y, z + 0.03 + zz)) for x, zz in rechteck(b, h, 0.035)]
+    def ring(y, b, h, mitte=0.03, rund=0.035):
+        return [Vector((x, y, z + mitte + zz)) for x, zz in rechteck(b, h, rund)]
+
+    if fz.d.get('schaku'):
+        # Erfurter Combino, nach einem Foto der Wagen 713 und 723 (Bernd Kittendorf, 2014): wuchtiger Kopf, über der Kupplung des
+        # vorderen Wagens eine schwarze Plane, darunter hängt das Kabel. Maße geschätzt.
+        t.stab((0, y_bolzen, z - 0.12), (0, y_bolzen, z + 0.14), 0.10, 'fahrwerk', segmente=14)
+        t.loft([ring(y_bolzen, 0.24, 0.18, 0.0), ring(y_kopf - d * 0.34, 0.26, 0.20, 0.01), ring(y_kopf - d * 0.24, 0.46, 0.28),
+                ring(y_kopf - d * 0.05, 0.54, 0.33), ring(y_kopf - d * 0.05, 0.58, 0.36), ring(y_kopf, 0.58, 0.36)], 'fahrwerk')
+        t.drehen([(0, 0), (0.115, 0), (0.095, 0.03), (0.03, 0.10), (0, 0.10)], 'metall', (d * 0.14, y_kopf, z + 0.06), (0, d, 0), 18)
+        t.drehen([(0.07, 0.001), (0.13, 0.001), (0.13, 0.014), (0.07, 0.004)], 'metall', (-d * 0.14, y_kopf, z + 0.06), (0, d, 0), 18)
+        t.quader((0, y_kopf - d * 0.12, z - 0.20), (0.44, 0.22, 0.12), 'fahrwerk')      # Elektrokontakte unter dem Kopf
+        if d > 0:       # Plane, faltig und nach unten durchhängend
+            t.loft([ring(y_kopf - d * tief, b, h, m, 0.09) for tief, b, h, m in
+                    ((0.40, 0.62, 0.40, 0.03), (0.30, 0.70, 0.47, 0.0), (0.21, 0.66, 0.42, 0.03), (0.11, 0.72, 0.49, -0.01), (0.03, 0.68, 0.45, 0.02),
+                     (-0.02, 0.60, 0.38, 0.03))], 'gummi')
+        else:
+            for s in (-1, 1):
+                t.rohr([(s * 0.25, y_kopf + 0.02 + 0.44 * i / 10, z - 0.10 - 0.17 * math.sin(math.pi * i / 10)) for i in range(11)], 0.022, 'gummi', 7)
+        name = fz.nummer("Coupler")
+        ursprung = Vector((0, y_bolzen, z))
+        fz.aus_netz(name, t, ursprung, wagen)
+        fz.notiere(name, wagen=wagen.name, origin=ursprung, kuppelebene=Vector((0, y_kopf, z)))
+        return
 
     t.stab((0, y_bolzen, z - 0.10), (0, y_bolzen, z + 0.12), 0.07, 'fahrwerk', segmente=12)
     t.stab((0, y_bolzen, z), (0, y_kopf - d * 0.14, z), 0.05, 'fahrwerk', segmente=12)
@@ -1568,19 +1590,20 @@ def baue_stromabnehmer(fz, y, z_dach, wagen, gehoben):
 
 
 def baue_scherenstromabnehmer(fz, y, z_dach, wagen, gehoben):
-    """Scherenstromabnehmer nach Fotos des Tw 001. Knotennamen wie beim Einholm; Maße angenähert."""
+    """Scherenstromabnehmer nach Fotos des Tw 001. Die hintere Hälfte heißt wie beim Einholm, die vordere ist ihr Spiegelbild
+    (Pantograph_Front…). So kann die App beide Hälften gegenläufig falten. Maße angenähert."""
     rahmen_z = z_dach + 0.17
     fuss = Vector((0, y, rahmen_z + 0.03))
     oben_z = FAHRDRAHT_Z - 0.10
     weit = 0.78
     if not gehoben:     # Flach abgelegt: die Arme behalten ihre Länge, die Knie wandern nach außen.
-        arm = math.hypot(weit - 0.12, (oben_z - fuss.z) / 2)
+        arm = math.hypot(weit - 0.08, (oben_z - fuss.z) / 2)
         oben_z = fuss.z + 0.10
-        weit = 0.12 + math.sqrt(arm ** 2 - 0.05 ** 2)
+        weit = 0.08 + math.sqrt(arm ** 2 - 0.05 ** 2)
     knie_z = (fuss.z + oben_z) / 2
     kopf = Vector((0, y, oben_z))
-    knie = Vector((0, y - weit, knie_z))
-    basis, unten, oben, wippe = Netz(), Netz(), Netz(), Netz()
+    basis, wippe = Netz(), Netz()
+    unten, oben = {-1: Netz(), 1: Netz()}, {-1: Netz(), 1: Netz()}
     for x in (-0.55, 0.55):
         basis.stab((x, y - 0.75, rahmen_z), (x, y + 0.75, rahmen_z), 0.025, 'buegelrot')
         for dy in (-0.65, 0.65):
@@ -1590,10 +1613,10 @@ def baue_scherenstromabnehmer(fz, y, z_dach, wagen, gehoben):
     for s in (-1, 1):                          # vorderes und hinteres Knie
         k_ = Vector((0, y + s * weit, knie_z))
         for x in (-1, 1):
-            unten.stab((x * 0.42, y + s * 0.12, fuss.z), (x * 0.34, k_.y, k_.z), 0.026, 'buegelrot')
-            oben.stab((x * 0.34, k_.y, k_.z), (x * 0.14, y + s * 0.04, kopf.z), 0.020, 'buegelrot')
-        unten.stab((-0.34, k_.y, k_.z), (0.34, k_.y, k_.z), 0.018, 'buegelrot')
-        unten.stab((-0.42, y + s * 0.12, fuss.z), (0.34, k_.y, k_.z), 0.010, 'buegelrot')
+            unten[s].stab((x * 0.42, y + s * 0.08, fuss.z), (x * 0.34, k_.y, k_.z), 0.026, 'buegelrot')
+            oben[s].stab((x * 0.34, k_.y, k_.z), (x * 0.14, y + s * 0.08, kopf.z), 0.020, 'buegelrot')
+        unten[s].stab((-0.34, k_.y, k_.z), (0.34, k_.y, k_.z), 0.018, 'buegelrot')
+        unten[s].stab((-0.42, y + s * 0.08, fuss.z), (0.34, k_.y, k_.z), 0.010, 'buegelrot')
     for dy in (-0.17, 0.17):                   # zwei Schleifleisten mit Hörnern
         p = kopf + Vector((0, dy, 0.06))
         wippe.quader(p, (1.10, 0.05, 0.03), 'fahrwerk')
@@ -1604,9 +1627,13 @@ def baue_scherenstromabnehmer(fz, y, z_dach, wagen, gehoben):
         wippe.stab((x, y - 0.17, kopf.z + 0.03), (x, y + 0.17, kopf.z + 0.03), 0.016, 'buegelrot')
     endung = fz.einmalig("Pantograph").replace("Pantograph", "")
     eltern = wagen
-    for teil, netz, ort in (("Base", basis, Vector((0, y, z_dach))), ("LowerArm", unten, fuss),
-                            ("UpperArm", oben, knie), ("Head", wippe, kopf)):
+    stelle = lambda s, dy, hoch: Vector((0, y + s * dy, hoch))
+    for teil, netz, ort in (("Base", basis, Vector((0, y, z_dach))), ("LowerArm", unten[1], stelle(1, 0.08, fuss.z)),
+                            ("UpperArm", oben[1], stelle(1, weit, knie_z)), ("Head", wippe, stelle(1, 0.08, kopf.z)),
+                            ("FrontLowerArm", unten[-1], stelle(-1, 0.08, fuss.z)), ("FrontUpperArm", oben[-1], stelle(-1, weit, knie_z))):
         name = f"Pantograph_{teil}{endung}"
+        if teil == "FrontLowerArm":
+            eltern = fz.objekte[f"Pantograph_Base{endung}"]
         obj = fz.aus_netz(name, netz, ort, eltern)
         fz.notiere(name, wagen=wagen.name, eltern=eltern.name, origin=ort,
                    zustand="gehoben" if gehoben else "abgesenkt")
@@ -1812,7 +1839,7 @@ ERFURT_3 = dict(COMBINO, kopf=KOPF_ADVANCED, bug_lampen=LAMPEN_EF_CLASSIC, wisch
                 fahrwerke=[[(4.25, 2)], [], [(4.25, 2)]], laufwerke=(), buegel=(1, 6.00),
                 # Stromabnehmer nach Fotos der Wagen 701, 708 und 713 rund 1 m vor dem hinteren Gelenk (aus Fotos und Seitenzeichnung geschätzt).
                 tueren=[COMBINO_TUER_KOPF, COMBINO_TUER_MITTE, COMBINO_TUER_KOPF],
-                farben=FARBEN_ERFURT, tuerfarbe='weiss', ziel="3 P+R Urbicher Kreuz", kupplung=0.36)
+                farben=FARBEN_ERFURT, tuerfarbe='weiss', ziel="3 P+R Urbicher Kreuz", kupplung=0.36, schaku=True)
 ERFURT_5 = dict(COMBINO, schrift_feinheit=6, wischer_layout=WISCHER_COMBINO_CLASSIC_EF, laenge=31.48, spur=1.000, module=[6.50, 7.04, 4.40, 7.04, 6.50],
                 fahrwerke=[[(4.25, 2)], [], [(2.20, 2)], [], [(4.25, 2)]], laufwerke=(2,),
                 buegel=(2, 2.20), farben=FARBEN_ERFURT, tuerfarbe='weiss', ziel="5 Zoopark",
@@ -2036,7 +2063,7 @@ KT4D_001 = dict(
     fahrwerke=[[(4.60, 2)], [(4.60, 2)]], laufwerke=(), buegel=(0, 4.60), schere=True, zierde_001=True,
     wischer_layout=[(((.22, -.05), (.27, -.05)), ((.32, .34), (.36, .38)), ((.34, .06), (.27, .70))),
                     (((.64, -.05), (.69, -.05)), ((.74, .34), (.78, .38)), ((.76, .06), (.69, .70)))],
-    tueren=[KT4_TUEREN, KT4_TUEREN], tuerfarbe='creme001', ziel="Kapellenberg",
+    tueren=[KT4_TUEREN, KT4_TUEREN], tuerfarbe='creme001', ziel="Kapellenberg", anzeige_led='led_weiss',      # Rollband, weiße Schrift angenommen
     nummern=("001",), schrift_feinheit=6, tuerglas_u=1.00, radbreite=1.6, tuer_sprosse=True, nummer_stirn=(0.0, 1.03, 0.17, 'schwarz'), nummer_seite=(1.30, 0.62, 0.17, 'schwarz'),
     kupplung=0.4525,
     farben=[('alles', 0.0, 9.0, 'creme001'), ('alles', 0.92, 1.36, 'rot001'),

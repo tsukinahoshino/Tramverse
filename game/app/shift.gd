@@ -138,7 +138,9 @@ func choose(p_wish: StringName) -> void:
 func _assign(other_than := &"") -> void:
 	var from := pool.filter(func(entry: Array) -> bool: return StringName(entry[0]) == wish)
 	if from.is_empty():
-		from = pool.filter(func(entry: Array) -> bool: return StringName(entry[0]) != other_than)
+		from = pool.filter(func(entry: Array) -> bool: return StringName(entry[0]) != other_than and not _special(entry))
+	if from.is_empty():
+		from = pool.filter(func(entry: Array) -> bool: return not _special(entry))
 	if from.is_empty():
 		from = pool
 	# Jede bekannte Wagennummer ist ein Los. Bauarten ohne Nummern im Profil bekommen vier.
@@ -163,6 +165,11 @@ func _assign(other_than := &"") -> void:
 	missed.clear()
 	repaired.clear()
 	faults = _wear(pick[2] if pick.size() > 2 else {}, [0, 1, 2][trouble], other_than != &"")
+
+
+## Sonderwagen bekommt nur, wer sie ausdrücklich wählt.
+static func _special(entry: Array) -> bool:
+	return entry.size() > 2 and entry[2].get("special", false)
 
 
 ## Störungen eines Wagens am Morgen. parts: mögliche Teile aus dem Profil, siehe parts_of().
@@ -206,7 +213,8 @@ static func parts_of(profile: Dictionary) -> Dictionary:
 	if driven.size() < 2:      # ohne zweites Triebdrehgestell bliebe der Wagen einfach stehen
 		kinds = kinds.filter(func(id: StringName) -> bool: return id != &"motor-out")
 	var numbers: Array = profile.get("operation", {}).get("fleet_numbers", {}).get("value", [])
-	return {"doors": profile.doors.size(), "driven": driven if not driven.is_empty() else [0], "faults": kinds, "numbers": numbers.map(func(n: Variant) -> int: return int(n))}
+	return {"doors": profile.doors.size(), "driven": driven if not driven.is_empty() else [0], "faults": kinds, "numbers": numbers.map(func(n: Variant) -> int: return int(n)),
+		"special": profile.get("operation", {}).get("assignment") == "special"}
 
 
 ## Kolleg:innen melden sich krank: Fahrten anderer fallen aus, eine davon kann die Zusatzfahrt werden, die Ablösung kommt später.

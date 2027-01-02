@@ -2,7 +2,7 @@
   "signal_profile": {"request": true, "program": {"announce_m": 300, "min_green_s": 2}},
  "package": {
   "title": "Potsdam – ganzes Straßenbahnnetz",
-  "version": "0.2.8"
+  "version": "0.2.9"
  },
  "city": {
   "slug": "potsdam",
@@ -250,6 +250,7 @@
   "combino-xl-potsdam",
   "variobahn-potsdam",
   "kt4dm-potsdam",
+  "kt4d-001-potsdam",
   "atw-potsdam-303",
   "atw-potsdam-400"
  ],

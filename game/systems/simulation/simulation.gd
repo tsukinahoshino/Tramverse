@@ -95,7 +95,7 @@ func setup(city: TvCityPackage, track: TvTrackApi, signals: TvSignalApi, vehicle
 	_fleet.clear()
 	for id in city.vehicle_ids():
 		var profile := city.vehicle(id)
-		if not profile.has("work"):
+		if not profile.has("work") and profile.get("operation", {}).get("assignment") != "special":
 			for i in maxi(profile.get("operation", {}).get("fleet_numbers", {}).get("value", []).size(), 1):
 				_fleet.append(StringName(id))
 	_track = track

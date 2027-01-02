@@ -215,6 +215,8 @@ func _body(i: int, front: float) -> void:
 	if _profile.visual.get("part_nodes", {}).has("pantographs"):
 		for name: String in _parts(wagon, "Pantograph_Base"):
 			_take(kit, name, origin)
+	for name: String in _parts(wagon, "Zierde_"):
+		_take(kit, name, origin)
 	for name: String in _parts(wagon, "Cockpit_"):
 		_take(kit, name, origin, "", CAB_PARTS)
 	for name: String in _parts(wagon, "Coupler_"):
@@ -431,7 +433,9 @@ func _pantographs(wagon: String, body: Dictionary, origin: Vector3) -> void:
 		var head := _place("Pantograph_Head" + number)
 		if arms:
 			# Abgesenkt und beweglich: Jeder Knoten liegt in seinem unteren Gelenk, die App rechnet daraus jede Stellung.
-			var low := foot + Vector3(0, 0.045, -0.28)
+			# Scherenstromabnehmer: Die vordere Hälfte ist das Spiegelbild der hinteren, der Kopf steigt senkrecht.
+			var scissor := _nodes.has("Pantograph_FrontLowerArm" + number)
+			var low := foot + (Vector3(0, 0.10, head.z - foot.z) if scissor else Vector3(0, 0.045, -0.28))
 			var folded := _knee(foot, low, knee.distance_to(foot), head.distance_to(knee))
 			var items: Array = arms[bases.find(base)]
 			for piece: Array in [["Pantograph_LowerArm", foot, _swing(foot, knee, foot, folded)], ["Pantograph_UpperArm", folded, _swing(knee, head, folded, low)],
@@ -441,6 +445,17 @@ func _pantographs(wagon: String, body: Dictionary, origin: Vector3) -> void:
 				var part := _mesh(kit)
 				part.position = piece[1] - origin
 				_attach.call(_root, items[["Pantograph_LowerArm", "Pantograph_UpperArm", "Pantograph_Head"].find(piece[0])], part)
+			if scissor:
+				var centre := _place(base).z
+				var flip := func(p: Vector3) -> Vector3: return Vector3(p.x, p.y, 2.0 * centre - p.z)
+				for piece: Array in [["Pantograph_FrontLowerArm", 0, foot, _swing(flip.call(foot), flip.call(knee), flip.call(foot), flip.call(folded))],
+						["Pantograph_FrontUpperArm", 1, folded, _swing(flip.call(knee), flip.call(head), flip.call(folded), flip.call(low))]]:
+					var at: Vector3 = flip.call(piece[2])
+					var kit := Builder.new()
+					_take(kit, piece[0] + number, at, "", [], Callable(), piece[3])
+					var part := _mesh(kit)
+					part.position = at - origin
+					_attach.call(_root, items[piece[1]] + "Vorn", part)
 			continue
 		for state: Array in [["pantograph_raised", Vector3(0, 5.40, foot.z + 0.20)], ["pantograph_lowered", foot + Vector3(0, 0.045, -0.28)]]:
 			var target: Vector3 = state[1]

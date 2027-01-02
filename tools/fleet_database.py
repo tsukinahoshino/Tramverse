@@ -26,6 +26,7 @@ FLEET = {
     "potsdam_variobahn": ("variobahn-potsdam", "passenger", "in_service", "Fünfteilig, Einrichtungswagen."),
     "potsdam_tramlink": ("tramlink-potsdam", "passenger", "in_service", "13 Wagen bestellt (441 bis 453), am 13. Dezember 2026 fahren 441 und 442."),
     "potsdam_kt4dm": ("kt4dm-potsdam", "passenger", "in_service", "Verstärker im Berufs- und Schülerverkehr, meist zu zweit gekuppelt."),
+    "potsdam_kt4d_001": ("kt4d-001-potsdam", "historical", "in_service", "Prototyp des KT4D von 1972, heute historischer Wagen für Sonderfahrten. Nur Potsdam."),
     "potsdam_driving_school_301": ("atw-potsdam-301", "historical", "museum", "Fahrschul- und Beobachtungswagen bis 2023, heute Eisenbahnmuseum Weimar."),
     "potsdam_rail_grinder_303": ("atw-potsdam-303", "service", "in_service",
                                  "Alle Maße und Leistungen stammen vom Schwestertyp SF60 der BVG und gelten hier als Schätzung. Nimmt den Schneepflug 312 auf."),
@@ -75,7 +76,7 @@ def from_profile(ident, sources):
         return {"value": item["value"], "estimated": meta["evidence"] in ("assumed", "unknown") or ident in SISTER, "sources": [names[s] for s in meta["source_ids"]]}
 
     work = data.get("work")
-    numbers = [work["fleet_number"]] if work else [str(n) for n in (range(441, 454) if ident == "potsdam_tramlink" else data["operation"]["fleet_numbers"]["value"])]
+    numbers = [work["fleet_number"]] if work else ["001"] if ident == "potsdam_kt4d_001" else [str(n) for n in (range(441, 454) if ident == "potsdam_tramlink" else data["operation"]["fleet_numbers"]["value"])]
     tasks = work["tasks"] if work else []
     return {
         "id": ident, "type_name": data["type_name"].removesuffix(" (Platzhalter)"), "manufacturer": data["manufacturer"], "category": category, "status": status, "fleet_numbers": numbers,

@@ -143,9 +143,10 @@ func siren(agents: PackedFloat64Array, ear: Vector2, inside: bool, delta_s: floa
 	_loop("martinshorn", 0.0 if still else (0.30 if inside else 0.55) * minf(1.0, 14.0 / maxf(best, 1.0)) + 0.02, _siren_pitch)
 
 
-## Der Prototyp Tw 400 ist ebenfalls ein Combino, trägt aber eine ATW-ID.
+## Der Prototyp Tw 400 ist ebenfalls ein Combino, trägt aber eine ATW-ID. Der KT4D-Prototyp 001 bekommt nur Originalaufnahmen, bis
+## dahin fährt auch er ohne Motorton.
 static func has_traction_placeholder(vehicle_id: String) -> bool:
-	return not vehicle_id.begins_with("vh-combino-") and vehicle_id != "vh-atw-potsdam-400"
+	return not vehicle_id.begins_with("vh-combino-") and vehicle_id not in ["vh-atw-potsdam-400", "vh-kt4d-001-potsdam"]
 
 
 func _run(state: TvVehicleState, inside: bool, wet: bool) -> void:

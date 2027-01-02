@@ -1,0 +1,127 @@
+{
+ "format": "tramverse.provenance",
+ "format_version": "1.1.0",
+ "package_id": "fahrzeugvorlage",
+ "licenses": [
+  {
+   "id": "lic-projekt",
+   "spdx": null,
+   "name": "Eigene Projektdaten",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  },
+  {
+   "id": "lic-fakten",
+   "spdx": null,
+   "name": "Einzelne technische Angaben, eigene Darstellung ohne Übernahme von Texten, Bildern oder Zeichnungen",
+   "url": null,
+   "attribution": "",
+   "share_alike": false,
+   "redistribution": "allowed",
+   "commercial_use": "allowed"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-online-kt4d",
+   "kind": "web",
+   "title": "Tatra-Straßenbahn, Typ KT4D",
+   "publisher": "strassenbahn-online.de",
+   "reference": "https://www.strassenbahn-online.de/Betriebshof/Tatra/KT4D/index.html",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-historische-potsdam",
+   "kind": "web",
+   "title": "Potsdam-Museum lädt zum Tatra-Talk",
+   "publisher": "Historische Straßenbahn Potsdam e.V.",
+   "reference": "https://www.historische-strassenbahn-potsdam.de/2025/09/14/klare-kante-potsdam-musem-l%C3%A4dt-zum-tatra-talk",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-sporvognsrejser-001",
+   "kind": "web",
+   "title": "Potsdam articulated tram 001",
+   "publisher": "sporvognsrejser.dk",
+   "reference": "https://sporvognsrejser.dk/tram/potsdam-articulated-tram-001",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2027-01-02",
+   "crs": null
+  },
+  {
+   "id": "src-wiki-kt4d",
+   "kind": "web",
+   "title": "Tatra KT4",
+   "publisher": "Wikipedia",
+   "reference": "https://de.wikipedia.org/wiki/Tatra_KT4",
+   "license_id": "lic-fakten",
+   "source_date": null,
+   "retrieved_on": "2026-12-26",
+   "crs": null
+  }
+ ],
+ "metas": [
+  {
+   "id": "mt-kt4d001potsdam-wagenpark",
+   "source_ids": [
+    "src-online-kt4d",
+    "src-historische-potsdam",
+    "src-sporvognsrejser-001"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 3,
+   "workflow": "raw",
+   "note": "Tatra KT4D Prototyp 001, Potsdam: Wagen 001, 1972 in Prag gebaut, ab Dezember 1974 in Potsdam, bis 1989 im Linienverkehr, 1998 bis 2001 restauriert, heute historischer Wagen für Sonderfahrten. Nur für Potsdam, nicht als Gast in anderen Städten."
+  },
+  {
+   "id": "mt-kt4d001potsdam-bauart",
+   "source_ids": [
+    "src-sporvognsrejser-001",
+    "src-online-kt4d",
+    "src-wiki-kt4d"
+   ],
+   "evidence": "single_source",
+   "captured_on": "2027-01-02",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 4,
+   "workflow": "raw",
+   "note": "Prototyp des KT4D: 22,0 t, 160 kW, 38 gepolsterte Sitzplätze im Wagen 8001, dem späteren 001, Fahr- und Bremssteuerung nach dem PCC-Prinzip mit Teilen von T3D und T4D."
+  },
+  {
+   "id": "mt-kt4d001potsdam-angenommen",
+   "source_ids": [],
+   "evidence": "assumed",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Annahme des Projekts, keine Herstellerangabe: Form, Türen, Fensterteilung, Zubehör, Lage von Fahrwerken und Stromabnehmern, Kennlinien und Zuladung. Dazu Länge 18,11 m und Breite 2,20 m von der Serie (eine Quelle nennt 18,20 m), Höhe, Höchstgeschwindigkeit, Stehplätze, Pedale und dass der Fahrer alle Türen zugleich öffnet."
+  },
+  {
+   "id": "mt-kt4d001potsdam-unbekannt",
+   "source_ids": [],
+   "evidence": "unknown",
+   "captured_on": "2026-12-26",
+   "valid_from": null,
+   "valid_to": null,
+   "quality": 5,
+   "workflow": "raw",
+   "note": "Wert nicht gefunden."
+  }
+ ]
+}

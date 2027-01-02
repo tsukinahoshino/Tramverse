@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DAY = "2026-12-26"
 # Quellen, die erst später dazukamen
 LATER = dict.fromkeys(("siemens-combino", "potsdam-combino", "tram2000-potsdam"), "2026-12-27")
-LATER.update(dict.fromkeys(("siemens-erfurt", "bahn-erfurt-basic"), "2027-01-02"))
+LATER.update(dict.fromkeys(("sporvognsrejser-001", "online-kt4d", "historische-potsdam", "siemens-erfurt", "bahn-erfurt-basic"), "2027-01-02"))
 CAB = ROOT / "vehicles-src" / "skoda-48t" / "cab.json"
 
 SOURCES = {
@@ -35,6 +35,10 @@ SOURCES = {
     "wiki-t6a2": ("Tatra T6A2", "Wikipedia", "https://de.wikipedia.org/wiki/Tatra_T6A2"),
     "wiki-mgt6d": ("Duewag MGT6D", "Wikipedia", "https://de.wikipedia.org/wiki/Duewag_MGT6D"),
     "wiki-combino": ("Siemens Combino", "Wikipedia", "https://de.wikipedia.org/wiki/Siemens_Combino"),
+    "sporvognsrejser-001": ("Potsdam articulated tram 001", "sporvognsrejser.dk", "https://sporvognsrejser.dk/tram/potsdam-articulated-tram-001"),
+    "online-kt4d": ("Tatra-Straßenbahn, Typ KT4D", "strassenbahn-online.de", "https://www.strassenbahn-online.de/Betriebshof/Tatra/KT4D/index.html"),
+    "historische-potsdam": ("Potsdam-Museum lädt zum Tatra-Talk", "Historische Straßenbahn Potsdam e.V.",
+                            "https://www.historische-strassenbahn-potsdam.de/2025/09/14/klare-kante-potsdam-musem-l%C3%A4dt-zum-tatra-talk"),
     "wiki-variobahn": ("Variobahn", "Wikipedia", "https://de.wikipedia.org/wiki/Variobahn"),
     "traminfo-erfurt": ("Wagenpark Erfurt", "tram-info.de", "https://www.tram-info.de/wagenp/erfurt.php"),
     "bahn-erfurt": ("Wagenpark Arbeitswagen", "strassenbahn-erfurt.de", "https://www.strassenbahn-erfurt.de/wagenpark/arbeitswagen/"),
@@ -103,6 +107,10 @@ TYPES |= {
                   guess="Plätze und Pedale statt Fahrhebel, übernommen von der Grundbauart Tatra. Im Spiel fährt der Wagen allein, in Potsdam sind Züge aus zwei Wagen üblich."),
 }
 TYPES |= {
+    "KT4D001": dict(source="sporvognsrejser-001", more=("online-kt4d", "wiki-kt4d"), maker="ČKD Tatra", mass=22000, speed=55, power=160, height=3.10, control="resistor",
+                    offen=("speed", "height", "length", "width", "standing"), seated=38, standing=61, deadman="pedal", auxiliary=10, jerk=1.6, service=1.3, doors="central",
+                    note="Prototyp des KT4D: 22,0 t, 160 kW, 38 gepolsterte Sitzplätze im Wagen 8001, dem späteren 001, Fahr- und Bremssteuerung nach dem PCC-Prinzip mit Teilen von T3D und T4D.",
+                    guess="Länge 18,11 m und Breite 2,20 m von der Serie (eine Quelle nennt 18,20 m), Höhe, Höchstgeschwindigkeit, Stehplätze, Pedale und dass der Fahrer alle Türen zugleich öffnet."),
     "46T": dict(source="wiki-forcity", more=("railvolution-46t",), maker="Škoda Transportation", mass=37000, speed=80, power=400, height=3.60, control="inverter",
                 offen=("mass", "power", "height", "seated", "standing", "control"), seated=51, standing=100, powered=(0, 2), deadman="lever", auxiliary=35, jerk=1.1, service=1.3,
                 note="Škoda 46T: dreiteilig, Länge 28,96 m, Breite 2,30 m, 80 km/h, Einrichtungswagen, 70 % Niederflur, angetriebene Drehgestelle in den beiden Endwagen.",
@@ -175,6 +183,10 @@ PASSENGER = {
                               sources=["traminfo-potsdam"], note="18 Wagen im Linienverkehr, Nummern 421 bis 438, Stand 13. Dezember 2026.",
                               tone=(3985, "video-variobahn-435", "Videoaufnahme der Variobahn 435 an einer Haltestelle in Potsdam", "2026-12-27",
                                     "Umrichterton gemessen: 4020 Hz beim Näherkommen, 3950 Hz beim Entfernen, ohne Dopplereffekt rund 3985 Hz.")),
+    "kt4d-001-potsdam": dict(model="Potsdam_Tatra_KT4D_001", kind="KT4D001", name="Tatra KT4D Prototyp 001", home="Potsdam", years={"from": "1972", "to": "1972"}, numbers=[1], special=True,
+                             sources=["online-kt4d", "historische-potsdam", "sporvognsrejser-001"],
+                             note="Wagen 001, 1972 in Prag gebaut, ab Dezember 1974 in Potsdam, bis 1989 im Linienverkehr, 1998 bis 2001 restauriert, heute historischer Wagen für Sonderfahrten. "
+                                  "Nur für Potsdam, nicht als Gast in anderen Städten."),
     "kt4dm-potsdam": dict(model="Potsdam_Tatra_KT4DM_Solo", kind="KT4DM", name="Tatra KT4DM", home="Potsdam", years=None, numbers=[148, 149, 152, 153, 156, 157, 159, 161, 248, 249, 251, 252, 253, 256],
                           sources=["traminfo-potsdam", "wiki-potsdam"],
                           note="18 Wagen, davon 151, 154, 254 und 255 abgestellt, Stand 13. Dezember 2026. Die Wagenparkliste nennt sie KT4DC und KT4DCG. Das Modell trägt immer die Nummer 161."),
@@ -381,13 +393,13 @@ def write(folder, exports):
         visual["part_nodes"].pop("doors")
     drag = t["mass"] / 55900
     vehicle = {
-        "format": "tramverse.vehicle", "format_version": "1.9.0" if folder in ATTACHMENTS else "1.7.0", "id": f"vh-{folder}", "type_name": f"{name} (Platzhalter)", "manufacturer": t["maker"],
+        "format": "tramverse.vehicle", "format_version": "1.9.0" if folder in ATTACHMENTS else "1.12.0" if guest and guest.get("special") else "1.7.0", "id": f"vh-{folder}", "type_name": f"{name} (Platzhalter)", "manufacturer": t["maker"],
         "build_years": guest["years"] if guest else {"from": year, "to": year} if year else None,
         "reconstruction": {"level": 5, "license_id": "lic-projekt", "rights_holder": None, "permission_reference": None, "meta": assumed},
         "gauge_mm": num(car["spurweite_mm"], fleet), "length_m": num(length, fact("length")), "width_m": num(car["breite_m"], fact("width")),
         "height_m": num(t["height"], fact("height")), "mass_empty_kg": num(t["mass"], fact("mass")), "mass_max_kg": num(t["mass"] + (75 * (t["seated"] + t["standing"]) if guest else 2000), assumed),
         "rotating_mass_factor": num(1.1, assumed), "capacity": {"seated": num(t["seated"], fact("seated")), "standing": num(t["standing"], fact("standing"))} if guest else {"seated": num(0, assumed), "standing": num(0, assumed)}, "max_speed_kmh": num(t["speed"], fact("speed")),
-        **({"operation": {"deadman": t["deadman"], "doors": "request", "failures": FAILURES, **({"fleet_numbers": {"value": guest["numbers"], "meta": fleet}} if guest["numbers"] else {}),
+        **({"operation": {"deadman": t["deadman"], "doors": t.get("doors", "request"), "failures": FAILURES, **({"assignment": "special"} if guest.get("special") else {}), **({"fleet_numbers": {"value": guest["numbers"], "meta": fleet}} if guest["numbers"] else {}),
                          **({"converter_tone_hz": num(guest["tone"][0], f"mt-{key}-umrichter")} if "tone" in guest else {}), "meta": assumed}} if guest else
            {"work": {"fleet_number": number, "home": home, "designation": use, "tasks": tasks, "meta": fleet,
                       **({"attachments": [{**a, "meta": f"mt-{key}-anbau"} for a in ATTACHMENTS[folder]]} if folder in ATTACHMENTS else {})}}),

@@ -591,6 +591,8 @@ class Checker:
                     self.error("F8", co["id"], f"{vid} hat eine andere Spurweite als das Netz")
                 if "work" in veh:
                     self.error("F8", co["id"], f"{vid} ist ein Arbeitswagen und fährt keinen Fahrgastkurs")
+                if veh.get("operation", {}).get("assignment") == "special":
+                    self.error("F8", co["id"], f"{vid} ist ein Sonderwagen und fährt nur auf Wunsch")
 
     # --- V: Fahrzeuge
     def vehicles(self):

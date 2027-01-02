@@ -20,7 +20,7 @@
   "meta": "mt-combinoclassicdoppelerfurt-wagenpark"
  },
  "length_m": {
-  "value": 40.8,
+  "value": 41.08,
   "meta": "mt-combinoclassicdoppelerfurt-angenommen"
  },
  "width_m": {
@@ -85,7 +85,7 @@
     "value": 6.5,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
-   "mass_share": 0.1593
+   "mass_share": 0.1582
   },
   {
    "id": "b",
@@ -93,23 +93,23 @@
     "value": 7.04,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
-   "mass_share": 0.1725
+   "mass_share": 0.1714
   },
   {
    "id": "c",
    "length_m": {
-    "value": 6.86,
+    "value": 7.0,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
-   "mass_share": 0.1681
+   "mass_share": 0.1704
   },
   {
    "id": "d",
    "length_m": {
-    "value": 6.86,
+    "value": 7.0,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
-   "mass_share": 0.1681
+   "mass_share": 0.1704
   },
   {
    "id": "e",
@@ -117,7 +117,7 @@
     "value": 7.04,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
-   "mass_share": 0.1725
+   "mass_share": 0.1714
   },
   {
    "id": "f",
@@ -125,7 +125,7 @@
     "value": 6.5,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
-   "mass_share": 0.1595
+   "mass_share": 0.1582
   }
  ],
  "bogies": [
@@ -145,7 +145,7 @@
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
    "powered": true,
-   "load_share": 0.2456
+   "load_share": 0.2439
   },
   {
    "id": "d2",
@@ -163,13 +163,13 @@
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
    "powered": true,
-   "load_share": 0.2544
+   "load_share": 0.2561
   },
   {
    "id": "d3",
    "body_id": "d",
    "offset_m": {
-    "value": 25.01,
+    "value": 25.29,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
    "wheelbase_m": {
@@ -181,13 +181,13 @@
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
    "powered": true,
-   "load_share": 0.2544
+   "load_share": 0.2561
   },
   {
    "id": "d4",
    "body_id": "f",
    "offset_m": {
-    "value": 36.55,
+    "value": 36.83,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
    "wheelbase_m": {
@@ -199,7 +199,7 @@
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
    "powered": true,
-   "load_share": 0.2456
+   "load_share": 0.2439
   }
  ],
  "joints": [
@@ -509,7 +509,7 @@
   {
    "id": "sa2",
    "offset_m": {
-    "value": 33.26,
+    "value": 33.54,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
    "working_height_min_m": {
@@ -580,7 +580,7 @@
    "body_id": "d",
    "side": "right",
    "offset_m": {
-    "value": 22.88,
+    "value": 23.16,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
    "width_m": {
@@ -593,7 +593,7 @@
    "body_id": "e",
    "side": "right",
    "offset_m": {
-    "value": 28.98,
+    "value": 29.26,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
    "width_m": {
@@ -606,7 +606,7 @@
    "body_id": "e",
    "side": "right",
    "offset_m": {
-    "value": 32.58,
+    "value": 32.86,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
    "width_m": {
@@ -619,7 +619,7 @@
    "body_id": "f",
    "side": "right",
    "offset_m": {
-    "value": 38.68,
+    "value": 38.96,
     "meta": "mt-combinoclassicdoppelerfurt-angenommen"
    },
    "width_m": {

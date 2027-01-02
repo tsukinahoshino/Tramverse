@@ -104,7 +104,7 @@ Zwei gekuppelte Wagen sind im Spiel ein Fahrzeug mit einem Gelenk der Art `coupl
 
 - **Modell:** `build_tramverse_fleet.py` baut mit `wagen=2` beide Wagen mit Kupplung nur dazwischen. Ändert sich die Front, Farbe oder Anzeige des einzelnen Wagens, auch den Doppelzug neu exportieren.
 - **Profil:** `units=2` in `tools/vehicle_profiles.py` verdoppelt Masse, Leistung und Plätze. Die Kästen an der Kupplung reichen bis zur Kuppelebene.
-- **Fahren:** `articulation.gd` stellt jeden Wagen für sich aufs Gleis und hält die Drehbolzen auf 1,64 m Abstand. Alle Türen, Motoren und Bremsen folgen dem vorderen Fahrerstand.
+- **Fahren:** `articulation.gd` stellt jeden Wagen für sich aufs Gleis und hält die Drehbolzen auf 1,92 m Abstand. Alle Türen, Motoren und Bremsen folgen dem vorderen Fahrerstand.
 - **Kupplung:** breiter Scharfenbergkopf mit Kontaktkasten darunter, schwarze Plane über der Kupplung des vorderen Wagens und durchhängendes Kabel, nach einem Foto der Wagen 713 und 723 von Bernd Kittendorf (2014). Nur angesehen, Maße geschätzt.
 - **Angenommen:** Länge der Kupplung, gleichzeitig gehobene Stromabnehmer, volle Steuerung aller Türen. Wagennummern tragen die Züge nicht.
 

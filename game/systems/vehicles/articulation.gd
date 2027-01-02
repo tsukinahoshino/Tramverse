@@ -16,7 +16,7 @@ const ITERATIONS := 12
 const TOLERANCE_M := 1e-9
 const SINGLE_AXLE_M := 0.25
 ## Drehbolzen der Kupplung vor der Kuppelebene, wie im Fahrzeugmodell. Annahme, model_vehicle.gd prüft sie beim Bau.
-const COUPLER_M := 0.82
+const COUPLER_M := 0.96
 const COUPLER_TOLERANCE_M := 1e-8
 
 ## Je Kasten: Länge und Stelle seines Anfangs ab Fahrzeugspitze.

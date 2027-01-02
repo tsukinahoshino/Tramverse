@@ -528,7 +528,7 @@ class Kasten(Netz):
         """Letzte passende Farbzone aus den Fahrzeugdaten."""
         art = self.w['art']
         passend = [mat for bereich, z1, z2, mat in self.fz.d['farben'] if z1 <= z <= z2
-                   and bereich in ('alles', teil, art, f"{art}-{teil}")]
+                   and (bereich in ('alles', teil, art, f"{art}-{teil}") or self.w['gekuppelt'] and bereich == f"gekuppelt-{teil}")]
         return passend[-1]
 
     def _netz(self):
@@ -1333,7 +1333,7 @@ def baue_fahrerstand(fz, k, wagen):
 def baue_kupplung(fz, k, wagen, ueberstand):
     """Scharfenbergkupplung; ihre Kuppelebene liegt ueberstand vor der Stirn."""
     t, d = Netz(), -k.richtung                         # d zeigt vom Fahrzeug weg
-    z, y_kopf = 0.52, k.y0 + d * ueberstand
+    z, y_kopf = 0.41 if fz.d.get('schaku') else 0.52, k.y0 + d * ueberstand
     y_bolzen = k.y0 - d * 0.46
 
     def ring(y, b, h, mitte=0.03, rund=0.035):
@@ -1341,20 +1341,19 @@ def baue_kupplung(fz, k, wagen, ueberstand):
 
     if fz.d.get('schaku'):
         # Erfurter Combino, nach einem Foto der Wagen 713 und 723 (Bernd Kittendorf, 2014): wuchtiger Kopf, über der Kupplung des
-        # vorderen Wagens eine schwarze Plane, darunter hängt das Kabel. Maße geschätzt.
+        # vorderen Wagens eine schwarze Plane, darunter hängt das Kabel. Mitte rund 0,43 m über der Schiene. Maße geschätzt.
         t.stab((0, y_bolzen, z - 0.12), (0, y_bolzen, z + 0.14), 0.10, 'fahrwerk', segmente=14)
         t.loft([ring(y_bolzen, 0.24, 0.18, 0.0), ring(y_kopf - d * 0.34, 0.26, 0.20, 0.01), ring(y_kopf - d * 0.24, 0.46, 0.28),
                 ring(y_kopf - d * 0.05, 0.54, 0.33), ring(y_kopf - d * 0.05, 0.58, 0.36), ring(y_kopf, 0.58, 0.36)], 'fahrwerk')
         t.drehen([(0, 0), (0.115, 0), (0.095, 0.03), (0.03, 0.10), (0, 0.10)], 'metall', (d * 0.14, y_kopf, z + 0.06), (0, d, 0), 18)
         t.drehen([(0.07, 0.001), (0.13, 0.001), (0.13, 0.014), (0.07, 0.004)], 'metall', (-d * 0.14, y_kopf, z + 0.06), (0, d, 0), 18)
-        t.quader((0, y_kopf - d * 0.12, z - 0.20), (0.44, 0.22, 0.12), 'fahrwerk')      # Elektrokontakte unter dem Kopf
         if d > 0:       # Plane, faltig und nach unten durchhängend
             t.loft([ring(y_kopf - d * tief, b, h, m, 0.09) for tief, b, h, m in
-                    ((0.40, 0.62, 0.40, 0.03), (0.30, 0.70, 0.47, 0.0), (0.21, 0.66, 0.42, 0.03), (0.11, 0.72, 0.49, -0.01), (0.03, 0.68, 0.45, 0.02),
-                     (-0.02, 0.60, 0.38, 0.03))], 'gummi')
+                    ((0.94, 0.50, 0.27, 0.04), (0.80, 0.56, 0.33, 0.01), (0.66, 0.53, 0.29, 0.04), (0.53, 0.60, 0.36, 0.0), (0.42, 0.57, 0.32, 0.04), (0.30, 0.66, 0.38, 0.0), (0.21, 0.63, 0.35, 0.03), (0.11, 0.68, 0.41, 0.0), (0.03, 0.65, 0.38, 0.02),
+                     (-0.02, 0.60, 0.37, 0.03))], 'gummi')
         else:
             for s in (-1, 1):
-                t.rohr([(s * 0.25, y_kopf + 0.02 + 0.44 * i / 10, z - 0.10 - 0.17 * math.sin(math.pi * i / 10)) for i in range(11)], 0.022, 'gummi', 7)
+                t.rohr([(s * 0.25, y_kopf + 0.02 + 0.60 * i / 10, z - 0.06 - 0.10 * math.sin(math.pi * i / 10)) for i in range(11)], 0.022, 'gummi', 7)
         name = fz.nummer("Coupler")
         ursprung = Vector((0, y_bolzen, z))
         fz.aus_netz(name, t, ursprung, wagen)
@@ -1760,6 +1759,9 @@ KOPF_EF_CLASSIC = Kopf(1.05, [(0.22, 0.09), (0.44, 0.03), (0.74, 0.0), (1.22, 0.
                        anzeige=(2.62, 0.17, 1.50), lichtband=(0.895, 1.005, 0.74, 1.21),
                        lampen=[('vorn', .95, 1.10, (.036,)), ('vorn', .95, .97, (.036,)), ('hinten', .95, 1.10, (.036,)), ('brems', .95, .97, (.036,)),
                                ('blink', .95, .84, (.036,)), ('spitze', 0., 2.755, (.043,))])
+# Gekuppelte Enden: Die Schürze unter der Nase fehlt, dahinter ist es schwarz (Foto 713/723).
+KOPF_EF_CLASSIC_GEKUPPELT = Kopf(1.05, [(0.22, 0.42), (0.71, 0.42), (0.74, 0.0), (1.22, 0.08), (2.80, 0.78)], (1.24, 2.80), dach=0.30, s_front=0.85,
+                                 ecken=KOPF_EF_CLASSIC.punkte, anzeige=KOPF_EF_CLASSIC.anzeige, lichtband=KOPF_EF_CLASSIC.lichtband, lampen=KOPF_EF_CLASSIC.lampen)
 FARBEN_ERFURT_ADVANCED_STOSS = [('stirn', 0.50, 0.64, 'schwarz')]
 # Basic, Serie 621–627: Foto Tw 622/624, schmalerer, nahezu flacher Kopf, orange
 # LED-Anzeige seit der Sanierung, weiße Stirn und dunkler mittiger Stoßfänger.
@@ -1817,8 +1819,8 @@ WISCHER_KTNF6_BRB = [
 WISCHER_KTNF6_CB = [(((.38, -.10), (.43, -.10)), ((.10, .30), (.14, .34)), ((.15, .04), (.10, .48)))]
 WISCHER_KT4DM_VIP = [(((.47, -.08), (.52, -.08)), ((.14, .33), (.18, .37)), ((.18, .04), (.13, .70)))]
 # Belegte sichtbare Frontleuchten: Lage/Form angenähert, Schaltgruppen bleiben wie bisher.
-FARBEN_ERFURT_CLASSIC = [('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 0.25, 'dunkelgrau'), ('alles', 0.40, 0.46, 'karminrot'), ('seite', 1.00, 2.40, 'schwarz'),
-                         ('alles', 2.40, 9.0, 'karminrot'), ('kopf', 1.08, 2.80, 'karminrot'), ('stirn', 1.08, 1.22, 'weiss'), ('stirn', 1.22, 2.80, 'schwarz')]
+FARBEN_ERFURT_CLASSIC = [('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 0.25, 'dunkelgrau'), ('alles', 0.40, 0.46, 'karminrot'), ('seite', 1.00, 2.40, 'schwarz'), ('seite', 0.94, 1.00, 'karminrot'),
+                         ('alles', 2.40, 9.0, 'karminrot'), ('kopf', 0.94, 2.80, 'karminrot'), ('stirn', 1.08, 1.22, 'weiss'), ('stirn', 1.22, 2.80, 'schwarz'), ('gekuppelt-stirn', 0.0, 0.74, 'fahrwerk')]
 LAMPEN_EF_CLASSIC = [('vorn', .72, .79, (.062,)), ('vorn', .76, .99, (.046,)),
                      ('blink', .76, .90, (.040,)), ('spitze', 0., 2.76, (.043,))]
 LAMPEN_EF_ADVANCED = [('vorn', .68, .87, (.080,)), ('blink', .54, .71, (.050,)),
@@ -1863,7 +1865,7 @@ ERFURT_3 = dict(COMBINO, kopf=KOPF_EF_CLASSIC, wischer_layout=WISCHER_COMBINO_CL
                 fahrwerke=[[(4.25, 2)], [], [(4.25, 2)]], laufwerke=(), buegel=(1, 6.00),
                 # Stromabnehmer nach Fotos der Wagen 701, 708 und 713 rund 1 m vor dem hinteren Gelenk (aus Fotos und Seitenzeichnung geschätzt).
                 tueren=[COMBINO_TUER_KOPF, COMBINO_TUER_MITTE, COMBINO_TUER_KOPF],
-                farben=FARBEN_ERFURT_CLASSIC, tuerfarbe='weiss', ziel="3 P+R Urbicher Kreuz", kupplung=0.36, schaku=True)
+                farben=FARBEN_ERFURT_CLASSIC, tuerfarbe='weiss', ziel="3 P+R Urbicher Kreuz", kupplung=0.50, schaku=True)
 ERFURT_5 = dict(COMBINO, schrift_feinheit=6, wischer_layout=WISCHER_COMBINO_CLASSIC_EF, laenge=31.48, spur=1.000, module=[6.50, 7.04, 4.40, 7.04, 6.50],
                 fahrwerke=[[(4.25, 2)], [], [(2.20, 2)], [], [(4.25, 2)]], laufwerke=(2,),
                 buegel=(2, 2.20), farben=FARBEN_ERFURT, tuerfarbe='weiss', ziel="5 Zoopark",
@@ -2111,7 +2113,7 @@ FUHRPARK = {
     "Erfurt_Combino_Classic_5Teilig": ERFURT_5,
     "Erfurt_Combino_Advanced_5Teilig": dict(ERFURT_5, anzeige_led='led_gruen', ziel="3 P+R Urbicher Kreuz", kopf=KOPF_EF_ADVANCED, farben=FARBEN_ERFURT + FARBEN_ERFURT_ADVANCED_STOSS, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),
     "Erfurt_Combino_Advanced_3Teilig": dict(ERFURT_3, anzeige_led='led_gruen', kopf=KOPF_EF_ADVANCED, farben=FARBEN_ERFURT + FARBEN_ERFURT_ADVANCED_STOSS, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),
-    "Erfurt_Combino_Classic_Doppeltraktion": dict(ERFURT_3, wagen=2),
+    "Erfurt_Combino_Classic_Doppeltraktion": dict(ERFURT_3, wagen=2, kopf_gekuppelt=KOPF_EF_CLASSIC_GEKUPPELT),
     "Erfurt_Combino_Advanced_Doppeltraktion": dict(ERFURT_3, wagen=2, anzeige_led='led_gruen', kopf=KOPF_EF_ADVANCED, farben=FARBEN_ERFURT + FARBEN_ERFURT_ADVANCED_STOSS, bug_lampen=LAMPEN_EF_ADVANCED, wischer_layout=WISCHER_COMBINO_ADVANCED_EF),
     "BRB_DUEWAG_MGT6D": MGT6D,
     "Potsdam_Stadler_Variobahn": VARIOBAHN,
@@ -2162,7 +2164,7 @@ def baue_fahrzeug(name, d):
             innen = zug > 0 if art == 'bug' else zug < zuege - 1
             wagen = dict(art=art, laenge=l, s0=s, tueren=d['tueren'][i], fahrwerke=d['fahrwerke'][i],
                          fenster=d['fenster'][i] if 'fenster' in d else None,
-                         kopf=d['kopf'] if art != 'mitte' else None, erster=i == 0 and zug == 0,
+                         kopf=(d.get('kopf_gekuppelt', d['kopf']) if innen else d['kopf']) if art != 'mitte' else None, erster=i == 0 and zug == 0,
                          hoehen=d.get('hoehen_teil', {}).get(i) or (d.get('hoehen_mitte', d['hoehen']) if art == 'mitte' else d['hoehen']),
                          buegel=[u for m, u in ([d['buegel']] if isinstance(d['buegel'], tuple)
                                                 else d['buegel']) if m == i],

@@ -9,7 +9,7 @@ extends RefCounted
 
 const TOLERANCE_M := 0.02
 ## Drehbolzen der Kupplung vor der Kuppelebene, derselbe Wert wie in game/systems/vehicles/articulation.gd.
-const COUPLER_M := 0.82
+const COUPLER_M := 0.96
 const LINING := Color("dcd9d6")
 const CAB_LINING := Color("4a4650")
 const CAB_M := 2.0

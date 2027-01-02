@@ -417,13 +417,14 @@ class Kopf:
     dach      zusätzlicher Rücksprung in der Dachrundung
     ecken     statt p und q: feste Grundrisspunkte [(Breitenanteil, Tiefenanteil), ...]
     s_front   Breitenanteil, bis zu dem Frontscheibe und Maske reichen
+    lichtband (x innen, x außen, z unten, z oben): schwarzes Band beiderseits, in dem die Lampen sitzen
     """
 
     def __init__(self, tiefe, profil, scheibe, p=3.0, q=2.2, dach=0.6, ecken=None,
-                 s_front=0.74, lampen=(), anzeige=None, wischer=1):
+                 s_front=0.74, lampen=(), anzeige=None, wischer=1, lichtband=None):
         self.tiefe, self.profil, self.scheibe, self.dach = tiefe, profil, scheibe, dach
         self.s_front, self.lampen, self.anzeige = s_front, lampen, anzeige
-        self.wischer, self.eben = wischer, ecken is not None
+        self.wischer, self.eben, self.lichtband = wischer, ecken is not None, lichtband
         if ecken:
             self.punkte = list(ecken)
         else:
@@ -1158,6 +1159,16 @@ def baue_stirn(fz, k, bvh, w, zug):
             netz.loft([[m @ Vector((x, y, z)) for x, y in rechteck(*form, 0.03)]
                        for z in (-0.02, dicke)], mat)
 
+    if kopf.lichtband:
+        x1, x2, z1, z2 = kopf.lichtband
+        for s in (-1, 1):
+            for i in range(6):
+                a, b = (z1 + (z2 - z1) * (i + j) / 6 for j in (0, 1))
+                for j in range(4):
+                    u, v = (x1 + (x2 - x1) * (j + h) / 4 for h in (0, 1))
+                    ecken = [strahl(bvh, (s * x, front, z), blick) for x, z in ((u, a), (v, a), (v, b), (u, b))]
+                    k.loft([[o + n * t for o, n in ecken] for t in (-0.004, 0.004)], 'schwarz')
+
     # Rollen: vorn = Scheinwerfer, spitze = drittes Spitzenlicht oben, hinten = Schlusslicht, brems, blink = Fahrtrichtung
     # Das Spiel schaltet Scheinwerfer und Schlusslicht gemeinsam. Mit einbahnlicht trägt jedes Ende nur eins davon.
     beide = fz.d.get('zweirichter') and not fz.d.get('einbahnlicht')
@@ -1178,7 +1189,10 @@ def baue_stirn(fz, k, bvh, w, zug):
                 n = Vector((0, -d, 0))
                 linse(k, ort, n, (0.17, 0.10), 'hellgrau', 0.034)
                 ort += n * 0.034
-            linse(k, ort, n, tuple(g + 0.03 for g in form), 'schwarz', 0.006)
+            if kopf.lichtband and rolle != 'spitze':    # Linse mit schmaler grauer Fassung im schwarzen Band
+                linse(k, ort, n, tuple(g + 0.005 for g in form), 'dunkelgrau', 0.008)
+            else:
+                linse(k, ort, n, tuple(g + 0.03 for g in form), 'schwarz', 0.006)
             linse(k, ort, n, form, 'linse', 0.012)
             # Gekuppelte Wagenenden bleiben dunkel, nur die Blinker sind überall aktiv
             if frei or rolle == 'blink':
@@ -1738,6 +1752,14 @@ KOPF_EF_ADVANCED = Kopf(1.05, [(0.22, 0.10), (0.50, 0.02), (0.68, 0.0), (1.05, 0
                         (1.15, 2.47), dach=0.30, s_front=0.79,
                         ecken=[(0.99, 0.46), (0.965, 0.70), (0.90, 0.88), (0.79, 0.975), (0.50, 1.0), (0.16, 1.0)],
                         anzeige=(2.65, 0.17, 1.50), lampen=KOPF_CLASSIC.lampen)
+# Erfurter Combino Classic (713 bis 724) nach Fotos der Wagen 713/723 (Bernd Kittendorf, 2014) und 716 (trainspo.com, 2012): flache, kantige,
+# stark geneigte Front, weiße Nase, beiderseits ein schmales schwarzes Band mit drei runden Linsen. Aus den Fotos geschätzt, etwa 5 cm genau.
+# Welche Linse wofür leuchtet und dass das Heck gleich aussieht, ist angenommen.
+KOPF_EF_CLASSIC = Kopf(1.05, [(0.22, 0.09), (0.44, 0.03), (0.74, 0.0), (1.22, 0.08), (2.80, 0.78)], (1.24, 2.80), dach=0.30, s_front=0.85,
+                       ecken=[(0.99, 0.50), (0.97, 0.74), (0.925, 0.92), (0.85, 0.985), (0.50, 1.0), (0.16, 1.0)],
+                       anzeige=(2.62, 0.17, 1.50), lichtband=(0.895, 1.005, 0.74, 1.21),
+                       lampen=[('vorn', .95, 1.10, (.036,)), ('vorn', .95, .97, (.036,)), ('hinten', .95, 1.10, (.036,)), ('brems', .95, .97, (.036,)),
+                               ('blink', .95, .84, (.036,)), ('spitze', 0., 2.755, (.043,))])
 FARBEN_ERFURT_ADVANCED_STOSS = [('stirn', 0.50, 0.64, 'schwarz')]
 # Basic, Serie 621–627: Foto Tw 622/624, schmalerer, nahezu flacher Kopf, orange
 # LED-Anzeige seit der Sanierung, weiße Stirn und dunkler mittiger Stoßfänger.
@@ -1795,6 +1817,8 @@ WISCHER_KTNF6_BRB = [
 WISCHER_KTNF6_CB = [(((.38, -.10), (.43, -.10)), ((.10, .30), (.14, .34)), ((.15, .04), (.10, .48)))]
 WISCHER_KT4DM_VIP = [(((.47, -.08), (.52, -.08)), ((.14, .33), (.18, .37)), ((.18, .04), (.13, .70)))]
 # Belegte sichtbare Frontleuchten: Lage/Form angenähert, Schaltgruppen bleiben wie bisher.
+FARBEN_ERFURT_CLASSIC = [('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 0.25, 'dunkelgrau'), ('alles', 0.40, 0.46, 'karminrot'), ('seite', 1.00, 2.40, 'schwarz'),
+                         ('alles', 2.40, 9.0, 'karminrot'), ('kopf', 1.08, 2.80, 'karminrot'), ('stirn', 1.08, 1.22, 'weiss'), ('stirn', 1.22, 2.80, 'schwarz')]
 LAMPEN_EF_CLASSIC = [('vorn', .72, .79, (.062,)), ('vorn', .76, .99, (.046,)),
                      ('blink', .76, .90, (.040,)), ('spitze', 0., 2.76, (.043,))]
 LAMPEN_EF_ADVANCED = [('vorn', .68, .87, (.080,)), ('blink', .54, .71, (.050,)),
@@ -1835,11 +1859,11 @@ FARBEN_ERFURT = [('alles', 0.0, 9.0, 'weiss'), ('alles', 0.0, 0.40, 'dunkelgrau'
                  ('alles', 0.56, 0.66, 'karminrot'), ('seite', 1.00, 2.40, 'schwarz'),
                  ('alles', 2.40, 9.0, 'karminrot'), ('kopf', 1.05, 2.80, 'karminrot'),
                  ('stirn', 1.15, 2.80, 'schwarz')]
-ERFURT_3 = dict(COMBINO, kopf=KOPF_ADVANCED, bug_lampen=LAMPEN_EF_CLASSIC, wischer_layout=WISCHER_COMBINO_CLASSIC_EF, laenge=20.04, spur=1.000, module=[6.50, 7.04, 6.50],
+ERFURT_3 = dict(COMBINO, kopf=KOPF_EF_CLASSIC, wischer_layout=WISCHER_COMBINO_CLASSIC_EF, laenge=20.04, spur=1.000, module=[6.50, 7.04, 6.50],
                 fahrwerke=[[(4.25, 2)], [], [(4.25, 2)]], laufwerke=(), buegel=(1, 6.00),
                 # Stromabnehmer nach Fotos der Wagen 701, 708 und 713 rund 1 m vor dem hinteren Gelenk (aus Fotos und Seitenzeichnung geschätzt).
                 tueren=[COMBINO_TUER_KOPF, COMBINO_TUER_MITTE, COMBINO_TUER_KOPF],
-                farben=FARBEN_ERFURT, tuerfarbe='weiss', ziel="3 P+R Urbicher Kreuz", kupplung=0.36, schaku=True)
+                farben=FARBEN_ERFURT_CLASSIC, tuerfarbe='weiss', ziel="3 P+R Urbicher Kreuz", kupplung=0.36, schaku=True)
 ERFURT_5 = dict(COMBINO, schrift_feinheit=6, wischer_layout=WISCHER_COMBINO_CLASSIC_EF, laenge=31.48, spur=1.000, module=[6.50, 7.04, 4.40, 7.04, 6.50],
                 fahrwerke=[[(4.25, 2)], [], [(2.20, 2)], [], [(4.25, 2)]], laufwerke=(2,),
                 buegel=(2, 2.20), farben=FARBEN_ERFURT, tuerfarbe='weiss', ziel="5 Zoopark",

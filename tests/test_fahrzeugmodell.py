@@ -21,7 +21,7 @@ LIBRARY = ROOT / "vehicles-src"
 CITIES = {"brandenburg-havel-current": ["skoda-48t", "mgt6d-brandenburg", "ktnf6-brandenburg"],
           "potsdam-current": ["tramlink-potsdam", "combino-potsdam", "combino-xl-potsdam", "variobahn-potsdam", "kt4dm-potsdam"],
           "frankfurt-oder-current": ["skoda-46t-frankfurt"], "cottbus-current": ["skoda-47t-cottbus", "ktnf6-cottbus"],
-          "erfurt-current": ["tramlink-erfurt", "combino-advanced-erfurt", "combino-classic-erfurt", "combino-advanced3-erfurt"]}
+          "erfurt-current": ["tramlink-erfurt", "combino-advanced-erfurt", "combino-classic-erfurt", "combino-advanced3-erfurt", "combino-basic-erfurt"]}
 VEHICLES = {name: f"vh-{name}" for names in CITIES.values() for name in names}
 # Doppeltraktion: zwei gekuppelte Wagen als ein Fahrzeug
 COUPLED = ["combino-advanced3-doppel-erfurt", "combino-classic-doppel-erfurt"]

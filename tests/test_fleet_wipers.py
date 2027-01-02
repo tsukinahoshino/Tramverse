@@ -12,6 +12,7 @@ PARKED = {
     "combino-classic-erfurt": "left",
     "combino-advanced-erfurt": "left",
     "combino-advanced3-erfurt": "left",
+    "combino-basic-erfurt": "left",
     "mgt6d-brandenburg": "right",
     "variobahn-potsdam": "right",
     "tramlink-erfurt": "left",
